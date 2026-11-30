@@ -457,7 +457,7 @@ Stand relative density (section 4.9): in `vdbsqlite/dbssumry.f:301,528` RDSDI di
 ORGANON height calibration (OC and OP, section 3.6.2.3):
 - The comments in `oc/cratet.f:165-167` and `op/cratet.f:154-156` say that only valid ORGANON trees are passed to PREPARE, but the loop that fills the ORGANON arrays (`oc/cratet.f:219-239`, `op/cratet.f:208-228`) loads all IREC1 records, with a surrogate FIA species from ORGSPC for the invalid species, and PREPARE is called with IREC1 records. Whether EDIT or HDCALIB excludes the invalid-species records from the height calibration was not traced.
 - `common/ORGANON.F77:54` describes ACALIB as "DIAM/HEIGHT/CROWN RECESSION" values; the code uses ACALIB(1,*) for height, ACALIB(2,*) for the crown calibration and ACALIB(3,*) for diameter growth (`organon/execute2.f:232-234`, `oc/grinit.f:356-358`).
-- The exact tree selection of EDIT (TERROR) and model type 4 (RAP) are not documented; the OC and OP variants use model types 1 to 3 only.
+- Model type 4 (RAP) is not documented; the OC and OP variants use model types 1 to 3 only. The checks of EDIT (SERROR, TERROR, warnings) and DGCALIB are documented in the Rmd (sections "ORGANON PREPARE: EDIT checks" and "ORGANON diameter growth calibration"); the model type 4 checks and branches of EDIT are not.
 - The ORGANON predicted height equations (PTRHT) are documented in section 3.6.2.3 (equations {3.6.2.3.10} to {3.6.2.3.16}), but the values of the coefficient arrays HDPAR and HD40PAR are cited by name and line only.
 - Model type 1 has two HDPAR arrays: A_HD_SWO (`organon/start2.f:259`) is used in PREPARE and in the diameter growth calibration, and HD_SWO (`organon/htgrowth.f:773`) is used in minor-species height growth (`organon/htgrowth.f:223-224`) and in INGRO_FILL (`organon/execute2.f:1202`). Their coefficients differ (for example the first coefficient of group 1, DF, is 7.153156143 in A_HD_SWO and 7.133682298 in HD_SWO, `htgrowth.f:774`), so the same tree gets different heights from the two routines. Whether this is intended was not determined.
 - HD40_NWO and HD40_SMC (`organon/start2.f:955-958`, `980-983`) have identical coefficients, and the model type 2 and 3 selection rules in HDCALIB and PRDHT are the same.
@@ -649,3 +649,48 @@ Same insertion as in section 3 (code 9, label 22, dispatch line `if (IRSTRTCD.eq
 - Rerunning DENSE or CWIDTH after an overwrite (option 1): add `CALL DENSE` and `CALL CWIDTH` after the new stop. CRATET's calibration cannot be rerun.
 - Biomass and carbon: no `fvsTreeAttr` name exists for ABVGRD_BIO and the related arrays.
 - Rmd: the stop-point table and the API section need rows for codes 8 and 9.
+
+## ORGANON PREPARE: EDIT checks
+
+Verified in `organon/prepare.f`, `oc/cratet.f` and `op/cratet.f`; documented in the Rmd, equations 3.6.2.3.25 and 3.6.2.3.26.
+
+- PREPARE calls EDIT first (`prepare.f:67`). When EDIT sets ERROR, PREPARE returns with IERROR = 1 before any calibration or dubbing (`prepare.f:71-74`): HDCALIB, PRDHT, CRCALIB, PRDCR and DGCALIB are all skipped for the stand. The stand then goes to the FVS dubbing and calibration in CRATET with the heights and crown ratios as input (the arrays CRATET reloads are unchanged; not traced to the end, about 85 percent).
+- CRATET writes the error and warning codes only when DEBUG is on (`oc/cratet.f:276`; `op/cratet.f` has the same logic). Without DEBUG an aborted PREPARE is silent.
+- Stand errors, array SERROR (`prepare.f:199-245`). EDIT returns at the first of codes 1 to 13 that is set (`prepare.f:233-238`); code 5 is set later, at `prepare.f:339-342`:
+
+| Code | Condition |
+|---|---|
+| 1 | NTREES below 1 or above 2000 |
+| 2 | model type outside 1 to 4 |
+| 3 | NPTS of 0 or less |
+| 4 | both site indices 0 or less |
+| 5 | no basal area in the major species groups (B6SBA of 0 or less) |
+| 6 | even-aged and BHAGE of 0 or less |
+| 7 | not even-aged and BHAGE above 0 |
+| 8 | even-aged and STAGE - BHAGE of 1 or less |
+| 9 | any of the three maximum SDI values above 1000 |
+| 10, 11, 12, 13 | model type 4 only |
+
+- CRATET sets BHAGE = STAGE - 6 for an even-aged stand (`oc/cratet.f:259-260`), so STAGE of 6 or less gives code 6. Its report treats codes 6, 7, 8, 9 and 11 as "ERROR IGNORED" (`oc/cratet.f:289-311`), but only in the DEBUG report and after EDIT has already returned, so PREPARE still does not run for those codes.
+- Tree errors, array TERROR (`prepare.f:250-271`); any one of them aborts PREPARE for the whole stand (`prepare.f:273-280`):
+
+| Code | Condition |
+|---|---|
+| 1 | species code not in SCODE1 (type 1), SCODE2 (types 2, 3) or SCODE3 (type 4), from CKSP_EDIT |
+| 2 | DBH of 0.09 or less |
+| 3 | height above 0 and 4.5 or less (a height of 0 or less only sets MISSHT) |
+| 4 | crown ratio above 1.0 (a crown ratio of 0 or less only sets MISSCR) |
+| 5 | EXPAN below 0 |
+
+- CRATET sets DBH to at least 0.1 and a height above 0 to at least 4.6 before the call (`oc/cratet.f:231-233`), and loads the FIA surrogate code for species that are not valid ORGANON species, so codes 1 to 3 of TERROR cannot occur from those inputs. A crown ratio above 100 percent in ICR would set code 4.
+- Warnings, array SWARNING, do not stop PREPARE (`prepare.f:372-459`): (1) SI_1 outside 40 to 150 (type 1) or 90 to 142 (types 2, 3); (2) SI_2 outside 50 to 140 (type 1) or 90 to 142 (types 2, 3); (3) the tallest tree of a species is above the maximum height for the site index; (4) even-aged with BHAGE below 10 (types 1 to 3); (5) basal area of the major groups plus hardwoods below 20 percent (type 1) or 50 percent (types 2, 3) of the stand; (6) fewer than 50 records; (7) 50 percent or more of the major-group trees are older than the growth-effective age limit (CKAGE_EDIT); (8) BHAGE above 500 (type 1) or 120 (types 2, 3). TWARNING flags a tree whose height is above 4.5 + B0 DBH/(1 - B1 DBH), with B1 = -0.04484724 and B0 by species (`prepare.f:461-482`).
+- EDIT also counts the records with a measured diameter growth (RADGRO above 0) per species group, which sets RAD and turns on DGCALIB (`prepare.f:484-487`).
+- Not replicated in the R script written for these routines: the EDIT checks, the warnings, and the DGCALIB step.
+
+## ORGANON DGCALIB: open points
+
+- CRATET sets RADGRO = DG / 2 from the DG field as read (`oc/cratet.f:237`, `op/cratet.f:226`), before it converts the field to a diameter increment when IDG is 1 or 3 (`oc/cratet.f:482-493`; the field holds a diameter for these codes, `base/intree.f:536`). For IDG 1 and 3 PREPARE therefore receives half of a diameter as the radial growth, and RAD is true for any record with a diameter in the field. Reading the code, this is a defect with a probability of about 85 percent; it was not tested by a run.
+- DGCALIB does not scale RADGRO to the length of the measurement period and treats it as the growth of 5 years (`organon/diamcal.f:66`, `135`). Whether the DG field is meant to be a 5-year value in the ORGANON-FVS variants was not found in the source.
+- The ORGANON diameter growth equations DG_SWO, DG_NWO_RUN and DG_SMC (`organon/diagro.f:87`, `241`, `360`) are cited by name and line; their coefficients are not tabulated in the Rmd.
+- The model type 4 (RAP) checks of EDIT (SERROR 10 to 13, SWARNING for type 4, CKAGE_EDIT type 4) are not documented. The keyword processing of OC and OP sets model types 1 to 3 (`vorganon/orin.f:132-149`); an OVER value read from the .INP file can set IMODTY (`vorganon/org_intree.f:136`), and whether a value of 4 is possible there was not checked.
+- When EDIT fails because a stand has more than 2000 live records (SERROR 1), no message is written without DEBUG and FVS uses its own dubbing and calibration for the stand.

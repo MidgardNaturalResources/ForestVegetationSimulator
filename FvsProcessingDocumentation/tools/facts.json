@@ -4919,5 +4919,467 @@
   "doc": "CUTS before growth",
   "file": "base/grincr.f",
   "regex": "CALL CUTS"
+ },
+ {
+  "id": "orge-abort",
+  "type": "regex_in_file",
+  "doc": "PREPARE returns on EDIT error",
+  "file": "organon/prepare.f",
+  "regex": "IF\\(ERROR\\) THEN\\s+IERROR = 1\\s+RETURN"
+ },
+ {
+  "id": "orge-s1",
+  "type": "regex_in_file",
+  "doc": "SERROR 1",
+  "file": "organon/prepare.f",
+  "regex": "IF\\(NTREES \\.LT\\. 1 \\.OR\\. NTREES \\.GT\\. 2000\\) THEN\\s+SERROR\\(1\\) = 1"
+ },
+ {
+  "id": "orge-s2",
+  "type": "regex_in_file",
+  "doc": "SERROR 2",
+  "file": "organon/prepare.f",
+  "regex": "IF\\(VERSION \\.LT\\. 1 \\.OR\\. VERSION \\.GT\\. 4\\) THEN\\s+SERROR\\(2\\) = 1"
+ },
+ {
+  "id": "orge-s3",
+  "type": "regex_in_file",
+  "doc": "SERROR 3",
+  "file": "organon/prepare.f",
+  "regex": "IF\\(NPTS \\.LE\\. 0\\) THEN\\s+SERROR\\(3\\) = 1"
+ },
+ {
+  "id": "orge-s4",
+  "type": "regex_in_file",
+  "doc": "SERROR 4",
+  "file": "organon/prepare.f",
+  "regex": "IF\\(SI_1 \\.LE\\. 0\\.0 \\.AND\\. SI_2 \\.LE\\. 0\\.0\\)THEN\\s+SERROR\\(4\\) = 1"
+ },
+ {
+  "id": "orge-s5",
+  "type": "regex_in_file",
+  "doc": "SERROR 5",
+  "file": "organon/prepare.f",
+  "regex": "IF\\(B6SBA \\.LE\\. 0\\) THEN\\s+SERROR\\(5\\) = 1"
+ },
+ {
+  "id": "orge-s6",
+  "type": "regex_in_file",
+  "doc": "SERROR 6",
+  "file": "organon/prepare.f",
+  "regex": "IF\\(EVEN \\.AND\\. BHAGE \\.LE\\. 0\\) THEN\\s+SERROR\\(6\\) = 1"
+ },
+ {
+  "id": "orge-s7",
+  "type": "regex_in_file",
+  "doc": "SERROR 7",
+  "file": "organon/prepare.f",
+  "regex": "IF\\(\\.NOT\\. EVEN \\.AND\\. BHAGE \\.GT\\. 0\\) THEN\\s+SERROR\\(7\\) = 1"
+ },
+ {
+  "id": "orge-s8",
+  "type": "regex_in_file",
+  "doc": "SERROR 8",
+  "file": "organon/prepare.f",
+  "regex": "IF\\(EVEN \\.AND\\. \\(STAGE-BHAGE\\) \\.LE\\. 1\\) THEN\\s+SERROR\\(8\\) = 1"
+ },
+ {
+  "id": "orge-s9",
+  "type": "regex_in_file",
+  "doc": "SERROR 9",
+  "file": "organon/prepare.f",
+  "regex": "MSDI_3 \\.GT\\.\\s+1\\s+1000\\.0\\) THEN\\s+SERROR\\(9\\) = 1"
+ },
+ {
+  "id": "orge-t2",
+  "type": "regex_in_file",
+  "doc": "TERROR 2",
+  "file": "organon/prepare.f",
+  "regex": "IF\\(DBH\\(I\\) \\.LE\\. 0\\.09\\)THEN\\s+TERROR\\(I,2\\) = 1"
+ },
+ {
+  "id": "orge-t3",
+  "type": "regex_in_file",
+  "doc": "TERROR 3",
+  "file": "organon/prepare.f",
+  "regex": "ELSEIF\\(HT\\(I\\) \\.LE\\. 4\\.5\\)THEN\\s+TERROR\\(I,3\\) = 1"
+ },
+ {
+  "id": "orge-t4",
+  "type": "regex_in_file",
+  "doc": "TERROR 4",
+  "file": "organon/prepare.f",
+  "regex": "ELSEIF\\(CR\\(I\\) \\.GT\\. 1\\.0\\)THEN\\s+TERROR\\(I,4\\) = 1"
+ },
+ {
+  "id": "orge-t5",
+  "type": "regex_in_file",
+  "doc": "TERROR 5",
+  "file": "organon/prepare.f",
+  "regex": "IF\\(EXPAN\\(I\\) \\.LT\\. 0\\.0\\)THEN\\s+TERROR\\(I,5\\) = 1"
+ },
+ {
+  "id": "orge-b6sba",
+  "type": "regex_in_file",
+  "doc": "B6SBA equation",
+  "file": "organon/prepare.f",
+  "regex": "B6SBA=B6SBA\\*\\.005454154/FLOAT\\(NPTS\\)"
+ },
+ {
+  "id": "orge-si1",
+  "type": "regex_in_file",
+  "doc": "SI conversion type 1",
+  "file": "organon/prepare.f",
+  "regex": "SI_1=1\\.062934\\*SI_2"
+ },
+ {
+  "id": "orge-si1b",
+  "type": "regex_in_file",
+  "doc": "SI conversion type 1",
+  "file": "organon/prepare.f",
+  "regex": "SI_2=0\\.940792\\*SI_1"
+ },
+ {
+  "id": "orge-si2",
+  "type": "regex_in_file",
+  "doc": "SI conversion type 2 and 3",
+  "file": "organon/prepare.f",
+  "regex": "SI_1=0\\.480 \\+\\( 1\\.110 \\* SI_2\\)"
+ },
+ {
+  "id": "orge-si2b",
+  "type": "regex_in_file",
+  "doc": "SI conversion type 2 and 3",
+  "file": "organon/prepare.f",
+  "regex": "SI_2=-0\\.432 \\+\\( 0\\.899 \\* SI_1\\)"
+ },
+ {
+  "id": "orge-w4",
+  "type": "regex_in_file",
+  "doc": "SWARNING 4",
+  "file": "organon/prepare.f",
+  "regex": "IF\\(EVEN \\.AND\\. VERSION \\.LE\\. 3 \\.AND\\. BHAGE \\.LT\\. 10\\)THEN\\s+SWARNING\\(4\\) = 1"
+ },
+ {
+  "id": "orge-w5",
+  "type": "regex_in_file",
+  "doc": "SWARNING 5 fractions",
+  "file": "organon/prepare.f",
+  "regex": "VERSION \\.EQ\\. 1 \\.AND\\. \\(B6SBA \\+ HWSBA\\) \\.LT\\. SBA\\*\\.2"
+ },
+ {
+  "id": "orge-w5b",
+  "type": "regex_in_file",
+  "doc": "SWARNING 5 fractions",
+  "file": "organon/prepare.f",
+  "regex": "VERSION \\.EQ\\. 2 \\.AND\\. \\(B6SBA \\+ HWSBA\\) \\.LT\\. SBA\\*\\.5"
+ },
+ {
+  "id": "orge-w6",
+  "type": "regex_in_file",
+  "doc": "SWARNING 6",
+  "file": "organon/prepare.f",
+  "regex": "IF\\(NTREES \\.LT\\. 50\\)THEN\\s+SWARNING\\(6\\) = 1"
+ },
+ {
+  "id": "orge-w7",
+  "type": "regex_in_file",
+  "doc": "SWARNING 7",
+  "file": "organon/prepare.f",
+  "regex": "IF\\(X \\.GE\\. 50\\.0\\) SWARNING\\(7\\) = 1"
+ },
+ {
+  "id": "orge-w8",
+  "type": "regex_in_file",
+  "doc": "SWARNING 8",
+  "file": "organon/prepare.f",
+  "regex": "IF\\(EVEN \\.AND\\. BHAGE \\.GT\\. 500\\.\\) SWARNING\\(8\\) = 1"
+ },
+ {
+  "id": "orge-tw",
+  "type": "regex_in_file",
+  "doc": "TWARNING equation",
+  "file": "organon/prepare.f",
+  "regex": "PHT=4\\.5\\+B0\\*DBH\\(I\\)/\\(1\\.0-B1\\*DBH\\(I\\)\\)"
+ },
+ {
+  "id": "orge-b1",
+  "type": "regex_in_file",
+  "doc": "TWARNING B1",
+  "file": "organon/prepare.f",
+  "regex": "B1=-0\\.04484724"
+ },
+ {
+  "id": "orge-b0",
+  "type": "regex_in_file",
+  "doc": "TWARNING B0 default",
+  "file": "organon/prepare.f",
+  "regex": "B0=15\\.80319194"
+ },
+ {
+  "id": "orge-rad",
+  "type": "regex_in_file",
+  "doc": "RAD and RADIN",
+  "file": "organon/prepare.f",
+  "regex": "RADIN\\(SPGRP\\(I\\)\\)=RADIN\\(SPGRP\\(I\\)\\)\\+1"
+ },
+ {
+  "id": "orge-dgcall",
+  "type": "regex_in_file",
+  "doc": "DGCALIB called only when RAD",
+  "file": "organon/prepare.f",
+  "regex": "IF\\(RAD\\) THEN\\s+CALL DGCALIB"
+ },
+ {
+  "id": "orge-dgone",
+  "type": "regex_in_file",
+  "doc": "ACALIB(3) 1.0 without RAD",
+  "file": "organon/prepare.f",
+  "regex": "ACALIB\\(3,I\\)=1\\.0"
+ },
+ {
+  "id": "orge-radgro-oc",
+  "type": "regex_in_file",
+  "doc": "RADGRO = DG/2",
+  "file": "oc/cratet.f",
+  "regex": "RADGRO\\(I\\)= DG\\(I\\)/2\\.0"
+ },
+ {
+  "id": "orge-stage-oc",
+  "type": "regex_in_file",
+  "doc": "BHAGE = STAGE - 6",
+  "file": "oc/cratet.f",
+  "regex": "BHAGE\\s+= STAGE - 6"
+ },
+ {
+  "id": "orge-dgconv-oc",
+  "type": "regex_in_file",
+  "doc": "DG converted after PREPARE",
+  "file": "oc/cratet.f",
+  "regex": "DG\\(I\\)=Q\\*\\(DBH\\(I\\)-DG\\(I\\)\\)"
+ },
+ {
+  "id": "orge-dbg-oc",
+  "type": "regex_in_file",
+  "doc": "errors reported only with DEBUG",
+  "file": "oc/cratet.f",
+  "regex": "IF\\( DEBUG \\.AND\\. IERROR \\.NE\\. 0 \\) THEN"
+ },
+ {
+  "id": "orge-ign-oc",
+  "type": "regex_in_file",
+  "doc": "ERROR IGNORED report",
+  "file": "oc/cratet.f",
+  "regex": "ERROR IGNORED\\."
+ },
+ {
+  "id": "orge-tmpcal-oc",
+  "type": "regex_in_file",
+  "doc": "TMPCAL loaded when ACALIB is 1.0",
+  "file": "oc/cratet.f",
+  "regex": "ACALIB\\(J,I\\) \\.EQ\\. 1\\.0\\) \\.AND\\."
+ },
+ {
+  "id": "orgd-inds3-oc",
+  "type": "regex_in_file",
+  "doc": "INDS(3) default",
+  "file": "oc/grinit.f",
+  "regex": "INDS\\(3\\) = 1"
+ },
+ {
+  "id": "orge-radgro-op",
+  "type": "regex_in_file",
+  "doc": "RADGRO = DG/2",
+  "file": "op/cratet.f",
+  "regex": "RADGRO\\(I\\)= DG\\(I\\)/2\\.0"
+ },
+ {
+  "id": "orge-stage-op",
+  "type": "regex_in_file",
+  "doc": "BHAGE = STAGE - 6",
+  "file": "op/cratet.f",
+  "regex": "BHAGE\\s+= STAGE - 6"
+ },
+ {
+  "id": "orge-dgconv-op",
+  "type": "regex_in_file",
+  "doc": "DG converted after PREPARE",
+  "file": "op/cratet.f",
+  "regex": "DG\\(I\\)=Q\\*\\(DBH\\(I\\)-DG\\(I\\)\\)"
+ },
+ {
+  "id": "orge-dbg-op",
+  "type": "regex_in_file",
+  "doc": "errors reported only with DEBUG",
+  "file": "op/cratet.f",
+  "regex": "IF\\( DEBUG \\.AND\\. IERROR \\.NE\\. 0 \\) THEN"
+ },
+ {
+  "id": "orge-ign-op",
+  "type": "regex_in_file",
+  "doc": "ERROR IGNORED report",
+  "file": "op/cratet.f",
+  "regex": "ERROR IGNORED\\."
+ },
+ {
+  "id": "orge-tmpcal-op",
+  "type": "regex_in_file",
+  "doc": "TMPCAL loaded when ACALIB is 1.0",
+  "file": "op/cratet.f",
+  "regex": "ACALIB\\(J,I\\) \\.EQ\\. 1\\.0\\) \\.AND\\."
+ },
+ {
+  "id": "orgd-inds3-op",
+  "type": "regex_in_file",
+  "doc": "INDS(3) default",
+  "file": "op/grinit.f",
+  "regex": "INDS\\(3\\) = 1"
+ },
+ {
+  "id": "orgd-site",
+  "type": "regex_in_file",
+  "doc": "DIAMGRO site",
+  "file": "organon/diamcal.f",
+  "regex": "CALL DG_SWO\\(ISPGRP,DBH,CR,SITE,SBAL,SBA,DG\\)"
+ },
+ {
+  "id": "orgd-dibck",
+  "type": "regex_in_file",
+  "doc": "DIBCK",
+  "file": "organon/diamcal.f",
+  "regex": "DIBCK=DIB\\(J\\)-2\\.0\\*RADGRO\\(J\\)"
+ },
+ {
+  "id": "orgd-dg",
+  "type": "regex_in_file",
+  "doc": "DG",
+  "file": "organon/diamcal.f",
+  "regex": "DG=DBH2-DBH1"
+ },
+ {
+  "id": "orgd-min",
+  "type": "regex_in_file",
+  "doc": "DBH1 min",
+  "file": "organon/diamcal.f",
+  "regex": "IF\\(DBH1\\.LT\\.0\\.1\\) DBH1=0\\.1"
+ },
+ {
+  "id": "orgd-ratio",
+  "type": "regex_in_file",
+  "doc": "ratio per group",
+  "file": "organon/diamcal.f",
+  "regex": "RATIO\\(I\\)=SUM1/SUM2"
+ },
+ {
+  "id": "orgd-avrat",
+  "type": "regex_in_file",
+  "doc": "AVRAT",
+  "file": "organon/diamcal.f",
+  "regex": "AVRAT=SUM3/SUM4"
+ },
+ {
+  "id": "orgd-avr5",
+  "type": "regex_in_file",
+  "doc": "AVRAT when RADIN le 5",
+  "file": "organon/diamcal.f",
+  "regex": "IF\\(RADIN\\(I\\) \\.LE\\. 5\\)THEN\\s+RATIO\\(I\\)=AVRAT"
+ },
+ {
+  "id": "orgd-back",
+  "type": "regex_in_file",
+  "doc": "backdated DBH without radial growth",
+  "file": "organon/diamcal.f",
+  "regex": "STDATAR\\(J,1\\)=TDATAR\\(J,1\\)-RATIO\\(I\\)\\*PDG\\(J\\)"
+ },
+ {
+  "id": "orgd-cr",
+  "type": "regex_in_file",
+  "doc": "previous crown ratio",
+  "file": "organon/diamcal.f",
+  "regex": "STDATAR\\(I,3\\)=\\(TDATAR\\(I,3\\)\\*TDATAR\\(I,2\\)\\)/STDATAR\\(I,2\\)"
+ },
+ {
+  "id": "orgd-ht",
+  "type": "regex_in_file",
+  "doc": "previous height",
+  "file": "organon/diamcal.f",
+  "regex": "STDATAR\\(I,2\\)=\\(CPRSH/CPRH\\)\\*TDATAR\\(I,2\\)"
+ },
+ {
+  "id": "orgd-ht45",
+  "type": "regex_in_file",
+  "doc": "previous height min",
+  "file": "organon/diamcal.f",
+  "regex": "IF\\(STDATAR\\(I,2\\) \\.LT\\. 4\\.5\\)STDATAR\\(I,2\\)=4\\.5"
+ },
+ {
+  "id": "orgd-cpr",
+  "type": "regex_in_file",
+  "doc": "CPRSH",
+  "file": "organon/diamcal.f",
+  "regex": "CPRSH=4\\.5\\+CALIB\\(1,ISPGRP\\)\\*\\(PRSH-4\\.5\\)"
+ },
+ {
+  "id": "orgd-pm",
+  "type": "regex_in_file",
+  "doc": "PM max",
+  "file": "organon/diamcal.f",
+  "regex": "IF\\(PM \\.GT\\. 0\\.5\\)PM=0\\.5"
+ },
+ {
+  "id": "orgd-exp",
+  "type": "regex_in_file",
+  "doc": "previous expansion",
+  "file": "organon/diamcal.f",
+  "regex": "STDATAR\\(I,4\\)=TDATAR\\(I,4\\)/\\(1\\.0-PM\\)"
+ },
+ {
+  "id": "orgd-yss",
+  "type": "regex_in_file",
+  "doc": "YSS",
+  "file": "organon/diamcal.f",
+  "regex": "YSS=YSS\\+\\(GROWTH\\(J\\)\\*\\*2/PDG\\(J\\)\\)"
+ },
+ {
+  "id": "orgd-min2",
+  "type": "regex_in_file",
+  "doc": "RADIN min 2",
+  "file": "organon/diamcal.f",
+  "regex": "IF\\(RADIN\\(I\\) \\.LT\\. 2\\) CYCLE"
+ },
+ {
+  "id": "orgd-caltst",
+  "type": "regex_in_file",
+  "doc": "CALTST call",
+  "file": "organon/diamcal.f",
+  "regex": "CALL CALTST\\(SDG,SPDG,YSS,RADIN\\(I\\),BETA\\)"
+ },
+ {
+  "id": "orgd-store",
+  "type": "regex_in_file",
+  "doc": "ACALIB 3",
+  "file": "organon/diamcal.f",
+  "regex": "CALIB\\(3,I\\)=BETA"
+ },
+ {
+  "id": "orgd-atten",
+  "type": "regex_in_file",
+  "doc": "diameter attenuation",
+  "file": "organon/execute2.f",
+  "regex": "CALIB\\(3,I\\)=\\(1\\.0\\+CALIB\\(6,I\\)\\)/2\\.0"
+ },
+ {
+  "id": "orgd-use",
+  "type": "regex_in_file",
+  "doc": "CALIB 3 applied",
+  "file": "organon/diagro.f",
+  "regex": "DGRO=DG\\*CALIB\\(3,ISPGRP\\)\\*FERTADJ\\*THINADJ"
+ },
+ {
+  "id": "orgd-orin",
+  "type": "regex_in_file",
+  "doc": "ORGINFO field 6 sets INDS(3)",
+  "file": "vorganon/orin.f",
+  "regex": "INDS\\(3\\) = IFIX\\(ARRAY\\(6\\)\\)"
  }
 ]

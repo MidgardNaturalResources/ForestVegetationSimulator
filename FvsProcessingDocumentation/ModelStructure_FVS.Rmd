@@ -3016,6 +3016,248 @@ Where:
 
 The attenuated multiplier CALIB(2, g) is used only in the crown recession of model type 2: CROWGRO multiplies the predicted crown ratio by CALIB(2, g) for model type 2, and does not use it for model types 1, 3 and 4 (`organon/crngrow.f:69-81`, `crngrow.f:95-110`). In OC (model type 1) and in OP with model type 3 the crown calibration therefore affects only the dubbed crown ratios.
 
+##### ORGANON PREPARE: EDIT checks (OC and OP)
+
+PREPARE calls subroutine EDIT first (`organon/prepare.f:67-70`). EDIT checks the stand and the tree records and sets the logical flags MISSHT (a tree height of 0 or less), MISSCR (a crown ratio of 0 or less) and RAD (a radial growth above 0) that control the rest of PREPARE (`organon/prepare.f:172-175`, `258-267`, `484-487`). When EDIT finds an error, PREPARE sets IERROR to 1 and returns at once (`organon/prepare.f:71-75`). None of the calibration or dubbing of PREPARE is done: HDCALIB, PRDHT, CRCALIB, PRDCR and DGCALIB are skipped. The multipliers that CRATET passes to PREPARE (TMPCAL) stay at their preset value of 1.0, so CRATET loads no calibration from PREPARE (`oc/cratet.f:129-134`, `393-401`; `op/cratet.f:122-127`, `380-388`).
+
+CRATET writes the error codes to the output file only when the DEBUG option is on (`oc/cratet.f:278`, `op/cratet.f:267`). Without DEBUG, a stand that fails EDIT is not reported, and FVS dubs and calibrates the records with the FVS equations. CRATET reports the stand errors 6, 7, 8, 9 and 11 as "ERROR IGNORED" and sets them to 0 in that report (`oc/cratet.f:299-308`), but this happens after PREPARE has returned, so these errors still stop the ORGANON dubbing and calibration.
+
+The tests that depend on the call of CRATET are these. CRATET sends all the live records to PREPARE, so the number of trees is the number of live records, NTREES = IREC1, and a stand with more than 2000 live records fails SERROR(1) (`oc/cratet.f:269-270`, `organon/prepare.f:199-201`). CRATET sets the stand age STAGE to IAGE + IY(ICYC) - IY(1) and the breast height age BHAGE to STAGE - 6 for an even-aged stand (INDS(4) = 1), and both to 0 otherwise (`oc/cratet.f:257-264`, `op/cratet.f:246-253`), so an even-aged stand with a stand age of 6 or less fails SERROR(6), and SERROR(7) and SERROR(8) cannot occur. CRATET sets the diameter of every record to at least 0.1 inch and a height above 0 to at least 4.6 feet, and sends a surrogate ORGANON species to PREPARE for the species that are not valid (`oc/cratet.f:231-246`), so TERROR 1, 2 and 3 cannot occur (ORGSPC maps every FVS species of OC and OP to a code of the valid list, `oc/orgspc.f:47-67`, `op/orgspc.f:47-57`).
+
+The stand checks are made in the order of the next table. SERROR 1 to 4 and 6 to 12 are tested before any tree record, SERROR(5) after the tree checks, and SERROR(13) after SERROR(5) (`organon/prepare.f:199-238`, `339-355`). The tree checks are made for every tree, and any one error stops PREPARE (`organon/prepare.f:253-279`).
+
+```{r organon-edit-errors, echo=FALSE}
+organon_edit_errors <- tibble::tribble(
+  ~Code, ~Condition, ~Source,
+  "SERROR(1)", "The number of tree records is less than 1 or more than 2000", "prepare.f:199-201",
+  "SERROR(2)", "The model type is less than 1 or more than 4", "prepare.f:202-204",
+  "SERROR(3)", "The number of points, NPTS, is 0 or less", "prepare.f:205-207",
+  "SERROR(4)", "Both site indexes, SI_1 and SI_2, are 0 or less", "prepare.f:208-210",
+  "SERROR(5)", "The basal area of the trees with a species group in the major groups (IB) and an expansion factor above 0 is 0 or less", "prepare.f:322-343",
+  "SERROR(6)", "The stand is even-aged and BHAGE is 0 or less", "prepare.f:211-213",
+  "SERROR(7)", "The stand is not even-aged and BHAGE is above 0", "prepare.f:214-216",
+  "SERROR(8)", "The stand is even-aged and STAGE - BHAGE is 1 or less", "prepare.f:217-219",
+  "SERROR(9)", "One of the three maximum stand density indexes, RVARS(3) to RVARS(5), is above 1000", "prepare.f:63-65,220-223",
+  "TERROR(i, 1)", "The species of tree i is not one of the valid species codes of the model type (subroutine CKSP_EDIT)", "prepare.f:254,539-584",
+  "TERROR(i, 2)", "The diameter of tree i is 0.09 inch or less", "prepare.f:255-257",
+  "TERROR(i, 3)", "The height of tree i is above 0 and 4.5 feet or less", "prepare.f:258-262",
+  "TERROR(i, 4)", "The crown ratio of tree i is above 1.0", "prepare.f:263-267",
+  "TERROR(i, 5)", "The expansion factor of tree i is below 0", "prepare.f:268-270"
+)
+
+kable(organon_edit_errors,
+      col.names = c("Error", "Condition", "Source"),
+      caption = "Errors of ORGANON subroutine EDIT that stop PREPARE for model types 1 to 3 (source: organon/prepare.f)",
+      booktabs = TRUE) %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
+                full_width = FALSE, font_size = 9) %>%
+  column_spec(1, bold = TRUE, width = "6em") %>%
+  column_spec(2, width = "30em")
+```
+
+EDIT also has the checks SERROR(10) to SERROR(13) for model type 4 (`organon/prepare.f:224-232`, `344-355`). The keyword processing of the OC and OP variants sets the model type to 1, or to 2 or 3 (`vorganon/orin.f:132-149`), so these checks and the other model type 4 branches of EDIT are not described here.
+
+When no error is found, EDIT assigns the species group of every tree (subroutine SPGROUP_EDIT, `organon/prepare.f:309`, `492-537`) and completes a missing site index of model type 1 and of model types 2 and 3 as shown in the next table, with the conversion of Nigh (1995) for model types 2 and 3 (`organon/prepare.f:356-368`).
+
+```{r organon-edit-site-index, echo=FALSE}
+organon_edit_si <- tibble::tribble(
+  ~Model_Type, ~Condition, ~Equation,
+  "1", "SI_1 is 0 or less and SI_2 is above 0", "SI_1 = 1.062934 SI_2",
+  "1", "Otherwise, when SI_2 is 0 or less", "SI_2 = 0.940792 SI_1",
+  "2 and 3", "SI_1 is 0 or less and SI_2 is above 0", "SI_1 = 0.480 + 1.110 SI_2",
+  "2 and 3", "Otherwise, when SI_2 is 0 or less", "SI_2 = -0.432 + 0.899 SI_1"
+)
+
+kable(organon_edit_si,
+      col.names = c("Model type", "Condition", "Equation"),
+      caption = "Completion of a missing site index in subroutine EDIT (source: organon/prepare.f:356-368)",
+      booktabs = TRUE) %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
+                full_width = FALSE, font_size = 9) %>%
+  column_spec(1, bold = TRUE, width = "6em")
+```
+
+The basal area that EDIT uses for the check of the major species, SERROR(5), and for the species mix warning is calculated with equation {3.6.2.3.25}, for the trees with an expansion factor above 0 (`organon/prepare.f:322-338`). SBA, the basal area of all the trees, is calculated in the same way and is used in warning 5.
+
+$$
+B6SBA = \frac{0.005454154}{NPTS} \sum_{i:\, g_i \le IB} DBH_i^{2} \, EXPAN_i
+\tag{3.6.2.3.25}
+$$
+
+Where:
+
+- B6SBA: Basal area per acre of the trees of the major species groups (square feet per acre)
+- NPTS: Number of points (points)
+- g_i: Species group of tree i
+- IB: Number of major species groups, 5 for model type 1 and 3 for model types 2 and 3
+- DBH_i: Diameter at breast height of tree i (inches)
+- EXPAN_i: Expansion factor of tree i, PROB x PI in CRATET (trees)
+
+The warnings of EDIT do not stop PREPARE. EDIT sets them in the arrays SWARNING (stand) and TWARNING (tree); CRATET writes them only when the DEBUG option is on (`oc/cratet.f:278-287`, `319-323`). The next table lists the stand warnings (`organon/prepare.f:377-460`).
+
+```{r organon-edit-warnings, echo=FALSE}
+organon_edit_warnings <- tibble::tribble(
+  ~Warning, ~Condition, ~Source,
+  "SWARNING(1)", "SI_1 is above 0 and below 40 or above 150 (model type 1); above 0 and below 90 or above 142 (model types 2 and 3)", "prepare.f:378-391",
+  "SWARNING(2)", "SI_2 is above 0 and below 50 or above 140 (model type 1); above 0 and below 90 or above 142 (model types 2 and 3)", "prepare.f:378-391",
+  "SWARNING(3)", "The tallest tree of a major species is taller than the maximum height of the stand: PP, IC and DF groups with the site index equations of the next paragraph (model type 1); DF, GF and WH (model types 2 and 3)", "prepare.f:400-432",
+  "SWARNING(4)", "The stand is even-aged and BHAGE is below 10 (model types 1 to 3)", "prepare.f:439-441",
+  "SWARNING(5)", "The basal area of the major groups plus the basal area of the species 361, 431 and 818 (model type 1 only) is below 20 percent (model type 1) or 50 percent (model types 2 and 3) of the stand basal area", "prepare.f:442-447",
+  "SWARNING(6)", "The number of tree records is below 50", "prepare.f:448-450",
+  "SWARNING(7)", "The number of records of the major groups with a height above 4.5 feet and a growth effective age above 500 (model type 1) or 120 (model types 2 and 3), calculated with the height growth equations of subroutine CKAGE_EDIT, is 50 percent or more of the number of records of the major groups with an expansion factor above 0", "prepare.f:451-453,587-664",
+  "SWARNING(8)", "The stand is even-aged and BHAGE is above 500 (model type 1) or above 120 (model types 2 and 3)", "prepare.f:454-460"
+)
+
+kable(organon_edit_warnings,
+      col.names = c("Warning", "Condition", "Source"),
+      caption = "Stand warnings of ORGANON subroutine EDIT that do not stop PREPARE (source: organon/prepare.f)",
+      booktabs = TRUE) %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
+                full_width = FALSE, font_size = 9) %>%
+  column_spec(1, bold = TRUE, width = "6em") %>%
+  column_spec(2, width = "30em")
+```
+
+The maximum height of SWARNING(3) is calculated from the site index for the tallest tree of each species of the stand (`organon/prepare.f:400-432`). For model type 1, the ponderosa pine (species 122) uses MAXHT = (SI_2 - 4.5) / [1 - exp(-0.164985 (SI_2 - 4.5)^0.288169)] + 4.5. Incense-cedar (species 81) uses ICSI = 0.66 SI_1 - 4.5 and MAXHT = ICSI / [1 - exp(-0.174929 ICSI^0.281176)] + 4.5. Douglas-fir and the other species that have the same code group (202, 15, 17 and 117) use MAXHT = (SI_1 - 4.5) / [1 - exp(-0.174929 (SI_1 - 4.5)^0.281176)] + 4.5. For model types 2 and 3, Douglas-fir (202) and grand fir (17) use Z50 = 2500 / (SI_1 - 4.5) and MAXHT = 4.5 + 1 / (-0.000733819 + 0.000197693 Z50), and western hemlock (263) uses Z50 = 2500 / (SI_2 - 4.5) and MAXHT = 4.5 + 1 / (0.00192 + 0.00007 Z50).
+
+The tree warning TWARNING(i) is set to 1 when the height of tree i is above 4.5 feet and above the height of equation {3.6.2.3.26}, which does not depend on the site (`organon/prepare.f:461-483`).
+
+$$
+PHT_i = 4.5 + \frac{B_0 \, DBH_i}{1 - B_1 \, DBH_i}
+\tag{3.6.2.3.26}
+$$
+
+Where:
+
+- PHT_i: Height of the tree above which EDIT sets TWARNING (feet)
+- DBH_i: Diameter at breast height of tree i (inches)
+- B_0: Coefficient of the species code of the tree: 19.04942539 for species 202 and 263, 16.26279948 for species 15 and 17, 17.11482201 for species 122, 14.29011403 for species 117 and 15.80319194 for the other species
+- B_1: Coefficient, -0.04484724 for all species
+
+##### ORGANON diameter growth calibration (OC and OP)
+
+PREPARE calls subroutine DGCALIB only when EDIT finds a tree with a radial growth above 0 (RAD true); otherwise it sets the diameter growth multiplier of all the species groups, ACALIB(3, g), to 1.0 (`organon/prepare.f:133-141`, `organon/diamcal.f:57-64`). CRATET gives PREPARE the radial growth of a record as RADGRO = DG / 2, with DG the value of the tree record as it was read, in the inches of the diameter growth field of the tree data (`oc/cratet.f:237`, `op/cratet.f:226`). This is done before CRATET converts the input diameters, where IDG is 1 or 3, to a diameter increment (`oc/cratet.f:482-493`, `op/cratet.f:471-482`; the DG field holds a past or a current diameter for IDG 1 and 3, `base/intree.f:536`), so for these two codes the radial growth that PREPARE sees is half of the diameter in the field. The number of trees of species group g with a radial growth above 0 is RADIN(g) (`organon/prepare.f:484-487`). DGCALIB does not scale the radial growth to the length of the measurement period, and it treats the growth as the growth of the 5 years before the inventory (`organon/diamcal.f:66-133`, comment at lines 66 and 135).
+
+DGCALIB works with a stand that is the stand as it was at the start of the 5 years, built from the current tree records with the steps of the next list, and it compares the diameter growth that the ORGANON equation predicts for the tree of that stand with the growth that was measured. The predicted growth is that of subroutine DIAMGRO, which calls the diameter growth equation of the model type (DG_SWO, DG_NWO_RUN or DG_SMC in `organon/diagro.f:87`, `241`, `360`) without the fertilizer or thinning adjustment and without a calibration multiplier (`organon/diamcal.f:185-233`). The site index of the equation is the first site index, SI_1, for model type 1, the second one, SI_2, for the species 263 in model types 2 and 3, and SI_1 for the other species, each as SI - 4.5 (`organon/diamcal.f:60-61`, `197-217`).
+
+1. The diameter growth of every tree is predicted from its current diameter, crown ratio, and the stand summaries of the current stand, BAL, BALL and SBA that CRCALIB calculated (`organon/diamcal.f:68-71`, `organon/start2.f:343-345`). This is the predicted growth PDG of a tree, and the stand summaries are those of the end of the period.
+2. The previous diameter of each tree with a radial growth is calculated with equation {3.6.2.3.27}, and the diameter growth of the tree is the difference of the current and previous diameter (`organon/diamcal.f:77-114`).
+3. For each tree without a radial growth, the previous diameter is calculated with equation {3.6.2.3.28} (`organon/diamcal.f:126-133`).
+4. The previous height is calculated with equation {3.6.2.3.29} (`organon/diamcal.f:137`, `235-262`), the previous crown ratio with equation {3.6.2.3.30} (`organon/diamcal.f:141-144`), and the previous expansion factor with equation {3.6.2.3.31} (`organon/diamcal.f:151-159`).
+5. The stand summaries are calculated again for this previous stand with SSUM (`organon/diamcal.f:164-165`), the diameter growth is predicted again for each tree with a radial growth from its previous attributes, and the multiplier of the species group is calculated with equation {3.6.2.3.32} (`organon/diamcal.f:166-181`).
+
+The previous diameter of a tree with a radial growth is calculated from the inside-bark diameter. The diameter inside bark is calculated from the diameter of the tree with the bark equation of the model type, DIB_SWO, DIB_NWO or DIB_SMC (`organon/diamcal.f:308-330`, `332-352`, `355-375`), twice the radial growth is subtracted, and the result is converted back to the diameter outside bark with the inverse equation, DOB_SWO, DOB_NWO or DOB_SMC (`organon/diamcal.f:397-419`, `421-441`, `444-464`). The previous diameter is 0.1 inch when the inside-bark diameter after the subtraction is 0 or less, and it is not less than 0.1 inch (`organon/diamcal.f:91-108`).
+
+$$
+\begin{aligned}
+DIB_j &= B_0 \, DBH_j^{B_1} \\
+DBH0_j &= \max\left[0.1, \; \left(\frac{DIB_j - 2 \, RADGRO_j}{B_0}\right)^{1/B_1}\right] \quad \text{for } DIB_j - 2 \, RADGRO_j > 0, \qquad DBH0_j = 0.1 \text{ otherwise} \\
+DG_j &= DBH_j - DBH0_j
+\end{aligned}
+\tag{3.6.2.3.27}
+$$
+
+Where:
+
+- DBH0_j: Diameter at breast height of tree j at the start of the 5 years (inches)
+- DG_j: Diameter growth of tree j (inches)
+- DBH_j: Current diameter at breast height of tree j (inches)
+- RADGRO_j: Radial growth of tree j (inches)
+- B_0: Coefficient DIBPAR(g, 1) of the species group of the tree
+- B_1: Coefficient DIBPAR(g, 2) of the species group of the tree
+
+For a tree without a radial growth, the previous diameter is calculated from the predicted growth and the ratio of the measured growth to the predicted growth of the species group of the tree, equation {3.6.2.3.28}. The ratio is the sum of the diameter growth of the trees of the group with a radial growth divided by their sum of PDG. The ratio of a group with 5 or fewer such trees (including 0) is replaced by the ratio of all the trees that have a radial growth in all the groups (`organon/diamcal.f:116-125`).
+
+$$
+\begin{aligned}
+DBH0_j &= \max\left(0.1, \; DBH_j - r_g \, PDG_j\right) \\
+r_g &= \frac{\sum_{k \in g} DG_k}{\sum_{k \in g} PDG_k}, \qquad r_g = \frac{\sum_{g'} \sum_{k \in g'} DG_k}{\sum_{g'} \sum_{k \in g'} PDG_k} \text{ when } RADIN(g) \le 5
+\end{aligned}
+\tag{3.6.2.3.28}
+$$
+
+Where:
+
+- DBH0_j: Diameter at breast height of tree j at the start of the 5 years (inches)
+- DBH_j: Current diameter at breast height of tree j (inches)
+- PDG_j: Diameter growth of tree j predicted by the ORGANON diameter growth equation from the current attributes (inches)
+- DG_k: Diameter growth of tree k with a radial growth from equation {3.6.2.3.27} (inches)
+- PDG_k: Predicted diameter growth of tree k (inches)
+- RADIN(g): Number of trees of species group g with a radial growth (trees)
+
+The previous height is calculated with the height-diameter equation of the species group and the height multiplier of the group, equation {3.6.2.3.29}. The equation is A_HD_SWO, HD_NWO or HD_SMC, as in HDCALIB (`organon/diamcal.f:243-251`). The multiplier is the multiplier of equation {3.6.2.3.6}, ACALIB(1, g), without attenuation (`organon/diamcal.f:256-259`). The previous height is at least 4.5 feet.
+
+$$
+HT0_j = \max\left[4.5, \; \frac{4.5 + \beta_h \left(HD_g(DBH0_j) - 4.5\right)}{4.5 + \beta_h \left(HD_g(DBH_j) - 4.5\right)} \, HT_j\right]
+\tag{3.6.2.3.29}
+$$
+
+Where:
+
+- HT0_j: Total height of tree j at the start of the 5 years (feet)
+- HT_j: Current total height of tree j (feet)
+- β_h: Height calibration multiplier of the species group from equation {3.6.2.3.6}
+- HD_g: Height-diameter equation of the species group of the tree (feet)
+- DBH0_j: Previous diameter at breast height of tree j from equations {3.6.2.3.27} and {3.6.2.3.28} (inches)
+- DBH_j: Current diameter at breast height of tree j (inches)
+
+The previous crown ratio keeps the crown length of the tree, and is at most 1.0, equation {3.6.2.3.30}.
+
+$$
+CR0_j = \min\left(1.0, \; \frac{CR_j \, HT_j}{HT0_j}\right)
+\tag{3.6.2.3.30}
+$$
+
+Where:
+
+- CR0_j: Crown ratio of tree j at the start of the 5 years (fraction)
+- CR_j: Current crown ratio of tree j (fraction)
+- HT_j: Current total height of tree j (feet)
+- HT0_j: Total height of tree j at the start of the 5 years from equation {3.6.2.3.29} (feet)
+
+The previous expansion factor adds the mortality of the 5 years. Subroutine MORTAL calculates the mortality of the tree with the current attributes, with the individual-tree mortality equation of the model type (PM_SWO, PM_NWO or PM_SMC), which returns a logit, PMK, and a power, POW (`organon/diamcal.f:151-152`, `264-306`). The proportion that dies is limited to 0.5, equation {3.6.2.3.31}. MORTAL does not calculate the mortality of a tree with an expansion factor of 0 or less.
+
+$$
+\begin{aligned}
+EXPAN0_j &= \frac{EXPAN_j}{1 - PM_j} \\
+PM_j &= \min\left[0.5, \; 1 - \left(1 - \frac{1}{1 + e^{-PMK_j}}\right)^{POW_j}\right]
+\end{aligned}
+\tag{3.6.2.3.31}
+$$
+
+Where:
+
+- EXPAN0_j: Expansion factor of tree j at the start of the 5 years (trees)
+- EXPAN_j: Current expansion factor of tree j (trees)
+- PMK_j: Logit of the mortality of tree j from the mortality equation of the model type
+- POW_j: Power of the mortality of tree j from the mortality equation of the model type
+
+Equation {3.6.2.3.32} is the multiplier of the diameter growth of species group g. It is the ratio estimator of equation {3.6.2.3.6} with the weights 1/PDG_j instead of 1/DBH_i, calculated for the trees of the group with a radial growth, and with the predicted growth of the previous stand (`organon/diamcal.f:166-181`). The sums are the arguments YXS, XSS and YSS of CALTST, and N is RADIN(g) (`organon/start2.f:1037-1054`). The multiplier is calculated only when the group has at least 2 such trees (`organon/diamcal.f:178`). CALTST tests the multiplier as described for equation {3.6.2.3.7}, with N - 1 degrees of freedom and with the weights 1/PDG_j, and limits it to 0.5 to 2.0. The multiplier is stored in ACALIB(3, g), and it is 1.0 for the groups with fewer than 2 trees with a radial growth.
+
+$$
+\beta_d = \frac{\sum_{j} DG_j}{\sum_{j} PDG_j}
+\tag{3.6.2.3.32}
+$$
+
+Where:
+
+- β_d: Diameter growth calibration multiplier of the species group, ACALIB(3, g)
+- DG_j: Diameter growth of tree j with a radial growth from equation {3.6.2.3.27} (inches)
+- PDG_j: Diameter growth of tree j predicted by the ORGANON diameter growth equation from the attributes at the start of the 5 years (inches)
+
+The multiplier that ORGANON uses in each cycle is attenuated, as shown in equation {3.6.2.3.33}, when the diameter growth calibration flag INDS(3) is 1; otherwise it is 1.0 (`organon/execute2.f:98-100`, `execute2.f:247-252`). The default of INDS(3) is 1 (`oc/grinit.f:358`, `op/grinit.f:356`), and field 6 of the ORGINFO keyword sets it (`vorganon/orin.f:218-223`). Calibration values read from line 4 of the ORGANON .INP file replace the calculated value when they are not 1.0 (`vorganon/org_intree.f:141-148`), and CRATET loads the value that PREPARE calculated into ACALIB only where ACALIB is 1.0 and the value is not 1.0 (`oc/cratet.f:393-401`, `op/cratet.f:380-388`). The attenuated multiplier multiplies the predicted diameter growth of the ORGANON growth equation, together with the fertilizer and thinning adjustments (`organon/diagro.f:82`).
+
+$$
+CALIB_3 = \frac{1 + \beta_d}{2} + 0.5^{\,0.5 \, CYCLG} \, \frac{\beta_d - 1}{2}
+\tag{3.6.2.3.33}
+$$
+
+Where:
+
+- CALIB_3: Diameter growth calibration multiplier that ORGANON uses in the cycle
+- β_d: Diameter growth calibration multiplier of the species group, ACALIB(3, g)
+- CYCLG: Number of cycles grown in ORGANON, which is the FVS cycle number minus 1
+
 ##### Missing crown ratios and subroutine CROWN
 
 **Missing crown ratios.** Subroutine INTREE converts the crown ratio of each input record. A value from 1 to 9 is a crown class code and is converted to a percent, ICR = 10 x code - 5 (the classes become 5, 15, and so on to 85). A value from 10 to 99 is kept as a percent, and a value above 99 is set to 99. A value of 0 or a negative value is not changed, and the crown ratio is considered missing. Dead tree records are converted in the same way before they are moved to the bottom of the tree arrays.
