@@ -457,7 +457,7 @@ Stand relative density (section 4.9): in `vdbsqlite/dbssumry.f:301,528` RDSDI di
 ORGANON height calibration (OC and OP, section 3.6.2.3):
 - The comments in `oc/cratet.f:165-167` and `op/cratet.f:154-156` say that only valid ORGANON trees are passed to PREPARE, but the loop that fills the ORGANON arrays (`oc/cratet.f:219-239`, `op/cratet.f:208-228`) loads all IREC1 records, with a surrogate FIA species from ORGSPC for the invalid species, and PREPARE is called with IREC1 records. Whether EDIT or HDCALIB excludes the invalid-species records from the height calibration was not traced.
 - `common/ORGANON.F77:54` describes ACALIB as "DIAM/HEIGHT/CROWN RECESSION" values; the code uses ACALIB(1,*) for height, ACALIB(2,*) for the crown calibration and ACALIB(3,*) for diameter growth (`organon/execute2.f:232-234`, `oc/grinit.f:356-358`).
-- The exact tree selection of EDIT (TERROR) and model type 4 (RAP) are not documented; the OC and OP variants use model types 1 to 3 only.
+- Model type 4 (RAP) is not documented; the OC and OP variants use model types 1 to 3 only. The checks of EDIT (SERROR, TERROR, warnings) and DGCALIB are documented in the Rmd (sections "ORGANON PREPARE: EDIT checks" and "ORGANON diameter growth calibration"); the model type 4 checks and branches of EDIT are not.
 - The ORGANON predicted height equations (PTRHT) are documented in section 3.6.2.3 (equations {3.6.2.3.10} to {3.6.2.3.16}), but the values of the coefficient arrays HDPAR and HD40PAR are cited by name and line only.
 - Model type 1 has two HDPAR arrays: A_HD_SWO (`organon/start2.f:259`) is used in PREPARE and in the diameter growth calibration, and HD_SWO (`organon/htgrowth.f:773`) is used in minor-species height growth (`organon/htgrowth.f:223-224`) and in INGRO_FILL (`organon/execute2.f:1202`). Their coefficients differ (for example the first coefficient of group 1, DF, is 7.153156143 in A_HD_SWO and 7.133682298 in HD_SWO, `htgrowth.f:774`), so the same tree gets different heights from the two routines. Whether this is intended was not determined.
 - HD40_NWO and HD40_SMC (`organon/start2.f:955-958`, `980-983`) have identical coefficients, and the model type 2 and 3 selection rules in HDCALIB and PRDHT are the same.
@@ -472,7 +472,7 @@ ORGANON crown ratio dubbing (OC and OP, section 3.6.2.3, equations {3.6.2.3.17} 
 - All records, including those of non-valid species with a surrogate FIA code, enter CRCALIB and PRDCR, but only valid ORGANON trees are reloaded; the effect of the surrogate records on the calibration multiplier was not traced (same note as for heights).
 - The values of the coefficient arrays HCBPAR and MCWPAR are cited by name and line only. The CCFL for trees above 50 inches uses a table by inch (`organon/diamcal.f:540-558`); it is described in words only. Model type 4 (RAP) is not documented.
 
-ORGANON tripling (OC and OP, section 4.3.1, equations {4.3.1.8} and {4.3.1.9}):
+ORGANON tripling (OC and OP, section 4.3.1, equations {4.3.1.4} and {4.3.1.5}):
 - INDS(5) is set to 0 in `oc/grinit.f:360` and `op/grinit.f:358` and nothing else in the `.f` and `.F77` files outside `archive/` and `working/` assigns it (grep), so GROW, DGTRIP, HGTRIP and XTRIP never triple in OC and OP. The code is described as inactive.
 - A record of a major group that DGTRIP triples is a candidate for HGTRIP in the same cycle (`organon/grow.f:110,115-153`), so up to nine records could result from one. This was read from the code, not tested.
 - The ORGANON split is one third of the trees per acre for each record; `oc/dgdriv.f:60-80` and `op/dgdriv.f` describe the FVS 60, 25 and 15 percent split. How FVS would read back a changed NTREES from EXECUTE if INDS(5) were 1 was not traced.
@@ -502,3 +502,195 @@ Volume timing (initial pass, UPDATE, CUTS; text in "Volume at the start of the p
 - The trial totals CMCUT, SCCUT and BFCUT use PREM x (1 - PRLOST) (`vbase/cuts.f:1394-1397`) and the cut list arrays WK5, WK7 and WK6 use PREM2 = PREM - DSNG - SSNG (`cuts.f:1686-1691`). They agree when PRLOST is the same in all requests that cut a record; this equivalence was not verified.
 - The thinning requests that use a volume target, and the path of stop and restart that skips the initial block of `base/fvs.f`, were not traced for volume.
 - BC and ON compile `vbase/cuts.f` (`bin/FVSbc_sourceList.txt:96`, `bin/FVSon_sourceList.txt:107`); `canada/on/cuts.f` is in the repository but not in the ON source list. BC and ON compile `metric/vbase/prtrls.f` (`bin/FVSbc_sourceList.txt:93`, `bin/FVSon_sourceList.txt:103`), whose volume columns were not compared with `vbase/prtrls.f`.
+
+## Stop point 8 option
+
+Not implemented. Cycle 0 only. Goal: externally imputed heights, crown ratios and volumes overwrite the FVS values, are used in the stand-level calculations, and are written to the output database.
+
+### Summary
+
+- Stop point 7 (`base/fvs.f:185`) is before CRATET (`fvs.f:197`). The covariates needed to impute height and crown ratio (BAL, PCT, PCCF, PTPA, BAAA by point, SDIAC) come from DENSE inside CRATET and do not exist at stop 7. Stop 7 can only identify records with `ht` or `cratio` equal to 0.
+- OC (`oc/cratet.f`): PREPARE 269, first DENSE 499, height-diameter adjustment and height dubbing 578-755, `CALL CROWN` 856, DGDRIV calibration 875, REGENT 912, DENSE 937, SDICHK 948. For valid ORGANON trees PREPARE dubs height and crown ratio before the first DENSE, using ORGANON's own covariates.
+- After CRATET (`fvs.f`): ESFLTR 201, CWIDTH 207 (uses HT and ICR), VOLS 211 (overwrites CFV, MCFV, SCFV, BFV), totals 215-259, DISPLY 321 (loads the summary row from the totals), PRTRLS(1) 328 (database tree list through DBSTRLS), FVSSTD(1) 337. Any stop before line 215 reaches the output database.
+- Option 1, one stop after VOLS (before `fvs.f:215`): sets height, crown ratio and volume. Values computed earlier from FVS's heights and crown ratios stay stale: CRATET calibration (DG uses ICR and HT/AVH, `oc/dgf.f:331-335`), AVH and CCF from DENSE, CWIDTH crown widths (printed by PRTRLS, `vbase/prtrls.f:350,460`), ABIRTH from FINDAG (`oc/cratet.f:904`), ESFLTR best-tree flags (`estb/esfltr.f:117`), and the counts of missing heights and crown ratios.
+- Option 2, one stop before CWIDTH: cannot set volumes, because VOLS (`fvs.f:211`) overwrites them. Not viable alone.
+- Option 3, a stop inside CRATET plus a stop after VOLS: the only placement where the calibration, DENSE, SDICHK, CWIDTH and VOLS use the external values. It needs edits to `cratet.f` in 24 variants.
+- AVH (top height) and RELDEN (stand CCF) cannot be set through the API. `fvsTreeAttr` handles tree arrays; `fvsSpeciesAttr "spccf"` sets RELDSP but RELDEN is assigned only in DENSE (`dense.f:223-247, 285-297`); `fvsEvmonAttr "bccf"` and `"btopht"` write TSTV1 copies that EVTSTV reloads. DENSE recalculates AVH and RELDEN at each call (CRATET, `grincr.f:311`, `gradd.f:192,244`). To make them reflect external values, set the tree attributes before DENSE runs (option 3).
+- Risk of option 3: heights set before the height-diameter adjustment (`oc/cratet.f:578-`) are treated as measured heights and enter that calibration. There is no field that marks a height as imputed.
+- Stop 8 in option 3 is inside CRATET, which returns up the call stack. Locals of CRATET are lost unless saved. Restart from a stop-with-store file in a new process would not restore them; continuing in the same process would.
+
+### Suggested code modifications
+
+#### 1. `base/cmdline.f`: allow stop codes 8 and 9 (line 64)
+
+```fortran
+      keywordfile = " "
+-     maxStoppts = 7
++     maxStoppts = 9
+      stopptfile = " "
+      fvsRtnCode = 0
+```
+
+`fvsStopPoint` (`cmdline.f:400`) compares `LOCODE` with the requested code and has no other range check, so no other edit is needed there. `--stoppoint=` clamps to `maxStoppts` (`cmdline.f:125-130`).
+
+#### 2. `common/GLBLCNTL.F77`: document the codes (comment block, after the code 7 entry)
+
+```fortran
+C                        8 = Stop inside CRATET at cycle 0, after the first
+C                            call to DENSE and before heights and crown
+C                            ratios are dubbed.
+C                        9 = Stop at cycle 0 after VOLS and before the
+C                            volume totals are built.
+```
+
+#### 3. Option 1 only (one stop after VOLS): `base/fvs.f`
+
+Restart dispatch (lines 85-90):
+
+```fortran
+      if (IRSTRTCD.lt.0) return
+      if (IRSTRTCD.eq.7) goto 19
++     if (IRSTRTCD.eq.9) goto 22
+      if (IRSTRTCD.ge.1) goto 41
+```
+
+After VOLS (line 211):
+
+```fortran
+C     COMPUTE INITIAL VOLUME STATISTICS
+C
+      CALL VOLS
++C
++C     PROCESS STOPPOINT 9: EXTERNAL HEIGHT, CROWN RATIO AND VOLUMES
++C
++      CALL fvsStopPoint (9,ISTOPRES)
++      IF (ISTOPRES.NE.0) RETURN
++      CALL fvsGetRtnCode(IRTNCD)
++      IF (IRTNCD.NE.0) RETURN
++C     BRANCH HERE IF RESTARTING FROM STOPCODE 9
++   22 CONTINUE
+C
+C     COMPUTE INITIAL PERCENTILE POINTS IN THE DISTRIBUTION OF
+```
+
+(Use code 8 instead of 9 if this is the only new stop.)
+
+#### 4. Option 3, stop 8 inside CRATET
+
+`base/fvs.f`, restart dispatch and the CRATET call (lines 85-90 and 196-198):
+
+```fortran
+      if (IRSTRTCD.eq.7) goto 19
++     if (IRSTRTCD.eq.8) goto 19
+      if (IRSTRTCD.ge.1) goto 41
+...
+      CALL SDICLS(0,0.,999.,1,SDIAC,SDIAC2,STAGEA,STAGEB,0)
+      CALL CRATET
++     CALL fvsGetRtnCode(IRTNCD)
++     IF (IRTNCD.NE.0) RETURN
++     CALL getAmStopping (ISTOPDONE)
++     IF (ISTOPDONE.NE.0) RETURN
+C
+C     SET CALIBRATION AND FLAG BEST TREE RECORDS FOR ESTAB. MODEL.
+```
+
+`oc/cratet.f` (the same pattern is needed in each `cratet.f`; the insertion point differs by variant). Declarations, top of routine, and the stop:
+
+```fortran
+      SUBROUTINE CRATET
+      IMPLICIT NONE
+...
++     LOGICAL LRESUME
++     INTEGER ISTOPRES
++     SAVE
++     DATA LRESUME/.FALSE./
+...
+      CALL DBCHK (DEBUG,'CRATET',6,ICYC)
++C----------
++C  RESUMING AFTER STOP POINT 8: SKIP THE PART ALREADY DONE
++C----------
++     IF (LRESUME) GO TO 61
+```
+
+At label 60 (`oc/cratet.f:575`):
+
+```fortran
+   60 CONTINUE
+      DO 65 I=1,MAXSP
+      KNT(I)=0
+   65 CONTINUE
++C----------
++C  STOP POINT 8 (CYCLE 0 ONLY): TREE LIST AND DENSE STATISTICS ARE
++C  AVAILABLE; HEIGHTS AND CROWN RATIOS ARE NOT YET DUBBED.
++C----------
++     IF (LSTART) THEN
++       CALL fvsStopPoint (8,ISTOPRES)
++       IF (ISTOPRES.NE.0) THEN
++         LRESUME = .TRUE.
++         RETURN
++       ENDIF
++     ENDIF
++  61 CONTINUE
++     LRESUME = .FALSE.
+C----------
+C  ENTER LOOP TO ADJUST HEIGHT-DBH MODEL FOR LOCAL CONDITIONS.  IF
+```
+
+The `GO TO 60` earlier in the routine (when there are no dead records) lands on label 60, so the stop is reached on both paths. For OC and OP, PREPARE (`oc/cratet.f:269`, `op/cratet.f`) runs before this point, so heights and crown ratios of valid ORGANON trees are already dubbed there; for those trees the stop would have to be before the PREPARE call, where the DENSE statistics do not yet exist.
+
+`fvsTreeAttr` uses `IREC1` as the expected record count while LSTART is true (`apisubs.f`, `ntest = IREC1`).
+
+#### 5. Option 3, stop 9 after VOLS: `base/fvs.f`
+
+Same insertion as in section 3 (code 9, label 22, dispatch line `if (IRSTRTCD.eq.9) goto 22`). External volumes are then set after VOLS and before the per-acre conversion and percentile block, so OCVCUR and the other totals, DISPLY (`vbase/disply.f:298-302`), PRTRLS and the database use them.
+
+#### 6. Not covered by the modifications above
+
+- Rerunning DENSE or CWIDTH after an overwrite (option 1): add `CALL DENSE` and `CALL CWIDTH` after the new stop. CRATET's calibration cannot be rerun.
+- Biomass and carbon: no `fvsTreeAttr` name exists for ABVGRD_BIO and the related arrays.
+- Rmd: the stop-point table and the API section need rows for codes 8 and 9.
+
+## ORGANON PREPARE: EDIT checks
+
+Verified in `organon/prepare.f`, `oc/cratet.f` and `op/cratet.f`; documented in the Rmd, equations 3.6.2.3.25 and 3.6.2.3.26.
+
+- PREPARE calls EDIT first (`prepare.f:67`). When EDIT sets ERROR, PREPARE returns with IERROR = 1 before any calibration or dubbing (`prepare.f:71-74`): HDCALIB, PRDHT, CRCALIB, PRDCR and DGCALIB are all skipped for the stand. The stand then goes to the FVS dubbing and calibration in CRATET with the heights and crown ratios as input (the arrays CRATET reloads are unchanged; not traced to the end, about 85 percent).
+- CRATET writes the error and warning codes only when DEBUG is on (`oc/cratet.f:276`; `op/cratet.f` has the same logic). Without DEBUG an aborted PREPARE is silent.
+- Stand errors, array SERROR (`prepare.f:199-245`). EDIT returns at the first of codes 1 to 13 that is set (`prepare.f:233-238`); code 5 is set later, at `prepare.f:339-342`:
+
+| Code | Condition |
+|---|---|
+| 1 | NTREES below 1 or above 2000 |
+| 2 | model type outside 1 to 4 |
+| 3 | NPTS of 0 or less |
+| 4 | both site indices 0 or less |
+| 5 | no basal area in the major species groups (B6SBA of 0 or less) |
+| 6 | even-aged and BHAGE of 0 or less |
+| 7 | not even-aged and BHAGE above 0 |
+| 8 | even-aged and STAGE - BHAGE of 1 or less |
+| 9 | any of the three maximum SDI values above 1000 |
+| 10, 11, 12, 13 | model type 4 only |
+
+- CRATET sets BHAGE = STAGE - 6 for an even-aged stand (`oc/cratet.f:259-260`), so STAGE of 6 or less gives code 6. Its report treats codes 6, 7, 8, 9 and 11 as "ERROR IGNORED" (`oc/cratet.f:289-311`), but only in the DEBUG report and after EDIT has already returned, so PREPARE still does not run for those codes.
+- Tree errors, array TERROR (`prepare.f:250-271`); any one of them aborts PREPARE for the whole stand (`prepare.f:273-280`):
+
+| Code | Condition |
+|---|---|
+| 1 | species code not in SCODE1 (type 1), SCODE2 (types 2, 3) or SCODE3 (type 4), from CKSP_EDIT |
+| 2 | DBH of 0.09 or less |
+| 3 | height above 0 and 4.5 or less (a height of 0 or less only sets MISSHT) |
+| 4 | crown ratio above 1.0 (a crown ratio of 0 or less only sets MISSCR) |
+| 5 | EXPAN below 0 |
+
+- CRATET sets DBH to at least 0.1 and a height above 0 to at least 4.6 before the call (`oc/cratet.f:231-233`), and loads the FIA surrogate code for species that are not valid ORGANON species, so codes 1 to 3 of TERROR cannot occur from those inputs. A crown ratio above 100 percent in ICR would set code 4.
+- Warnings, array SWARNING, do not stop PREPARE (`prepare.f:372-459`): (1) SI_1 outside 40 to 150 (type 1) or 90 to 142 (types 2, 3); (2) SI_2 outside 50 to 140 (type 1) or 90 to 142 (types 2, 3); (3) the tallest tree of a species is above the maximum height for the site index; (4) even-aged with BHAGE below 10 (types 1 to 3); (5) basal area of the major groups plus hardwoods below 20 percent (type 1) or 50 percent (types 2, 3) of the stand; (6) fewer than 50 records; (7) 50 percent or more of the major-group trees are older than the growth-effective age limit (CKAGE_EDIT); (8) BHAGE above 500 (type 1) or 120 (types 2, 3). TWARNING flags a tree whose height is above 4.5 + B0 DBH/(1 - B1 DBH), with B1 = -0.04484724 and B0 by species (`prepare.f:461-482`).
+- EDIT also counts the records with a measured diameter growth (RADGRO above 0) per species group, which sets RAD and turns on DGCALIB (`prepare.f:484-487`).
+- Not replicated in the R script written for these routines: the EDIT checks, the warnings, and the DGCALIB step.
+
+## ORGANON DGCALIB: open points
+
+- CRATET sets RADGRO = DG / 2 from the DG field as read (`oc/cratet.f:237`, `op/cratet.f:226`), before it converts the field to a diameter increment when IDG is 1 or 3 (`oc/cratet.f:482-493`; the field holds a diameter for these codes, `base/intree.f:536`). For IDG 1 and 3 PREPARE therefore receives half of a diameter as the radial growth, and RAD is true for any record with a diameter in the field. Reading the code, this is a defect with a probability of about 85 percent; it was not tested by a run.
+- DGCALIB does not scale RADGRO to the length of the measurement period and treats it as the growth of 5 years (`organon/diamcal.f:66`, `135`). Whether the DG field is meant to be a 5-year value in the ORGANON-FVS variants was not found in the source.
+- The ORGANON diameter growth equations DG_SWO, DG_NWO_RUN and DG_SMC (`organon/diagro.f:87`, `241`, `360`) are cited by name and line; their coefficients are not tabulated in the Rmd.
+- The model type 4 (RAP) checks of EDIT (SERROR 10 to 13, SWARNING for type 4, CKAGE_EDIT type 4) are not documented. The keyword processing of OC and OP sets model types 1 to 3 (`vorganon/orin.f:132-149`); an OVER value read from the .INP file can set IMODTY (`vorganon/org_intree.f:136`), and whether a value of 4 is possible there was not checked.
+- When EDIT fails because a stand has more than 2000 live records (SERROR 1), no message is written without DEBUG and FVS uses its own dubbing and calibration for the stand.
