@@ -2571,6 +2571,26 @@ kable(organon_valid_species,
   column_spec(5, width = "16em")
 ```
 
+ORGANON has four model types, identified by the integer IMODTY in FVS and VERSION in the ORGANON subroutines. This document refers to the model types by their abbreviations. The next table gives the integer, name and abbreviation of each.
+
+```{r organon-model-types, echo=FALSE}
+organon_model_types <- tibble::tribble(
+  ~Integer, ~Name, ~Abbreviation, ~Selectable_In,
+  "1", "Southwest Oregon", "SWO", "OC (always)",
+  "2", "Northwest Oregon", "NWO", "OP (default)",
+  "3", "Stand Management Cooperative", "SMC", "OP",
+  "4", "Red Alder Plantations", "RAP", "Not set by the keyword processing of OC or OP"
+)
+
+kable(organon_model_types,
+      col.names = c("Integer (IMODTY, VERSION)", "Name", "Abbreviation", "Selected in"),
+      caption = "ORGANON model types (sources: organon/orgvol.f:325-333, op/sitset.f:58-70, vorganon/orin.f:132-149, oc/grinit.f:250)",
+      booktabs = TRUE) %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
+                full_width = FALSE, font_size = 9) %>%
+  column_spec(3, bold = TRUE)
+```
+
 For each species group, HDCALIB predicts the height of every tree with a measured height with the ORGANON height-diameter equation of the model type, PTRHT, which is calculated as described after this paragraph (species group equations A_HD_SWO, HD_NWO and HD_SMC, or the stand equations HD40_SWO, HD40_NWO and HD40_SMC for the species that makes up 80 percent or more of an even-aged stand) (`organon/start2.f:96-185`). The multiplier of the group is the ratio estimator of equation {3.6.2.3.6}. It is calculated only when the group has at least 2 trees with a measured height; otherwise it is 1.0 (`start2.f:162-167`).
 
 $$
@@ -2917,6 +2937,26 @@ Where:
 - DBH_i: Diameter at breast height of record i (inches)
 - TPA_i: Trees per acre represented by record i, TDATAR(i, 4) divided by NPTS (trees per acre)
 
+**Array of the crown competition factor of the larger trees.** The subroutines that calculate the stand summaries keep CCFL in two arrays, CCFL(500) for the trees of 50 inches or less and CCFLL(51) for the trees above 50 inches, and the same structure holds the basal area of the larger trees, BAL(500) and BALL(51), with the basal area of the record in place of its crown competition factor (`organon/diamcal.f:486-560`, `organon/statsorg.f:5-62`). Each record adds its crown competition factor to the entries of the classes that are smaller than its own class. A record of 50 inches or less has the class INT(10 DBH + 0.5), from 1 to 500, in tenths of an inch, and adds to the entries 1 to the class minus 1 of CCFL. A record above 50 inches adds to all 500 entries of CCFL, and has the class INT(DBH - 49) in inches, from 1 for a diameter above 50 and below 51 inches to 51 for a diameter from 100 to below 101 inches, with 52 for 101 inches and above; it adds to the entries 1 to the class minus 1 of CCFLL (`organon/diamcal.f:540-557`, `organon/statsorg.f:47-65`). The entry of a class is therefore the sum over the records of a strictly larger class, and records of the same class do not count for each other. SSUM leaves out the records with trees per acre of 0 or less, and SSTATS the records with trees per acre below 0.0001 (`organon/diamcal.f:526`, `organon/statsorg.f:27`). The next table lists the entry that is read for the diameter of a tree, by subroutines GET_CCFL_EDIT, GET_CCFL, GET_BAL and GET_BAL_RUN, which have the same form (`organon/start2.f:1021-1035`, `organon/crngrow.f:1334-1348`, `organon/diamcal.f:618-632`, `organon/diagro.f:674-688`).
+
+```{r organon-ccfl-lookup, echo=FALSE}
+organon_ccfl_lookup <- tibble::tribble(
+  ~Diameter, ~Entry_Read, ~Index, ~Holds,
+  "50 inches or less", "CCFL(K)", "K = INT(10 DBH + 0.5), 1 to 500", "Sum over the records of a larger class in tenths of an inch, and over all the records above 50 inches",
+  "Above 50 and up to 100 inches", "CCFLL(K)", "K = INT(DBH - 49), 1 to 51", "Sum over the records above 50 inches of a larger class in inches (101 inches and above is class 52)",
+  "Above 100 inches", "0", "None", "CCFL is 0, whatever the records are"
+)
+
+kable(organon_ccfl_lookup,
+      col.names = c("Diameter of the tree", "Entry that is read", "Index", "Value of the entry"),
+      caption = "Entry of the array of the crown competition factor of the larger trees that is read for a tree (sources: organon/start2.f:1021-1035, organon/crngrow.f:1334-1348)",
+      booktabs = TRUE) %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
+                full_width = FALSE, font_size = 9) %>%
+  column_spec(1, bold = TRUE, width = "10em") %>%
+  column_spec(4, width = "24em")
+```
+
 $$
 SBA = 0.005454154 \sum_i DBH_i^{2} \, TPA_i
 \tag{3.6.2.3.19}
@@ -3030,14 +3070,18 @@ The stand checks are made in the order of the next table. SERROR 1 to 4 and 6 to
 organon_edit_errors <- tibble::tribble(
   ~Code, ~Condition, ~Source,
   "SERROR(1)", "The number of tree records is less than 1 or more than 2000", "prepare.f:199-201",
-  "SERROR(2)", "The model type is less than 1 or more than 4", "prepare.f:202-204",
+  "SERROR(2)", "The model type is less than 1 or more than 4 (the integers 1 to 4 are SWO, NWO, SMC and RAP)", "prepare.f:202-204",
   "SERROR(3)", "The number of points, NPTS, is 0 or less", "prepare.f:205-207",
   "SERROR(4)", "Both site indexes, SI_1 and SI_2, are 0 or less", "prepare.f:208-210",
-  "SERROR(5)", "The basal area of the trees with a species group in the major groups (IB) and an expansion factor above 0 is 0 or less", "prepare.f:322-343",
+  "SERROR(5)", "The basal area of the trees with an expansion factor above 0 and a species group in the major groups of EDIT (the first 5 groups for SWO, the first 3 for NWO and SMC, and group 1 for RAP) is 0 or less", "prepare.f:310-343",
   "SERROR(6)", "The stand is even-aged and BHAGE is 0 or less", "prepare.f:211-213",
   "SERROR(7)", "The stand is not even-aged and BHAGE is above 0", "prepare.f:214-216",
   "SERROR(8)", "The stand is even-aged and STAGE - BHAGE is 1 or less", "prepare.f:217-219",
   "SERROR(9)", "One of the three maximum stand density indexes, RVARS(3) to RVARS(5), is above 1000", "prepare.f:63-65,220-223",
+  "SERROR(10)", "The model is RAP and SI_1 is 0 or less", "prepare.f:224-226",
+  "SERROR(11)", "The model is RAP and the planting density PDEN is 0 or less", "prepare.f:227-229",
+  "SERROR(12)", "The model is RAP and the stand is not even-aged", "prepare.f:230-232",
+  "SERROR(13)", "The model is RAP and the basal area of group 1 (red alder) is below 90 percent of the stand basal area, PRA = B6SBA / SBA (PRA is 0 when SBA is 0)", "prepare.f:344-355",
   "TERROR(i, 1)", "The species of tree i is not one of the valid species codes of the model type (subroutine CKSP_EDIT)", "prepare.f:254,539-584",
   "TERROR(i, 2)", "The diameter of tree i is 0.09 inch or less", "prepare.f:255-257",
   "TERROR(i, 3)", "The height of tree i is above 0 and 4.5 feet or less", "prepare.f:258-262",
@@ -3047,7 +3091,7 @@ organon_edit_errors <- tibble::tribble(
 
 kable(organon_edit_errors,
       col.names = c("Error", "Condition", "Source"),
-      caption = "Errors of ORGANON subroutine EDIT that stop PREPARE for model types 1 to 3 (source: organon/prepare.f)",
+      caption = "Errors of ORGANON subroutine EDIT that stop PREPARE (source: organon/prepare.f)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
                 full_width = FALSE, font_size = 9) %>%
@@ -3055,17 +3099,18 @@ kable(organon_edit_errors,
   column_spec(2, width = "30em")
 ```
 
-EDIT also has the checks SERROR(10) to SERROR(13) for model type 4 (`organon/prepare.f:224-232`, `344-355`). The keyword processing of the OC and OP variants sets the model type to 1, or to 2 or 3 (`vorganon/orin.f:132-149`), so these checks and the other model type 4 branches of EDIT are not described here.
+EDIT also has the checks of RAP, the model type of the red alder plantation version of ORGANON. The keyword processing of the OC and OP variants sets the model type to SWO, or to NWO or SMC (`vorganon/orin.f:132-149`), so RAP is not used in these variants unless the ORGANON .INP file can set it, which was not checked (`vorganon/org_intree.f:136`). For RAP, EDIT uses 7 species groups (NSPN) with the species codes 351, 202, 263, 242, 312, 492 and 920 (array SCODE3, `organon/prepare.f:246-248`, `508-509`). Only group 1, red alder, is a major group in the tests of EDIT (IIB = 1), while the count of old trees of SWARNING(7) uses the first 3 groups (IB = 3) (`organon/prepare.f:310-311`, `451`). The planting density PDEN, which RAP needs for SERROR(11) and for the growth effective age, is RVARS(9) (`organon/prepare.f:66`).
 
-When no error is found, EDIT assigns the species group of every tree (subroutine SPGROUP_EDIT, `organon/prepare.f:309`, `492-537`) and completes a missing site index of model type 1 and of model types 2 and 3 as shown in the next table, with the conversion of Nigh (1995) for model types 2 and 3 (`organon/prepare.f:356-368`).
+When no error is found, EDIT assigns the species group of every tree (subroutine SPGROUP_EDIT, `organon/prepare.f:309`, `492-537`) and completes a missing site index as shown in the next table, with the conversion of Nigh (1995) for NWO and SMC (`organon/prepare.f:356-373`).
 
 ```{r organon-edit-site-index, echo=FALSE}
 organon_edit_si <- tibble::tribble(
   ~Model_Type, ~Condition, ~Equation,
-  "1", "SI_1 is 0 or less and SI_2 is above 0", "SI_1 = 1.062934 SI_2",
-  "1", "Otherwise, when SI_2 is 0 or less", "SI_2 = 0.940792 SI_1",
-  "2 and 3", "SI_1 is 0 or less and SI_2 is above 0", "SI_1 = 0.480 + 1.110 SI_2",
-  "2 and 3", "Otherwise, when SI_2 is 0 or less", "SI_2 = -0.432 + 0.899 SI_1"
+  "SWO", "SI_1 is 0 or less and SI_2 is above 0", "SI_1 = 1.062934 SI_2",
+  "SWO", "Otherwise, when SI_2 is 0 or less", "SI_2 = 0.940792 SI_1",
+  "NWO and SMC", "SI_1 is 0 or less and SI_2 is above 0", "SI_1 = 0.480 + 1.110 SI_2",
+  "NWO and SMC", "Otherwise, when SI_2 is 0 or less", "SI_2 = -0.432 + 0.899 SI_1",
+  "RAP", "SI_2 is 0 or less", "SI_2 = 4.776377 SI_1^0.763530587"
 )
 
 kable(organon_edit_si,
@@ -3080,7 +3125,7 @@ kable(organon_edit_si,
 The basal area that EDIT uses for the check of the major species, SERROR(5), and for the species mix warning is calculated with equation {3.6.2.3.25}, for the trees with an expansion factor above 0 (`organon/prepare.f:322-338`). SBA, the basal area of all the trees, is calculated in the same way and is used in warning 5.
 
 $$
-B6SBA = \frac{0.005454154}{NPTS} \sum_{i:\, g_i \le IB} DBH_i^{2} \, EXPAN_i
+B6SBA = \frac{0.005454154}{NPTS} \sum_{i:\, g_i \le IIB} DBH_i^{2} \, EXPAN_i
 \tag{3.6.2.3.25}
 $$
 
@@ -3089,7 +3134,7 @@ Where:
 - B6SBA: Basal area per acre of the trees of the major species groups (square feet per acre)
 - NPTS: Number of points (points)
 - g_i: Species group of tree i
-- IB: Number of major species groups, 5 for model type 1 and 3 for model types 2 and 3
+- IIB: Number of major species groups that EDIT uses: 5 for SWO, 3 for NWO and SMC, and 1 for RAP
 - DBH_i: Diameter at breast height of tree i (inches)
 - EXPAN_i: Expansion factor of tree i, PROB x PI in CRATET (trees)
 
@@ -3098,14 +3143,14 @@ The warnings of EDIT do not stop PREPARE. EDIT sets them in the arrays SWARNING 
 ```{r organon-edit-warnings, echo=FALSE}
 organon_edit_warnings <- tibble::tribble(
   ~Warning, ~Condition, ~Source,
-  "SWARNING(1)", "SI_1 is above 0 and below 40 or above 150 (model type 1); above 0 and below 90 or above 142 (model types 2 and 3)", "prepare.f:378-391",
-  "SWARNING(2)", "SI_2 is above 0 and below 50 or above 140 (model type 1); above 0 and below 90 or above 142 (model types 2 and 3)", "prepare.f:378-391",
-  "SWARNING(3)", "The tallest tree of a major species is taller than the maximum height of the stand: PP, IC and DF groups with the site index equations of the next paragraph (model type 1); DF, GF and WH (model types 2 and 3)", "prepare.f:400-432",
-  "SWARNING(4)", "The stand is even-aged and BHAGE is below 10 (model types 1 to 3)", "prepare.f:439-441",
-  "SWARNING(5)", "The basal area of the major groups plus the basal area of the species 361, 431 and 818 (model type 1 only) is below 20 percent (model type 1) or 50 percent (model types 2 and 3) of the stand basal area", "prepare.f:442-447",
+  "SWARNING(1)", "SI_1 is above 0 and below 40 or above 150 (SWO); above 0 and below 90 or above 142 (NWO and SMC); below 20 or above 90 (RAP, without the test of above 0)", "prepare.f:378-395",
+  "SWARNING(2)", "SI_2 is above 0 and below 50 or above 140 (SWO); above 0 and below 90 or above 142 (NWO and SMC); above 0 and below 70 or above 160 (RAP)", "prepare.f:378-398",
+  "SWARNING(3)", "The tallest tree of a major species is taller than the maximum height of the stand: PP, IC and DF groups with the site index equations of the next paragraph (SWO); DF, GF and WH (NWO and SMC); red alder (RAP)", "prepare.f:400-437",
+  "SWARNING(4)", "The stand is even-aged and BHAGE is below 10 (SWO, NWO and SMC)", "prepare.f:439-441",
+  "SWARNING(5)", "The basal area of the major groups plus the basal area of the species 361, 431 and 818 (SWO only) is below 20 percent (SWO), 50 percent (NWO and SMC) or 80 percent (RAP) of the stand basal area. SERROR(13) requires 90 percent for RAP, so the warning cannot occur for RAP", "prepare.f:442-447",
   "SWARNING(6)", "The number of tree records is below 50", "prepare.f:448-450",
-  "SWARNING(7)", "The number of records of the major groups with a height above 4.5 feet and a growth effective age above 500 (model type 1) or 120 (model types 2 and 3), calculated with the height growth equations of subroutine CKAGE_EDIT, is 50 percent or more of the number of records of the major groups with an expansion factor above 0", "prepare.f:451-453,587-664",
-  "SWARNING(8)", "The stand is even-aged and BHAGE is above 500 (model type 1) or above 120 (model types 2 and 3)", "prepare.f:454-460"
+  "SWARNING(7)", "The number of records of the major groups with a height above 4.5 feet and a growth effective age above 500 (SWO), 120 (NWO and SMC) or 30 (RAP), calculated with the height growth equations of subroutine CKAGE_EDIT, is 50 percent or more of the number of records of the major groups with an expansion factor above 0", "prepare.f:451-453,587-664",
+  "SWARNING(8)", "The stand is even-aged and BHAGE is above 500 (SWO) or above 120 (NWO and SMC), or STAGE is above 30 (RAP)", "prepare.f:454-460"
 )
 
 kable(organon_edit_warnings,
@@ -3118,7 +3163,9 @@ kable(organon_edit_warnings,
   column_spec(2, width = "30em")
 ```
 
-The maximum height of SWARNING(3) is calculated from the site index for the tallest tree of each species of the stand (`organon/prepare.f:400-432`). For model type 1, the ponderosa pine (species 122) uses MAXHT = (SI_2 - 4.5) / [1 - exp(-0.164985 (SI_2 - 4.5)^0.288169)] + 4.5. Incense-cedar (species 81) uses ICSI = 0.66 SI_1 - 4.5 and MAXHT = ICSI / [1 - exp(-0.174929 ICSI^0.281176)] + 4.5. Douglas-fir and the other species that have the same code group (202, 15, 17 and 117) use MAXHT = (SI_1 - 4.5) / [1 - exp(-0.174929 (SI_1 - 4.5)^0.281176)] + 4.5. For model types 2 and 3, Douglas-fir (202) and grand fir (17) use Z50 = 2500 / (SI_1 - 4.5) and MAXHT = 4.5 + 1 / (-0.000733819 + 0.000197693 Z50), and western hemlock (263) uses Z50 = 2500 / (SI_2 - 4.5) and MAXHT = 4.5 + 1 / (0.00192 + 0.00007 Z50).
+The maximum height of SWARNING(3) is calculated from the site index for the tallest tree of each species of the stand (`organon/prepare.f:400-432`). For SWO, the ponderosa pine (species 122) uses MAXHT = (SI_2 - 4.5) / [1 - exp(-0.164985 (SI_2 - 4.5)^0.288169)] + 4.5. Incense-cedar (species 81) uses ICSI = 0.66 SI_1 - 4.5 and MAXHT = ICSI / [1 - exp(-0.174929 ICSI^0.281176)] + 4.5. Douglas-fir and the other species that have the same code group (202, 15, 17 and 117) use MAXHT = (SI_1 - 4.5) / [1 - exp(-0.174929 (SI_1 - 4.5)^0.281176)] + 4.5. For NWO and SMC, Douglas-fir (202) and grand fir (17) use Z50 = 2500 / (SI_1 - 4.5) and MAXHT = 4.5 + 1 / (-0.000733819 + 0.000197693 Z50), and western hemlock (263) uses Z50 = 2500 / (SI_2 - 4.5) and MAXHT = 4.5 + 1 / (0.00192 + 0.00007 Z50). For RAP, red alder (species 351) uses MAXHT = SI_1 exp[B_1 (150^B_2 - 20^B_2)], with B_1 = -4.481266 and B_2 = -0.658884, which is subroutine WHHLB_H40_EDIT called with the arguments SI_1, 20 and 150 (`organon/prepare.f:433-437`, `organon/start2.f:709-720`).
+
+For RAP, CKAGE_EDIT calculates the growth effective age of the records of group 1 from the site index uncorrected for the planting density, SI_UC = SI_1 [1 - 0.36979789 exp(-0.00042264 PDEN^1.5)], and GEA = X^(1/B_2) with X = max[0.03, ln(HT / SI_UC) / B_1 + 20^B_2], B_1 = -4.481266 and B_2 = -0.658884 (`organon/prepare.f:647-657`, `774-787`, `organon/start2.f:695-707`). It sets GEAGE only for group 1 but tests the records of groups 1 to 3 (IB = 3) against 30, so for a record of group 2 or 3 the test uses the value that GEAGE already holds (`organon/prepare.f:659-661`).
 
 The tree warning TWARNING(i) is set to 1 when the height of tree i is above 4.5 feet and above the height of equation {3.6.2.3.26}, which does not depend on the site (`organon/prepare.f:461-483`).
 
@@ -3257,6 +3304,483 @@ Where:
 - CALIB_3: Diameter growth calibration multiplier that ORGANON uses in the cycle
 - β_d: Diameter growth calibration multiplier of the species group, ACALIB(3, g)
 - CYCLG: Number of cycles grown in ORGANON, which is the FVS cycle number minus 1
+
+##### ORGANON diameter growth equation (OC and OP)
+
+In each cycle, ORGANON subroutine GROW calculates the 5-year diameter growth of every tree record with trees per acre above 0, and sets the growth to 0 for the other records (`organon/grow.f:93-109`). Subroutine DIAMGRO_RUN calculates the growth of tree K as the product of equation {3.6.2.3.36}, from the base equation {3.6.2.3.34} of the model type, and the adjustments of this section (`organon/diagro.f:24-85`). The growth is added to the diameter of the tree at the end of the cycle (`organon/grow.f:161-165`). The base equation is subroutine DG_SWO for SWO, DG_NWO_RUN for NWO and DG_SMC for SMC (`organon/diagro.f:61-70`, `87`, `241`, `360`). DGCALIB calls the same base equations, without the calibration and the adjustments, for the predicted growth PDG (`organon/diamcal.f:185-233`).
+
+The site index SI of the base equation is the site index minus 4.5 feet (`organon/execute2.f:322-323`). It is SI_1 for SWO, and for NWO and SMC it is SI_2 for western hemlock (FIA species code 263) and SI_1 for the other species (`organon/diagro.f:42-50`). In OC, SI_1 is the site index of Douglas-fir and SI_2 that of ponderosa pine; in OP, SI_1 is that of Douglas-fir and SI_2 that of western hemlock (`oc/sitset.f:324-325`, `op/sitset.f:322-323`). The stand basal area SBA and the basal area of the larger trees SBAL are calculated for the start of the cycle by subroutine SSTATS from the trees per acre of the records (`organon/execute2.f:335-336`, `organon/statsorg.f:5-62`; the trees per acre of a record is PROB, `oc/dgdriv.f:277`).
+
+$$
+\begin{aligned}
+\ln DG_0 &= B_0 + B_1 \ln\left(DBH + K_1\right) + B_2 \, DBH^{K_2} + B_3 \ln\frac{CR + 0.2}{1.2} + B_4 \ln SI + B_5 \frac{SBAL^{K_3}}{\ln\left(DBH + K_4\right)} + B_6 \sqrt{SBA} \\
+DG_0 &= e^{\ln DG_0} \, CRADJ \, ADJ \\
+CRADJ &= 1 - \exp\left[-\left(25 \, CR\right)^{2}\right] \quad \text{for } CR \le 0.17, \qquad CRADJ = 1 \quad \text{otherwise}
+\end{aligned}
+\tag{3.6.2.3.34}
+$$
+
+Where:
+
+- DG_0: Predicted 5-year diameter growth of the tree before the calibration and the adjustments for thinning, fertilizer, genetic gain and needle cast (inches)
+- DBH: Diameter at breast height of the tree at the start of the cycle (inches)
+- CR: Crown ratio of the tree at the start of the cycle (fraction)
+- SI: Site index minus 4.5 feet, SI_1 or SI_2 as stated above (feet)
+- SBAL: Basal area per acre of the trees with a larger diameter class than the tree, from equation {3.6.2.3.35} (square feet per acre)
+- SBA: Stand basal area per acre, from equation {3.6.2.3.19} (square feet per acre)
+- ADJ: Multiplier of the species group of the tree, the last column of the coefficient table of this section
+- B_0 to B_6: Coefficients DGPAR(g, 1) to DGPAR(g, 7) of the species group g of the tree
+- K_1 to K_4: Coefficients DGPAR(g, 8) to DGPAR(g, 11) of the species group of the tree
+
+The basal area of the larger trees is read for the diameter of the tree by subroutine GET_BAL_RUN (`organon/diagro.f:674-688`). For a tree of 50 inches or less it is the sum of equation {3.6.2.3.35} over the trees of the larger classes; for a tree above 50 inches it is read from a table by inch with the class INT(DBH - 49), as for the crown competition factor of the larger trees (`organon/statsorg.f:46-58`); for a tree above 100 inches it is 0.
+
+$$
+\begin{aligned}
+SBAL_j &= \sum_{i:\,k_i > k_j} 0.005454154 \, DBH_i^{2} \, TPA_i \\
+k_i &= \mathrm{INT}\left(10 \, DBH_i + 0.5\right)
+\end{aligned}
+\tag{3.6.2.3.35}
+$$
+
+Where:
+
+- SBAL_j: Basal area per acre of the trees that are in a larger diameter class than tree j (square feet per acre)
+- DBH_i: Diameter at breast height of record i (inches)
+- TPA_i: Trees per acre represented by record i (trees per acre)
+
+The growth of the tree is the product of equation {3.6.2.3.36} (`organon/diagro.f:82`, `organon/grow.f:100-102`). The multipliers for genetic gain and Swiss needle cast apply to Douglas-fir (FIA species code 202) only, and they are 1.0 for the other species.
+
+$$
+DG = DG_0 \, CALIB_3 \, FERTADJ \, THINADJ \, M_{GG} \, M_{SNC}
+\tag{3.6.2.3.36}
+$$
+
+Where:
+
+- DG: Diameter growth of the tree in the cycle (inches)
+- DG_0: Predicted growth of the tree from equation {3.6.2.3.34} (inches)
+- CALIB_3: Diameter growth calibration multiplier of the species group of the tree from equation {3.6.2.3.33}
+- FERTADJ: Fertilizer adjustment from equation {3.6.2.3.38}
+- THINADJ: Thinning adjustment from equation {3.6.2.3.37}
+- M_GG: Genetic gain multiplier from equation {3.6.2.3.39}
+- M_SNC: Swiss needle cast multiplier from equation {3.6.2.3.40}
+
+**Thinning adjustment.** Subroutine DG_THIN calculates the adjustment for the effect of a thinning on the diameter growth (`organon/diagro.f:578-622`). The coefficients are PT_1 = 0.723095045, PT_2 = 1.0 and PT_3 = -0.2644085320 for western hemlock (FIA species code 263), and PT_1 = 0.6203827985, PT_2 = 1.0 and PT_3 = -0.2644085320 for all other species (the coefficients for RAP, 0.0, 1.0 and 0.0, are not used in OC and OP). BART_i and YT_i are the basal area removed and the years since the thinning for the last 5 thinnings. When the basal area of the stand is below the basal area at the end of the last cycle (OLDBA > BA), subroutine DGDRIV moves the previous values to the next places of the arrays, and sets BART_1 to the basal area removed, OLDBA - ATBA, the years YT_1 to 5 times (CYCLG - 1), and the basal area before the thinning, BABT, to OLDBA (`oc/dgdriv.f:308-322`, `op/dgdriv.f:302-316`). The arrays are 0 at the start (`oc/grinit.f:433-436`), so THINADJ is 1.0 for a stand that has not been thinned.
+
+$$
+\begin{aligned}
+THINADJ &= 1 + PT_1 \, PREM^{PT_2} \exp\left[PT_3 \left(5 \, CYCLG - YT_1\right)\right] \\
+PREM &= \min\left(0.75, \; \frac{X + BART_1}{X + BABT}\right), \qquad PREM = 0 \text{ when } X + BABT \le 0 \\
+X &= \sum_{i=2}^{5} BART_i \exp\left[\frac{PT_3}{PT_2}\left(YT_1 - YT_i\right)\right]
+\end{aligned}
+\tag{3.6.2.3.37}
+$$
+
+Where:
+
+- THINADJ: Thinning adjustment of the diameter growth
+- PT_1, PT_2, PT_3: Coefficients of the species, as stated above
+- CYCLG: Number of cycles grown in ORGANON, which is the FVS cycle number minus 1
+- YT_i: Years since the thinning i, the thinning of the last cycle being i = 1 (years)
+- BART_i: Basal area removed by the thinning i (square feet per acre)
+- BABT: Basal area per acre before the last thinning, OLDBA (square feet per acre)
+
+**Fertilizer adjustment.** Subroutine DG_FERT calculates the adjustment for the effect of a fertilization on the diameter growth, with the coefficients of equation {3.6.2.3.38}: PF_1 = 1.368661121, PF_2 = 0.741476964, PF_3 = -0.214741684, PF_4 = -0.851736558 and PF_5 = 2.0 for Douglas-fir (FIA species code 202), and PF_1 = 0.0, PF_2 = 1.0, PF_3 = 0.0, PF_4 = 0.0 and PF_5 = 1.0 for the other species (`organon/diagro.f:624-672`). The nitrogen applied PN_i and the years since the fertilization YF_i, YSF in the ORGANON common block, are set to 0.0 in subroutine GRINIT, and no other statement in the OC, OP, VORGANON, base or common directories assigns them (`oc/grinit.f:439-443`, `op/grinit.f:437-441`). FERTADJ is therefore 1.0 in OC and OP.
+
+$$
+\begin{aligned}
+FERTADJ &= 1 + PF_1 \left(\frac{PN_1}{800} + X\right)^{PF_2} \exp\left[PF_3 \left(5 \, CYCLG - YF_1\right) + PF_4 \left(\frac{SI}{100}\right)^{PF_5}\right] \\
+X &= \sum_{i=2}^{5} \frac{PN_i}{800} \exp\left[\frac{PF_3}{PF_2}\left(YF_1 - YF_i\right)\right]
+\end{aligned}
+\tag{3.6.2.3.38}
+$$
+
+Where:
+
+- FERTADJ: Fertilizer adjustment of the diameter growth
+- PF_1 to PF_5: Coefficients of the species, as stated above
+- PN_i: Nitrogen applied in the fertilization i (pounds per acre)
+- YF_i: Years since the fertilization i (years)
+- CYCLG: Number of cycles grown in ORGANON, which is the FVS cycle number minus 1
+- SI: Site index minus 4.5 feet, SI_1 (feet)
+
+**Genetic gain and Swiss needle cast.** Subroutine GROW multiplies the growth of the Douglas-fir trees by the genetic gain multiplier, when the stand age is above 0 and the genetics flag INDS(14) is 1, and by the Swiss needle cast multiplier, when the needle cast flag INDS(15) is 1 and the model type is NWO or SMC (`organon/grow.f:47-57`, `100-102`, `organon/execute2.f:128-134`). The multipliers are calculated by subroutines GG_MODS and SNC_MODS (`organon/growth_mods.f:4-46`, `48-75`). INDS(14) and INDS(15) are set to 0 in subroutine GRINIT (`oc/grinit.f:369-370`, `op/grinit.f:367-368`), and I found no statement in the OC, OP, VORGANON, base or common directories that sets them to 1 or that sets the stand values RVARS(6) to RVARS(8), so the multipliers are 1.0 in OC and OP (a search of the *.f and *.F77 files).
+
+$$
+\begin{aligned}
+M_{GG} &= 1 + A \, \min\left[20, \; \max\left(0, \, GWDG\right)\right] \\
+A &= 0.0101054 \;\; \text{for } AGE \le 5, \qquad A = 0.0031 \;\; \text{for } AGE \ge 10 \\
+A &= 0.0101054 - \left(0.0101054 - 0.0031\right)\frac{AGE - 5}{5} \;\; \text{for } 5 < AGE < 10
+\end{aligned}
+\tag{3.6.2.3.39}
+$$
+
+Where:
+
+- M_GG: Genetic gain multiplier of the diameter growth of Douglas-fir
+- GWDG: Genetic worth of the stand for diameter growth, RVARS(6)
+- AGE: Stand age, STAGE (years)
+
+$$
+M_{SNC} = 1 - \exp\left[-1.02300676 - 0.11705018 \, FR^{3}\right], \qquad 0.85 \le FR \le 4.0
+\tag{3.6.2.3.40}
+$$
+
+Where:
+
+- M_SNC: Swiss needle cast multiplier of the diameter growth of Douglas-fir
+- FR: Number of years of foliage retention of the Douglas-fir, RVARS(8), limited to 0.85 and 4.0 (years)
+
+The coefficients of equation {3.6.2.3.34} and the multipliers ADJ are listed in the table of the section "ORGANON coefficient arrays (OC and OP)". Their sources, as named in the comments of the subroutines, are Hann and Hanus (2002; Forest Research Laboratory Research Contribution 39) for most of the species groups of SWO, NWO and SMC, an internal report of the OSU Department of Forest Management for western redcedar (Internal Report #2) and red alder (Internal Report #1), Gould, Marshall and Harrington (2008, Western Journal of Applied Forestry 23:26-33) for Oregon white oak, Zumrawi and Hann (1993; Forest Research Laboratory Research Contribution 4) for Douglas-fir and grand fir in NWO and for grand fir in SMC, Johnson (2002; Willamette Industries report) for western hemlock in NWO, Hann, Marshall and Hanus (2006; Forest Research Laboratory Research Contribution 49) for Douglas-fir in SMC, and an unpublished equation on file at the OSU Department of Forest Resources for western hemlock in SMC (`organon/diagro.f:95-112`, `249-259`, `368-378`). The thinning and fertilizer adjustments are from Hann et al. (2003; Forest Research Laboratory Research Contribution 40) (`organon/diagro.f:580-581`, `626-627`).
+
+##### ORGANON coefficient arrays (OC and OP)
+
+The coefficient arrays of the ORGANON equations are DATA statements of the ORGANON subroutines. An array is stored in column order, so a table of this section has one row for each species group g (the groups of the table under "ORGANON predicted height (PTRHT)": 18 groups for SWO, and 11 for NWO and SMC) and one column for each coefficient. The coefficient B_k is column k + 1 of the array, and the values are written as they are in the source. The Array column names the subroutine whose DATA statement holds the values; the source lines of each array are in the caption. The tables cover the arrays of the equations of this section; the diameter growth, height growth, mortality and other arrays are not tabulated.
+
+**Species group height-diameter equation, HDPAR.** The array holds the coefficients B_0, B_1 and B_2 of equation {3.6.2.3.10}. SWO has two arrays: A_HD_SWO, used by HDCALIB, PRDHT and DGCALIB, and HD_SWO, used for the height growth of the minor species groups, as described under "ORGANON predicted height (PTRHT)". The arrays HD_NWO and HD_SMC differ in 2 of the 11 groups, and A_HD_SWO and HD_SWO differ in 15 of the 18 groups.
+
+```{r organon-hdpar, echo=FALSE}
+organon_hdpar <- tibble::tribble(
+  ~Array, ~Group, ~Group_Name, ~B_0, ~B_1, ~B_2,
+  "A_HD_SWO", 1, "Douglas-fir", "7.153156143", "-5.36900835", "-0.25832512",
+  "A_HD_SWO", 2, "white/grand fir", "6.638003799", "-5.44399465", "-0.33929196",
+  "A_HD_SWO", 3, "ponderosa pine", "7.181264435", "-5.90709219", "-0.27533719",
+  "A_HD_SWO", 4, "sugar pine", "6.345116767", "-5.30026188", "-0.35264183",
+  "A_HD_SWO", 5, "incense-cedar", "8.776627288", "-7.4383668", "-0.16906224",
+  "A_HD_SWO", 6, "western hemlock", "6.58804", "-5.35325461", "-0.31897786",
+  "A_HD_SWO", 7, "western redcedar", "6.14817441", "-5.40092761", "-0.38922036",
+  "A_HD_SWO", 8, "Pacific yew", "6.402691396", "-4.79802411", "-0.16317997",
+  "A_HD_SWO", 9, "Pacific madrone", "5.42457261", "-3.56317104", "-0.36177689",
+  "A_HD_SWO", 10, "giant chinquapin", "9.21600278", "-7.63409138", "-0.15346440",
+  "A_HD_SWO", 11, "tanoak", "7.398142262", "-5.5099273", "-0.19080702",
+  "A_HD_SWO", 12, "canyon live oak", "7.762149257", "-6.04759773", "-0.16308399",
+  "A_HD_SWO", 13, "bigleaf maple", "5.02002617", "-2.51228202", "-0.42256497",
+  "A_HD_SWO", 14, "Oregon white oak", "4.69753118", "-3.51586969", "-0.57665068",
+  "A_HD_SWO", 15, "California black oak", "4.907340242", "-3.18017969", "-0.46654227",
+  "A_HD_SWO", 16, "red alder", "5.59759126", "-3.19942952", "-0.38783403",
+  "A_HD_SWO", 17, "Pacific dogwood", "5.252315215", "-3.13509983", "-0.26979750",
+  "A_HD_SWO", 18, "willow", "3.862132151", "-1.5294776", "-0.62476287",
+  "HD_SWO", 1, "Douglas-fir", "7.133682298", "-5.433744897", "-0.266398088",
+  "HD_SWO", 2, "white/grand fir", "6.75286569", "-5.52614439", "-0.33012156",
+  "HD_SWO", 3, "ponderosa pine", "6.27233557", "-5.57306985", "-0.40384171",
+  "HD_SWO", 4, "sugar pine", "5.81876360", "-5.31082668", "-0.47349388",
+  "HD_SWO", 5, "incense-cedar", "10.04621768", "-8.72915115", "-0.14040106",
+  "HD_SWO", 6, "western hemlock", "6.58804", "-5.25312496", "-0.31895401",
+  "HD_SWO", 7, "western redcedar", "6.14817441", "-5.40092761", "-0.38922036",
+  "HD_SWO", 8, "Pacific yew", "5.10707208", "-3.28638769", "-0.24016101",
+  "HD_SWO", 9, "Pacific madrone", "6.53558288", "-4.69059053", "-0.24934807",
+  "HD_SWO", 10, "giant chinquapin", "9.2251518", "-7.65310387", "-0.15480725",
+  "HD_SWO", 11, "tanoak", "8.49655416", "-6.68904033", "-0.16105112",
+  "HD_SWO", 12, "canyon live oak", "9.01612971", "-7.34813829", "-0.134025626",
+  "HD_SWO", 13, "bigleaf maple", "5.20018445", "-2.86671078", "-0.42255220",
+  "HD_SWO", 14, "Oregon white oak", "4.69753118", "-3.51586969", "-0.57665068",
+  "HD_SWO", 15, "California black oak", "5.04832439", "-3.32715915", "-0.43456034",
+  "HD_SWO", 16, "red alder", "5.59759126", "-3.19942952", "-0.38783403",
+  "HD_SWO", 17, "Pacific dogwood", "7.49095931", "-5.40872209", "-0.16874962",
+  "HD_SWO", 18, "willow", "3.26840527", "-0.95270859", "-0.98015696",
+  "HD_NWO", 1, "Douglas-fir", "7.04524", "-5.16836", "-0.253869",
+  "HD_NWO", 2, "grand fir", "7.42808", "-5.80832", "-0.240317",
+  "HD_NWO", 3, "western hemlock", "5.93792", "-4.43822", "-0.411373",
+  "HD_NWO", 4, "western redcedar", "6.14817441", "-5.40092761", "-0.38922036",
+  "HD_NWO", 5, "Pacific yew", "9.30172", "-7.50951", "-0.100000",
+  "HD_NWO", 6, "Pacific madrone", "5.84487", "-3.84795", "-0.289213",
+  "HD_NWO", 7, "bigleaf maple", "5.21462", "-2.70252", "-0.354756",
+  "HD_NWO", 8, "Oregon white oak", "4.69753118", "-3.51586969", "-0.57665068",
+  "HD_NWO", 9, "red alder", "5.59759126", "-3.19942952", "-0.38783403",
+  "HD_NWO", 10, "Pacific dogwood", "4.49727", "-2.07667", "-0.388650",
+  "HD_NWO", 11, "willow", "4.88361", "-2.47605", "-0.309050",
+  "HD_SMC", 1, "Douglas-fir", "7.262195456", "-5.899759104", "-0.287207389",
+  "HD_SMC", 2, "grand fir", "7.42808", "-5.80832", "-0.240317",
+  "HD_SMC", 3, "western hemlock", "6.555344622", "-5.137174162", "-0.364550800",
+  "HD_SMC", 4, "western redcedar", "6.14817441", "-5.40092761", "-0.38922036",
+  "HD_SMC", 5, "Pacific yew", "9.30172", "-7.50951", "-0.100000",
+  "HD_SMC", 6, "Pacific madrone", "5.84487", "-3.84795", "-0.289213",
+  "HD_SMC", 7, "bigleaf maple", "5.21462", "-2.70252", "-0.354756",
+  "HD_SMC", 8, "Oregon white oak", "4.69753118", "-3.51586969", "-0.57665068",
+  "HD_SMC", 9, "red alder", "5.59759126", "-3.19942952", "-0.38783403",
+  "HD_SMC", 10, "Pacific dogwood", "4.49727", "-2.07667", "-0.388650",
+  "HD_SMC", 11, "willow", "4.88361", "-2.47605", "-0.309050"
+)
+
+kable(organon_hdpar,
+      col.names = c("Array", "Group", "Group Name", "B 0", "B 1", "B 2"),
+      caption = "Coefficients of the species group height-diameter equation, array HDPAR(g, k) with B_(k-1) = HDPAR(g, k), by subroutine: A_HD_SWO (start2.f:259-276); HD_SWO (htgrowth.f:773-790); HD_NWO (htgrowth.f:818-829); HD_SMC (htgrowth.f:858-869)",
+      align = c("l", "r", "l", "r", "r", "r"),
+      booktabs = TRUE) %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
+                full_width = FALSE, font_size = 8) %>%
+  column_spec(1, bold = TRUE)
+```
+
+**Stand height-diameter equation, HD40PAR.** The array holds the coefficients B_0, B_1 and B_2 of equation {3.6.2.3.11}. A row is an equation e of the subroutine, one for each species whose stand equation is available: Douglas-fir, white/grand fir and ponderosa pine for SWO, and Douglas-fir and western hemlock for NWO and SMC.
+
+```{r organon-hd40par, echo=FALSE}
+organon_hd40par <- tibble::tribble(
+  ~Array, ~Equation, ~Group_Name, ~B_0, ~B_1, ~B_2,
+  "HD40_SWO", 1, "Douglas-fir", "-3.485635287", "-0.255712209", "-0.001555149",
+  "HD40_SWO", 2, "white/grand fir", "-4.376160718", "-0.231693907", "-0.001334070",
+  "HD40_SWO", 3, "ponderosa pine", "-4.047994965", "-0.135864020", "-0.005647510",
+  "HD40_NWO", 1, "Douglas-fir", "-2.857232223", "-0.393885195", "-0.000521583",
+  "HD40_NWO", 2, "western hemlock", "-2.790360488", "-0.235470605", "-0.002374673",
+  "HD40_SMC", 1, "Douglas-fir", "-2.857232223", "-0.393885195", "-0.000521583",
+  "HD40_SMC", 2, "western hemlock", "-2.790360488", "-0.235470605", "-0.002374673"
+)
+
+kable(organon_hd40par,
+      col.names = c("Array", "Equation", "Group Name", "B 0", "B 1", "B 2"),
+      caption = "Coefficients of the stand height-diameter equations, array HD40PAR(e, k) with B_(k-1) = HD40PAR(e, k), by subroutine: HD40_SWO (start2.f:931-934); HD40_NWO (start2.f:955-958); HD40_SMC (start2.f:980-983)",
+      align = c("l", "r", "l", "r", "r", "r"),
+      booktabs = TRUE) %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
+                full_width = FALSE, font_size = 8) %>%
+  column_spec(1, bold = TRUE)
+```
+
+**Height to the crown base, HCBPAR.** The array holds the coefficients B_0 to B_6 of equation {3.6.2.3.21}. A_HCB_SWO is used by CRCALIB and PRDCR; HCB_SWO, HCB_NWO and HCB_SMC are used in the crown recession of the cycles, as described under "ORGANON crown ratio dubbing and calibration". A_HCB_SWO and HCB_SWO differ in 15 of the 18 groups, and HCB_NWO and HCB_SMC differ in 1 of the 11 groups.
+
+```{r organon-hcbpar, echo=FALSE}
+organon_hcbpar <- tibble::tribble(
+  ~Array, ~Group, ~Group_Name, ~B_0, ~B_1, ~B_2, ~B_3, ~B_4, ~B_5, ~B_6,
+  "A_HCB_SWO", 1, "Douglas-fir", "1.990155033", "-0.008180786", "-0.004696095", "-0.392033240", "1.945708371", "0.007854260", "0.295593583",
+  "A_HCB_SWO", 2, "white/grand fir", "4.800089990", "0.0", "-0.003268539", "-0.858744969", "0.0", "0.0", "0.275679490",
+  "A_HCB_SWO", 3, "ponderosa pine", "2.024723585", "-0.001953589", "-0.001837480", "-0.568909853", "4.831886553", "0.001653030", "0.0",
+  "A_HCB_SWO", 4, "sugar pine", "3.582314301", "-0.003256792", "0.0", "-0.765250973", "3.043845568", "0.0", "0.0",
+  "A_HCB_SWO", 5, "incense-cedar", "3.127730861", "-0.004386780", "-0.003557122", "-0.637929879", "0.977816058", "0.005850321", "0.257070387",
+  "A_HCB_SWO", 6, "western hemlock", "0.0", "0.0", "0.0", "0.0", "3.246352823", "0.0", "0.0",
+  "A_HCB_SWO", 7, "western redcedar", "4.49102006", "0.0", "-0.00132412", "-1.01460531", "0.0", "0.01340624", "0.0",
+  "A_HCB_SWO", 8, "Pacific yew", "0.0", "0.0", "0.0", "0.0", "1.225564582", "0.0", "0.0",
+  "A_HCB_SWO", 9, "Pacific madrone", "3.271130882", "0.0", "0.0", "-0.841331291", "1.791699815", "0.0", "0.927163029",
+  "A_HCB_SWO", 10, "giant chinquapin", "0.387912505", "-0.015000868", "-0.004098099", "0.0", "2.104871164", "0.0", "0.352773356",
+  "A_HCB_SWO", 11, "tanoak", "0.4488479442", "-0.009375810", "-0.001822050", "0.0", "0.0", "0.0", "0.233233237",
+  "A_HCB_SWO", 12, "canyon live oak", "1.285465907", "-0.024459278", "-0.003992574", "0.0", "0.0", "0.0", "0.0",
+  "A_HCB_SWO", 13, "bigleaf maple", "1.000364090", "-0.010636441", "-0.005950398", "0.0", "0.0", "0.0", "0.310672769",
+  "A_HCB_SWO", 14, "Oregon white oak", "1.05786632", "0.0", "-0.00183283", "-0.28644547", "0.0", "0.0", "0.0",
+  "A_HCB_SWO", 15, "California black oak", "2.672850866", "0.0", "-0.001400851", "-0.605971926", "0.0", "0.0", "0.430988703",
+  "A_HCB_SWO", 16, "red alder", "0.56713781", "-0.010377976", "-0.002066036", "0.0", "1.39796223", "0.0", "0.0",
+  "A_HCB_SWO", 17, "Pacific dogwood", "0.0", "0.0", "-0.004842962", "-0.567987126", "0.0", "0.0281315332", "0.0",
+  "A_HCB_SWO", 18, "willow", "0.0", "0.0", "-0.004842962", "-0.567987126", "0.0", "0.0281315332", "0.0",
+  "HCB_SWO", 1, "Douglas-fir", "1.797136911", "-0.010188791", "-0.003346230", "-0.412217810", "3.958656001", "0.008526562", "0.448909636",
+  "HCB_SWO", 2, "white/grand fir", "3.451045887", "-0.005985239", "-0.003211194", "-0.671479750", "3.931095518", "0.003115567", "0.516180892",
+  "HCB_SWO", 3, "ponderosa pine", "1.656364063", "-0.002755463", "0.0", "-0.568302547", "6.730693919", "0.001852526", "0.0",
+  "HCB_SWO", 4, "sugar pine", "3.785155749", "-0.009012547", "-0.003318574", "-0.670270058", "2.758645081", "0.0", "0.841525071",
+  "HCB_SWO", 5, "incense-cedar", "2.428285297", "-0.006882851", "-0.002612590", "-0.572782216", "2.113378338", "0.008480754", "0.506226895",
+  "HCB_SWO", 6, "western hemlock", "0.0", "0.0", "0.0", "0.0", "4.801329946", "0.0", "0.0",
+  "HCB_SWO", 7, "western redcedar", "4.49102006", "0.0", "-0.00132412", "-1.01460531", "0.0", "0.01340624", "0.0",
+  "HCB_SWO", 8, "Pacific yew", "0.0", "0.0", "0.0", "0.0", "2.030940382", "0.0", "0.0",
+  "HCB_SWO", 9, "Pacific madrone", "2.955339267", "0.0", "0.0", "-0.798610738", "3.095269471", "0.0", "0.700465646",
+  "HCB_SWO", 10, "giant chinquapin", "0.544237656", "-0.020571754", "-0.004317523", "0.0", "3.132713612", "0.0", "0.483748898",
+  "HCB_SWO", 11, "tanoak", "0.833006499", "-0.012984204", "-0.002704717", "0.0", "0.0", "0.0", "0.2491242765",
+  "HCB_SWO", 12, "canyon live oak", "0.5376600543", "-0.018632397", "0.0", "0.0", "0.0", "0.0", "0.0",
+  "HCB_SWO", 13, "bigleaf maple", "0.9411395642", "-0.00768402", "-0.005476131", "0.0", "0.0", "0.0", "0.0",
+  "HCB_SWO", 14, "Oregon white oak", "1.05786632", "0.0", "-0.00183283", "-0.28644547", "0.0", "0.0", "0.0",
+  "HCB_SWO", 15, "California black oak", "2.60140655", "0.0", "-0.002273616", "-0.554980629", "0.0", "0.0", "0.0",
+  "HCB_SWO", 16, "red alder", "0.56713781", "-0.010377976", "-0.002066036", "0.0", "1.39796223", "0.0", "0.0",
+  "HCB_SWO", 17, "Pacific dogwood", "0.0", "0.0", "-0.005666559", "-0.745540494", "0.0", "0.038476613", "0.0",
+  "HCB_SWO", 18, "willow", "0.0", "0.0", "-0.005666559", "-0.745540494", "0.0", "0.038476613", "0.0",
+  "HCB_NWO", 1, "Douglas-fir", "1.94093", "-0.0065029", "-0.0048737", "-0.261573", "1.08785", "0.0", "0.0",
+  "HCB_NWO", 2, "grand fir", "1.04746", "-0.0066643", "-0.0067129", "0.0", "0.0", "0.0", "0.0",
+  "HCB_NWO", 3, "western hemlock", "1.92682", "-0.00280478", "-0.0011939", "-0.513134", "3.68901", "0.00742219", "0.0",
+  "HCB_NWO", 4, "western redcedar", "4.49102006", "0.0", "-0.00132412", "-1.01460531", "0.0", "0.01340624", "0.0",
+  "HCB_NWO", 5, "Pacific yew", "0.0", "0.0", "0.0", "0.0", "2.030940382", "0.0", "0.0",
+  "HCB_NWO", 6, "Pacific madrone", "2.955339267", "0.0", "0.0", "-0.798610738", "3.095269471", "0.0", "0.700465646",
+  "HCB_NWO", 7, "bigleaf maple", "0.9411395642", "-0.00768402", "-0.005476131", "0.0", "0.0", "0.0", "0.0",
+  "HCB_NWO", 8, "Oregon white oak", "1.05786632", "0.0", "-0.00183283", "-0.28644547", "0.0", "0.0", "0.0",
+  "HCB_NWO", 9, "red alder", "0.56713781", "-0.010377976", "-0.002066036", "0.0", "1.39796223", "0.0", "0.0",
+  "HCB_NWO", 10, "Pacific dogwood", "0.0", "0.0", "-0.005666559", "-0.745540494", "0.0", "0.038476613", "0.0",
+  "HCB_NWO", 11, "willow", "0.0", "0.0", "-0.005666559", "-0.745540494", "0.0", "0.038476613", "0.0",
+  "HCB_SMC", 1, "Douglas-fir", "6.18464679", "-0.00328764", "-0.00136555", "-1.19702220", "3.17028263", "0.0", "0.0",
+  "HCB_SMC", 2, "grand fir", "1.04746", "-0.0066643", "-0.0067129", "0.0", "0.0", "0.0", "0.0",
+  "HCB_SMC", 3, "western hemlock", "1.92682", "-0.00280478", "-0.0011939", "-0.513134", "3.68901", "0.00742219", "0.0",
+  "HCB_SMC", 4, "western redcedar", "4.49102006", "0.0", "-0.00132412", "-1.01460531", "0.0", "0.01340624", "0.0",
+  "HCB_SMC", 5, "Pacific yew", "0.0", "0.0", "0.0", "0.0", "2.030940382", "0.0", "0.0",
+  "HCB_SMC", 6, "Pacific madrone", "2.955339267", "0.0", "0.0", "-0.798610738", "3.095269471", "0.0", "0.700465646",
+  "HCB_SMC", 7, "bigleaf maple", "0.9411395642", "-0.00768402", "-0.005476131", "0.0", "0.0", "0.0", "0.0",
+  "HCB_SMC", 8, "Oregon white oak", "1.05786632", "0.0", "-0.00183283", "-0.28644547", "0.0", "0.0", "0.0",
+  "HCB_SMC", 9, "red alder", "0.56713781", "-0.010377976", "-0.002066036", "0.0", "1.39796223", "0.0", "0.0",
+  "HCB_SMC", 10, "Pacific dogwood", "0.0", "0.0", "-0.005666559", "-0.745540494", "0.0", "0.038476613", "0.0",
+  "HCB_SMC", 11, "willow", "0.0", "0.0", "-0.005666559", "-0.745540494", "0.0", "0.038476613", "0.0"
+)
+
+kable(organon_hcbpar,
+      col.names = c("Array", "Group", "Group Name", "B 0", "B 1", "B 2", "B 3", "B 4", "B 5", "B 6"),
+      caption = "Coefficients of the height to the crown base equation, array HCBPAR(g, k) with B_(k-1) = HCBPAR(g, k), by subroutine: A_HCB_SWO (start2.f:482-523); HCB_SWO (crngrow.f:183-224); HCB_NWO (crngrow.f:264-291); HCB_SMC (crngrow.f:331-358)",
+      align = c("l", "r", "l", "r", "r", "r", "r", "r", "r", "r"),
+      booktabs = TRUE) %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
+                full_width = FALSE, font_size = 8) %>%
+  column_spec(1, bold = TRUE)
+```
+
+**Maximum crown width, MCWPAR.** The array holds the coefficients B_0, B_1 and B_2 of equation {3.6.2.3.17}, and the diameter PKDBH above which the crown width no longer increases in column 4 (B_3 in the table). MCW_NWO and MCW_SMC differ in 2 of the 11 groups.
+
+```{r organon-mcwpar, echo=FALSE}
+organon_mcwpar <- tibble::tribble(
+  ~Array, ~Group, ~Group_Name, ~B_0, ~B_1, ~B_2, ~B_3,
+  "MCW_SWO", 1, "Douglas-fir", "4.6366", "1.6078", "-0.009625", "88.52",
+  "MCW_SWO", 2, "white/grand fir", "6.1880", "1.0069", "0.0", "999.99",
+  "MCW_SWO", 3, "ponderosa pine", "3.4835", "1.343", "-0.0082544", "81.35",
+  "MCW_SWO", 4, "sugar pine", "4.6600546", "1.0701859", "0.0", "999.99",
+  "MCW_SWO", 5, "incense-cedar", "3.2837", "1.2031", "-0.0071858", "83.71",
+  "MCW_SWO", 6, "western hemlock", "4.5652", "1.4147", "0.0", "999.99",
+  "MCW_SWO", 7, "western redcedar", "4.0", "1.65", "0.0", "999.99",
+  "MCW_SWO", 8, "Pacific yew", "4.5652", "1.4147", "0.0", "999.99",
+  "MCW_SWO", 9, "Pacific madrone", "3.4298629", "1.3532302", "0.0", "999.99",
+  "MCW_SWO", 10, "giant chinquapin", "2.9793895", "1.5512443", "-0.01416129", "54.77",
+  "MCW_SWO", 11, "tanoak", "4.4443", "1.7040", "0.0", "999.99",
+  "MCW_SWO", 12, "canyon live oak", "4.4443", "1.7040", "0.0", "999.99",
+  "MCW_SWO", 13, "bigleaf maple", "4.0953", "2.3849", "-0.011630", "102.53",
+  "MCW_SWO", 14, "Oregon white oak", "3.0785639", "1.9242211", "0.0", "999.99",
+  "MCW_SWO", 15, "California black oak", "3.3625", "2.0303", "-0.0073307", "138.93",
+  "MCW_SWO", 16, "red alder", "8.0", "1.53", "0.0", "999.99",
+  "MCW_SWO", 17, "Pacific dogwood", "2.9793895", "1.5512443", "-0.01416129", "54.77",
+  "MCW_SWO", 18, "willow", "2.9793895", "1.5512443", "-0.01416129", "54.77",
+  "MCW_NWO", 1, "Douglas-fir", "4.6198", "1.8426", "-0.011311", "81.45",
+  "MCW_NWO", 2, "grand fir", "6.1880", "1.0069", "0.0", "999.99",
+  "MCW_NWO", 3, "western hemlock", "4.3586", "1.57458", "0.0", "76.70",
+  "MCW_NWO", 4, "western redcedar", "4.0", "1.65", "0.0", "999.99",
+  "MCW_NWO", 5, "Pacific yew", "4.5652", "1.4147", "0.0", "999.99",
+  "MCW_NWO", 6, "Pacific madrone", "3.4298629", "1.3532302", "0.0", "999.99",
+  "MCW_NWO", 7, "bigleaf maple", "4.0953", "2.3849", "-0.0102651", "102.53",
+  "MCW_NWO", 8, "Oregon white oak", "3.0785639", "1.9242211", "0.0", "999.99",
+  "MCW_NWO", 9, "red alder", "8.0", "1.53", "0.0", "999.99",
+  "MCW_NWO", 10, "Pacific dogwood", "2.9793895", "1.5512443", "-0.01416129", "54.77",
+  "MCW_NWO", 11, "willow", "2.9793895", "1.5512443", "-0.01416129", "54.77",
+  "MCW_SMC", 1, "Douglas-fir", "4.6198", "1.8426", "-0.011311", "81.45",
+  "MCW_SMC", 2, "grand fir", "6.1880", "1.0069", "0.0", "999.99",
+  "MCW_SMC", 3, "western hemlock", "4.5652", "1.4147", "0.0", "999.99",
+  "MCW_SMC", 4, "western redcedar", "4.0", "1.65", "0.0", "999.99",
+  "MCW_SMC", 5, "Pacific yew", "4.5652", "1.4147", "0.0", "999.99",
+  "MCW_SMC", 6, "Pacific madrone", "3.4298629", "1.3532302", "0.0", "999.99",
+  "MCW_SMC", 7, "bigleaf maple", "4.0953", "2.3849", "-0.011630", "102.53",
+  "MCW_SMC", 8, "Oregon white oak", "3.0785639", "1.9242211", "0.0", "999.99",
+  "MCW_SMC", 9, "red alder", "8.0", "1.53", "0.0", "999.99",
+  "MCW_SMC", 10, "Pacific dogwood", "2.9793895", "1.5512443", "-0.01416129", "54.77",
+  "MCW_SMC", 11, "willow", "2.9793895", "1.5512443", "-0.01416129", "54.77"
+)
+
+kable(organon_mcwpar,
+      col.names = c("Array", "Group", "Group Name", "B 0", "B 1", "B 2", "B 3"),
+      caption = "Coefficients of the maximum crown width equation, array MCWPAR(g, k) with B_(k-1) = MCWPAR(g, k), by subroutine: MCW_SWO (crngrow.f:471-494); MCW_NWO (crngrow.f:538-553); MCW_SMC (crngrow.f:597-612)",
+      align = c("l", "r", "l", "r", "r", "r", "r"),
+      booktabs = TRUE) %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
+                full_width = FALSE, font_size = 8) %>%
+  column_spec(1, bold = TRUE)
+```
+
+**Diameter inside bark, DIBPAR.** The array holds the coefficients B_0 and B_1 of the diameter inside bark equation of equation {3.6.2.3.27}. The subroutines DOB_SWO, DOB_NWO and DOB_SMC, which invert the equation, hold arrays with the same values as DIB_SWO, DIB_NWO and DIB_SMC (`organon/diamcal.f:404-413`, `428-435`, `451-458`). DIB_NWO and DIB_SMC are identical.
+
+```{r organon-dibpar, echo=FALSE}
+organon_dibpar <- tibble::tribble(
+  ~Array, ~Group, ~Group_Name, ~B_0, ~B_1,
+  "DIB_SWO", 1, "Douglas-fir", "0.903563", "0.989388",
+  "DIB_SWO", 2, "white/grand fir", "0.904973", "1.0",
+  "DIB_SWO", 3, "ponderosa pine", "0.809427", "1.016866",
+  "DIB_SWO", 4, "sugar pine", "0.859045", "1.0",
+  "DIB_SWO", 5, "incense-cedar", "0.837291", "1.0",
+  "DIB_SWO", 6, "western hemlock", "0.933707", "1.0",
+  "DIB_SWO", 7, "western redcedar", "0.9497", "1.0",
+  "DIB_SWO", 8, "Pacific yew", "0.97", "1.0",
+  "DIB_SWO", 9, "Pacific madrone", "0.96317", "1.0",
+  "DIB_SWO", 10, "giant chinquapin", "0.94448", "0.9875170",
+  "DIB_SWO", 11, "tanoak", "0.859151", "1.0178109",
+  "DIB_SWO", 12, "canyon live oak", "0.910499", "1.01475",
+  "DIB_SWO", 13, "bigleaf maple", "0.97059", "0.993585",
+  "DIB_SWO", 14, "Oregon white oak", "0.878457", "1.02393",
+  "DIB_SWO", 15, "California black oak", "0.889703", "1.0104062",
+  "DIB_SWO", 16, "red alder", "0.947", "1.0",
+  "DIB_SWO", 17, "Pacific dogwood", "0.94448", "0.9875170",
+  "DIB_SWO", 18, "willow", "0.94448", "0.9875170",
+  "DIB_NWO", 1, "Douglas-fir", "0.971330", "0.966365",
+  "DIB_NWO", 2, "grand fir", "0.904973", "1.0",
+  "DIB_NWO", 3, "western hemlock", "0.933707", "1.0",
+  "DIB_NWO", 4, "western redcedar", "0.9497", "1.0",
+  "DIB_NWO", 5, "Pacific yew", "0.97", "1.0",
+  "DIB_NWO", 6, "Pacific madrone", "0.96317", "1.0",
+  "DIB_NWO", 7, "bigleaf maple", "0.97059", "0.993585",
+  "DIB_NWO", 8, "Oregon white oak", "0.878457", "1.02393",
+  "DIB_NWO", 9, "red alder", "0.947", "1.0",
+  "DIB_NWO", 10, "Pacific dogwood", "0.94448", "0.987517",
+  "DIB_NWO", 11, "willow", "0.94448", "0.987517",
+  "DIB_SMC", 1, "Douglas-fir", "0.971330", "0.966365",
+  "DIB_SMC", 2, "grand fir", "0.904973", "1.0",
+  "DIB_SMC", 3, "western hemlock", "0.933707", "1.0",
+  "DIB_SMC", 4, "western redcedar", "0.9497", "1.0",
+  "DIB_SMC", 5, "Pacific yew", "0.97", "1.0",
+  "DIB_SMC", 6, "Pacific madrone", "0.96317", "1.0",
+  "DIB_SMC", 7, "bigleaf maple", "0.97059", "0.993585",
+  "DIB_SMC", 8, "Oregon white oak", "0.878457", "1.02393",
+  "DIB_SMC", 9, "red alder", "0.947", "1.0",
+  "DIB_SMC", 10, "Pacific dogwood", "0.94448", "0.987517",
+  "DIB_SMC", 11, "willow", "0.94448", "0.987517"
+)
+
+kable(organon_dibpar,
+      col.names = c("Array", "Group", "Group Name", "B 0", "B 1"),
+      caption = "Coefficients of the diameter inside bark equation, array DIBPAR(g, k) with B_(k-1) = DIBPAR(g, k), by subroutine: DIB_SWO (diamcal.f:315-324); DIB_NWO (diamcal.f:339-346); DIB_SMC (diamcal.f:362-369)",
+      align = c("l", "r", "l", "r", "r"),
+      booktabs = TRUE) %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
+                full_width = FALSE, font_size = 8) %>%
+  column_spec(1, bold = TRUE)
+```
+
+**Diameter growth, DGPAR.** The array holds the coefficients B_0 to B_6 and K_1 to K_4 of equation {3.6.2.3.34}. The last column is the multiplier ADJ of the same equation, which the subroutine sets by species group (`organon/diagro.f:218-236`, `343-355`, `462-474`); the groups that are not listed in these statements have 0.8. The same coefficient arrays are used by DIAMGRO and DIAMGRO_RUN.
+
+```{r organon-dgpar, echo=FALSE}
+organon_dgpar <- tibble::tribble(
+  ~Array, ~Group, ~Group_Name, ~B_0, ~B_1, ~B_2, ~B_3, ~B_4, ~B_5, ~B_6, ~K_1, ~K_2, ~K_3, ~K_4, ~ADJ,
+  "DG_SWO", 1, "Douglas-fir", "-5.35558894", "0.840528547", "-0.0427481848", "1.15950313", "0.954711126", "-0.00894779670", "0.0", "5.0", "1.0", "1.0", "2.7", "0.8938",
+  "DG_SWO", 2, "white/grand fir", "-5.84904111", "1.668196109", "-0.0853271265", "1.21222176", "0.679346647", "-0.00809965733", "0.0", "5.0", "1.0", "1.0", "2.7", "0.8722",
+  "DG_SWO", 3, "ponderosa pine", "-4.51958940", "0.813998712", "-0.0493858858", "1.10249641", "0.879440023", "-0.0108521667", "-0.0333706948", "5.0", "1.0", "1.0", "2.7", "0.8",
+  "DG_SWO", 4, "sugar pine", "-4.12342552", "0.734988422", "-0.0425469735", "1.05942163", "0.808656390", "-0.0107837565", "0.0", "5.0", "1.0", "1.0", "2.7", "0.7903",
+  "DG_SWO", 5, "incense-cedar", "-2.08551255", "0.596043703", "-0.0215223077", "1.02734556", "0.383450822", "-0.00489046624", "-0.0609024782", "5.0", "1.0", "1.0", "2.7", "0.8",
+  "DG_SWO", 6, "western hemlock", "-5.70052255", "0.865087036", "-0.0432543518", "1.10859727", "0.977332597", "0.0", "-0.0526263229", "5.0", "1.0", "1.0", "2.7", "0.8",
+  "DG_SWO", 7, "western redcedar", "-11.45456097", "0.784133664", "-0.0261377888", "0.70174783", "2.057236260", "-0.00415440257", "0.0", "5.0", "1.0", "1.0", "2.7", "0.8",
+  "DG_SWO", 8, "Pacific yew", "-9.15835863", "1.0", "-0.00000035", "1.16688474", "0.0", "0.0", "-0.02", "4000.0", "4.0", "1.0", "2.7", "0.8",
+  "DG_SWO", 9, "Pacific madrone", "-8.84531757", "1.5", "-0.0006", "0.51225596", "0.418129153", "-0.00355254593", "-0.0321315389", "110.0", "2.0", "1.0", "2.7", "0.7928",
+  "DG_SWO", 10, "giant chinquapin", "-7.78451344", "1.2", "-0.07", "0.0", "1.01436101", "-0.00834323811", "0.0", "10.0", "1.0", "1.0", "2.7", "0.7259",
+  "DG_SWO", 11, "tanoak", "-3.36821750", "1.2", "-0.07", "0.0", "0.0", "0.0", "-0.0339813575", "10.0", "1.0", "1.0", "2.7", "0.8",
+  "DG_SWO", 12, "canyon live oak", "-3.59333060", "1.2", "-0.07", "0.51637418", "0.0", "0.0", "-0.02", "10.0", "1.0", "1.0", "2.7", "0.8",
+  "DG_SWO", 13, "bigleaf maple", "-3.41449922", "1.0", "-0.05", "0.0", "0.324349277", "0.0", "-0.0989519477", "10.0", "1.0", "1.0", "2.7", "0.8",
+  "DG_SWO", 14, "Oregon white oak", "-7.81267986", "1.405616529", "-0.0603105850", "0.64286007", "1.037687142", "0.0", "-0.0787012218", "5.0", "1.0", "1.0", "2.7", "1.0",
+  "DG_SWO", 15, "California black oak", "-4.43438109", "0.930930363", "-0.0465947242", "0.0", "0.510717175", "0.0", "-0.0688832423", "5.0", "1.0", "1.0", "2.7", "0.7667",
+  "DG_SWO", 16, "red alder", "-4.39082007", "1.0", "-0.0945057147", "1.06867026", "0.685908029", "-0.00586331028", "0.0", "5.0", "1.0", "1.0", "2.7", "0.8",
+  "DG_SWO", 17, "Pacific dogwood", "-8.08352683", "1.0", "-0.00000035", "0.31176647", "0.0", "0.0", "-0.0730788052", "4000.0", "4.0", "1.0", "2.7", "0.8",
+  "DG_SWO", 18, "willow", "-8.08352683", "1.0", "-0.00000035", "0.31176647", "0.0", "0.0", "-0.0730788052", "4000.0", "4.0", "1.0", "2.7", "0.8",
+  "DG_NWO_RUN", 1, "Douglas-fir", "-4.69624", "0.339513", "-0.000428261", "1.19952", "1.15612", "-0.0000446327", "-0.0237003", "1.0", "2.0", "2.0", "5.0", "0.7011014",
+  "DG_NWO_RUN", 2, "grand fir", "-2.34619", "0.594640", "-0.000976092", "1.12712", "0.555333", "-0.0000290672", "-0.0470848", "1.0", "2.0", "2.0", "5.0", "0.8722",
+  "DG_NWO_RUN", 3, "western hemlock", "-4.49867", "0.362369", "-0.00153907", "1.1557", "1.12154", "-0.0000201041", "-0.0417388", "1.0", "2.0", "2.0", "5.0", "0.7163",
+  "DG_NWO_RUN", 4, "western redcedar", "-11.45456097", "0.784133664", "-0.0261377888", "0.70174783", "2.057236260", "-0.00415440257", "0.0", "5.0", "1.0", "1.0", "2.7", "0.8",
+  "DG_NWO_RUN", 5, "Pacific yew", "-9.15835863", "1.0", "-0.00000035", "1.16688474", "0.0", "0.0", "-0.02", "4000.0", "4.0", "1.0", "2.7", "0.8",
+  "DG_NWO_RUN", 6, "Pacific madrone", "-8.84531757", "1.5", "-0.0006", "0.51225596", "0.418129153", "-0.00355254593", "-0.0321315389", "110.0", "2.0", "1.0", "2.7", "0.7928",
+  "DG_NWO_RUN", 7, "bigleaf maple", "-3.41449922", "1.0", "-0.05", "0.0", "0.324349277", "0.0", "-0.0989519477", "10.0", "1.0", "1.0", "2.7", "0.8",
+  "DG_NWO_RUN", 8, "Oregon white oak", "-7.81267986", "1.405616529", "-0.0603105850", "0.64286007", "1.037687142", "0.0", "-0.0787012218", "5.0", "1.0", "1.0", "2.7", "1.0",
+  "DG_NWO_RUN", 9, "red alder", "-4.39082007", "1.0", "-0.0945057147", "1.06867026", "0.685908029", "-0.00586331028", "0.0", "5.0", "1.0", "1.0", "2.7", "0.8",
+  "DG_NWO_RUN", 10, "Pacific dogwood", "-8.08352683", "1.0", "-0.00000035", "0.31176647", "0.0", "0.0", "-0.0730788052", "4000.0", "4.0", "1.0", "2.7", "0.8",
+  "DG_NWO_RUN", 11, "willow", "-8.08352683", "1.0", "-0.00000035", "0.31176647", "0.0", "0.0", "-0.0730788052", "4000.0", "4.0", "1.0", "2.7", "0.8",
+  "DG_SMC", 1, "Douglas-fir", "-5.34253119", "1.098406840", "-0.05218621", "1.01380810", "0.91202025", "-0.01756220", "-0.05168923", "6.0", "1.0", "1.0", "2.7", "1.0",
+  "DG_SMC", 2, "grand fir", "-2.34619", "0.594640", "-0.000976092", "1.12712", "0.555333", "-0.0000290672", "-0.0470848", "1.0", "2.0", "2.0", "5.0", "0.8722",
+  "DG_SMC", 3, "western hemlock", "-4.87447412", "0.4150723209", "-0.023744997", "0.907837299", "1.1346766989", "-0.015333503", "-0.03309787", "5.0", "1.0", "1.0", "2.7", "1.0",
+  "DG_SMC", 4, "western redcedar", "-11.45456097", "0.784133664", "-0.0261377888", "0.70174783", "2.057236260", "-0.00415440257", "0.0", "5.0", "1.0", "1.0", "2.7", "0.8",
+  "DG_SMC", 5, "Pacific yew", "-9.15835863", "1.0", "-0.00000035", "1.16688474", "0.0", "0.0", "-0.02", "4000.0", "4.0", "1.0", "2.7", "0.8",
+  "DG_SMC", 6, "Pacific madrone", "-8.84531757", "1.5", "-0.0006", "0.51225596", "0.418129153", "-0.00355254593", "-0.0321315389", "110.0", "2.0", "1.0", "2.7", "0.7928",
+  "DG_SMC", 7, "bigleaf maple", "-3.41449922", "1.0", "-0.05", "0.0", "0.324349277", "0.0", "-0.0989519477", "10.0", "1.0", "1.0", "2.7", "0.8",
+  "DG_SMC", 8, "Oregon white oak", "-7.81267986", "1.405616529", "-0.0603105850", "0.64286007", "1.037687142", "0.0", "-0.0787012218", "5.0", "1.0", "1.0", "2.7", "1.0",
+  "DG_SMC", 9, "red alder", "-4.39082007", "1.0", "-0.0945057147", "1.06867026", "0.685908029", "-0.00586331028", "0.0", "5.0", "1.0", "1.0", "2.7", "0.8",
+  "DG_SMC", 10, "Pacific dogwood", "-8.08352683", "1.0", "-0.00000035", "0.31176647", "0.0", "0.0", "-0.0730788052", "4000.0", "4.0", "1.0", "2.7", "0.8",
+  "DG_SMC", 11, "willow", "-8.08352683", "1.0", "-0.00000035", "0.31176647", "0.0", "0.0", "-0.0730788052", "4000.0", "4.0", "1.0", "2.7", "0.8"
+)
+
+kable(organon_dgpar,
+      col.names = c("Array", "Group", "Group Name", "B 0", "B 1", "B 2", "B 3", "B 4", "B 5", "B 6", "K 1", "K 2", "K 3", "K 4", "ADJ"),
+      caption = "Coefficients of the diameter growth equation, array DGPAR(g, k) with B_(k-1) = DGPAR(g, k) for k = 1 to 7 and K_(k-6) = DGPAR(g, k) for k = 8 to 11, and the crown ratio full adjustment ADJ of the subroutine, by subroutine: DG_SWO (organon/diagro.f:114-190); DG_NWO_RUN (organon/diagro.f:261-315); DG_SMC (organon/diagro.f:380-434)",
+      align = c("l", "r", "l", "r", "r", "r", "r", "r", "r", "r", "r", "r", "r", "r", "r"),
+      booktabs = TRUE) %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
+                full_width = FALSE, font_size = 7) %>%
+  column_spec(1, bold = TRUE)
+```
 
 ##### Missing crown ratios and subroutine CROWN
 
@@ -9719,6 +10243,81 @@ In order to get the stand density measures correct for use in the ORGANON growth
 
 Upon completion of subroutine PREPARE, the ORGANON-FVS tree-level arrays for diameter, height, and crown ratio are reloaded for the valid ORGANON tree records. Subroutine CRATET then continues with dubbing missing data values for non-valid ORGANON tree records using FVS equations, and calibrating FVS growth equations to the input data.
 
+### The ORGANON .INP file
+
+**Keyword and file handling.** The ORGANON .INP file is read in the keyword file with the keyword INPFILE, which is one of the keywords of the ORGANON keyword block of the OC and OP variants (the block starts with the FVS keyword ORGANON and ends with END; `vbase/initre.f:6193-6215`, `vorganon/orin.f:48-56`). The supplemental record that follows INPFILE is the file name, 80 characters (`vorganon/orin.f:290-300`). Subroutine ORIN opens the file as unit 80 with a record length of 101, calls ORG_INTREE to read it, and closes it. If the file does not open, ORIN writes a message (when the keyword echo is on) and goes on without it (`vorganon/orin.f:300-322`). After a successful read, ORIN sets the plot design to fixed area plots with the inverse area 1 (BAF = -1.0, BRK = 0.0), sets LNOTRE to true, so that no other tree data are expected, and sets LORGPREP to true, so that CRATET does not call PREPARE (`vorganon/orin.f:308-315`). The tree records of the file are loaded into the FVS tree arrays as the inventory of the stand. PREPARE is not called for such a stand (`oc/cratet.f:146`), so ORGANON does no dubbing or calibration of the stand: the ORGANON calibration multipliers are those of lines 2 to 4 of the file, and CRATET goes on with the FVS dubbing and calibration.
+
+**Line 1, the stand line.** The first line has the format (A20, 2I4, 2F5.1, 2A1, 2I3, 3I4, 3I1, 19X, 3F5.0, F6.0), 101 columns (`vorganon/org_intree.f:107-110`). The next table lists the fields and how they are used.
+
+```{r organon-inp-line1, echo=FALSE}
+organon_inp_line1 <- tibble::tribble(
+  ~Field, ~Columns, ~Use, ~Source,
+  "Title", "1-20", "Read, not used", "org_intree.f:107",
+  "Number of points", "21-24", "Number of inventory points, IPTINV, when above 0", "org_intree.f:137",
+  "Number of trees", "25-28", "Number of tree records to read", "org_intree.f:194",
+  "SITE1", "29-33", "Site index SITEAR(7) of Douglas-fir in OC, SITEAR(16) of Douglas-fir in OP; set whatever the value", "org_intree.f:114-116, 121-123",
+  "SITE2", "34-38", "Site index SITEAR(18) of ponderosa pine in OC, SITEAR(19) of western hemlock in OP; set whatever the value", "org_intree.f:114-116, 121-123",
+  "EVEN", "39", "The letter F sets INDS(4) to 0 (uneven-aged); any other value keeps the default, 1", "org_intree.f:133",
+  "RAD", "40", "The letter F sets INDS(3) to 0 (no diameter growth calibration)", "org_intree.f:134",
+  "Stand age", "41-43", "Stand age IAGE, when above 0", "org_intree.f:135",
+  "Breast height age", "44-46", "Read, not used", "org_intree.f:107-108",
+  "MAJOR, MINOR, MEXP", "47-58", "Read, not used", "org_intree.f:107-108",
+  "NEST", "59", "Read, not used", "org_intree.f:107-108",
+  "Model type", "60", "IMODTY, when above 0, without a check of the value", "org_intree.f:136",
+  "EDITION", "61", "Read, not used", "org_intree.f:108",
+  "(not read)", "62-80", "Skipped", "org_intree.f:110",
+  "Maximum stand density index 1", "81-85", "SDIDEF(7), Douglas-fir, in OC; SDIDEF(16), Douglas-fir, in OP; when above 0", "org_intree.f:117, 124",
+  "Maximum stand density index 2", "86-90", "SDIDEF(18), ponderosa pine, in OC; SDIDEF(15), ponderosa pine, in OP; when above 0", "org_intree.f:118, 125",
+  "Maximum stand density index 3", "91-95", "SDIDEF(4), white and grand fir, in OC; SDIDEF(2) and SDIDEF(3), white and grand fir, in OP; when above 0", "org_intree.f:119, 126-129",
+  "Planting density", "96-101", "Read, not used", "org_intree.f:109"
+)
+
+kable(organon_inp_line1,
+      col.names = c("Field", "Columns", "Use in OC and OP", "Source"),
+      caption = "Fields of the first line of the ORGANON .INP file (source: vorganon/org_intree.f)",
+      booktabs = TRUE) %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
+                full_width = FALSE, font_size = 9) %>%
+  column_spec(1, bold = TRUE, width = "10em") %>%
+  column_spec(3, width = "26em")
+```
+
+SITSET uses the site indexes and the maximum stand density indexes later: RVARS(1) and RVARS(2) are the site indexes SITEAR(7) and SITEAR(18) in OC, and SITEAR(16) and SITEAR(19) in OP; RVARS(3) to RVARS(5) are SDIDEF(7), SDIDEF(4) and SDIDEF(18) in OC, and SDIDEF(16), SDIDEF(3) and SDIDEF(19) in OP (`oc/sitset.f:324-329`, `op/sitset.f:322-327`). The second maximum stand density index of the file is stored in SDIDEF(15) in OP, which SITSET does not read for RVARS(5) (SDIDEF(19), western hemlock, is read), so the value does not reach the ORGANON stand values. SITSET sets the stand to uneven-aged (INDS(4) = 0) when the stand age IAGE is 0 after the keywords and the file have been read, although its comment says even-aged (`oc/sitset.f:311-321`, `op/sitset.f:305-315`).
+
+**Lines 2 to 4, calibration values.** Each of these lines has 19 values in the format 19F5.2, for the species groups 1 to 18 of the model type; the 19th is not used (`vorganon/org_intree.f:139-150`). Line 2 is the height calibration multiplier, line 3 the crown ratio calibration multiplier and line 4 the diameter growth calibration multiplier. A value that is not 1.0 replaces the value of ACALIB(k, g), where k is 1, 2 and 3 for the lines 2, 3 and 4. PREPARE is not called for the stand, so these values are the multipliers of the stand, which ORGANON uses as described for the calibration of ORGANON.
+
+**Line 5.** The fifth line, with the format (5A1, 5I1, 5F4.1, 5F6.1), is read and not used (`vorganon/org_intree.f:152-158`).
+
+**Tree records.** One record is read for each tree, up to the number of trees of the first line, in the format (I3, 2I2, 2F5.1, F4.2, F8.4, F5.2, I3, T1, A3) (`vorganon/org_intree.f:194-198`). The next table lists the fields.
+
+```{r organon-inp-trees, echo=FALSE}
+organon_inp_trees <- tibble::tribble(
+  ~Field, ~Columns, ~Stored_As, ~Source,
+  "Species (integer)", "1-3", "Read, not used", "org_intree.f:196",
+  "Species group", "4-5", "Read, not used", "org_intree.f:196",
+  "User code", "6-7", "ISPECL, the user code of the record", "org_intree.f:222",
+  "DBH (inches)", "8-12", "DBH", "org_intree.f:210",
+  "Height (feet)", "13-17", "HT", "org_intree.f:212",
+  "Crown ratio (fraction)", "18-21", "ICR = NINT(100 x value)", "org_intree.f:215",
+  "Expansion factor", "22-29", "PROB, before the plot design adjustment", "org_intree.f:208",
+  "Radial growth (inches)", "30-34", "DG, the diameter growth field, without conversion", "org_intree.f:211",
+  "Point", "35-37", "Inventory point of the tree", "org_intree.f:205",
+  "Species (FIA code)", "1-3, read again as text", "The FIA species code, converted to the FVS species with the species tables", "org_intree.f:196, 203, 362-386"
+)
+
+kable(organon_inp_trees,
+      col.names = c("Field", "Columns", "Stored as", "Source"),
+      caption = "Fields of the tree records of the ORGANON .INP file (source: vorganon/org_intree.f)",
+      booktabs = TRUE) %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
+                full_width = FALSE, font_size = 9) %>%
+  column_spec(1, bold = TRUE, width = "12em")
+```
+
+The species is the three-character code of columns 1 to 3, read again as text; a blank first character is replaced by 0, so the code 202 and the code 081 are both read (`vorganon/org_intree.f:196-203`). The code is matched to the FVS species code lists in the order of the FVS alpha code, the FIA code and the plant code, and a code that is not found is set to a species by subroutine SPCTRN with a note in the output file (`vorganon/org_intree.f:362-404`). The crown ratio is a fraction (the format F4.2 reads a value without a decimal point as hundredths), and ICR is the nearest percent (`vorganon/org_intree.f:215`). Every record is a live tree: the tree number is the record number, the history code is 1, the height growth, the age ABIRTH and the damage codes are 0, and no dead tree records are created (`vorganon/org_intree.f:206-221`, `492`). Records with a diameter below 0.0001 inch are dropped (`vorganon/org_intree.f:438-452`). Several records can share a point number, and the points are counted as the file is read (`vorganon/org_intree.f:318-338`).
+
+**Expansion factor.** The file value is stored as PROB (`vorganon/org_intree.f:208`; the division by the number of points was removed and is commented out in line 207). Subroutine NOTRE then multiplies PROB by 1/PI for the fixed plot design, where PI is the number of points (`base/notre.f:43-52`, `62`), and the trees per acre of a record are the file value divided by the number of points, times GROSPC, the adjustment for non-stockable points (`base/notre.f:62-66`). When CRATET calls PREPARE for other stands, it passes EXPAN1 = PROB x PI (`oc/cratet.f:236`). The radial growth of the file goes to the diameter growth field DG. It is converted by CRATET according to IDG, as for any diameter growth input, and CRATET passes DG / 2 to PREPARE as RADGRO only when PREPARE is called (`oc/cratet.f:237`); with an .INP file, PREPARE is not called.
+
 ### ORGANON growth and mortality estimates
 
 In FVS, subroutine GRINCR calls subroutine DGDRIV to calculate a large-tree diameter growth estimate for all tree records, as discussed in [Growing the large trees](#sec-growing-the-large-trees). It is from subroutine DGDRIV that ORGANON-FVS interfaces with the ORGANON growth and mortality routines. If valid ORGANON tree records are present, and at least one of the “big 6” species is present, in the tree data, then the ORGANON source code routines can be run. DGDRIV calls the ORGANON subroutine EXECUTE which directs execution of the ORGANON growth model equations. Once again, all tree records are passed to subroutine EXECUTE, as described in [Dubbing of missing input data and calibration of ORGANON equations](#sec-dubbing-of-missing-input-data-and-calibration-of-organon-equations). Upon completion of subroutine EXECUTE, ORGANON-FVS will have ORGANON model estimates of large tree diameter and height growth, and an estimate of crown ratio, for all valid ORGANON tree records for the projection cycle. FVS will also have ORGANON mortality estimates for all tree records, for the projection cycle.
@@ -9746,6 +10345,59 @@ Subroutine GRINCR calls subroutine MORTS to estimate mortality. In the two ORGAN
 #### Crown ratio change
 
 As discussed in [Computing crown ratio change and crown width](#sec-computing-crown-ratio-change-and-crown-width), subroutine GRADD calls subroutine CROWN to estimate the change in a trees’ crown ratio. For all valid ORGANON tree records, subroutine CROWN uses crown ratio estimates calculated using ORGANON equations. These estimates were calculated during the call to subroutine EXECUTE from subroutine DGDRIV. For all non-valid ORGANON tree records, subroutine CROWN calculates the end-of-cycle crown ratio using the FVS crown ratio logic. Both of these procedures are detailed in the OC and OP variant overview documents.
+
+### First cycle and restart of ORGANON
+
+**Initialization before the first cycle.** Subroutine INITRE calls GRINIT before it reads the keywords, and calls SITSET after (`vbase/initre.f:179`, `469`). GRINIT sets the ORGANON variables to the values of the next table, and the keywords and SITSET then change them (the ORGINFO keyword sets INDS, `vorganon/orin.f`, and SITSET sets the site indexes and maximum stand density indexes RVARS(1) to RVARS(5) when they are 0, `oc/sitset.f:324-329`, `op/sitset.f:322-327`). Reading an ORGANON .INP file sets LORGPREP to true (`vorganon/orin.f:315`).
+
+```{r organon-grinit-defaults, echo=FALSE}
+organon_grinit_defaults <- tibble::tribble(
+  ~Variable, ~Initial_Value, ~Meaning, ~Source,
+  "LORGANON", "true", "ORGANON growth and mortality are used (the ORGOFF keyword sets it to false)", "oc/grinit.f:342, op/grinit.f:340",
+  "LORGPREP", "false", "PREPARE has not been called for the stand", "oc/grinit.f:344, op/grinit.f:342",
+  "INDS(1) to INDS(4)", "1", "Height, crown ratio and diameter growth calibration on; even-aged stand", "oc/grinit.f:356-359, op/grinit.f:354-357",
+  "INDS(9)", "1", "Mortality on, SDI-based", "oc/grinit.f:363, op/grinit.f:361",
+  "INDS(5) to INDS(8), INDS(10) to INDS(15)", "0", "No tripling in ORGANON, pruning, thinning, fertilizer, wood quality, overstory removal, ingrowth, major conifer cut, genetics and Swiss needle cast", "oc/grinit.f:360-370",
+  "RVARS(1) to RVARS(30)", "0.0", "Site indexes, maximum stand density indexes and the other stand values (SITSET fills RVARS(1) to RVARS(5))", "oc/grinit.f:377-379, op/grinit.f:375-377",
+  "ACALIB(1 to 3, 1 to 18)", "1.0", "No calibration", "oc/grinit.f:383-388, op/grinit.f:381-386",
+  "STOR(1) to STOR(30)", "0.0", "Values that ORGANON keeps between the cycles", "oc/grinit.f:425-427, op/grinit.f:423-425",
+  "YST, BART, BABT, YSF, PN", "0.0", "No thinning and no fertilization", "oc/grinit.f:431-443, op/grinit.f:429-441"
+)
+
+kable(organon_grinit_defaults,
+      col.names = c("Variable", "Initial value", "Meaning", "Source"),
+      caption = "Initial values of the ORGANON variables set by subroutine GRINIT",
+      booktabs = TRUE) %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
+                full_width = FALSE, font_size = 9) %>%
+  column_spec(1, bold = TRUE, width = "10em") %>%
+  column_spec(3, width = "22em")
+```
+
+**Cycle 0 and the first cycle.** FVS sets the cycle number ICYC to 1 before it calls CRATET and sets it to 0 after (`base/fvs.f:176`, `197`, `203`), so CRATET, and PREPARE within it, runs as cycle 1 with the stand age STAGE = IAGE, and BHAGE = STAGE - 6 (`oc/cratet.f:257-264`). PREPARE runs once for the stand, and CRATET then sets LORGPREP to true (`oc/cratet.f:274`). The ORGANON growth of each projection cycle is called from subroutine DGDRIV, which sets the number of cycles grown in ORGANON, CYCLG, to the cycle number minus 1, so CYCLG is 0 in the first cycle (`oc/dgdriv.f:180`, `op/dgdriv.f:175`). DGDRIV calculates the stand age STAGE = IAGE + IY(ICYC) - IY(1) and BHAGE = STAGE - 5 (`oc/dgdriv.f:195-197`), so in the first cycle STAGE is the same as in CRATET and BHAGE is 1 year larger. DGDRIV also sets the number of points NPTS to 1, because the expansion factors of the records are already per acre (`oc/dgdriv.f:186`). The next table lists where the value of CYCLG changes what ORGANON does.
+
+```{r organon-cyclg-uses, echo=FALSE}
+organon_cyclg_uses <- tibble::tribble(
+  ~Where, ~CYCLG_0_First_Cycle, ~CYCLG_Above_0, ~Source,
+  "Calibration multipliers of height, crown ratio and diameter growth", "The full multiplier, ACALIB(k, g)", "Attenuated toward 1.0 as in equations 3.6.2.3.9, 3.6.2.3.24 and 3.6.2.3.33", "organon/execute2.f:231-253",
+  "Maximum size-density line, A1 and A2 (subroutine SUBMAX)", "Calculated", "Calculated only when A1 or A2 is 0, or when the overstory was removed, ingrowth was added or the major conifers were cut (INDS(11) to INDS(13)); otherwise the values of the last cycle are used", "organon/execute2.f:327-331",
+  "Thinning and fertilizer adjustments, XTIME = 5 CYCLG", "XTIME = 0", "XTIME = 5 CYCLG years", "organon/diagro.f:607, 664; organon/htgrowth.f:937",
+  "Age warning of an uneven-aged stand, EXCAGE = 500 - 5 (CYCLG + 1) for SWO and 120 - 5 (CYCLG + 1) for NWO and SMC", "EXCAGE = 495 (SWO), 115 (NWO, SMC)", "Smaller by 5 for each cycle; SWARNING(9) is set when EXCAGE is below 0", "organon/execute2.f:880-892"
+)
+
+kable(organon_cyclg_uses,
+      col.names = c("Where", "CYCLG = 0 (first cycle)", "CYCLG above 0", "Source"),
+      caption = "Differences of the ORGANON calculations between the first cycle and the later cycles (source: organon/execute2.f)",
+      booktabs = TRUE) %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
+                full_width = FALSE, font_size = 9) %>%
+  column_spec(1, bold = TRUE, width = "14em") %>%
+  column_spec(3, width = "18em")
+```
+
+The values that EXECUTE keeps from one cycle to the next are in the array STOR: STOR(1) to STOR(6) are NO, RD0, A1, A2, A1MAX and PA1MAX, read at the start of each call and written at the end (`organon/execute2.f:147-152`, `442-447`). The first call starts from the zero values of GRINIT. A1 and A2 are the intercept and slope of the maximum size-density line of subroutine SUBMAX, with A2 = 0.62305 for SWO, NWO and SMC (`organon/submax.f:15-19`). The other STOR variables are used in the mortality calculation, which this section does not describe.
+
+**Restart.** FVS stores a stand at a stop point, and restores it at a restart, with the subroutines PUTSTD and GETSTD, which call the variant routines VARPUT and VARGET (`pg/putstd.f:828`, `pg/getstd.f:816`). In OC and OP, VARPUT and VARGET write and read every variable of the ORGANON common block, so the ORGANON state of a stand is part of the stored stand: the calibration multipliers ACALIB, the flags INDS, the stand values RVARS and SITE_1, SITE_2, MSDI_1 to MSDI_3, STOR, the thinning and fertilizer arrays YST, BART, BABT, YSF and PN, the logical variables LORGANON, LORGVOLS and LORGPREP, CYCLG, STAGE and BHAGE, and the tree arrays of ORGANON (`organon/varput.f:1-172`, `organon/varget.f:1-172`). A restart does not call INITRE, GRINIT or CRATET, except at stop point 7 (`base/fvs.f:86-87`): a restart from stop point 7 branches to the call of CRATET (the stop point is before CRATET), and a restart from the other stop points branches to the call of TREGRO. A restart from stop point 7 therefore calls PREPARE, with LORGPREP as it was stored (false at that stop point), while a restart from the other stop points does not call PREPARE again, and the calibration multipliers that were stored are used.
 
 # Regeneration establishment in FVS variants {#sec-regeneration-establishment-in-fvs-variants}
 

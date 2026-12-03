@@ -5381,5 +5381,1181 @@
   "doc": "ORGINFO field 6 sets INDS(3)",
   "file": "vorganon/orin.f",
   "regex": "INDS\\(3\\) = IFIX\\(ARRAY\\(6\\)\\)"
+ },
+ {
+  "id": "orgr-s10",
+  "type": "regex_in_file",
+  "doc": "SERROR 10",
+  "file": "organon/prepare.f",
+  "regex": "VERSION \\.GE\\. 4 \\.AND\\. SI_1 \\.LE\\. 0\\.0\\)THEN\\s+SERROR\\(10\\) = 1"
+ },
+ {
+  "id": "orgr-s11",
+  "type": "regex_in_file",
+  "doc": "SERROR 11",
+  "file": "organon/prepare.f",
+  "regex": "VERSION \\.GE\\. 4 \\.AND\\. PDEN \\.LE\\. 0\\.0\\)THEN\\s+SERROR\\(11\\) = 1"
+ },
+ {
+  "id": "orgr-s12",
+  "type": "regex_in_file",
+  "doc": "SERROR 12",
+  "file": "organon/prepare.f",
+  "regex": "\\.NOT\\. EVEN \\.AND\\. VERSION \\.GE\\. 4\\) THEN\\s+SERROR\\(12\\) = 1"
+ },
+ {
+  "id": "orgr-s13",
+  "type": "regex_in_file",
+  "doc": "SERROR 13",
+  "file": "organon/prepare.f",
+  "regex": "IF\\(PRA \\.LT\\. 0\\.9\\) THEN\\s+SERROR\\(13\\) = 1"
+ },
+ {
+  "id": "orgr-iib",
+  "type": "regex_in_file",
+  "doc": "IIB 1 for RAP",
+  "file": "organon/prepare.f",
+  "regex": "IF\\(VERSION \\.GE\\. 4\\) IIB=1"
+ },
+ {
+  "id": "orgr-nspn",
+  "type": "regex_in_file",
+  "doc": "RAP IB and NSPN",
+  "file": "organon/prepare.f",
+  "regex": "CASE\\(4\\)\\s+IB=3\\s+NSPN=7"
+ },
+ {
+  "id": "orgr-scode3",
+  "type": "regex_in_file",
+  "doc": "RAP species codes",
+  "file": "organon/prepare.f",
+  "regex": "SCODE3\\(7\\)/\\s+1\\s+351,202,263,242,312,492,920/"
+ },
+ {
+  "id": "orgr-si2",
+  "type": "regex_in_file",
+  "doc": "RAP SI_2",
+  "file": "organon/prepare.f",
+  "regex": "SI_2=4\\.776377\\*SI_1\\*\\*0\\.763530587"
+ },
+ {
+  "id": "orgr-w1",
+  "type": "regex_in_file",
+  "doc": "RAP SWARNING 1",
+  "file": "organon/prepare.f",
+  "regex": "IF\\(SI_1\\.LT\\.20\\.0 \\.OR\\. SI_1\\.GT\\. 90\\.0\\)THEN"
+ },
+ {
+  "id": "orgr-w2",
+  "type": "regex_in_file",
+  "doc": "RAP SWARNING 2",
+  "file": "organon/prepare.f",
+  "regex": "SI_2\\.LT\\.70\\.0 \\.OR\\. SI_2\\.GT\\. 160\\.0"
+ },
+ {
+  "id": "orgr-w3",
+  "type": "regex_in_file",
+  "doc": "RAP MAXHT",
+  "file": "organon/prepare.f",
+  "regex": "CALL WHHLB_H40_EDIT\\(SI_1,20\\.0,150\\.0,MAXHT\\)"
+ },
+ {
+  "id": "orgr-w5",
+  "type": "regex_in_file",
+  "doc": "RAP SWARNING 5",
+  "file": "organon/prepare.f",
+  "regex": "VERSION \\.EQ\\. 4 \\.AND\\. \\(B6SBA \\+ HWSBA\\) \\.LT\\. SBA\\*\\.8"
+ },
+ {
+  "id": "orgr-w8",
+  "type": "regex_in_file",
+  "doc": "RAP SWARNING 8",
+  "file": "organon/prepare.f",
+  "regex": "IF\\(EVEN \\.AND\\. STAGE \\.GT\\. 30\\.\\) SWARNING\\(8\\) = 1"
+ },
+ {
+  "id": "orgr-age",
+  "type": "regex_in_file",
+  "doc": "RAP CKAGE IDXAGE",
+  "file": "organon/prepare.f",
+  "regex": "CASE\\(4\\)\\s+IF\\(SPGRP\\(K\\) \\.EQ\\. 1\\)THEN"
+ },
+ {
+  "id": "orgr-idx",
+  "type": "regex_in_file",
+  "doc": "RAP IDXAGE 30",
+  "file": "organon/prepare.f",
+  "regex": "IDXAGE=30\\.0"
+ },
+ {
+  "id": "orgr-gea",
+  "type": "regex_in_file",
+  "doc": "RAP GEA",
+  "file": "organon/prepare.f",
+  "regex": "GEA=X\\*\\*\\(1\\.0/B2\\)"
+ },
+ {
+  "id": "orgr-gea-b",
+  "type": "regex_in_file",
+  "doc": "RAP GEA B1",
+  "file": "organon/prepare.f",
+  "regex": "B1=-4\\.481266"
+ },
+ {
+  "id": "orgr-gea-x",
+  "type": "regex_in_file",
+  "doc": "RAP GEA X",
+  "file": "organon/prepare.f",
+  "regex": "IF\\(X \\.LT\\. 0\\.03\\) X=0\\.03"
+ },
+ {
+  "id": "orgr-uc",
+  "type": "regex_in_file",
+  "doc": "RAP SI_UC",
+  "file": "organon/start2.f",
+  "regex": "SI_UC=SI_C\\*\\(1\\.0-0\\.36979789\\*EXP\\(-0\\.00042264\\*PDEN\\*\\*1\\.5\\)\\)"
+ },
+ {
+  "id": "orgr-h40",
+  "type": "regex_in_file",
+  "doc": "RAP H40",
+  "file": "organon/start2.f",
+  "regex": "PH40P=H40M\\*EXP\\(B1\\*\\(TAGEP\\*\\*B2-TAGEM\\*\\*B2\\)\\)"
+ },
+ {
+  "id": "orgr-mt-raplbl",
+  "type": "regex_in_file",
+  "doc": "RAP name",
+  "file": "organon/orgvol.f",
+  "regex": "CASE\\(4\\)\\s+! Red Alder Plantations"
+ },
+ {
+  "id": "orgr-mt-swo",
+  "type": "regex_in_file",
+  "doc": "SWO name",
+  "file": "organon/orgvol.f",
+  "regex": "CASE\\(1\\)\\s+! Southwest Oregon"
+ },
+ {
+  "id": "orgr-mt-nwo",
+  "type": "regex_in_file",
+  "doc": "NWO name",
+  "file": "op/sitset.f",
+  "regex": "IF\\(IMODTY \\.EQ\\. 2\\) LABEL='NORTHWEST OREGON"
+ },
+ {
+  "id": "orgr-mt-smc",
+  "type": "regex_in_file",
+  "doc": "SMC name",
+  "file": "op/sitset.f",
+  "regex": "IF\\(IMODTY \\.EQ\\. 3\\) LABEL='STAND MANAGEMENT COOP"
+ },
+ {
+  "id": "orgr-mt-rvars9",
+  "type": "regex_in_file",
+  "doc": "PDEN RVARS(9)",
+  "file": "organon/prepare.f",
+  "regex": "PDEN=RVARS\\(9\\)"
+ },
+ {
+  "id": "orgk-a_hd_swo",
+  "type": "regex_in_file",
+  "doc": "first coefficients of A_HD_SWO",
+  "file": "organon/start2.f",
+  "regex": "7\\.153156143\\s*,\\s*6\\.638003799\\s*,\\s*7\\.181264435"
+ },
+ {
+  "id": "orgk-hd_swo",
+  "type": "regex_in_file",
+  "doc": "first coefficients of HD_SWO",
+  "file": "organon/htgrowth.f",
+  "regex": "7\\.133682298\\s*,\\s*6\\.75286569\\s*,\\s*6\\.27233557"
+ },
+ {
+  "id": "orgk-hd_nwo",
+  "type": "regex_in_file",
+  "doc": "first coefficients of HD_NWO",
+  "file": "organon/htgrowth.f",
+  "regex": "7\\.04524\\s*,\\s*7\\.42808\\s*,\\s*5\\.93792"
+ },
+ {
+  "id": "orgk-hd_smc",
+  "type": "regex_in_file",
+  "doc": "first coefficients of HD_SMC",
+  "file": "organon/htgrowth.f",
+  "regex": "7\\.262195456\\s*,\\s*7\\.42808\\s*,\\s*6\\.555344622"
+ },
+ {
+  "id": "orgk-hd40_swo",
+  "type": "regex_in_file",
+  "doc": "first coefficients of HD40_SWO",
+  "file": "organon/start2.f",
+  "regex": "\\-3\\.485635287\\s*,\\s*\\-4\\.376160718\\s*,\\s*\\-4\\.047994965"
+ },
+ {
+  "id": "orgk-hd40_nwo",
+  "type": "regex_in_file",
+  "doc": "first coefficients of HD40_NWO",
+  "file": "organon/start2.f",
+  "regex": "\\-2\\.857232223\\s*,\\s*\\-2\\.790360488"
+ },
+ {
+  "id": "orgk-hd40_smc",
+  "type": "regex_in_file",
+  "doc": "first coefficients of HD40_SMC",
+  "file": "organon/start2.f",
+  "regex": "\\-2\\.857232223\\s*,\\s*\\-2\\.790360488"
+ },
+ {
+  "id": "orgk-a_hcb_swo",
+  "type": "regex_in_file",
+  "doc": "first coefficients of A_HCB_SWO",
+  "file": "organon/start2.f",
+  "regex": "1\\.990155033\\s*,\\s*4\\.800089990\\s*,\\s*2\\.024723585"
+ },
+ {
+  "id": "orgk-hcb_swo",
+  "type": "regex_in_file",
+  "doc": "first coefficients of HCB_SWO",
+  "file": "organon/crngrow.f",
+  "regex": "1\\.797136911\\s*,\\s*3\\.451045887\\s*,\\s*1\\.656364063"
+ },
+ {
+  "id": "orgk-hcb_nwo",
+  "type": "regex_in_file",
+  "doc": "first coefficients of HCB_NWO",
+  "file": "organon/crngrow.f",
+  "regex": "1\\.94093\\s*,\\s*1\\.04746\\s*,\\s*1\\.92682"
+ },
+ {
+  "id": "orgk-hcb_smc",
+  "type": "regex_in_file",
+  "doc": "first coefficients of HCB_SMC",
+  "file": "organon/crngrow.f",
+  "regex": "6\\.18464679\\s*,\\s*1\\.04746\\s*,\\s*1\\.92682"
+ },
+ {
+  "id": "orgk-mcw_swo",
+  "type": "regex_in_file",
+  "doc": "first coefficients of MCW_SWO",
+  "file": "organon/crngrow.f",
+  "regex": "4\\.6366\\s*,\\s*6\\.1880\\s*,\\s*3\\.4835"
+ },
+ {
+  "id": "orgk-mcw_nwo",
+  "type": "regex_in_file",
+  "doc": "first coefficients of MCW_NWO",
+  "file": "organon/crngrow.f",
+  "regex": "4\\.6198\\s*,\\s*6\\.1880\\s*,\\s*4\\.3586"
+ },
+ {
+  "id": "orgk-mcw_smc",
+  "type": "regex_in_file",
+  "doc": "first coefficients of MCW_SMC",
+  "file": "organon/crngrow.f",
+  "regex": "4\\.6198\\s*,\\s*6\\.1880\\s*,\\s*4\\.5652"
+ },
+ {
+  "id": "orgk-dib_swo",
+  "type": "regex_in_file",
+  "doc": "first coefficients of DIB_SWO",
+  "file": "organon/diamcal.f",
+  "regex": "0\\.903563\\s*,\\s*0\\.904973\\s*,\\s*0\\.809427"
+ },
+ {
+  "id": "orgk-dib_nwo",
+  "type": "regex_in_file",
+  "doc": "first coefficients of DIB_NWO",
+  "file": "organon/diamcal.f",
+  "regex": "0\\.971330\\s*,\\s*0\\.904973\\s*,\\s*0\\.933707"
+ },
+ {
+  "id": "orgk-dib_smc",
+  "type": "regex_in_file",
+  "doc": "first coefficients of DIB_SMC",
+  "file": "organon/diamcal.f",
+  "regex": "0\\.971330\\s*,\\s*0\\.904973\\s*,\\s*0\\.933707"
+ },
+ {
+  "id": "orgg-form",
+  "type": "regex_in_file",
+  "doc": "DG equation form",
+  "file": "organon/diagro.f",
+  "regex": "LNDG=B0\\s+1\\s+\\+B1\\*LOG\\(DBH\\+K1\\)\\s+2\\s+\\+B2\\*DBH\\*\\*K2\\s+3\\s+\\+B3\\*LOG\\(\\(CR\\+0\\.2\\)/1\\.2\\)\\s+4\\s+\\+B4\\*LOG\\(SITE\\)\\s+5\\s+\\+B5\\*\\(\\(SBAL1\\*\\*K3\\)/LOG\\(DBH\\+K4\\)\\)\\s+6\\s+\\+B6\\*SQRT\\(SBA1\\)"
+ },
+ {
+  "id": "orgg-cradj",
+  "type": "regex_in_file",
+  "doc": "CRADJ",
+  "file": "organon/diagro.f",
+  "regex": "IF\\(CR \\.LE\\. 0\\.17\\) CRADJ=1\\.0-EXP\\(-\\(25\\.0\\*CR\\)\\*\\*2\\.0\\)"
+ },
+ {
+  "id": "orgg-dg",
+  "type": "regex_in_file",
+  "doc": "DG",
+  "file": "organon/diagro.f",
+  "regex": "DG=EXP\\(LNDG\\)\\*CRADJ\\*ADJ"
+ },
+ {
+  "id": "orgg-swo-adj1",
+  "type": "regex_in_file",
+  "doc": "SWO ADJ g1",
+  "file": "organon/diagro.f",
+  "regex": "IF\\(ISPGRP \\.EQ\\. 1\\) THEN\\s+ADJ=0\\.8938"
+ },
+ {
+  "id": "orgg-nwo-adj1",
+  "type": "regex_in_file",
+  "doc": "NWO ADJ g1",
+  "file": "organon/diagro.f",
+  "regex": "ADJ=0\\.7011014"
+ },
+ {
+  "id": "orgg-smc-adj3",
+  "type": "regex_in_file",
+  "doc": "SMC ADJ g3",
+  "file": "organon/diagro.f",
+  "regex": "ELSEIF\\(ISPGRP \\.EQ\\. 3\\) THEN\\s+ADJ=1\\.0\\s+ELSEIF\\(ISPGRP \\.EQ\\. 6\\) THEN\\s+ADJ=0\\.7928\\s+ELSEIF\\(ISPGRP \\.EQ\\. 8\\) THEN\\s+ADJ=1\\.0\\s+ELSE\\s+ADJ=0\\.8\\s+ENDIF\\s+DG=EXP\\(LNDG\\)\\*CRADJ\\*ADJ\\s+RETURN\\s+END\\s+\\*+\\s+SUBROUTINE DG_RAP"
+ },
+ {
+  "id": "orgg-site",
+  "type": "regex_in_file",
+  "doc": "DG site WH",
+  "file": "organon/diagro.f",
+  "regex": "IF\\(ISP \\.EQ\\. 263\\) THEN\\s+SITE=SI_2"
+ },
+ {
+  "id": "orgg-thin",
+  "type": "regex_in_file",
+  "doc": "THINADJ",
+  "file": "organon/diagro.f",
+  "regex": "THINADJ=1\\.0\\+PT1\\*PREM\\*\\*PT2\\*EXP\\(PT3\\*\\(XTIME-YT\\(1\\)\\)\\)"
+ },
+ {
+  "id": "orgg-prem",
+  "type": "regex_in_file",
+  "doc": "PREM cap",
+  "file": "organon/diagro.f",
+  "regex": "IF\\(PREM \\.GT\\. 0\\.75\\) PREM=0\\.75"
+ },
+ {
+  "id": "orgg-pt1wh",
+  "type": "regex_in_file",
+  "doc": "PT WH",
+  "file": "organon/diagro.f",
+  "regex": "PT1=0\\.723095045"
+ },
+ {
+  "id": "orgg-pt1",
+  "type": "regex_in_file",
+  "doc": "PT other",
+  "file": "organon/diagro.f",
+  "regex": "PT1=0\\.6203827985"
+ },
+ {
+  "id": "orgg-pt3",
+  "type": "regex_in_file",
+  "doc": "PT3",
+  "file": "organon/diagro.f",
+  "regex": "PT3=-0\\.2644085320"
+ },
+ {
+  "id": "orgg-thx",
+  "type": "regex_in_file",
+  "doc": "THINX1",
+  "file": "organon/diagro.f",
+  "regex": "THINX1=THINX1\\+BART\\(I\\)\\*EXP\\(\\(PT3/PT2\\)\\*\\(YT\\(1\\)-YT\\(I\\)\\)\\)"
+ },
+ {
+  "id": "orgg-fert",
+  "type": "regex_in_file",
+  "doc": "FERTADJ",
+  "file": "organon/diagro.f",
+  "regex": "FERTADJ=1\\.0\\+\\(PF1\\*\\(\\(PN\\(1\\)/800\\.0\\)\\+FERTX1\\)\\*\\*PF2\\*FERTX2\\)\\*FALDWN"
+ },
+ {
+  "id": "orgg-fert2",
+  "type": "regex_in_file",
+  "doc": "FERTX2",
+  "file": "organon/diagro.f",
+  "regex": "FERTX2=EXP\\(PF3\\*\\(XTIME-YF\\(1\\)\\)\\+PF4\\*\\(SI_1/100\\.0\\)\\*\\*PF5\\)"
+ },
+ {
+  "id": "orgg-pf1",
+  "type": "regex_in_file",
+  "doc": "PF1 DF",
+  "file": "organon/diagro.f",
+  "regex": "PF1=1\\.368661121"
+ },
+ {
+  "id": "orgg-bal",
+  "type": "regex_in_file",
+  "doc": "BAL > 100",
+  "file": "organon/diagro.f",
+  "regex": "IF\\(DBH \\.GT\\. 100\\.0\\) THEN\\s+BAL=0\\.0"
+ },
+ {
+  "id": "orgg-dgro-grow",
+  "type": "regex_in_file",
+  "doc": "GG SNC applied to DF",
+  "file": "organon/grow.f",
+  "regex": "IF\\(TDATAI\\(I,1\\) \\.EQ\\. 202\\) THEN\\s+GROWTH\\(I,2\\)=GROWTH\\(I,2\\)\\*DGMOD_GG\\*DGMOD_SNC"
+ },
+ {
+  "id": "orgg-upd",
+  "type": "regex_in_file",
+  "doc": "DBH update",
+  "file": "organon/grow.f",
+  "regex": "TDATAR\\(I,1\\)=TDATAR\\(I,1\\)\\+GROWTH\\(I,2\\)"
+ },
+ {
+  "id": "orgg-gg-call",
+  "type": "regex_in_file",
+  "doc": "GG call",
+  "file": "organon/grow.f",
+  "regex": "IF\\(STAGE \\.GT\\. 0 \\.AND\\. GENETICS\\) THEN"
+ },
+ {
+  "id": "orgg-snc-call",
+  "type": "regex_in_file",
+  "doc": "SNC call",
+  "file": "organon/grow.f",
+  "regex": "IF\\(SWISSNC \\.AND\\. \\(VERSION \\.EQ\\. 2 \\.OR\\. VERSION \\.EQ\\. 3\\)\\) THEN"
+ },
+ {
+  "id": "orgg-gg",
+  "type": "regex_in_file",
+  "doc": "GG modifier",
+  "file": "organon/growth_mods.f",
+  "regex": "DGMOD=1\\.0\\+A\\*XGWDG"
+ },
+ {
+  "id": "orgg-gga1",
+  "type": "regex_in_file",
+  "doc": "GG A1",
+  "file": "organon/growth_mods.f",
+  "regex": "A1=0\\.0101054"
+ },
+ {
+  "id": "orgg-gga2",
+  "type": "regex_in_file",
+  "doc": "GG A2",
+  "file": "organon/growth_mods.f",
+  "regex": "A2=0\\.0031"
+ },
+ {
+  "id": "orgg-snc",
+  "type": "regex_in_file",
+  "doc": "SNC modifier",
+  "file": "organon/growth_mods.f",
+  "regex": "DGMOD=1\\.0-EXP\\(A0\\+A1\\*XFR\\*\\*A2\\)"
+ },
+ {
+  "id": "orgg-snca0",
+  "type": "regex_in_file",
+  "doc": "SNC A0",
+  "file": "organon/growth_mods.f",
+  "regex": "A0=-1\\.02300676"
+ },
+ {
+  "id": "orgg-snca1",
+  "type": "regex_in_file",
+  "doc": "SNC A1",
+  "file": "organon/growth_mods.f",
+  "regex": "A1=-0\\.11705018"
+ },
+ {
+  "id": "orgg-si",
+  "type": "regex_in_file",
+  "doc": "SI minus 4.5",
+  "file": "organon/execute2.f",
+  "regex": "SI_1=SITE_1-4\\.5"
+ },
+ {
+  "id": "orgg-sstats",
+  "type": "regex_in_file",
+  "doc": "SSTATS BA",
+  "file": "organon/statsorg.f",
+  "regex": "BA=DBH\\*DBH\\*EXPAN\\*0\\.005454154"
+ },
+ {
+  "id": "orgg-expan-oc",
+  "type": "regex_in_file",
+  "doc": "EXPAN1 = PROB",
+  "file": "oc/dgdriv.f",
+  "regex": "EXPAN1\\(I\\) = PROB\\(I\\)"
+ },
+ {
+  "id": "orgg-bart-oc",
+  "type": "regex_in_file",
+  "doc": "BART(1)",
+  "file": "oc/dgdriv.f",
+  "regex": "BART\\(1\\) = OLDBA - ATBA"
+ },
+ {
+  "id": "orgg-yst-oc",
+  "type": "regex_in_file",
+  "doc": "YST(1)",
+  "file": "oc/dgdriv.f",
+  "regex": "YST\\(1\\)  = REAL\\( \\( CYCLG - 1"
+ },
+ {
+  "id": "orgg-pn-oc",
+  "type": "regex_in_file",
+  "doc": "PN 0",
+  "file": "oc/grinit.f",
+  "regex": "PN\\(I\\)  = 0\\.0"
+ },
+ {
+  "id": "orgg-inds14-oc",
+  "type": "regex_in_file",
+  "doc": "INDS(14) 0",
+  "file": "oc/grinit.f",
+  "regex": "INDS\\(14\\)= 0"
+ },
+ {
+  "id": "orgg-inds15-oc",
+  "type": "regex_in_file",
+  "doc": "INDS(15) 0",
+  "file": "oc/grinit.f",
+  "regex": "INDS\\(15\\)= 0"
+ },
+ {
+  "id": "orgg-bart-op",
+  "type": "regex_in_file",
+  "doc": "BART(1)",
+  "file": "op/dgdriv.f",
+  "regex": "BART\\(1\\) = OLDBA - ATBA"
+ },
+ {
+  "id": "orgg-yst-op",
+  "type": "regex_in_file",
+  "doc": "YST(1)",
+  "file": "op/dgdriv.f",
+  "regex": "YST\\(1\\)  = REAL\\( \\( CYCLG - 1"
+ },
+ {
+  "id": "orgg-pn-op",
+  "type": "regex_in_file",
+  "doc": "PN 0",
+  "file": "op/grinit.f",
+  "regex": "PN\\(I\\)  = 0\\.0"
+ },
+ {
+  "id": "orgg-inds14-op",
+  "type": "regex_in_file",
+  "doc": "INDS(14) 0",
+  "file": "op/grinit.f",
+  "regex": "INDS\\(14\\)= 0"
+ },
+ {
+  "id": "orgg-inds15-op",
+  "type": "regex_in_file",
+  "doc": "INDS(15) 0",
+  "file": "op/grinit.f",
+  "regex": "INDS\\(15\\)= 0"
+ },
+ {
+  "id": "orgk-dg_swo",
+  "type": "regex_in_file",
+  "doc": "first coefficients of DG_SWO",
+  "file": "organon/diagro.f",
+  "regex": "\\-5\\.35558894\\s*,\\s*"
+ },
+ {
+  "id": "orgk-dg_nwo_run",
+  "type": "regex_in_file",
+  "doc": "first coefficients of DG_NWO_RUN",
+  "file": "organon/diagro.f",
+  "regex": "\\-4\\.69624\\s*,\\s*"
+ },
+ {
+  "id": "orgk-dg_smc",
+  "type": "regex_in_file",
+  "doc": "first coefficients of DG_SMC",
+  "file": "organon/diagro.f",
+  "regex": "\\-5\\.34253119\\s*,\\s*"
+ },
+ {
+  "id": "orgl-class-diamcal",
+  "type": "regex_in_file",
+  "doc": "class above 50 inches",
+  "file": "organon/diamcal.f",
+  "regex": "IF\\(DBH \\.GT\\. 50\\.0\\)THEN\\s+L=INT\\(DBH-49\\.0\\)\\s+IF\\(L\\.GT\\.52\\) L=52"
+ },
+ {
+  "id": "orgl-all-diamcal",
+  "type": "regex_in_file",
+  "doc": "record above 50 adds to all 500",
+  "file": "organon/diamcal.f",
+  "regex": "DO K=1,500\\s+CCFL\\(K\\)=CCFL\\(K\\)\\+CCF"
+ },
+ {
+  "id": "orgl-ll-diamcal",
+  "type": "regex_in_file",
+  "doc": "record above 50 adds to CCFLL",
+  "file": "organon/diamcal.f",
+  "regex": "DO K=1,L-1\\s+CCFLL\\(K\\)=CCFLL\\(K\\)\\+CCF"
+ },
+ {
+  "id": "orgl-tenth-diamcal",
+  "type": "regex_in_file",
+  "doc": "class tenth inch",
+  "file": "organon/diamcal.f",
+  "regex": "L=INT\\(DBH\\*10\\.0?\\+\\.5\\)"
+ },
+ {
+  "id": "orgl-class-statsorg",
+  "type": "regex_in_file",
+  "doc": "class above 50 inches",
+  "file": "organon/statsorg.f",
+  "regex": "IF\\(DBH \\.GT\\. 50\\.0\\)THEN\\s+L=INT\\(DBH-49\\.0\\)\\s+IF\\(L\\.GT\\.52\\) L=52"
+ },
+ {
+  "id": "orgl-all-statsorg",
+  "type": "regex_in_file",
+  "doc": "record above 50 adds to all 500",
+  "file": "organon/statsorg.f",
+  "regex": "DO K=1,500\\s+CCFL\\(K\\)=CCFL\\(K\\)\\+CCF"
+ },
+ {
+  "id": "orgl-ll-statsorg",
+  "type": "regex_in_file",
+  "doc": "record above 50 adds to CCFLL",
+  "file": "organon/statsorg.f",
+  "regex": "DO K=1,L-1\\s+CCFLL\\(K\\)=CCFLL\\(K\\)\\+CCF"
+ },
+ {
+  "id": "orgl-tenth-statsorg",
+  "type": "regex_in_file",
+  "doc": "class tenth inch",
+  "file": "organon/statsorg.f",
+  "regex": "L=INT\\(DBH\\*10\\.0?\\+\\.5\\)"
+ },
+ {
+  "id": "orgl-skip-sstats",
+  "type": "regex_in_file",
+  "doc": "SSTATS skip",
+  "file": "organon/statsorg.f",
+  "regex": "IF\\(TDATAR\\(I,4\\) \\.LT\\. 0\\.0001\\) CYCLE"
+ },
+ {
+  "id": "orgl-skip-ssum",
+  "type": "regex_in_file",
+  "doc": "SSUM skip",
+  "file": "organon/diamcal.f",
+  "regex": "IF\\(EX \\.LE\\. 0\\.0\\) CYCLE"
+ },
+ {
+  "id": "orgl-get-start2",
+  "type": "regex_in_file",
+  "doc": "GET_CCFL lookup",
+  "file": "organon/start2.f",
+  "regex": "IF\\(DBH \\.GT\\. 100\\.0\\) THEN\\s+CCFL=0\\.0\\s+ELSEIF\\(DBH \\.GT\\. 50\\.0\\)THEN\\s+K=INT\\(DBH-49\\.0\\)\\s+CCFL=CCFLL1\\(K\\)"
+ },
+ {
+  "id": "orgl-get-crngrow",
+  "type": "regex_in_file",
+  "doc": "GET_CCFL lookup",
+  "file": "organon/crngrow.f",
+  "regex": "IF\\(DBH \\.GT\\. 100\\.0\\) THEN\\s+CCFL=0\\.0\\s+ELSEIF\\(DBH \\.GT\\. 50\\.0\\)THEN\\s+K=INT\\(DBH-49\\.0\\)\\s+CCFL=CCFLL1\\(K\\)"
+ },
+ {
+  "id": "orgl-getbal-diamcal",
+  "type": "regex_in_file",
+  "doc": "GET_BAL lookup",
+  "file": "organon/diamcal.f",
+  "regex": "IF\\(DBH \\.GT\\. 100\\.0\\) THEN\\s+BAL=0\\.0\\s+ELSEIF\\(DBH \\.GT\\. 50\\.0\\)THEN\\s+K=INT\\(DBH-49\\.0\\)\\s+BAL=BALL1\\(K\\)"
+ },
+ {
+  "id": "orgf-lorganon-oc",
+  "type": "regex_in_file",
+  "doc": "LORGANON true",
+  "file": "oc/grinit.f",
+  "regex": "LORGANON  = \\.TRUE\\."
+ },
+ {
+  "id": "orgf-lorgprep-oc",
+  "type": "regex_in_file",
+  "doc": "LORGPREP false",
+  "file": "oc/grinit.f",
+  "regex": "LORGPREP  = \\.FALSE\\."
+ },
+ {
+  "id": "orgf-inds4-oc",
+  "type": "regex_in_file",
+  "doc": "INDS(4) 1",
+  "file": "oc/grinit.f",
+  "regex": "INDS\\(4\\) = 1"
+ },
+ {
+  "id": "orgf-inds9-oc",
+  "type": "regex_in_file",
+  "doc": "INDS(9) 1",
+  "file": "oc/grinit.f",
+  "regex": "INDS\\(9\\) = 1"
+ },
+ {
+  "id": "orgf-rvars-oc",
+  "type": "regex_in_file",
+  "doc": "RVARS 0",
+  "file": "oc/grinit.f",
+  "regex": "RVARS\\(I\\) = 0\\.0"
+ },
+ {
+  "id": "orgf-stor-oc",
+  "type": "regex_in_file",
+  "doc": "STOR 0",
+  "file": "oc/grinit.f",
+  "regex": "STOR\\(I\\) = 0\\.0"
+ },
+ {
+  "id": "orgf-acalib-oc",
+  "type": "regex_in_file",
+  "doc": "ACALIB 1",
+  "file": "oc/grinit.f",
+  "regex": "ACALIB\\(1,I\\)  = 1\\.0"
+ },
+ {
+  "id": "orgf-cyclg-oc",
+  "type": "regex_in_file",
+  "doc": "CYCLG",
+  "file": "oc/dgdriv.f",
+  "regex": "CYCLG = ICYC - 1"
+ },
+ {
+  "id": "orgf-bhage-oc",
+  "type": "regex_in_file",
+  "doc": "DGDRIV BHAGE",
+  "file": "oc/dgdriv.f",
+  "regex": "BHAGE = STAGE - 5"
+ },
+ {
+  "id": "orgf-lorganon-op",
+  "type": "regex_in_file",
+  "doc": "LORGANON true",
+  "file": "op/grinit.f",
+  "regex": "LORGANON  = \\.TRUE\\."
+ },
+ {
+  "id": "orgf-lorgprep-op",
+  "type": "regex_in_file",
+  "doc": "LORGPREP false",
+  "file": "op/grinit.f",
+  "regex": "LORGPREP  = \\.FALSE\\."
+ },
+ {
+  "id": "orgf-inds4-op",
+  "type": "regex_in_file",
+  "doc": "INDS(4) 1",
+  "file": "op/grinit.f",
+  "regex": "INDS\\(4\\) = 1"
+ },
+ {
+  "id": "orgf-inds9-op",
+  "type": "regex_in_file",
+  "doc": "INDS(9) 1",
+  "file": "op/grinit.f",
+  "regex": "INDS\\(9\\) = 1"
+ },
+ {
+  "id": "orgf-rvars-op",
+  "type": "regex_in_file",
+  "doc": "RVARS 0",
+  "file": "op/grinit.f",
+  "regex": "RVARS\\(I\\) = 0\\.0"
+ },
+ {
+  "id": "orgf-stor-op",
+  "type": "regex_in_file",
+  "doc": "STOR 0",
+  "file": "op/grinit.f",
+  "regex": "STOR\\(I\\) = 0\\.0"
+ },
+ {
+  "id": "orgf-acalib-op",
+  "type": "regex_in_file",
+  "doc": "ACALIB 1",
+  "file": "op/grinit.f",
+  "regex": "ACALIB\\(1,I\\)  = 1\\.0"
+ },
+ {
+  "id": "orgf-cyclg-op",
+  "type": "regex_in_file",
+  "doc": "CYCLG",
+  "file": "op/dgdriv.f",
+  "regex": "CYCLG = ICYC - 1"
+ },
+ {
+  "id": "orgf-bhage-op",
+  "type": "regex_in_file",
+  "doc": "DGDRIV BHAGE",
+  "file": "op/dgdriv.f",
+  "regex": "BHAGE = STAGE - 5"
+ },
+ {
+  "id": "orgf-npts",
+  "type": "regex_in_file",
+  "doc": "NPTS 1",
+  "file": "oc/dgdriv.f",
+  "regex": "NPTS=1"
+ },
+ {
+  "id": "orgf-fvs-7",
+  "type": "regex_in_file",
+  "doc": "restart code 7",
+  "file": "base/fvs.f",
+  "regex": "if \\(IRSTRTCD\\.eq\\.7\\) goto 19"
+ },
+ {
+  "id": "orgf-fvs-ge1",
+  "type": "regex_in_file",
+  "doc": "restart code 1 or more",
+  "file": "base/fvs.f",
+  "regex": "if \\(IRSTRTCD\\.ge\\.1\\) goto 41"
+ },
+ {
+  "id": "orgf-fvs-icyc1",
+  "type": "regex_in_file",
+  "doc": "ICYC 1 before CRATET",
+  "file": "base/fvs.f",
+  "regex": "ICYC = 1\\s+C\\s+C\\s+SET THE OPTION POINTERS"
+ },
+ {
+  "id": "orgf-fvs-icyc0",
+  "type": "regex_in_file",
+  "doc": "ICYC 0 after CRATET",
+  "file": "base/fvs.f",
+  "regex": "CALL CRATET\\s+C\\s+C\\s+SET CALIBRATION AND FLAG BEST TREE RECORDS FOR ESTAB\\. MODEL\\.\\s+C\\s+CALL ESFLTR\\s+C\\s+ICYC = 0"
+ },
+ {
+  "id": "orgf-initre",
+  "type": "regex_in_file",
+  "doc": "GRINIT from INITRE",
+  "file": "vbase/initre.f",
+  "regex": "CALL GRINIT"
+ },
+ {
+  "id": "orgf-sitset",
+  "type": "regex_in_file",
+  "doc": "SITSET from INITRE",
+  "file": "vbase/initre.f",
+  "regex": "CALL SITSET"
+ },
+ {
+  "id": "orgf-putstd",
+  "type": "regex_in_file",
+  "doc": "VARPUT",
+  "file": "pg/putstd.f",
+  "regex": "CALL VARPUT"
+ },
+ {
+  "id": "orgf-getstd",
+  "type": "regex_in_file",
+  "doc": "VARGET",
+  "file": "pg/getstd.f",
+  "regex": "CALL VARGET"
+ },
+ {
+  "id": "orgf-varput-inds",
+  "type": "regex_in_file",
+  "doc": "VARPUT INDS",
+  "file": "organon/varput.f",
+  "regex": "INDS,\\s+30"
+ },
+ {
+  "id": "orgf-varput-stor",
+  "type": "regex_in_file",
+  "doc": "VARPUT STOR",
+  "file": "organon/varput.f",
+  "regex": "STOR,\\s+30"
+ },
+ {
+  "id": "orgf-varput-lorg",
+  "type": "regex_in_file",
+  "doc": "VARPUT LORGPREP",
+  "file": "organon/varput.f",
+  "regex": "LOGICS \\( 3\\) = LORGPREP"
+ },
+ {
+  "id": "orgf-varput-acalib",
+  "type": "regex_in_file",
+  "doc": "VARPUT ACALIB",
+  "file": "organon/varput.f",
+  "regex": "ACALIB\\(I,II\\)"
+ },
+ {
+  "id": "orgf-submax-cond",
+  "type": "regex_in_file",
+  "doc": "SUBMAX condition",
+  "file": "organon/execute2.f",
+  "regex": "IF\\(CYCLG \\.LE\\. 0 \\.OR\\. A1 \\.EQ\\. 0\\.0 \\.OR\\. A2 \\.EQ\\. 0\\.0\\s+&\\s+\\.OR\\. OSTORY \\.OR\\. INGRO \\.OR\\. B6THIN\\) THEN"
+ },
+ {
+  "id": "orgf-stor-in",
+  "type": "regex_in_file",
+  "doc": "STOR read",
+  "file": "organon/execute2.f",
+  "regex": "A1=STOR\\(3\\)"
+ },
+ {
+  "id": "orgf-stor-out",
+  "type": "regex_in_file",
+  "doc": "STOR write",
+  "file": "organon/execute2.f",
+  "regex": "STOR\\(6\\)=PA1MAX"
+ },
+ {
+  "id": "orgf-excage",
+  "type": "regex_in_file",
+  "doc": "EXCAGE SWO",
+  "file": "organon/execute2.f",
+  "regex": "EXCAGE=500-\\(CYCLG\\+1\\)\\*5"
+ },
+ {
+  "id": "orgf-submax-a2",
+  "type": "regex_in_file",
+  "doc": "SUBMAX A2",
+  "file": "organon/submax.f",
+  "regex": "A2=0\\.62305"
+ },
+ {
+  "id": "orgf-iorg-inp",
+  "type": "regex_in_file",
+  "doc": "INP sets LORGPREP",
+  "file": "vorganon/orin.f",
+  "regex": "LORGPREP=\\.TRUE\\."
+ },
+ {
+  "id": "orgf-orgoff",
+  "type": "regex_in_file",
+  "doc": "ORGOFF",
+  "file": "vorganon/orin.f",
+  "regex": "LORGANON = \\.FALSE\\."
+ },
+ {
+  "id": "orgi-fmt1",
+  "type": "regex_in_file",
+  "doc": "line 1 format",
+  "file": "vorganon/org_intree.f",
+  "regex": "404 FORMAT\\(A20,2I4,2F5\\.1,2A1,2I3,3I4,3I1,19X,3F5\\.0,F6\\.0\\)"
+ },
+ {
+  "id": "orgi-fmt-cal",
+  "type": "regex_in_file",
+  "doc": "calibration lines format",
+  "file": "vorganon/org_intree.f",
+  "regex": "406 FORMAT\\(19F5\\.2\\)"
+ },
+ {
+  "id": "orgi-fmt5",
+  "type": "regex_in_file",
+  "doc": "line 5 format",
+  "file": "vorganon/org_intree.f",
+  "regex": "408 FORMAT\\(5A1,5I1,5F4\\.1,5F6\\.1\\)"
+ },
+ {
+  "id": "orgi-fmt-tree",
+  "type": "regex_in_file",
+  "doc": "tree format",
+  "file": "vorganon/org_intree.f",
+  "regex": "410 FORMAT\\(I3,2I2,2F5\\.1,F4\\.2,F8\\.4,F5\\.2,I3,T1,A3\\)"
+ },
+ {
+  "id": "orgi-oc-site",
+  "type": "regex_in_file",
+  "doc": "OC site",
+  "file": "vorganon/org_intree.f",
+  "regex": "SITEAR\\(7\\) = SITE1"
+ },
+ {
+  "id": "orgi-oc-site2",
+  "type": "regex_in_file",
+  "doc": "OC site 2",
+  "file": "vorganon/org_intree.f",
+  "regex": "SITEAR\\(18\\) = SITE2"
+ },
+ {
+  "id": "orgi-op-site",
+  "type": "regex_in_file",
+  "doc": "OP site",
+  "file": "vorganon/org_intree.f",
+  "regex": "SITEAR\\(16\\) = SITE1"
+ },
+ {
+  "id": "orgi-op-site2",
+  "type": "regex_in_file",
+  "doc": "OP site 2",
+  "file": "vorganon/org_intree.f",
+  "regex": "SITEAR\\(19\\) = SITE2"
+ },
+ {
+  "id": "orgi-oc-sdi",
+  "type": "regex_in_file",
+  "doc": "OC SDI",
+  "file": "vorganon/org_intree.f",
+  "regex": "IF\\(OMSDI_1 \\.GT\\. 0\\.\\) SDIDEF\\( 7\\) = OMSDI_1"
+ },
+ {
+  "id": "orgi-op-sdi2",
+  "type": "regex_in_file",
+  "doc": "OP SDI 2",
+  "file": "vorganon/org_intree.f",
+  "regex": "IF\\(OMSDI_2 \\.GT\\. 0\\.\\) SDIDEF\\(15\\) = OMSDI_2"
+ },
+ {
+  "id": "orgi-even",
+  "type": "regex_in_file",
+  "doc": "EVEN F",
+  "file": "vorganon/org_intree.f",
+  "regex": "IF\\(EVEN \\.EQ\\. 'F'\\)INDS\\(4\\) = 0"
+ },
+ {
+  "id": "orgi-rad",
+  "type": "regex_in_file",
+  "doc": "RAD F",
+  "file": "vorganon/org_intree.f",
+  "regex": "IF\\(RAD  \\.EQ\\. 'F'\\)INDS\\(3\\) = 0"
+ },
+ {
+  "id": "orgi-age",
+  "type": "regex_in_file",
+  "doc": "OSTAGE",
+  "file": "vorganon/org_intree.f",
+  "regex": "IF\\(OSTAGE \\.GT\\. 0\\.\\)IAGE = OSTAGE"
+ },
+ {
+  "id": "orgi-over",
+  "type": "regex_in_file",
+  "doc": "OVER",
+  "file": "vorganon/org_intree.f",
+  "regex": "IF\\(OVER \\.GT\\. 0\\) IMODTY = OVER"
+ },
+ {
+  "id": "orgi-npts",
+  "type": "regex_in_file",
+  "doc": "ONPTS",
+  "file": "vorganon/org_intree.f",
+  "regex": "IF\\(ONPTS \\.GT\\. 0\\)IPTINV = ONPTS"
+ },
+ {
+  "id": "orgi-cal",
+  "type": "regex_in_file",
+  "doc": "calibration replace",
+  "file": "vorganon/org_intree.f",
+  "regex": "IF\\(OCALIB\\(I,II\\) \\.NE\\. 1\\.\\) ACALIB\\(I,II\\)=OCALIB\\(I,II\\)"
+ },
+ {
+  "id": "orgi-prob",
+  "type": "regex_in_file",
+  "doc": "PROB",
+  "file": "vorganon/org_intree.f",
+  "regex": "PROB\\(I\\) = OEXPF\\s"
+ },
+ {
+  "id": "orgi-icr",
+  "type": "regex_in_file",
+  "doc": "ICR",
+  "file": "vorganon/org_intree.f",
+  "regex": "ICR\\(I\\) = NINT\\(OCR \\* 100\\.\\)"
+ },
+ {
+  "id": "orgi-dg",
+  "type": "regex_in_file",
+  "doc": "DG",
+  "file": "vorganon/org_intree.f",
+  "regex": "DG\\(I\\) = ODGRO"
+ },
+ {
+  "id": "orgi-isp",
+  "type": "regex_in_file",
+  "doc": "ISPECL",
+  "file": "vorganon/org_intree.f",
+  "regex": "ISPECL\\(I\\) = OUSER"
+ },
+ {
+  "id": "orgi-ith",
+  "type": "regex_in_file",
+  "doc": "history code 1",
+  "file": "vorganon/org_intree.f",
+  "regex": "ITH = 1"
+ },
+ {
+  "id": "orgi-zero",
+  "type": "regex_in_file",
+  "doc": "CSPI blank",
+  "file": "vorganon/org_intree.f",
+  "regex": "IF\\(CSPI\\(1:1\\) \\.EQ\\. ' '\\) CSPI\\(1:1\\)='0'"
+ },
+ {
+  "id": "orgi-ldeltr",
+  "type": "regex_in_file",
+  "doc": "DBH drop",
+  "file": "vorganon/org_intree.f",
+  "regex": "LDELTR = \\(DBH\\(I\\) \\.LT\\. 0\\.0001\\)"
+ },
+ {
+  "id": "orgi-keyword",
+  "type": "regex_in_file",
+  "doc": "INPFILE keyword",
+  "file": "vorganon/orin.f",
+  "regex": "'INPFILE '"
+ },
+ {
+  "id": "orgi-open",
+  "type": "regex_in_file",
+  "doc": "OPEN unit 80",
+  "file": "vorganon/orin.f",
+  "regex": "OPEN\\(UNIT=ORGINP,FILE=TRIM\\(FNAME\\),STATUS='OLD',RECL=101,ERR=420\\)"
+ },
+ {
+  "id": "orgi-baf",
+  "type": "regex_in_file",
+  "doc": "BAF",
+  "file": "vorganon/orin.f",
+  "regex": "BAF = -1\\.0"
+ },
+ {
+  "id": "orgi-brk",
+  "type": "regex_in_file",
+  "doc": "BRK",
+  "file": "vorganon/orin.f",
+  "regex": "BRK = 0\\.0"
+ },
+ {
+  "id": "orgi-notre",
+  "type": "regex_in_file",
+  "doc": "LNOTRE true",
+  "file": "vorganon/orin.f",
+  "regex": "LNOTRE=\\.TRUE\\."
+ },
+ {
+  "id": "orgi-fp2",
+  "type": "regex_in_file",
+  "doc": "NOTRE FP2",
+  "file": "base/notre.f",
+  "regex": "FP2=-BAF/PI"
+ },
+ {
+  "id": "orgi-notre-p",
+  "type": "regex_in_file",
+  "doc": "NOTRE P",
+  "file": "base/notre.f",
+  "regex": "P = P\\*VP/\\(D\\*D\\) \\+ P\\*FP2"
+ },
+ {
+  "id": "orgi-sitset-age",
+  "type": "regex_in_file",
+  "doc": "uneven when IAGE 0",
+  "file": "oc/sitset.f",
+  "regex": "IF\\(IAGE \\.EQ\\. 0\\) THEN\\s+IF\\(INDS\\(4\\) \\.EQ\\. 1\\) THEN\\s+INDS\\(4\\) = 0"
+ },
+ {
+  "id": "orgi-initre-block",
+  "type": "regex_in_file",
+  "doc": "ORGANON keyword block",
+  "file": "vbase/initre.f",
+  "regex": "CALL ORIN \\(DEBUG,LKECHO,LNOTRE\\)"
  }
 ]
