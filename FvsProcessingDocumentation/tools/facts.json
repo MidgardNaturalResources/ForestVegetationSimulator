@@ -15164,5 +15164,616 @@
   "doc": "SPLEAVE is 206",
   "file": "vbase/initre.f",
   "regex": "CALL OPNEW\\(KODE,IDT,206,2,PRMS\\)"
+ },
+ {
+  "id": "vol-volkey-acts",
+  "type": "regex_in_file",
+  "doc": "VOLKEY activity codes 215 to 218",
+  "file": "base/volkey.f",
+  "regex": "DATA MYACTS/215,216,217,218/"
+ },
+ {
+  "id": "vol-volkey-cyc0",
+  "type": "regex_in_file",
+  "doc": "VOLKEY does nothing in cycle 0",
+  "file": "base/volkey.f",
+  "regex": "IF \\(ICYC\\.EQ\\.0\\) GO TO 9960"
+ },
+ {
+  "id": "vol-volkey-opfind",
+  "type": "regex_in_file",
+  "doc": "VOLKEY finds the requests of the cycle",
+  "file": "base/volkey.f",
+  "regex": "CALL OPFIND\\(4,MYACTS,NTODO\\)"
+ },
+ {
+  "id": "vol-volkey-np",
+  "type": "regex_in_file",
+  "doc": "VOLKEY deletes a request with fewer than 6 parameters",
+  "file": "base/volkey.f",
+  "regex": "IF \\(NP\\.LT\\.6\\) THEN\\s*\\n\\s*CALL OPDEL1 \\(I\\)"
+ },
+ {
+  "id": "vol-volkey-opdone",
+  "type": "regex_in_file",
+  "doc": "VOLKEY marks the request done with the first year of the cycle",
+  "file": "base/volkey.f",
+  "regex": "CALL OPDONE\\(I,IY\\(ICYC\\)\\)"
+ },
+ {
+  "id": "vol-volkey-vol-fia",
+  "type": "regex_in_file",
+  "doc": "VOLKEY skips VOLUME after FIAVBC without OPDONE",
+  "file": "base/volkey.f",
+  "regex": "9915 CONTINUE\\s*\\n\\s*IF\\(LFIANVB\\) GO TO 7"
+ },
+ {
+  "id": "vol-volkey-mc-fia",
+  "type": "regex_in_file",
+  "doc": "VOLKEY skips MCDEFECT after FIAVBC without OPDONE",
+  "file": "base/volkey.f",
+  "regex": "9935 CONTINUE\\s*\\n\\s*IF\\(LFIANVB\\) GO TO 7"
+ },
+ {
+  "id": "vol-volkey-scf",
+  "type": "regex_in_file",
+  "doc": "VOLKEY sets the sawlog cubic stump height from PRMS(9)",
+  "file": "base/volkey.f",
+  "regex": "SCFSTMP\\(IGSP\\)=PRMS\\(9\\)"
+ },
+ {
+  "id": "vol-volkey-methb",
+  "type": "regex_in_file",
+  "doc": "VOLKEY sets METHB from PRMS(6)",
+  "file": "base/volkey.f",
+  "regex": "METHB\\(IGSP\\)=IFIX\\(PRMS\\(6\\)\\)"
+ },
+ {
+  "id": "vol-volkey-cfdeft",
+  "type": "regex_in_file",
+  "doc": "VOLKEY sets the elements 6 to 9 of CFDEFT from PRMS(6)",
+  "file": "base/volkey.f",
+  "regex": "CFDEFT\\(6,IGSP\\)=PRMS\\(6\\)\\s*\\n\\s*CFDEFT\\(7,IGSP\\)=PRMS\\(6\\)"
+ },
+ {
+  "id": "vol-initre-mcdef-test",
+  "type": "regex_in_file",
+  "doc": "MCDEFECT is scheduled only when field 1 is above 0",
+  "file": "vbase/initre.f",
+  "regex": "IF \\(LNOTBK\\(1\\) \\.AND\\. ARRAY\\(1\\)\\.GT\\. 0\\.\\) GO TO 4350"
+ },
+ {
+  "id": "vol-initre-bfdef-test",
+  "type": "regex_in_file",
+  "doc": "BFDEFECT is scheduled only when field 1 is above 0",
+  "file": "vbase/initre.f",
+  "regex": "IF \\(LNOTBK\\(1\\) \\.AND\\. ARRAY\\(1\\)\\.GT\\. 0\\.\\) GO TO 4450"
+ },
+ {
+  "id": "vol-initre-vol-test",
+  "type": "regex_in_file",
+  "doc": "VOLUME is scheduled only when field 1 is above 0",
+  "file": "vbase/initre.f",
+  "regex": "IF \\(LNOTBK\\(1\\) \\.AND\\. ARRAY\\(1\\)\\.GT\\. 0\\.\\) GOTO 4540"
+ },
+ {
+  "id": "vol-initre-bfvol-test",
+  "type": "regex_in_file",
+  "doc": "BFVOLUME is scheduled only when field 1 is above 0",
+  "file": "vbase/initre.f",
+  "regex": "IF \\(LNOTBK\\(1\\) \\.AND\\. ARRAY\\(1\\)\\.GT\\.0\\.\\) GOTO 4640"
+ },
+ {
+  "id": "vol-initre-vol-opnew",
+  "type": "regex_in_file",
+  "doc": "VOLUME schedules activity 217 with 9 parameters",
+  "file": "vbase/initre.f",
+  "regex": "CALL OPNEW\\(KODE,IDT,217,9,ARRAY\\(2\\)\\)"
+ },
+ {
+  "id": "vol-initre-bfvol-opnew",
+  "type": "regex_in_file",
+  "doc": "BFVOLUME schedules activity 218 with 6 parameters",
+  "file": "vbase/initre.f",
+  "regex": "CALL OPNEW\\(KODE,IDT,218,6,ARRAY\\(2\\)\\)"
+ },
+ {
+  "id": "vol-initre-mcdef-sdefet",
+  "type": "regex_in_file",
+  "doc": "MCDEFECT calls SDEFET with activity 215",
+  "file": "vbase/initre.f",
+  "regex": "CALL SDEFET \\(LNOTBK,ARRAY,KEYWRD,LOPEVN,215,KARD,IPRMPT\\)"
+ },
+ {
+  "id": "vol-initre-bfdef-sdefet",
+  "type": "regex_in_file",
+  "doc": "BFDEFECT calls SDEFET with activity 216",
+  "file": "vbase/initre.f",
+  "regex": "CALL SDEFET \\(LNOTBK,ARRAY,KEYWRD,LOPEVN,216,KARD,IPRMPT\\)"
+ },
+ {
+  "id": "vol-initre-dep-vol",
+  "type": "regex_in_file",
+  "doc": "VOLUME replaces the methods 1,2,3,4,7,8 by 6",
+  "file": "vbase/initre.f",
+  "regex": "CASE \\(1,2,3,4,7,8\\)\\s*\\n\\s*IF\\(LKECHO\\)WRITE\\(JOSTND,4532\\)[^\\n]*\\n[^\\n]*\\n[^\\n]*\\n[^\\n]*\\n[^\\n]*\\n\\s*ARRAY\\(7\\)=6"
+ },
+ {
+  "id": "vol-initre-dep-bf",
+  "type": "regex_in_file",
+  "doc": "BFVOLUME replaces the methods 1,2,3,4,7,8 by 6",
+  "file": "vbase/initre.f",
+  "regex": "CASE \\(1,2,3,4,7,8\\)\\s*\\n\\s*IF\\(LKECHO\\)WRITE\\(JOSTND,4601\\)"
+ },
+ {
+  "id": "vol-initre-err48",
+  "type": "regex_in_file",
+  "doc": "VOLUME deprecated method warning FVS48",
+  "file": "vbase/initre.f",
+  "regex": "CALL ERRGRO\\(\\.TRUE\\., 48\\)"
+ },
+ {
+  "id": "vol-initre-err47",
+  "type": "regex_in_file",
+  "doc": "BFVOLUME deprecated method warning FVS47",
+  "file": "vbase/initre.f",
+  "regex": "CALL ERRGRO\\(\\.TRUE\\., 47\\)"
+ },
+ {
+  "id": "vol-initre-err49",
+  "type": "regex_in_file",
+  "doc": "VOLUME after FIAVBC warning FVS49",
+  "file": "vbase/initre.f",
+  "regex": "CALL ERRGRO\\(\\.TRUE\\., 49\\)"
+ },
+ {
+  "id": "vol-initre-vol-scf-east",
+  "type": "regex_in_file",
+  "doc": "VOLUME fills fields 8 to 10 for CS, LS, NE and SN",
+  "file": "vbase/initre.f",
+  "regex": "IF \\(VARACD\\.EQ\\.'CS' \\.OR\\. VARACD\\.EQ\\.'LS' \\.OR\\.\\s*\\n\\s*>\\s*VARACD\\.EQ\\.'NE' \\.OR\\. VARACD\\.EQ\\.'SN'\\) THEN\\s*\\n\\s*IF \\(\\.NOT\\.LNOTBK\\(8\\)\\) ARRAY\\(8\\)=SCFMIND\\(IFSP\\)"
+ },
+ {
+  "id": "vol-initre-bftopd",
+  "type": "regex_in_file",
+  "doc": "Scheduled BFVOLUME of one species changes BFTOPD at once when field 4 is given",
+  "file": "vbase/initre.f",
+  "regex": "IF \\(\\.NOT\\.LNOTBK\\(3\\)\\) ARRAY\\(3\\)=BFMIND\\(IS\\)\\s*\\n\\s*IF \\(LNOTBK\\(4\\)\\) BFTOPD\\(IS\\)=ARRAY\\(4\\)"
+ },
+ {
+  "id": "vol-initre-defect-t1",
+  "type": "regex_in_file",
+  "doc": "DEFECT type 1 is cubic foot",
+  "file": "vbase/initre.f",
+  "regex": "IF\\(LNOTBK\\(1\\) \\.AND\\. ARRAY\\(1\\)\\.EQ\\.1\\.\\) THEN\\s*\\n\\s*IDTYPE=1\\s*\\n\\s*LCVOLS=\\.TRUE\\."
+ },
+ {
+  "id": "vol-initre-defect-t2",
+  "type": "regex_in_file",
+  "doc": "DEFECT type 2 is board foot",
+  "file": "vbase/initre.f",
+  "regex": "ELSEIF\\(LNOTBK\\(1\\) \\.AND\\. ARRAY\\(1\\)\\.EQ\\.2\\.\\)THEN\\s*\\n\\s*IDTYPE=2\\s*\\n\\s*LBVOLS=\\.TRUE\\."
+ },
+ {
+  "id": "vol-initre-defect-err",
+  "type": "regex_in_file",
+  "doc": "DEFECT type above 2 or below 0 is an error",
+  "file": "vbase/initre.f",
+  "regex": "ARRAY\\(1\\)\\.GT\\.2\\. \\.OR\\. ARRAY\\(1\\)\\.LT\\.0\\.\\)\\)THEN"
+ },
+ {
+  "id": "vol-initre-defect-ign",
+  "type": "regex_in_file",
+  "doc": "DEFECT field 3 above 0 sets IGNDEF",
+  "file": "vbase/initre.f",
+  "regex": "IF\\(LNOTBK\\(3\\) \\.AND\\. ARRAY\\(3\\)\\.GT\\.0\\.\\)IGNDEF=1"
+ },
+ {
+  "id": "vol-initre-defect-wipe",
+  "type": "regex_in_file",
+  "doc": "IGNDEF sets the tree defect to 0",
+  "file": "vbase/initre.f",
+  "regex": "IF\\(IGNDEF \\.GT\\. 0\\)THEN\\s*\\n\\s*DO 209 I=1,MAXTRE\\s*\\n\\s*DEFECT\\(I\\)=0"
+ },
+ {
+  "id": "vol-initre-defect-read",
+  "type": "regex_in_file",
+  "doc": "DEFECT reads 8 values from a supplemental record",
+  "file": "vbase/initre.f",
+  "regex": "READ\\(IREAD,1905,END=80\\) \\(WK6\\(I\\),I=1,8\\)\\s*\\n\\s*IRECNT=IRECNT\\+1\\s*\\nC-+\\s*\\nC\\s+DETERMINE THE TYPE"
+ },
+ {
+  "id": "vol-initre-fmt1905",
+  "type": "regex_in_file",
+  "doc": "Format 1905 is 8F10.0",
+  "file": "vbase/initre.f",
+  "regex": "1905 FORMAT\\(8F10\\.0\\)"
+ },
+ {
+  "id": "vol-initre-voleq-fia",
+  "type": "regex_in_file",
+  "doc": "VOLEQNUM is ignored after FIAVBC",
+  "file": "vbase/initre.f",
+  "regex": "13000 CONTINUE\\s*\\n\\s*IF\\(LFIANVB\\) THEN"
+ },
+ {
+  "id": "vol-initre-voleq-test",
+  "type": "regex_in_file",
+  "doc": "VOLEQNUM tests the cubic foot number with the species 9999",
+  "file": "vbase/initre.f",
+  "regex": "ISPEC=9999\\s*\\n\\s*PROD='02'"
+ },
+ {
+  "id": "vol-initre-voleq-bf",
+  "type": "regex_in_file",
+  "doc": "VOLEQNUM tests the board foot number with the product 01",
+  "file": "vbase/initre.f",
+  "regex": "ISPEC=9999\\s*\\n\\s*PROD='01'"
+ },
+ {
+  "id": "vol-initre-voleq-invalid",
+  "type": "regex_in_file",
+  "doc": "VOLEQNUM marks an invalid cubic foot number",
+  "file": "vbase/initre.f",
+  "regex": "KARD\\(2\\)='\\*\\*\\*INVALID'"
+ },
+ {
+  "id": "vol-initre-voleq-cancel",
+  "type": "regex_in_file",
+  "doc": "VOLEQNUM without numbers is cancelled",
+  "file": "vbase/initre.f",
+  "regex": "EQUATION NUMBERS NOT SPECIFIED"
+ },
+ {
+  "id": "vol-initre-mcfdln-fia",
+  "type": "regex_in_file",
+  "doc": "MCFDLN is ignored after FIAVBC",
+  "file": "vbase/initre.f",
+  "regex": "4100 CONTINUE\\s*\\n\\s*IF\\(LFIANVB\\) THEN"
+ },
+ {
+  "id": "vol-initre-mcfdln",
+  "type": "regex_in_file",
+  "doc": "MCFDLN calls SDEFLN with CFLA0 and CFLA1",
+  "file": "vbase/initre.f",
+  "regex": "CALL SDEFLN\\(LNOTBK,ARRAY,KEYWRD,CFLA0,CFLA1,KARD,IS\\)"
+ },
+ {
+  "id": "vol-initre-bffdln",
+  "type": "regex_in_file",
+  "doc": "BFFDLN calls SDEFLN with BFLA0 and BFLA1",
+  "file": "vbase/initre.f",
+  "regex": "CALL SDEFLN\\(LNOTBK,ARRAY,KEYWRD,BFLA0,BFLA1,KARD,IS\\)"
+ },
+ {
+  "id": "vol-initre-bffdln-err51",
+  "type": "regex_in_file",
+  "doc": "BFFDLN after FIAVBC warning FVS51",
+  "file": "vbase/initre.f",
+  "regex": "CALL ERRGRO\\(\\.TRUE\\.,51\\)"
+ },
+ {
+  "id": "vol-initre-err50",
+  "type": "regex_in_file",
+  "doc": "DEFECT, MCDEFECT and MCFDLN after FIAVBC warning FVS50",
+  "file": "vbase/initre.f",
+  "regex": "CALL ERRGRO\\(\\.TRUE\\.,50\\)"
+ },
+ {
+  "id": "vol-initre-ak-log",
+  "type": "regex_in_file",
+  "doc": "AK echo calls the field 6 the log length",
+  "file": "vbase/initre.f",
+  "regex": "4526\\s+FORMAT \\(T22,'LOG LENGTH  =',F6\\.2\\)"
+ },
+ {
+  "id": "vol-sdefet-first",
+  "type": "regex_in_file",
+  "doc": "SDEFET starts the interpolation at 0 inches and 0",
+  "file": "base/sdefet.f",
+  "regex": "XX\\(1\\)=0\\.\\s*\\n\\s*YY\\(1\\)=0\\."
+ },
+ {
+  "id": "vol-sdefet-xx",
+  "type": "regex_in_file",
+  "doc": "SDEFET puts field I at 5 inches times I-2",
+  "file": "base/sdefet.f",
+  "regex": "XX\\(N\\)=FLOAT\\(I-2\\)\\*5\\.0"
+ },
+ {
+  "id": "vol-sdefet-fill",
+  "type": "regex_in_file",
+  "doc": "SDEFET fills a blank by ALGSLP",
+  "file": "base/sdefet.f",
+  "regex": "IF \\(\\.NOT\\.LNOTBK\\(I\\)\\) ARRAY\\(I\\)=\\s*\\n\\s*>\\s*ALGSLP\\(FLOAT\\(I-2\\)\\*5\\.0,XX,YY,N\\)"
+ },
+ {
+  "id": "vol-sdefet-none",
+  "type": "regex_in_file",
+  "doc": "SDEFET rejects a record with no value",
+  "file": "base/sdefet.f",
+  "regex": "IF \\(N\\.LE\\.1\\) THEN\\s*\\n\\s*CALL KEYDMP \\(JOSTND,IRECNT,KEYWRD,ARRAY,KARD\\)\\s*\\n\\s*CALL ERRGRO \\(\\.TRUE\\.,4\\)"
+ },
+ {
+  "id": "vol-sdefln-b0",
+  "type": "regex_in_file",
+  "doc": "SDEFLN sets B0 from field 2",
+  "file": "base/sdefln.f",
+  "regex": "IF \\(LNOTBK\\(2\\)\\) B0\\(IS\\)=ARRAY\\(2\\)"
+ },
+ {
+  "id": "vol-sdefln-b1",
+  "type": "regex_in_file",
+  "doc": "SDEFLN sets B1 from field 3",
+  "file": "base/sdefln.f",
+  "regex": "IF \\(LNOTBK\\(3\\)\\) B1\\(IS\\)=ARRAY\\(3\\)"
+ },
+ {
+  "id": "vol-algslp-top",
+  "type": "regex_in_file",
+  "doc": "ALGSLP returns the last value above the last point",
+  "file": "base/algslp.f",
+  "regex": "IF \\(XX\\.GE\\.X\\(N\\)\\) THEN\\s*\\n\\s*ALGSLP=Y\\(N\\)"
+ },
+ {
+  "id": "vol-algslp-bottom",
+  "type": "regex_in_file",
+  "doc": "ALGSLP returns the first value below the first point",
+  "file": "base/algslp.f",
+  "regex": "IF \\(XX\\.LT\\.X\\(1\\)\\) THEN\\s*\\n\\s*ALGSLP=Y\\(1\\)"
+ },
+ {
+  "id": "vol-vols-call",
+  "type": "regex_in_file",
+  "doc": "VOLS calls VOLKEY",
+  "file": "ie/vols.f",
+  "regex": "CALL VOLKEY \\(DEBUG\\)"
+ },
+ {
+  "id": "vol-vols-floor",
+  "type": "regex_in_file",
+  "doc": "VOLS raises BFMIND and BFTOPD to 2.0",
+  "file": "ie/vols.f",
+  "regex": "IF\\(BFMIND\\(J\\)\\.LT\\.2\\.0\\) BFMIND\\(J\\)=2\\.0\\s*\\n\\s*IF\\(BFTOPD\\(J\\)\\.LT\\.2\\.0\\) BFTOPD\\(J\\)=2\\.0"
+ },
+ {
+  "id": "vol-vols-floor-bc",
+  "type": "regex_in_file",
+  "doc": "BC VOLS raises BFMIND and BFTOPD to 2.0",
+  "file": "canada/bc/vols.f",
+  "regex": "IF\\(BFMIND\\(J\\)\\.LT\\.2\\.0\\) BFMIND\\(J\\)=2\\.0"
+ },
+ {
+  "id": "vol-vols-floor-org",
+  "type": "regex_in_file",
+  "doc": "OC and OP VOLS raise BFMIND and BFTOPD to 2.0",
+  "file": "organon/vols.f",
+  "regex": "IF\\(BFMIND\\(J\\)\\.LT\\.2\\.0\\) BFMIND\\(J\\)=2\\.0"
+ },
+ {
+  "id": "vol-vols-dbhcls",
+  "type": "regex_in_file",
+  "doc": "Defect diameters 0 to 40 inches",
+  "file": "ie/vols.f",
+  "regex": "DATA DBHCLS/0\\.0,5\\.0,10\\.0,15\\.0,20\\.0,25\\.0,30\\.0,35\\.0,40\\.0/"
+ },
+ {
+  "id": "vol-vols-icdf",
+  "type": "regex_in_file",
+  "doc": "Cubic foot defect percent of the tree record",
+  "file": "ie/vols.f",
+  "regex": "ICDF= DEFECT\\(I\\)/1000000"
+ },
+ {
+  "id": "vol-vols-ibdf",
+  "type": "regex_in_file",
+  "doc": "Board foot defect percent of the tree record",
+  "file": "ie/vols.f",
+  "regex": "IBDF= DEFECT\\(I\\)/10000 - \\(DEFECT\\(I\\)/1000000\\)\\*100"
+ },
+ {
+  "id": "vol-vols-gate-c",
+  "type": "regex_in_file",
+  "doc": "Cubic foot correction needs LCVOLS",
+  "file": "ie/vols.f",
+  "regex": "IF\\(MCFV\\(I\\)\\.GT\\.0\\.0 \\.AND\\. LCVOLS\\) THEN"
+ },
+ {
+  "id": "vol-vols-gate-b",
+  "type": "regex_in_file",
+  "doc": "Board foot correction needs LBVOLS",
+  "file": "ie/vols.f",
+  "regex": "IF\\(BFV\\(I\\)\\.GT\\.0\\.0 \\.AND\\. LBVOLS\\) THEN"
+ },
+ {
+  "id": "vol-vols-dli-c",
+  "type": "regex_in_file",
+  "doc": "Cubic foot defect from the table of proportions",
+  "file": "ie/vols.f",
+  "regex": "DLIEQN=NINT\\(ALGSLP\\(D,DBHCLS,CFDEFT\\(1,ISPC\\),9\\) \\* 100\\.\\)"
+ },
+ {
+  "id": "vol-vols-dli-b",
+  "type": "regex_in_file",
+  "doc": "Board foot defect from the table of proportions",
+  "file": "ie/vols.f",
+  "regex": "DLIEQN=NINT\\(ALGSLP\\(D,DBHCLS,BFDEFT\\(1,ISPC\\),9\\) \\* 100\\.\\)"
+ },
+ {
+  "id": "vol-vols-volcor-c",
+  "type": "regex_in_file",
+  "doc": "Cubic foot log-linear volume",
+  "file": "ie/vols.f",
+  "regex": "VOLCOR=EXP\\(CFLA0\\(ISPC\\)\\+CFLA1\\(ISPC\\)\\*ALOG\\(TEMVOL\\)\\)"
+ },
+ {
+  "id": "vol-vols-volcor-b",
+  "type": "regex_in_file",
+  "doc": "Board foot log-linear volume",
+  "file": "ie/vols.f",
+  "regex": "VOLCOR=EXP\\(BFLA0\\(ISPC\\)\\+BFLA1\\(ISPC\\)\\*ALOG\\(BFV\\(I\\)\\)\\)"
+ },
+ {
+  "id": "vol-vols-dll-c",
+  "type": "regex_in_file",
+  "doc": "Cubic foot log-linear defect percent",
+  "file": "ie/vols.f",
+  "regex": "DLLMOD=NINT\\(\\(\\(TEMVOL-VOLCOR\\)/TEMVOL\\) \\* 100\\.\\)"
+ },
+ {
+  "id": "vol-vols-dll-b",
+  "type": "regex_in_file",
+  "doc": "Board foot log-linear defect percent",
+  "file": "ie/vols.f",
+  "regex": "DLLMOD=NINT\\(\\(\\(BFV\\(I\\)-VOLCOR\\)/BFV\\(I\\)\\) \\* 100\\.\\)"
+ },
+ {
+  "id": "vol-vols-clamp",
+  "type": "regex_in_file",
+  "doc": "Cubic foot defect percent limited to 0 to 99",
+  "file": "ie/vols.f",
+  "regex": "IF\\(ICDF\\.GT\\.99\\) ICDF=99\\s*\\n\\s*IF\\(ICDF\\.LT\\. 0\\) ICDF= 0"
+ },
+ {
+  "id": "vol-vols-temvol-east",
+  "type": "regex_in_file",
+  "doc": "Pulpwood part in the eastern variants",
+  "file": "ie/vols.f",
+  "regex": "TEMVOL= MCFV\\(I\\)-SCFV\\(I\\)"
+ },
+ {
+  "id": "vol-vols-pulpv",
+  "type": "regex_in_file",
+  "doc": "Cubic foot defect applied to the pulpwood part",
+  "file": "ie/vols.f",
+  "regex": "PULPV= PULPV\\*\\(1\\.-FLOAT\\(ICDF\\)/100\\)"
+ },
+ {
+  "id": "vol-vols-scfv",
+  "type": "regex_in_file",
+  "doc": "Board foot defect applied to the sawlog cubic volume",
+  "file": "ie/vols.f",
+  "regex": "IF\\(\\.NOT\\.LFIANVB\\) SCFV\\(I\\)=SCFV\\(I\\)\\*\\(1\\.-FLOAT\\(IBDF\\)/100\\.\\)"
+ },
+ {
+  "id": "vol-vols-recombine",
+  "type": "regex_in_file",
+  "doc": "MCFV is PULPV plus SCFV in the eastern variants",
+  "file": "ie/vols.f",
+  "regex": "MCFV\\(I\\)= PULPV\\+SCFV\\(I\\)"
+ },
+ {
+  "id": "vol-vols-code",
+  "type": "regex_in_file",
+  "doc": "VOLS stores the defect percents used",
+  "file": "ie/vols.f",
+  "regex": "DEFECT\\(I\\)=\\(\\(DEFECT\\(I\\)/10000\\)\\*10000\\) \\+ ICDF\\*100 \\+ IBDF"
+ },
+ {
+  "id": "vol-grinit-defect",
+  "type": "regex_in_file",
+  "doc": "GRINIT sets all defect proportions to 0",
+  "file": "ie/grinit.f",
+  "regex": "BFDEFT\\(J,K\\) = 0\\.0\\s*\\n\\s*CFDEFT\\(J,K\\) = 0\\.0"
+ },
+ {
+  "id": "vol-grinit-on-meth",
+  "type": "regex_in_file",
+  "doc": "ON sets the methods to 8",
+  "file": "canada/on/grinit.f",
+  "regex": "METHB\\(I\\) = 8\\s*\\n\\s*METHC\\(I\\) = 8"
+ },
+ {
+  "id": "vol-disply-user",
+  "type": "regex_in_file",
+  "doc": "DISPLY writes the USER labels when LCVOLS is true",
+  "file": "vbase/disply.f",
+  "regex": "STD\\(2\\)='USER MERCH'"
+ },
+ {
+  "id": "vol-update-vols",
+  "type": "regex_in_file",
+  "doc": "UPDATE calls VOLS",
+  "file": "base/update.f",
+  "regex": "CALL VOLS"
+ },
+ {
+  "id": "vol-errgro-47",
+  "type": "regex_in_file",
+  "doc": "FVS47 message",
+  "file": "base/errgro.f",
+  "regex": "FVS47 WARNING: A DEPRECATED BOARD-FOOT VOLUME"
+ },
+ {
+  "id": "vol-errgro-48",
+  "type": "regex_in_file",
+  "doc": "FVS48 message",
+  "file": "base/errgro.f",
+  "regex": "FVS48 WARNING: A DEPRECATED CUBIC FOOT VOLUME"
+ },
+ {
+  "id": "vol-errgro-49",
+  "type": "regex_in_file",
+  "doc": "FVS49 message",
+  "file": "base/errgro.f",
+  "regex": "FVS49 WARNING: VOLUME KEYWORD HAS BEEN RECOGNIZED"
+ },
+ {
+  "id": "vol-errgro-50",
+  "type": "regex_in_file",
+  "doc": "FVS50 message",
+  "file": "base/errgro.f",
+  "regex": "FVS50 WARNING: DEFECT / MCDEFECT / MCFDLN KEYWORD"
+ },
+ {
+  "id": "vol-errgro-51",
+  "type": "regex_in_file",
+  "doc": "FVS51 message",
+  "file": "base/errgro.f",
+  "regex": "FVS51 WARNING: BFFDLN KEYWORD HAS BEEN RECOGNIZED"
+ },
+ {
+  "id": "vol-voleqdef-valid",
+  "type": "regex_in_file",
+  "doc": "VOLEQDEF sets the species to 8888 for a valid number",
+  "file": "volume/NVEL/voleqdef.f",
+  "regex": "IF\\(SPEC\\.EQ\\.9999\\)THEN\\s*\\n\\s*DO I=1,81\\s*\\n\\s*IF\\(VOLEQ\\.EQ\\.EQNUM\\(I\\)\\)THEN\\s*\\nC\\s*\\nC\\s+FOUND VALID EQUATION NUMBER\\s*\\nC\\s*\\n\\s*SPEC=8888"
+ },
+ {
+  "id": "vol-sitset-nvb",
+  "type": "regex_in_file",
+  "doc": "SITSET replaces VEQNNC by the NSVB equation for METHC 10",
+  "file": "ie/sitset.f",
+  "regex": "ELSE IF\\(METHC\\(ISPC\\)\\.EQ\\.10\\) THEN\\s*\\n\\s*CALL NVBEQDEF\\(IFIASP, VOLEQ\\)\\s*\\n\\s*VEQNNC\\(ISPC\\)=VOLEQ"
+ },
+ {
+  "id": "vol-sitset-ak-fill",
+  "type": "regex_in_file",
+  "doc": "SITSET of AK fills a minimum DBH that is 0 or less",
+  "file": "ak/sitset.f",
+  "regex": "IF\\(DBHMIN\\(ISPC\\) \\.LE\\. 0\\) THEN"
+ },
+ {
+  "id": "vol-sitset-cr-fill",
+  "type": "regex_in_file",
+  "doc": "SITSET of CR fills a minimum DBH that is 0 or less",
+  "file": "cr/sitset.f",
+  "regex": "IF\\(DBHMIN\\(I\\) \\.LE\\. 0\\.\\) DBHMIN\\(I\\) = 9\\.0"
+ },
+ {
+  "id": "vol-sitset-ca-fill",
+  "type": "regex_in_file",
+  "doc": "SITSET of CA fills a top diameter that is 0 or less",
+  "file": "ca/sitset.f",
+  "regex": "IF\\(TOPD\\(I\\) \\.LE\\. 0\\.\\) TOPD\\(I\\) = 4\\.5"
+ },
+ {
+  "id": "vol-vols-ie",
+  "type": "count_files",
+  "doc": "ie/vols.f is in 21 source lists",
+  "dir": "bin",
+  "glob": "FVS*_sourceList.txt",
+  "regex": "\\.\\./ie/vols\\.f",
+  "expected": 21
  }
 ]
