@@ -13438,5 +13438,1731 @@
   "doc": "Event monitor Stage SDI uses DBHSTAGE",
   "file": "base/evldx.f",
   "regex": "IF\\(DBH\\(I\\)\\.LT\\.DBHSTAGE\\)GO TO 190"
+ },
+ {
+  "id": "sti2-stdident-rec",
+  "type": "regex_in_file",
+  "doc": "STDIDENT reads a record of 250 characters",
+  "file": "vbase/initre.f",
+  "regex": "CHARACTER\\*250 RECORD"
+ },
+ {
+  "id": "sti2-stdident-nplt",
+  "type": "regex_in_file",
+  "doc": "STDIDENT stores the first group in NPLT",
+  "file": "vbase/initre.f",
+  "regex": "NPLT=RECORD\\(I1:I2\\)"
+ },
+ {
+  "id": "sti2-stdident-title",
+  "type": "regex_in_file",
+  "doc": "STDIDENT stores the rest as the title",
+  "file": "vbase/initre.f",
+  "regex": "ITITLE=RECORD\\(I2\\+1:\\)"
+ },
+ {
+  "id": "sti2-stdident-scan",
+  "type": "regex_in_file",
+  "doc": "STDIDENT scans columns 1 to 26",
+  "file": "vbase/initre.f",
+  "regex": "DO K=1,26\\s*\\n\\s*IF\\(RECORD\\(K:K\\)\\.NE\\.' '\\) THEN"
+ },
+ {
+  "id": "sti2-nplt-size",
+  "type": "regex_in_file",
+  "doc": "NPLT has 26 characters",
+  "file": "common/PLOT.F77",
+  "regex": "CHARACTER\\*26 NPLT"
+ },
+ {
+  "id": "sti2-ititle-size",
+  "type": "regex_in_file",
+  "doc": "ITITLE has 72 characters",
+  "file": "common/OUTCOM.F77",
+  "regex": "CHARACTER\\*72 ITITLE"
+ },
+ {
+  "id": "sti2-mgmid-size",
+  "type": "regex_in_file",
+  "doc": "MGMID has 4 characters",
+  "file": "common/PLOT.F77",
+  "regex": "CHARACTER\\*4 MGMID"
+ },
+ {
+  "id": "sti2-mgmtid-read",
+  "type": "regex_in_file",
+  "doc": "MGMTID reads a record with the format A4",
+  "file": "vbase/initre.f",
+  "regex": "READ \\(IREAD,7105,END=80\\) MGMID"
+ },
+ {
+  "id": "sti2-mgmtid-fmt",
+  "type": "regex_in_file",
+  "doc": "MGMTID format A4",
+  "file": "vbase/initre.f",
+  "regex": "7105 FORMAT \\(A4\\)"
+ },
+ {
+  "id": "sti2-mgmid-default",
+  "type": "regex_in_file",
+  "doc": "GRINIT sets MGMID to NONE (NE)",
+  "file": "ne/grinit.f",
+  "regex": "MGMID = NONE"
+ },
+ {
+  "id": "sti2-nplt-default",
+  "type": "regex_in_file",
+  "doc": "GRINIT sets NPLT to blank (NE)",
+  "file": "ne/grinit.f",
+  "regex": "NPLT = DBLK"
+ },
+ {
+  "id": "sti2-gheads-line",
+  "type": "regex_in_file",
+  "doc": "GHEADS heading line",
+  "file": "vbase/gheads.f",
+  "regex": "5 FORMAT\\(/'STAND ID: ',A26,4X,'MGMT ID: ',A4,4X,A/\\)"
+ },
+ {
+  "id": "sti2-dbscase-mgmid",
+  "type": "regex_in_file",
+  "doc": "DBSCASE writes MgmtID",
+  "file": "dbsqlite/dbscase.f",
+  "regex": "TRIM\\(ADJUSTL\\(MGMID\\)\\)"
+ },
+ {
+  "id": "sti2-stdinfo-f1",
+  "type": "regex_in_file",
+  "doc": "STDINFO field 1 calls FORKOD",
+  "file": "vbase/initre.f",
+  "regex": "KODFOR=IFIX\\(ARRAY\\(1\\)\\)\\s*\\n\\s*CALL FORKOD"
+ },
+ {
+  "id": "sti2-stdinfo-f7",
+  "type": "regex_in_file",
+  "doc": "STDINFO field 7 is stored as I10 text",
+  "file": "vbase/initre.f",
+  "regex": "WRITE\\(CPVREF,'\\(I10\\)'\\)IFIX\\(ARRAY\\(7\\)\\)"
+ },
+ {
+  "id": "sti2-stdinfo-f2",
+  "type": "regex_in_file",
+  "doc": "STDINFO field 2 calls HABTYP",
+  "file": "vbase/initre.f",
+  "regex": "ICL5=KODTYP\\s*\\n\\s*CALL HABTYP \\(KARD\\(2\\),ARRAY\\(2\\)\\)\\s*\\n\\s*IF \\(ICL5\\.LE\\.0\\) ICL5=KODTYP"
+ },
+ {
+  "id": "sti2-stdinfo-f3",
+  "type": "regex_in_file",
+  "doc": "STDINFO field 3 is IAGE",
+  "file": "vbase/initre.f",
+  "regex": "IF \\( LNOTBK\\(3\\) \\) IAGE = IFIX\\( ARRAY\\(3\\) \\)"
+ },
+ {
+  "id": "sti2-stdinfo-f6",
+  "type": "regex_in_file",
+  "doc": "STDINFO field 6 stored when above 0",
+  "file": "vbase/initre.f",
+  "regex": "IF \\( LNOTBK\\(6\\) \\.AND\\. ARRAY\\(6\\)\\.GT\\.0\\) ELEV = ARRAY\\(6\\)"
+ },
+ {
+  "id": "sti2-stdinfo-f8",
+  "type": "regex_in_file",
+  "doc": "STDINFO field 8 is ECOREG",
+  "file": "vbase/initre.f",
+  "regex": "ECOREG = KARD\\(8\\)\\(:4\\)\\s*\\n\\s*CALL NVB_REGION_CHECK"
+ },
+ {
+  "id": "sti2-stdinfo-f9",
+  "type": "regex_in_file",
+  "doc": "STDINFO field 9 is ISTDORG, 0 or 1",
+  "file": "vbase/initre.f",
+  "regex": "IF\\(ISTDORG\\.GT\\.1 \\.OR\\. ISTDORG\\.LT\\.0\\) THEN\\s*\\n\\s*CALL ERRGRO\\(\\.TRUE\\.,42\\)"
+ },
+ {
+  "id": "sti2-stdinfo-sn",
+  "type": "regex_in_file",
+  "doc": "STDINFO in SN stores field 2 as ECOREG when field 8 is blank",
+  "file": "vbase/initre.f",
+  "regex": "IF \\( LNOTBK\\(2\\) \\.AND\\. \\.NOT\\. LNOTBK\\(8\\) \\) THEN\\s*\\n\\s*KARD\\(2\\) = ADJUSTL\\(KARD\\(2\\)\\)\\s*\\n\\s*ECOREG = KARD\\(2\\)\\(:4\\)"
+ },
+ {
+  "id": "sti2-trnasp",
+  "type": "regex_in_file",
+  "doc": "TRNASP converts degrees to radians",
+  "file": "base/trnasp.f",
+  "regex": "ASPECT=ASPECT\\*0\\.0174533"
+ },
+ {
+  "id": "sti2-trnslo",
+  "type": "regex_in_file",
+  "doc": "TRNSLO converts percent to a ratio",
+  "file": "base/trnslo.f",
+  "regex": "SLOPE=SLOPE/100\\."
+ },
+ {
+  "id": "sti2-trnslo-neg",
+  "type": "regex_in_file",
+  "doc": "TRNSLO sets a negative slope to 0",
+  "file": "base/trnslo.f",
+  "regex": "IF \\(SLOPE\\.LT\\.0\\.0\\) SLOPE=0\\.0"
+ },
+ {
+  "id": "sti2-process-forkod",
+  "type": "regex_in_file",
+  "doc": "PROCESS calls FORKOD when KODFOR is 0",
+  "file": "vbase/initre.f",
+  "regex": "IF\\(KODFOR \\.EQ\\. 0\\)CALL FORKOD"
+ },
+ {
+  "id": "sti2-process-trnslo",
+  "type": "regex_in_file",
+  "doc": "PROCESS calls TRNSLO",
+  "file": "vbase/initre.f",
+  "regex": "CALL TRNSLO"
+ },
+ {
+  "id": "sti2-nvbeqdef-origin",
+  "type": "regex_in_file",
+  "doc": "NVBEQDEF uses ISTDORG 1 for a managed plantation",
+  "file": "fiavbc/nvbeqdef.f",
+  "regex": "\\(SPCD \\.EQ\\. 111 \\.OR\\. SPCD \\.EQ\\. 131\\)\\s*\\n\\s*&\\s*\\.AND\\. ISTDORG \\.EQ\\. 1\\)"
+ },
+ {
+  "id": "sti2-habtyp-pvref",
+  "type": "regex_in_file",
+  "doc": "HABTYP calls PVREF6 when CPVREF is not blank (BM)",
+  "file": "bm/habtyp.f",
+  "regex": "IF\\(CPVREF\\.NE\\.'          '\\) THEN\\s*\\n\\s*CALL PVREF6"
+ },
+ {
+  "id": "sti2-def-ak",
+  "type": "regex_in_file",
+  "doc": "GRINIT defaults of IFOR, ELEV and SLOPE in AK",
+  "file": "ak/grinit.f",
+  "regex": "ELEV\\s*=\\s*0\\.\\s*\\n[\\s\\S]*?IFOR\\s*=\\s*2\\s*\\n[\\s\\S]*?SLOPE\\s*=\\s*5\\.0"
+ },
+ {
+  "id": "sti2-def-bm",
+  "type": "regex_in_file",
+  "doc": "GRINIT defaults of IFOR, ELEV and SLOPE in BM",
+  "file": "bm/grinit.f",
+  "regex": "ELEV\\s*=\\s*45\\.\\s*\\n[\\s\\S]*?IFOR\\s*=\\s*4\\s*\\n[\\s\\S]*?SLOPE\\s*=\\s*5\\.0"
+ },
+ {
+  "id": "sti2-def-ca",
+  "type": "regex_in_file",
+  "doc": "GRINIT defaults of IFOR, ELEV and SLOPE in CA",
+  "file": "ca/grinit.f",
+  "regex": "ELEV\\s*=\\s*35\\.\\s*\\n[\\s\\S]*?IFOR\\s*=\\s*6\\s*\\n[\\s\\S]*?SLOPE\\s*=\\s*5\\.0"
+ },
+ {
+  "id": "sti2-def-ci",
+  "type": "regex_in_file",
+  "doc": "GRINIT defaults of IFOR, ELEV and SLOPE in CI",
+  "file": "ci/grinit.f",
+  "regex": "ELEV\\s*=\\s*50\\.\\s*\\n[\\s\\S]*?IFOR\\s*=\\s*4\\s*\\n[\\s\\S]*?SLOPE\\s*=\\s*5\\.0"
+ },
+ {
+  "id": "sti2-def-cr",
+  "type": "regex_in_file",
+  "doc": "GRINIT defaults of IFOR, ELEV and SLOPE in CR",
+  "file": "cr/grinit.f",
+  "regex": "ELEV\\s*=\\s*0\\.\\s*\\n[\\s\\S]*?IFOR\\s*=\\s*0\\s*\\n[\\s\\S]*?SLOPE\\s*=\\s*5\\.0"
+ },
+ {
+  "id": "sti2-def-cs",
+  "type": "regex_in_file",
+  "doc": "GRINIT defaults of IFOR, ELEV and SLOPE in CS",
+  "file": "cs/grinit.f",
+  "regex": "ELEV\\s*=\\s*0\\.\\s*\\n[\\s\\S]*?IFOR\\s*=\\s*1\\s*\\n[\\s\\S]*?SLOPE\\s*=\\s*5\\.0"
+ },
+ {
+  "id": "sti2-def-ec",
+  "type": "regex_in_file",
+  "doc": "GRINIT defaults of IFOR, ELEV and SLOPE in EC",
+  "file": "ec/grinit.f",
+  "regex": "ELEV\\s*=\\s*45\\.\\s*\\n[\\s\\S]*?IFOR\\s*=\\s*1\\s*\\n[\\s\\S]*?SLOPE\\s*=\\s*5\\.0"
+ },
+ {
+  "id": "sti2-def-em",
+  "type": "regex_in_file",
+  "doc": "GRINIT defaults of IFOR, ELEV and SLOPE in EM",
+  "file": "em/grinit.f",
+  "regex": "ELEV\\s*=\\s*55\\.\\s*\\n[\\s\\S]*?IFOR\\s*=\\s*2\\s*\\n[\\s\\S]*?SLOPE\\s*=\\s*5\\.0"
+ },
+ {
+  "id": "sti2-def-hi",
+  "type": "regex_in_file",
+  "doc": "GRINIT defaults of IFOR, ELEV and SLOPE in HI",
+  "file": "hi/grinit.f",
+  "regex": "ELEV\\s*=\\s*7\\.\\s*\\n[\\s\\S]*?IFOR\\s*=\\s*2\\s*\\n[\\s\\S]*?SLOPE\\s*=\\s*5\\.0"
+ },
+ {
+  "id": "sti2-def-ie",
+  "type": "regex_in_file",
+  "doc": "GRINIT defaults of IFOR, ELEV and SLOPE in IE",
+  "file": "ie/grinit.f",
+  "regex": "ELEV\\s*=\\s*38\\.\\s*\\n[\\s\\S]*?IFOR\\s*=\\s*11\\s*\\n[\\s\\S]*?SLOPE\\s*=\\s*5\\.0"
+ },
+ {
+  "id": "sti2-def-kt",
+  "type": "regex_in_file",
+  "doc": "GRINIT defaults of IFOR, ELEV and SLOPE in KT",
+  "file": "kt/grinit.f",
+  "regex": "ELEV\\s*=\\s*35\\.\\s*\\n[\\s\\S]*?IFOR\\s*=\\s*8\\s*\\n[\\s\\S]*?SLOPE\\s*=\\s*30\\.0"
+ },
+ {
+  "id": "sti2-def-ls",
+  "type": "regex_in_file",
+  "doc": "GRINIT defaults of IFOR, ELEV and SLOPE in LS",
+  "file": "ls/grinit.f",
+  "regex": "ELEV\\s*=\\s*0\\.\\s*\\n[\\s\\S]*?IFOR\\s*=\\s*5\\s*\\n[\\s\\S]*?SLOPE\\s*=\\s*5\\.0"
+ },
+ {
+  "id": "sti2-def-nc",
+  "type": "regex_in_file",
+  "doc": "GRINIT defaults of IFOR, ELEV and SLOPE in NC",
+  "file": "nc/grinit.f",
+  "regex": "ELEV\\s*=\\s*45\\.\\s*\\n[\\s\\S]*?IFOR\\s*=\\s*1\\s*\\n[\\s\\S]*?SLOPE\\s*=\\s*5\\.0"
+ },
+ {
+  "id": "sti2-def-ne",
+  "type": "regex_in_file",
+  "doc": "GRINIT defaults of IFOR, ELEV and SLOPE in NE",
+  "file": "ne/grinit.f",
+  "regex": "ELEV\\s*=\\s*0\\.\\s*\\n[\\s\\S]*?IFOR\\s*=\\s*2\\s*\\n[\\s\\S]*?SLOPE\\s*=\\s*5\\.0"
+ },
+ {
+  "id": "sti2-def-oc",
+  "type": "regex_in_file",
+  "doc": "GRINIT defaults of IFOR, ELEV and SLOPE in OC",
+  "file": "oc/grinit.f",
+  "regex": "ELEV\\s*=\\s*35\\.\\s*\\n[\\s\\S]*?IFOR\\s*=\\s*9\\s*\\n[\\s\\S]*?SLOPE\\s*=\\s*5\\.0"
+ },
+ {
+  "id": "sti2-def-op",
+  "type": "regex_in_file",
+  "doc": "GRINIT defaults of IFOR, ELEV and SLOPE in OP",
+  "file": "op/grinit.f",
+  "regex": "ELEV\\s*=\\s*7\\.\\s*\\n[\\s\\S]*?IFOR\\s*=\\s*4\\s*\\n[\\s\\S]*?SLOPE\\s*=\\s*5\\.0"
+ },
+ {
+  "id": "sti2-def-pn",
+  "type": "regex_in_file",
+  "doc": "GRINIT defaults of IFOR, ELEV and SLOPE in PN",
+  "file": "pn/grinit.f",
+  "regex": "ELEV\\s*=\\s*7\\.\\s*\\n[\\s\\S]*?IFOR\\s*=\\s*2\\s*\\n[\\s\\S]*?SLOPE\\s*=\\s*5\\.0"
+ },
+ {
+  "id": "sti2-def-sn",
+  "type": "regex_in_file",
+  "doc": "GRINIT defaults of IFOR, ELEV and SLOPE in SN",
+  "file": "sn/grinit.f",
+  "regex": "ELEV\\s*=\\s*0\\.\\s*\\n[\\s\\S]*?IFOR\\s*=\\s*1\\s*\\n[\\s\\S]*?SLOPE\\s*=\\s*5\\.0"
+ },
+ {
+  "id": "sti2-def-so",
+  "type": "regex_in_file",
+  "doc": "GRINIT defaults of IFOR, ELEV and SLOPE in SO",
+  "file": "so/grinit.f",
+  "regex": "ELEV\\s*=\\s*45\\.\\s*\\n[\\s\\S]*?IFOR\\s*=\\s*1\\s*\\n[\\s\\S]*?SLOPE\\s*=\\s*5\\.0"
+ },
+ {
+  "id": "sti2-def-tt",
+  "type": "regex_in_file",
+  "doc": "GRINIT defaults of IFOR, ELEV and SLOPE in TT",
+  "file": "tt/grinit.f",
+  "regex": "ELEV\\s*=\\s*65\\.\\s*\\n[\\s\\S]*?IFOR\\s*=\\s*3\\s*\\n[\\s\\S]*?SLOPE\\s*=\\s*5\\.0"
+ },
+ {
+  "id": "sti2-def-ut",
+  "type": "regex_in_file",
+  "doc": "GRINIT defaults of IFOR, ELEV and SLOPE in UT",
+  "file": "ut/grinit.f",
+  "regex": "ELEV\\s*=\\s*83\\.\\s*\\n[\\s\\S]*?IFOR\\s*=\\s*3\\s*\\n[\\s\\S]*?SLOPE\\s*=\\s*5\\.0"
+ },
+ {
+  "id": "sti2-def-wc",
+  "type": "regex_in_file",
+  "doc": "GRINIT defaults of IFOR, ELEV and SLOPE in WC",
+  "file": "wc/grinit.f",
+  "regex": "ELEV\\s*=\\s*35\\.\\s*\\n[\\s\\S]*?IFOR\\s*=\\s*6\\s*\\n[\\s\\S]*?SLOPE\\s*=\\s*5\\.0"
+ },
+ {
+  "id": "sti2-def-ws",
+  "type": "regex_in_file",
+  "doc": "GRINIT defaults of IFOR, ELEV and SLOPE in WS",
+  "file": "ws/grinit.f",
+  "regex": "ELEV\\s*=\\s*45\\.\\s*\\n[\\s\\S]*?IFOR\\s*=\\s*6\\s*\\n[\\s\\S]*?SLOPE\\s*=\\s*5\\.0"
+ },
+ {
+  "id": "sti2-def-bc",
+  "type": "regex_in_file",
+  "doc": "GRINIT defaults of IFOR, ELEV and SLOPE in BC",
+  "file": "canada/bc/grinit.f",
+  "regex": "ELEV\\s*=\\s*38\\.\\s*\\n[\\s\\S]*?IFOR\\s*=\\s*4\\s*\\n[\\s\\S]*?SLOPE\\s*=\\s*5\\.0"
+ },
+ {
+  "id": "sti2-def-on",
+  "type": "regex_in_file",
+  "doc": "GRINIT defaults of IFOR, ELEV and SLOPE in ON",
+  "file": "canada/on/grinit.f",
+  "regex": "ELEV\\s*=\\s*0\\.\\s*\\n[\\s\\S]*?IFOR\\s*=\\s*9\\s*\\n[\\s\\S]*?SLOPE\\s*=\\s*5\\.0"
+ },
+ {
+  "id": "sti2-sitecode-group",
+  "type": "regex_in_file",
+  "doc": "SITECODE group: site index when field 2 is above 5",
+  "file": "vbase/initre.f",
+  "regex": "IF \\(ISISP \\.EQ\\. 0\\) ISISP=ISPGRP\\(IGRP,2\\)\\s*\\n\\s*LSITE=\\.TRUE\\."
+ },
+ {
+  "id": "sti2-sitecode-group-si",
+  "type": "regex_in_file",
+  "doc": "SITECODE group threshold of 5",
+  "file": "vbase/initre.f",
+  "regex": "IF \\(LNOTBK\\(2\\) \\.AND\\. ARRAY\\(2\\) \\.GT\\. 5\\.\\) SITEAR\\(IGSP\\)=ARRAY\\(2\\)"
+ },
+ {
+  "id": "sti2-sitecode-all",
+  "type": "regex_in_file",
+  "doc": "SITECODE all species threshold of 5",
+  "file": "vbase/initre.f",
+  "regex": "IF \\(ARRAY\\(2\\) \\.LE\\. 5\\.\\) GO TO 9617"
+ },
+ {
+  "id": "sti2-sitecode-one",
+  "type": "regex_in_file",
+  "doc": "SITECODE one species threshold of 7",
+  "file": "vbase/initre.f",
+  "regex": "IF \\(LNOTBK\\(2\\) \\.AND\\. ARRAY\\(2\\) \\.GT\\. 7\\.\\) SITEAR\\(IS\\)=ARRAY\\(2\\)"
+ },
+ {
+  "id": "sti2-sitecode-f3",
+  "type": "regex_in_file",
+  "doc": "SITECODE field 3 sets the site species",
+  "file": "vbase/initre.f",
+  "regex": "IF\\(LNOTBK\\(3\\)\\.AND\\.ARRAY\\(3\\)\\.GT\\.0\\) THEN\\s*\\n\\s*ISISP=IS"
+ },
+ {
+  "id": "sti2-sitecode-dunn",
+  "type": "regex_in_file",
+  "doc": "SITECODE calls DUNN when field 2 is 7 or less",
+  "file": "vbase/initre.f",
+  "regex": "IF\\(LNOTBK\\(2\\) \\.AND\\. ARRAY\\(2\\) \\.LE\\. 7\\)THEN"
+ },
+ {
+  "id": "sti2-sitecode-dunn-call",
+  "type": "regex_in_file",
+  "doc": "SITECODE DUNN call",
+  "file": "vbase/initre.f",
+  "regex": "CALL DUNN\\(ARRAY\\(2\\)\\)"
+ },
+ {
+  "id": "sti2-sitecode-dunn-vars",
+  "type": "regex_in_file",
+  "doc": "Dunning messages in CA, NC, SO, WS and OC",
+  "file": "vbase/initre.f",
+  "regex": "CASE\\('CA','NC','SO','WS','OC'\\)"
+ },
+ {
+  "id": "sti2-sitset-ne-default",
+  "type": "regex_in_file",
+  "doc": "SITSET of NE: default site species 27",
+  "file": "ne/sitset.f",
+  "regex": "IF \\(ISISP \\.LE\\. 0\\) ISISP=27"
+ },
+ {
+  "id": "sti2-sitset-ne-si",
+  "type": "regex_in_file",
+  "doc": "SITSET of NE: default site index 56",
+  "file": "ne/sitset.f",
+  "regex": "IF \\(SITEAR\\(ISISP\\)\\.LE\\.0\\.0\\) SITEAR\\(ISISP\\) = 56\\."
+ },
+ {
+  "id": "sti2-grincr-stndsi",
+  "type": "regex_in_file",
+  "doc": "GRINCR sets STNDSI from SITEAR(ISISP)",
+  "file": "base/grincr.f",
+  "regex": "STNDSI=SITEAR\\(ISISP\\)"
+ },
+ {
+  "id": "sti2-setsite-opnew",
+  "type": "regex_in_file",
+  "doc": "SETSITE schedules six parameters as activity 120",
+  "file": "vbase/initre.f",
+  "regex": "CALL OPNEW \\(KODE,IDT,120,6,ARRAY\\(2\\)\\)"
+ },
+ {
+  "id": "sti2-setsite-parms",
+  "type": "regex_in_file",
+  "doc": "SETSITE PARMS format uses activity 120",
+  "file": "vbase/initre.f",
+  "regex": "CALL OPNEWC \\(KODE,JOSTND,IREAD,IDT,120,KEYWRD,KARD,"
+ },
+ {
+  "id": "sti2-setsite-restore",
+  "type": "regex_in_file",
+  "doc": "SETSITE restores ICL5 after HABTYP",
+  "file": "vbase/initre.f",
+  "regex": "ICL5=IDUM1\\s*\\n\\s*ITYPE=IDUM2\\s*\\n\\s*KODTYP=IDUM3"
+ },
+ {
+  "id": "sti2-setsite-spdecd",
+  "type": "regex_in_file",
+  "doc": "SETSITE decodes the species of field 4",
+  "file": "vbase/initre.f",
+  "regex": "CALL SPDECD \\(4,IS,NSP\\(1,1\\),JOSTND,IRECNT,KEYWRD,\\s*\\n\\s*&\\s*ARRAY,KARD\\)\\s*\\n\\s*IF \\(IS\\.EQ\\.-999\\) GOTO 10\\s*\\nC\\s*\\nC  SITE INDEX AND SITE INDEX FLAG PROCESSING"
+ },
+ {
+  "id": "sti2-setsite-hab",
+  "type": "regex_in_file",
+  "doc": "GRINCR SETSITE habitat type",
+  "file": "base/grincr.f",
+  "regex": "IF\\(PRM\\(1\\) \\.GT\\. 0\\.\\)THEN\\s*\\n\\s*KODTYP=IFIX\\(PRM\\(1\\)\\)"
+ },
+ {
+  "id": "sti2-setsite-iphab",
+  "type": "regex_in_file",
+  "doc": "GRINCR SETSITE sets IPHAB for all points",
+  "file": "base/grincr.f",
+  "regex": "IPHAB\\(I\\)=ITYPE"
+ },
+ {
+  "id": "sti2-setsite-bamax",
+  "type": "regex_in_file",
+  "doc": "GRINCR SETSITE basal area maximum",
+  "file": "base/grincr.f",
+  "regex": "BAMAX=PRM\\(2\\)\\s*\\n\\s*LBAMAX=\\.TRUE\\."
+ },
+ {
+  "id": "sti2-setsite-pct",
+  "type": "regex_in_file",
+  "doc": "GRINCR SETSITE percent change of site index",
+  "file": "base/grincr.f",
+  "regex": "SITEAR\\(IS\\)=SITEAR\\(IS\\)\\+SITEAR\\(IS\\)\\*PRM\\(4\\)/100\\."
+ },
+ {
+  "id": "sti2-setsite-min",
+  "type": "regex_in_file",
+  "doc": "GRINCR SETSITE minimum site index of 1",
+  "file": "base/grincr.f",
+  "regex": "IF\\(SITEAR\\(IS\\)\\.LT\\.1\\.\\)SITEAR\\(IS\\)=1\\."
+ },
+ {
+  "id": "sti2-setsite-sdi",
+  "type": "regex_in_file",
+  "doc": "GRINCR SETSITE maximum SDI",
+  "file": "base/grincr.f",
+  "regex": "SDIDEF\\(IS\\)=PRM\\(6\\)\\s*\\n\\s*MAXSDI\\(IS\\)=1"
+ },
+ {
+  "id": "sti2-setsite-rcon",
+  "type": "regex_in_file",
+  "doc": "GRINCR SETSITE calls RCON",
+  "file": "base/grincr.f",
+  "regex": "STNDSI=0\\.\\s*\\n\\s*ENDIF\\s*\\n\\s*CALL RCON"
+ },
+ {
+  "id": "sti2-design-baf",
+  "type": "regex_in_file",
+  "doc": "DESIGN field 1 is BAF",
+  "file": "vbase/initre.f",
+  "regex": "IF \\( LNOTBK\\(1\\) \\) BAF = ARRAY\\(1\\)"
+ },
+ {
+  "id": "sti2-design-samwt",
+  "type": "regex_in_file",
+  "doc": "DESIGN sets SAMWT to IPTINV when it is 0 or less",
+  "file": "vbase/initre.f",
+  "regex": "IF \\(SAMWT\\.LE\\.0\\. \\.AND\\. IPTINV\\.GT\\.0\\) SAMWT=FLOAT\\(IPTINV\\)"
+ },
+ {
+  "id": "sti2-design-pct",
+  "type": "regex_in_file",
+  "doc": "DESIGN field 7 above 1 is a percent",
+  "file": "vbase/initre.f",
+  "regex": "IF \\(ARRAY\\(7\\)\\.GT\\.1\\.0 \\.AND\\. ARRAY\\(7\\)\\.LE\\.100\\.\\) ARRAY\\(7\\)=ARRAY\\(7\\)\\*\\.01"
+ },
+ {
+  "id": "sti2-design-gro",
+  "type": "regex_in_file",
+  "doc": "DESIGN field 7 sets GROSPC",
+  "file": "vbase/initre.f",
+  "regex": "IF \\(ARRAY\\(7\\)\\.GT\\.0\\.0 \\.AND\\. ARRAY\\(7\\)\\.LE\\.1\\.0\\)\\s+GROSPC\\s*=ARRAY\\(7\\)"
+ },
+ {
+  "id": "sti2-process-iptinv",
+  "type": "regex_in_file",
+  "doc": "PROCESS takes the plot counts from the tree data",
+  "file": "vbase/initre.f",
+  "regex": "IF \\( IPTINV \\.EQ\\. -9999 \\) IPTINV = IPTKNT\\s*\\n\\s*IF \\( NONSTK \\.EQ\\. -9999 \\) NONSTK = NSTKNT"
+ },
+ {
+  "id": "sti2-process-iptinv1",
+  "type": "regex_in_file",
+  "doc": "PROCESS: a plot count of 0 or less becomes 1",
+  "file": "vbase/initre.f",
+  "regex": "IF \\(IPTINV\\.LE\\.0\\) IPTINV=1"
+ },
+ {
+  "id": "sti2-process-iptinv2",
+  "type": "regex_in_file",
+  "doc": "PROCESS: a plot count above MAXPLT",
+  "file": "vbase/initre.f",
+  "regex": "IF \\(IPTINV\\.GT\\.MAXPLT\\) IPTINV = IPTKNT"
+ },
+ {
+  "id": "sti2-process-samwt",
+  "type": "regex_in_file",
+  "doc": "PROCESS sets SAMWT to IPTINV when negative",
+  "file": "vbase/initre.f",
+  "regex": "IF \\(SAMWT \\.LT\\. 0\\.\\) SAMWT=FLOAT\\(IPTINV\\)"
+ },
+ {
+  "id": "sti2-process-grospc",
+  "type": "regex_in_file",
+  "doc": "PROCESS calculates GROSPC from the plot counts",
+  "file": "vbase/initre.f",
+  "regex": "GROSPC=\\(PI-FLOAT\\(NONSTK\\)\\)/PI\\s*\\n\\s*IF \\(GROSPC\\.GT\\.1\\.0\\) GROSPC = 1\\.0"
+ },
+ {
+  "id": "sti2-process-grospc35",
+  "type": "regex_in_file",
+  "doc": "PROCESS warning FVS35",
+  "file": "vbase/initre.f",
+  "regex": "GROSPC=1\\.\\s*\\n\\s*CALL ERRGRO \\(\\.TRUE\\.,35\\)"
+ },
+ {
+  "id": "sti2-process-grospc-inv",
+  "type": "regex_in_file",
+  "doc": "PROCESS replaces GROSPC by its reciprocal",
+  "file": "vbase/initre.f",
+  "regex": "GROSPC=1\\./GROSPC"
+ },
+ {
+  "id": "sti2-notre-fp",
+  "type": "regex_in_file",
+  "doc": "NOTRE small tree fixed plot factor",
+  "file": "base/notre.f",
+  "regex": "FP = FPA/PI"
+ },
+ {
+  "id": "sti2-notre-tfpa",
+  "type": "regex_in_file",
+  "doc": "NOTRE total fixed plot area",
+  "file": "base/notre.f",
+  "regex": "IF\\(TFPA\\.GT\\.0\\.0\\) FP=1\\.0/TFPA"
+ },
+ {
+  "id": "sti2-notre-vp",
+  "type": "regex_in_file",
+  "doc": "NOTRE prism factor",
+  "file": "base/notre.f",
+  "regex": "VP = BAF\\*183\\.3465/PI"
+ },
+ {
+  "id": "sti2-notre-fp2",
+  "type": "regex_in_file",
+  "doc": "NOTRE large tree fixed plot factor",
+  "file": "base/notre.f",
+  "regex": "FP2=-BAF/PI"
+ },
+ {
+  "id": "sti2-notre-p",
+  "type": "regex_in_file",
+  "doc": "NOTRE expansion of trees at or above BRK",
+  "file": "base/notre.f",
+  "regex": "P = P\\*VP/\\(D\\*D\\) \\+ P\\*FP2"
+ },
+ {
+  "id": "sti2-notre-prob",
+  "type": "regex_in_file",
+  "doc": "NOTRE multiplies by GROSPC",
+  "file": "base/notre.f",
+  "regex": "PROB\\(I\\)=P\\*GROSPC"
+ },
+ {
+  "id": "sti2-notre-floor",
+  "type": "regex_in_file",
+  "doc": "NOTRE floor of 9E-25",
+  "file": "base/notre.f",
+  "regex": "IF \\( P \\.LE\\. 0\\.0 \\) P = 9\\.E-25"
+ },
+ {
+  "id": "sti2-grinit-baf",
+  "type": "regex_in_file",
+  "doc": "GRINIT BAF is 40 (NE)",
+  "file": "ne/grinit.f",
+  "regex": "BAF = 40\\."
+ },
+ {
+  "id": "sti2-grinit-baf-ak",
+  "type": "regex_in_file",
+  "doc": "GRINIT BAF is 62.5 in AK",
+  "file": "ak/grinit.f",
+  "regex": "BAF = 62\\.5"
+ },
+ {
+  "id": "sti2-grinit-fpa",
+  "type": "regex_in_file",
+  "doc": "GRINIT FPA is 300",
+  "file": "ne/grinit.f",
+  "regex": "FPA = 300\\."
+ },
+ {
+  "id": "sti2-grinit-brk",
+  "type": "regex_in_file",
+  "doc": "GRINIT BRK is 5",
+  "file": "ne/grinit.f",
+  "regex": "BRK = 5\\.0"
+ },
+ {
+  "id": "sti2-grinit-samwt",
+  "type": "regex_in_file",
+  "doc": "GRINIT SAMWT is -1E25",
+  "file": "ne/grinit.f",
+  "regex": "SAMWT = -1E25"
+ },
+ {
+  "id": "sti2-grinit-grospc",
+  "type": "regex_in_file",
+  "doc": "GRINIT GROSPC is -1",
+  "file": "ne/grinit.f",
+  "regex": "GROSPC = -1\\.0"
+ },
+ {
+  "id": "sti2-grinit-iptinv",
+  "type": "regex_in_file",
+  "doc": "GRINIT IPTINV is -9999",
+  "file": "ne/grinit.f",
+  "regex": "IPTINV = -9999"
+ },
+ {
+  "id": "sti2-growth-idg",
+  "type": "regex_in_file",
+  "doc": "GROWTH field 1 is IDG",
+  "file": "vbase/initre.f",
+  "regex": "IF\\(LNOTBK\\(1\\)\\) IDG = IFIX\\(ARRAY\\(1\\)\\)"
+ },
+ {
+  "id": "sti2-growth-fint",
+  "type": "regex_in_file",
+  "doc": "GROWTH field 2 sets FINT when above 0",
+  "file": "vbase/initre.f",
+  "regex": "IF\\(LNOTBK\\(2\\)\\.AND\\.ARRAY\\(2\\)\\.GT\\.0\\.\\) FINT = ARRAY\\(2\\)"
+ },
+ {
+  "id": "sti2-growth-ihtg",
+  "type": "regex_in_file",
+  "doc": "GROWTH field 3 is IHTG",
+  "file": "vbase/initre.f",
+  "regex": "IF\\(LNOTBK\\(3\\)\\) IHTG = IFIX\\(ARRAY\\(3\\)\\)"
+ },
+ {
+  "id": "sti2-growth-finth",
+  "type": "regex_in_file",
+  "doc": "GROWTH field 4 sets FINTH when above 0",
+  "file": "vbase/initre.f",
+  "regex": "IF\\(LNOTBK\\(4\\)\\.AND\\.ARRAY\\(4\\)\\.GT\\.0\\.\\) FINTH = ARRAY\\(4\\)"
+ },
+ {
+  "id": "sti2-growth-fintm",
+  "type": "regex_in_file",
+  "doc": "GROWTH field 5 sets FINTM when above 0",
+  "file": "vbase/initre.f",
+  "regex": "\\n\\s*IF\\(LNOTBK\\(5\\)\\.AND\\.ARRAY\\(5\\)\\.GT\\.0\\.\\) FINTM=ARRAY\\(5\\)"
+ },
+ {
+  "id": "sti2-growth-ifint-comment",
+  "type": "regex_in_file",
+  "doc": "The statement that would set IFINT is a comment",
+  "file": "vbase/initre.f",
+  "regex": "C\\s+IF\\(LNOTBK\\(2\\)\\.AND\\.ARRAY\\(2\\)\\.GT\\.0\\.\\) IFINT = IFIX\\(ARRAY\\(2\\)\\)"
+ },
+ {
+  "id": "sti2-growth-ifinth-comment",
+  "type": "regex_in_file",
+  "doc": "The statement that would set IFINTH is a comment",
+  "file": "vbase/initre.f",
+  "regex": "C\\s+IF\\(LNOTBK\\(4\\)\\.AND\\.ARRAY\\(4\\)\\.GT\\.0\\.\\) IFINTH = IFIX\\(ARRAY\\(4\\)\\)"
+ },
+ {
+  "id": "sti2-growth-dbs",
+  "type": "regex_in_file",
+  "doc": "DBSSTANDIN sets IFINT from FINT",
+  "file": "vdbsqlite/dbsstandin.f",
+  "regex": "IFINT = IFIX\\(FINT\\)"
+ },
+ {
+  "id": "sti2-growth-dbs-h",
+  "type": "regex_in_file",
+  "doc": "DBSSTANDIN sets IFINTH from FINTH",
+  "file": "vdbsqlite/dbsstandin.f",
+  "regex": "IFINTH = IFIX\\(FINTH\\)"
+ },
+ {
+  "id": "sti2-growth-codes",
+  "type": "regex_in_file",
+  "doc": "CONTRL.F77 gives the IDG codes",
+  "file": "common/CONTRL.F77",
+  "regex": "3=SUBSEQUENT DIAMETER MEASUREMENT \\(DG IS ASSUMED TO"
+ },
+ {
+  "id": "sti2-growth-intree",
+  "type": "regex_in_file",
+  "doc": "INTREE stores the incoming DG for IDG of 1 or 3",
+  "file": "base/intree.f",
+  "regex": "IF\\(IDG\\.EQ\\.1 \\.OR\\. IDG\\.EQ\\.3\\) PDBH\\(I\\)=DG\\(I\\)"
+ },
+ {
+  "id": "sti2-growth-intree-h",
+  "type": "regex_in_file",
+  "doc": "INTREE stores the incoming HTG for IHTG of 1 or 3",
+  "file": "base/intree.f",
+  "regex": "IF\\(IHTG\\.EQ\\.1 \\.OR\\. IHTG\\.EQ\\.3\\) PHT\\(I\\)=HTG\\(I\\)"
+ },
+ {
+  "id": "sti2-growth-cratet",
+  "type": "regex_in_file",
+  "doc": "CRATET sets LBKDEN when IDG is less than 2",
+  "file": "ne/cratet.f",
+  "regex": "LBKDEN= IDG\\.LT\\.2"
+ },
+ {
+  "id": "sti2-growth-cratet-q",
+  "type": "regex_in_file",
+  "doc": "CRATET converts diameters to increments",
+  "file": "ne/cratet.f",
+  "regex": "DG\\(I\\)=Q\\*\\(DBH\\(I\\)-DG\\(I\\)\\)"
+ },
+ {
+  "id": "sti2-growth-cratet-h",
+  "type": "regex_in_file",
+  "doc": "CRATET converts heights to increments",
+  "file": "ne/cratet.f",
+  "regex": "HTG\\(I\\) = Q \\* \\(HT\\(I\\)-HTG\\(I\\)\\)"
+ },
+ {
+  "id": "sti2-growth-dgdriv",
+  "type": "regex_in_file",
+  "doc": "DGDRIV scales with YR/FINT",
+  "file": "ne/dgdriv.f",
+  "regex": "SCALE=YR/FINT"
+ },
+ {
+  "id": "sti2-growth-dense",
+  "type": "regex_in_file",
+  "doc": "DENSE backdates with FINTH/FINT",
+  "file": "base/dense.f",
+  "regex": "RAT=FINTH/FINT"
+ },
+ {
+  "id": "sti2-growth-regent",
+  "type": "regex_in_file",
+  "doc": "REGENT calibration uses REGYR/FINTH",
+  "file": "ne/regent.f",
+  "regex": "SCALE3 = REGYR / FINTH"
+ },
+ {
+  "id": "sti2-growth-regent-ifinth",
+  "type": "regex_in_file",
+  "doc": "REGENT calibration uses IFINTH",
+  "file": "ne/regent.f",
+  "regex": "IF\\(LSTART\\) FNT=IFINTH"
+ },
+ {
+  "id": "sti2-growth-regent-ihtg",
+  "type": "regex_in_file",
+  "doc": "REGENT uses IHTG",
+  "file": "ne/regent.f",
+  "regex": "IF\\(IHTG\\.LT\\.2\\) H=H-HTG\\(I\\)"
+ },
+ {
+  "id": "sti2-growth-notre",
+  "type": "regex_in_file",
+  "doc": "NOTRE multiplies dead tree factors by FINT/FINTM",
+  "file": "base/notre.f",
+  "regex": "VP=VP\\*\\(FINT/FINTM\\)"
+ },
+ {
+  "id": "sti2-growth-grincr",
+  "type": "regex_in_file",
+  "doc": "GRINCR sets FINT to the cycle length",
+  "file": "base/grincr.f",
+  "regex": "IFINT=IY\\(ICYC\\+1\\)-IY\\(ICYC\\)\\s*\\n\\s*FINT=IFINT"
+ },
+ {
+  "id": "sti2-growth-fint-oc",
+  "type": "regex_in_file",
+  "doc": "GRINIT FINT is 5 in OC",
+  "file": "oc/grinit.f",
+  "regex": "\\bFINT\\s*=\\s*5\\."
+ },
+ {
+  "id": "sti2-growth-fint-op",
+  "type": "regex_in_file",
+  "doc": "GRINIT FINT is 5 in OP",
+  "file": "op/grinit.f",
+  "regex": "\\bFINT\\s*=\\s*5\\."
+ },
+ {
+  "id": "sti2-growth-fint-sn",
+  "type": "regex_in_file",
+  "doc": "GRINIT FINT is 5 in SN",
+  "file": "sn/grinit.f",
+  "regex": "\\bFINT\\s*=\\s*5\\."
+ },
+ {
+  "id": "sti2-growth-fint-nc",
+  "type": "regex_in_file",
+  "doc": "GRINIT FINT is 10 in NC",
+  "file": "nc/grinit.f",
+  "regex": "\\bFINT\\s*=\\s*10\\."
+ },
+ {
+  "id": "sti2-growth-finth-default",
+  "type": "regex_in_file",
+  "doc": "GRINIT FINTH is 5",
+  "file": "ne/grinit.f",
+  "regex": "\\bFINTH\\s*=\\s*5\\."
+ },
+ {
+  "id": "sti2-growth-idg-default",
+  "type": "regex_in_file",
+  "doc": "GRINIT IDG is 0",
+  "file": "ne/grinit.f",
+  "regex": "IDG = 0"
+ },
+ {
+  "id": "thin-auto-act",
+  "type": "regex_in_file",
+  "doc": "THINAUTO schedules activity 222",
+  "file": "vbase/initre.f",
+  "regex": "CALL OPNEW \\(KODE,IDT,222,3,PRMS\\)"
+ },
+ {
+  "id": "thin-auto-fields",
+  "type": "regex_in_file",
+  "doc": "THINAUTO fields 2 to 4",
+  "file": "vbase/initre.f",
+  "regex": "IF\\(LNOTBK\\(2\\)\\)PRMS\\(1\\)=ARRAY\\(2\\)\\s*\\n\\s*IF\\(LNOTBK\\(3\\)\\)PRMS\\(2\\)=ARRAY\\(3\\)\\s*\\n\\s*IF\\(LNOTBK\\(4\\)\\)PRMS\\(3\\)=ARRAY\\(4\\)"
+ },
+ {
+  "id": "thin-auto-def",
+  "type": "regex_in_file",
+  "doc": "THINAUTO defaults 45 and 60 (AK)",
+  "file": "ak/grinit.f",
+  "regex": "AUTMAX = 60\\.0\\s*\\n\\s*AUTMIN = 45\\.0"
+ },
+ {
+  "id": "thin-auto-def-tt",
+  "type": "regex_in_file",
+  "doc": "THINAUTO defaults 20 and 35 (TT)",
+  "file": "tt/grinit.f",
+  "regex": "AUTMAX\\s*=\\s*35\\.0\\s*\\n\\s*AUTMIN\\s*=\\s*20\\.0"
+ },
+ {
+  "id": "thin-auto-def-ut",
+  "type": "regex_in_file",
+  "doc": "THINAUTO defaults 20 and 35 (UT)",
+  "file": "ut/grinit.f",
+  "regex": "AUTMAX\\s*=\\s*35\\.0\\s*\\n\\s*AUTMIN\\s*=\\s*20\\.0"
+ },
+ {
+  "id": "thin-bta",
+  "type": "regex_in_file",
+  "doc": "THINBTA is 223 and uses the common block",
+  "file": "vbase/initre.f",
+  "regex": "ICFLAG = 223\\s*\\n\\s*GO TO 4090"
+ },
+ {
+  "id": "thin-ata",
+  "type": "regex_in_file",
+  "doc": "THINATA is 224",
+  "file": "vbase/initre.f",
+  "regex": "ICFLAG = 224\\s*\\n\\s*GO TO 4090"
+ },
+ {
+  "id": "thin-bba",
+  "type": "regex_in_file",
+  "doc": "THINBBA is 225",
+  "file": "vbase/initre.f",
+  "regex": "ICFLAG = 225\\s*\\n\\s*GO TO 4090"
+ },
+ {
+  "id": "thin-aba",
+  "type": "regex_in_file",
+  "doc": "THINABA is 226",
+  "file": "vbase/initre.f",
+  "regex": "ICFLAG = 226\\s*\\n\\s*GO TO 4090"
+ },
+ {
+  "id": "thin-std-resid",
+  "type": "regex_in_file",
+  "doc": "Common block: the residual is required",
+  "file": "vbase/initre.f",
+  "regex": "4091 CONTINUE\\s*\\n\\s*IF \\(LNOTBK\\(2\\)\\) THEN\\s*\\n\\s*PRMS\\(1\\)=ARRAY\\(2\\)"
+ },
+ {
+  "id": "thin-std-defaults",
+  "type": "regex_in_file",
+  "doc": "Common block: efficiency, DBH and height limits",
+  "file": "vbase/initre.f",
+  "regex": "PRMS\\(2\\)=EFF\\s*\\n\\s*IF \\(LNOTBK\\(3\\)\\) PRMS\\(2\\)=ARRAY\\(3\\)\\s*\\n\\s*PRMS\\(3\\)=0\\.0\\s*\\n\\s*IF\\(LNOTBK\\(4\\)\\) PRMS\\(3\\)=ARRAY\\(4\\)\\s*\\n\\s*PRMS\\(4\\)=999\\.0"
+ },
+ {
+  "id": "thin-prsc",
+  "type": "regex_in_file",
+  "doc": "THINPRSC is 227",
+  "file": "vbase/initre.f",
+  "regex": "ICFLAG=227"
+ },
+ {
+  "id": "thin-prsc-eff",
+  "type": "regex_in_file",
+  "doc": "THINPRSC efficiency default and negative check",
+  "file": "vbase/initre.f",
+  "regex": "PRMS\\(1\\)=EFF\\s*\\n\\s*IF \\(LNOTBK\\(2\\)\\) PRMS\\(1\\)=ARRAY\\(2\\)\\s*\\n\\s*IF \\(PRMS\\(1\\)\\.LT\\.0\\.\\) THEN"
+ },
+ {
+  "id": "thin-dbh",
+  "type": "regex_in_file",
+  "doc": "THINDBH is 228",
+  "file": "vbase/initre.f",
+  "regex": "ICFLAG=228"
+ },
+ {
+  "id": "thin-ht",
+  "type": "regex_in_file",
+  "doc": "THINHT is 232 and uses the THINDBH statements",
+  "file": "vbase/initre.f",
+  "regex": "ICFLAG=232\\s*\\n\\s*GOTO 3901"
+ },
+ {
+  "id": "thin-dbh-max",
+  "type": "regex_in_file",
+  "doc": "THINDBH maximum DBH default 999",
+  "file": "vbase/initre.f",
+  "regex": "IF \\(\\.NOT\\.LNOTBK\\(3\\)\\) ARRAY\\(3\\)=999\\.\\s*\\n\\s*IF \\(\\.NOT\\.LNOTBK\\(4\\)\\) ARRAY\\(4\\)=EFF"
+ },
+ {
+  "id": "thin-dbh-resid",
+  "type": "regex_in_file",
+  "doc": "THINDBH residual fields",
+  "file": "vbase/initre.f",
+  "regex": "IF \\(ARRAY\\(7\\)\\.LT\\.0\\.0 \\.OR\\. ARRAY\\(6\\)\\.GT\\.0\\.0\\) ARRAY\\(7\\)=0\\.0\\s*\\n\\s*IF \\(ARRAY\\(6\\)\\.LT\\.0\\.0\\) ARRAY\\(6\\)=0\\.0"
+ },
+ {
+  "id": "thin-sdi",
+  "type": "regex_in_file",
+  "doc": "THINSDI is 230",
+  "file": "vbase/initre.f",
+  "regex": "ICFLAG=230"
+ },
+ {
+  "id": "thin-cc",
+  "type": "regex_in_file",
+  "doc": "THINCC is 231",
+  "file": "vbase/initre.f",
+  "regex": "ICFLAG=231"
+ },
+ {
+  "id": "thin-rden",
+  "type": "regex_in_file",
+  "doc": "THINRDEN is 234",
+  "file": "vbase/initre.f",
+  "regex": "ICFLAG=234"
+ },
+ {
+  "id": "thin-pt",
+  "type": "regex_in_file",
+  "doc": "THINPT is 235",
+  "file": "vbase/initre.f",
+  "regex": "ICFLAG=235"
+ },
+ {
+  "id": "thin-rdsl",
+  "type": "regex_in_file",
+  "doc": "THINRDSL is 236",
+  "file": "vbase/initre.f",
+  "regex": "ICFLAG=236"
+ },
+ {
+  "id": "thin-rdsl-ne",
+  "type": "regex_in_file",
+  "doc": "THINRDSL works only in NE",
+  "file": "vbase/initre.f",
+  "regex": "IF\\(VARACD\\.NE\\.'NE'\\) THEN"
+ },
+ {
+  "id": "thin-qfa",
+  "type": "regex_in_file",
+  "doc": "THINQFA is 237",
+  "file": "vbase/initre.f",
+  "regex": "ICFLAG=237"
+ },
+ {
+  "id": "thin-sdi-eff0",
+  "type": "regex_in_file",
+  "doc": "THINSDI sets the efficiency to 0 when field 7 is 0",
+  "file": "vbase/initre.f",
+  "regex": "PRMS\\(6\\)=0\\.\\s*\\n\\s*IF\\(LNOTBK\\(7\\)\\) PRMS\\(6\\)=ARRAY\\(7\\)\\s*\\n\\s*IF\\(PRMS\\(6\\)\\.EQ\\.0\\. \\.AND\\. PRMS\\(2\\)\\.GT\\.0\\.\\)PRMS\\(2\\)=0\\."
+ },
+ {
+  "id": "thin-sdi-limits",
+  "type": "regex_in_file",
+  "doc": "THINSDI maximum DBH must exceed the minimum",
+  "file": "vbase/initre.f",
+  "regex": "PRMS\\(5\\)=999\\.0\\s*\\n\\s*IF\\(LNOTBK\\(6\\)\\) PRMS\\(5\\)=ARRAY\\(6\\)\\s*\\n\\s*IF\\(PRMS\\(5\\) \\.LE\\. PRMS\\(4\\)\\)THEN"
+ },
+ {
+  "id": "thin-qfa-def",
+  "type": "regex_in_file",
+  "doc": "THINQFA defaults",
+  "file": "vbase/initre.f",
+  "regex": "PRMS\\(1\\)=0\\.\\s*! LOWER DBH\\s*\\n\\s*PRMS\\(2\\)=24\\.\\s*! UPPER DBH\\s*\\n\\s*PRMS\\(4\\)=1\\.4\\s*! Q FACTOR\\s*\\n\\s*PRMS\\(5\\)=2\\.\\s*! DIA\\. CLASS WIDTH"
+ },
+ {
+  "id": "thin-qfa-read",
+  "type": "regex_in_file",
+  "doc": "THINQFA reads the unit from a supplemental record",
+  "file": "vbase/initre.f",
+  "regex": "READ\\(IREAD,'\\(I1\\)'\\)ISETQFA"
+ },
+ {
+  "id": "thin-qfa-units",
+  "type": "regex_in_file",
+  "doc": "THINQFA unit codes",
+  "file": "vbase/initre.f",
+  "regex": "IF\\(ISETQFA\\.LE\\.0\\)THEN\\s*! BA TARGET\\s*\\n\\s*CTARGET='TARGET BA='\\s*\\n\\s*PRMS\\(7\\)=0\\s*\\n\\s*ELSEIF\\(ISETQFA\\.LE\\.1\\)THEN\\s*! TPA TARGET"
+ },
+ {
+  "id": "thin-setp-act",
+  "type": "regex_in_file",
+  "doc": "SETPTHIN is 248",
+  "file": "vbase/initre.f",
+  "regex": "ICFLAG=248"
+ },
+ {
+  "id": "thin-setp-attr",
+  "type": "regex_in_file",
+  "doc": "SETPTHIN attribute range",
+  "file": "vbase/initre.f",
+  "regex": "IF\\(PRMS\\(2\\)\\.LE\\.0\\. \\.OR\\. PRMS\\(2\\)\\.GT\\.6\\)THEN"
+ },
+ {
+  "id": "thin-setp-grinit",
+  "type": "regex_in_file",
+  "doc": "GRINIT defaults ITHNPN, ITHNPA and ITHNPI (NE)",
+  "file": "ne/grinit.f",
+  "regex": "ITHNPI = 1\\s*\\n\\s*ITHNPN = -1\\s*\\n\\s*ITHNPA = 0"
+ },
+ {
+  "id": "thin-pointref",
+  "type": "regex_in_file",
+  "doc": "POINTREF accepts 0 to 2",
+  "file": "vbase/initre.f",
+  "regex": "IF\\(ITHNPI\\.LT\\.0 \\.OR\\. ITHNPI\\.GT\\.2\\) THEN"
+ },
+ {
+  "id": "thin-pointref-f1",
+  "type": "regex_in_file",
+  "doc": "POINTREF field 1 is ITHNPI",
+  "file": "vbase/initre.f",
+  "regex": "IF\\(LNOTBK\\(1\\)\\) ITHNPI=IFIX\\(ARRAY\\(1\\)\\+0\\.5\\)"
+ },
+ {
+  "id": "thin-ptgroup-max",
+  "type": "regex_in_file",
+  "doc": "PTGROUP: at most 30 groups",
+  "file": "vbase/initre.f",
+  "regex": "IF\\(NPTGRP \\.GE\\. 30\\)THEN"
+ },
+ {
+  "id": "thin-ptgroup-37",
+  "type": "regex_in_file",
+  "doc": "PTGROUP message FVS37",
+  "file": "vbase/initre.f",
+  "regex": "CALL ERRGRO\\(\\.TRUE\\.,37\\)"
+ },
+ {
+  "id": "thin-ptgroup-50",
+  "type": "regex_in_file",
+  "doc": "PTGROUP: at most 50 points",
+  "file": "vbase/initre.f",
+  "regex": "IF \\(INUM\\.GT\\.50\\) INUM=50"
+ },
+ {
+  "id": "thin-ptgroup-name",
+  "type": "regex_in_file",
+  "doc": "PTGROUP default name",
+  "file": "vbase/initre.f",
+  "regex": "WRITE\\(PTGNAME\\(NPTGRP\\),'\\(\\\"PTGROUP\\\",I2\\.2,2X\\)'\\) NPTGRP"
+ },
+ {
+  "id": "thin-ptgroup-table",
+  "type": "regex_in_file",
+  "doc": "The keyword table has PTGROUP",
+  "file": "base/keywds.f",
+  "regex": "'PTGROUP '"
+ },
+ {
+  "id": "thin-spgroup-max",
+  "type": "regex_in_file",
+  "doc": "SPGROUP: at most 30 groups",
+  "file": "vbase/initre.f",
+  "regex": "IF\\(NSPGRP \\.GE\\. 30\\)THEN"
+ },
+ {
+  "id": "thin-spgroup-28",
+  "type": "regex_in_file",
+  "doc": "SPGROUP message FVS28",
+  "file": "vbase/initre.f",
+  "regex": "CALL ERRGRO\\(\\.TRUE\\.,28\\)"
+ },
+ {
+  "id": "thin-spgroup-90",
+  "type": "regex_in_file",
+  "doc": "SPGROUP: at most 90 species",
+  "file": "vbase/initre.f",
+  "regex": "IF \\(INUM\\.GT\\.90\\) INUM=90"
+ },
+ {
+  "id": "thin-spgroup-all",
+  "type": "regex_in_file",
+  "doc": "SPGROUP: ALL is dropped",
+  "file": "vbase/initre.f",
+  "regex": "IF \\(KARD\\(1\\)\\.EQ\\.'ALL'\\) THEN"
+ },
+ {
+  "id": "thin-spgroup-name",
+  "type": "regex_in_file",
+  "doc": "SPGROUP default name",
+  "file": "vbase/initre.f",
+  "regex": "WRITE\\(NAMGRP\\(NSPGRP\\),'\\(\\\"GROUP\\\",I2\\.2,2X\\)'\\) NSPGRP"
+ },
+ {
+  "id": "thin-spleave",
+  "type": "regex_in_file",
+  "doc": "SPLEAVE field 3 is the leave flag",
+  "file": "vbase/initre.f",
+  "regex": "IF \\(LNOTBK\\(3\\)\\)PRMS\\(2\\)=ARRAY\\(3\\)"
+ },
+ {
+  "id": "thin-specpref",
+  "type": "regex_in_file",
+  "doc": "SPECPREF is 201",
+  "file": "vbase/initre.f",
+  "regex": "CALL OPNEW\\(KODE,IDT,201,2,ARRAY\\(2\\)\\)"
+ },
+ {
+  "id": "thin-tcondmlt",
+  "type": "regex_in_file",
+  "doc": "TCONDMLT is 202 with five parameters",
+  "file": "vbase/initre.f",
+  "regex": "CALL OPNEW\\(KODE,IDT,202,5,ARRAY\\(2\\)\\)"
+ },
+ {
+  "id": "thin-tcondmlt-reject",
+  "type": "regex_in_file",
+  "doc": "TCONDMLT rejects a record with no multiplier",
+  "file": "vbase/initre.f",
+  "regex": "IF \\(LNOTBK\\(2\\)\\.OR\\.LNOTBK\\(3\\)\\.OR\\.LNOTBK\\(4\\)\\.OR\\.LNOTBK\\(5\\)\\.OR\\.\\s*\\n\\s*&\\s*LNOTBK\\(6\\)\\) GOTO 7320"
+ },
+ {
+  "id": "thin-minharv",
+  "type": "regex_in_file",
+  "doc": "MINHARV is 200 with five parameters",
+  "file": "vbase/initre.f",
+  "regex": "CALL OPNEW\\(KODE,IDT,200,5,ARRAY\\(2\\)\\)"
+ },
+ {
+  "id": "thin-yardloss",
+  "type": "regex_in_file",
+  "doc": "YARDLOSS is 203 with three parameters",
+  "file": "vbase/initre.f",
+  "regex": "CALL OPNEW\\(KODE,IDT,203,3,ARRAY\\(2\\)\\)"
+ },
+ {
+  "id": "thin-yardloss-crown",
+  "type": "regex_in_file",
+  "doc": "YARDLOSS field 4 defaults to 1",
+  "file": "vbase/initre.f",
+  "regex": "X = 1\\.\\s*\\n\\s*IF \\(LNOTBK\\(4\\)\\) THEN"
+ },
+ {
+  "id": "thin-cuteff",
+  "type": "regex_in_file",
+  "doc": "CUTEFF field 1 is EFF",
+  "file": "vbase/initre.f",
+  "regex": "IF \\( LNOTBK\\(1\\) \\) EFF = ARRAY\\(1\\)"
+ },
+ {
+  "id": "thin-eff-grinit",
+  "type": "regex_in_file",
+  "doc": "GRINIT EFF is 1 (NE)",
+  "file": "ne/grinit.f",
+  "regex": "EFF = 1\\.0"
+ },
+ {
+  "id": "thin-cutlist",
+  "type": "regex_in_file",
+  "doc": "CUTLIST is 199",
+  "file": "vbase/initre.f",
+  "regex": "CALL OPNEW \\(KODE,IDT,199,NP,ARRAY\\(2\\)\\)"
+ },
+ {
+  "id": "thin-cutlist-prtrls",
+  "type": "regex_in_file",
+  "doc": "PRTRLS activities 80, 199 and 198",
+  "file": "vbase/prtrls.f",
+  "regex": "DATA MYACT/80,199,198/"
+ },
+ {
+  "id": "thin-prune",
+  "type": "regex_in_file",
+  "doc": "PRUNE is 249 with six parameters",
+  "file": "vbase/initre.f",
+  "regex": "CALL OPNEW \\(KODE,IDT,249,6,ARRAY\\(2\\)\\)"
+ },
+ {
+  "id": "thin-prune-def",
+  "type": "regex_in_file",
+  "doc": "PRUNE defaults",
+  "file": "vbase/initre.f",
+  "regex": "IF\\(ARRAY\\(2\\) \\.LE\\. 0\\.\\) ARRAY\\(2\\)=2\\.\\s*\\n\\s*IF\\(ARRAY\\(4\\) \\.LE\\. 0\\.\\) ARRAY\\(4\\)=0\\.5\\s*\\n\\s*IF\\(ARRAY\\(4\\) \\.GT\\. 1\\.\\) ARRAY\\(4\\)=1\\.\\s*\\n\\s*IF\\(ARRAY\\(7\\) \\.LE\\. 0\\.\\) ARRAY\\(7\\)=99\\.0"
+ },
+ {
+  "id": "thin-cuts-acts",
+  "type": "regex_in_file",
+  "doc": "CUTS activity list",
+  "file": "vbase/cuts.f",
+  "regex": "DATA MYACTS/200,201,202,203,206,"
+ },
+ {
+  "id": "thin-cuts-icflag",
+  "type": "regex_in_file",
+  "doc": "CUTS thinning type",
+  "file": "vbase/cuts.f",
+  "regex": "ICFLAG=IACTK-220"
+ },
+ {
+  "id": "thin-cuts-goto",
+  "type": "regex_in_file",
+  "doc": "CUTS computed GO TO",
+  "file": "vbase/cuts.f",
+  "regex": "GO TO \\(150,200,200,225,250,275,300,325,300,400,400,325,450,400,"
+ },
+ {
+  "id": "thin-cuts-auto-save",
+  "type": "regex_in_file",
+  "doc": "CUTS saves the THINAUTO parameters",
+  "file": "vbase/cuts.f",
+  "regex": "AUTMIN=PRMS\\(1\\)\\s*\\n\\s*AUTMAX=PRMS\\(2\\)\\s*\\n\\s*AUTEFF=PRMS\\(3\\)\\s*\\n\\s*LAUTON=\\.TRUE\\."
+ },
+ {
+  "id": "thin-cuts-auto-rule",
+  "type": "regex_in_file",
+  "doc": "CUTS THINAUTO rule",
+  "file": "vbase/cuts.f",
+  "regex": "IF\\(STOCK\\.LT\\.\\(AUTMAX/100\\.0\\)\\*FULSTK\\) GO TO 2000\\s*\\n\\s*RSTOCK=\\(AUTMIN/100\\.0\\)\\*FULSTK\\s*\\n\\s*REMOVE=STOCK-RSTOCK"
+ },
+ {
+  "id": "thin-cuts-auto-retry",
+  "type": "regex_in_file",
+  "doc": "CUTS tries THINAUTO after the other requests",
+  "file": "vbase/cuts.f",
+  "regex": "IF \\(ITRN\\.LE\\.0 \\.OR\\. \\(\\.NOT\\.LAUTON\\.OR\\.LNOAUT\\)\\) GO TO 2000\\s*\\n\\s*LNOAUT=\\.TRUE\\.\\s*\\n\\s*IACTK=221"
+ },
+ {
+  "id": "thin-cuts-auto-supp",
+  "type": "regex_in_file",
+  "doc": "CUTS suppresses THINAUTO when other thinnings are scheduled",
+  "file": "vbase/cuts.f",
+  "regex": "CALL OPFIND\\(15,MYACTS\\(7\\),NTODO\\)\\s*\\n\\s*IF\\(NTODO\\.GT\\.0\\) LNOAUT=\\.TRUE\\."
+ },
+ {
+  "id": "thin-cuts-target",
+  "type": "regex_in_file",
+  "doc": "CUTS residual of THINBTA to THINABA",
+  "file": "vbase/cuts.f",
+  "regex": "TARGET=PRMS\\(1\\)\\s*\\n\\s*IF\\(TARGET\\.LT\\.0\\.\\)TARGET=0\\.\\s*\\n\\s*IF\\(NPS\\.GT\\.1\\)CUTEFF=PRMS\\(2\\)"
+ },
+ {
+  "id": "thin-cuts-lpdbh",
+  "type": "regex_in_file",
+  "doc": "CUTS size term of the priority",
+  "file": "vbase/cuts.f",
+  "regex": "LPDBH = DBHHI-DBHLO \\.LE\\. HTHI-HTLO"
+ },
+ {
+  "id": "thin-cuts-remove",
+  "type": "regex_in_file",
+  "doc": "CUTS amount to remove",
+  "file": "vbase/cuts.f",
+  "regex": "RSTOCK=TARGET\\s*\\n\\s*REMOVE=CSTOCK-RSTOCK"
+ },
+ {
+  "id": "thin-cuts-prsc",
+  "type": "regex_in_file",
+  "doc": "CUTS THINPRSC efficiency and amount",
+  "file": "vbase/cuts.f",
+  "regex": "CUTEFF=PRMS\\(1\\)\\s*\\n\\s*RSTOCK=0\\.0\\s*\\n\\s*REMOVE=99999\\.0\\s*\\n\\s*LSPECL=\\.TRUE\\.\\s*\\n\\s*IF\\(NPS\\.GT\\.1\\)KUTNOW=IFIX\\(PRMS\\(2\\)\\)"
+ },
+ {
+  "id": "thin-cuts-prsc-code",
+  "type": "regex_in_file",
+  "doc": "CUTS THINPRSC selects records by KUTKOD",
+  "file": "vbase/cuts.f",
+  "regex": "IF\\(KUTKOD\\(I\\)\\.LT\\.2\\) WK2\\(I\\)=0\\.0"
+ },
+ {
+  "id": "thin-cuts-prsc-wk6",
+  "type": "regex_in_file",
+  "doc": "CUTS THINPRSC code -1 uses WK6",
+  "file": "vbase/cuts.f",
+  "regex": "IF\\(KUTNOW\\.EQ\\.-1\\) THEN\\s*\\n\\s*WK2\\(I\\)=WK6\\(I\\)"
+ },
+ {
+  "id": "thin-cuts-dbh-max",
+  "type": "regex_in_file",
+  "doc": "CUTS THINDBH maximum 9999",
+  "file": "vbase/cuts.f",
+  "regex": "IF\\(VALMAX \\.LT\\.VALMIN\\) VALMAX=9999\\.0"
+ },
+ {
+  "id": "thin-cuts-dbh-eff",
+  "type": "regex_in_file",
+  "doc": "CUTS residual of the class replaces the efficiency",
+  "file": "vbase/cuts.f",
+  "regex": "RSTOCK=CTPA\\+CBA\\s*\\n\\s*REMOVE=CSTOCK-RSTOCK\\s*\\n\\s*IF\\(CBA\\.GT\\.0\\.0\\) LBAREA=\\.TRUE\\.\\s*\\n\\s*CUTEFF=REMOVE/CSTOCK"
+ },
+ {
+  "id": "thin-cuts-qfa-eff",
+  "type": "regex_in_file",
+  "doc": "CUTS THINQFA efficiency 1",
+  "file": "vbase/cuts.f",
+  "regex": "CUTEFF=1\\.\\s*\\n\\s*CUTEF1=CUTEFF"
+ },
+ {
+  "id": "thin-cuts-qfa-units",
+  "type": "regex_in_file",
+  "doc": "CUTS THINQFA target units",
+  "file": "vbase/cuts.f",
+  "regex": "IF\\(QFATAR\\.LE\\.0\\)THEN\\s*\\n\\s*CTPA=0\\.\\s*\\n\\s*CBA=TARQFA"
+ },
+ {
+  "id": "thin-cuts-qfa-call",
+  "type": "regex_in_file",
+  "doc": "CUTS calls CUTQFA and CYCQFA",
+  "file": "vbase/cuts.f",
+  "regex": "CALL CYCQFA\\(VALMIN,VALMAX,CTPA,CBA,CSDI,QFATAR,DIACW,"
+ },
+ {
+  "id": "thin-cuts-rdsl-ne",
+  "type": "regex_in_file",
+  "doc": "CUTS cancels THINRDSL when ISILFT is 0",
+  "file": "vbase/cuts.f",
+  "regex": "IF\\(\\(ICFLAG\\.EQ\\.16 \\.AND\\. ISILFT\\.EQ\\.0\\)"
+ },
+ {
+  "id": "thin-cuts-target-sdi",
+  "type": "regex_in_file",
+  "doc": "CUTS stocking target fields",
+  "file": "vbase/cuts.f",
+  "regex": "CSDI = PRMS\\(1\\)\\s*\\n\\s*IF\\(CSDI\\.LT\\.0\\.\\)CSDI=0\\.\\s*\\n\\s*CUTEF1 = PRMS\\(2\\)"
+ },
+ {
+  "id": "thin-cuts-icut",
+  "type": "regex_in_file",
+  "doc": "CUTS distribution code",
+  "file": "vbase/cuts.f",
+  "regex": "IF\\(ICUT \\.GT\\. 0\\) LSPECL = \\.FALSE\\.\\s*\\n\\s*IF\\(ICUT \\.EQ\\. 1\\) LBELOW = \\.TRUE\\."
+ },
+ {
+  "id": "thin-cuts-cc-conv",
+  "type": "regex_in_file",
+  "doc": "CUTS THINCC target conversion",
+  "file": "vbase/cuts.f",
+  "regex": "CSDI=\\(43560\\.0\\*ALOG\\(1\\.0-\\(CSDI/100\\.\\)\\)/0\\.785398\\)\\*\\(-1\\.0\\)"
+ },
+ {
+  "id": "thin-cuts-cc-cancel",
+  "type": "regex_in_file",
+  "doc": "CUTS THINCC of 100 or more is cancelled",
+  "file": "vbase/cuts.f",
+  "regex": "IF \\(CSDI\\.LT\\.100\\.\\)THEN"
+ },
+ {
+  "id": "thin-cuts-ccc",
+  "type": "regex_in_file",
+  "doc": "CUTS overlap coefficient",
+  "file": "vbase/cuts.f",
+  "regex": "CCC=1\\s*\\n\\s*IF\\(CCCOEF\\.NE\\.1\\)CCC=CCCOEF\\s*\\n\\s*IF\\(CCCOEF2\\.NE\\.1\\)CCC=CCCOEF2"
+ },
+ {
+  "id": "thin-cuts-cct",
+  "type": "regex_in_file",
+  "doc": "CUTS CCT",
+  "file": "vbase/cuts.f",
+  "regex": "CCT=\\(100\\.0\\*\\(1\\.0-EXP\\(-0\\.01\\*\\(100\\.0\\*CSDI\\*0\\.785398/43560\\.\\)\\)\\)\\)"
+ },
+ {
+  "id": "thin-cuts-cccsdi",
+  "type": "regex_in_file",
+  "doc": "CUTS CCCSDI",
+  "file": "vbase/cuts.f",
+  "regex": "CCCSDI = \\(\\(ALOG\\(1\\+\\(-CCT/100\\)\\)\\)/\\(CCC/100\\)\\*\\(-1\\)\\)"
+ },
+ {
+  "id": "thin-cuts-cradif",
+  "type": "regex_in_file",
+  "doc": "CUTS CRADIF",
+  "file": "vbase/cuts.f",
+  "regex": "CRADIF = ABS\\(\\(\\(\\(CCCSDI/100\\)/0\\.785398\\)\\*43560\\)-CSDI\\)"
+ },
+ {
+  "id": "thin-cuts-cc-test",
+  "type": "regex_in_file",
+  "doc": "CUTS test with CRADIF",
+  "file": "vbase/cuts.f",
+  "regex": "IF\\(\\(SDIC \\+ CRADIF\\) \\.GT\\. CSDI\\) THEN"
+ },
+ {
+  "id": "thin-cuts-cc-rstock",
+  "type": "regex_in_file",
+  "doc": "CUTS THINCC residual with CRADIF",
+  "file": "vbase/cuts.f",
+  "regex": "IF\\(CCC\\.LT\\.1\\)THEN\\s*\\n\\s*RSTOCK = CSDI\\+CRADIF\\s*\\n\\s*REMOVE = SDIC-RSTOCK\\s*\\n\\s*ELSEIF\\(CCC\\.GT\\.1\\)THEN\\s*\\n\\s*RSTOCK = CSDI-CRADIF"
+ },
+ {
+  "id": "thin-cuts-eff-sdic",
+  "type": "regex_in_file",
+  "doc": "CUTS efficiency of the stocking target",
+  "file": "vbase/cuts.f",
+  "regex": "CUTEFF = REMOVE/SDIC\\s*\\n\\s*IF\\(CUTEFF \\.GT\\. 1\\.\\) CUTEFF=1\\.\\s*\\n\\s*IF\\(CUTEF1 \\.LT\\. CUTEFF\\)THEN"
+ },
+ {
+  "id": "thin-cuts-zero",
+  "type": "regex_in_file",
+  "doc": "CUTS residual 0 removes all the stocking",
+  "file": "vbase/cuts.f",
+  "regex": "REMOVE = SDIC\\s*\\n\\s*RSTOCK = 0\\.\\s*\\n\\s*CUTEFF = 1\\."
+ },
+ {
+  "id": "thin-cuts-pt-cancel",
+  "type": "regex_in_file",
+  "doc": "CUTS cancels THINPT without a point or attribute",
+  "file": "vbase/cuts.f",
+  "regex": "IF\\(\\(\\(ITHNPN\\.EQ\\.0\\)\\.AND\\.\\(\\.NOT\\.LPTALL\\)\\)\\.OR\\.\\(ITHNPA\\.EQ\\.0\\)\\)THEN"
+ },
+ {
+  "id": "thin-cuts-setp",
+  "type": "regex_in_file",
+  "doc": "CUTS processes SETPTHIN",
+  "file": "vbase/cuts.f",
+  "regex": "IF\\(IACTK\\.EQ\\.248\\)THEN"
+ },
+ {
+  "id": "thin-cuts-setp-set",
+  "type": "regex_in_file",
+  "doc": "CUTS stores ITHNPN and ITHNPA",
+  "file": "vbase/cuts.f",
+  "regex": "IF\\(PRMS\\(1\\)\\.GE\\.0\\.\\)ITHNPN=IFIX\\(PRMS\\(1\\)\\)\\s*\\n\\s*IF\\(PRMS\\(2\\)\\.GT\\.0\\.\\)ITHNPA=IFIX\\(PRMS\\(2\\)\\)"
+ },
+ {
+  "id": "thin-cuts-pt-plots",
+  "type": "regex_in_file",
+  "doc": "CUTS scales the point amounts by the plots",
+  "file": "vbase/cuts.f",
+  "regex": "CUT=CUT\\*\\(PI-FLOAT\\(NONSTK\\)\\)"
+ },
+ {
+  "id": "thin-cuts-prem",
+  "type": "regex_in_file",
+  "doc": "CUTS amount cut per record",
+  "file": "vbase/cuts.f",
+  "regex": "PREM=WK4\\(IT\\)\\*CUTEFF"
+ },
+ {
+  "id": "thin-cuts-xleft",
+  "type": "regex_in_file",
+  "doc": "CUTS last record cut",
+  "file": "vbase/cuts.f",
+  "regex": "IF\\(XLEFT\\.GE\\.0\\.0\\) GO TO 1050"
+ },
+ {
+  "id": "thin-cuts-leave",
+  "type": "regex_in_file",
+  "doc": "CUTS leave species are not cut",
+  "file": "vbase/cuts.f",
+  "regex": "IF\\(LEAVESP\\(IS\\)\\)LNOCUT\\(I\\)=\\.TRUE\\."
+ },
+ {
+  "id": "thin-cuts-leave-zero",
+  "type": "regex_in_file",
+  "doc": "CUTS SPLEAVE of species 0 clears all",
+  "file": "vbase/cuts.f",
+  "regex": "ELSEIF\\(IFIX\\(PRMS\\(1\\)\\+\\.5\\)\\.EQ\\.0\\)THEN\\s*\\n\\s*DO I=1,MAXSP\\s*\\n\\s*LEAVESP\\(I\\)=\\.FALSE\\."
+ },
+ {
+  "id": "thin-cuts-specpref",
+  "type": "regex_in_file",
+  "doc": "CUTS SPECPREF",
+  "file": "vbase/cuts.f",
+  "regex": "IORDER\\(ISPC\\)=INT\\(PRMS\\(2\\)\\)"
+ },
+ {
+  "id": "thin-cuts-tcondmlt",
+  "type": "regex_in_file",
+  "doc": "CUTS TCONDMLT",
+  "file": "vbase/cuts.f",
+  "regex": "TCWT=PRMS\\(1\\)\\s*\\n\\s*SPCLWT=PRMS\\(2\\)\\s*\\n\\s*PBAWT=PRMS\\(3\\)\\s*\\n\\s*PCCFWT=PRMS\\(4\\)\\s*\\n\\s*PTPAWT=PRMS\\(5\\)"
+ },
+ {
+  "id": "thin-cuts-minharv",
+  "type": "regex_in_file",
+  "doc": "CUTS MINHARV",
+  "file": "vbase/cuts.f",
+  "regex": "BAMIN  = PRMS\\(1\\)\\s*\\n\\s*TCFMIN = PRMS\\(2\\)\\s*\\n\\s*CFMIN  = PRMS\\(3\\)"
+ },
+ {
+  "id": "thin-cuts-minharv-scf",
+  "type": "regex_in_file",
+  "doc": "CUTS MINHARV sawlog field",
+  "file": "vbase/cuts.f",
+  "regex": "IF\\(VARACD\\.EQ\\.'CS' \\.OR\\. VARACD\\.EQ\\.'LS' \\s*\\n\\s*>\\s*\\.OR\\. VARACD\\.EQ\\.'NE' \\.OR\\. VARACD\\.EQ\\.'SN' \\s*\\n\\s*>\\s*\\.OR\\. LFIANVB\\) THEN"
+ },
+ {
+  "id": "thin-cuts-minharv-53",
+  "type": "regex_in_file",
+  "doc": "CUTS MINHARV message FVS53",
+  "file": "vbase/cuts.f",
+  "regex": "CALL ERRGRO\\(\\.TRUE\\.,53\\)"
+ },
+ {
+  "id": "thin-cuts-minharv-test",
+  "type": "regex_in_file",
+  "doc": "CUTS minimum harvest test",
+  "file": "vbase/cuts.f",
+  "regex": "IF\\(BACUT\\.GE\\.BAMIN \\.AND\\. CMCUT\\.GE\\.CFMIN \\.AND\\. BFCUT\\.GE\\.BFMIN"
+ },
+ {
+  "id": "thin-cuts-minharv-del",
+  "type": "regex_in_file",
+  "doc": "CUTS deletes the activities above 222",
+  "file": "vbase/cuts.f",
+  "regex": "IF \\(IABS\\(IACTK\\)\\.GT\\.222\\) CALL OPDEL1\\(I\\)"
+ },
+ {
+  "id": "thin-cuts-yard",
+  "type": "regex_in_file",
+  "doc": "CUTS YARDLOSS parameters",
+  "file": "vbase/cuts.f",
+  "regex": "LYARD  = \\.TRUE\\.\\s*\\n\\s*PRLOST = PRMS\\(1\\)\\s*\\n\\s*PRDSNG = PRMS\\(2\\)\\s*\\n\\s*PRCRWN = PRMS\\(3\\)"
+ },
+ {
+  "id": "thin-cuts-yard-loss",
+  "type": "regex_in_file",
+  "doc": "CUTS yarding loss pools",
+  "file": "vbase/cuts.f",
+  "regex": "LOSS = PREM \\* PRLOST\\s*\\n\\s*DSNG\\(IT\\)=DSNG\\(IT\\) \\+ LOSS \\* PRDSNG\\s*\\n\\s*SSNG\\(IT\\)=SSNG\\(IT\\) \\+ LOSS \\* \\(1\\.0 - PRDSNG\\)"
+ },
+ {
+  "id": "thin-cuts-prune-opfind",
+  "type": "regex_in_file",
+  "doc": "CUTS PRUNE activity",
+  "file": "vbase/cuts.f",
+  "regex": "CALL OPFIND\\(1,MYACTS\\(23\\),NTODO\\)"
+ },
+ {
+  "id": "thin-cuts-prune-cancel",
+  "type": "regex_in_file",
+  "doc": "CUTS cancels PRUNE when no trees remain",
+  "file": "vbase/cuts.f",
+  "regex": "IF\\(ITRN\\.LE\\.0\\) THEN\\s*\\n\\s*CALL OPDEL1\\(NPRUN\\)"
+ },
+ {
+  "id": "thin-cuts-prune-m1",
+  "type": "regex_in_file",
+  "doc": "CUTS PRUNE method 1",
+  "file": "vbase/cuts.f",
+  "regex": "ICR\\(I\\)=IFIX\\( \\(\\(HTI-FEET\\)/HTI\\)\\*100\\. \\+ 0\\.5 \\)\\s*\\n\\s*IF \\(ICR\\(I\\)\\.LT\\. 5 \\.AND\\. IOLDCR\\.GT\\. 5\\) ICR\\(I\\)=5"
+ },
+ {
+  "id": "thin-cuts-prune-m4",
+  "type": "regex_in_file",
+  "doc": "CUTS PRUNE method 4",
+  "file": "vbase/cuts.f",
+  "regex": "ICR\\(I\\)=IFIX\\( CRI\\*\\(1\\.0-PPROP\\) \\+ 0\\.5 \\)"
+ },
+ {
+  "id": "thin-cuts-prune-m5",
+  "type": "regex_in_file",
+  "doc": "CUTS PRUNE method 5",
+  "file": "vbase/cuts.f",
+  "regex": "ICR\\(I\\)=IFIX\\( \\(\\(CRLEN-FEET\\)/HTI\\)\\*100\\. \\+ 0\\.5 \\)\\s*\\n\\s*IF \\(ICR\\(I\\)\\.LT\\. 5 \\.AND\\. IOLDCR\\.GT\\. 5\\) ICR\\(I\\)=5"
+ },
+ {
+  "id": "thin-cuts-prune-ctcrwn",
+  "type": "regex_in_file",
+  "doc": "CUTS PRUNE proportion of the crown removed",
+  "file": "vbase/cuts.f",
+  "regex": "CTCRWN\\(I\\)=AMAX1\\(0\\.,1\\.-\\(\\(HTI-BASNEW\\)/\\(HTI-CRBASE\\)\\)\\)"
+ },
+ {
+  "id": "thin-cuts-prune-fmprun",
+  "type": "regex_in_file",
+  "doc": "CUTS PRUNE calls FMPRUN",
+  "file": "vbase/cuts.f",
+  "regex": "CALL FMPRUN\\(CTCRWN\\)"
+ },
+ {
+  "id": "thin-cutqfa-tpa",
+  "type": "regex_in_file",
+  "doc": "CUTQFA theoretical trees per acre of a class",
+  "file": "base/cutqfa.f",
+  "regex": "TPACLS\\(I,2\\)=TPA1/QFAC\\*\\*\\(I-1\\)"
+ },
+ {
+  "id": "thin-cutqfa-ndcls",
+  "type": "regex_in_file",
+  "doc": "CUTQFA number of classes",
+  "file": "base/cutqfa.f",
+  "regex": "NDCLS= INT\\(\\(VALMAX-VALMIN\\)/DIACW\\)"
+ },
+ {
+  "id": "thin-autstk-ne",
+  "type": "regex_in_file",
+  "doc": "AUTSTK of NE full stocking",
+  "file": "ne/cutstk.f",
+  "regex": "TPRED\\(I\\) = 10\\.0\\*\\*\\(B0\\(I\\) - 1\\.605\\*\\(LOG10\\(ORMSQD\\)\\)\\)"
+ },
+ {
+  "id": "thin-cutstk-ie",
+  "type": "count_files",
+  "doc": "ie/cutstk.f is in 20 source lists",
+  "dir": "bin",
+  "glob": "FVS*_sourceList.txt",
+  "regex": "\\.\\./ie/cutstk\\.f",
+  "expected": 20
+ },
+ {
+  "id": "thin-cutstk-all",
+  "type": "count_files",
+  "doc": "cutstk.f is in the source lists of 25 variants",
+  "dir": "bin",
+  "glob": "FVS*_sourceList.txt",
+  "regex": "cutstk\\.f",
+  "expected": 25
+ },
+ {
+  "id": "thin-spleave-act",
+  "type": "regex_in_file",
+  "doc": "SPLEAVE is 206",
+  "file": "vbase/initre.f",
+  "regex": "CALL OPNEW\\(KODE,IDT,206,2,PRMS\\)"
  }
 ]

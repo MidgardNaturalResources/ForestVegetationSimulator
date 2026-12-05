@@ -2130,6 +2130,141 @@ Two more keyword records of stand level information are dealt with once by subro
 
 The MODTYPE keyword record stores a model type and a forest type (`vbase/initre.f:3745-3791`). Field 1 is stored in IMODTY in the CR variant only: the comment of the option says that CR and ORGANON use the model type, but the statements handle only CR (`vbase/initre.f:3745-3765`). Field 2 is not used. The CR variant selects between its relationships with IMODTY (for example `cr/ccfcal.f:136-142`, `cr/crown.f:165`), and when IMODTY is 0 or above 5 subroutine SETCUBICDFLTS sets it to the default of the forest, CRDEFMT(IFOR) (`vbase/setcubicdflts.f:143`). Field 3, in all variants, stores the forest type IFORTP. A value above 999 means that the forest type is the same in all cycles: the last 3 digits are the forest type, and LFLAGV is set to true (`vbase/initre.f:3767-3781`). INITRE calls FORTYP with IXF equal to 1 to check the value, and echoes the forest type (`vbase/initre.f:3784-3789`). When FORTYP is called from INITRE (IXF equal to 1), a forest type of 0 or less means that the forest type is calculated in every cycle; any other value is checked against the list of 141 forest types, and a value that is not in the list gives a warning, sets IFORTP to 0 and LFLAGV to false, and the forest type is calculated (`vbase/fortyp.f:157-172`). A valid forest type is used in the first cycle and calculated again in the later cycles, or is used in all the cycles when LFLAGV is true (`vbase/fortyp.f:139-144`, `190`).
 
+**Stand and management identification.** The STDIDENT keyword record is dealt with once by subroutine INITRE. INITRE reads one supplemental record of up to 250 characters (`vbase/initre.f:977-1007`). The stand identification NPLT, which has 26 characters, is the first group of characters that are not blank in columns 1 to 26 of the record, up to the next blank or column 26; the stand identification therefore cannot contain a blank. The title ITITLE, which has 72 characters, is the rest of the record after that group. When columns 1 to 26 are blank, NPLT is blank and the title is the part of the record that starts in column 27. The default of NPLT is blank (`ne/grinit.f:221`). The MGMTID keyword record reads one supplemental record with the format (A4) and stores its first four characters in MGMID, which GRINIT sets to NONE (`vbase/initre.f:2792-2801`, `ne/grinit.f:208`). Neither keyword changes the projection. INITRE counts the supplemental record in IRECNT and echoes the values. The values label the output: subroutine GHEADS writes the line `STAND ID: NPLT    MGMT ID: MGMID    title` at the top of each output table and of the tree list (`vbase/gheads.f:39-40`, `82`), OPLIST writes them with the activity schedule (`base/oplist.f:121`), and DBSCASE writes them as StandID, MgmtID and RunTitle in the table FVS_Cases of the output database (`dbsqlite/dbscase.f:256-273`).
+
+**Stand information (STDINFO).** The STDINFO keyword record is dealt with once by subroutine INITRE, which stores each field that is not blank (`vbase/initre.f:884-975`). The fields, their variables and their defaults are in the next table. GRINIT sets the defaults; the forest code of a stand with a KODFOR of 0 and the habitat type with a KODTYP of 0 are set by subroutines FORKOD and HABTYP when PROCESS is read (`vbase/initre.f:383-387`).
+
+```{r stdinfo-fields, echo=FALSE}
+stdinfo_fields <- tibble::tribble(
+  ~Field, ~Variables, ~Meaning, ~Default,
+  "1", "KODFOR, IFOR", "Region and forest code. KODFOR keeps the code, and subroutine FORKOD translates it into the forest index IFOR (`vbase/initre.f:887-890`)", "KODFOR is 0; IFOR depends on the variant (see the next table)",
+  "2", "KODTYP, ITYPE, ICL5", "Habitat type, plant association or, in SN, ecological unit. KODTYP keeps the numeric code, and subroutine HABTYP translates the code or the text of the field into the habitat type index ITYPE (`vbase/initre.f:896-901`). In SN the text of field 2 is stored as the ecoregion ECOREG when field 8 is blank (`vbase/initre.f:948-953`)", "KODTYP and ITYPE are 0; ICL5 is 999",
+  "3", "IAGE", "Stand age in years (`vbase/initre.f:902`)", "0",
+  "4", "ASPECT", "Aspect in degrees. Subroutine TRNASP multiplies it by 0.0174533 to give radians when PROCESS is read (`base/trnasp.f`, `vbase/initre.f:544`)", "0",
+  "5", "SLOPE", "Slope in percent. Subroutine TRNSLO divides it by 100, and a negative result is set to 0 (`base/trnslo.f`, `vbase/initre.f:540`)", "5.0 (30.0 in KT)",
+  "6", "ELEV", "Elevation in hundreds of feet (tens of feet in AK). INITRE stores the value only when it is above 0 (`vbase/initre.f:905`)", "By variant (see the next table)",
+  "7", "CPVREF", "Reference code of the potential vegetation code in field 2, stored as the text of a 10 character integer (`vbase/initre.f:891-895`). When CPVREF is not blank, HABTYP of the variants that translate plant association codes calls its PVREF subroutine (for example `bm/habtyp.f:96-97`)", "Blank",
+  "8", "ECOREG", "Ecological subsection or section code; the first 4 characters, adjusted to the left. INITRE calls NVB_REGION_CHECK, which is described with the National Scale Volume and Biomass estimation (`vbase/initre.f:906-910`)", "Blank",
+  "9", "ISTDORG", "Stand origin, 0 for natural origin and 1; the value 1 is used by subroutine NVBEQDEF of the FIA volume equations, which marks the equation as that of a managed plantation for the FIA species codes 111 and 131 in the divisions 0000 and 0230 (`fiavbc/nvbeqdef.f:62-67`). Any other value gives the message FVS42, and the value 0 is used (`vbase/initre.f:911-922`)", "0"
+)
+
+kable(stdinfo_fields,
+      col.names = c("Field", "Variables", "Meaning", "Default"),
+      caption = "Fields of the STDINFO keyword record",
+      booktabs = TRUE) %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
+                full_width = FALSE, font_size = 9) %>%
+  column_spec(1, bold = TRUE) %>%
+  column_spec(3, width = "30em")
+```
+
+The echo of the keyword record depends on the variant (`vbase/initre.f:924-975`): CR, UT, TT and WS write the text of field 2 and its code, AK and the variants of the default case write the habitat type code, and SN writes the ecological unit. The defaults of the forest index IFOR, of the elevation and of the slope in the GRINIT subroutine of each variant are in the next table; they do not apply to a stand for which the keyword or the database gives the value.
+
+```{r stdinfo-defaults, echo=FALSE}
+stdinfo_defaults <- tibble::tribble(
+  ~Variant, ~IFOR, ~ELEV, ~SLOPE,
+  "AK", "2", "0", "5.0",
+  "BM", "4", "45", "5.0",
+  "CA", "6", "35", "5.0",
+  "CI", "4", "50", "5.0",
+  "CR", "0", "0", "5.0",
+  "CS", "1", "0", "5.0",
+  "EC", "1", "45", "5.0",
+  "EM", "2", "55", "5.0",
+  "HI", "2", "7", "5.0",
+  "IE", "11", "38", "5.0",
+  "KT", "8", "35", "30.0",
+  "LS", "5", "0", "5.0",
+  "NC", "1", "45", "5.0",
+  "NE", "2", "0", "5.0",
+  "OC", "9", "35", "5.0",
+  "OP", "4", "7", "5.0",
+  "PN", "2", "7", "5.0",
+  "SN", "1", "0", "5.0",
+  "SO", "1", "45", "5.0",
+  "TT", "3", "65", "5.0",
+  "UT", "3", "83", "5.0",
+  "WC", "6", "35", "5.0",
+  "WS", "6", "45", "5.0",
+  "BC", "4", "38", "5.0",
+  "ON", "9", "0", "5.0"
+)
+
+kable(stdinfo_defaults,
+      col.names = c("Variant", "IFOR", "ELEV (hundreds of feet; tens of feet in AK)", "SLOPE (percent)"),
+      caption = "Defaults of the stand variables in the GRINIT subroutine of each variant (grinit.f)",
+      booktabs = TRUE) %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
+                full_width = FALSE, font_size = 9) %>%
+  column_spec(1, bold = TRUE)
+```
+
+**Site index (SITECODE).** The SITECODE keyword record is dealt with once by subroutine INITRE (`vbase/initre.f:3317-3410`). Field 1 is the species, a species group, or 0 for all species, and field 2 is the site index in feet. Field 3, when it is above 0 and field 1 is a single species, makes that species the site species, ISISP. The species code is decoded by subroutine SPDECD. The record is processed as follows.
+
+1. *One species.* ISISP is set to the species when ISISP is 0, so the species of the first SITECODE record with a species becomes the site species. The logical variable LSITE is set to true. SITEAR of the species is set to field 2 when field 2 is above 7 (`vbase/initre.f:3370-3378`). When field 3 is above 0, ISISP is set to the species whether or not it was set before (`vbase/initre.f:3386-3391`).
+2. *A species group.* ISISP is set to the first species of the group when it is 0, LSITE is set to true, and SITEAR of each species of the group is set to field 2 when field 2 is above 5 (`vbase/initre.f:3338-3346`).
+3. *All species (field 1 is 0).* Field 2 is required; the record is rejected when it is blank (`vbase/initre.f:3352-3365`). SITEAR of every species is set to field 2 when it is above 5. ISISP and LSITE are not changed.
+4. *Dunning site codes.* When field 2 is 7 or less, INITRE calls subroutine DUNN, which translates the Dunning site code of the variant into site index values (`vbase/initre.f:3397-3407`). In CA, NC, SO, WS and OC the echo of the record says that field 2 is interpreted as a Dunning code.
+
+Subroutine SITSET of each variant, which INITRE calls when PROCESS is read, uses ISISP and SITEAR. The species that were not given a site index receive a value derived from the site index of the site species; for example NE sets ISISP to 27 and its site index to 56 when they are not given, and derives the others with the array SICOEF (`ne/sitset.f:184-203`). GRINCR sets the stand site index STNDSI from SITEAR(ISISP) (`base/grincr.f:191-196`).
+
+**Sampling design (DESIGN).** The DESIGN keyword record is dealt with once by subroutine INITRE, which stores the fields that are not blank and echoes them (`vbase/initre.f:797-828`). Subroutine NOTRE uses the sampling design to expand the tree records to trees per acre, as shown in equation {3.3.2.1} (`base/notre.f:43-69`). The number of trees of a record in the tree data is $n_i$, and 1 is used when it is 0 or less. The record is expanded by the plot count PI, which is the number of plots IPTINV. When keyword TFIXAREA gives a total fixed plot area TFPA above 0, the fixed plot term FPA / PI is replaced by 1 / TFPA. The expansion factor is set to 9E-25 when the result is 0 or less. GROSPC is the reciprocal of the proportion of the stand that is stockable.
+
+$$
+PROB_i = GROSPC \cdot n_i \cdot
+\begin{cases}
+FPA / PI & D_i < BRK \\
+183.3465 \, BAF / \left(PI \, D_i^{2}\right) & D_i \ge BRK \text{ and } BAF > 0 \\
+-BAF / PI & D_i \ge BRK \text{ and } BAF \le 0
+\end{cases}
+\tag{3.3.2.1}
+$$
+
+Where:
+
+- PROB_i: Trees per acre that record i represents, PROB(i) (trees per acre)
+- GROSPC: Reciprocal of the proportion of the stand that is stockable (dimensionless)
+- n_i: Number of trees of record i in the tree data (trees)
+- FPA: Inverse of the area of the small tree fixed plot, field 2 of DESIGN (1 / acre)
+- PI: Number of plots, IPTINV (plots)
+- D_i: Diameter at breast height of record i, DBH(i) (inches)
+- BRK: Break diameter, field 3 of DESIGN; trees below it were sampled on the small tree fixed plot (inches)
+- BAF: Basal area factor of the prism, field 1 of DESIGN, when it is positive; when it is negative, the inverse of the area of the large tree fixed plot (square feet per acre, or plots per acre)
+
+The fields of DESIGN and their defaults are as follows. The defaults are the same in all variants, except for BAF in AK (`ak/grinit.f`).
+
+- *Field 1, BAF.* Default 40; 62.5 in AK. A positive value is the basal area factor of a prism, and a negative value is the inverse of the fixed plot area for the large trees (equation {3.3.2.1}).
+- *Field 2, FPA.* Default 300, the inverse of the fixed plot area of the small trees.
+- *Field 3, BRK.* Default 5.0 inches.
+- *Fields 4 and 5, IPTINV and NONSTK.* The number of plots and the number of non-stockable plots. GRINIT sets both to -9999. When PROCESS is read, the counts of the tree data replace a value that was not entered (`vbase/initre.f:324-325`). A number of plots of 0 or less gives 1, and one above MAXPLT is replaced by the plot count of the tree data (`vbase/initre.f:326-327`). The warning and error messages for counts that differ are in the description of the PROCESS keyword record.
+- *Field 6, SAMWT.* The sampling weight of the stand. GRINIT sets it to -1E25; the DESIGN record sets it to IPTINV when it is 0 or less and IPTINV is above 0 (`vbase/initre.f:806`), and PROCESS sets it to IPTINV when it is still negative (`vbase/initre.f:337`). It does not change the projection; it is written with the case in the database.
+- *Field 7, GROSPC.* The proportion of the stand that is stockable. A value above 1 and not above 100 is taken as a percentage and multiplied by 0.01 (`vbase/initre.f:807-808`). When GROSPC is not entered (its default is -1), PROCESS calculates it as (PI - NONSTK) / PI, limited to 1, and uses 1 with the warning FVS35 when PI - NONSTK is 0 or less (`vbase/initre.f:350-356`). PROCESS then writes the table of the options selected by default and replaces GROSPC by its reciprocal (`vbase/initre.f:371-381`). When GROSPC is not 1, the message that PROCESS writes says that the stand attributes are per acre of stockable area and that the statistics of the summary table are multiplied by the proportion to include the total stand area (`vbase/initre.f:373-377`).
+
+**Growth measurement (GROWTH).** The GROWTH keyword record is dealt with once by subroutine INITRE, which stores the fields that are not blank (`vbase/initre.f:851-882`). It tells FVS how the diameter increment, the height increment and the tree history of the tree data were measured. The fields are in the next table.
+
+```{r growth-fields, echo=FALSE}
+growth_fields <- tibble::tribble(
+  ~Field, ~Variable, ~Meaning, ~Default, ~Where_used,
+  "1", "IDG", "Method of the diameter growth data: 0, the previous diameter increment; 1, the previous diameter; 2, the subsequent diameter increment; 3, the subsequent diameter (`common/CONTRL.F77:134-141`)", "0", "INTREE copies DG to PDBH for 1 and 3 (`base/intree.f:536`). CRATET converts the diameters of 1 and 3 into increments (`ne/cratet.f:154-163`) and sets LBKDEN, the backdating of the density, when IDG is less than 2 (`ne/cratet.f:169`)",
+  "2", "FINT", "Length in years of the diameter growth measurement period; stored when it is above 0 (`vbase/initre.f:858`)", "10; 5 in OC, OP and SN", "DGDRIV scales the increments with YR / FINT (`ne/dgdriv.f:321`); GRINCR sets FINT to the cycle length at the start of each cycle (`base/grincr.f:65-66`)",
+  "3", "IHTG", "Method of the height growth data, with the codes of IDG", "0", "INTREE (`base/intree.f:531`, `537`), CRATET (`ne/cratet.f:539-545`) and REGENT (`ne/regent.f:451`)",
+  "4", "FINTH", "Length in years of the height growth measurement period; stored when it is above 0 (`vbase/initre.f:863`)", "5", "DENSE backdates the density with FINTH / FINT (`base/dense.f:258`); REGENT calibrates the small tree height growth with REGYR / FINTH (`ne/regent.f:426`)",
+  "5", "FINTM", "Length in years of the mortality observation period; stored when it is above 0 (`vbase/initre.f:868`)", "5", "NOTRE multiplies the expansion factors of the recently dead trees by FINT / FINTM (`base/notre.f:122-124`)"
+)
+
+kable(growth_fields,
+      col.names = c("Field", "Variable", "Meaning", "Default", "Where it is used"),
+      caption = "Fields of the GROWTH keyword record (the examples of the last column are from the NE variant)",
+      booktabs = TRUE) %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
+                full_width = FALSE, font_size = 9) %>%
+  column_spec(1, bold = TRUE) %>%
+  column_spec(3, width = "22em") %>%
+  column_spec(5, width = "22em")
+```
+
+The statements of INITRE that would set the integer variables IFINT and IFINTH from fields 2 and 4 are comments (`vbase/initre.f:855-857`, `861-864`); the keyword record sets only the real variables FINT and FINTH. GRINIT sets IFINT and IFINTH to the same values as FINT and FINTH (`ne/grinit.f:187-188`), and subroutine DBSSTANDIN sets both when it reads the stand record of the database (`vdbsqlite/dbsstandin.f:700-710`).
+
 ## Processing event monitor instructions {#sec-processing-event-monitor-instructions}
 
 The event monitor within FVS can be used to conditionally schedule activities, create user-defined output variables, and make the value of keyword record parameter fields the result of a mathematical expression rather than constant values. Certain limits exist that govern the number of events, the amount of memory available to hold expressions, and so on. A PARAMETER statement at the beginning of the OPCOM labeled COMMON block sets these limits. To increase these limits, programmers should modify the OPCOM labeled COMMON block, recompile all the FVS code segments that use the OPCOM labeled COMMON block, and re-link the program executable. Some of these limits can be increased; other limits cannot, without a major rewriting of event monitor computer code. Programmers should pay attention to comment statements giving variable definitions in the OPCOM labeled COMMON block to see which of these limits can be adjusted.
@@ -5901,6 +6036,14 @@ Checking the event monitor and simulating harvest both occur at the beginning of
 
 There are some model control tasks that subroutine GRINCR needs to accomplish at the start of each projection cycle. First the cycle length, FINT, is set; next subroutine OPCSET is called to set up the option pointers for the cycle; the logical variable LTRIP is set to control whether record tripling will happen during the cycle; subroutine OPFIND, OPGET (an entry point in subroutine OPFIND), and OPDONE (another entry point in subroutine OPFIND) are called to process any SETSITE keyword records scheduled for the cycle; if a SETSITE keyword record is present, subroutine HABTYP gets called to decode the habitat type, if habitat type is being reset as part of the SETSITE options, and subroutine RCON gets called to recalculate growth equation species-level constants; and various subroutines get called to set up variables needed by FVS extensions (e.g. RDMN2 and RDTRP for root disease, FMSDIT for fire and fuel effects, and others).
 
+**Site parameters (SETSITE).** The SETSITE keyword record schedules a change of the site parameters as activity 120 (`vbase/initre.f:5875-5977`, `base/grincr.f:55`); the date or cycle of field 1 is 1 when it is blank, and the PARMS format is processed by OPNEWC (`vbase/initre.f:5877-5897`). INITRE schedules six parameters, from the fields 2 to 7 of the record: the habitat type, the basal area maximum, the species, the site index, the flag of the site index, and the maximum SDI (`vbase/initre.f:5976`); a blank field 3, 5, 6 or 7 is 0 (`vbase/initre.f:5925`, `5934-5940`). INITRE translates the habitat type of field 2 with subroutine HABTYP only to store its index, and it restores KODTYP, ICL5, ITYPE, CPVREF and PCOM afterward, so the habitat type of the stand does not change when the record is read (`vbase/initre.f:5903-5921`). The species of field 4 is decoded by subroutine SPDECD (`vbase/initre.f:5929`). GRINCR processes the activities of the cycle with the following steps (`base/grincr.f:87-197`).
+
+1. When the habitat type is above 0, GRINCR sets KODTYP, calls HABTYP with a blank text and a blank CPVREF, sets ICL5 to KODTYP when it is above 0, and sets the habitat type index of every point, IPHAB(i), to ITYPE (`base/grincr.f:96-107`).
+2. When the basal area maximum is above 0, GRINCR sets BAMAX to it and the logical variable LBAMAX to true (`base/grincr.f:109-115`).
+3. For the species of the record (all species when it is 0, the species of the group when it is negative), the site index SITEAR is replaced by the value of field 5 when the flag of field 6 is 0 and the value is above 0, and when the flag is not 0, SITEAR is changed by the percent of field 5: $SITEAR + SITEAR \cdot P / 100$, where P is the value of field 5, when P is not 0. SITEAR is not less than 1.0. When the maximum SDI is above 0, SDIDEF of the species is set to it and MAXSDI to 1 (`base/grincr.f:122-170`).
+4. When the species is a group, ISISP is set to the first species of the group when it is 0, and LSITE is set to true (`base/grincr.f:122-126`).
+5. After the activities of the cycle, STNDSI is set to SITEAR(ISISP), or to 0 when ISISP is not a species, and subroutine RCON recalculates the species constants of the growth equations (`base/grincr.f:192-197`).
+
 Thinning to a relative density target, as done in the SILVAH (Marquis and Ernst 1992) growth model, is a management option in the Northeast (NE) variant. Subroutine GRINCR calls SILFTY, an entry point in subroutine SDICAL, to compute the SILVAH forest type before thinning. For the NE variant, possible values for the SILVAH forest type range from 0 to 5; in all other variants, the SILVAH forest type will be 0.
 
 The event monitor is an integral part of all FVS variants and its’ capabilities are discussed in section 5.5 of the EFVS Guide. A detailed discussion of event monitor structure is presented in [Event monitor logic](#sec-event-monitor-logic) of this document. Subroutine GRINCR next directs the computation of some predefined before-thinning event monitor variables. Subroutine SDICAL is called to compute the before-thinning stand SDI maximum; SDICLS, an entry point in subroutine SDICAL, is called to compute the current stand SDI by two methods (Reineke 1933 and Zeide 1983); and subroutine SSTAGE is called to compute the before-thinning stand structural stage.
@@ -5950,7 +6093,7 @@ where:
 - $F_d$ is 1 when thinning from above and -1 when thinning from below. In the code the flag is LBELOW, which is reset to false for each thinning request. THINBTA, THINBBA, and thinning below a stocking level in THINAUTO set it true. For THINSDI, THINCC, THINRDEN, THINPT, and THINRDSL, a value of 1 in field 7 sets it true.
 - $S_i$ is the size term: DBH, or total height when the height range of the request is narrower than the diameter range. The choice is made by THINBTA and THINATA; THINBBA and THINABA do not set it and use the value left by an earlier request in the same cycle, or DBH if there was none.
 - $SP_s$ is the species preference (IORDER) set with the SPECPREF keyword record. It is an integer, defaults to 0, and can apply to one species, a species group, or all species.
-- $F_t$, $F_s$, $F_{pba}$, $F_{pccf}$, and $F_{ptpa}$ are the multipliers set in fields 1 to 5 of the TCONDMLT keyword record (TCWT, SPCLWT, PBAWT, PCCFWT, PTPAWT). $IMC_i$ is the tree value class and $STS_i$ the special status code.
+- $F_t$, $F_s$, $F_{pba}$, $F_{pccf}$, and $F_{ptpa}$ are the multipliers set in fields 2 to 6 of the TCONDMLT keyword record (TCWT, SPCLWT, PBAWT, PCCFWT, PTPAWT). $IMC_i$ is the tree value class and $STS_i$ the special status code.
 - $PBA_p$, $PCCF_p$, and $PTPA_p$ are the per-acre basal area, crown competition factor, and trees per acre estimated for the inventory point *p* where the tree is located (PTBAA, PCCF, PTPA; PTBAA is computed in PTBAL and the others in DENSE).
 - $F_m$ is the dwarf mistletoe preference, taken from a table by species and mistletoe rating (PRFMIS, loaded by MISCPF), and added only when the tree has a mistletoe rating greater than zero.
 
@@ -5994,6 +6137,145 @@ Where:
 - BFV: Merchantable board foot volume of a tree of the record, as stored by VOLS (board feet per tree)
 
 After the volumes are accumulated, CUTS calls PRTRLS with argument 2 for the cut list and with argument 3 for the after treatment list, and then the corresponding database routines (`cuts.f:1735-1740`). PRTRLS prints the stored CFV, MCFV, SCFV and BFV of each record, and does not calculate volumes (`vbase/prtrls.f:371-425`). The after treatment list holds the residual trees, whose PROB has been reduced by the cut. Their diameters, heights and volumes are the start-of-cycle values as well. All variants, including BC and ON, compile `vbase/cuts.f` (`bin/FVSbc_sourceList.txt:96`, `bin/FVSon_sourceList.txt:107`); BC and ON compile `metric/vbase/prtrls.f` instead of `vbase/prtrls.f` (`bin/FVSbc_sourceList.txt:93`, `bin/FVSon_sourceList.txt:103`), which was not compared. The file `canada/on/cuts.f` is not in the source list of ON.
+
+##### Thinning keywords
+
+INITRE schedules each thinning keyword with subroutine OPNEW, or with OPNEWC when the PARMS format is used, under an activity code, and CUTS finds the requests of a cycle with OPFIND (`vbase/cuts.f:82-86`, `429`). CUTS subtracts 220 from the activity code to get the thinning type ICFLAG, and a computed GO TO sends each type to the statements that set the target (`vbase/cuts.f:535`, `569-570`). The next table lists the keywords, the activity codes, the fields (the defaults are in parentheses) and the action. For all of them, field 1 is the year or cycle, and a blank field 1 is cycle 1. A species field takes a species code or sequence number, a species group name, or 0 for all species. The efficiency fields default to the value EFF, which is 1.0 in GRINIT and which the CUTEFF keyword changes (`vbase/initre.f:2446`, `ne/grinit.f:170`).
+
+```{r thin-keywords, echo=FALSE}
+thin_keywords <- tibble::tribble(
+  ~Keyword, ~Activity, ~Fields, ~Action,
+  "THINBTA", "223", "2 residual trees per acre (required); 3 efficiency (EFF); 4 and 5 minimum and maximum DBH (0, 999); 6 and 7 minimum and maximum height (0, 999)", "Thins from below to the residual trees per acre of the records inside the DBH and height limits, for all species",
+  "THINATA", "224", "As THINBTA", "As THINBTA, from above",
+  "THINBBA", "225", "As THINBTA; field 2 is the residual basal area per acre (square feet)", "Thins from below to the residual basal area",
+  "THINABA", "226", "As THINBBA", "As THINBBA, from above",
+  "THINPRSC", "227", "2 efficiency (EFF; a negative value is rejected); 3 prescription code (none)", "Cuts the records that the prescription code selects (KUTKOD of the tree data)",
+  "THINDBH", "228", "2 minimum DBH; 3 maximum DBH (999); 4 efficiency (EFF); 5 species (all); 6 residual trees per acre of the class (0); 7 residual basal area of the class (0)", "Removes the proportion of the efficiency from every record inside the DBH limits; a residual in field 6 or 7 replaces the efficiency",
+  "THINHT", "232", "As THINDBH; fields 2 and 3 are the minimum and maximum height (feet)", "As THINDBH, for the height limits",
+  "THINAUTO", "222", "2 minimum stocking, percent of full stocking (45; 20 in TT and UT); 3 maximum stocking (60; 35 in TT and UT); 4 efficiency (EFF)", "Thins from below to the minimum stocking in every cycle in which the stocking is at least the maximum, unless another thinning is scheduled in the cycle",
+  "THINSDI", "230", "2 residual SDI (required); 3 efficiency (EFF); 4 species (all); 5 minimum DBH (0); 6 maximum DBH (999, above field 5); 7 distribution (0)", "Thins the records of the species inside the DBH limits to the residual SDI",
+  "THINCC", "231", "As THINSDI; field 2 is the residual percent canopy cover", "Thins to the residual canopy cover",
+  "THINRDEN", "234", "As THINSDI; field 2 is the residual Curtis relative density", "Thins to the residual Curtis relative density",
+  "THINRDSL", "236", "As THINSDI; field 2 is the residual SILVAH relative density", "Thins to the residual SILVAH relative density; NE only",
+  "THINPT", "235", "As THINSDI; field 2 is the residual of the attribute that SETPTHIN sets", "Thins the trees of the points that SETPTHIN selects to the residual of the attribute",
+  "THINQFA", "237", "2 minimum DBH (0); 3 maximum DBH (24); 4 species (all); 5 q factor (1.4); 6 diameter class width (2.0); 7 residual of the target (0); supplemental record, first character, the unit of the target", "Thins by diameter class to a q factor distribution",
+  "SETPTHIN", "248", "2 point number or point group (0 is all points; the last value); 3 attribute 1 to 6 (the last value)", "Selects the points and the attribute for the THINPT requests",
+  "POINTREF", "None (stored in ITHNPI)", "1 point reference, 1 or 2 (1)", "Sets whether point numbers are the numbers of the tree data or the FVS sequence numbers",
+  "PTGROUP", "None", "1 group name; supplemental records with the point numbers", "Defines a point group of at most 50 points; at most 30 groups",
+  "SPGROUP", "None", "1 group name; supplemental records with the species", "Defines a species group; at most 30 groups",
+  "SPLEAVE", "206", "2 species (required); 3 leave flag (1)", "Excludes the species from the thinnings (a flag above 0) or includes it again",
+  "SPECPREF", "201", "2 species; 3 preference value, an integer (required)", "Sets the species term of the removal priority",
+  "TCONDMLT", "202", "2 to 6 multipliers of the tree value class, the special tree status, the point basal area, the point crown competition factor and the point trees per acre (at least one value is required)", "Sets the multipliers of the removal priority",
+  "MINHARV", "200", "2 basal area; 3 total cubic feet; 4 merchantable cubic feet; 5 sawlog cubic feet; 6 board feet (all 0)", "Sets the minimum harvest",
+  "YARDLOSS", "203", "2 proportion of the cut stems left in the stand (0); 3 proportion of the left stems that are down (0); 4 proportion of the branch wood left (1)", "Leaves part of the cut in the stand",
+  "CUTEFF", "None (stored in EFF)", "1 efficiency", "Sets the default efficiency",
+  "CUTLIST", "199", "2 unit number of the file; 3 heading code; 4 cycle one code; 6 format code", "Writes the cut tree list",
+  "PRUNE", "249", "2 method (2); 3 feet (0); 4 maximum proportion (0.5, at most 1); 5 species (all); 6 minimum DBH (0); 7 maximum DBH (99)", "Removes a part of the crown"
+)
+
+kable(thin_keywords,
+      col.names = c("Keyword", "Activity", "Fields (defaults)", "Action"),
+      caption = "Thinning keywords, their activity codes and their fields (vbase/initre.f; vbase/cuts.f)",
+      booktabs = TRUE) %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
+                full_width = FALSE, font_size = 8) %>%
+  column_spec(1, bold = TRUE) %>%
+  column_spec(3, width = "26em") %>%
+  column_spec(4, width = "20em")
+```
+
+The INITRE blocks are THINAUTO `vbase/initre.f:1113-1146`; THINBTA, THINATA, THINBBA and THINABA `1148-1170`, which share the statements of `1397-1445`; THINPRSC `1172-1215`; THINDBH `1217-1277` and THINHT `1315-1319`; MINHARV `2316-2346`; SPECPREF `2348-2396`; CUTEFF `2443-2450`; TCONDMLT `2809-2846`; CUTLIST `3268-3287`; YARDLOSS `3667-3725`; PRUNE `3819-3856`; THINSDI `3942-4036`; THINCC `4060-4154`; THINRDEN `4663-4757`; SPGROUP `4759-4865`; SETPTHIN `4908-4993`; THINPT `4995-5092`; POINTREF `5614-5635`; THINRDSL `5707-5790`; THINQFA `6014-6096`; PTGROUP `6098-6192`; SPLEAVE `6216-6276`.
+
+**Thinning to a residual number of trees or basal area.** For THINBTA, THINATA, THINBBA and THINABA, CUTS takes the residual from field 2 (a negative value is 0) and the efficiency from field 3 when it is given (`vbase/cuts.f:565-567`). It calls CLSSTK for the trees per acre (THINBTA and THINATA) or the basal area (THINBBA and THINABA) of the records inside the DBH and height limits, for all species, and the amount to remove is that stocking minus the residual (`vbase/cuts.f:603-633`). THINBTA and THINBBA set the flag LBELOW. The size term of the priority equation is the DBH when the DBH range is not wider than the height range, and the height otherwise (`vbase/cuts.f:610`). Records are then cut in the order of the priority, and each one loses its trees per acre times the efficiency, up to the amount to remove; the last record loses only what is needed (`vbase/cuts.f:1202-1204`, `1270`).
+
+**Thinning by diameter or height limit.** THINDBH and THINHT keep the limits of the request in VALMIN and VALMAX, and the upper limit is 9999 when it is below the lower limit (`vbase/cuts.f:651-659`). A residual of trees per acre (field 6) or basal area (field 7) for the class replaces the efficiency: CUTS gets the stocking of the class with CLSSTK, sets the amount to remove to the stocking minus the residual, and the efficiency to the amount to remove divided by the stocking, with a maximum of 1 (`vbase/cuts.f:734-755`). INITRE sets field 7 to 0 when field 6 is above 0, and negative values to 0 (`vbase/initre.f:1249-1250`).
+
+**Prescription thinning.** For THINPRSC the efficiency is field 2 and the amount to remove is the large value 99999, so every selected record is cut by the efficiency (`vbase/cuts.f:641-650`). The selected records are those with a prescription code, KUTKOD, of 2 or more when field 3 is blank, and those with a KUTKOD equal to field 3 when it is given (`vbase/cuts.f:1108-1119`). A field 3 of -1 means that the work array WK6 holds, for each record, the proportion to remove, and that it has to be loaded before CUTS is called (`vbase/cuts.f:194-197`, `1115-1116`, `1201-1203`).
+
+**Automatic thinning.** THINAUTO stores the minimum and maximum stocking and the efficiency in AUTMIN, AUTMAX and AUTEFF, sets LAUTON, and marks the request done (`vbase/cuts.f:549-554`). From then on, after the other requests of a cycle, CUTS tries the automatic thinning once, unless a request of the codes 223 to 237 is scheduled in the cycle or no trees remain (`vbase/cuts.f:397-398`, `1849-1857`). Subroutine AUTSTK returns the normal full stocking, FULSTK, in trees per acre. It is part of the variant files `cutstk.f`, which are `ie/cutstk.f` in 20 variants and `cr/cutstk.f`, `cs/cutstk.f`, `ls/cutstk.f`, `ne/cutstk.f` and `canada/on/cutstk.f` in the others (`bin/FVS*_sourceList.txt`). The rule of CUTS is in equation {4.1.1.2} (`vbase/cuts.f:571-598`).
+
+$$
+\begin{aligned} STOCK &= TREES - TCUT \\ RSTOCK &= \frac{AUTMIN}{100} \, FULSTK \\ REMOVE &= \begin{cases} STOCK - RSTOCK & STOCK \ge \dfrac{AUTMAX}{100} \, FULSTK \text{ and } STOCK > RSTOCK \\ 0 & \text{otherwise} \end{cases} \end{aligned}
+\tag{4.1.1.2}
+$$
+
+Where:
+
+- STOCK: Trees per acre in the stand before the request (trees per acre)
+- TREES: Trees per acre at the start of CUTS, ONTCUR(7) (trees per acre)
+- TCUT: Trees per acre removed by the earlier requests of the cycle (trees per acre)
+- AUTMIN: Minimum stocking, field 2 of THINAUTO (percent of full stocking)
+- AUTMAX: Maximum stocking, field 3 of THINAUTO (percent of full stocking)
+- FULSTK: Normal full stocking, from subroutine AUTSTK (trees per acre)
+- RSTOCK: Residual trees per acre (trees per acre)
+- REMOVE: Trees per acre to remove, from below, with the efficiency AUTEFF (trees per acre)
+
+**Thinning to a stocking target (THINSDI, THINCC, THINRDEN, THINRDSL and THINPT).** These keywords have the same fields (see the table). CUTS takes the residual as CSDI and the efficiency as CUTEF1, the species ISPCUT, the diameter limits VALMIN and VALMAX, and the distribution code ICUT (`vbase/cuts.f:768-800`). INITRE sets the efficiency to 0 when field 7 is 0 (`vbase/initre.f:3997`, `4115`, `4718`), so that CUTS calculates it. The stocking SDIC of the records of the species inside the limits comes from SDICLS for THINSDI, from CCCLS for THINCC, from RDCLS for THINRDEN and from RDCLS2 for THINRDSL (`vbase/cuts.f:807-846`). For THINSDI the stocking is the Stage SDI, or the Zeide SDI when LZEIDE is true. The distribution code is 0 to cut the same proportion of every record, 1 to cut from below, and any other value to cut from above (`vbase/cuts.f:799-800`). When it is 0 the records are not ranked. When the stocking is above the target the amount to remove is the stocking minus the target, and the efficiency is the amount to remove divided by the stocking, with a maximum of 1. When the efficiency of the keyword is less than this value it is raised to this value and stored with OPCHPR, and otherwise a distribution code above 0 uses the efficiency of the keyword (`vbase/cuts.f:869-899`). A residual of 0 removes all the stocking of the class with an efficiency of 1 (`vbase/cuts.f:905-927`). The thinning of THINRDSL, and a THINPT with the attribute 6, is cancelled when the SILVAH forest type is 0 (`vbase/cuts.f:777-781`).
+
+For THINCC the target is a percent of canopy cover below 100, and a value of 100 or more cancels the request. CUTS converts it to the sum of the squared crown widths per acre that gives this cover with an overlap coefficient of 1, as shown in equation {4.1.1.3} (`vbase/cuts.f:815-817`). When the keyword CCADJ has changed the overlap coefficient CCCOEF, CUTS adds the crown area difference CRADIF of equation {4.1.1.4} to the residual when CCC is below 1, and subtracts it when CCC is above 1 (`vbase/cuts.f:853-884`). The coefficient CCC is CCCOEF2 when it is not 1, and otherwise CCCOEF (`vbase/cuts.f:849-851`).
+
+$$
+CSDI = \frac{43560}{0.785398} \left[ -\ln\left(1 - \frac{P}{100}\right) \right]
+\tag{4.1.1.3}
+$$
+
+Where:
+
+- CSDI: Target sum of squared crown widths per acre (square feet per acre)
+- P: Residual percent canopy cover, field 2 of THINCC (percent)
+
+$$
+\begin{aligned} CCT &= 100 \left[1 - \exp\left(-\frac{0.785398 \, CSDI}{43560}\right)\right] \\ CCCSDI &= -\frac{\ln\left(1 - CCT / 100\right)}{CCC / 100} \\ CRADIF &= \left| \frac{CCCSDI / 100}{0.785398} \, 43560 - CSDI \right| \end{aligned}
+\tag{4.1.1.4}
+$$
+
+Where:
+
+- CCT: Percent cover of the target with an overlap coefficient of 1 (percent)
+- CCC: Overlap coefficient of the canopy cover, CCCOEF2 or CCCOEF (dimensionless)
+- CCCSDI: Cover of the target divided by the overlap coefficient (percent)
+- CRADIF: Crown area difference between the adjusted and the unadjusted cover (square feet per acre)
+- CSDI: Target sum of squared crown widths per acre, from equation {4.1.1.3} (square feet per acre)
+
+The block of equation {4.1.1.4} has no test of the thinning type, so CUTS also calculates CRADIF for the thinnings of the other types of this paragraph. It adds CRADIF to the stocking in the test SDIC + CRADIF > CSDI that decides whether the request needs a removal (`vbase/cuts.f:869`), and only for THINCC does it change the residual stocking and the amount to remove with CRADIF (`vbase/cuts.f:869-886`).
+
+CUTS removes the trees in the priority order, and for each record it counts the amount that the record contributes in the units of the target: trees per acre, basal area, the SDI (`STAGEA + STAGEB D^2`, or `(D / 10)^1.605` for the Zeide SDI), the crown area (the squared crown width), the Curtis relative density or the SILVAH relative density of the tree (`vbase/cuts.f:1205-1265`). The last record cut is reduced so that the target is met; for the SDI and the relative densities CUTS finds its trees per acre by iteration, in steps of 0.05 and 0.2 trees per acre (`vbase/cuts.f:1270-1350`).
+
+**Thinning by diameter class with a q factor (THINQFA).** The record has a supplemental record, of which CUTS reads the first character: 0 or less is a basal area target, 1 is a trees per acre target, and more than 1 is an SDI target (`vbase/initre.f:6062-6075`, `vbase/cuts.f:671-701`). The comment of INITRE above these statements gives the other order for 0 and 1. The efficiency is set to 1 (`vbase/cuts.f:697`). Subroutine CUTQFA divides the range from field 2 to field 3 into classes of the width of field 6, and calculates the target of each class from the target of the whole range with the ratio Q of field 5 between successive classes, so that the theoretical trees per acre of class k, counted from the smallest, are those of the first class divided by $Q^{k-1}$ (`base/cutqfa.f:77-110`, `188-204`). The request is cancelled when the target is above the stocking (LDELQFA). CUTS then takes the classes one at a time from entry CYCQFA and processes each class as a thinning by diameter limit (`base/cutqfa.f:285-307`, `vbase/cuts.f:725-745`).
+
+**Point thinning (PTGROUP, POINTREF, SETPTHIN and THINPT).** The keyword that defines a point group is PTGROUP (`base/keywds.f:56`). Subroutine INITRE ignores the keyword if 30 groups are already defined (message FVS37) and skips its supplemental records (`vbase/initre.f:6105-6115`). The name is field 1 changed to upper case, or PTGROUPnn, where nn is the group number, when it is blank (`vbase/initre.f:6119-6134`). The supplemental records have the point numbers separated by blanks; a record that ends with & continues on the next record. A token that is 0 or not a number is dropped, a duplicate is dropped, and no more than 50 points are stored (`vbase/initre.f:6136-6188`). A group is referred to by its name or by the negative of its number. POINTREF stores field 1 in ITHNPI, which GRINIT sets to 1: 1 means that the point numbers are those of the tree data, and 2 that they are the FVS sequence numbers; a value below 0 or above 2 gives the error message and the value 1 (`vbase/initre.f:5614-5632`, `ne/grinit.f:144`).
+
+SETPTHIN stores the point number, or point group, and the attribute of the point thinning. The point number is field 2 (0 for all points) and the default is the value ITHNPN of an earlier SETPTHIN; the attribute is field 3 and the default is the value ITHNPA of an earlier SETPTHIN (`vbase/initre.f:4933-4951`). An attribute that is 0 or above 6 is an error. GRINIT sets ITHNPN to -1 and ITHNPA to 0 (`ne/grinit.f:145-146`). The attributes are 1 for trees per acre, 2 for basal area, 3 for the SDI, 4 for the percent canopy cover, 5 for the Curtis relative density and 6 for the SILVAH relative density. The activity is processed by CUTS in the order of the requests: it finds the point (a number that is not in the tree data cancels it), sets ITHNPN and ITHNPA, and marks the request done (`vbase/cuts.f:490-528`). THINPT then thins the trees of each selected point with the stocking of the attribute for that point, one point after another for all points or for the points of a group; the amounts of a point are multiplied by the number of plots less the number of non-stockable plots (`vbase/cuts.f:947-985`, `1211-1248`, `1500-1525`). A THINPT without a point or an attribute is cancelled (`vbase/cuts.f:952-955`).
+
+**Species groups, leave species and the priority terms.** The SPGROUP keyword record defines a species group in the same way as PTGROUP, and refers to it in species fields by its name or by the negative of its number. At most 30 groups are defined (message FVS28), the name is field 1 in upper case or GROUPnn, and the supplemental records hold the species codes or sequence numbers. A token that is ALL, 0 or not a species is dropped, duplicates are dropped, and no more than 90 species are stored (`vbase/initre.f:4766-4865`). SPLEAVE sets the logical array LEAVESP of the species, of the species of a group or, for the code 0, of all species to false (`vbase/cuts.f:1466-1491`); for the other codes it sets it to true when field 3 is above 0, and to false otherwise. The records of a species with LEAVESP true are not selected by the thinnings (`vbase/cuts.f:1097`). SPECPREF stores the integer part of field 3 in IORDER of the species, of the species of a group or of all species (`vbase/cuts.f:1433-1453`). TCONDMLT stores the five multipliers in TCWT, SPCLWT, PBAWT, PCCFWT and PTPAWT (`vbase/cuts.f:1424-1428`); INITRE rejects a record in which all five are blank (`vbase/initre.f:2830-2833`). The values of SPLEAVE, SPECPREF and TCONDMLT stay in effect until a later request changes them.
+
+**Minimum harvest, yarding loss and cut list.** MINHARV stores fields 2 to 6 in BAMIN, TCFMIN, CFMIN, SCFMIN and BFMIN; they stay in effect until the next MINHARV (`vbase/cuts.f:403-418`). The sawlog field is used in CS, LS, NE and SN, and in every variant when FIAVBC is active; in the other variants a value above 0 gives the message FVS53 (`vbase/cuts.f:409-417`). After the trial thinning of all the requests of the cycle, CUTS compares the basal area, the merchantable and total cubic feet, the sawlog cubic feet and the board feet that were cut with the minimums, and, when one is below its minimum, it deletes every thinning request of the cycle, which are the activities of the trial thinnings with a code above 222: the codes 223 to 237 and SETPTHIN, but not PRUNE, which CUTS finds separately (`vbase/cuts.f:429`, `1566-1577`, `1873`). YARDLOSS stores its fields in PRLOST, PRDSNG and PRCRWN, each limited to the range 0 to 1, and sets LYARD (`vbase/initre.f:3690-3716`, `vbase/cuts.f:1459-1463`). For each record that is cut, the trees LOSS = PREM times PRLOST stay in the stand, of which the part PRDSNG goes to the down snags (DSNG) and the rest to the standing snags (SSNG), and PRCRWN divides the crown material of the removed trees between the arrays CTCRWN and TKCRWN, which the fire and fuels extension receives through FMSCUT and FMTREM (`vbase/cuts.f:1381-1392`, `1819-1825`). CUTLIST schedules activity 199, which subroutine PRTRLS processes with TREELIST (activity 80) and ATRTLIST (activity 198) (`vbase/prtrls.f:61`). The record stores field 2, the unit of the file, with JOLIST as the default, field 3, the heading code, field 4 and field 6; INITRE reports field 4 equal to 2 as the suppression of the cut list of cycle one and field 6 above 0 as the old format (`vbase/initre.f:3277-3285`). The cut list is requested by cycle, and PRTRLS ignores a duplicate request (`vbase/prtrls.f:96-130`).
+
+**Pruning.** PRUNE is processed by CUTS after all the thinnings, on the trees that remain; the request is cancelled when no trees remain (`vbase/cuts.f:1873-1892`). INITRE sets the method to 2 when it is 0 or less, the maximum proportion to 0.5 when it is 0 or less and to 1 when it is above 1, and the maximum DBH to 99 when it is 0 or less (`vbase/initre.f:3824-3827`). A tree of the species and of the DBH range from DLOW, inclusive, to DHI, exclusive, is pruned with the method of the next table, where HT is the height, CRLEN is the crown length HT times ICR / 100, CRBASE is the height of the crown base, FEET is field 3 and PPROP is field 4 (`vbase/cuts.f:1930-2013`). The crown ratio is stored as a positive integer percent. Methods 1 and 5 do not reduce the crown ratio below 5 percent when it was above 5 percent.
+
+```{r prune-methods, echo=FALSE}
+prune_methods <- tibble::tribble(
+  ~Method, ~Condition, ~New_crown_ratio,
+  "1", "FEET above 0 and above CRBASE", "(HT - FEET) / HT x 100",
+  "2", "FEET above 0, PPROP above 0 and FEET above CRBASE. When FEET - CRBASE is more than PPROP x CRLEN, only PPROP x CRLEN is removed", "(HT - FEET) / HT x 100, or (CRLEN - PPROP x CRLEN) / HT x 100 when the limit applies",
+  "3", "As method 2, but a tree for which the limit applies is not pruned", "(HT - FEET) / HT x 100",
+  "4", "PPROP above 0", "ICR x (1 - PPROP)",
+  "5", "FEET above 0", "(CRLEN - FEET) / HT x 100",
+  "6", "FEET above 0 and PPROP above 0. When FEET is more than PPROP x CRLEN, only PPROP x CRLEN is removed", "(CRLEN - FEET) / HT x 100, or (CRLEN - PPROP x CRLEN) / HT x 100 when the limit applies",
+  "7", "As method 6, but a tree for which the limit applies is not pruned", "(CRLEN - FEET) / HT x 100"
+)
+
+kable(prune_methods,
+      col.names = c("Method", "Condition", "New crown ratio (percent, rounded)"),
+      caption = "Methods of the PRUNE keyword (vbase/cuts.f:1941-2013)",
+      booktabs = TRUE) %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
+                full_width = FALSE, font_size = 9) %>%
+  column_spec(1, bold = TRUE) %>%
+  column_spec(2, width = "26em")
+```
+
+For each tree that is pruned, CUTS stores in CTCRWN the proportion of its crown that was removed, and, when at least one tree was pruned, it passes CTCRWN to subroutine FMPRUN of the fire and fuels extension to add the pruned material to the debris pools, and marks the request done; otherwise it deletes the request (`vbase/cuts.f:2015-2033`).
 
 Processing control returns to subroutine GRINCR to do some post-thinning updating of stand statistics and other control variables. GRINCR calls subroutine DENSE to update stand density statistics if any thinning occurred. GRINCR next computes values of some predefined after-thinning event monitor variables. Subroutine SDICAL is called to compute the after-thinning stand SDI maximum; SDICLS, which is an entry point in subroutine SDICAL, is called to compute the after-thinning stand SDI by two methods (Reineke 1933 and Zeide 1983); SILFTY, an entry point in subroutine SDICAL, is called to compute the after-thinning SILVAH forest type; and subroutine SSTAGE is called to compute the after-thinning stand structural stage. Other code segments are called for extensions that may be part of the model (e.g. CVBROW and CVCNOP for the cover extension). These will be individual subroutines if the extension is part of the model, or entry points in the corresponding “EX__” subroutine if the extension is not part of the model (e.g. subroutine EXCOV for the cover extension). GRINCR is now ready to call the event monitor for processing after-thinning actions.
 
@@ -8294,7 +8576,7 @@ Subroutine VOLS stores the total cubic foot volume of the tree in CFV(i), the me
 
 Subroutine GRADD multiplies these per-tree values by PROB(i) to get per-acre values, computes the percentile points of their distributions (the arrays OAGBIOCUR, OMERBIOCUR, OCSAWBIOCUR, OFOLIBIO and the matching carbon arrays), and divides them by PROB(i) again. Subroutine CUTS computes the same percentile points for the removed trees. The summary table FVS_FIAVBC_Summary is written from these distributions, divided by the stand area and by 2000 (tons per acre), and the FVS_FIAVBC_TreeList, FVS_FIAVBC_CutList and FVS_FIAVBC_ATRTList tables are written from the per-tree arrays (see the Database Input and Output Extension chapter and Appendix C).
 
-When FIAVBC is active, the snag volume subroutine of the fire and fuels extension (FMSVOL) passes the live or dead status to the volume routine: `D` for standing dead trees, and the status of the tree for snags created by CUTS. The sawlog volume field (field 4) of the MINHARV keyword record is accepted in every variant. The decay code (DECAYCD) of the input data is used for dead trees (see the column mapping table of the Database Input and Output Extension chapter).
+When FIAVBC is active, the snag volume subroutine of the fire and fuels extension (FMSVOL) passes the live or dead status to the volume routine: `D` for standing dead trees, and the status of the tree for snags created by CUTS. The sawlog volume field (field 5) of the MINHARV keyword record is accepted in every variant when FIAVBC is active; otherwise it is accepted only in CS, LS, NE and SN, and a value above 0 gives the message FVS53 (`vbase/cuts.f:409-417`). The decay code (DECAYCD) of the input data is used for dead trees (see the column mapping table of the Database Input and Output Extension chapter).
 
 ## Regeneration establishment {#sec-regeneration-establishment}
 
@@ -16105,7 +16387,7 @@ d_thinning <- tibble::tribble(
   "THINBBA", "THIN from Below to Basal Area target", "All", "Schedules a thinning from below to a basal-area-per-acre target. Only trees with dbh's and heights within the user-defined ranges are considered for removal.", "1: Year or cycle that thinning is scheduled (default 1); 2: Target basal area in square feet per acre for the segment of the dbh and height distribution defined in fields 4-7. An entry is required; 3: Cutting efficiency parameter specific to this thinning request (refer to the CUTEFF keyword for description) (range 0.01-1.0, default 1.0); 4: Smallest dbh in inches to be considered for removal (greater than or equal) (default 0.0); 5: Largest dbh in inches to be considered for removal (less than) (default 999.0); 6: Shortest tree in feet to be considered for removal (greater than or equal) (default 0); 7: Tallest tree in feet to be considered for removal (less than) (default 999); PARMS format allowed", "Related: THINxxx, SPECPREF, TCONDMLT, CUTEFF. Guide p. 76",
   "THINHT", "THIN from a HeighT range", "All", "Schedules a thinning from throughout a specified height range for any or all species to a basal area per acre or trees per acre target.", "1: Year or cycle that thinning is scheduled (default 1); 2: Shortest tree in feet to be considered for removal (greater than or equal) (default 0); 3: Tallest tree in feet to be considered for removal (less than) (default 999); 4: Cutting efficiency parameter specific to this thinning request (refer to the CUTEFF keyword for description) (range 0.01-1.0, default 1); 5: Species code for trees to be removed in this cut (default All); 6: Target trees per acre for the segment of the height distribution of the species defined in fields 2, 3, and 5 (default 0); 7: Target basal area in square feet per acre for the segment of the height distribution of the species defined in fields 2, 3, and 5 (default 0); PARMS format allowed", "Related: THINxxx, CUTEFF. Guide p. 81",
   "THINSDI", "THIN to Stand Density Index target", "All", "Schedules a thinning from a specified dbh range for any, or all, species to a stand density index (SDI) target.", "1: Year or cycle that thinning is scheduled (default 1); 2: Residual Stand Density Index (SDI) (default 0); 3: Cutting efficiency parameter specific to this thinning request (refer to the CUTEFF keyword) (range 0.01-1.0, default model); 4: Species code for trees to be removed in this cut (default 0 (All)); 5: Smallest dbh in inches to be considered for removal (greater than or equal) (default 0.0); 6: Largest dbh in inches to be considered for removal (less than) (default 999.0); 7: Cutting control flag (default 0); PARMS format allowed", "Related: THINxxx, SPECPREF, TCONDMLT, CUTEFF. Guide p. 89",
-  "POINTGRP", "POINT GRouP", "All", "Defines a group of points that can be referenced by a single name or group number. Users may define up to 30 point groups with each group containing up to 50 points.", "1: Point Group name (default PTgroupXX); Supplemental record: (s): Specify the point numbers or FVS point sequence numbers for points included in the group.", "Related: THINPT, SETPTHIN, COMPUTE, POINTREF. Guide p. 50",
+  "POINTGRP", "POINT GRouP", "All", "Defines a group of points that can be referenced by a single name or group number. Users may define up to 30 point groups with each group containing up to 50 points.", "1: Point Group name (default PTgroupXX); Supplemental record: (s): Specify the point numbers or FVS point sequence numbers for points included in the group.", "Related: THINPT, SETPTHIN, COMPUTE, POINTREF. Guide p. 50. The name POINTGRP is not in the code; the keyword is PTGROUP (Table D-16).",
   "THINCC", "THIN to Canopy Cover target", "All", "Schedules a thinning from a specified dbh range for any, or all, species to a percent canopy cover target. Canopy cover is corrected for crown overlap.", "1: Year or cycle that thinning is scheduled (default 1); 2: Residual Canopy Cover (percent) (default 0); 3: Cutting efficiency parameter specific to this thinning request (refer to the CUTEFF keyword) (range 0.01-1.0, default model); 4: Species code for trees to be removed in this cut (default 0 (All)); 5: Smallest dbh in inches to be considered for removal (greater than or equal) (default 0.0); 6: Largest dbh in inches to be considered for removal (less than) (default 999.0); 7: Cutting control flag (default 0); PARMS format allowed", "Related: THINxxx, SPECPREF, TCONDMLT, CUTEFF, CCADJ. Guide p. 78",
   "THINRDEN", "THIN to Relative DENsity target", "All", "Schedules a thinning from a specified dbh range for any, or all, species to a relative density target.", "1: Year or cycle that thinning is scheduled (default 1); 2: Residual Relative Density (default 0); 3: Cutting efficiency parameter specific to this thinning request (refer to the CUTEFF keyword) (range 0.01-1.0, default model); 4: Species code for trees to be removed in this cut (default 0 (All)); 5: Smallest dbh in inches to be considered for removal (greater than or equal) (default 0.0); 6: Largest dbh in inches to be considered for removal (less than) (default 999.0); 7: Cutting control flag (default 0); PARMS format allowed", "Related: THINxxx, SPECPREF, TCONDMLT, CUTEFF. Guide p. 86",
   "THINRDSL", "THIN to Relative Density SiLvah target", "NE", "This keyword only works in the Northeast variant.", "1: Year or cycle that thinning is scheduled (default 1); 2: Residual Relative Density (default 0); 3: Cutting efficiency parameter specific to this thinning request (refer to the CUTEFF keyword) (range 0.01-1.0, default model); 4: Species code for trees to be removed in this cut (default 0 (All)); 5: Smallest dbh in inches to be considered for removal (greater than or equal) (default 0.0); 6: Largest dbh in inches to be considered for removal (less than) (default 999.0); 7: Cutting control flag (default 0); PARMS format allowed", "Related: THINxxx, SPECPREF, TCONDMLT, CUTEFF. Guide p. 87",
