@@ -13002,5 +13002,47 @@
   "doc": "CR sets IMODTY to the default of the forest when it is 0 or above 5",
   "file": "vbase/setcubicdflts.f",
   "regex": "IF \\(IMODTY \\.LE\\. 0 \\.OR\\. IMODTY \\.GT\\. 5\\) IMODTY=CRDEFMT\\(IFOR\\)"
+ },
+ {
+  "id": "appd-em-evcomp-limit",
+  "type": "regex_in_file",
+  "doc": "Appendix D: EVCOMP drops the characters of an IF expression above MXEXPR and writes the number ignored",
+  "file": "base/evcomp.f",
+  "regex": "IF \\(I2\\.GT\\.MXEXPR\\) I2=MXEXPR[\\s\\S]{0,700}?CHARS IGNORED"
+ },
+ {
+  "id": "appd-em-algexp-limit",
+  "type": "regex_in_file",
+  "doc": "Appendix D: ALGEXP rejects a COMPUTE expression longer than MXEXPR with error 5",
+  "file": "base/algexp.f",
+  "regex": "IF \\(LENCEX\\+I2\\+1-I1\\.GT\\.MXEXPR\\) GOTO 300[\\s\\S]{0,900}?300 CONTINUE\\s+CALL ERRGRO \\(\\.TRUE\\.,5\\)"
+ },
+ {
+  "id": "appd-em-err5",
+  "type": "regex_in_file",
+  "doc": "Appendix D: message FVS05 is EXPRESSION IS TOO LONG",
+  "file": "base/errgro.f",
+  "regex": "FVS05 ERROR: EXPRESSION IS TOO LONG"
+ },
+ {
+  "id": "em-opnewc-limit",
+  "type": "regex_in_file",
+  "doc": "Event monitor: a PARMS expression longer than MXEXPR gives error 4 in OPNEWC",
+  "file": "base/opnewc.f",
+  "regex": "IF \\(ICEX\\.GT\\.MXEXPR\\) THEN\\s+CALL ERRGRO \\(\\.TRUE\\.,4\\)"
+ },
+ {
+  "id": "em-evtact-limit",
+  "type": "regex_in_file",
+  "doc": "Event monitor: a PARMS expression longer than MXEXPR gives error 4 in EVTACT",
+  "file": "base/evtact.f",
+  "regex": "IF \\(ICEX\\.GT\\.MXEXPR\\) THEN[\\s\\S]{0,120}?CALL ERRGRO \\(\\.TRUE\\.,4\\)"
+ },
+ {
+  "id": "em-cexprs-size",
+  "type": "regex_in_file",
+  "doc": "Event monitor: CEXPRS holds MXEXPR characters",
+  "file": "common/OPCOM.F77",
+  "regex": "CHARACTER\\s+CEXPRS\\(MXEXPR\\)"
  }
 ]
