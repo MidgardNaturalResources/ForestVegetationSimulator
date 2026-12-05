@@ -873,3 +873,96 @@ These come from writing the keywords COMMENT, INVYEAR, LOCATE, MODTYPE, SPCODES,
 
 - MODTYPE: the comment of the option says that the CR and ORGANON variants use field 1 as the model type, but the statements store it only when VARACD is CR (`vbase/initre.f:3745-3765`); the ORGANON model type is set by ORGINFO. Probability that the comment is out of date: about 90 percent.
 - The keywords STDINFO, DESIGN, SETSITE, SITECODE, GROWTH, MGMTID and STDIDENT are named in the text but their fields are not all described (see the check of the group Stand and Tree Information); they are not written yet.
+
+## Growth and Mortality Modifiers keywords: open points
+
+These come from writing TOPKILL, HTGSTOP, PRMFROST, REUSCORR (and the other READCOR/REUSCOR keywords), MORTMSB and CCADJ into `ModelStructure_FVS.Rmd`, and from correcting the statement that HTGSTP processes FIXHTG. The tests were run with the FVSne executable of the scratch build on the dubbed crown ratio test stand (3 cycles of 10 years).
+
+- **TOPKILL field 6 has no default in the code.** The guide gives a default of 1.0 (Table D, TOPKILL). INITRE sets field 6 to 1.0 for HTGSTOP only (`vbase/initre.f:1369-1371`), so for TOPKILL a blank field is 0, PKIL is 0 and HTGSTP skips every record (`base/htgstp.f:110-111`). Tested: TOPKILL with probability 1.0 and field 6 blank gave a tree list identical to the run without the keyword; field 6 of 0.3 reduced the end-of-cycle height of tree 7 from 50.7 to 39.3 feet, which is 38.0 x 0.7 + 12.7 (the height at the start of the cycle reduced, and then the growth of the cycle added). Probability that the guide default is wrong for this code: about 95 percent.
+- **HTGSTOP echo says "lost"; the value is the proportion retained.** HTGSTP multiplies HTG by PKIL (`base/htgstp.f:120`), and the guide says field 6 is the proportion retained. The record that INITRE writes to the output file says "AVERAGE PROPORTION OF HEIGHT GROWTH LOST" (`vbase/initre.f:1386-1391`). Tested: field 6 of 0.5 reduced a height growth of 12.7 feet to 6.3 feet. The echo of TOPKILL writes the same "HEIGHT GROWTH LOST" line before its "HEIGHT LOST" line, although TOPKILL does not change HTG. Probability that the labels are wrong: about 95 percent.
+- **PRMFROST field 2.** The guide gives a default of 0 for field 2; INITRE writes an error and skips the record when it is blank (`vbase/initre.f:6348-6351`). The echo writes OFF for any value other than 1 (`vbase/initre.f:6358-6359`), but GRINCR leaves LPERM unchanged for a value other than 0 or 1 (`base/grincr.f:205-213`). The keyword is processed by GRINCR in all variants and used only in AK. Read from the source, not run; probability about 90 percent.
+- **MORTMSB with QMDMSB and no slope removes nearly all trees.** The guide gives a default of -1.605 for field 2 (slope); GRINIT sets SLPMSB to 0 in all 25 variants (`ca/grinit.f:254`), and MORTS calculates the intercept CEPMSB only when SLPMSB is not 0 (`ca/morts.f:353-355`). With CEPMSB = 0 and SLPMSB = 0, TMMSB is 1 tree per acre. Tested: `MORTMSB 4.0` (stand diameter 5.1 inches) reduced the stand from 536 to 1 tree per acre in the first cycle; `MORTMSB 4.0 -1.8 0.9 0 999 3` gave a change only from 2010 on. Probability that the guide default is wrong for the code: about 95 percent.
+- **MORTMSB variant list.** The guide lists AK and AN and does not list OC and ON. The morts.f files of OC and ON call MSBMRT (14 files in all), and `ak/morts.f` does not. The equation text follows `ca/morts.f`; the key statements (the intercept, the D10 test, TMORE, the MFLMSB 3 branch, the MSBMRT call, TPACLS) occur once in each of the other 12 imperial files, and they were not compared line by line. ON has its own default boundary line (`canada/on/morts.f:700-725`), which is not described by an equation.
+- **CUTS applies CCADJ to every stocking thinning.** The block that adds CRADIF to the current stocking SDIC has no test of the thinning type (`vbase/cuts.f:843-870`), so when CCCOEF or CCCOEF2 is not 1, a thinning to an SDI, basal area or relative density target also gets the crown area difference of a cover target. CRADIF is 0 when CCC is 1. Read from the source, not run; probability that this is unintended: about 50 percent.
+- **SDICALC has unreachable statements.** `CALL ERRGRO (.TRUE.,16)` follows an unconditional `GO TO 10` (`vbase/initre.f:6010-6011`). Probability that it is dead code: about 90 percent.
+- **READCORx values persist across stands.** COR2, HCOR2 and RCOR2 are set only in the BLOCK DATA subroutine and the logical flags only in GRINIT, so the REUSCOR keywords reuse the values of the last READCORx record of the run. The statement was read from `ne/blkdat.f:65` and `ne/grinit.f:201-206` and checked by grep in the other variants (each GRINIT and BLOCK DATA has the same statements); it was not run with two stands.
+
+## FFE overwrites flagged (negative) crown ratios with 1 percent: problem and potential solutions
+
+A user of FVS-NE reported that the dubbed crown ratios are 25 to 55 percent with FFE off and 1 percent with FFE on. The statements below were read from the source and tested in a scratch build of FVSne (a copy outside the repository, driven through the API from Python). Nothing in the repository was changed.
+
+### The problem
+
+- **The flag.** A negative `ICR` means "the crown ratio change was computed elsewhere". CROWN changes the sign back and skips its own calculation for the tree (`ne/crown.f:171-172`, and the same statements in the other variants). Statements that set the flag: `fire/base/fmkill.f:94`, `base/htgstp.f:189`, `dftm/tmcoup.f:806`, `wsbwe/bwepdm.f:501`. The API setter for `cratio` stores any integer, including a negative one (`base/apisubs.f:171-173`).
+- **The overwrite.** FMMAIN copies `ICR` into `FMICR` without taking the absolute value (`fire/base/fmmain.f:111`). FMKILL then raises any `FMICR` below 1 to 1 and, when that is below `IABS(ICR)`, stores `ICR = -FMICR` (`fire/base/fmkill.f:92-95`). A flagged tree with `ICR = -30` therefore gets `ICR = -1`, and CROWN changes it to +1.
+- **When a flagged value is present at FMMAIN.** (a) The API user writes negative values, or writes back a vector that was read at stop point 5 or 6, where `cratio` returns the flags (`base/gradd.f:170`, `210`; CROWN clears them at `base/gradd.f:250`); a sentinel such as -1 or -9 does the same. (b) A pest extension sets the flag earlier in GRADD, before FMMAIN (`base/gradd.f:62-118`); these extensions are not in the source lists of this repository, so this route was not tested. The flags that FMKILL and HTGSTP set inside a cycle are cleared by CROWN at the end of the same GRADD, so a normal run has none at the next FMMAIN.
+- **What does not cause it.** FFE on without a fire gave the same dubbed crown ratios as FFE off, for flat file input and for database input, over 4 cycles. A simulated fire legitimately lowers the crown ratio of scorched trees to 1 percent through the same FMKILL statements (`fire/vbase/fmeff.f:513`); that is the designed behavior and is separate from this problem.
+
+### Test results (27 trees, 4 cycles, FFE off compared with FFE on)
+
+| Crown ratios written at stop point 1 | FFE off, cycle 1 | FFE on, cycle 1 |
+|---|---|---|
+| none | 30 to 46 | same as FFE off |
+| 45, 5, 0 or 150 | same for both | same as FFE off |
+| -30 | 30 for all trees | 1 for all 27 trees, 10 to 35 in cycles 2 and 3 |
+
+After a simulated fire, `cratio` read at stop points 5 and 6 returned -1 and -28 for the trees whose crowns FFE had changed. With the change to `fmmain.f:111` below, -30 gave the same result with FFE on and off, and the simulated fire gave identical results (0 differences in 110 records).
+
+### Potential solutions
+
+The change of the copy is the one that removes the 1 percent. The other readers matter while the flag is set: they read the raw `ICR` and receive a negative number. Do not take the absolute value of `ICR` itself: that removes the flag, CROWN then recomputes the crown ratio, and the result differs from an FFE-off run.
+
+| Site | Current statement | Proposed statement | Tested |
+|---|---|---|---|
+| `fire/base/fmmain.f:111` | `FMICR(I)  = ICR(I)` | `FMICR(I)  = IABS(ICR(I))` | Yes |
+| `fire/base/fmsdit.f:83` (same copy at the start of the cycle; FMMAIN overwrites it) | `FMICR(I)  = ICR(I)` | `FMICR(I)  = IABS(ICR(I))` | No |
+| `vbase/svstart.f:77` (temporary copy for the initial SVS display) | `FMICR(I)  = ICR(I)` | `FMICR(I)  = IABS(ICR(I))` | No |
+| `fire/vbase/fmpofl.f:501` (canopy base height of the potential fire) | `CBH=HT(1:MXI)*(1.-(ICR(1:MXI)*.01))` | `CBH=HT(1:MXI)*(1.-(ABS(ICR(1:MXI))*.01))` | Yes |
+| `fire/base/fmsdit.f:104` (crown lift at the start of the cycle) | `NEWBOT = HT(I) - (HT(I) * FLOAT(ICR(I)) / 100.0)` | `NEWBOT = HT(I) - (HT(I) * FLOAT(IABS(ICR(I))) / 100.0)` | No |
+| `fire/*/fmcrow.f`, 22 files (crown weights, called from FMSDIT) | `IC  = ICR(I)` | `IC  = IABS(ICR(I))` | No |
+| `fire/base/fmscut.f:98`, `107`, `139`, `167` (crown fuel of cut trees; CUTS runs after stop point 1) | `ICR(I)` as an argument of CWD3 and FMSVL2 | `IABS(ICR(I))` | No |
+| `fire/base/fmdout.f:244`, `fire/base/fmcrbout.f:125` | `CRWNRTO=ICR(I)` | `CRWNRTO=IABS(ICR(I))` | No |
+| `fire/ci/fmcfmd.f:216`, `fire/vut/fmcfmd.f:480`, `580` | `ICR(I)` in a sum or as an argument of FMSVL2 | `IABS(ICR(I))` | No |
+
+With only the change at `fmmain.f:111`, the potential fire report of the first cycle still differed between +30 and -30 (probability of torching 0.45 and 0.21 against 0.16 and 0.00 for the same crown ratio). After the change at `fmpofl.f:501` the rows were identical. The 22 `fmcrow.f` files are the variants ak, bm, ca, ci, cr, cs, ec, em, ie, kt, ls, nc, ne, oc, op, pn, sn, so, tt, ut, wc and ws.
+
+Alternatives and additions:
+
+- **Skip flagged trees in FMKILL.** Test the sign of `ICR` before the comparison, for example `IF (ICR(I) .LT. 0) CYCLE`, so FFE never rewrites a flagged tree. This is a larger change in behavior than the copy, because a flagged tree that a fire scorches would keep its flagged crown ratio.
+- **Clean the API values.** See the section on stop points and the API below: taking the absolute value of every `cratio` value at the API removes live flags and is not recommended.
+- **Document it.** Tell the API users to take the absolute value of `cratio` before they write it back. This needs no code change and protects nobody who does not read it.
+
+### Stop points, the API and the flag
+
+- **Order in a cycle.** GRINCR runs FMSDIT (`base/grincr.f:227`), then stop point 1 (252), then CUTS (292) and the stop points 2, 3 and 4. GRADD runs FMMAIN (`base/gradd.f:118`), FMKILL(1) (122), FMKILL(2) (135) and HTGSTP (158), then stop point 5 (170), UPDATE (180), stop point 6 (210) and, last, CROWN (250). The values of cycle 1 are dubbed in CRATET during initialization.
+- **What this means for the flag.** At stop point 1 the flags of the previous cycle have been used and cleared by CROWN, so a negative value written there is stale or invented. At stop points 5 and 6 CROWN has not yet run for the cycle, so the flags that FMKILL and HTGSTP set are live, and `cratio` returns them (-1 and -28 in the test). A negative value written at stop point 1 keeps CROWN from changing the tree for one cycle with FFE off, and gives 1 percent with FFE on.
+- **Taking the absolute value of everything is not safe.** I read `cratio` at stop point 5 after a simulated fire, wrote back the absolute value of every tree, and ran on (unpatched FFE, 110 tree records over 3 cycles). 26 records differed from the run that was not touched. The trees that FFE had scorched to 1 percent came out at 33 to 47 (tree 2: 1 against 46), because the flag was gone and CROWN recomputed them. The mean crown ratio of cycle 1 went from 30.9 to 39.9, the minimum from 1 to 17, and the mean of cycle 2 from 36.1 to 38.3. The effect of the fire on the crown ratio was lost.
+- **Where a negative value written through the API causes the 1 percent.** The value has to be present when FMMAIN and FMKILL(1) run (`base/gradd.f:118`, `122`). Tested on NE with the unpatched FFE, writing -30 for every tree (27 trees, 3 cycles), FFE on compared with FFE off:
+
+| Stop point of the write | Result with FFE on | Tested |
+|---|---|---|
+| 1 | 1 percent for all trees in cycle 1, 10 to 35 in cycles 2 and 3 | Yes |
+| 2, 3, 4 | Expected to be the same as stop point 1, because they also come before FMMAIN | No |
+| 5 and 6 | Same as FFE off: 30 for all trees in cycle 1, no 1 percent trees, and the same values in cycles 2 and 3 | Yes |
+
+  At stop points 5 and 6 FMMAIN and FMKILL(1) have already run in the cycle, and CROWN (`base/gradd.f`, after the DENSE call that follows stop point 6) changes the sign back without a recalculation. The next cycle's FMSDIT and FMMAIN see positive values. The only effect of the negative value is that CROWN does not change the crown ratio of the tree in that cycle, which is the same with FFE off. The call order is in the base code, so I expect the other variants to behave the same (about 90 percent); only NE was tested.
+- **Positive values.** Writing +45, +5, 0 or +150 at stop point 1 gave the same result with FFE on and off. A value of 0 is dubbed again by CROWN, and a value above 99 is limited to 95. The absolute value of a vector that was read at stop point 5 or 6 is also safe at stop point 1, because the flags have been used by then: the value that CROWN stored for a scorched tree (+1) is the absolute value of what was read (-1). Writing positive values at stop point 5 or 6 removes the live flags (see the test above).
+- **Options for the API.**
+  1. The setter ignores a negative input and leaves the stored value, with a return code. A client that writes back the vector it read keeps the live flags, and a stale negative value cannot be stored. A tree for which the client writes a positive value loses its flag, which is the expected result of an intentional change.
+  2. The setter keeps the stored sign: when the stored `ICR` is negative and the new value is positive, it stores the negative of the new value. The live flag stays and the new magnitude is used. The statement is `icr(i) = sign(int(abs(attr(i)),4), icr(i))` and needs a rule for a stored value of 0.
+  3. The getter returns the absolute value, so clients never see a flag. This is safe only together with option 2: otherwise a write back of the positive vector removes the flags, as in the test above.
+  4. Rules for the client, with no code change: write only the trees that were changed (not the whole vector), write at stop point 1 or before CRATET, and never write a negative value.
+- **The FFE change is still needed.** The API options cover the builds of this repository, which have no pest extension. The extensions that set the flag before FMMAIN (`wsbwe/bwepdm.f:501`, `dftm/tmcoup.f:806`) are outside the API, so the change at `fmmain.f:111` stays as the protection for those builds.
+
+### Effects to check before a change
+
+- A positive `ICR` is unchanged by the absolute value, so runs without a flagged tree at FMMAIN should give identical output. The regression tests of the variants that have FFE were not run.
+- The types and sizes of the arrays saved by stop and restart do not change.
+- In the builds that have the budworm or tussock moth extensions with FFE, flagged trees would stop getting 1 percent. That is a deliberate change of results and needs a check against the baselines of those builds.
+
+### Open points
+
+- Whether the reporter wrote negative values at stop point 1 (a sentinel or a vector read at stop point 5 or 6) is not known; I put it at about 50 percent. A keyword file and the API script of the reporter would settle it.
+- Routines of the base model that read `ICR` between the place where a flag is set and the CROWN call at `base/gradd.f:250` were not reviewed.
+- The readers in the table that were not tested were read, not run; I expect them to behave like `fmpofl.f` (about 80 percent).
+- Which of the API options to use (and whether the API or the FFE routines should own the rule) is not decided.

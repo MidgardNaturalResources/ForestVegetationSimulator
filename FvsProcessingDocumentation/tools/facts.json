@@ -13044,5 +13044,399 @@
   "doc": "Event monitor: CEXPRS holds MXEXPR characters",
   "file": "common/OPCOM.F77",
   "regex": "CHARACTER\\s+CEXPRS\\(MXEXPR\\)"
+ },
+ {
+  "id": "gmm-htgstp-acts",
+  "type": "regex_in_file",
+  "doc": "HTGSTP processes activities 110 and 111 (HTGSTOP and TOPKILL)",
+  "file": "base/htgstp.f",
+  "regex": "DATA MYACT/110,111/"
+ },
+ {
+  "id": "gmm-topkill-act",
+  "type": "regex_in_file",
+  "doc": "TOPKILL keyword is activity 111",
+  "file": "vbase/initre.f",
+  "regex": "TOPKILL\\s*=+TOPKILL\\s*\\n\\s*C\\s*\\n\\s*4070 CONTINUE\\s*\\n\\s*IACT=111"
+ },
+ {
+  "id": "gmm-htgstop-act",
+  "type": "regex_in_file",
+  "doc": "HTGSTOP keyword is activity 110",
+  "file": "vbase/initre.f",
+  "regex": "4080 CONTINUE\\s*\\n\\s*IACT=110"
+ },
+ {
+  "id": "gmm-fixhtg-grincr",
+  "type": "regex_in_file",
+  "doc": "GRINCR holds the activities FIXDG 98, FIXHTG 99, SETSITE 120, PRMFROST 445",
+  "file": "base/grincr.f",
+  "regex": "DATA MYACTS/98,99,120,445/"
+ },
+ {
+  "id": "gmm-fixhtg-act",
+  "type": "regex_in_file",
+  "doc": "FIXHTG keyword schedules activity 99",
+  "file": "vbase/initre.f",
+  "regex": "OPNEWC \\(KODE,JOSTND,IREAD,IDT,99,KEYWRD"
+ },
+ {
+  "id": "gmm-htgstop-mult",
+  "type": "regex_in_file",
+  "doc": "HTGSTOP multiplies HTG by PKIL",
+  "file": "base/htgstp.f",
+  "regex": "HTG\\(I\\)=HTG\\(I\\)\\*PKIL"
+ },
+ {
+  "id": "gmm-htgstop-abirth",
+  "type": "regex_in_file",
+  "doc": "HTGSTOP sets ABIRTH to 0",
+  "file": "base/htgstp.f",
+  "regex": "ABIRTH\\(I\\)=0\\.0"
+ },
+ {
+  "id": "gmm-htgstp-height-test",
+  "type": "regex_in_file",
+  "doc": "HTGSTP candidate test on height",
+  "file": "base/htgstp.f",
+  "regex": "IF \\(H\\.LE\\.HT1 \\.OR\\. H\\.GT\\.HT2\\) GOTO 100"
+ },
+ {
+  "id": "gmm-htgstp-prb",
+  "type": "regex_in_file",
+  "doc": "HTGSTP probability test",
+  "file": "base/htgstp.f",
+  "regex": "IF \\(X\\.GT\\.PRB\\) GOTO 100"
+ },
+ {
+  "id": "gmm-htgstp-bachlo",
+  "type": "regex_in_file",
+  "doc": "HTGSTP normal deviate of the proportion",
+  "file": "base/htgstp.f",
+  "regex": "PKIL=BACHLO\\(AVEPRB,STDPBR,RANN\\)"
+ },
+ {
+  "id": "gmm-topkill-cap",
+  "type": "regex_in_file",
+  "doc": "TOPKILL limits the proportion to 0.8",
+  "file": "base/htgstp.f",
+  "regex": "IF \\(PKIL\\.GT\\.0\\.8\\) PKIL=\\.8"
+ },
+ {
+  "id": "gmm-topkill-temp",
+  "type": "regex_in_file",
+  "doc": "TOPKILL temporary when H under 25 or D under 6",
+  "file": "base/htgstp.f",
+  "regex": "IF \\(H\\.LT\\. 25 \\.OR\\. D\\.LT\\.6\\.0\\) GOTO 60"
+ },
+ {
+  "id": "gmm-topkill-dtk",
+  "type": "regex_in_file",
+  "doc": "TOPKILL temporary when DTK under 4",
+  "file": "base/htgstp.f",
+  "regex": "IF \\(DTK\\.LT\\. 4\\.0\\) GOTO 60"
+ },
+ {
+  "id": "gmm-topkill-af",
+  "type": "regex_in_file",
+  "doc": "TOPKILL form factor polynomial",
+  "file": "base/htgstp.f",
+  "regex": "AF=\\.44244-\\(\\.99167/AF\\)-\\(1\\.43237\\*ALOG\\(AF\\)\\)\\+\\(1\\.68581\\*SQRT\\(AF\\)\\)"
+ },
+ {
+  "id": "gmm-topkill-dtk-eq",
+  "type": "regex_in_file",
+  "doc": "TOPKILL diameter at the point of topkill",
+  "file": "base/htgstp.f",
+  "regex": "DTK=\\(DTK/\\(\\(AF\\*DTK\\)\\+\\(1-AF\\)\\)\\)\\*D"
+ },
+ {
+  "id": "gmm-topkill-perm",
+  "type": "regex_in_file",
+  "doc": "TOPKILL permanent: IMC set to 3",
+  "file": "base/htgstp.f",
+  "regex": "IMC\\(I\\)=3"
+ },
+ {
+  "id": "gmm-topkill-crown",
+  "type": "regex_in_file",
+  "doc": "TOPKILL crown ratio minimum of 5 percent",
+  "file": "base/htgstp.f",
+  "regex": "IF \\(NEW\\.LT\\.5\\) NEW=5"
+ },
+ {
+  "id": "gmm-htgstop-default",
+  "type": "regex_in_file",
+  "doc": "INITRE default of field 6 for HTGSTOP only",
+  "file": "vbase/initre.f",
+  "regex": "IF \\(IACT\\.EQ\\.110 \\.AND\\. \\.NOT\\.LNOTBK\\(6\\)\\) ARRAY\\(6\\)=1\\.0"
+ },
+ {
+  "id": "gmm-htgstop-label",
+  "type": "regex_in_file",
+  "doc": "INITRE labels the proportion as lost",
+  "file": "vbase/initre.f",
+  "regex": "AVERAGE PROPORTION OF ',A,' LOST="
+ },
+ {
+  "id": "gmm-htgstp-after-fmkill",
+  "type": "regex_in_file",
+  "doc": "GRADD calls HTGSTP",
+  "file": "base/gradd.f",
+  "regex": "CALL HTGSTP"
+ },
+ {
+  "id": "gmm-prmfrost-act",
+  "type": "regex_in_file",
+  "doc": "PRMFROST schedules activity 445",
+  "file": "vbase/initre.f",
+  "regex": "CALL OPNEW\\(KODE,IDT,445,1,ARRAY\\(2\\)\\)"
+ },
+ {
+  "id": "gmm-prmfrost-required",
+  "type": "regex_in_file",
+  "doc": "PRMFROST requires field 2",
+  "file": "vbase/initre.f",
+  "regex": "IF \\(\\.NOT\\.LNOTBK\\(2\\)\\) THEN\\s*\\n\\s*CALL KEYDMP \\(JOSTND,IRECNT,KEYWRD,ARRAY,KARD\\)\\s*\\n\\s*CALL ERRGRO \\(\\.TRUE\\.,4\\)\\s*\\n\\s*GOTO 10\\s*\\n\\s*ENDIF\\s*\\n\\s*C\\s*\\n\\s*C\\s+SCHEDULE THE ACTIVITY\\s*\\n\\s*C\\s*\\n\\s*CALL OPNEW\\(KODE,IDT,445"
+ },
+ {
+  "id": "gmm-prmfrost-grincr-off",
+  "type": "regex_in_file",
+  "doc": "GRINCR sets LPERM false when the value is 0",
+  "file": "base/grincr.f",
+  "regex": "IF\\(PRM\\(1\\) \\.EQ\\. 0\\.\\)THEN\\s*\\n\\s*LPERM = \\.FALSE\\."
+ },
+ {
+  "id": "gmm-prmfrost-grincr-on",
+  "type": "regex_in_file",
+  "doc": "GRINCR sets LPERM true when the value is 1",
+  "file": "base/grincr.f",
+  "regex": "ELSEIF\\(PRM\\(1\\) \\.EQ\\. 1\\.\\)THEN\\s*\\n\\s*LPERM = \\.TRUE\\."
+ },
+ {
+  "id": "gmm-lperm-default",
+  "type": "regex_in_file",
+  "doc": "LPERM false at the start of a stand in AK",
+  "file": "ak/grinit.f",
+  "regex": "LPERM =\\.FALSE\\."
+ },
+ {
+  "id": "gmm-lperm-akdgf",
+  "type": "regex_in_file",
+  "doc": "AK DGF tests LPERM",
+  "file": "ak/dgf.f",
+  "regex": "IF \\(LPERM\\) THEN"
+ },
+ {
+  "id": "gmm-lperm-akhtgf",
+  "type": "regex_in_file",
+  "doc": "AK HTGF tests LPERM",
+  "file": "ak/htgf.f",
+  "regex": "IF\\(LPERM\\) THEN"
+ },
+ {
+  "id": "gmm-reuscorr-flag",
+  "type": "regex_in_file",
+  "doc": "REUSCORR sets LRCOR2 without reading values",
+  "file": "vbase/initre.f",
+  "regex": "7600 CONTINUE\\s*\\n\\s*LRCOR2=\\.TRUE\\."
+ },
+ {
+  "id": "gmm-readcorr-flag",
+  "type": "regex_in_file",
+  "doc": "READCORR sets LRCOR2 and reads RCOR2",
+  "file": "vbase/initre.f",
+  "regex": "7500 CONTINUE\\s*\\n\\s*LRCOR2 = \\.TRUE\\."
+ },
+ {
+  "id": "gmm-corr-grinit",
+  "type": "regex_in_file",
+  "doc": "GRINIT sets LRCOR2 false at the start of a stand (NE)",
+  "file": "ne/grinit.f",
+  "regex": "LRCOR2 = \\.FALSE\\."
+ },
+ {
+  "id": "gmm-corr-blkdat",
+  "type": "regex_in_file",
+  "doc": "BLOCK DATA sets COR2, HCOR2 and RCOR2 to 1.0 (NE)",
+  "file": "ne/blkdat.f",
+  "regex": "DATA COR2 /MAXSP\\*1\\./, HCOR2 /MAXSP\\*1\\./,RCOR2/MAXSP\\*1\\.0/"
+ },
+ {
+  "id": "gmm-mortmsb-slp-range",
+  "type": "regex_in_file",
+  "doc": "MORTMSB accepts a slope from -10 to -1.605",
+  "file": "vbase/initre.f",
+  "regex": "ARRAY\\(2\\)\\.LE\\. -1\\.605 \\.AND\\. ARRAY\\(2\\)\\.GE\\. -10\\.0"
+ },
+ {
+  "id": "gmm-mortmsb-eff-range",
+  "type": "regex_in_file",
+  "doc": "MORTMSB accepts an efficiency above 0 up to 1",
+  "file": "vbase/initre.f",
+  "regex": "ARRAY\\(3\\)\\.GT\\. 0\\. \\.AND\\. ARRAY\\(3\\)\\.LE\\. 1\\.0"
+ },
+ {
+  "id": "gmm-mortmsb-flag-range",
+  "type": "regex_in_file",
+  "doc": "MORTMSB accepts a mortality flag from 1 to 3",
+  "file": "vbase/initre.f",
+  "regex": "ARRAY\\(6\\)\\.GE\\.1 \\.AND\\. ARRAY\\(6\\)\\.LE\\.3"
+ },
+ {
+  "id": "gmm-mortmsb-reset",
+  "type": "regex_in_file",
+  "doc": "MORTMSB resets all parameters on an invalid field",
+  "file": "vbase/initre.f",
+  "regex": "13714 CONTINUE\\s*\\n\\s*QMDMSB=999\\.\\s*\\n\\s*SLPMSB=0\\.\\s*\\n\\s*CEPMSB=0\\.\\s*\\n\\s*EFFMSB=0\\.90\\s*\\n\\s*DLOMSB=0\\.\\s*\\n\\s*DHIMSB=999\\.\\s*\\n\\s*MFLMSB=1"
+ },
+ {
+  "id": "gmm-mortmsb-defaults",
+  "type": "regex_in_file",
+  "doc": "MORTMSB defaults in GRINIT (CA)",
+  "file": "ca/grinit.f",
+  "regex": "QMDMSB=999\\.\\s*\\n\\s*SLPMSB=0\\.\\s*\\n\\s*CEPMSB=0\\.\\s*\\n\\s*EFFMSB=0\\.90\\s*\\n\\s*DLOMSB=0\\.\\s*\\n\\s*DHIMSB=999\\.\\s*\\n\\s*MFLMSB=1"
+ },
+ {
+  "id": "gmm-mortmsb-cep",
+  "type": "regex_in_file",
+  "doc": "MORTMSB intercept (CA)",
+  "file": "ca/morts.f",
+  "regex": "CEPMSB = ALOG\\(CONST\\*\\(QMDMSB\\*\\*\\(-1\\.605\\)\\)\\)-SLPMSB\\*ALOG\\(QMDMSB\\)"
+ },
+ {
+  "id": "gmm-mortmsb-slp0",
+  "type": "regex_in_file",
+  "doc": "MORTMSB intercept is calculated only when SLPMSB is not 0 (CA)",
+  "file": "ca/morts.f",
+  "regex": "IF\\(SLPMSB \\.NE\\. 0\\.\\)THEN\\s*\\n\\s*CEPMSB = ALOG"
+ },
+ {
+  "id": "gmm-mortmsb-tmmsb",
+  "type": "regex_in_file",
+  "doc": "MORTMSB boundary trees per acre (CA)",
+  "file": "ca/morts.f",
+  "regex": "TMMSB=EXP\\(CEPMSB\\+SLPMSB\\*ALOG\\(D10\\)\\)"
+ },
+ {
+  "id": "gmm-mortmsb-tmore",
+  "type": "regex_in_file",
+  "doc": "MORTMSB additional mortality (CA)",
+  "file": "ca/morts.f",
+  "regex": "T85MSB=TMMSB\\*PMSDIU\\s*\\n\\s*TMORE=TN-T85MSB"
+ },
+ {
+  "id": "gmm-mortmsb-cancel",
+  "type": "regex_in_file",
+  "doc": "MORTMSB cancelled when TMORE exceeds TPACLS (CA)",
+  "file": "ca/morts.f",
+  "regex": "IF\\(TMORE \\.GT\\. TPACLS\\)THEN"
+ },
+ {
+  "id": "gmm-mortmsb-eff3",
+  "type": "regex_in_file",
+  "doc": "MORTMSB flag 3 uses TMORE/TPACLS (CA)",
+  "file": "ca/morts.f",
+  "regex": "IF\\(MFLMSB \\.EQ\\. 3\\) THEN\\s*\\n\\s*TEMEFF=TMORE/TPACLS"
+ },
+ {
+  "id": "gmm-mortmsb-above",
+  "type": "regex_in_file",
+  "doc": "MSBMRT goes from the largest record for flags 1 and 3",
+  "file": "base/msbmrt.f",
+  "regex": "IF\\(MFLAG\\.EQ\\.1 \\.OR\\. MFLAG\\.EQ\\.3\\)THEN\\s*\\n\\s*DO K=1,ITRN"
+ },
+ {
+  "id": "gmm-mortmsb-on-default",
+  "type": "regex_in_file",
+  "doc": "ON uses default boundary arrays when SLPMSB is 0",
+  "file": "canada/on/morts.f",
+  "regex": "TEMINT = MSB_INT\\(INDX\\)"
+ },
+ {
+  "id": "gmm-mortmsb-callers",
+  "type": "count_files",
+  "doc": "Fourteen morts.f files call MSBMRT",
+  "dir": ".",
+  "glob": "morts.f",
+  "regex": "CALL MSBMRT\\(",
+  "expected": 14
+ },
+ {
+  "id": "gmm-ccadj-act",
+  "type": "regex_in_file",
+  "doc": "CCADJ schedules activity 444",
+  "file": "vbase/initre.f",
+  "regex": "CALL OPNEW \\(KODE,IDT,444,1,PRMS\\)"
+ },
+ {
+  "id": "gmm-ccadj-update",
+  "type": "regex_in_file",
+  "doc": "UPDATECCCOEF holds the CCADJ activity 444",
+  "file": "base/sstage.f",
+  "regex": "DATA MYACTS/444/"
+ },
+ {
+  "id": "gmm-ccadj-cccoef2",
+  "type": "regex_in_file",
+  "doc": "UPDATECCCOEF sets CCCOEF2 before thinning in later cycles",
+  "file": "base/sstage.f",
+  "regex": "IF\\(INICYCLE\\.GT\\.1\\.AND\\.INBA\\.EQ\\.1\\)THEN\\s*\\n\\s*CCCOEF2=PRM\\(1\\)"
+ },
+ {
+  "id": "gmm-ccadj-after",
+  "type": "regex_in_file",
+  "doc": "SSTAGE copies CCCOEF2 to CCCOEF after thinning",
+  "file": "base/sstage.f",
+  "regex": "IF\\(INICYCLE\\.GT\\.1\\.AND\\.INBA\\.EQ\\.2\\.AND\\.CCCOEF2\\.NE\\.1\\)CCCOEF=CCCOEF2"
+ },
+ {
+  "id": "gmm-ccadj-covolp",
+  "type": "regex_in_file",
+  "doc": "COVOLP applies CCCOEF",
+  "file": "base/covolp.f",
+  "regex": "PCCU = CCCOEF\\*\\(SUM/43560\\.0\\)"
+ },
+ {
+  "id": "gmm-ccadj-cuts",
+  "type": "regex_in_file",
+  "doc": "CUTS uses CCCOEF2 when not 1",
+  "file": "vbase/cuts.f",
+  "regex": "IF\\(CCCOEF2\\.NE\\.1\\)CCC=CCCOEF2"
+ },
+ {
+  "id": "gmm-ccadj-default",
+  "type": "regex_in_file",
+  "doc": "GRINIT sets CCCOEF to 1.0 (NE)",
+  "file": "ne/grinit.f",
+  "regex": "CCCOEF=1\\.0"
+ },
+ {
+  "id": "gmm-ccadj-evldx",
+  "type": "regex_in_file",
+  "doc": "Event monitor percent cover uses COVOLP with CCCOEF",
+  "file": "base/evldx.f",
+  "regex": "CALL COVOLP \\(LDEB,JOSTND,NTREES,ITMPDX,WORK1,XLDREG\\(1\\),\\s*\\n\\s*&\\s*CCCOEF\\)"
+ },
+ {
+  "id": "gmm-sdicalc-method",
+  "type": "regex_in_file",
+  "doc": "SDICALC method from field 3",
+  "file": "vbase/initre.f",
+  "regex": "IF\\(ARRAY\\(3\\)\\.GE\\.1\\)THEN\\s*\\n\\s*LZEIDE=\\.TRUE\\."
+ },
+ {
+  "id": "gmm-sdicalc-evldx-zeide",
+  "type": "regex_in_file",
+  "doc": "Event monitor Zeide SDI uses DBHZEIDE",
+  "file": "base/evldx.f",
+  "regex": "IF\\(DBH\\(I\\)\\.LT\\.DBHZEIDE\\)GO TO 190"
+ },
+ {
+  "id": "gmm-sdicalc-evldx-stage",
+  "type": "regex_in_file",
+  "doc": "Event monitor Stage SDI uses DBHSTAGE",
+  "file": "base/evldx.f",
+  "regex": "IF\\(DBH\\(I\\)\\.LT\\.DBHSTAGE\\)GO TO 190"
  }
 ]

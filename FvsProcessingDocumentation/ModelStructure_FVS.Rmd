@@ -5281,7 +5281,8 @@ calib_keywords <- tibble::tribble(
   "REUSCORD", "Uses the READCORD values of an earlier stand",
   "READCORH", "Adds the natural logarithm of the value read for each species to the constant of the large-tree height growth model, before the calibration",
   "REUSCORH", "Uses the READCORH values of an earlier stand",
-  "READCORR", "Sets the multiplier of the small-tree height growth model, RHCON, to the value read for each species (1.0 when not read); for the species of the NI-type model in IE, EM and BC the natural logarithm of the value is added instead"
+  "READCORR", "Sets the multiplier of the small-tree height growth model, RHCON, to the value read for each species (1.0 when not read); for the species of the NI-type model in IE, EM and BC the natural logarithm of the value is added instead",
+  "REUSCORR", "Uses the READCORR values of an earlier stand"
 )
 
 kable(calib_keywords,
@@ -5292,6 +5293,8 @@ kable(calib_keywords,
                 full_width = FALSE, font_size = 9) %>%
   column_spec(1, bold = TRUE)
 ```
+
+**Reuse of the correction terms.** The keywords READCORD, READCORH and READCORR read one record of values by species and set the logical variable LDCOR2, LHCOR2 or LRCOR2 to true (`vbase/initre.f:2459-2476`, `2768-2783`, `2857-2872`). The keywords REUSCORD, REUSCORH and REUSCORR set the same variable without reading a record (`vbase/initre.f:2478-2483`, `2785-2790`, `2874-2879`). The GRINIT subroutine of each variant sets the three logical variables to false when a stand starts (for example `ne/grinit.f:201-206`), but the arrays COR2, HCOR2 and RCOR2 receive their value of 1.0 only in the BLOCK DATA subroutine of the variant (for example `ne/blkdat.f:65`). After a READCORD, READCORH or READCORR record has been read, its values therefore stay in memory for the stands that follow in the same run, and the matching keyword REUSCORD, REUSCORH or REUSCORR switches them on again. When no record was read earlier in the run, the arrays hold 1.0.
 
 ##### Variant differences in the diameter growth calibration
 
@@ -6364,7 +6367,7 @@ DDSS5 is the ln of the 5-year change in squared diameter of the small-tree equat
 **Other forms of the equation.** The remaining variants, and some species in the variants above, use other forms. In each form the result is stored in WK2(i) as ln(DDS).
 
 1. **SN.** The equation is ln(DDS) = DGCON + COR + INTERC + LDBH x ln(DBH) + DBH2 x DBH² + LCRWN x ln(ICR) + HREL x RELHT + PLTB x BA + PNTBL x PBAL, plus a forest type term (the coefficient of the forest type group of the stand times a 0 or 1 indicator), and a plantation term (PLANT, with the indicator equal to 1 when the MANAGED keyword is used). RELHT has a maximum of 1.5, and PBAL is replaced by BAL when it is not positive. DGCON contains the site index, slope, slope times cosine and sine of the aspect, and the dummy variables of the ecological unit. ICR is the crown ratio as a percent.
-2. **AK.** The annual increment is BASEDG = exp(DGCONB1 + DGDISQ x DBH² + DGLD x ln(DBH) + DGDBAL x PBAL + DGRD x PRD + DGLNCR x ln(CR) + DGEL x ELEV + DGSLOP x SLOPE + DGSASP x SLOPE x cos(ASP) + DGLNSI x ln(SI)), where PRD is the relative density of the point, the Zeide relative density of the point divided by its maximum, and PBAL is the point basal area in larger trees. BASEDG is multiplied by YR and by the permafrost modifier, PFMOD (species TA, WS, LS, BE, OS, PB, AB, BA, AS, CW, WI, SU and OH; PFMOD is 1.0 for the other species), and by 0.45 for species AD, WI and OH, and by 0.65 for species SU. PFMOD is limited to 1.0 or less when permafrost is present and to 1.0 or more when it is absent. The result, DGPRED, is the outside bark increment. It is converted to the inside bark change in squared diameter: ln(DDS) = ln[(DBH + DGPRED)² x BARK² - (DBH x BARK)²] + COR + DGCON.
+2. **AK.** The annual increment is BASEDG = exp(DGCONB1 + DGDISQ x DBH² + DGLD x ln(DBH) + DGDBAL x PBAL + DGRD x PRD + DGLNCR x ln(CR) + DGEL x ELEV + DGSLOP x SLOPE + DGSASP x SLOPE x cos(ASP) + DGLNSI x ln(SI)), where PRD is the relative density of the point, the Zeide relative density of the point divided by its maximum, and PBAL is the point basal area in larger trees. BASEDG is multiplied by YR and by the permafrost modifier, PFMOD (species TA, WS, LS, BE, OS, PB, AB, BA, AS, CW, WI, SU and OH; PFMOD is 1.0 for the other species), and by 0.45 for species AD, WI and OH, and by 0.65 for species SU. PFMOD is limited to 1.0 or less when permafrost is present and to 1.0 or more when it is absent. The result, DGPRED, is the outside bark increment. It is converted to the inside bark change in squared diameter: ln(DDS) = ln[(DBH + DGPRED)² x BARK² - (DBH x BARK)²] + COR + DGCON. Permafrost is present when the logical variable LPERM is true (`ak/dgf.f:503`), and LPERM is false when a stand starts (`ak/grinit.f:153`). Keyword PRMFROST changes it. Its field 2 is required (INITRE writes an error message and skips the record when it is blank, `vbase/initre.f:6348-6351`), and the record schedules activity 445. Subroutine GRINCR sets LPERM to false when field 2 is 0 and to true when it is 1, and leaves it as it was for any other value (`base/grincr.f:203-216`); the setting stays in effect until another PRMFROST record changes it. GRINCR processes the activity in all variants, but only the AK routines DGF and HTGF use LPERM (`ak/dgf.f:503`, `ak/htgf.f:316`).
 3. **CS and LS.** The equation is ln(DDS) = DGCON + COR + INTERC + VDBHC / DBH + DBHC x DBH + DBH2C x DBH² + RDBHC x RELDBH + RDBHSQC x RELDBH² + CRWNC x CR + CRSQC x CR² + SBAC x BAGE5 + BALC x BAL + SITEC x SI. RELDBH is DBH divided by the quadratic mean diameter of the trees that are 5.0 inches or larger, BAGE5 is the basal area of the trees that are 5.0 inches or larger, and CR is the crown ratio as a percent. The result is a change in squared diameter outside bark. It is converted to the inside bark scale in the code: DIAGRO = sqrt(DBH² + exp(lnDDS)) - DBH; DIAGRI = DIAGRO x BARK; ln(DDS) = ln[(DBH x BARK + DIAGRI)² - (DBH x BARK)²].
 4. **NE.** The potential basal area increment is POTBAG = 0.7 x DGB1 x SI x (1 - exp(-DGB2 x DBH)). The BAL modifier, BAGMOD, is returned by subroutine BALMOD. The squared diameter grows by DELD = POTBAG x BAGMOD (in units of basal area) in each of 10 annual iterations: DBH is replaced by the diameter that has a basal area of 0.0054542 x DBH² + DELD. After the 10 iterations DIAGR = (DBH_end - DBH_start) x BARK, which is multiplied by COR2 when READCORD is used and has a lower bound of 0.0001. Then ln(DDS) = ln[DIAGR x (2 x DBH x BARK + DIAGR)] + COR.
 5. **CR.** Subroutine GEMDG selects one equation for each of the 38 species of the variant and for the model type of the stand (IMODTY: 1, southwest mixed conifer; 2, southwest ponderosa pine; 3, Black Hills ponderosa pine; 4, spruce-fir; 5, lodgepole pine). The equations are shown in the table that follows this list. The variables are DPP (diameter, minimum 1.0 inch), BAT (stand basal area), BATEM (BAT with a minimum that depends on the model type: 1.0 for type 1, 21.0 for type 2, 5.0 for types 3 and 4, and 14.0 for type 5), BGTTBA (BAU / BA, the proportion of the stand basal area in diameter classes larger than the class of the tree; it is 0 for model type 1 when BAT is less than 65), SI, CR (proportion), SLOPE, ASP, RELDEN, BAL100 (BAL / 100), PBAL and PCCFI. Equations of the type "DF" predict the future diameter; DF is limited to the maximum diameter of the species, DBHMAX, and to DPP or more, and DIAGR = (DF - DPP) x BARK. Equations of the type "DDS" predict ln(DDS) directly, and DIAGR = sqrt(exp(DDS) + (DPP x BARK)^2) - DPP x BARK. DIAGR is multiplied by DSTAG when ISTAGF of the species is not 0, and by 0.80 for species PP and CI in model type 3. The result is ln(DDS) = ln[DIAGR x (2 x DPP x BARK + DIAGR)], with -9.21 when DIAGR is zero or less, and then WK2(i) = ln(DDS) + COR + DGCON. All 38 species are in a case, so the default case (ln(DDS) = -9.21) is not used.
@@ -6649,7 +6652,7 @@ kable(htgf_forms,
   column_spec(3, width = "28em")
 ```
 
-In AK the annual increment is BASEHG = exp(B1 + B2 x DBH^2 + B3 x ln(DBH) + B4 x ELEV + B5 x ln(SI) + B6 x ln(DG10)), where the coefficients are the arrays NOPERMH1 to NOPERMH6 (lines 97 to 137 of `ak/htgf.f`), ELEV is in feet, DG10 = DG / BARK (0.1 when HT is less than 4.5 feet), and the permafrost modifier PFHMOD uses the arrays PERMH1 to PERMH6 for species TA, WS, LS, BE, OS, PB, AB, BA, AS, CW, WI, SU and OH (the species in the cases of `ak/htgf.f`). POTHTG = YR x BASEHG x PFHMOD, multiplied by 0.45 for species AD, WI and OH and by 0.65 for species SU, and then by a bound HGBND that is 1.0 below HTLO, 1 - (HT - HTLO) / (HTHI - HTLO) with a minimum of 0.1 between HTLO and HTHI, and 0.1 above HTHI. HTG is 0.1 when DG is 0.04 inch or less. In ON the increment is HTONT(DBH + DG/BARK, QMD10, BA10) - HTONT(DBH, QMD, BA), multiplied by the BAL modifier from BALMOD, with a lower bound of 0.1 foot.
+In AK the annual increment is BASEHG = exp(B1 + B2 x DBH^2 + B3 x ln(DBH) + B4 x ELEV + B5 x ln(SI) + B6 x ln(DG10)), where the coefficients are the arrays NOPERMH1 to NOPERMH6 (lines 97 to 137 of `ak/htgf.f`), ELEV is in feet, DG10 = DG / BARK (0.1 when HT is less than 4.5 feet), and the permafrost modifier PFHMOD uses the arrays PERMH1 to PERMH6 for species TA, WS, LS, BE, OS, PB, AB, BA, AS, CW, WI, SU and OH (the species in the cases of `ak/htgf.f`). POTHTG = YR x BASEHG x PFHMOD, multiplied by 0.45 for species AD, WI and OH and by 0.65 for species SU, and then by a bound HGBND that is 1.0 below HTLO, 1 - (HT - HTLO) / (HTHI - HTLO) with a minimum of 0.1 between HTLO and HTHI, and 0.1 above HTHI. HTG is 0.1 when DG is 0.04 inch or less. In ON the increment is HTONT(DBH + DG/BARK, QMD10, BA10) - HTONT(DBH, QMD, BA), multiplied by the BAL modifier from BALMOD, with a lower bound of 0.1 foot. In AK, PFHMOD is the exponential of the equation with the permafrost arrays divided by BASEHG. The permafrost constant B2 is included when LPERM is true, and PFHMOD is then limited to 1.0 or less; when LPERM is false B2 is left out and PFHMOD is limited to 1.0 or more (`ak/htgf.f:316-325`). Keyword PRMFROST sets LPERM, as described for the diameter growth equation of AK.
 
 *Scaling and limits.* After the equation of the variant is evaluated, HTG is multiplied by SCALE = FINT / YR, by the user-supplied height growth multiplier XHT (HTGMULT keyword), and by exp(HTCON), where HTCON is the natural logarithm of the READCORH multiplier (zero when no multiplier is given). In ON the READCORH multiplier (XHT2) is used in place of exp(HTCON). HTG is then multiplied by the dwarf mistletoe factor MISHGF, and is limited so that HT plus HTG is no greater than SIZCAP(species, 4), which is the fifth field of the TREESZCP keyword (999 feet when the field is blank). When the limit is applied, the minimum HTG is 0.1 foot. Large-tree height growth is not calibrated automatically; READCORH is the only way to change it (see Calibrate growth equations).
 
@@ -7621,7 +7624,58 @@ In OP, when the model type is 3 (SMC) the DF (species 16) uses form 4 with $BM_0
 
 ##### Steps after the mortality of the tree records
 
-*Mature stand boundary (SDI-based variants).* The breakup of an overmature stand can be simulated with the parameters of keyword MORTMSB. When the quadratic mean diameter is above the boundary diameter QMDMSB (999 by default, so the boundary is off), MORTS calculates the additional mortality in trees per acre that is needed, and calls subroutine MSBMRT to distribute it over the tree records within the diameter limits of the keyword.
+*Mature stand boundary (SDI-based variants).* The breakup of an overmature stand can be simulated with the parameters of keyword MORTMSB. When the quadratic mean diameter is above the boundary diameter QMDMSB (999 by default, so the boundary is off), MORTS calculates the additional mortality in trees per acre that is needed, and calls subroutine MSBMRT to distribute it over the tree records within the diameter limits of the keyword. The morts.f files of the BM, CA, CR, EC, EM, NC, OC, SN, SO, TT, UT and WS variants, of CS, LS and NE (`vls/morts.f`), and of ON call MSBMRT; the other variants read the keyword but do not use it. The fields of the keyword are in the next table.
+
+```{r mortmsb-fields, echo=FALSE}
+mortmsb_fields <- tibble::tribble(
+  ~Field, ~Variable, ~Meaning, ~Default, ~Accepted,
+  "1", "QMDMSB", "Boundary diameter, the stand diameter above which the additional mortality is applied (inches)", "999", "Greater than 0",
+  "2", "SLPMSB", "Slope of the boundary line, the change in ln(trees per acre) for a change of 1 in ln(diameter)", "0", "-10.0 to -1.605",
+  "3", "EFFMSB", "Mortality efficiency, the proportion of the trees of a record within the diameter limits that can be killed in one pass over the records", "0.90", "Greater than 0 and at most 1",
+  "4", "DLOMSB", "Lower diameter limit of the trees that are killed, tested on the diameter at the end of the cycle, inclusive (inches)", "0", "0 or more",
+  "5", "DHIMSB", "Upper diameter limit of the trees that are killed, tested on the diameter at the end of the cycle, exclusive (inches)", "999", "0 or more, and greater than DLOMSB",
+  "6", "MFLMSB", "Mortality flag: 1 kills from above (the largest records first), 2 kills from below (the smallest records first), 3 spreads the mortality over all records within the limits", "1", "1, 2 or 3"
+)
+
+kable(mortmsb_fields,
+      col.names = c("Field", "Variable", "Meaning", "Default", "Accepted values"),
+      caption = "Fields of the MORTMSB keyword (vbase/initre.f:5792-5861; defaults in the GRINIT subroutines, for example ca/grinit.f:253-259)",
+      booktabs = TRUE) %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
+                full_width = FALSE, font_size = 9) %>%
+  column_spec(1, bold = TRUE) %>%
+  column_spec(3, width = "28em")
+```
+
+When a field is outside its accepted values, INITRE writes the record and an error message and resets all six parameters to their defaults (`vbase/initre.f:5801-5819`, `5865-5873`), which turns the boundary off.
+
+When SLPMSB is not 0, MORTS calculates the intercept CEPMSB of the boundary line so that the line passes through the maximum trees per acre of SDIMAX at the diameter QMDMSB (`ca/morts.f:353-355`). When D10 is greater than QMDMSB and the trees per acre are above 0, the additional mortality is the difference between the trees per acre that remain after the other mortality and the upper limit of the line, PMSDIU times the maximum trees per acre of the line at D10, as shown in equation {4.2.1.4.13} (`ca/morts.f:609-614`).
+
+$$
+\begin{aligned}
+CONST &= \frac{SDIMAX}{0.02483133} \\
+CEPMSB &= \ln\left(CONST \cdot QMDMSB^{-1.605}\right) - SLPMSB \, \ln\left(QMDMSB\right) \\
+TMMSB &= \exp\left(CEPMSB + SLPMSB \, \ln\left(D10\right)\right) \\
+TMORE &= \max\left(0,\; TN - PMSDIU \cdot TMMSB\right)
+\end{aligned}
+\tag{4.2.1.4.13}
+$$
+
+Where:
+
+- SDIMAX: Maximum SDI of the stand (trees per acre)
+- QMDMSB: Boundary diameter of keyword MORTMSB (inches)
+- SLPMSB: Slope of the boundary line of keyword MORTMSB (dimensionless)
+- CEPMSB: Intercept of the boundary line, calculated only when SLPMSB is not 0; otherwise it keeps its GRINIT value of 0 (dimensionless)
+- D10: Stand diameter at the end of the cycle, the quadratic mean diameter or, when LZEIDE is true, the Zeide diameter, of the trees above the diameter limit of the SDI sums (inches)
+- TMMSB: Maximum trees per acre of the boundary line at D10 (trees per acre)
+- PMSDIU: Upper limit of the density, as a proportion of the maximum SDI; the default is 0.85
+- TN: Trees per acre that remain after the other mortality, above the diameter limit of the SDI sums (trees per acre)
+- TMORE: Additional mortality that is needed (trees per acre)
+
+Because CEPMSB is calculated only when SLPMSB is not 0, a MORTMSB record that gives QMDMSB but leaves SLPMSB blank gives CEPMSB = 0 and TMMSB = 1 tree per acre, so that TMORE is nearly all of TN once D10 is above QMDMSB.
+
+MORTS then adds the trees per acre of the records whose diameter at the end of the cycle is in the limits, TPACLS (`ca/morts.f:632-639`). When TMORE is greater than TPACLS, a warning is written and the additional mortality is cancelled (`ca/morts.f:643-651`). The efficiency is EFFMSB; when MFLMSB is 3, or when EFFMSB times TPACLS is less than TMORE (and a warning is written), it is TMORE divided by TPACLS (`ca/morts.f:653-667`). Subroutine MSBMRT then goes through the records, in order of decreasing diameter for MFLMSB of 1 or 3 and increasing diameter for 2, and adds to the mortality of each record within the limits the trees per acre remaining after the other mortality times the efficiency, until the sum is TMORE (`base/msbmrt.f:68-110`). MORTS sets IPATH to 0 after the call, so that the density mortality is recalibrated in the next cycle (`ca/morts.f:668-669`). In ON the keyword fields are the same, MORTS converts the diameters to centimeters, and when SLPMSB is 0 the boundary is the default line of the arrays MSB_INT, MSB_SLP and MSB_DBH, so it applies without the keyword (`canada/on/morts.f:447-453`, `700-725`).
 
 *Morphological diameter limit.* In all variants, a check is made for additional mortality of the trees that reach the diameter limit entered with keyword TREESZCP. For a tree whose end of cycle diameter, D + G, is at least the limit SIZCAP(1), and for which the flag SIZCAP(3) is not 1, the trees that die are set to the larger of WKI and $P\cdot SIZCAP(2)\cdot FINT/10$ (FINT/5 in NC). This is a user-controlled surrogate for senescence mortality.
 
@@ -7987,15 +8041,92 @@ Forest disturbance agents can include insects, diseases, and fire. Dynamics asso
 
 Subroutine TREGRO calls subroutine GRADD, which among other tasks, checks to see if any of the insect and disease extensions are active. Calls are made to MPBCUP to see if there is a mountain pine beetle outbreak this projection cycle; DFBWIN and DFBDRV for Douglas-fir beetle; MISTOE for dwarf mistletoe; TMCOUP for Douglas-fir tussock moth; BWECUP for western spruce budworm; FMMAIN and FMKILL for the fire and fuels extension (FMKILL is called a second time after the blister rust and root disease calls); BRTREG for blister rust; and RDTREG for western root disease. These auxiliary routines will exist as subroutines if the extension is part of the program executable, or entry points in the corresponding externals routine (e.g. subroutine EXRD for western root disease) if the extension in not part of the program executable. These extensions may modify or replace growth and mortality estimates computed previously in the projection cycle by the base FVS subroutines.
 
-Subroutine GRADD calls subroutine HTGSTP to process any HTGSTOP or FIXHTG keyword records. These keyword records can be used to modify or stop estimated height growth and are useful for simulating effects of disturbance agents such as tussock moth or budworm instead of using the extension itself.
+Subroutine GRADD calls subroutine HTGSTP to process any HTGSTOP or TOPKILL keyword records, which are the activities 110 and 111 (`base/htgstp.f:29`, `vbase/initre.f:1338-1344`). The FIXHTG keyword (activity 99) is not processed here; subroutine GRINCR processes it (`base/grincr.f:55`, `492-519`). HTGSTOP stops or reduces the estimated height growth of selected trees, and TOPKILL kills a part of the top of selected trees. Both are useful for simulating effects of disturbance agents such as tussock moth or budworm instead of using the extension itself. GRADD calls HTGSTP after FMMAIN and the first call of FMKILL and before UPDATE (`base/gradd.f:118`, `122`, `158`, `180`). The height HT(i) of a record is therefore its height at the start of the cycle, and HTG(i) is the height growth of the cycle, which UPDATE has not yet added.
+
+**Selection of the trees (HTGSTOP and TOPKILL).** The two keywords have the same fields: the date or cycle; the species (0 for all species, a negative number for a species group); the lower height limit HT1 and the upper height limit HT2 in feet; the probability PRB; the mean proportion AVEPRB; and the standard deviation of the proportion, STDPBR (`base/htgstp.f:27-28`, `vbase/initre.f:1338-1392`). A record is a candidate when its height H = HT(i) is greater than HT1 and not greater than HT2 (`base/htgstp.f:95`). When PRB is 0.99999 or less, HTGSTP draws a uniform random number X with RANN for the record, and the record is not affected when X is greater than PRB (`base/htgstp.f:100-102`), so PRB is the probability that a candidate is affected. HTGSTP then draws a normal deviate PKIL with mean AVEPRB and standard deviation STDPBR with function BACHLO, and the record is not affected when PKIL is zero or less (`base/htgstp.f:110-111`). INITRE sets field 6 (AVEPRB) to 1.0 when it is blank for HTGSTOP only (`vbase/initre.f:1369-1371`). For TOPKILL a blank field 6 is 0, so no record is affected.
+
+**HTGSTOP.** The height growth of the record is multiplied by PKIL, which is limited to 1.0, as shown in equation {4.4.1.1} (`base/htgstp.f:115-122`). The array ABIRTH(i), which holds the year of birth or the age of the tree (`common/ARRAYS.F77:46`), is set to 0.
+
+$$
+HTG_i = HTG_i \cdot \min\left(1,\; PKIL\right), \qquad PKIL \sim N\left(AVEPRB,\; STDPBR^{2}\right)
+\tag{4.4.1.1}
+$$
+
+Where:
+
+- HTG_i: Height growth of record i in the cycle, HTG(i) (feet)
+- PKIL: Proportion of the height growth that the tree keeps, a normal deviate drawn for each affected record (dimensionless)
+- AVEPRB: Mean of PKIL, field 6 of the HTGSTOP record (dimensionless). It is the proportion of the growth that is retained, as in the keyword reference guide, although the record that INITRE writes to the output file calls it the proportion lost (`vbase/initre.f:1386-1391`)
+- STDPBR: Standard deviation of PKIL, field 7 of the HTGSTOP record (dimensionless)
+
+**TOPKILL.** The proportion of the height that is killed is limited to 0.8, as shown in equation {4.4.1.2}, and the new height of the tree is the height that remains. The record keeps its height growth HTG(i), so UPDATE adds the growth of the cycle to the shortened height.
+
+$$
+\begin{aligned}
+PKIL &= \min\left(0.8,\; PKIL\right) \\
+TOPK &= H \cdot PKIL \\
+TOPH &= H - TOPK \\
+ITRC2 &= \text{nint}\left(100 \cdot TOPH\right)
+\end{aligned}
+\tag{4.4.1.2}
+$$
+
+Where:
+
+- PKIL: Proportion of the total height that is killed, a normal deviate with mean AVEPRB and standard deviation STDPBR (dimensionless)
+- H: Height of the record at the start of the cycle, HT(i) (feet)
+- TOPK: Height that is killed (feet)
+- TOPH: Height that remains, which becomes HT(i) (feet)
+- ITRC2: Height of the break in hundredths of a foot, the form in which ITRUNC(i) holds it
+
+HTGSTP then treats the record in one of three ways (`base/htgstp.f:134-195`).
+
+1. *The tree has been topkilled before* (ITRUNC(i) is greater than 0). ITRUNC(i) is set to the smaller of its value and ITRC2, HT(i) is set to TOPH, and nothing else changes.
+2. *Temporary topkill.* When H is less than 25 feet or D is less than 6 inches, or when the diameter at the point of the break, DTK, is less than 4.0 inches, only HT(i) is set to TOPH. D is the diameter inside bark, DBH(i) times the bark ratio BRK from function BRATIO (`base/htgstp.f:94`, `149-150`). DTK comes from the form factor equations {4.4.1.3}; the source comment names the Behre hyperboloid and cites Monserud (1981, Forest Science 27:253-265).
+3. *Permanent topkill* (H of 25 feet or more, D of 6 inches or more, and DTK of 4.0 inches or more). ITRUNC(i) is set to ITRC2, NORMHT(i) to the height before the break in hundredths of a foot, IMC(i) to 3, and HT(i) to TOPH (`base/htgstp.f:167-175`).
+
+$$
+\begin{aligned}
+D &= DBH_i \cdot BRK \\
+AF_0 &= \frac{CFV_i}{0.00545415 \, D^{2} \, H} \\
+AF &= 0.44244 - \frac{0.99167}{AF_0} - 1.43237 \ln\left(AF_0\right) + 1.68581 \sqrt{AF_0} - 0.13611 \, AF_0^{2} \\
+DTK &= D \, \frac{TOPK / H}{AF \, \left(TOPK / H\right) + \left(1 - AF\right)}
+\end{aligned}
+\tag{4.4.1.3}
+$$
+
+Where:
+
+- D: Diameter at breast height inside bark (inches)
+- DBH_i: Diameter at breast height of record i, DBH(i) (inches)
+- BRK: Bark ratio of the species at DBH(i) and H, from function BRATIO (dimensionless)
+- CFV_i: Total cubic foot volume of record i, CFV(i) (cubic feet)
+- H: Height of the record at the start of the cycle, HT(i) (feet)
+- TOPK: Height that is killed, from equation {4.4.1.2} (feet)
+- AF_0: Ratio of the volume of the tree to the volume of a cylinder of diameter D and height H (dimensionless)
+- AF: Form factor of the hyperboloid (dimensionless)
+- DTK: Diameter of the tree at the point of the break (inches)
+
+For the records of the second and the third case, the crown ratio is adjusted next, except when ICR(i) is already negative (`base/htgstp.f:182-195`); the records of the first case are not adjusted, because HTGSTP leaves them before this step. The new crown ratio, as a percent, is the crown length that remains divided by the new height, as shown in equation {4.4.1.4}. It is stored with a negative sign, which the comment of `base/htgstp.f:177-181` describes as the flag for a crown ratio that the insect and disease models adjusted, and a management code IMC(i) of 1 is changed to 2.
+
+$$
+ICR_i = -\max\left(5,\; \text{nint}\left[100 \, \frac{\dfrac{ICR_i}{100} H - H + TOPH}{TOPH}\right]\right)
+\tag{4.4.1.4}
+$$
+
+Where:
+
+- ICR_i: Crown ratio of record i, ICR(i), which is positive at the start of the step (percent)
+- H: Height of the record at the start of the cycle (feet)
+- TOPH: Height that remains after the topkill (feet)
 
 ### Disturbance effects auxiliary subroutines
 
-OPDONE, an entry point in subroutine OPFIND, is called by subroutine HTGSTP to mark the disposition of activities associated with the HTGSTOP and FIXHTG keyword records that are scheduled for the current projection cycle.
+OPDONE, an entry point in subroutine OPFIND, is called by subroutine HTGSTP to mark the disposition of activities associated with the HTGSTOP and TOPKILL keyword records that are scheduled for the current projection cycle.
 
-Subroutine OPFIND is called by subroutine HTGSTP to find activities associated with the HTGSTOP and FIXHTG keyword records that are scheduled for the current projection cycle.
+Subroutine OPFIND is called by subroutine HTGSTP to find activities associated with the HTGSTOP and TOPKILL keyword records that are scheduled for the current projection cycle.
 
-OPGET, an entry point in subroutine OPFIND, is called by subroutine HTGSTP to retrieve parameters associated with the HTGSTOP and FIXHTG keyword records that are scheduled for the current projection cycle.
+OPGET, an entry point in subroutine OPFIND, is called by subroutine HTGSTP to retrieve parameters associated with the HTGSTOP and TOPKILL keyword records that are scheduled for the current projection cycle.
 
 Subroutine OPSTUS is called by subroutine GRADD to check whether conditions under which a fire will be simulated have been set. Fire conditions, such as wind speed, temperature, and fuel moistures, are set using the SIMFIRE keyword record which is specific to the fire and fuels extension. This subroutine checks to see if the activity has been accomplished, deleted, or awaits accomplishment without taking any action to change its status.
 
@@ -9079,7 +9210,7 @@ density_variables <- tibble::tribble(
   "LZEIDE, CALCSDI", "True when the Zeide method is used for SDI based mortality and by subroutine SDICHK; default by variant, set by the SDICALC keyword", "logical; text",
   "LBKDEN", "True while subroutine CRATET calls DENSE with backdating of diameters", "logical",
   "FINT, FINTH", "Length of the cycle; measurement period for small-tree height growth", "years",
-  "CCCOEF", "Canopy cover overlap coefficient, set with the CCADJ keyword; used by CCCLS", "dimensionless"
+  "CCCOEF", "Canopy cover overlap coefficient, set with the CCADJ keyword; used by CCCLS, COVOLP and CUTS", "dimensionless"
 )
 
 kable(density_variables,
@@ -9529,7 +9660,7 @@ Where:
 
 When a species or a species group is specified (JSPEC not 0), records of species flagged in the array LEAVESP (the leave species of CONTRL.F77, set in vbase/cuts.f:1477 and 1488) are not included; JSPEC = 0 includes all live records. SDIC is SDIBC or SDIAC (Stage method; Dixon 2002, equation 7.3.2.1.2) and SDIC2 is SDIBC2 or SDIAC2 (Zeide method; Dixon 2002, equation 7.3.2.1.3).
 
-The default method used for SDI based mortality and for the SDI used by subroutine SDICHK, LZEIDE, is set by variant in GRINIT and by region in SITSET (when the SDICALC keyword has not been used), as shown in the next table. The SDICALC keyword sets DBHSTAGE (field 1), DBHZEIDE (field 2) and the method (field 3 of 1 or more gives Zeide, otherwise Reineke).
+The default method used for SDI based mortality and for the SDI used by subroutine SDICHK, LZEIDE, is set by variant in GRINIT and by region in SITSET (when the SDICALC keyword has not been used), as shown in the next table. The SDICALC keyword sets DBHSTAGE (field 1), DBHZEIDE (field 2) and the method (field 3 of 1 or more gives Zeide, otherwise Reineke; a blank field 3 therefore selects Reineke, even in a variant whose default is Zeide) (`vbase/initre.f:5989-6004`). DBHSTAGE and DBHZEIDE also set the minimum diameter of the event monitor function SPMCDBH for the attributes 11 (stand density index, Stage), 13 (Zeide stand density index) and 14 (Curtis relative density, which uses DBHSTAGE) (`base/evldx.f:375`, `383`, `390`).
 
 ```{r lzeide-defaults, echo=FALSE}
 lzeide_defaults <- tibble::tribble(
@@ -9642,6 +9773,10 @@ Where:
 - T_i: Trees per acre of record i, PROB(i) when IWHO is 1 or WK4(i) when IWHO is 2 (trees per acre)
 
 The limit of 86 on the exponent avoids a numerical underflow (source comment).
+
+**Canopy cover overlap coefficient (keyword CCADJ).** The coefficient CCCOEF in equation {4.9.1.29} is the overlap correction of the canopy cover. GRINIT sets CCCOEF and CCCOEF2 to 1.0 (for example `ne/grinit.f:267-268`). Function COVOLP, which sums the crown areas of a list of records, uses CCCOEF in the same way: when CCCOEF times the crown area over 43,560 square feet is 5 or less, the percent cover is 100 [1 - exp(-CCCOEF CRA / 43560)], and it is 100 above that (`base/covolp.f:46-55`). SSTAGE uses COVOLP for the structural stage (`base/sstage.f:432`, `442`, `453`, `594`), the event monitor uses it for the percent cover of the function SPMCDBH (`base/evldx.f:148`, `429-430`), and CCCLS uses CCCOEF directly (`vbase/sdical.f:407`). Subroutine CUTS uses CCCOEF2 when it is not 1, and otherwise CCCOEF, to calculate the crown area difference CRADIF between the adjusted and the unadjusted cover of the target. CUTS adds CRADIF to the current stocking SDIC before it compares SDIC with the target, and the code does not test the type of thinning at that step (`vbase/cuts.f:843-870`).
+
+The CCADJ record has two forms (`vbase/initre.f:6278-6320`). When field 1 is blank, the record sets CCCOEF at once to field 2, or, when field 2 is blank too, only writes the current value. When field 1 has a date or cycle, the record schedules activity 444 with the coefficient of field 2, and subroutine UPDATECCCOEF applies it when SSTAGE is called in that cycle (`base/sstage.f:96`, `904-940`). In the cycles after the first, UPDATECCCOEF puts the value in CCCOEF2 when SSTAGE is called before the thinning of the cycle, so that the cover before the thinning is still computed with the earlier CCCOEF and CUTS uses the new coefficient; the later call after the thinning sets CCCOEF equal to CCCOEF2 when CCCOEF2 is not 1 (`base/sstage.f:98`, `933-936`, comment of `common/CONTRL.F77:77-80`). In the first cycle, and in the call after the thinning, UPDATECCCOEF sets CCCOEF itself.
 
 **Relative density of the stand.** The event monitor variables BRDEN and ARDEN are the relative density of Curtis (1982) of the stand before and after a thinning (Dixon 2002, section 5.5.2.2). Subroutine EVTSTV computes them from the stand values of DENSE, as shown in equation {4.9.1.30}, and sets them to 0 when RMSQD is 0 (vbase/evtstv.f:270,281,288-292 and 509,512,535-537); it does not use entry RDCLS.
 
