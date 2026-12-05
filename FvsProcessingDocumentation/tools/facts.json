@@ -12087,5 +12087,808 @@
   "doc": "2014 renaming comment in woodqual.f (date)",
   "file": "organon/woodqual.f",
   "regex": "04/25/2014 - THERE ARE COMMON SUBROUTINE NAMES"
+ },
+ {
+  "id": "pcs-numcycle",
+  "type": "regex_in_file",
+  "doc": "NUMCYCLE accepts 1 to MAXCYC",
+  "file": "vbase/initre.f",
+  "regex": "IF \\(ARRAY\\(1\\)\\.GE\\.1\\. \\.AND\\. IFIX\\(ARRAY\\(1\\)\\)\\.LE\\.MAXCYC\\) GOTO 2110\\s+CALL KEYDMP \\(JOSTND,IRECNT,KEYWRD,ARRAY,KARD\\)\\s+CALL ERRGRO \\(\\.TRUE\\.,4\\)\\s+GOTO 10\\s+2110 CONTINUE\\s+NCYC = IFIX \\( ARRAY\\(1\\) \\)"
+ },
+ {
+  "id": "pcs-fvs-ncyc",
+  "type": "regex_in_file",
+  "doc": "FVS limits NCYC",
+  "file": "base/fvs.f",
+  "regex": "IF \\(NCYC\\.LE\\.0\\)  NCYC=1\\s+IF \\(NCYC\\.GT\\.MAXCYC\\) NCYC=MAXCYC\\s+DO I = 2, MAXCY1\\s+IF \\(IY\\(I\\)\\.EQ\\.-1\\) IY\\(I\\)=10\\s+IY\\(I\\) = IY\\(I-1\\) \\+ IY\\(I\\)"
+ },
+ {
+  "id": "pcs-fvs-cycleat",
+  "type": "regex_in_file",
+  "doc": "FVS inserts the CYCLEAT boundaries",
+  "file": "base/fvs.f",
+  "regex": "IF \\(IWORK1\\(IA\\)\\.LE\\.IY\\(1\\)\\.OR\\.IWORK1\\(IA\\)\\.GE\\.IY\\(NCYC\\+1\\)\\) THEN\\s+CYCLE\\s+ELSE\\s+N=NCYC\\s+DO I=1,N\\s+IF \\(IWORK1\\(IA\\)\\.GT\\.IY\\(I\\)\\.AND\\.IWORK1\\(IA\\)\\.LT\\.IY\\(I\\+1\\)\\) THEN\\s+NCYC=NCYC\\+1\\s+IF \\(NCYC\\.GT\\.MAXCYC\\) NCYC=MAXCYC"
+ },
+ {
+  "id": "pcs-grinit-ncyc",
+  "type": "regex_in_file",
+  "doc": "GRINIT sets NCYC to 0",
+  "file": "oc/grinit.f",
+  "regex": "NCYC = 0"
+ },
+ {
+  "id": "pcs-grinit-iy5-oc",
+  "type": "regex_in_file",
+  "doc": "GRINIT of oc sets the cycle length to 5",
+  "file": "oc/grinit.f",
+  "regex": "DO 10 I=1,MAXCYC\\s+IY\\(I\\) = 5\\s+10 CONTINUE"
+ },
+ {
+  "id": "pcs-grinit-iy5-op",
+  "type": "regex_in_file",
+  "doc": "GRINIT of op sets the cycle length to 5",
+  "file": "op/grinit.f",
+  "regex": "DO 10 I=1,MAXCYC\\s+IY\\(I\\) = 5\\s+10 CONTINUE"
+ },
+ {
+  "id": "pcs-grinit-iy5-nc",
+  "type": "regex_in_file",
+  "doc": "GRINIT of nc sets the cycle length to 5",
+  "file": "nc/grinit.f",
+  "regex": "DO 10 I=1,MAXCYC\\s+IY\\(I\\) = 5\\s+10 CONTINUE"
+ },
+ {
+  "id": "pcs-grinit-iy5-sn",
+  "type": "regex_in_file",
+  "doc": "GRINIT of sn sets the cycle length to 5",
+  "file": "sn/grinit.f",
+  "regex": "DO 10 I=1,MAXCYC\\s+IY\\(I\\) = 5\\s+10 CONTINUE"
+ },
+ {
+  "id": "pcs-grinit-iy-ak",
+  "type": "regex_in_file",
+  "doc": "GRINIT of AK sets the cycle length to -1",
+  "file": "ak/grinit.f",
+  "regex": "IY\\(I\\) = -1"
+ },
+ {
+  "id": "pcs-timeint",
+  "type": "regex_in_file",
+  "doc": "TIMEINT",
+  "file": "vbase/initre.f",
+  "regex": "1200 CONTINUE\\s+I2=10\\s+IF \\(LNOTBK\\(2\\)\\) I2 = IFIX\\(ARRAY\\(2\\)\\)\\s+IF \\(\\.NOT\\.LNOTBK\\(1\\)\\) GO TO 1220\\s+I = IABS\\(IFIX\\(ARRAY\\(1\\)\\)\\) \\+ 1\\s+IF \\(I\\.EQ\\.1\\) GOTO 1220\\s+IF \\(I\\.GT\\.MAXCY1\\) THEN\\s+CALL KEYDMP \\(JOSTND,IRECNT,KEYWRD,ARRAY,KARD\\)\\s+CALL ERRGRO \\(\\.TRUE\\.,4\\)\\s+GOTO 10\\s+ENDIF\\s+IY\\(I\\) = I2"
+ },
+ {
+  "id": "pcs-timeint-all",
+  "type": "regex_in_file",
+  "doc": "TIMEINT for all cycles",
+  "file": "vbase/initre.f",
+  "regex": "1220 CONTINUE\\s+DO 1230 I=2,MAXCY1\\s+IY\\(I\\) = I2"
+ },
+ {
+  "id": "pcs-cycleat",
+  "type": "regex_in_file",
+  "doc": "CYCLEAT",
+  "file": "vbase/initre.f",
+  "regex": "NEWYR = IFIX\\(ARRAY\\(1\\)\\)\\s+IF\\(NEWYR\\.LE\\.0\\) THEN\\s+CALL KEYDMP \\(JOSTND,IRECNT,KEYWRD,ARRAY,KARD\\)\\s+CALL ERRGRO \\(\\.TRUE\\.,4\\)"
+ },
+ {
+  "id": "pcs-cycleat-list",
+  "type": "regex_in_file",
+  "doc": "CYCLEAT list",
+  "file": "vbase/initre.f",
+  "regex": "IF \\(IWORK1\\(1\\)\\.EQ\\.0\\) THEN\\s+IWORK1\\(1\\)=1\\s+IWORK1\\(2\\)=NEWYR\\s+ELSE\\s+I = IWORK1\\(1\\)\\+1\\s+J = 0\\s+DO K=2,I\\s+IF \\(IWORK1\\(K\\)\\.EQ\\.NEWYR\\) THEN"
+ },
+ {
+  "id": "pcs-process-evend",
+  "type": "regex_in_file",
+  "doc": "PROCESS closes open events",
+  "file": "vbase/initre.f",
+  "regex": "MAKE SURE THAT NO EVENTS WERE LEFT OPEN\\s+C-+\\s+IPRMPT=-1\\s+CALL EVEND"
+ },
+ {
+  "id": "pcs-process-intree",
+  "type": "regex_in_file",
+  "doc": "PROCESS reads the tree data",
+  "file": "vbase/initre.f",
+  "regex": "IF \\(\\.NOT\\.MORDAT\\) THEN\\s+CALL INTREE \\(RECORD,0,ISDSP,SDLO,SDHI,LKECHO\\)"
+ },
+ {
+  "id": "pcs-process-notrees",
+  "type": "regex_in_file",
+  "doc": "PROCESS invokes NOTREES",
+  "file": "vbase/initre.f",
+  "regex": "IF \\(IREC1\\.LT\\.1 \\.AND\\. \\.NOT\\.LNOTRE\\) THEN[^\\n]*\\n(?:C[^\\n]*\\n)+\\s+CALL ERRGRO \\(\\.TRUE\\.,8\\)\\s+WRITE\\(JOSTND,106\\)\\s+106\\s+FORMAT \\(T12,'\\(NOTREES OPTION IS AUTOMATICALLY INVOKED\\.\\)'\\)\\s+LNOTRE=\\.TRUE\\.\\s+CALL ESEZCR\\(JOSTND,LKECHO\\)\\s+IREC1=0\\s+ITRN=0"
+ },
+ {
+  "id": "pcs-process-notrees-pre",
+  "type": "regex_in_file",
+  "doc": "PROCESS without tree data and with NOTREES",
+  "file": "vbase/initre.f",
+  "regex": "IF \\(\\.NOT\\.MORDAT \\.AND\\. LNOTRE\\) THEN\\s+LSTKNT=1\\s+NSTKNT=0\\s+MORDAT=\\.TRUE\\."
+ },
+ {
+  "id": "pcs-process-dampro",
+  "type": "regex_in_file",
+  "doc": "PROCESS calls DAMPRO and TRESOR",
+  "file": "vbase/initre.f",
+  "regex": "CALL DAMPRO\\s+C-+\\s+C\\s+CALL TRESOR TO MATCH TREE ID NUMBERS WITH TREE INDEX NUMBERS[^\\n]*\\n(?:C[^\\n]*\\n)+\\s+CALL TRESOR"
+ },
+ {
+  "id": "pcs-process-plots38",
+  "type": "regex_in_file",
+  "doc": "PROCESS plot counts error",
+  "file": "vbase/initre.f",
+  "regex": "IF \\(IPTINV\\.GT\\.1 \\.AND\\. IPTINV\\.LT\\.IPTKNT\\)\\s+>\\s+CALL ERRGRO \\(\\.FALSE\\.,38\\)"
+ },
+ {
+  "id": "pcs-process-plots9",
+  "type": "regex_in_file",
+  "doc": "PROCESS plot counts warning",
+  "file": "vbase/initre.f",
+  "regex": "IF \\(\\(IPTINV\\.NE\\.IPTKNT\\.OR\\.NONSTK\\.NE\\.NSTKNT\\)\\.AND\\. \\.NOT\\.LNOTRE\\)\\s+>\\s+CALL ERRGRO \\(\\.TRUE\\.,9\\)"
+ },
+ {
+  "id": "pcs-process-grospc",
+  "type": "regex_in_file",
+  "doc": "PROCESS sets GROSPC",
+  "file": "vbase/initre.f",
+  "regex": "IF \\(GROSPC\\.LT\\.0\\.0\\) THEN\\s+GROSPC=\\(PI-FLOAT\\(NONSTK\\)\\)/PI"
+ },
+ {
+  "id": "pcs-process-return",
+  "type": "regex_in_file",
+  "doc": "PROCESS ends with ESPLT2 and RETURN",
+  "file": "vbase/initre.f",
+  "regex": "CALL ESPLT2 \\(IPTKNT\\)\\s+RETURN"
+ },
+ {
+  "id": "pcs-err-04",
+  "type": "regex_in_file",
+  "doc": "FVS04",
+  "file": "base/errgro.f",
+  "regex": "FVS04 ERROR:  A REQUIRED PARAMETER IS MISSING"
+ },
+ {
+  "id": "pcs-err-08",
+  "type": "regex_in_file",
+  "doc": "FVS08",
+  "file": "base/errgro.f",
+  "regex": "FVS08 WARNING:\\s+TOO FEW PROJECTABLE TREE RECORDS"
+ },
+ {
+  "id": "pcs-err-09",
+  "type": "regex_in_file",
+  "doc": "FVS09",
+  "file": "base/errgro.f",
+  "regex": "FVS09 WARNING:\\s+PLOT COUNTS DO NOT MATCH"
+ },
+ {
+  "id": "pcs-err-38",
+  "type": "regex_in_file",
+  "doc": "FVS38",
+  "file": "base/errgro.f",
+  "regex": "FVS38 ERROR:\\s+MORE PLOTS FOUND IN TREE DATA"
+ },
+ {
+  "id": "pcs-notrees",
+  "type": "regex_in_file",
+  "doc": "NOTREES",
+  "file": "vbase/initre.f",
+  "regex": "8400 CONTINUE\\s+LNOTRE=\\.TRUE\\.\\s+IF\\(LKECHO\\)WRITE\\(JOSTND,8410\\) KEYWRD\\s+8410 FORMAT[^\\n]*\\n\\s+CALL ESEZCR\\(JOSTND,LKECHO\\)"
+ },
+ {
+  "id": "pcs-esezcr",
+  "type": "regex_in_file",
+  "doc": "ESEZCR",
+  "file": "estb/esinit.f",
+  "regex": "ENTRY ESEZCR \\(JSTND,LKECHO\\)\\s+INADV=1\\s+IF\\(LKECHO\\)WRITE\\(JSTND,30\\)"
+ },
+ {
+  "id": "pcs-rann-init",
+  "type": "regex_in_file",
+  "doc": "RANNSEED in INITRE",
+  "file": "vbase/initre.f",
+  "regex": "IF \\(LNOTBK\\(1\\)\\.AND\\.ARRAY\\(1\\)\\.EQ\\.0\\.0\\) CALL GETSED \\(ARRAY\\(1\\)\\)\\s+CALL RANSED \\(LNOTBK\\(1\\),ARRAY\\(1\\)\\)"
+ },
+ {
+  "id": "pcs-rann-start",
+  "type": "regex_in_file",
+  "doc": "RANSED at the start of a stand",
+  "file": "vbase/initre.f",
+  "regex": "CALL RANSED\\(\\.FALSE\\.,WK6\\(1\\)\\)"
+ },
+ {
+  "id": "pcs-ransed",
+  "type": "regex_in_file",
+  "doc": "RANSED",
+  "file": "base/rann.f",
+  "regex": "ENTRY RANSED \\(LSET,SEED\\)\\s+IF \\(LSET\\) GOTO 10\\s+SEED=SS\\s+S0=SEED\\s+RETURN\\s+10 CONTINUE\\s+IF \\(AMOD\\(SEED,2\\.0\\)\\.EQ\\.0\\.\\) SEED=SEED\\+1\\s+SS=SEED\\s+S0=SEED"
+ },
+ {
+  "id": "pcs-seed-oc",
+  "type": "regex_in_file",
+  "doc": "Seed 55329 in OC",
+  "file": "oc/blkdat.f",
+  "regex": "DATA S0/55329D0/,SS/55329\\./"
+ },
+ {
+  "id": "pcs-seed-op",
+  "type": "regex_in_file",
+  "doc": "Seed 55329 in OP",
+  "file": "op/blkdat.f",
+  "regex": "DATA S0/55329D0/,SS/55329\\./"
+ },
+ {
+  "id": "pcs-seed-es",
+  "type": "regex_in_file",
+  "doc": "Seed 55329 in the establishment block data",
+  "file": "estb/esblkd.f",
+  "regex": "ESS0/55329D0/,ESSS/55329\\.0/"
+ },
+ {
+  "id": "pcs-rann-estb",
+  "type": "regex_in_file",
+  "doc": "RANNSEED in ESIN (estb)",
+  "file": "estb/esin.f",
+  "regex": "IF \\(LNOTBK\\(1\\)\\.AND\\.ARRAY\\(1\\)\\.EQ\\.0\\.0\\) CALL GETSED \\(ARRAY\\(1\\)\\)\\s+CALL ESRNSD \\(LNOTBK\\(1\\),ARRAY\\(1\\)\\)"
+ },
+ {
+  "id": "pcs-rann-strp",
+  "type": "regex_in_file",
+  "doc": "RANNSEED in ESIN (strp)",
+  "file": "strp/esin.f",
+  "regex": "IF \\(LNOTBK\\(1\\)\\.AND\\.ARRAY\\(1\\)\\.EQ\\.0\\.0\\) CALL GETSED \\(ARRAY\\(1\\)\\)\\s+CALL ESRNSD \\(LNOTBK\\(1\\),ARRAY\\(1\\)\\)"
+ },
+ {
+  "id": "pcs-esrnsd",
+  "type": "regex_in_file",
+  "doc": "ESRNSD",
+  "file": "estb/esrann.f",
+  "regex": "ENTRY ESRNSD \\(LSET,SEED\\)\\s+IF \\(LSET\\) GOTO 10\\s+SEED=ESSS\\s+ESS0=SEED\\s+RETURN\\s+10 CONTINUE\\s+IF \\(AMOD\\(SEED,2\\.0\\)\\.EQ\\.0\\.\\) SEED=SEED\\+1\\s+ESS0=SEED"
+ },
+ {
+  "id": "pcs-stats",
+  "type": "regex_in_file",
+  "doc": "STATS keyword",
+  "file": "vbase/initre.f",
+  "regex": "4060 CONTINUE\\s+LSTATS=\\.TRUE\\.\\s+IF\\(LNOTBK\\(1\\)\\)\\s+ALPHA=ARRAY\\(1\\)\\s+IF\\(ALPHA\\.LE\\.0\\.0\\.OR\\.ALPHA\\.GE\\.1\\.0\\) GO TO 4068"
+ },
+ {
+  "id": "pcs-stats-bad",
+  "type": "regex_in_file",
+  "doc": "STATS invalid level",
+  "file": "vbase/initre.f",
+  "regex": "4068 CONTINUE\\s+ALPHA=0\\.05"
+ },
+ {
+  "id": "pcs-stats-alpha",
+  "type": "regex_in_file",
+  "doc": "GRINIT sets ALPHA",
+  "file": "oc/grinit.f",
+  "regex": "ALPHA = 0\\.05"
+ },
+ {
+  "id": "pcs-stats-return",
+  "type": "regex_in_file",
+  "doc": "STATS returns when off",
+  "file": "base/stats.f",
+  "regex": "IF\\(\\.NOT\\.LSTATS\\.OR\\.ITRN\\.EQ\\.0\\) RETURN"
+ },
+ {
+  "id": "pcs-stats-species",
+  "type": "regex_in_file",
+  "doc": "STATS species summary",
+  "file": "base/stats.f",
+  "regex": "GENERAL SPECIES SUMMARY FOR THE CRUISE"
+ },
+ {
+  "id": "pcs-stats-one",
+  "type": "regex_in_file",
+  "doc": "STATS one point",
+  "file": "base/stats.f",
+  "regex": "DISTRIBUTION OF ATTRIBUTES AMONG SAMPLE POINTS',\\s+&\\s+' CANNOT BE COMPUTED WITH ONE SAMPLE POINT\\.'"
+ },
+ {
+  "id": "pcs-stats-t",
+  "type": "regex_in_file",
+  "doc": "STATS limits",
+  "file": "base/stats.f",
+  "regex": "CALL TVALUE\\(NDF,ALPHA,T,IERR\\)"
+ },
+ {
+  "id": "pcs-stats-limits",
+  "type": "regex_in_file",
+  "doc": "STATS confidence limits",
+  "file": "base/stats.f",
+  "regex": "SE=S/SQRT\\(PI\\)\\s+UL=XBAR-T\\*SE\\s+IF\\(UL\\.LT\\.0\\.0\\) UL=0\\.0\\s+UU=XBAR\\+T\\*SE\\s+CV=S/XBAR"
+ },
+ {
+  "id": "pcs-stats-call",
+  "type": "regex_in_file",
+  "doc": "FVS calls STATS",
+  "file": "base/fvs.f",
+  "regex": "CALL STATS"
+ },
+ {
+  "id": "pcs-str-keyword",
+  "type": "regex_in_file",
+  "doc": "STRCLASS keyword",
+  "file": "vbase/initre.f",
+  "regex": "10300 CONTINUE\\s+CALL KSSTAG \\(JOSTND,KEYWRD,LNOTBK,ARRAY,LKECHO\\)"
+ },
+ {
+  "id": "pcs-isstag",
+  "type": "regex_in_file",
+  "doc": "ISSTAG defaults",
+  "file": "base/isstag.f",
+  "regex": "LCALC = \\.FALSE\\.\\s+LPRNT = \\.TRUE\\.\\s+SSDBH = 5\\.\\s+SAWDBH= 25\\.\\s+GAPPCT= 30\\.\\s+PCTSMX= 30\\.\\s+CCMIN = 5\\.\\s+TPAMIN = 200\\."
+ },
+ {
+  "id": "pcs-rqsstg",
+  "type": "regex_in_file",
+  "doc": "RQSSTG",
+  "file": "base/isstag.f",
+  "regex": "ENTRY RQSSTG \\(LON,LPRT\\)\\s+C[^\\n]*\\n\\s*\\n\\s+LCALC = LON\\s+LPRNT = LPRT"
+ },
+ {
+  "id": "pcs-rqsstg-call-base",
+  "type": "count_files",
+  "doc": "No call of RQSSTG in base",
+  "dir": "base",
+  "glob": "*.f",
+  "regex": "CALL\\s+RQSSTG",
+  "expected": 0
+ },
+ {
+  "id": "pcs-rqsstg-call-vbase",
+  "type": "count_files",
+  "doc": "No call of RQSSTG in vbase",
+  "dir": "vbase",
+  "glob": "*.f",
+  "regex": "CALL\\s+RQSSTG",
+  "expected": 0
+ },
+ {
+  "id": "pcs-rqsstg-call-oc",
+  "type": "count_files",
+  "doc": "No call of RQSSTG in oc",
+  "dir": "oc",
+  "glob": "*.f",
+  "regex": "CALL\\s+RQSSTG",
+  "expected": 0
+ },
+ {
+  "id": "pcs-rqsstg-call-op",
+  "type": "count_files",
+  "doc": "No call of RQSSTG in op",
+  "dir": "op",
+  "glob": "*.f",
+  "regex": "CALL\\s+RQSSTG",
+  "expected": 0
+ },
+ {
+  "id": "pcs-rqsstg-call-estb",
+  "type": "count_files",
+  "doc": "No call of RQSSTG in estb",
+  "dir": "estb",
+  "glob": "*.f",
+  "regex": "CALL\\s+RQSSTG",
+  "expected": 0
+ },
+ {
+  "id": "pcs-ksstag",
+  "type": "regex_in_file",
+  "doc": "KSSTAG fields",
+  "file": "base/ksstag.f",
+  "regex": "LCALC = \\.TRUE\\."
+ },
+ {
+  "id": "pcs-sstage-ust",
+  "type": "regex_in_file",
+  "doc": "SSTAGE marks the variables undefined",
+  "file": "base/sstage.f",
+  "regex": "IF \\(ICYCLE\\.EQ\\.1\\) THEN\\s+IF \\(\\.NOT\\. LCALC\\) THEN\\s+CALL EVUST4\\(16\\)\\s+CALL EVUST4\\(17\\)\\s+CALL EVUST4\\(18\\)\\s+CALL EVUST4\\(19\\)\\s+CALL EVUST4\\(24\\)\\s+CALL EVUST4\\(25\\)\\s+ENDIF\\s+ENDIF\\s+IF \\(\\.NOT\\.LCALC\\) RETURN"
+ },
+ {
+  "id": "pcs-sstage-codes",
+  "type": "regex_in_file",
+  "doc": "SSTAGE codes",
+  "file": "base/sstage.f",
+  "regex": "SSCODES\\(7\\)/'0=BG','1=SI','2=SE','3=UR','4=YM',\\s+>\\s+'5=OS','6=OM'/"
+ },
+ {
+  "id": "pcs-sstage-set",
+  "type": "regex_in_file",
+  "doc": "SSTAGE sets the variables",
+  "file": "base/sstage.f",
+  "regex": "CALL EVSET4\\(16,FLOAT\\(ISTRCL\\)\\)\\s+CALL EVSET4\\(18,DBHDOM\\)\\s+CALL EVSET4\\(24,FLOAT\\(ICOVR\\)\\)"
+ },
+ {
+  "id": "pcs-sstage-grincr1",
+  "type": "regex_in_file",
+  "doc": "SSTAGE before the thinning",
+  "file": "base/grincr.f",
+  "regex": "IBA = 1\\s+CALL SSTAGE \\(IBA,ICYC,\\.FALSE\\.\\)"
+ },
+ {
+  "id": "pcs-sstage-grincr2",
+  "type": "regex_in_file",
+  "doc": "SSTAGE after the thinning",
+  "file": "base/grincr.f",
+  "regex": "IBA = 2\\s+CALL SSTAGE \\(IBA,ICYC,\\.FALSE\\.\\)"
+ },
+ {
+  "id": "pcs-sstage-fvs",
+  "type": "regex_in_file",
+  "doc": "SSTAGE at the end",
+  "file": "base/fvs.f",
+  "regex": "IBA = 1\\s+CALL SSTAGE\\(IBA,ICYC,\\.FALSE\\.\\)"
+ },
+ {
+  "id": "pcs-debug",
+  "type": "regex_in_file",
+  "doc": "DEBUG keyword",
+  "file": "vbase/initre.f",
+  "regex": "3000 CONTINUE\\s+IF\\(LNOTBK\\(3\\)\\) JOSTND=IFIX\\(ARRAY\\(3\\)\\)\\s+IDBCYC=IFIX\\(ARRAY\\(1\\)\\)\\s+IF \\(\\(IDBCYC\\.LT\\.0\\)\\.OR\\.\\(IDBCYC\\.GT\\.MAXCYC\\)\\) IDBCYC=0"
+ },
+ {
+  "id": "pcs-debug-dbprse",
+  "type": "regex_in_file",
+  "doc": "DEBUG field 2",
+  "file": "vbase/initre.f",
+  "regex": "IF \\(LNOTBK\\(2\\)\\) THEN\\s+CALL DBPRSE \\(IREAD,RECORD,JOSTND,IDBCYC,IRC\\)\\s+IF \\(IRC\\.EQ\\.1\\) GOTO 80\\s+ELSE\\s+CALL DBALL \\(IDBCYC\\)\\s+ENDIF"
+ },
+ {
+  "id": "pcs-debug-dbchk",
+  "type": "regex_in_file",
+  "doc": "DEBUG calls DBCHK for INITRE",
+  "file": "vbase/initre.f",
+  "regex": "CALL DBCHK \\(DEBUG,'INITRE',6,0\\)\\s+GO TO 10"
+ },
+ {
+  "id": "pcs-dbprse-amper",
+  "type": "regex_in_file",
+  "doc": "DBPRSE ampersand",
+  "file": "base/dbprse.f",
+  "regex": "IF \\(RECORD\\(IS:IS\\)\\.EQ\\.AMPER\\) GOTO 3030"
+ },
+ {
+  "id": "pcs-compress",
+  "type": "regex_in_file",
+  "doc": "COMPRESS keyword",
+  "file": "vbase/initre.f",
+  "regex": "IF \\(\\.NOT\\.LNOTBK\\(2\\)\\) ARRAY\\(2\\)= MAXTRE/2\\s+IF \\(\\.NOT\\.LNOTBK\\(3\\)\\) ARRAY\\(3\\)=  50\\.\\s+IDT=1\\s+IF \\(LNOTBK\\(1\\)\\) IDT=IFIX\\(ARRAY\\(1\\)\\)\\s+CALL OPNEW \\(KODE,IDT,250,2,ARRAY\\(2\\)\\)"
+ },
+ {
+  "id": "pcs-comcup-del",
+  "type": "regex_in_file",
+  "doc": "COMCUP deletes tiny records",
+  "file": "base/comcup.f",
+  "regex": "IF \\(PROB\\(I\\)\\.LE\\. 1E-5\\) THEN\\s+IND2\\(I\\)=-I\\s+NDEL=NDEL\\+1"
+ },
+ {
+  "id": "pcs-comcup-act",
+  "type": "regex_in_file",
+  "doc": "COMCUP activity 250",
+  "file": "base/comcup.f",
+  "regex": "DATA MYACT/250/"
+ },
+ {
+  "id": "pcs-comcup-last",
+  "type": "regex_in_file",
+  "doc": "COMCUP keeps the last activity",
+  "file": "base/comcup.f",
+  "regex": "CALL OPGET \\(NTODO,3,IDT,IACT,NPRMS,PRMS\\)\\s+IF \\(NTODO\\.GT\\.1\\) THEN\\s+DO 40 I=1,\\(NTODO-1\\)\\s+CALL OPDEL1\\(I\\)"
+ },
+ {
+  "id": "pcs-comcup-target",
+  "type": "regex_in_file",
+  "doc": "COMCUP compresses only below ITRN",
+  "file": "base/comcup.f",
+  "regex": "ITARG=IFIX\\(PRMS\\(1\\)\\)\\s+PN1 = PRMS\\(2\\)/100\\.[\\s\\S]{0,200}?LCMPRS = ITARG\\.LT\\.ITRN"
+ },
+ {
+  "id": "pcs-comcup-done",
+  "type": "regex_in_file",
+  "doc": "COMCUP posts and stops tripling",
+  "file": "base/comcup.f",
+  "regex": "CALL COMPRS \\(ITARG,PN1\\)[\\s\\S]{0,200}?CALL OPDONE \\(NTODO,IY\\(ICYC\\)\\)[\\s\\S]{0,100}?NOTRIP=\\.TRUE\\."
+ },
+ {
+  "id": "pcs-comcup-del1",
+  "type": "regex_in_file",
+  "doc": "COMCUP deletes the activity",
+  "file": "base/comcup.f",
+  "regex": "CALL OPDEL1 \\(NTODO\\)"
+ },
+ {
+  "id": "pcs-resetage",
+  "type": "regex_in_file",
+  "doc": "RESETAGE keyword",
+  "file": "vbase/initre.f",
+  "regex": "IF \\(LNOTBK\\(1\\)\\) IDT=IFIX\\(ARRAY\\(1\\)\\)\\s+CALL OPNEW \\(KODE,IDT,443,1,ARRAY\\(2\\)\\)"
+ },
+ {
+  "id": "pcs-resage",
+  "type": "regex_in_file",
+  "doc": "RESAGE",
+  "file": "base/resage.f",
+  "regex": "DATA MYACT2/443/[\\s\\S]{0,300}?CALL OPFIND \\(1,MYACT2,NTODO\\)[\\s\\S]{0,100}?KDT=IY\\(ICYC\\+1\\)-1[\\s\\S]{0,100}?CALL OPGET \\(NTODO,1,IDT,IACTK,NP,PRMS\\)[\\s\\S]{0,100}?CALL OPDONE \\(NTODO,KDT\\)[\\s\\S]{0,100}?IAGE=IFIX\\(PRMS\\(1\\)\\)-IDT\\+IY\\(1\\)"
+ },
+ {
+  "id": "pcs-resage-call",
+  "type": "regex_in_file",
+  "doc": "FVS calls RESAGE",
+  "file": "base/fvs.f",
+  "regex": "CALL DISPLY\\s+CALL fvsGetRtnCode\\(IRTNCD\\)\\s+IF \\(IRTNCD\\.NE\\.0\\) RETURN\\s+C\\s+C\\s+CALL RESAGE TO RESET STAND AGE\\.\\s+C\\s+CALL RESAGE"
+ },
+ {
+  "id": "pcs-dgdriv-age-oc",
+  "type": "regex_in_file",
+  "doc": "DGDRIV stand age (oc)",
+  "file": "oc/dgdriv.f",
+  "regex": "STAGE = IAGE\\+IY\\(ICYC\\)-IY\\(1\\)"
+ },
+ {
+  "id": "pcs-dgdriv-age-op",
+  "type": "regex_in_file",
+  "doc": "DGDRIV stand age (op)",
+  "file": "op/dgdriv.f",
+  "regex": "STAGE = IAGE\\+IY\\(ICYC\\)-IY\\(1\\)"
+ },
+ {
+  "id": "pcs-noautoes",
+  "type": "regex_in_file",
+  "doc": "NOAUTOES calls ESNOAU",
+  "file": "vbase/initre.f",
+  "regex": "CALL ESNOAU \\(KEYWRD,LKECHO\\)"
+ },
+ {
+  "id": "pcs-esnoau-estb",
+  "type": "regex_in_file",
+  "doc": "ESNOAU (estb)",
+  "file": "estb/esin.f",
+  "regex": "ENTRY ESNOAU \\(PASKEY,LKECHO\\)[\\s\\S]{0,160}?LAUTAL=\\.FALSE\\.\\s+LINGRW=\\.FALSE\\.\\s+LSPRUT=\\.FALSE\\.\\s+STOADJ=0\\.0"
+ },
+ {
+  "id": "pcs-esnoau-strp",
+  "type": "regex_in_file",
+  "doc": "ESNOAU (strp)",
+  "file": "strp/esin.f",
+  "regex": "ENTRY ESNOAU \\(PASKEY,LKECHO\\)[\\s\\S]{0,160}?LAUTAL=\\.FALSE\\.\\s+LINGRW=\\.FALSE\\.\\s+LSPRUT=\\.FALSE\\.\\s+STOADJ=0\\.0"
+ },
+ {
+  "id": "pcs-notriple",
+  "type": "regex_in_file",
+  "doc": "NOTRIPLE",
+  "file": "vbase/initre.f",
+  "regex": "5500 CONTINUE\\s+NOTRIP = \\.TRUE\\."
+ },
+ {
+  "id": "pcs-numtrip",
+  "type": "regex_in_file",
+  "doc": "NUMTRIP",
+  "file": "vbase/initre.f",
+  "regex": "6600 CONTINUE\\s+IF \\(LNOTBK\\(1\\)\\) ICL4 = IFIX \\( ARRAY\\(1\\) \\)"
+ },
+ {
+  "id": "pcs-grincr-triple",
+  "type": "regex_in_file",
+  "doc": "TRIPLE needs ITRN above 0",
+  "file": "base/grincr.f",
+  "regex": "IF \\(LTRIP\\.AND\\.ITRN\\.GT\\.0\\) THEN"
+ },
+ {
+  "id": "pcs-grincr-ltrip",
+  "type": "regex_in_file",
+  "doc": "LTRIP",
+  "file": "base/grincr.f",
+  "regex": "LTRIP=\\(ICYC\\.LE\\.ICL4\\.AND\\.ITRN\\.LE\\.\\(MAXTRE/3\\)\\.AND\\.\\.NOT\\.NOTRIP\\)"
+ },
+ {
+  "id": "pcs-ksstag-fields",
+  "type": "regex_in_file",
+  "doc": "KSSTAG fields 2 to 7",
+  "file": "base/ksstag.f",
+  "regex": "IF \\(LNOTBK\\(2\\)\\) GAPPCT=ARRAY\\(2\\)[\\s\\S]{0,220}?IF \\(LNOTBK\\(3\\)\\) SSDBH=ARRAY\\(3\\)[\\s\\S]{0,220}?IF \\(LNOTBK\\(4\\)\\) SAWDBH=ARRAY\\(4\\)[\\s\\S]{0,220}?IF \\(LNOTBK\\(5\\)\\) CCMIN=ARRAY\\(5\\)[\\s\\S]{0,220}?IF \\(LNOTBK\\(6\\)\\) TPAMIN=ARRAY\\(6\\)[\\s\\S]{0,220}?IF \\(LNOTBK\\(7\\)\\) PCTSMX=ARRAY\\(7\\)"
+ },
+ {
+  "id": "appd-if-iwait-default",
+  "type": "regex_in_file",
+  "doc": "Appendix D: IF field 1 blank gives a waiting time of 1 year",
+  "file": "base/evif.f",
+  "regex": "IWAIT=1\\s+IF\\s*\\(LNOTBK\\(1\\)\\)\\s*IWAIT=IFIX\\(ARRAY\\(1\\)\\)"
+ },
+ {
+  "id": "appd-mxexpr",
+  "type": "regex_in_file",
+  "doc": "Appendix D: expressions of up to 2000 characters (MXEXPR)",
+  "file": "common/OPCOM.F77",
+  "regex": "MXEXPR=2000"
+ },
+ {
+  "id": "appd-oth-xsalvage",
+  "type": "regex_in_file",
+  "doc": "Appendix D Other: table position 30 is xSALVAGE (lower-case x)",
+  "file": "base/keywds.f",
+  "regex": "'THINPRSC','THINDBH','xSALVAGE'"
+ },
+ {
+  "id": "appd-oth-ptgroup",
+  "type": "regex_in_file",
+  "doc": "Appendix D Other: PTGROUP is at table position 142 and ORGANON at 143",
+  "file": "base/keywds.f",
+  "regex": "'THINQFA','PTGROUP ','ORGANON'"
+ },
+ {
+  "id": "appd-oth-fndkey-exact",
+  "type": "regex_in_file",
+  "doc": "Appendix D Other: FNDKEY compares the 8 characters exactly",
+  "file": "base/fndkey.f",
+  "regex": "IF \\(KEYWRD \\.EQ\\. TABLE\\(J\\)\\) GO TO 110"
+ },
+ {
+  "id": "appd-oth-keyrdr-case",
+  "type": "regex_in_file",
+  "doc": "Appendix D Other: KEYRDR copies the record into KEYWRD without changing case",
+  "file": "base/keyrdr.f",
+  "regex": "KEYWRD=RECORD\\(1:8\\)"
+ },
+ {
+  "id": "appd-oth-keyrdr-stop",
+  "type": "regex_in_file",
+  "doc": "Appendix D Other: KEYRDR handles STOP before the table search",
+  "file": "base/keyrdr.f",
+  "regex": "IF \\(TMP\\.EQ\\.'STOP'\\) THEN[\\s\\S]{0,120}?KODE=3"
+ },
+ {
+  "id": "appd-oth-cfvolequ",
+  "type": "regex_in_file",
+  "doc": "Appendix D Other: CFVOLEQU is no longer active (warning 46)",
+  "file": "vbase/initre.f",
+  "regex": "THIS KEYWORD IS NO LONGER ACTIVE'\\)\\s+CALL ERRGRO\\(\\.TRUE\\., 46\\)"
+ },
+ {
+  "id": "appd-oth-bfvolequ",
+  "type": "regex_in_file",
+  "doc": "Appendix D Other: BFVOLEQU is no longer active (warning 45)",
+  "file": "vbase/initre.f",
+  "regex": "THIS KEYWORD IS NO LONGER ACTIVE'\\)\\s+CALL ERRGRO\\(\\.TRUE\\., 45\\)"
+ },
+ {
+  "id": "appd-oth-ptgroup-name",
+  "type": "regex_in_file",
+  "doc": "Appendix D Other: default point group name is PTGROUP followed by two digits",
+  "file": "vbase/initre.f",
+  "regex": "WRITE\\(PTGNAME\\(NPTGRP\\),'\\(\\\"PTGROUP\\\",I2\\.2,2X\\)'\\) NPTGRP"
+ },
+ {
+  "id": "appd-oth-err11",
+  "type": "regex_in_file",
+  "doc": "Appendix D Other: error 11 text",
+  "file": "base/errgro.f",
+  "regex": "FVS11 ERROR:  REQUESTED EXTENSION IS NOT PART"
+ },
+ {
+  "id": "appd-oth-stub-dfb",
+  "type": "regex_in_file",
+  "doc": "Appendix D Other: DFBIN stub issues error 11",
+  "file": "base/exdfb.f",
+  "regex": "ENTRY DFBIN \\(KEYWRD,ARRAY,LNOTBK,LKECHO\\)\\s+CALL ERRGRO \\(\\.TRUE\\.,11\\)"
+ },
+ {
+  "id": "appd-oth-stub-dftm",
+  "type": "regex_in_file",
+  "doc": "Appendix D Other: DFTMIN stub issues error 11",
+  "file": "base/exdftm.f",
+  "regex": "ENTRY DFTMIN\\(LKECHO\\)\\s+CALL ERRGRO \\(\\.TRUE\\.,11\\)"
+ },
+ {
+  "id": "appd-oth-stub-mpb",
+  "type": "regex_in_file",
+  "doc": "Appendix D Other: MPBIN stub issues error 11",
+  "file": "base/exmpb.f",
+  "regex": "ENTRY MPBIN \\(KEYWRD,ARRAY,LNOTBK,LKECHO\\)\\s+CALL ERRGRO \\(\\.TRUE\\.,11\\)"
+ },
+ {
+  "id": "appd-oth-stub-brust",
+  "type": "regex_in_file",
+  "doc": "Appendix D Other: BRIN stub issues error 11",
+  "file": "base/exbrus.f",
+  "regex": "ENTRY BRIN \\(KEYWRD,ARRAY,LNOTBK,LKECHO\\)\\s+CALL ERRGRO \\(\\.TRUE\\.,11\\)"
+ },
+ {
+  "id": "appd-oth-stub-bmin",
+  "type": "regex_in_file",
+  "doc": "Appendix D Other: BMIN stub issues error 11",
+  "file": "base/exbm.f",
+  "regex": "ENTRY BMIN\\(LKECHO\\)[\\s\\S]{0,160}?CALL ERRGRO \\(\\.TRUE\\.,11\\)"
+ },
+ {
+  "id": "appd-oth-stub-bwein",
+  "type": "regex_in_file",
+  "doc": "Appendix D Other: BWEIN stub returns without a message",
+  "file": "base/exbudl.f",
+  "regex": "ENTRY BWEIN\\(LKECHO\\)[\\s\\S]{0,120}?IF\\(\\.TRUE\\.\\)RETURN"
+ },
+ {
+  "id": "appd-oth-n-exdfb",
+  "type": "count_files",
+  "doc": "Appendix D Other: the DFB stub is in the source lists of all 25 variants",
+  "dir": "bin",
+  "glob": "FVS*_sourceList.txt",
+  "regex": "\\.\\./base/exdfb\\.f",
+  "expected": 25
+ },
+ {
+  "id": "appd-oth-n-strp",
+  "type": "count_files",
+  "doc": "Appendix D Other: strp/esin.f is in the source lists of 18 variants (BC and ON use metric/strp/esin.f)",
+  "dir": "bin",
+  "glob": "FVS*_sourceList.txt",
+  "regex": "\\.\\./strp/esin\\.f",
+  "expected": 18
+ },
+ {
+  "id": "appd-oth-n-fmin",
+  "type": "count_files",
+  "doc": "Appendix D Other: fire/base/fmin.f is in the source lists of 23 variants (BC and ON use metric/fire/base/fmin.f)",
+  "dir": "bin",
+  "glob": "FVS*_sourceList.txt",
+  "regex": "\\.\\./fire/base/fmin\\.f",
+  "expected": 23
+ },
+ {
+  "id": "appd-oth-n-clin",
+  "type": "count_files",
+  "doc": "Appendix D Other: clim/base/clin.f is in the source lists of 18 variants",
+  "dir": "bin",
+  "glob": "FVS*_sourceList.txt",
+  "regex": "\\.\\./clim/base/clin\\.f",
+  "expected": 18
+ },
+ {
+  "id": "appd-oth-n-covr",
+  "type": "count_files",
+  "doc": "Appendix D Other: covr/cvin.f is in the source lists of 19 variants",
+  "dir": "bin",
+  "glob": "FVS*_sourceList.txt",
+  "regex": "\\.\\./covr/cvin\\.f",
+  "expected": 19
+ },
+ {
+  "id": "appd-oth-n-rdin",
+  "type": "count_files",
+  "doc": "Appendix D Other: rd/rdin.f is in the source lists of 16 variants",
+  "dir": "bin",
+  "glob": "FVS*_sourceList.txt",
+  "regex": "\\.\\./rd/rdin\\.f",
+  "expected": 16
+ },
+ {
+  "id": "appd-oth-n-dfbin",
+  "type": "count_files",
+  "doc": "Appendix D Other: dfb/dfbin.f is in no source list",
+  "dir": "bin",
+  "glob": "FVS*_sourceList.txt",
+  "regex": "dfb/dfbin\\.f",
+  "expected": 0
+ },
+ {
+  "id": "appd-oth-n-metric-fmin",
+  "type": "count_files",
+  "doc": "Appendix D Other: metric/fire/base/fmin.f is in the source lists of 2 variants (BC and ON)",
+  "dir": "bin",
+  "glob": "FVS*_sourceList.txt",
+  "regex": "\\.\\./metric/fire/base/fmin\\.f",
+  "expected": 2
+ },
+ {
+  "id": "appd-oth-usecfim",
+  "type": "regex_in_file",
+  "doc": "Appendix D Other: the metric FFE table has USECFIM and CFIMCALC",
+  "file": "metric/fire/base/fmin.f",
+  "regex": "'USECFIM\\s*',\\s*>\\s*'CFIMCALC'"
  }
 ]
