@@ -12890,5 +12890,117 @@
   "doc": "Appendix D Other: the metric FFE table has USECFIM and CFIMCALC",
   "file": "metric/fire/base/fmin.f",
   "regex": "'USECFIM\\s*',\\s*>\\s*'CFIMCALC'"
+ },
+ {
+  "id": "pcs-notrip-comcup",
+  "type": "regex_in_file",
+  "doc": "Record tripling: COMCUP sets NOTRIP only when it compresses the tree list",
+  "file": "base/comcup.f",
+  "regex": "IF \\(LCMPRS\\) THEN[\\s\\S]{0,700}?CALL COMPRS \\(ITARG,PN1\\)[\\s\\S]{0,200}?NOTRIP=\\.TRUE\\.[\\s\\S]{0,40}?ELSE"
+ },
+ {
+  "id": "sti-comment-keyrdr",
+  "type": "regex_in_file",
+  "doc": "COMMENT is processed in KEYRDR until a record that begins with END",
+  "file": "base/keyrdr.f",
+  "regex": "IF \\(TMP\\.EQ\\.'COMMENT'\\) THEN[\\s\\S]{0,500}?IF \\(TMP\\(1:4\\)\\.EQ\\.'END '\\)"
+ },
+ {
+  "id": "sti-invyear",
+  "type": "regex_in_file",
+  "doc": "INVYEAR stores field 1 in IY(1)",
+  "file": "vbase/initre.f",
+  "regex": "IF \\( LNOTBK\\(1\\) \\) IY\\(1\\) = IFIX\\(ARRAY\\(1\\)\\)"
+ },
+ {
+  "id": "sti-invyear-db",
+  "type": "regex_in_file",
+  "doc": "The input database inventory year is stored in IY(1)",
+  "file": "vdbsqlite/dbsstandin.f",
+  "regex": "IF\\(IY_LI\\.NE\\.NullInt\\) THEN\\s+IY\\(1\\) = ISTANDDATA\\(1\\)"
+ },
+ {
+  "id": "sti-tfixarea",
+  "type": "regex_in_file",
+  "doc": "TFIXAREA stores field 1 in TFPA",
+  "file": "vbase/initre.f",
+  "regex": "IF \\( LNOTBK\\(1\\) \\) TFPA = ARRAY\\(1\\)"
+ },
+ {
+  "id": "sti-tfpa-notre",
+  "type": "regex_in_file",
+  "doc": "NOTRE uses 1/TFPA as FP when TFPA is above 0",
+  "file": "base/notre.f",
+  "regex": "FP = FPA/PI[\\s\\S]{0,60}?IF\\(TFPA\\.GT\\.0\\.0\\) FP=1\\.0/TFPA"
+ },
+ {
+  "id": "sti-treefmt",
+  "type": "regex_in_file",
+  "doc": "TREEFMT reads two 80-character records into TREFMT",
+  "file": "vbase/initre.f",
+  "regex": "LTRERD = \\.TRUE\\.[\\s\\S]{0,120}?READ \\(IREAD,1550,END=80\\) TREFMT\\(1:80\\),TREFMT\\(81:160\\)"
+ },
+ {
+  "id": "sti-treefmt-intree",
+  "type": "regex_in_file",
+  "doc": "INTREE reads each tree record with TREFMT",
+  "file": "base/intree.f",
+  "regex": "READ \\(RECORD,TREFMT\\) ITREI,IDTREE\\(I\\),PROB\\(I\\),ITH,CSPI,\\s+&\\s+DBH\\(I\\),DG\\(I\\),HT\\(I\\),THT,HTG\\(I\\),ICR\\(I\\),\\(IDAMCD\\(J\\),J=1,6\\),\\s+&\\s+IMC1,KUTKOD\\(I\\),IPVARS\\(1\\),IPVARS\\(2\\),IPVARS\\(3\\),IPVARS\\(4\\),\\s+&\\s+IPVARS\\(5\\),ABIRTH\\(I\\)"
+ },
+ {
+  "id": "sti-treefmt-default-ak",
+  "type": "regex_in_file",
+  "doc": "Default tree record format of AK",
+  "file": "ak/blkdat.f",
+  "regex": "'\\(I4,T1,I7,F6\\.0,I1,A3,F4\\.1,F3\\.1,2F3\\.0,F4\\.1,I1,3\\(I2,I2\\),2I1,I2,2I3,\\s+&2I1,F3\\.0\\)'"
+ },
+ {
+  "id": "sti-spcodes",
+  "type": "regex_in_file",
+  "doc": "SPCODES reads the new codes with the format 20A4",
+  "file": "vbase/initre.f",
+  "regex": "READ \\(IREAD,5250,END=80\\) JSP[\\s\\S]{0,40}?FORMAT\\s+\\(20A4\\)"
+ },
+ {
+  "id": "sti-spcodes-intree",
+  "type": "regex_in_file",
+  "doc": "INTREE compares the species code with JSP, FIAJSP and PLNJSP",
+  "file": "base/intree.f",
+  "regex": "IF\\(CSPI\\.EQ\\.JSP\\(ISPI\\)\\)THEN[\\s\\S]{0,300}?FIAJSP[\\s\\S]{0,300}?PLNJSP"
+ },
+ {
+  "id": "sti-locate",
+  "type": "regex_in_file",
+  "doc": "LOCATE stores TLAT, TLONG, ISTATE and ICNTY",
+  "file": "vbase/initre.f",
+  "regex": "IF\\(LNOTBK\\(1\\)\\) TLAT=ARRAY\\(1\\)\\s+IF\\(LNOTBK\\(2\\)\\) TLONG=ARRAY\\(2\\)\\s+IF\\(LNOTBK\\(3\\)\\) ISTATE=IFIX\\(ARRAY\\(3\\)\\)\\s+IF\\(LNOTBK\\(4\\)\\) ICNTY=IFIX\\(ARRAY\\(4\\)\\)"
+ },
+ {
+  "id": "sti-modtype-cr",
+  "type": "regex_in_file",
+  "doc": "MODTYPE field 1 is stored in IMODTY for CR only",
+  "file": "vbase/initre.f",
+  "regex": "CASE \\('CR'\\)\\s+IF\\(LNOTBK\\(1\\)\\) IMODTY=IFIX\\(ARRAY\\(1\\)\\)"
+ },
+ {
+  "id": "sti-modtype-fortyp",
+  "type": "regex_in_file",
+  "doc": "MODTYPE field 3 above 999 fixes the forest type",
+  "file": "vbase/initre.f",
+  "regex": "IF\\(LNOTBK\\(3\\)\\) IFORTP=IFIX\\(ARRAY\\(3\\)\\)\\s+IF\\(IFORTP \\.GT\\. 999\\) THEN"
+ },
+ {
+  "id": "sti-fortyp-flagv",
+  "type": "regex_in_file",
+  "doc": "FORTYP does not recalculate after cycle 1 when LFLAGV is true",
+  "file": "vbase/fortyp.f",
+  "regex": "IF\\(\\(ICYC\\.GT\\.1\\)\\.AND\\.LFLAGV\\)GO TO 9999"
+ },
+ {
+  "id": "sti-setcubic-cr",
+  "type": "regex_in_file",
+  "doc": "CR sets IMODTY to the default of the forest when it is 0 or above 5",
+  "file": "vbase/setcubicdflts.f",
+  "regex": "IF \\(IMODTY \\.LE\\. 0 \\.OR\\. IMODTY \\.GT\\. 5\\) IMODTY=CRDEFMT\\(IFOR\\)"
  }
 ]
