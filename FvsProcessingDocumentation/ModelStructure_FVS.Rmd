@@ -4044,7 +4044,7 @@ kable(organon_maxpar,
 **Individual tree mortality, MPAR.** The array of PM_SWO holds the coefficients B_0 to B_7 and the power POW of equation {3.6.2.3.67}. The arrays of PM_NWO and PM_SMC hold the coefficients B_0 to B_5 and the power POW of equation {3.6.2.3.68}; they differ in the group Douglas-fir only. The power is 1.0 for all groups.
 
 ```{r organon-mpar-swo, echo=FALSE}
-organon_mpar-swo <- tibble::tribble(
+organon_mpar_swo <- tibble::tribble(
   ~Array, ~Group, ~Group_Name, ~B_0, ~B_1, ~B_2, ~B_3, ~B_4, ~B_5, ~B_6, ~B_7, ~POW,
   "PM_SWO", 1, "Douglas-fir", "-4.648483270", "-0.266558690", "0.003699110", "-2.118026640", "0.025499430", "0.003361340", "0.013553950", "-2.723470950", "1.0",
   "PM_SWO", 2, "white/grand fir", "-2.215777201", "-0.162895666", "0.003317290", "-3.561438261", "0.014644689", "0.0", "0.0", "0.0", "1.0",
@@ -4066,7 +4066,7 @@ organon_mpar-swo <- tibble::tribble(
   "PM_SWO", 18, "willow", "-1.386294361", "0.0", "0.0", "0.0", "0.0", "0.0", "0.0", "0.0", "1.0"
 )
 
-kable(organon_mpar-swo,
+kable(organon_mpar_swo,
       col.names = c("Array", "Group", "Group Name", "B 0", "B 1", "B 2", "B 3", "B 4", "B 5", "B 6", "B 7", "POW"),
       caption = "Coefficients of the individual tree mortality equation of SWO, array MPAR(g, k) with B_(k-1) = MPAR(g, k) for k = 1 to 8 and POW = MPAR(g, 9), subroutine PM_SWO (mortality.f:468-521)",
       align = c("l", "r", "l", "r", "r", "r", "r", "r", "r", "r", "r", "r"),
@@ -4077,7 +4077,7 @@ kable(organon_mpar-swo,
 ```
 
 ```{r organon-mpar-nwo, echo=FALSE}
-organon_mpar-nwo <- tibble::tribble(
+organon_mpar_nwo <- tibble::tribble(
   ~Array, ~Group, ~Group_Name, ~B_0, ~B_1, ~B_2, ~B_3, ~B_4, ~B_5, ~POW,
   "PM_NWO", 1, "Douglas-fir", "-4.13142", "-1.13736", "0.0", "-0.823305", "0.0307749", "0.00991005", "1.0",
   "PM_NWO", 2, "grand fir", "-7.60159", "-0.200523", "0.0", "0.0", "0.0441333", "0.00063849", "1.0",
@@ -4103,7 +4103,7 @@ organon_mpar-nwo <- tibble::tribble(
   "PM_SMC", 11, "willow", "-1.386294361", "0.0", "0.0", "0.0", "0.0", "0.0", "1.0"
 )
 
-kable(organon_mpar-nwo,
+kable(organon_mpar_nwo,
       col.names = c("Array", "Group", "Group Name", "B 0", "B 1", "B 2", "B 3", "B 4", "B 5", "POW"),
       caption = "Coefficients of the individual tree mortality equations of NWO and SMC, array MPAR(g, k) with B_(k-1) = MPAR(g, k) for k = 1 to 6 and POW = MPAR(g, 7), by subroutine: PM_NWO (mortality.f:561-588); PM_SMC (mortality.f:633-660)",
       align = c("l", "r", "l", "r", "r", "r", "r", "r", "r", "r"),
