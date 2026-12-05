@@ -865,7 +865,7 @@ These come from comparing the keyword tables of the source (`base/keywds.f` and 
 - Only the metric copy of the fire code has the keywords USECFIM and CFIMCALC (`metric/fire/base/fmin.f:55-56`, 56 names against 54 in `fire/base/fmin.f`). The metric copy of the database code has 39 names against 43; it lacks VBCSUMDB, VBCTRLDB, VBCCUTDB and VBCATRDB.
 - PCTVRCST reads field 4 as the largest diameter (`realFields(4)`, `econ/ecin.f:469`) and passes the same field as text to `ratesAndDurations` (`charFields(4)`, `econ/ecin.f:471`). HRVVRCST, which has the same diameter fields, reads the rates from field 5 (`econ/ecin.f:201-203`), so the use of field 4 in PCTVRCST may be an error. Probability that it is an error: about 60 percent.
 - The guide gives the same description of field 2 of PLANT ("Species code for trees to be naturally regenerated") as for NATURAL; PLANT plants trees.
-- The descriptions of the Economics Extension keywords in Table D-18 are read from the statements of `econ/ecin.f`, which has no comment under the headers; the other extension rows quote comments or echo text.
+- The descriptions of the Economics Extension keywords in Table D-13 are read from the statements of `econ/ecin.f`, which has no comment under the headers; the other extension rows quote comments or echo text.
 
 ## Stand and Tree Information keywords: open points
 
