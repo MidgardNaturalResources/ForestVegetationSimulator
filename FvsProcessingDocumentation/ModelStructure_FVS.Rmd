@@ -16372,7 +16372,7 @@ d_program_control <- tibble::tribble(
   "REWIND", "REWIND an open file", "All", "In a multiple stand simulation, allows values from a file opened with the OPEN keyword record for the previous stand to be re-entered without closing the file and then re-opening it in the current stand.", ""
 )
 
-appx_d_show(d_program_control, "Table D-1: Program Control keywords (source: keyword reference guide, p. 6 and the entry of each keyword)")
+appx_d_show(d_program_control, "Table D-1: Program Control keywords")
 ```
 
 ## Stand and Tree Information {-}
@@ -16400,7 +16400,7 @@ d_stand_tree <- tibble::tribble(
   "STANDCN", "STAND Control Number", "All", "STANDCN allows you to a use a variable called STAND_CN, which is stored as a 40-character string. A stand-level CN is used in FSVeg as a primary key in the database.", ""
 )
 
-appx_d_show(d_stand_tree, "Table D-2: Stand and Tree Information keywords (source: keyword reference guide, p. 6 and the entry of each keyword)")
+appx_d_show(d_stand_tree, "Table D-2: Stand and Tree Information keywords")
 ```
 
 ## Growth and Mortality Modifiers {-}
@@ -16444,7 +16444,7 @@ d_growth_mortality <- tibble::tribble(
   "FIXDG", "FIXed Diameter Growth", "All", "Multiplier used to modify the diameter growth rate of the specified species within the specified diameter range. This modifier is applied after growth prediction calculations, therefore adjusting the diameter growth will not affect height growth for that cycle.", ""
 )
 
-appx_d_show(d_growth_mortality, "Table D-3: Growth and Mortality Modifiers keywords (source: keyword reference guide, p. 6 and the entry of each keyword)")
+appx_d_show(d_growth_mortality, "Table D-3: Growth and Mortality Modifiers keywords")
 ```
 
 ## Thinning Keywords {-}
@@ -16482,7 +16482,7 @@ d_thinning <- tibble::tribble(
   "SPGROUP", "SPecies Group", "All", "Defines a group of species that can be referenced by a single name, or FVS sequence number, and will be treated as a group in management actions or event monitor functions. Users may define up to 30 species groups with each group containing up to 50 species codes.", ""
 )
 
-appx_d_show(d_thinning, "Table D-4: Thinning keywords (source: keyword reference guide, p. 6 and the entry of each keyword)")
+appx_d_show(d_thinning, "Table D-4: Thinning keywords")
 ```
 
 ## Volume Controls {-}
@@ -16505,7 +16505,7 @@ d_volume <- tibble::tribble(
   "BFVOLUME", "Board Foot VOLUME", "All", "In the western half of the US, this keyword sets the merchantability limits for board foot volume calculation. In the eastern half of the US, this keyword sets the merchantability limits for sawlog volume calculation for both cubic foot and board foot volumes.", ""
 )
 
-appx_d_show(d_volume, "Table D-5: Volume Controls keywords (source: keyword reference guide, p. 6 and the entry of each keyword)")
+appx_d_show(d_volume, "Table D-5: Volume Controls keywords")
 ```
 
 ## Input/Output Control Keywords {-}
@@ -16595,7 +16595,7 @@ d_input_output <- tibble::tribble(
   "VBCATRDB", "", "All except BC, ON", "Echo of the source: FIAVBC_ATRLIST SENT TO DATABASE (REQUIRES FIAVBC KEYWORD)", ""
 )
 
-appx_d_show(d_input_output, "Table D-6: Input/Output Control keywords and Database Extension keywords (source: keyword reference guide, p. 6 and the entry of each keyword; dbsqlite/dbsin.f)")
+appx_d_show(d_input_output, "Table D-6: Input/Output Control keywords and Database Extension keywords")
 ```
 
 ## Event monitor keywords {-}
@@ -16604,37 +16604,26 @@ The Event Monitor schedules activities when a condition is true. A condition is 
 
 ```{r appx-d-event-monitor, echo=FALSE}
 d_event_monitor <- tibble::tribble(
-  ~Keyword, ~Name, ~Description, ~Fields, ~Rules, ~Usage,
-  "IF", "begin IF-then block", "Begins an Event Monitor IF-THEN block (scheduling by condition). The condition that follows is a logical expression, evaluated at the two Event Monitor calls of each cycle, before and after the thinning. The block ends with ENDIF.", "Field 1: minimum waiting time in years after the condition was found true before it is evaluated again (Crookston 1990: default 0 years; in the source a blank field 1 gives 1 year, `base/evif.f:57-58`). Supplemental record(s): the logical expression, in free form, with an ampersand (&) at the end of a record to continue it on the next record, and up to 2000 characters (200 characters in Crookston 1990; the source has MXEXPR equal to 2000, `common/OPCOM.F77:11`, and EVCOMP drops the characters above it and writes the number of characters ignored, `base/evcomp.f:48-64`).", "The block is IF, expression, THEN, activities, ENDIF. The condition is checked every cycle unless the cycle is within the waiting time. If a variable of the expression is undefined when the expression is evaluated, the expression is false.", "",
-  "THEN", "schedule if-THEN activities", "Ends the expression and begins the activities that are scheduled only when the expression is true. Any keyword that can be scheduled by a cycle or year in field 1, including the keywords of the extensions, can follow, and several activities can follow one THEN.", "No fields (guide). Crookston 1990: field 1 is a value that multiplies the branch weighting factor when the event occurs, default 1.0, used only with the Parallel Processing Extension (PPE).", "The value in field 1 of each activity keyword in the block is added to the year in which the event occurs, so it is a waiting time: an entry of 2010 is a delay of 2010 years. The activity is scheduled normally when it follows ENDIF.", "",
-  "ALSOTRY", "ALSO TRY if-then activities", "Begins an alternative group of activities that is scheduled when the condition is true and the stand was excluded from the THEN group by the policy labels. In the PPE it makes a copy of the stand for each alternative group.", "No fields outside the PPE (guide). Crookston 1990: field 1 is a value that multiplies the branch weighting factor when the event occurs, default 1.0, used by the PPE.", "The ALSOTRY group, with its AGPLABEL record, follows the THEN group and precedes ENDIF. Without the PPE, the labels of the ALSOTRY group cannot overlap the labels of the THEN group, and a stand that was considered in the THEN group is not considered in the ALSOTRY group.", "",
-  "ENDIF", "END an IF-then block", "Ends the IF-THEN block. The activities that follow it are scheduled normally, without regard to the condition.", "None.", "Required to end each IF block.", "",
-  "COMPUTE", "COMPUTE variables", "Defines variables as expressions of constants, Event Monitor variables and functions, and variables that earlier COMPUTE records defined. The value of a variable can depend on an event. The variables can be used in conditions, in other COMPUTE expressions and as parameters on activity keywords.", "Field 1: year or cycle in which the expressions are evaluated (default 1; 0 evaluates them every cycle). Supplemental record(s): one expression of the form NAME = expression per record, with an ampersand to continue an expression on the next record, and an END record after the last expression.", "A name has at most 8 characters and cannot be a reserved word or the name of a function. A simulation can define at most 200 variables, counting all COMPUTE keywords. An expression can have up to 2000 characters (guide; 200 characters in Crookston 1990); ALGEXP rejects a longer expression with the message FVS05, EXPRESSION IS TOO LONG (`base/algexp.f:153`, `180`).", "",
-  "END", "END special sequence", "Ends a special keyword sequence, for COMPUTE the sequence of expressions. It returns control to the base FVS system.", "None.", "Required after the last supplemental record of a COMPUTE sequence.", "",
-  "AGPLABEL", "Activity Group Policy LABEL", "Gives the policy labels of the activity group that follows THEN or ALSOTRY. The group is scheduled only for a stand that has at least one of the labels in its stand policy label set.", "No fields. Supplemental record(s): the labels, separated by one comma, at most 100 characters in total including the commas, with an ampersand to continue the list on the next record. Blanks in sequences are reduced to one and lower-case letters are converted to upper-case letters (Crookston 1990). A label can have any character except a comma, a period and an ampersand.", "The record follows the THEN or ALSOTRY keyword to which it applies and precedes the ENDIF. When no AGPLABEL follows a THEN, the default set is the union of the stand policy labels of all the stands, and a warning is written (guide). When more than one set is given for an activity group, the last is used (Crookston 1990).", "",
-  "SPLABEL", "Stand Policy LABEL", "Gives the set of policy labels of the stand. The labels select the conditional activity groups (AGPLABEL) that apply to the stand.", "No fields. Supplemental record(s): the same format as for AGPLABEL.", "When more than one SPLABEL is given for a stand, the last is used. When none is given, the default stand label set is the union of the activity group label sets, and the stand label set is assigned to the activity groups that have no AGPLABEL. When neither keyword is used in a run, no part of the labeling logic is used (Crookston 1990). The labels are useful mainly with several stands in a simulation or with the PPE.", "",
-  "PARMS (notation)", "PARMS format", "Not a keyword: a form of the record of an activity keyword that allows an expression in place of each constant parameter.", "The keyword is in columns 1 to 8, the year or cycle (field 1) is right justified in column 20, and the rest of the record is PARMS (parameter2, parameter3, ..., parametern), beginning in columns 21 to 30. Parameter n corresponds to field n and is an expression of constants, Event Monitor variables, user-defined variables and Event Monitor functions. An ampersand continues the record on the next line.", "All the parameters must be given, because defaults are not used when the format is used; FVS does not check the values for legal limits; a variable that is undefined when the activity is called cancels the activity. Crookston 1990 states that logical operators are not allowed in the parameters.", ""
+  ~Keyword, ~Name, ~Variants, ~Description, ~Usage,
+  "IF", "begin IF-then block", "All", "Begins an Event Monitor IF-THEN block (scheduling by condition). The condition that follows is a logical expression, evaluated at the two Event Monitor calls of each cycle, before and after the thinning. The block ends with ENDIF.", "",
+  "THEN", "schedule if-THEN activities", "All", "Ends the expression and begins the activities that are scheduled only when the expression is true. Any keyword that can be scheduled by a cycle or year in field 1, including the keywords of the extensions, can follow, and several activities can follow one THEN.", "",
+  "ALSOTRY", "ALSO TRY if-then activities", "All", "Begins an alternative group of activities that is scheduled when the condition is true and the stand was excluded from the THEN group by the policy labels. In the PPE it makes a copy of the stand for each alternative group.", "",
+  "ENDIF", "END an IF-then block", "All", "Ends the IF-THEN block. The activities that follow it are scheduled normally, without regard to the condition.", "",
+  "COMPUTE", "COMPUTE variables", "All", "Defines variables as expressions of constants, Event Monitor variables and functions, and variables that earlier COMPUTE records defined. The value of a variable can depend on an event. The variables can be used in conditions, in other COMPUTE expressions and as parameters on activity keywords.", "",
+  "END", "END special sequence", "All", "Ends a special keyword sequence, for COMPUTE the sequence of expressions. It returns control to the base FVS system.", "",
+  "AGPLABEL", "Activity Group Policy LABEL", "All", "Gives the policy labels of the activity group that follows THEN or ALSOTRY. The group is scheduled only for a stand that has at least one of the labels in its stand policy label set.", "",
+  "SPLABEL", "Stand Policy LABEL", "All", "Gives the set of policy labels of the stand. The labels select the conditional activity groups (AGPLABEL) that apply to the stand.", "",
+  "PARMS (notation)", "PARMS format", "All", "Not a keyword: a form of the record of an activity keyword that allows an expression in place of each constant parameter.", ""
 )
 
-kable(d_event_monitor,
-      col.names = c("Keyword", "Name", "Description", "Fields and supplemental records", "Rules", "Usage"),
-      caption = "Table D-7: Event monitor keywords (sources: keyword reference guide and Crookston 1990, GTR INT-275)",
-      booktabs = TRUE) %>%
-  kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
-  column_spec(1, bold = TRUE, width = "7em") %>%
-  column_spec(2, width = "8em") %>%
-  column_spec(3, width = "20em") %>%
-  column_spec(4, width = "26em") %>%
-  column_spec(5, width = "24em") %>%
-  column_spec(6, width = "12em")
+appx_d_show(d_event_monitor, "Table D-7: Event monitor keywords")
 ```
 
 ## Forest health {-}
 
 This section holds the keywords of the forest health extensions. The guide has an entry for the keyword that begins the sequence of each of seven extensions (MISTOE, RDIN, BRUST, DFB, DFTM, MPB and WSBW) and for THINMIST, a keyword of the base model that thins trees by dwarf mistletoe rating; they are in Table D-8. Table D-9 and Table D-10 have the keywords of the keyword tables of the two forest health extensions whose keyword processors are compiled, dwarf mistletoe and root disease. Table D-11 has the entries of the keyword table of the base model that concern forest health models and that the guide does not describe, and Table D-12 has the keywords of the keyword tables of the forest health extensions whose keyword processors are not compiled.
 
-Rows from the guide are condensed in the way of the six groups. Rows from the source quote the comment that follows the header of the option in the keyword processing routine, or, when there is none, the text that the keyword echoes to the main output file when the keyword echo is on. The quoted text is not edited, except that line markers are removed and text longer than 400 characters ends with "...". The Source column gives the file and the line of the header of the option. No row was run, and the text of a row says what the source says, not what a run does. An extension processor is compiled when a `bin/FVS*_sourceList.txt` lists its file.
+Rows from the guide are condensed in the way of the six groups. Rows from the source quote the comment that follows the header of the option in the keyword processing routine, or, when there is none, the text that the keyword echoes to the main output file when the keyword echo is on. The quoted text is not edited, except that line markers are removed and text longer than 400 characters ends with "...". No row was run, and the text of a row says what the source says, not what a run does. An extension processor is compiled when a `bin/FVS*_sourceList.txt` lists its file.
 
 ### Forest health keywords of the guide {-}
 
@@ -16653,7 +16642,7 @@ d_fh_guide <- tibble::tribble(
   "WSBW", "Western Spruce BudWorm model initialization", "Specialized variants that include the western spruce budworm model", "Signifies the beginning of keywords for the western spruce budworm extension. This extension has its own unique set of keywords.", ""
 )
 
-appx_d_show(d_fh_guide, "Table D-8: Forest health keywords of the guide (source: keyword reference guide and the stubs of the source)")
+appx_d_show(d_fh_guide, "Table D-8: Forest health keywords of the guide")
 ```
 
 ### Dwarf Mistletoe Extension keywords {-}
@@ -16662,20 +16651,20 @@ MISTOE (`vbase/initre.f:3417`) begins the keywords of the Dwarf Mistletoe Extens
 
 ```{r appx-d-other-mistoe, echo=FALSE}
 d_other_mistoe <- tibble::tribble(
-  ~Keyword, ~Option, ~Source, ~In_Guide, ~Text, ~Usage,
-  "MISTMULT", "1", "mistoe/misin.f:168", "No", "No comment or echo text that describes the keyword.", "",
-  "MISTHMOD", "2", "mistoe/misin.f:221", "No", "No comment or echo text that describes the keyword.", "",
-  "END", "3", "mistoe/misin.f:270", "Yes", "Echo of the source: End of mistletoe keywords", "",
-  "MISTPREF", "4", "mistoe/misin.f:280", "No", "No comment or echo text that describes the keyword.", "",
-  "MISTMORT", "5", "mistoe/misin.f:326", "No", "No comment or echo text that describes the keyword.", "",
-  "MISTPRT", "6", "mistoe/misin.f:372", "No", "No comment or echo text that describes the keyword.", "",
-  "MISTGMOD", "7", "mistoe/misin.f:389", "No", "No comment or echo text that describes the keyword.", "",
-  "MISTOFF", "8", "mistoe/misin.f:438", "No", "Echo of the source: Mistletoe stand infection ignored", "",
-  "MISTPINF", "10", "mistoe/misin.f:459", "No", "No comment or echo text that describes the keyword.", "",
-  "MISTABLE", "11", "mistoe/misin.f:525", "No", "No comment or echo text that describes the keyword.", ""
+  ~Keyword, ~Name, ~Variants, ~Description, ~Usage,
+  "MISTMULT", "", "All except BC, CS, LS, NE, ON, SN", "No comment or echo text that describes the keyword.", "",
+  "MISTHMOD", "", "All except BC, CS, LS, NE, ON, SN", "No comment or echo text that describes the keyword.", "",
+  "END", "", "All except BC, CS, LS, NE, ON, SN", "Echo of the source: End of mistletoe keywords", "",
+  "MISTPREF", "", "All except BC, CS, LS, NE, ON, SN", "No comment or echo text that describes the keyword.", "",
+  "MISTMORT", "", "All except BC, CS, LS, NE, ON, SN", "No comment or echo text that describes the keyword.", "",
+  "MISTPRT", "", "All except BC, CS, LS, NE, ON, SN", "No comment or echo text that describes the keyword.", "",
+  "MISTGMOD", "", "All except BC, CS, LS, NE, ON, SN", "No comment or echo text that describes the keyword.", "",
+  "MISTOFF", "", "All except BC, CS, LS, NE, ON, SN", "Echo of the source: Mistletoe stand infection ignored", "",
+  "MISTPINF", "", "All except BC, CS, LS, NE, ON, SN", "No comment or echo text that describes the keyword.", "",
+  "MISTABLE", "", "All except BC, CS, LS, NE, ON, SN", "No comment or echo text that describes the keyword.", ""
 )
 
-appx_d_src(d_other_mistoe, "Table D-9: Dwarf Mistletoe Extension keywords (source: mistoe/misin.f)")
+appx_d_show(d_other_mistoe, "Table D-9: Dwarf Mistletoe Extension keywords")
 ```
 
 ### Western Root Disease Extension keywords {-}
@@ -16684,52 +16673,52 @@ RDIN (`vbase/initre.f:3641`) begins the keywords of the Western Root Disease Ext
 
 ```{r appx-d-other-rdin, echo=FALSE}
 d_other_rdin <- tibble::tribble(
-  ~Keyword, ~Option, ~Source, ~In_Guide, ~Text, ~Usage,
-  "SPREAD", "1", "rd/rdin.f:292", "No", "ARG 1 = YR OF CHANGE TO THESE PARAMETERS ARG 2 = 0, STATIC SPREAD MODEL ARG 2 = 1, DYNAMIC SPREAD MODEL ARG 2 = 2, DYNAMIC SPREAD MODEL WITH RATE AVERAGED EVALUATED ONLY IF ARG 2 = 0 ARG 3 = X, SPREAD RATE FOR P TYPE CENTERS OR CURRENT ROOT DISEASE CENTERS ARG 4 = X, SPREAD RATE FOR S TYPE CENTERS ONLY USED IF ARG 2 > 0 ARG 5 = Y NUMBER OF MONTE CARLO SIMULATIONS FOR SPREAD ARG 6 = DISEASE TYPE : ...", "",
-  "CARRY", "2", "rd/rdin.f:413", "No", "OPTION PROCESSING LOGIC FOR CARRYOVER MODEL IS CONTAINED IN SUBROUTINE DISEAS. DEFAULT IS STATIC CARRY MODEL. ****NOT YET METRIFIED. IF DECIDE TO USE, MUST ADD METRIC OPTIONS* IF(LKECHO)WRITE(JOSTND,*) ' ' IF(LKECHO)WRITE(JOSTND,*) 'CARRY KEYWORD NOT USED IN GENERAL ROOT ', & 'DISEASE MODEL' GOTO 90 ICRRY = 0 IF (ARRAY(2) .GT. 0.0) IRGEN(1) = INT(ARRAY(2)) IF (ARRAY(1) .GT. 0) GOTO 202 STATIC ...", "",
-  "PSTUMP", "3", "rd/rdin.f:483", "No", "ARG 1 - YEAR OF STUMP PUSHING ARG 2 - STUMP PUSHING EFFICIENCY. THIS IS THE PROPORTION OF STUMPS THAT WILL BE REMOVED BY THE STUMP-PUSHING ACTIVITY. DEFAULT EFFICIENCY IS 1.0 ARG 3 - MINIMUM STUMP DIAMETER TO BE REMOVED. ALL STUMPS OF THIS DIAMETER AND GREATER WILL BE REMOVED WITH THE EFFICIENCY STATED IN FIELD 2. IF LEFT BLANK, MINIMUM DBH IS SET TO 0.", "",
-  "OPEN", "4", "rd/rdin.f:540", "Yes", "OPEN FILE. USED WITH KEYWORD RRECHO, BBOUT, SMCOUT, INFSIMS. DEFAULT VALUES ARE: UNIT 24 (RRECHO DEFAULT) SPACES TREATED AS ZEROS, STATUS FRESH, REC LENGTH 132, FILE NAME MUST BE SUPPLIED AS A SUPPLEMENTAL RECORD.", "",
-  "RRINIT", "5", "rd/rdin.f:560", "No", "THIS KEYWORD IS USED WHEN ROOT DISEASE INITIALIZATION IS PERFORMED 'MANUALLY' IE THE INITIALIZATION INFORMATION IS SUPPLIED BY THE USER. CENTERS CAN BE EITHER READ IN OR SET RANDOMLY FIELD 7 CONTAINS THE DISEASE TYPE. 1 = P TYPE ANNOSUS 2 = S TYPE ANNOSUS 3 = ARMILLARIA 4 = PHELLINUS", "",
-  "TTDMULT", "6", "rd/rdin.f:811", "No", "TIME TO DEATH MULTIPLIERS CHECK THAT ROOT DISEASE TYPE IS ACCEPTABLE", "",
-  "INFMULT", "7", "rd/rdin.f:940", "No", "PROBABILITY OF INFECTION MULTIPLIERS CHECK FOR YEAR THAT MULTIPLIERS ARE TO TAKE EFFECT CHECK THAT ROOT DISEASE TYPE IS ACCEPTABLE Note: IRGEN(9) is set to 3000 in rdinit and is flag that values change at initialization; otherwise, SSSFAC is loaded and applied on specified year in subroutine rdtreg.", "",
-  "INFSIMS", "8", "rd/rdin.f:1083", "No", "SET NUMBER OF SIMULATIONS TO DO THE INSIDE CENTER INFECTION SIMULATION ALSO, CAN REQUEST OUTPUT FROM THE INSIDE CENTER INFECTION SIMULATION (IN REGULAR TABLE FORMAT, WITH HEADINGS) (TO PRINT OUTPUT, FIELD 2 MUST CONTAIN SOME CHARATER, AND FIELD 3 MUST CONTAIN THE FILE NUMBER. IF FIELD 2 IS NOT BLANK AND FIELD 3 IS BLANK, THE DEFAULT FILE NUMBER WILL BE USED)", "",
-  "END", "9", "rd/rdin.f:1120", "Yes", "END KEYWORD. END THE ROOT DISEASE KEYWORD PROCESSING. OPEN ROOT DISEASE FILES HERE. CALL IS PUT HERE TO INSURE FILES ARE OPENED AFTER ANY DEFAULT UNITS HAVE BEEN MODIFIED BY KEYWORD.", "",
-  "SAREA", "10", "rd/rdin.f:1326", "No", "SET THE STAND AREA IN ACRES (IF ENTERED AS HA, CHANGE TO ACRES) CHECK THAT A POSITIVE VALUE HAS BEEN ENTERED", "",
-  "COMMENT", "11", "rd/rdin.f:1361", "Yes", "COMMENT KEYWORD. THIS ENABLES THE USER TO WRITE OUT A DESCRIPTION OF THE PARTICULAR ROOT DISEASE SCENARIO", "",
-  "RRDOUT", "12", "rd/rdin.f:1391", "No", "DETAILED OUTPUT KEYWORD", "",
-  "INFKILL", "13", "rd/rdin.f:1405", "No", "KEYWORD FOR INFECTION AT DEATH CHECK THAT ROOT DISEASE TYPE IS ACCEPTABLE", "",
-  "WINDTHR", "14", "rd/rdin.f:1507", "No", "WINDTHROW KEYWORD", "",
-  "BBTYPE1", "15", "rd/rdin.f:1532", "No", "BARK BEETLE TYPE # 1", "",
-  "BBTYPE2", "16", "rd/rdin.f:1662", "No", "TYPE 2 BARK BEETLES", "",
-  "BBTYPE3", "17", "rd/rdin.f:1757", "No", "TYPE 3 BARK BEETLES Changed order of paramter fields: 10/94", "",
-  "INOCSPAN", "18", "rd/rdin.f:1858", "No", "Minimum life span of inoculum For each disease type, if a value was entered, set the XMINLF array to the user defined value and then print out the value.", "",
-  "RRCOMP", "19", "rd/rdin.f:1880", "No", "Echo of the source: *** ERROR, COMPRESSION TARGET READ AS", "",
-  "RRECHO", "20", "rd/rdin.f:1905", "No", "MACHINE READABLE SUMMARY OUTPUT KEYWORD. IRGEN(7) IS SET TO 1 IF RRECHO IS TO BE PRINTED.", "",
-  "STREAD", "21", "rd/rdin.f:1927", "No", "Modified 10/94 to use multiple keywords instead of supplemental records.", "",
-  "TDISTN", "22", "rd/rdin.f:2037", "No", "TREE DISTRIBUTION FOR SPREAD MODEL", "",
-  "RRJUMP", "23", "rd/rdin.f:2069", "No", "SPECIFIES THE EXTENT TO WHICH ROOT DISEASE CENTERS WILL EXPAND AFTER A CUT. WRITE OUT KEYWORD INFO.", "",
-  "RRMINK", "24", "rd/rdin.f:2104", "No", "MINIMUM YEARS TO KILL TREES", "",
-  "RSEED", "25", "rd/rdin.f:2126", "No", "KEYWORD FOR REINITIALIZING ROOT DISEASE RANDOM NUMBER GENERATOR", "",
-  "PLREAD", "26", "rd/rdin.f:2141", "No", "KEYWORD TO READ IN SUB-PLOT ID'S", "",
-  "--RDv3--", "27", "rd/rdin.f:2185", "No", "THIS IS NOT AN ACTUAL KEYWORD. IT IS JUST A PLACEHOLDER OCCUPYING THE SPACE OF A KEYWORD THAT WAS REMOVED. OUTPUT", "",
-  "RRTREIN", "28", "rd/rdin.f:2199", "No", "THIS KEYWORD USED WHEN ROOT DISEASE INITIALIZATION IS TAKEN DIRECTLY FROM THE INPUT TREELIST.", "",
-  "INFCOLO", "29", "rd/rdin.f:2215", "No", "USED TO CHANGE THE PROPORTION OF ROOT SYSTEMS COLONIZED AFTER DEATH.", "",
-  "BORATE", "30", "rd/rdin.f:2303", "No", "No comment or echo text that describes the keyword.", "",
-  "SPORE", "31", "rd/rdin.f:2349", "No", "FIELD 5 CONTAINS THE DISEASE TYPE. 1 = P TYPE. 2 = S TYPE.", "",
-  "BBTYPE4", "32", "rd/rdin.f:2394", "No", "TYPE 4 BARK BEETLES Changed order of parameter fields: 10/94", "",
-  "DNSCALC", "33", "rd/rdin.f:2512", "No", "PROCESS THE ARGUMENTS TO IMPLEMENT THE REINEKE STAND DENSITY INDEX METHOD FOR EVALUATING THE THRESHOLD FOR A BARK BEETLE TYPE 1 OUTBREAK. ASSIGN REINEK(4) IF THE ARGUMENT IS { -2.5 <= arg <= -0.5 }", "",
-  "SMCOUT", "34", "rd/rdin.f:2571", "No", "OUTPUT FROM THE SPREAD RATE MONTE CARLO SIMULATION (IN REGULAR TABLE FORMAT, WITH HEADINGS)", "",
-  "BBOUT", "35", "rd/rdin.f:2589", "No", "OUTPUT DETAILING BARK BEETLE MORTALITY BY SIZE CLASS (IN REGULAR TABLE FORMAT, WITH HEADINGS) 12/11/14 implementatin of general report facilty eliminates the need for unit number specification (field 1) and opening of the file which occurs elsewhere. Report will be written to main out file and will be optionally written to output DB, but I have not done the DB part yet. -LD X IBBOUT = 27 X IF ...", "",
-  "PLOTINF", "36", "rd/rdin.f:2620", "No", "Set the percent infected in each plot. If a plot is not mentioned, assume there is no infection and that all trees in that plot are outside centers. Set the root disease type from field 1.", "",
-  "SDIRMULT", "37", "rd/rdin.f:2707", "No", "ROOT RADIUS MULTIPLIER BASED ON SDI. USER SPECIFIES A SLOPE AND THE SDI AT WHICH THE MULTIPLIER SHOULD BE ONE. (SLOPE SHOULD NORMALLY BE NEGATIVE). DEFAULT IS NO MULTIPLER", "",
-  "TIMEDEAD", "38", "rd/rdin.f:2740", "No", "TIME SINCE DEATH FOR DEAD STUFF IN THE INVENTORY. USED TO REDUCE THE AMOUNT OF INOCULUM PRESENT INITIALLY IN THE STAND BY DECAYING THEDEAD STUFF TO THE PRESENT TIME. USER CAN SPECIFY DIFFERENT VALUES FOR EACH SIZE CLASS. FIELD 6 (ONE VALUE FOR ALL CLASSES) ELIMINATED 10/94.", "",
-  "RRHOSTS", "39", "rd/rdin.f:2774", "No", "THIS KEYWORD CHANGES THE HOST TREES FOR EACH OF THE ROOT DISEASE TYPES SO THAT USERS CAN RUN THE MODEL THINKING ABOUT ROOT DISEASE AS SOME OTHER MORTALITY AGENT", "",
-  "INOCLIFE", "40", "rd/rdin.f:2879", "No", "THIS KEYWORD CHANGES THE LIFESPAN AND DECAY PATTERN OF INOCULUM IN THE FORM OF INFECTED ROOTS ON DEAD TREES AND STUMPS. CHANGES AFFECT ALL SIZE CLASSES", "",
-  "BBCLEAR", "41", "rd/rdin.f:2979", "No", "THIS KEYWORD ENSURES THAT NO BARK BEETLES WILL BE TURNED ON IN THIS SIMULATION", "",
-  "RRTYPE", "42", "rd/rdin.f:2993", "No", "THIS KEYWORD TELLS THE MODEL WHICH DISEASE TYPES ARE ACTIVE IN THE STAND. FOR NOW, ASSUME THAT WE CAN HAVE ONLY ONE TYPE (1,2=ANNOSUS, 3=ARMILLARIA, 4=PHELLINUS)", ""
+  ~Keyword, ~Name, ~Variants, ~Description, ~Usage,
+  "SPREAD", "", "All except AK, CA, CS, LS, NE, OC, ON, OP, SN", "ARG 1 = YR OF CHANGE TO THESE PARAMETERS ARG 2 = 0, STATIC SPREAD MODEL ARG 2 = 1, DYNAMIC SPREAD MODEL ARG 2 = 2, DYNAMIC SPREAD MODEL WITH RATE AVERAGED EVALUATED ONLY IF ARG 2 = 0 ARG 3 = X, SPREAD RATE FOR P TYPE CENTERS OR CURRENT ROOT DISEASE CENTERS ARG 4 = X, SPREAD RATE FOR S TYPE CENTERS ONLY USED IF ARG 2 > 0 ARG 5 = Y NUMBER OF MONTE CARLO SIMULATIONS FOR SPREAD ARG 6 = DISEASE TYPE : ...", "",
+  "CARRY", "", "All except AK, CA, CS, LS, NE, OC, ON, OP, SN", "OPTION PROCESSING LOGIC FOR CARRYOVER MODEL IS CONTAINED IN SUBROUTINE DISEAS. DEFAULT IS STATIC CARRY MODEL. ****NOT YET METRIFIED. IF DECIDE TO USE, MUST ADD METRIC OPTIONS* IF(LKECHO)WRITE(JOSTND,*) ' ' IF(LKECHO)WRITE(JOSTND,*) 'CARRY KEYWORD NOT USED IN GENERAL ROOT ', & 'DISEASE MODEL' GOTO 90 ICRRY = 0 IF (ARRAY(2) .GT. 0.0) IRGEN(1) = INT(ARRAY(2)) IF (ARRAY(1) .GT. 0) GOTO 202 STATIC ...", "",
+  "PSTUMP", "", "All except AK, CA, CS, LS, NE, OC, ON, OP, SN", "ARG 1 - YEAR OF STUMP PUSHING ARG 2 - STUMP PUSHING EFFICIENCY. THIS IS THE PROPORTION OF STUMPS THAT WILL BE REMOVED BY THE STUMP-PUSHING ACTIVITY. DEFAULT EFFICIENCY IS 1.0 ARG 3 - MINIMUM STUMP DIAMETER TO BE REMOVED. ALL STUMPS OF THIS DIAMETER AND GREATER WILL BE REMOVED WITH THE EFFICIENCY STATED IN FIELD 2. IF LEFT BLANK, MINIMUM DBH IS SET TO 0.", "",
+  "OPEN", "", "All except AK, CA, CS, LS, NE, OC, ON, OP, SN", "OPEN FILE. USED WITH KEYWORD RRECHO, BBOUT, SMCOUT, INFSIMS. DEFAULT VALUES ARE: UNIT 24 (RRECHO DEFAULT) SPACES TREATED AS ZEROS, STATUS FRESH, REC LENGTH 132, FILE NAME MUST BE SUPPLIED AS A SUPPLEMENTAL RECORD.", "",
+  "RRINIT", "", "All except AK, CA, CS, LS, NE, OC, ON, OP, SN", "THIS KEYWORD IS USED WHEN ROOT DISEASE INITIALIZATION IS PERFORMED 'MANUALLY' IE THE INITIALIZATION INFORMATION IS SUPPLIED BY THE USER. CENTERS CAN BE EITHER READ IN OR SET RANDOMLY FIELD 7 CONTAINS THE DISEASE TYPE. 1 = P TYPE ANNOSUS 2 = S TYPE ANNOSUS 3 = ARMILLARIA 4 = PHELLINUS", "",
+  "TTDMULT", "", "All except AK, CA, CS, LS, NE, OC, ON, OP, SN", "TIME TO DEATH MULTIPLIERS CHECK THAT ROOT DISEASE TYPE IS ACCEPTABLE", "",
+  "INFMULT", "", "All except AK, CA, CS, LS, NE, OC, ON, OP, SN", "PROBABILITY OF INFECTION MULTIPLIERS CHECK FOR YEAR THAT MULTIPLIERS ARE TO TAKE EFFECT CHECK THAT ROOT DISEASE TYPE IS ACCEPTABLE Note: IRGEN(9) is set to 3000 in rdinit and is flag that values change at initialization; otherwise, SSSFAC is loaded and applied on specified year in subroutine rdtreg.", "",
+  "INFSIMS", "", "All except AK, CA, CS, LS, NE, OC, ON, OP, SN", "SET NUMBER OF SIMULATIONS TO DO THE INSIDE CENTER INFECTION SIMULATION ALSO, CAN REQUEST OUTPUT FROM THE INSIDE CENTER INFECTION SIMULATION (IN REGULAR TABLE FORMAT, WITH HEADINGS) (TO PRINT OUTPUT, FIELD 2 MUST CONTAIN SOME CHARATER, AND FIELD 3 MUST CONTAIN THE FILE NUMBER. IF FIELD 2 IS NOT BLANK AND FIELD 3 IS BLANK, THE DEFAULT FILE NUMBER WILL BE USED)", "",
+  "END", "", "All except AK, CA, CS, LS, NE, OC, ON, OP, SN", "END KEYWORD. END THE ROOT DISEASE KEYWORD PROCESSING. OPEN ROOT DISEASE FILES HERE. CALL IS PUT HERE TO INSURE FILES ARE OPENED AFTER ANY DEFAULT UNITS HAVE BEEN MODIFIED BY KEYWORD.", "",
+  "SAREA", "", "All except AK, CA, CS, LS, NE, OC, ON, OP, SN", "SET THE STAND AREA IN ACRES (IF ENTERED AS HA, CHANGE TO ACRES) CHECK THAT A POSITIVE VALUE HAS BEEN ENTERED", "",
+  "COMMENT", "", "All except AK, CA, CS, LS, NE, OC, ON, OP, SN", "COMMENT KEYWORD. THIS ENABLES THE USER TO WRITE OUT A DESCRIPTION OF THE PARTICULAR ROOT DISEASE SCENARIO", "",
+  "RRDOUT", "", "All except AK, CA, CS, LS, NE, OC, ON, OP, SN", "DETAILED OUTPUT KEYWORD", "",
+  "INFKILL", "", "All except AK, CA, CS, LS, NE, OC, ON, OP, SN", "KEYWORD FOR INFECTION AT DEATH CHECK THAT ROOT DISEASE TYPE IS ACCEPTABLE", "",
+  "WINDTHR", "", "All except AK, CA, CS, LS, NE, OC, ON, OP, SN", "WINDTHROW KEYWORD", "",
+  "BBTYPE1", "", "All except AK, CA, CS, LS, NE, OC, ON, OP, SN", "BARK BEETLE TYPE # 1", "",
+  "BBTYPE2", "", "All except AK, CA, CS, LS, NE, OC, ON, OP, SN", "TYPE 2 BARK BEETLES", "",
+  "BBTYPE3", "", "All except AK, CA, CS, LS, NE, OC, ON, OP, SN", "TYPE 3 BARK BEETLES Changed order of paramter fields: 10/94", "",
+  "INOCSPAN", "", "All except AK, CA, CS, LS, NE, OC, ON, OP, SN", "Minimum life span of inoculum For each disease type, if a value was entered, set the XMINLF array to the user defined value and then print out the value.", "",
+  "RRCOMP", "", "All except AK, CA, CS, LS, NE, OC, ON, OP, SN", "Echo of the source: *** ERROR, COMPRESSION TARGET READ AS", "",
+  "RRECHO", "", "All except AK, CA, CS, LS, NE, OC, ON, OP, SN", "MACHINE READABLE SUMMARY OUTPUT KEYWORD. IRGEN(7) IS SET TO 1 IF RRECHO IS TO BE PRINTED.", "",
+  "STREAD", "", "All except AK, CA, CS, LS, NE, OC, ON, OP, SN", "Modified 10/94 to use multiple keywords instead of supplemental records.", "",
+  "TDISTN", "", "All except AK, CA, CS, LS, NE, OC, ON, OP, SN", "TREE DISTRIBUTION FOR SPREAD MODEL", "",
+  "RRJUMP", "", "All except AK, CA, CS, LS, NE, OC, ON, OP, SN", "SPECIFIES THE EXTENT TO WHICH ROOT DISEASE CENTERS WILL EXPAND AFTER A CUT. WRITE OUT KEYWORD INFO.", "",
+  "RRMINK", "", "All except AK, CA, CS, LS, NE, OC, ON, OP, SN", "MINIMUM YEARS TO KILL TREES", "",
+  "RSEED", "", "All except AK, CA, CS, LS, NE, OC, ON, OP, SN", "KEYWORD FOR REINITIALIZING ROOT DISEASE RANDOM NUMBER GENERATOR", "",
+  "PLREAD", "", "All except AK, CA, CS, LS, NE, OC, ON, OP, SN", "KEYWORD TO READ IN SUB-PLOT ID'S", "",
+  "--RDv3--", "", "All except AK, CA, CS, LS, NE, OC, ON, OP, SN", "THIS IS NOT AN ACTUAL KEYWORD. IT IS JUST A PLACEHOLDER OCCUPYING THE SPACE OF A KEYWORD THAT WAS REMOVED. OUTPUT", "",
+  "RRTREIN", "", "All except AK, CA, CS, LS, NE, OC, ON, OP, SN", "THIS KEYWORD USED WHEN ROOT DISEASE INITIALIZATION IS TAKEN DIRECTLY FROM THE INPUT TREELIST.", "",
+  "INFCOLO", "", "All except AK, CA, CS, LS, NE, OC, ON, OP, SN", "USED TO CHANGE THE PROPORTION OF ROOT SYSTEMS COLONIZED AFTER DEATH.", "",
+  "BORATE", "", "All except AK, CA, CS, LS, NE, OC, ON, OP, SN", "No comment or echo text that describes the keyword.", "",
+  "SPORE", "", "All except AK, CA, CS, LS, NE, OC, ON, OP, SN", "FIELD 5 CONTAINS THE DISEASE TYPE. 1 = P TYPE. 2 = S TYPE.", "",
+  "BBTYPE4", "", "All except AK, CA, CS, LS, NE, OC, ON, OP, SN", "TYPE 4 BARK BEETLES Changed order of parameter fields: 10/94", "",
+  "DNSCALC", "", "All except AK, CA, CS, LS, NE, OC, ON, OP, SN", "PROCESS THE ARGUMENTS TO IMPLEMENT THE REINEKE STAND DENSITY INDEX METHOD FOR EVALUATING THE THRESHOLD FOR A BARK BEETLE TYPE 1 OUTBREAK. ASSIGN REINEK(4) IF THE ARGUMENT IS { -2.5 <= arg <= -0.5 }", "",
+  "SMCOUT", "", "All except AK, CA, CS, LS, NE, OC, ON, OP, SN", "OUTPUT FROM THE SPREAD RATE MONTE CARLO SIMULATION (IN REGULAR TABLE FORMAT, WITH HEADINGS)", "",
+  "BBOUT", "", "All except AK, CA, CS, LS, NE, OC, ON, OP, SN", "OUTPUT DETAILING BARK BEETLE MORTALITY BY SIZE CLASS (IN REGULAR TABLE FORMAT, WITH HEADINGS) 12/11/14 implementatin of general report facilty eliminates the need for unit number specification (field 1) and opening of the file which occurs elsewhere. Report will be written to main out file and will be optionally written to output DB, but I have not done the DB part yet. -LD X IBBOUT = 27 X IF ...", "",
+  "PLOTINF", "", "All except AK, CA, CS, LS, NE, OC, ON, OP, SN", "Set the percent infected in each plot. If a plot is not mentioned, assume there is no infection and that all trees in that plot are outside centers. Set the root disease type from field 1.", "",
+  "SDIRMULT", "", "All except AK, CA, CS, LS, NE, OC, ON, OP, SN", "ROOT RADIUS MULTIPLIER BASED ON SDI. USER SPECIFIES A SLOPE AND THE SDI AT WHICH THE MULTIPLIER SHOULD BE ONE. (SLOPE SHOULD NORMALLY BE NEGATIVE). DEFAULT IS NO MULTIPLER", "",
+  "TIMEDEAD", "", "All except AK, CA, CS, LS, NE, OC, ON, OP, SN", "TIME SINCE DEATH FOR DEAD STUFF IN THE INVENTORY. USED TO REDUCE THE AMOUNT OF INOCULUM PRESENT INITIALLY IN THE STAND BY DECAYING THEDEAD STUFF TO THE PRESENT TIME. USER CAN SPECIFY DIFFERENT VALUES FOR EACH SIZE CLASS. FIELD 6 (ONE VALUE FOR ALL CLASSES) ELIMINATED 10/94.", "",
+  "RRHOSTS", "", "All except AK, CA, CS, LS, NE, OC, ON, OP, SN", "THIS KEYWORD CHANGES THE HOST TREES FOR EACH OF THE ROOT DISEASE TYPES SO THAT USERS CAN RUN THE MODEL THINKING ABOUT ROOT DISEASE AS SOME OTHER MORTALITY AGENT", "",
+  "INOCLIFE", "", "All except AK, CA, CS, LS, NE, OC, ON, OP, SN", "THIS KEYWORD CHANGES THE LIFESPAN AND DECAY PATTERN OF INOCULUM IN THE FORM OF INFECTED ROOTS ON DEAD TREES AND STUMPS. CHANGES AFFECT ALL SIZE CLASSES", "",
+  "BBCLEAR", "", "All except AK, CA, CS, LS, NE, OC, ON, OP, SN", "THIS KEYWORD ENSURES THAT NO BARK BEETLES WILL BE TURNED ON IN THIS SIMULATION", "",
+  "RRTYPE", "", "All except AK, CA, CS, LS, NE, OC, ON, OP, SN", "THIS KEYWORD TELLS THE MODEL WHICH DISEASE TYPES ARE ACTIVE IN THE STAND. FOR NOW, ASSUME THAT WE CAN HAVE ONLY ONE TYPE (1,2=ANNOSUS, 3=ARMILLARIA, 4=PHELLINUS)", ""
 )
 
-appx_d_src(d_other_rdin, "Table D-10: Western Root Disease Extension keywords (source: rd/rdin.f)")
+appx_d_show(d_other_rdin, "Table D-10: Western Root Disease Extension keywords")
 ```
 
 ### Forest health entries of the source keyword table {-}
@@ -16738,13 +16727,13 @@ The keyword table of the base model (`base/keywds.f:20-57`) has three entries th
 
 ```{r appx-d-fh-base, echo=FALSE}
 d_fh_base <- tibble::tribble(
-  ~Keyword, ~Option, ~Source, ~In_Guide, ~Text, ~Usage,
-  "RRIN", "87", "vbase/initre.f:3029-3033", "No", "When the keyword echo is on, writes \"ROOT DISEASE MODEL IS OBSOLETE, USE WESTERN ROOT DISEASE MODEL VER. 3.0:\" and returns to read the next keyword. The keyword RDIN (position 101) calls the root disease processor (`vbase/initre.f:3641`).", "",
-  "ANIN", "99", "vbase/initre.f:3622-3626", "No", "When the keyword echo is on, writes \"ANNOSUS ROOT DISEASE MODEL IS OBSOLETE, USE WESTERN ROOT DISEASE MODEL VER. 3.0:\" and returns to read the next keyword.", "",
-  "BMIN", "126", "vbase/initre.f:4869-4873", "No", "Writes \"INDIVIDUAL STAND WWPB MODEL OPTIONS:\" when the keyword echo is on and calls BMIN. Routine BMIN is not compiled in any variant: `base/exbm.f:127-130` defines it, and it issues error 11, as the stubs of DFB, DFTM, MPB and BRUST do (see Table D-8).", ""
+  ~Keyword, ~Name, ~Variants, ~Description, ~Usage,
+  "RRIN", "", "All", "When the keyword echo is on, writes \"ROOT DISEASE MODEL IS OBSOLETE, USE WESTERN ROOT DISEASE MODEL VER. 3.0:\" and returns to read the next keyword. The keyword RDIN (position 101) calls the root disease processor (`vbase/initre.f:3641`).", "",
+  "ANIN", "", "All", "When the keyword echo is on, writes \"ANNOSUS ROOT DISEASE MODEL IS OBSOLETE, USE WESTERN ROOT DISEASE MODEL VER. 3.0:\" and returns to read the next keyword.", "",
+  "BMIN", "", "All", "Writes \"INDIVIDUAL STAND WWPB MODEL OPTIONS:\" when the keyword echo is on and calls BMIN. Routine BMIN is not compiled in any variant: `base/exbm.f:127-130` defines it, and it issues error 11, as the stubs of DFB, DFTM, MPB and BRUST do (see Table D-8).", ""
 )
 
-appx_d_src(d_fh_base, "Table D-11: Forest health entries of the source keyword table that the guide does not describe (source: base/keywds.f, vbase/initre.f)")
+appx_d_show(d_fh_base, "Table D-11: Forest health entries of the source keyword table that the guide does not describe")
 ```
 
 ### Extension keyword tables in no source list {-}
@@ -16764,7 +16753,7 @@ d_other_nc <- tibble::tribble(
 )
 
 kable(d_other_nc, col.names = c("Extension", "Start keyword", "Table of keywords", "Number", "Keywords", "Usage"),
-      caption = "Table D-12: Keywords of extension tables that are in no source list (source: the files named in the Table column)", booktabs = TRUE) %>%
+      caption = "Table D-12: Keywords of extension tables that are in no source list", booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
                 full_width = FALSE, font_size = 9) %>%
   column_spec(1, bold = TRUE, width = "10em") %>%
@@ -16781,84 +16770,65 @@ This section has the keywords of the Economics Extension. The keyword ECON, whic
 
 ```{r appx-d-other-econ, echo=FALSE}
 d_other_econ <- tibble::tribble(
-  ~Keyword, ~Option, ~Source, ~In_Guide, ~Text, ~Usage,
-  "ANNUCST", "-", "econ/ecin.f:74", "No", "Stores an annual cost: field 1 is the amount, which must be above zero, field 2 a label and field 3 the appreciation rates and their durations; the number of costs is limited to MAX_KEYWORDS. Echo: \"ANNUAL COST OF $\".", "",
-  "ANNURVN", "-", "econ/ecin.f:101", "No", "Stores an annual revenue: field 1 is the amount, which must be above zero, field 2 a label and field 3 the appreciation rates and durations; the number of revenues is limited to MAX_KEYWORDS. Echo: \"ANNUAL REVENUE OF $\".", "",
-  "BURNCST", "-", "econ/ecin.f:128", "No", "Stores the cost of a burn (burnCostAmt): field 1 is the amount, which must be above zero, and field 2 the appreciation rates and durations. Echo: \"COST: $\".", "",
-  "END", "-", "econ/ecin.f:149", "Yes", "Ends the keywords of the Economics Extension. Echo: \"END ECONOMIC EXTENSION\".", "",
-  "HRVFXCST", "-", "econ/ecin.f:156", "No", "Stores a fixed harvest cost: field 1 is the amount, which must be above zero, field 2 a label and field 3 the appreciation rates and durations; the number of costs is limited to MAX_KEYWORDS. Echo: \"COST: $\".", "",
-  "HRVVRCST", "-", "econ/ecin.f:184", "No", "Stores a variable harvest cost: field 1 is the amount, field 2 the units (checked by isCorrectUnit), fields 3 and 4 the smallest and largest dbh (the largest is 999.0 when field 4 is not above zero) and field 5 the appreciation rates and durations. Echo: \"HARVEST COST: $\".", "",
-  "HRVRVN", "-", "econ/ecin.f:222", "No", "Stores a harvest price: field 1 is the price, field 2 the units (checked by isCorrectUnit), field 3 the diameter that the price applies to (`hrvRevDia`), field 4 the species (read by SPDECD) and field 5 the appreciation rates and durations. Echo: \"HARVEST PRICE: $\".", "",
-  "LBSCFV", "-", "econ/ecin.f:317", "No", "Sets the conversion of biomass in pounds per cubic foot (`lbsFt3Amt`) for a species or species group: field 1 is the value, which must be above zero, and field 2 the species (read by SPDECD). Echo: \"BIOMASS CONVERSION FOR\".", "",
-  "MECHCST", "-", "econ/ecin.f:366", "No", "Stores the cost of mechanical site preparation (mechCostAmt): field 1 is the amount, which must be above zero, and field 2 the appreciation rates and durations. Echo: \"COST: $\".", "",
-  "NOTABLE", "-", "econ/ecin.f:388", "No", "Field 1 equal to 1 suppresses all the output tables of the extension; equal to 2 suppresses the log stock volume and value table. Echo: \"ALL ECON OUTPUT TABLES ARE SUPPRESSED.\" or \"ECON LOG STOCK VOLUME/VALUE TABLE IS SUPPRESSED.\"", "",
-  "PCTFXCST", "-", "econ/ecin.f:403", "No", "Stores a fixed pre-commercial thinning cost: field 1 is the amount, which must be above zero, field 2 a label and field 3 the appreciation rates and durations; the number of costs is limited to MAX_KEYWORDS. Echo: \"COST: $\".", "",
-  "PCTSPEC", "-", "econ/ecin.f:432", "No", "Sets the definition of a pre-commercial thinning: field 1 is the quadratic mean diameter limit in inches (`pctMinDbh`), field 2 the units (checked by isCorrectUnit) and field 3 the volume per acre limit (`pctMinVolume`); a value that is not above zero keeps its default. Echo: \"PRE-COMMERCIAL THINNING DEFINED AS REMOVALS < volume VOLUME PER ACRE AND QMD < diameter INCHES.\"", "",
-  "PCTVRCST", "-", "econ/ecin.f:452", "No", "Stores a variable pre-commercial thinning cost: field 1 is the amount, which must be above zero, field 2 the units (checked by isCorrectUnit), fields 3 and 4 the smallest and largest dbh (the largest is 999.0 when field 4 is not above zero) and the same field 4 is also passed as text to the routine that reads the appreciation rates and durations (`charFields(4)`, `econ/ecin.f:471`). Echo: \"PCT COST: $\".", "",
-  "PLANTCST", "-", "econ/ecin.f:491", "No", "Stores a planting cost: field 1 is the amount, which must be above zero, field 2 the units (checked by isCorrectUnit) and field 3 the appreciation rates and durations; at most MAX_PLANT_COSTS costs are kept, and a second cost with the units of the first one is reported. Echo: \"PLANTING COSTS UNITS\".", "",
-  "PRETEND", "-", "econ/ecin.f:533", "No", "Registers the activity PRETEND on the Event Monitor (it can be scheduled with PARMS): field 1 is the year or cycle (the delay in years when the record is in an IF-THEN block) and must not be negative, and field 2 is the number of years that it continues, 999 when it is blank. Echo: \"PRETEND MODE DELAYED ... YEARS, CONTINUING FOR ... YEARS\" or \"PRETEND MODE STARTS YEAR/CYCLE: ...\".", "",
-  "SPECCST", "-", "econ/ecin.f:561", "No", "Registers a special cost on the Event Monitor (it can be scheduled with PARMS): field 1 is the year or cycle and must not be negative, field 2 the label of the cost and field 3 the amount, which must be above zero. Echo: \"$ ... SPECIAL COST INCURRED FOR: ..., IN YEAR/CYCLE: ...\".", "",
-  "SPECRVN", "-", "econ/ecin.f:588", "No", "Registers a special revenue on the Event Monitor (it can be scheduled with PARMS): field 1 is the year or cycle and must not be negative, field 2 the label of the revenue and field 3 the amount, which must be above zero. Echo: \"$ ... SPECIAL REVENUE ACCRUED FOR: ..., IN YEAR/CYCLE: ...\".", "",
-  "STRTECON", "-", "econ/ecin.f:615", "No", "Sets the start of the economic analysis and registers it on the Event Monitor: field 1 is the year or cycle (the delay in years in an IF-THEN block) and must not be negative, field 2 the discount rate in percent, field 3 the known soil expectation value (SEV) and field 4 the flag that says that the SEV is computed; the flag is set to false when field 3 is above zero or field 2 is not above zero. Echo: \"ECON START YEAR/CYCLE: ..., DISCOUNT RATE: ..., Known SEV: $ ..., SEV will be computed: ...\".", ""
+  ~Keyword, ~Name, ~Variants, ~Description, ~Usage,
+  "ANNUCST", "", "All except BC, ON", "Stores an annual cost: field 1 is the amount, which must be above zero, field 2 a label and field 3 the appreciation rates and their durations; the number of costs is limited to MAX_KEYWORDS. Echo: \"ANNUAL COST OF $\".", "",
+  "ANNURVN", "", "All except BC, ON", "Stores an annual revenue: field 1 is the amount, which must be above zero, field 2 a label and field 3 the appreciation rates and durations; the number of revenues is limited to MAX_KEYWORDS. Echo: \"ANNUAL REVENUE OF $\".", "",
+  "BURNCST", "", "All except BC, ON", "Stores the cost of a burn (burnCostAmt): field 1 is the amount, which must be above zero, and field 2 the appreciation rates and durations. Echo: \"COST: $\".", "",
+  "END", "", "All except BC, ON", "Ends the keywords of the Economics Extension. Echo: \"END ECONOMIC EXTENSION\".", "",
+  "HRVFXCST", "", "All except BC, ON", "Stores a fixed harvest cost: field 1 is the amount, which must be above zero, field 2 a label and field 3 the appreciation rates and durations; the number of costs is limited to MAX_KEYWORDS. Echo: \"COST: $\".", "",
+  "HRVVRCST", "", "All except BC, ON", "Stores a variable harvest cost: field 1 is the amount, field 2 the units (checked by isCorrectUnit), fields 3 and 4 the smallest and largest dbh (the largest is 999.0 when field 4 is not above zero) and field 5 the appreciation rates and durations. Echo: \"HARVEST COST: $\".", "",
+  "HRVRVN", "", "All except BC, ON", "Stores a harvest price: field 1 is the price, field 2 the units (checked by isCorrectUnit), field 3 the diameter that the price applies to (`hrvRevDia`), field 4 the species (read by SPDECD) and field 5 the appreciation rates and durations. Echo: \"HARVEST PRICE: $\".", "",
+  "LBSCFV", "", "All except BC, ON", "Sets the conversion of biomass in pounds per cubic foot (`lbsFt3Amt`) for a species or species group: field 1 is the value, which must be above zero, and field 2 the species (read by SPDECD). Echo: \"BIOMASS CONVERSION FOR\".", "",
+  "MECHCST", "", "All except BC, ON", "Stores the cost of mechanical site preparation (mechCostAmt): field 1 is the amount, which must be above zero, and field 2 the appreciation rates and durations. Echo: \"COST: $\".", "",
+  "NOTABLE", "", "All except BC, ON", "Field 1 equal to 1 suppresses all the output tables of the extension; equal to 2 suppresses the log stock volume and value table. Echo: \"ALL ECON OUTPUT TABLES ARE SUPPRESSED.\" or \"ECON LOG STOCK VOLUME/VALUE TABLE IS SUPPRESSED.\"", "",
+  "PCTFXCST", "", "All except BC, ON", "Stores a fixed pre-commercial thinning cost: field 1 is the amount, which must be above zero, field 2 a label and field 3 the appreciation rates and durations; the number of costs is limited to MAX_KEYWORDS. Echo: \"COST: $\".", "",
+  "PCTSPEC", "", "All except BC, ON", "Sets the definition of a pre-commercial thinning: field 1 is the quadratic mean diameter limit in inches (`pctMinDbh`), field 2 the units (checked by isCorrectUnit) and field 3 the volume per acre limit (`pctMinVolume`); a value that is not above zero keeps its default. Echo: \"PRE-COMMERCIAL THINNING DEFINED AS REMOVALS < volume VOLUME PER ACRE AND QMD < diameter INCHES.\"", "",
+  "PCTVRCST", "", "All except BC, ON", "Stores a variable pre-commercial thinning cost: field 1 is the amount, which must be above zero, field 2 the units (checked by isCorrectUnit), fields 3 and 4 the smallest and largest dbh (the largest is 999.0 when field 4 is not above zero) and the same field 4 is also passed as text to the routine that reads the appreciation rates and durations (`charFields(4)`, `econ/ecin.f:471`). Echo: \"PCT COST: $\".", "",
+  "PLANTCST", "", "All except BC, ON", "Stores a planting cost: field 1 is the amount, which must be above zero, field 2 the units (checked by isCorrectUnit) and field 3 the appreciation rates and durations; at most MAX_PLANT_COSTS costs are kept, and a second cost with the units of the first one is reported. Echo: \"PLANTING COSTS UNITS\".", "",
+  "PRETEND", "", "All except BC, ON", "Registers the activity PRETEND on the Event Monitor (it can be scheduled with PARMS): field 1 is the year or cycle (the delay in years when the record is in an IF-THEN block) and must not be negative, and field 2 is the number of years that it continues, 999 when it is blank. Echo: \"PRETEND MODE DELAYED ... YEARS, CONTINUING FOR ... YEARS\" or \"PRETEND MODE STARTS YEAR/CYCLE: ...\".", "",
+  "SPECCST", "", "All except BC, ON", "Registers a special cost on the Event Monitor (it can be scheduled with PARMS): field 1 is the year or cycle and must not be negative, field 2 the label of the cost and field 3 the amount, which must be above zero. Echo: \"$ ... SPECIAL COST INCURRED FOR: ..., IN YEAR/CYCLE: ...\".", "",
+  "SPECRVN", "", "All except BC, ON", "Registers a special revenue on the Event Monitor (it can be scheduled with PARMS): field 1 is the year or cycle and must not be negative, field 2 the label of the revenue and field 3 the amount, which must be above zero. Echo: \"$ ... SPECIAL REVENUE ACCRUED FOR: ..., IN YEAR/CYCLE: ...\".", "",
+  "STRTECON", "", "All except BC, ON", "Sets the start of the economic analysis and registers it on the Event Monitor: field 1 is the year or cycle (the delay in years in an IF-THEN block) and must not be negative, field 2 the discount rate in percent, field 3 the known soil expectation value (SEV) and field 4 the flag that says that the SEV is computed; the flag is set to false when field 3 is above zero or field 2 is not above zero. Echo: \"ECON START YEAR/CYCLE: ..., DISCOUNT RATE: ..., Known SEV: $ ..., SEV will be computed: ...\".", ""
 )
 
-appx_d_src(d_other_econ, "Table D-13: Economics Extension keywords (source: econ/ecin.f)")
+appx_d_show(d_other_econ, "Table D-13: Economics Extension keywords")
 ```
 
 ## Cover {-}
 
 This section has the keywords of the Cover Extension. The extension is described in the report of Moeur (1985, GTR INT-190), which the keyword reference guide cites in its entry of the keyword COVER. It predicts, for the stand, the crown cover statistics (the CANOPY option: the crown width, crown shape and foliage biomass of each tree record, and the trees per acre, canopy closure, crown profile area, crown volume and foliage biomass in 10-foot height classes) and the shrub statistics (the SHRUBS option: the probability of occurrence, height and cover of 31 shrub, forb, grass and fern species or groups, from the time since disturbance, the habitat type, the physiographic position and the type of disturbance). It writes three displays, the canopy cover statistics, the shrub statistics and a summary of the canopy and the shrubs (GTR pp. 1-11). The models were fitted to data from northern and central Idaho, western Montana, northeastern Washington, the Blue Mountains of eastern Oregon and northwestern Wyoming, and the report says that the predictions fit best the Northern Region and parts of the Intermountain and Pacific Northwest Regions (GTR pp. 2-3).
 
-The keyword COVER is the option 46 of the keyword table of the base model; INITRE passes it to subroutine CVIN, which then reads the following keyword records itself until the keyword END (`vbase/initre.f:2298-2305`, `covr/cvin.f:135-147`). The guide lists COVER for the variants BM, CI, EC, EM, KT, NC, NI, SO, TT, UT and WS. The source lists of 19 variants have the files of the extension (`covr/` and `vcovr/`): ak, bm, ca, ci, cr, ec, em, hi, ie, kt, nc, oc, op, pn, so, tt, ut, wc and ws. The variants cs, ls, ne and sn and the metric variants bc and on link the stub `base/excov.f` instead, and a COVER record gives the error FVS11 (the extension is not part of the program) (`base/excov.f`, `base/errgro.f:150-156`). The extension is called at the start of the projection (`base/fvs.f:288-301`), in each cycle, after the growth (`base/gradd.f:197-261`) and after a thinning (`base/grincr.f:303-339`), and writes its displays at the end of the run (`base/fvs.f:456`). Three routines of the directory `vcovr/` select data by variant with VARACD: CVCBMS (foliage biomass) and CVSHAP (crown shape) map each species of the variant to one of 11 species groups of the GTR, with the table MAPNI for KT and NC, MAPCA for CA and OC, MAPWC for WC, PN and OP, a table of its own for each of AK, BM, CI, CR, EC, EM, IE, SO, TT, UT and WS, and the group 1 for every species in the other variants (HI) (`vcovr/cvcbms.f:222-261`, `vcovr/cvshap.f:288-327`); CVBROW selects the national forest grouping of the shrub models, INF, as INFOR(IFOR) for IE, 2 for the forest code 1 and otherwise 1 for CI, 3 for EM and 1 (the Boise and Payette group) for the other variants (`vcovr/cvbrow.f:376-396`). The rows of the guide are condensed as in the six groups; Table D-14 has the entry of the keyword COVER.
+The keyword COVER is the option 46 of the keyword table of the base model; INITRE passes it to subroutine CVIN, which then reads the following keyword records itself until the keyword END (`vbase/initre.f:2298-2305`, `covr/cvin.f:135-147`). The guide lists COVER for the variants BM, CI, EC, EM, KT, NC, NI, SO, TT, UT and WS. The source lists of 19 variants have the files of the extension (`covr/` and `vcovr/`): ak, bm, ca, ci, cr, ec, em, hi, ie, kt, nc, oc, op, pn, so, tt, ut, wc and ws. The variants cs, ls, ne and sn and the metric variants bc and on link the stub `base/excov.f` instead, and a COVER record gives the error FVS11 (the extension is not part of the program) (`base/excov.f`, `base/errgro.f:150-156`). The extension is called at the start of the projection (`base/fvs.f:288-301`), in each cycle, after the growth (`base/gradd.f:197-261`) and after a thinning (`base/grincr.f:303-339`), and writes its displays at the end of the run (`base/fvs.f:456`). Three routines of the directory `vcovr/` select data by variant with VARACD: CVCBMS (foliage biomass) and CVSHAP (crown shape) map each species of the variant to one of 11 species groups of the GTR, with the table MAPNI for KT and NC, MAPCA for CA and OC, MAPWC for WC, PN and OP, a table of its own for each of AK, BM, CI, CR, EC, EM, IE, SO, TT, UT and WS, and the group 1 for every species in the other variants (HI) (`vcovr/cvcbms.f:222-261`, `vcovr/cvshap.f:288-327`); CVBROW selects the national forest grouping of the shrub models, INF, as INFOR(IFOR) for IE, 2 for the forest code 1 and otherwise 1 for CI, 3 for EM and 1 (the Boise and Payette group) for the other variants (`vcovr/cvbrow.f:376-396`). The row of the guide is condensed as in the six groups; Table D-14 has the entry of the keyword COVER in the columns Name, Variants and Description.
 
-```{r appx-d-cover-guide, echo=FALSE}
-d_cover_guide <- tibble::tribble(
-  ~Keyword, ~Name, ~Variants, ~Description, ~Usage,
-  "COVER", "initialize COVER extension", "BM, CI, EC, EM, KT, NC, NI, SO, TT, UT, WS", "Signifies the beginning of keywords for the Cover extension. The Cover extension has its own unique set of keywords (see GTR INT-190, Cover: A User's Guide...) The COVER keyword sequence must be terminated with an END keyword.", ""
-)
-
-appx_d_show(d_cover_guide, "Table D-14: The Cover Extension keyword of the guide (source: keyword reference guide, p. 20)")
-```
-
-Table D-15 has the 13 keywords of the GTR (pages 13 to 19 and the appendix, page 49) and the keyword CVNOHEAD, which the table of the source has and the GTR does not; of the 13 keywords of the GTR, DATELIST is not in the table of the source. The columns give what the GTR says and what the source does (file and line); the option is the position in the table of CVIN (`covr/cvin.f:104-106`). The table of CVIN has 20 positions, 13 of them with a name (the position 11 and the positions 15 to 20 are blank).
+Table D-14 has the 13 keywords of the GTR (pages 13 to 19 and the appendix, page 49) and the keyword CVNOHEAD, which the table of the source has and the GTR does not; of the 13 keywords of the GTR, DATELIST is not in the table of the source. The column Description gives what the guide says (for COVER), what the GTR says and what the source does (file and line). The table of CVIN is at `covr/cvin.f:104-106`. The table of CVIN has 20 positions, 13 of them with a name (the position 11 and the positions 15 to 20 are blank).
 
 ```{r appx-d-cover-keywords, echo=FALSE}
 d_cover_keywords <- tibble::tribble(
-  ~Keyword, ~Option, ~GTR, ~Source, ~Usage,
-  "COVER", "12", "Begins the keywords of the extension (p. 14). Field 1: the cycle in which the COVER calculations begin, and they continue in all later cycles (default: the start of the projection). Field 2: the data set reference number of the output (default 18).", "Field 1 sets IDT, which is 1 when the field is not above 0, and OPNEW schedules the activity 900 with no parameters (`covr/cvin.f:414-420`); CVBROW sets LCOV and the first cycle ICVBGN when it finds the activity (`vcovr/cvbrow.f:410-421`), and CVGO tests whether the activity is scheduled or waits for an event (`covr/cvgo.f`). Field 2, when it is not blank, sets JOSHRB (`covr/cvin.f:421`); CVINIT sets JOSHRB to the unit of the main output file (`covr/cvinit.f:28`), so the default is the main output file and not 18 (the guide says 16).", "",
-  "CANOPY", "2", "Invokes the crown cover options: the crown width, crown shape and foliage biomass of each tree record, and the tree cover statistics of the stand (p. 14). No fields.", "Sets LCNOP and COVOPT = 2 (`covr/cvin.f:175-179`). A field 1, which the GTR does not have, sets COVOPT, the option of the foliage biomass equation of CVCBMS: 1 for the equations with the tree age and 2 for the equations with the diameter increment (`covr/cvin.f:180-183`, `vcovr/cvcbms.f:304-314`). For a COVOPT of 1, CVCBMS computes the age as ITRE(i) + IY(ICYC+1) - IY(1) (`vcovr/cvcbms.f:302`), and ITRE is the number of the plot of the tree (`common/ARRAYS.F77:185`); the comments say that the option is not used because the model does not carry tree ages (`covr/cvin.f:16`, `vcovr/cvcbms.f:304-305`).", "",
-  "SHRUBS", "3", "Computes the shrub statistics (p. 14). Field 1: the years since the stand disturbance (default: the stand age of STDINFO, or 3 years if the age is not given). Field 2: the habitat type code, which has to be one of the codes of table 2 of the GTR (default: the habitat type of the stand). Field 3: the physiographic type, 1 bottom, 2 lower slope, 3 midslope, 4 upper slope and 5 ridge (default 2). Field 4: the type of disturbance, 1 none, 2 mechanical, 3 burn and 4 road (default 1). The shrub values are computed only when the time since disturbance is from 3 to 40 years.", "Sets LBROW; SAGE is -1 when field 1 is blank, IHTYPE is 0 when field 2 is blank, IPHYS is 2 and IDIST is 1 when the fields 3 and 4 are blank, and the values of the fields 3 and 4 are not checked (`covr/cvin.f:188-243`). At the start of the projection CVBROW sets SAGE to the stand age when it is negative and to 3.0 when it is below 3 (`vcovr/cvbrow.f:475-479`), and IHTYPE to the habitat type of the stand when it is 0 (`vcovr/cvbrow.f:441`); a habitat type that is not one of the 34 codes of IHCODE, which are the codes of table 2 of the GTR, turns the shrub option off with a warning and the return code 10 (`vcovr/cvbrow.f:446-454`, `277-280`). In each cycle SAGE is increased by the cycle length, and it is set to 3.0 after a thinning that leaves a crown area of 50 percent of the acre or less and removes at least 20 percent of the volume (`vcovr/cvbrow.f:515-516`, `526-537`). CVBROW looks for a RESETAGE request (the activity 443) and sets SAGE to the first parameter of the request before the increase, but it calls OPGET with a maximum of 0 parameters, which copies none, so SAGE takes the value of the unset array A(1) and the age of the request does not reach it (`vcovr/cvbrow.f:500-512`, `base/opfind.f:96-106`; see the section Shrub models of the chapter Cover Extension).", "",
-  "SHRBLAYR", "4", "One of the two ways to calibrate the shrub predictions (p. 16). Fields 1, 3 and 5: the average height of the shrub layers 1 to 3 (feet); fields 2, 4 and 6: the percent cover of the layers; up to three layers, in any order. The scaling factors are computed once, at the start of the first cycle, are applied until a thinning occurs, and are printed in the Shrub Model Calibration Statistics display. The keyword should not be used with SHRUBPC and SHRUBHT.", "Sets LCAL1 and LCALIB, stores the six fields, counts the layers with a cover field that is not blank (NKLASS), adds up the covers (SUMCVR), and sorts the layers by decreasing height with a bubble sort that moves the cover with the height; the echo lists the first NKLASS layers (`covr/cvin.f:245-291`). CVIN does not test for SHRUBPC or SHRUBHT in the same run. CVBROW turns the calibration off after a thinning (`vcovr/cvbrow.f:537`).", "",
-  "SHRUBHT", "5", "Calibration of the height of individual species (pp. 17-19). A record with the keyword only is followed by up to four supplemental records of eight fields of 10 columns; columns 1 to 4 of a field hold the abbreviation of the species of table 1 of the GTR (31 species) and columns 5 to 10 hold the height in feet; an entry of -999 in the species field ends the data; a species with no entry is not calibrated, and a species entered with 0.0 gets a probability of occurrence of 0. The scaling factor of a species is the observed value divided by the predicted value at the start of the projection.", "Sets LCAL2 and LCALIB, reads up to four records with the format 8(A4,F6.1), finds each abbreviation in the list of the 31 names, a blank and -999 with CH4BSR, stores the height in SHRBHT, ends at -999, and gives the error FVS01 for a name that is not in the list (`covr/cvin.f:293-334`). SHRBHT starts at -99999.0, which stands for no observation (`covr/cvinit.f:50`). When the four records have no -999, the statements go on into the code of SHRUBPC (`covr/cvin.f:334-335`), which reads four more records as cover data.", "",
-  "SHRUBPC", "6", "As SHRUBHT, with the percent cover of the species in columns 5 to 10 of a field (pp. 17-19).", "As SHRUBHT, with the format 8(A4,F6.1), the array SHRBPC (starting at -99999.0, `covr/cvinit.f:51`), and a read of 4 records (`covr/cvin.f:336-374`). An end of file while reading the records gives the error FVS02 (`covr/cvin.f:379-382`).", "",
-  "SHOWSHRB", "13", "Selects up to six species to display in addition to the nine with the most cover (p. 19). One supplemental record has the abbreviations right-justified in six fields of 10 columns.", "Sets LSHOW, reads one record with the format 6(6X,A4), counts the names that are in the list in NSHOW, and stores the index of each name in ISHOW; a name that is not in the list gives the error FVS01 (`covr/cvin.f:426-451`).", "",
-  "NOCOVOUT", "8", "Suppresses the Canopy Cover Statistics display (default: printed) (p. 19).", "Sets LCOVER to false (`covr/cvin.f:390-395`).", "",
-  "NOSHBOUT", "9", "Suppresses the Shrub Statistics display (default: printed) (p. 19).", "Sets LSHRUB to false (`covr/cvin.f:397-401`).", "",
-  "NOSUMOUT", "10", "Suppresses the Canopy and Shrubs Summary display (default: printed) (p. 19).", "Sets LCVSUM to false (`covr/cvin.f:403-408`).", "",
-  "DATELIST", "-", "Prints the date of the last revision of the COVER subprograms and common areas (p. 19).", "Not in the table of CVIN, where the position 11 is blank (`covr/cvin.f:104-106`, `409-411`); FNDKEY does not find the keyword and the message FVS01 is written (`covr/cvin.f:152-160`).", "",
-  "DEBUG", "7", "Prints the results of most calculations for all tree and shrub records; field 1 is the cycle (default all cycles) (p. 19).", "The keyword is in the table and writes the message that DEBUG is no longer processed as a COVER option and that the standard debug procedures are to be used (`covr/cvin.f:383-388`). CVIN, CVBROW, CVCBMS and CVSHAP test for a standard debug request with DBCHK (`covr/cvin.f:116`, `vcovr/cvbrow.f:400`, `vcovr/cvcbms.f:265`, `vcovr/cvshap.f:331`).", "",
-  "END", "1", "Ends the COVER keywords and returns control to the main program (p. 19).", "Writes END COVER OPTIONS and returns to INITRE (`covr/cvin.f:167-171`).", "",
-  "CVNOHEAD", "14", "Not in the GTR.", "Field 1, when it is not blank, is the data set reference number (CVINIT sets 24); sets LCVNOH (`covr/cvin.f:453-459`, `covr/cvinit.f:32-33`). CVNOHD then writes the cover statistics to that data set without headings: one line for each cycle from the first COVER cycle, and one more line after a thinning, with the plot identification, the management code, the year, the pass, the time since disturbance and the shrub and tree values; the shrub columns are left out when the time since disturbance is above 40 years (`covr/cvnohd.f:41-98`).", ""
+  ~Keyword, ~Name, ~Variants, ~Description, ~Usage,
+  "COVER", "initialize COVER extension", "BM, CI, EC, EM, KT, NC, NI, SO, TT, UT, WS", "Guide: Signifies the beginning of keywords for the Cover extension. The Cover extension has its own unique set of keywords (see GTR INT-190, Cover: A User's Guide...) The COVER keyword sequence must be terminated with an END keyword. GTR INT-190: Begins the keywords of the extension (p. 14). Field 1: the cycle in which the COVER calculations begin, and they continue in all later cycles (default: the start of the projection). Field 2: the data set reference number of the output (default 18). Source: Field 1 sets IDT, which is 1 when the field is not above 0, and OPNEW schedules the activity 900 with no parameters (`covr/cvin.f:414-420`); CVBROW sets LCOV and the first cycle ICVBGN when it finds the activity (`vcovr/cvbrow.f:410-421`), and CVGO tests whether the activity is scheduled or waits for an event (`covr/cvgo.f`). Field 2, when it is not blank, sets JOSHRB (`covr/cvin.f:421`); CVINIT sets JOSHRB to the unit of the main output file (`covr/cvinit.f:28`), so the default is the main output file and not 18 (the guide says 16).", "",
+  "CANOPY", "", "", "GTR INT-190: Invokes the crown cover options: the crown width, crown shape and foliage biomass of each tree record, and the tree cover statistics of the stand (p. 14). No fields. Source: Sets LCNOP and COVOPT = 2 (`covr/cvin.f:175-179`). A field 1, which the GTR does not have, sets COVOPT, the option of the foliage biomass equation of CVCBMS: 1 for the equations with the tree age and 2 for the equations with the diameter increment (`covr/cvin.f:180-183`, `vcovr/cvcbms.f:304-314`). For a COVOPT of 1, CVCBMS computes the age as ITRE(i) + IY(ICYC+1) - IY(1) (`vcovr/cvcbms.f:302`), and ITRE is the number of the plot of the tree (`common/ARRAYS.F77:185`); the comments say that the option is not used because the model does not carry tree ages (`covr/cvin.f:16`, `vcovr/cvcbms.f:304-305`).", "",
+  "SHRUBS", "", "", "GTR INT-190: Computes the shrub statistics (p. 14). Field 1: the years since the stand disturbance (default: the stand age of STDINFO, or 3 years if the age is not given). Field 2: the habitat type code, which has to be one of the codes of table 2 of the GTR (default: the habitat type of the stand). Field 3: the physiographic type, 1 bottom, 2 lower slope, 3 midslope, 4 upper slope and 5 ridge (default 2). Field 4: the type of disturbance, 1 none, 2 mechanical, 3 burn and 4 road (default 1). The shrub values are computed only when the time since disturbance is from 3 to 40 years. Source: Sets LBROW; SAGE is -1 when field 1 is blank, IHTYPE is 0 when field 2 is blank, IPHYS is 2 and IDIST is 1 when the fields 3 and 4 are blank, and the values of the fields 3 and 4 are not checked (`covr/cvin.f:188-243`). At the start of the projection CVBROW sets SAGE to the stand age when it is negative and to 3.0 when it is below 3 (`vcovr/cvbrow.f:475-479`), and IHTYPE to the habitat type of the stand when it is 0 (`vcovr/cvbrow.f:441`); a habitat type that is not one of the 34 codes of IHCODE, which are the codes of table 2 of the GTR, turns the shrub option off with a warning and the return code 10 (`vcovr/cvbrow.f:446-454`, `277-280`). In each cycle SAGE is increased by the cycle length, and it is set to 3.0 after a thinning that leaves a crown area of 50 percent of the acre or less and removes at least 20 percent of the volume (`vcovr/cvbrow.f:515-516`, `526-537`). CVBROW looks for a RESETAGE request (the activity 443) and sets SAGE to the first parameter of the request before the increase, but it calls OPGET with a maximum of 0 parameters, which copies none, so SAGE takes the value of the unset array A(1) and the age of the request does not reach it (`vcovr/cvbrow.f:500-512`, `base/opfind.f:96-106`; see the section Shrub models of the chapter Cover Extension).", "",
+  "SHRBLAYR", "", "", "GTR INT-190: One of the two ways to calibrate the shrub predictions (p. 16). Fields 1, 3 and 5: the average height of the shrub layers 1 to 3 (feet); fields 2, 4 and 6: the percent cover of the layers; up to three layers, in any order. The scaling factors are computed once, at the start of the first cycle, are applied until a thinning occurs, and are printed in the Shrub Model Calibration Statistics display. The keyword should not be used with SHRUBPC and SHRUBHT. Source: Sets LCAL1 and LCALIB, stores the six fields, counts the layers with a cover field that is not blank (NKLASS), adds up the covers (SUMCVR), and sorts the layers by decreasing height with a bubble sort that moves the cover with the height; the echo lists the first NKLASS layers (`covr/cvin.f:245-291`). CVIN does not test for SHRUBPC or SHRUBHT in the same run. CVBROW turns the calibration off after a thinning (`vcovr/cvbrow.f:537`).", "",
+  "SHRUBHT", "", "", "GTR INT-190: Calibration of the height of individual species (pp. 17-19). A record with the keyword only is followed by up to four supplemental records of eight fields of 10 columns; columns 1 to 4 of a field hold the abbreviation of the species of table 1 of the GTR (31 species) and columns 5 to 10 hold the height in feet; an entry of -999 in the species field ends the data; a species with no entry is not calibrated, and a species entered with 0.0 gets a probability of occurrence of 0. The scaling factor of a species is the observed value divided by the predicted value at the start of the projection. Source: Sets LCAL2 and LCALIB, reads up to four records with the format 8(A4,F6.1), finds each abbreviation in the list of the 31 names, a blank and -999 with CH4BSR, stores the height in SHRBHT, ends at -999, and gives the error FVS01 for a name that is not in the list (`covr/cvin.f:293-334`). SHRBHT starts at -99999.0, which stands for no observation (`covr/cvinit.f:50`). When the four records have no -999, the statements go on into the code of SHRUBPC (`covr/cvin.f:334-335`), which reads four more records as cover data.", "",
+  "SHRUBPC", "", "", "GTR INT-190: As SHRUBHT, with the percent cover of the species in columns 5 to 10 of a field (pp. 17-19). Source: As SHRUBHT, with the format 8(A4,F6.1), the array SHRBPC (starting at -99999.0, `covr/cvinit.f:51`), and a read of 4 records (`covr/cvin.f:336-374`). An end of file while reading the records gives the error FVS02 (`covr/cvin.f:379-382`).", "",
+  "SHOWSHRB", "", "", "GTR INT-190: Selects up to six species to display in addition to the nine with the most cover (p. 19). One supplemental record has the abbreviations right-justified in six fields of 10 columns. Source: Sets LSHOW, reads one record with the format 6(6X,A4), counts the names that are in the list in NSHOW, and stores the index of each name in ISHOW; a name that is not in the list gives the error FVS01 (`covr/cvin.f:426-451`).", "",
+  "NOCOVOUT", "", "", "GTR INT-190: Suppresses the Canopy Cover Statistics display (default: printed) (p. 19). Source: Sets LCOVER to false (`covr/cvin.f:390-395`).", "",
+  "NOSHBOUT", "", "", "GTR INT-190: Suppresses the Shrub Statistics display (default: printed) (p. 19). Source: Sets LSHRUB to false (`covr/cvin.f:397-401`).", "",
+  "NOSUMOUT", "", "", "GTR INT-190: Suppresses the Canopy and Shrubs Summary display (default: printed) (p. 19). Source: Sets LCVSUM to false (`covr/cvin.f:403-408`).", "",
+  "DATELIST", "", "", "GTR INT-190: Prints the date of the last revision of the COVER subprograms and common areas (p. 19). Source: Not in the table of CVIN, where the position 11 is blank (`covr/cvin.f:104-106`, `409-411`); FNDKEY does not find the keyword and the message FVS01 is written (`covr/cvin.f:152-160`).", "",
+  "DEBUG", "", "", "GTR INT-190: Prints the results of most calculations for all tree and shrub records; field 1 is the cycle (default all cycles) (p. 19). Source: The keyword is in the table and writes the message that DEBUG is no longer processed as a COVER option and that the standard debug procedures are to be used (`covr/cvin.f:383-388`). CVIN, CVBROW, CVCBMS and CVSHAP test for a standard debug request with DBCHK (`covr/cvin.f:116`, `vcovr/cvbrow.f:400`, `vcovr/cvcbms.f:265`, `vcovr/cvshap.f:331`).", "",
+  "END", "", "", "GTR INT-190: Ends the COVER keywords and returns control to the main program (p. 19). Source: Writes END COVER OPTIONS and returns to INITRE (`covr/cvin.f:167-171`).", "",
+  "CVNOHEAD", "", "", "GTR INT-190: Not in the GTR. Source: Field 1, when it is not blank, is the data set reference number (CVINIT sets 24); sets LCVNOH (`covr/cvin.f:453-459`, `covr/cvinit.f:32-33`). CVNOHD then writes the cover statistics to that data set without headings: one line for each cycle from the first COVER cycle, and one more line after a thinning, with the plot identification, the management code, the year, the pass, the time since disturbance and the shrub and tree values; the shrub columns are left out when the time since disturbance is above 40 years (`covr/cvnohd.f:41-98`).", ""
 )
 
-kable(d_cover_keywords,
-      col.names = c("Keyword", "Option", "GTR INT-190 (Moeur 1985)", "Source (file and line)", "Usage"),
-      caption = "Table D-15: Cover Extension keywords of the GTR and of the source (sources: Moeur 1985, GTR INT-190, pp. 13-19 and 49; covr/cvin.f; covr/cvinit.f; vcovr/cvbrow.f; vcovr/cvcbms.f)",
-      booktabs = TRUE) %>%
-  kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
-  column_spec(1, bold = TRUE, width = "7em") %>%
-  column_spec(2, width = "4em") %>%
-  column_spec(3, width = "26em") %>%
-  column_spec(4, width = "34em") %>%
-  column_spec(5, width = "12em")
+appx_d_show(d_cover_keywords, "Table D-14: Cover Extension keywords of the guide, of the GTR and of the source")
 ```
 
 The listed differences are these. The GTR says that the output goes to the data set 18 by default, the guide says 16, and the source writes to the main output file when field 2 is blank. DATELIST is in the GTR and not in the source; CVNOHEAD is in the source and not in the GTR; DEBUG is in both but the source does not process it. CANOPY has a field 1 in the source and none in the GTR. The guide lists 11 variants and the source compiles the extension in 19. The values of the fields 3 and 4 of SHRUBS are not checked by CVIN, and they index arrays (PPHYS and PDIST in CVSCON, and TDTSD, H11DTS and H16DTS with 4 elements in CVBROW; `covr/cvscon.f:492-493`, `vcovr/cvbrow.f:289-291`, `572`, `622`, `631`). These points are in the open points of `OpenQuestions.md`.
 
 ## Regeneration Establishment {-}
 
-ESTAB begins the keyword sequence of the Regeneration Establishment Extension, which ends with the END keyword (`vbase/initre.f`, the option of the keyword calls the keyword processor of the extension). The guide has an entry for ESTAB in its keyword reference (page 29), which its group list (page 6) omits, and an entry in the Regeneration Establishment chapter (page 104). Table D-16 has both entries, in adjacent rows. The Regeneration Establishment chapter of the guide (pages 101 to 111) describes 27 keywords. They are read between the ESTAB keyword and its END keyword by subroutine ESIN, which is `estb/esin.f` in the variants ak, ci, em, ie, kt and `strp/esin.f` in bm, ca, cr, cs, ec, hi, ls, nc, ne, oc, op, pn, sn, so, tt, ut, wc, ws (and, as `metric/strp/esin.f`, bc, on) (bin/FVS*_sourceList.txt); both files have the same keyword table (29 names, `estb/esin.f:53` and `strp/esin.f:49`). The guide lists the variants of each keyword in the Variants column.
+ESTAB begins the keyword sequence of the Regeneration Establishment Extension, which ends with the END keyword (`vbase/initre.f`, the option of the keyword calls the keyword processor of the extension). The guide has an entry for ESTAB in its keyword reference (page 29), which its group list (page 6) omits, and an entry in the Regeneration Establishment chapter (page 104). Table D-15 has both entries, in adjacent rows. The Regeneration Establishment chapter of the guide (pages 101 to 111) describes 27 keywords. They are read between the ESTAB keyword and its END keyword by subroutine ESIN, which is `estb/esin.f` in the variants ak, ci, em, ie, kt and `strp/esin.f` in bm, ca, cr, cs, ec, hi, ls, nc, ne, oc, op, pn, sn, so, tt, ut, wc, ws (and, as `metric/strp/esin.f`, bc, on) (bin/FVS*_sourceList.txt); both files have the same keyword table (29 names, `estb/esin.f:53` and `strp/esin.f:49`). The guide lists the variants of each keyword in the Variants column.
 
 ```{r appx-d-other-regen, echo=FALSE}
 d_other_regen <- tibble::tribble(
@@ -16893,86 +16863,78 @@ d_other_regen <- tibble::tribble(
   "THRSHOLD", "automatic regeneration THReSHOLDs", "AK, CI, EM, KT, NI", "Changes the threshold values that schedule automatic regeneration tallies following thinnings. Values refer to the percentage of either trees per acre or total cubic foot volume removed in the thinnings.", ""
 )
 
-appx_d_show(d_other_regen, "Table D-16: Regeneration Establishment keywords of the guide (source: keyword reference guide, pages 29 and 101 to 111)")
+appx_d_show(d_other_regen, "Table D-15: Regeneration Establishment keywords of the guide")
 ```
 
 ## Fire and Fuels Extension {-}
 
-The keyword sequence of the Fire and Fuels Extension ends with the END keyword. The guide has an entry for FMIN among the keywords that its group list (page 6) omits, and Table D-17 has that entry. Table D-18 has the keywords of the table of the source. Rows from the source are built as described in the section "Forest health".
-
-```{r appx-d-fire-guide, echo=FALSE}
-d_fire_guide <- tibble::tribble(
-  ~Keyword, ~Name, ~Variants, ~Description, ~Usage,
-  "FMIN", "Fire Model INitialization", "All", "Signifies the beginning of keywords for the Fire and Fuels Extension. This extension has its own unique set of keywords.", ""
-)
-
-appx_d_show(d_fire_guide, "Table D-17: The Fire and Fuels Extension keyword that begins its sequence (source: keyword reference guide, p. 34)")
-```
+The keyword sequence of the Fire and Fuels Extension ends with the END keyword. The guide has an entry for FMIN among the keywords that its group list (page 6) omits, and Table D-16 has that entry in its first row. The rows after it have the keywords of the table of the source. Rows from the source are built as described in the section "Forest health".
 
 FMIN (`vbase/initre.f:3732`) begins the keywords of the Fire and Fuels Extension. Their table is at `fire/base/fmin.f:43`, and the file is in the source lists of ak, bm, ca, ci, cr, cs, ec, em, hi, ie, kt, ls, nc, ne, oc, op, pn, sn, so, tt, ut, wc, ws (and, as `metric/fire/base/fmin.f`, bc, on). The table has 56 keywords. The last rows, USECFIM and CFIMCALC, are in the table of `metric/fire/base/fmin.f` only (56 names), which the source lists of the variants named above use in place of `fire/base/fmin.f`.
 
 ```{r appx-d-other-fmin, echo=FALSE}
 d_other_fmin <- tibble::tribble(
-  ~Keyword, ~Option, ~Source, ~In_Guide, ~Text, ~Usage,
-  "SALVSP", "1", "fire/base/fmin.f:149", "No", "SET THE SPECIES TO BE CUT, OR LEFT, IN A SALVAGE OPERATION. ONCE IN EFFECT IT STAYS IN EFFECT UNTIL RESET.", "",
-  "END", "2", "fire/base/fmin.f:211", "Yes", "Echo of the source: END OF FIRE MODEL OPTIONS", "",
-  "SVIMAGES", "3", "fire/base/fmin.f:217", "No", "No comment or echo text that describes the keyword.", "",
-  "BURNREPT", "4", "fire/base/fmin.f:223", "No", "Echo of the source: THE BURN CONDITIONS REPORT WILL BE WRITTEN WHEN A FIRE OCCURS", "",
-  "MOISTURE", "5", "fire/base/fmin.f:237", "No", "SET THE FUEL MOISTURE CONDITIONS FOR THE DIFFERENT FUEL CATEGORIES FOR VARIOUS STANDS IN A GIVEN YEAR. The source reports that it is a stand-level keyword only.", "",
-  "SIMFIRE", "6", "fire/base/fmin.f:292", "No", "SET THE CONDITIONS UNDER WHICH THE FIRE WILL OCCUR: WIND, TEMPERATURE AND FUEL MOISTURES. SET THE MORTALITY CODE (0 = TURN OFF FFE MORTALITY, 1 = FFE ESTIMATES MORTALITY). SET THE % OF THE STAND BURNED. SET THE SEASON OF THE BURN. 1 = early spring (compact leaves), 2 = before greenup, 3 = after greenup, 4 = fall The source reports that it is a stand-level keyword only.", "",
-  "FLAMEADJ", "7", "fire/base/fmin.f:365", "No", "SELECT THE TYPE OF FIRE WHICH WILL OCCUR (INCLUDING FLAME LENGTH OR FLAME LENGTH MULTIPLIER, AND PERCENT OF TREES EXPERIENCING CROWNING). The source reports that it is a stand-level keyword only.", "",
-  "POTFIRE", "8", "fire/base/fmin.f:441", "No", "GENERATE THE POTENTIAL FIRE (FLAME LENGTH) REPORT. RETREIVE AN ID NUMBER FOR THE REPORT. The source reports that it is a stand-level keyword only.", "",
-  "SNAGFALL", "9", "fire/base/fmin.f:464", "No", "SET THE NEW FALL RATE PARAMETERS FOR THE SNAG MODEL. NOTE THAT MORE THAN ONE SUPPLEMENTAL RECORD IS REQUIRED IF ENTERING MULTIPLE SPECIES.", "",
-  "SNAGBRK", "10", "fire/base/fmin.f:504", "No", "THIS KEYWORD USED TO BE USED TO SET THE \"HEIGHT-LOSS CORRECTION FACTOR\" FOR EACH SPECIES, AND (FOR ALL SPECIES) THE PROPORTION OF SNAGS THAT ARE INITIALLY SOFT, THE MULTIPLIER FOR ADJUSTING THE HEIGHT-LOSS RATE OF INITIALLY SOFT SNAGS AND THE BASE RATE TO USE FOR ALL SPECIES FOR THE FIRST AND LAST 50% OF HEIGHT LOSS. THIS KEYWORD IS NOW CHANGED SO THAT USERS SPECIFY, FOR EVERY SPECIES AND ...", "",
-  "SNAGDCAY", "11", "fire/base/fmin.f:633", "No", "SET THE NEW DECAY RATE PARAMETERS FOR THE MODEL", "",
-  "SNAGOUT", "12", "fire/base/fmin.f:661", "No", "PRINT THE SNAG OUTPUT TABLE. USERS MAY SELECT ONE/SEVERAL/ALL STANDS IN ONE/PERIODIC/ALL YEARS The source reports that it is a stand-level keyword only.", "",
-  "SNAGCLAS", "13", "fire/base/fmin.f:704", "No", "ENTER THE LOWER BOUND OF THE CLASSES BY WHICH TO GROUP THE SNAG LIST OUTPUT", "",
-  "LANDOUT", "14", "fire/base/fmin.f:730", "No", "REQUEST THAT THE LANDSCAPE OUTPUT TABLES BE PRINTED. THERE ARE THREE: 1) FUEL LOADING LEVELS, 2) FUEL MODEL, 3) FIRE INFO (EFFECTS/POTENTIAL FLAMES). USING THE KEYWORD MEANS THAT THE OUTPUT FILES WILL BE PRINTED (EVEN IF NONE OF THE FIELDS ARE ENTERED) UNLESS THE USER ENTERS A VALUE <= 0. The source reports that it is a landscape-level keyword only.", "",
-  "FUELOUT", "15", "fire/base/fmin.f:787", "No", "No comment or echo text that describes the keyword. The source reports that it is a stand-level keyword only.", "",
-  "FUELDCAY", "16", "fire/base/fmin.f:806", "No", "CHANGE THE TOTAL DECAY RATE OF FUELS. [LANDSCAPE-LEVEL]", "",
-  "DUFFPROD", "17", "fire/base/fmin.f:887", "No", "CHANGE THE PROPORTION OF THE DECAY RATE THAT GOES TO DUFF (AS OPPOSED TO GOING TO THE AIR). THIS CAN BE DONE FOR THE 3 SMALLEST FUEL CATEGORIES, EVERYTHING LARGER THAN 3\" AND LITTER.", "",
-  "MOREOUT", "18", "fire/base/fmin.f:956", "No", "A TOP-SECRET KEYWORD THAT ALLOWS US MODELLERS TO GET SOME ADDITIONAL OUTPUT", "",
-  "FUELPOOL", "19", "fire/base/fmin.f:967", "No", "SET THE FUEL DECAY POOL THAT EACH SPECIES BELONGS TO.", "",
-  "SALVAGE", "20", "fire/base/fmin.f:993", "No", "THIS KEYWORD ALLOWS USERS TO REMOVE SNAGS FROM THE SNAG LIST. The source reports that it is a stand-level keyword only.", "",
-  "FUELINIT", "21", "fire/base/fmin.f:1066", "No", "THIS KEYWORD SETS THE INITIAL HARD/SOUND FUEL VALUES, PLUS LITTER AND DUFF IF THEY ARE TO BE DIFFERENT THAN THE DEFAULT ONES. The source reports that it is a stand-level keyword only.", "",
-  "SNAGINIT", "22", "fire/base/fmin.f:1119", "No", "THIS KEYWORD ALLOWS USERS TO ADD ADDITIONAL SNAGS TO ONE OR MORE STANDS The source reports that it is a stand-level keyword only.", "",
-  "PILEBURN", "23", "fire/base/fmin.f:1161", "No", "SET UP JACKPOT AND PILE BURNS. The source reports that it is a stand-level keyword only.", "",
-  "SNAGPBN", "24", "fire/base/fmin.f:1233", "No", "CHANGE THE PARAMETERS WHICH SET THE RATE AT WHICH SNAGS FALL AFTER A BURN.", "",
-  "FUELTRET", "25", "fire/base/fmin.f:1264", "No", "SET THE TYPE OF FUEL TREATMENT AND HARVEST TYPE THAT WAS DONE. NOTE THAT THIS KEYWORD WILL ONLY AFFECT FIRE INTENSITY AND ONLY WITHIN 5 YEARS AFTER A STAND ENTRY. The source reports that it is a stand-level keyword only.", "",
-  "STATFUEL", "26", "fire/base/fmin.f:1323", "No", "DISABLE THE DYNAMIC FUEL MODEL FOR THE ENTIRE LANDSCAPE", "",
-  "FUELREPT", "27", "fire/base/fmin.f:1334", "No", "PRODUCE THE FUEL CONSUMPTION AND PHYSICAL EFFECTS REPORT. RETREIVE THE ID NUMBER FOR THE REPORT.", "",
-  "MORTREPT", "28", "fire/base/fmin.f:1352", "No", "PRODUCE THE TREE MORTALITY REPORT. RETREIVE THE ID NUMBER FOR THE REPORT.", "",
-  "FUELMULT", "29", "fire/base/fmin.f:1368", "No", "CHANGE THE TOTAL DECAY RATE OF FUELS USING A MULTIPLIER", "",
-  "POTFMOIS", "30", "fire/base/fmin.f:1391", "No", "CHANGE THE WIND AND MOISTURE CONDITIONS FOR THE POTENTIAL FLAME REPORT", "",
-  "SNAGSUM", "31", "fire/base/fmin.f:1443", "No", "REQUEST A SNAG REPORT SUMMARY", "",
-  "MORTCLAS", "32", "fire/base/fmin.f:1458", "No", "SET-UP THE SIZE CLASSES FOR REPORTING FIRE-BASED MORTALITY", "",
-  "DROUGHT", "33", "fire/base/fmin.f:1475", "No", "DEFINE THE YEARS IN WHICH A DROUGHT OR DORMANT YEAR OCCURS The source reports that it is a stand-level keyword only.", "",
-  "FUELMOVE", "34", "fire/base/fmin.f:1515", "No", "TRANSFER FUELS FROM ONE SIZE CATEGORY TO ANOTHER. TRANSFERS MAY INCLUDE LARGER TO SMALLER, SMALLER TO LARGER. IMPORTING AND EXPORTING MAY OCCUR. NOTE THAT THE SEQUENCE OF CATEGORIES IS NOT ORDERED SMALLEST TO LARGEST: LITTER AND DUFF ARE IN THE HIGHEST POSITIONS The source reports that it is a stand-level keyword only.", "",
-  "POTFWIND", "35", "fire/base/fmin.f:1658", "No", "Echo of the source: FIRE WIND SPEEDS USED FOR CALCULATING POTENTIAL FLAME LENGTHS ARE", "",
-  "POTFTEMP", "36", "fire/base/fmin.f:1671", "No", "Echo of the source: FIRE TEMPERATURES USED FOR CALCULATING POTENTIAL FLAME LENGTHS ARE", "",
-  "SNAGPSFT", "37", "fire/base/fmin.f:1683", "No", "SET THE PROPORTION OF EACH SPECIES THAT IS INITIALLY SOFT NOTE THE TWO CHANGES: THIS USED TO BE PART OF THE SNAGBRK KEYWORD AND THIS DID NOT USE TO VARY BY SPECIES.", "",
-  "FUELMODL", "38", "fire/base/fmin.f:1717", "No", "SET THE FUEL MODELS TO BE USED INSTEAD OF THE MODEL AUTOMATICALLY DETERMINING THE APPROPRIATE ONES (ADDED FEB 2002)", "",
-  "DEFULMOD", "39", "fire/base/fmin.f:1795", "No", "DEFINE NEW OR ALTER EXISTING FUEL MODELS (ADDED MARCH 2002)", "",
-  "CANCALC", "40", "fire/base/fmin.f:1972", "No", "SET OPTIONS FOR CALCULATION OF CANOPY BASE HEIGHT AND CANOPY BULK DENSITY. The source reports that it is a stand-level keyword only.", "",
-  "POTFSEAS", "41", "fire/base/fmin.f:2000", "No", "Echo of the source: SEASONS USED FOR CALCULATING POTENTIAL FIRE BEHAVIOR ARE", "",
-  "POTFPAB", "42", "fire/base/fmin.f:2012", "No", "Echo of the source: % AREA BURNED VALUES USED FOR CALCULATING POTENTIAL FIRE EFFECTS ARE", "",
-  "SOILHEAT", "43", "fire/base/fmin.f:2024", "No", "Echo of the source: SOIL HEATING WILL BE ESTIMATED AND REPORTED WHEN A FIRE OCCURS", "",
-  "CARBREPT", "44", "fire/base/fmin.f:2042", "No", "No comment or echo text that describes the keyword. The source reports that it is a stand-level keyword only.", "",
-  "CARBCUT", "45", "fire/base/fmin.f:2062", "No", "No comment or echo text that describes the keyword. The source reports that it is a stand-level keyword only.", "",
-  "CARBCALC", "46", "fire/base/fmin.f:2082", "No", "No comment or echo text that describes the keyword. The source reports that it is a stand-level keyword only.", "",
-  "CANFPROF", "47", "fire/base/fmin.f:2118", "No", "No comment or echo text that describes the keyword. The source reports that it is a stand-level keyword only.", "",
-  "FUELFOTO", "48", "fire/base/fmin.f:2137", "No", "THIS KEYWORD SETS THE INITIAL FUEL VALUES USING FUELS PHOTO SERIES INFORMATION. The source reports that it is a stand-level keyword only.", "",
-  "FIRECALC", "49", "fire/base/fmin.f:2293", "No", "No comment or echo text that describes the keyword. The source reports that it is a stand-level keyword only.", "",
-  "FMODLIST", "50", "fire/base/fmin.f:2375", "No", "No comment or echo text that describes the keyword. The source reports that it is a stand-level keyword only.", "",
-  "DWDVLOUT", "51", "fire/base/fmin.f:2420", "No", "No comment or echo text that describes the keyword. The source reports that it is a stand-level keyword only.", "",
-  "DWDCVOUT", "52", "fire/base/fmin.f:2439", "No", "No comment or echo text that describes the keyword. The source reports that it is a stand-level keyword only.", "",
-  "FUELSOFT", "53", "fire/base/fmin.f:2459", "No", "THIS KEYWORD SETS THE INITIAL SOFT/ROTTEN FUEL VALUES, IF THEY ARE TO BE DIFFERENT THAN THE DEFAULT ONES. The source reports that it is a stand-level keyword only.", "",
-  "FMORTMLT", "54", "fire/base/fmin.f:2506", "No", "SET THE SPECIES-SPECIFIC FIRE-CAUSED MORTALITY MULTIPLIER", "",
-  "USECFIM", "55 of the metric table", "metric/fire/base/fmin.f:2591", "No", "THIS KEYWORD TELLS THE MODEL TO USE THE CFIM FIRE CALCULATIONS INSTEAD OF THE DEFAULT FFE FIRE CALCULATIONS The source reports that it is a stand-level keyword only.", "",
-  "CFIMCALC", "56 of the metric table", "metric/fire/base/fmin.f:2669", "No", "THIS KEYWORD SETS SOME PARAMETERS THAT CONTROL THE MINI-SIMULATION INSIDE THE CFIM MODEL. The source reports that it is a stand-level keyword only.", ""
+  ~Keyword, ~Name, ~Variants, ~Description, ~Usage,
+  "FMIN", "Fire Model INitialization", "All", "Signifies the beginning of keywords for the Fire and Fuels Extension. This extension has its own unique set of keywords.", "",
+  "SALVSP", "", "All", "SET THE SPECIES TO BE CUT, OR LEFT, IN A SALVAGE OPERATION. ONCE IN EFFECT IT STAYS IN EFFECT UNTIL RESET.", "",
+  "END", "", "All", "Echo of the source: END OF FIRE MODEL OPTIONS", "",
+  "SVIMAGES", "", "All", "No comment or echo text that describes the keyword.", "",
+  "BURNREPT", "", "All", "Echo of the source: THE BURN CONDITIONS REPORT WILL BE WRITTEN WHEN A FIRE OCCURS", "",
+  "MOISTURE", "", "All", "SET THE FUEL MOISTURE CONDITIONS FOR THE DIFFERENT FUEL CATEGORIES FOR VARIOUS STANDS IN A GIVEN YEAR. The source reports that it is a stand-level keyword only.", "",
+  "SIMFIRE", "", "All", "SET THE CONDITIONS UNDER WHICH THE FIRE WILL OCCUR: WIND, TEMPERATURE AND FUEL MOISTURES. SET THE MORTALITY CODE (0 = TURN OFF FFE MORTALITY, 1 = FFE ESTIMATES MORTALITY). SET THE % OF THE STAND BURNED. SET THE SEASON OF THE BURN. 1 = early spring (compact leaves), 2 = before greenup, 3 = after greenup, 4 = fall The source reports that it is a stand-level keyword only.", "",
+  "FLAMEADJ", "", "All", "SELECT THE TYPE OF FIRE WHICH WILL OCCUR (INCLUDING FLAME LENGTH OR FLAME LENGTH MULTIPLIER, AND PERCENT OF TREES EXPERIENCING CROWNING). The source reports that it is a stand-level keyword only.", "",
+  "POTFIRE", "", "All", "GENERATE THE POTENTIAL FIRE (FLAME LENGTH) REPORT. RETREIVE AN ID NUMBER FOR THE REPORT. The source reports that it is a stand-level keyword only.", "",
+  "SNAGFALL", "", "All", "SET THE NEW FALL RATE PARAMETERS FOR THE SNAG MODEL. NOTE THAT MORE THAN ONE SUPPLEMENTAL RECORD IS REQUIRED IF ENTERING MULTIPLE SPECIES.", "",
+  "SNAGBRK", "", "All", "THIS KEYWORD USED TO BE USED TO SET THE \"HEIGHT-LOSS CORRECTION FACTOR\" FOR EACH SPECIES, AND (FOR ALL SPECIES) THE PROPORTION OF SNAGS THAT ARE INITIALLY SOFT, THE MULTIPLIER FOR ADJUSTING THE HEIGHT-LOSS RATE OF INITIALLY SOFT SNAGS AND THE BASE RATE TO USE FOR ALL SPECIES FOR THE FIRST AND LAST 50% OF HEIGHT LOSS. THIS KEYWORD IS NOW CHANGED SO THAT USERS SPECIFY, FOR EVERY SPECIES AND ...", "",
+  "SNAGDCAY", "", "All", "SET THE NEW DECAY RATE PARAMETERS FOR THE MODEL", "",
+  "SNAGOUT", "", "All", "PRINT THE SNAG OUTPUT TABLE. USERS MAY SELECT ONE/SEVERAL/ALL STANDS IN ONE/PERIODIC/ALL YEARS The source reports that it is a stand-level keyword only.", "",
+  "SNAGCLAS", "", "All", "ENTER THE LOWER BOUND OF THE CLASSES BY WHICH TO GROUP THE SNAG LIST OUTPUT", "",
+  "LANDOUT", "", "All", "REQUEST THAT THE LANDSCAPE OUTPUT TABLES BE PRINTED. THERE ARE THREE: 1) FUEL LOADING LEVELS, 2) FUEL MODEL, 3) FIRE INFO (EFFECTS/POTENTIAL FLAMES). USING THE KEYWORD MEANS THAT THE OUTPUT FILES WILL BE PRINTED (EVEN IF NONE OF THE FIELDS ARE ENTERED) UNLESS THE USER ENTERS A VALUE <= 0. The source reports that it is a landscape-level keyword only.", "",
+  "FUELOUT", "", "All", "No comment or echo text that describes the keyword. The source reports that it is a stand-level keyword only.", "",
+  "FUELDCAY", "", "All", "CHANGE THE TOTAL DECAY RATE OF FUELS. [LANDSCAPE-LEVEL]", "",
+  "DUFFPROD", "", "All", "CHANGE THE PROPORTION OF THE DECAY RATE THAT GOES TO DUFF (AS OPPOSED TO GOING TO THE AIR). THIS CAN BE DONE FOR THE 3 SMALLEST FUEL CATEGORIES, EVERYTHING LARGER THAN 3\" AND LITTER.", "",
+  "MOREOUT", "", "All", "A TOP-SECRET KEYWORD THAT ALLOWS US MODELLERS TO GET SOME ADDITIONAL OUTPUT", "",
+  "FUELPOOL", "", "All", "SET THE FUEL DECAY POOL THAT EACH SPECIES BELONGS TO.", "",
+  "SALVAGE", "", "All", "THIS KEYWORD ALLOWS USERS TO REMOVE SNAGS FROM THE SNAG LIST. The source reports that it is a stand-level keyword only.", "",
+  "FUELINIT", "", "All", "THIS KEYWORD SETS THE INITIAL HARD/SOUND FUEL VALUES, PLUS LITTER AND DUFF IF THEY ARE TO BE DIFFERENT THAN THE DEFAULT ONES. The source reports that it is a stand-level keyword only.", "",
+  "SNAGINIT", "", "All", "THIS KEYWORD ALLOWS USERS TO ADD ADDITIONAL SNAGS TO ONE OR MORE STANDS The source reports that it is a stand-level keyword only.", "",
+  "PILEBURN", "", "All", "SET UP JACKPOT AND PILE BURNS. The source reports that it is a stand-level keyword only.", "",
+  "SNAGPBN", "", "All", "CHANGE THE PARAMETERS WHICH SET THE RATE AT WHICH SNAGS FALL AFTER A BURN.", "",
+  "FUELTRET", "", "All", "SET THE TYPE OF FUEL TREATMENT AND HARVEST TYPE THAT WAS DONE. NOTE THAT THIS KEYWORD WILL ONLY AFFECT FIRE INTENSITY AND ONLY WITHIN 5 YEARS AFTER A STAND ENTRY. The source reports that it is a stand-level keyword only.", "",
+  "STATFUEL", "", "All", "DISABLE THE DYNAMIC FUEL MODEL FOR THE ENTIRE LANDSCAPE", "",
+  "FUELREPT", "", "All", "PRODUCE THE FUEL CONSUMPTION AND PHYSICAL EFFECTS REPORT. RETREIVE THE ID NUMBER FOR THE REPORT.", "",
+  "MORTREPT", "", "All", "PRODUCE THE TREE MORTALITY REPORT. RETREIVE THE ID NUMBER FOR THE REPORT.", "",
+  "FUELMULT", "", "All", "CHANGE THE TOTAL DECAY RATE OF FUELS USING A MULTIPLIER", "",
+  "POTFMOIS", "", "All", "CHANGE THE WIND AND MOISTURE CONDITIONS FOR THE POTENTIAL FLAME REPORT", "",
+  "SNAGSUM", "", "All", "REQUEST A SNAG REPORT SUMMARY", "",
+  "MORTCLAS", "", "All", "SET-UP THE SIZE CLASSES FOR REPORTING FIRE-BASED MORTALITY", "",
+  "DROUGHT", "", "All", "DEFINE THE YEARS IN WHICH A DROUGHT OR DORMANT YEAR OCCURS The source reports that it is a stand-level keyword only.", "",
+  "FUELMOVE", "", "All", "TRANSFER FUELS FROM ONE SIZE CATEGORY TO ANOTHER. TRANSFERS MAY INCLUDE LARGER TO SMALLER, SMALLER TO LARGER. IMPORTING AND EXPORTING MAY OCCUR. NOTE THAT THE SEQUENCE OF CATEGORIES IS NOT ORDERED SMALLEST TO LARGEST: LITTER AND DUFF ARE IN THE HIGHEST POSITIONS The source reports that it is a stand-level keyword only.", "",
+  "POTFWIND", "", "All", "Echo of the source: FIRE WIND SPEEDS USED FOR CALCULATING POTENTIAL FLAME LENGTHS ARE", "",
+  "POTFTEMP", "", "All", "Echo of the source: FIRE TEMPERATURES USED FOR CALCULATING POTENTIAL FLAME LENGTHS ARE", "",
+  "SNAGPSFT", "", "All", "SET THE PROPORTION OF EACH SPECIES THAT IS INITIALLY SOFT NOTE THE TWO CHANGES: THIS USED TO BE PART OF THE SNAGBRK KEYWORD AND THIS DID NOT USE TO VARY BY SPECIES.", "",
+  "FUELMODL", "", "All", "SET THE FUEL MODELS TO BE USED INSTEAD OF THE MODEL AUTOMATICALLY DETERMINING THE APPROPRIATE ONES (ADDED FEB 2002)", "",
+  "DEFULMOD", "", "All", "DEFINE NEW OR ALTER EXISTING FUEL MODELS (ADDED MARCH 2002)", "",
+  "CANCALC", "", "All", "SET OPTIONS FOR CALCULATION OF CANOPY BASE HEIGHT AND CANOPY BULK DENSITY. The source reports that it is a stand-level keyword only.", "",
+  "POTFSEAS", "", "All", "Echo of the source: SEASONS USED FOR CALCULATING POTENTIAL FIRE BEHAVIOR ARE", "",
+  "POTFPAB", "", "All", "Echo of the source: % AREA BURNED VALUES USED FOR CALCULATING POTENTIAL FIRE EFFECTS ARE", "",
+  "SOILHEAT", "", "All", "Echo of the source: SOIL HEATING WILL BE ESTIMATED AND REPORTED WHEN A FIRE OCCURS", "",
+  "CARBREPT", "", "All", "No comment or echo text that describes the keyword. The source reports that it is a stand-level keyword only.", "",
+  "CARBCUT", "", "All", "No comment or echo text that describes the keyword. The source reports that it is a stand-level keyword only.", "",
+  "CARBCALC", "", "All", "No comment or echo text that describes the keyword. The source reports that it is a stand-level keyword only.", "",
+  "CANFPROF", "", "All", "No comment or echo text that describes the keyword. The source reports that it is a stand-level keyword only.", "",
+  "FUELFOTO", "", "All", "THIS KEYWORD SETS THE INITIAL FUEL VALUES USING FUELS PHOTO SERIES INFORMATION. The source reports that it is a stand-level keyword only.", "",
+  "FIRECALC", "", "All", "No comment or echo text that describes the keyword. The source reports that it is a stand-level keyword only.", "",
+  "FMODLIST", "", "All", "No comment or echo text that describes the keyword. The source reports that it is a stand-level keyword only.", "",
+  "DWDVLOUT", "", "All", "No comment or echo text that describes the keyword. The source reports that it is a stand-level keyword only.", "",
+  "DWDCVOUT", "", "All", "No comment or echo text that describes the keyword. The source reports that it is a stand-level keyword only.", "",
+  "FUELSOFT", "", "All", "THIS KEYWORD SETS THE INITIAL SOFT/ROTTEN FUEL VALUES, IF THEY ARE TO BE DIFFERENT THAN THE DEFAULT ONES. The source reports that it is a stand-level keyword only.", "",
+  "FMORTMLT", "", "All", "SET THE SPECIES-SPECIFIC FIRE-CAUSED MORTALITY MULTIPLIER", "",
+  "USECFIM", "", "BC, ON", "THIS KEYWORD TELLS THE MODEL TO USE THE CFIM FIRE CALCULATIONS INSTEAD OF THE DEFAULT FFE FIRE CALCULATIONS The source reports that it is a stand-level keyword only.", "",
+  "CFIMCALC", "", "BC, ON", "THIS KEYWORD SETS SOME PARAMETERS THAT CONTROL THE MINI-SIMULATION INSIDE THE CFIM MODEL. The source reports that it is a stand-level keyword only.", ""
 )
 
-appx_d_src(d_other_fmin, "Table D-18: Fire and Fuels Extension keywords (source: fire/base/fmin.f)")
+appx_d_show(d_other_fmin, "Table D-16: Fire and Fuels Extension keywords")
 ```
 
 ## Climate Extension {-}
@@ -16981,18 +16943,18 @@ CLIMATE (`vbase/initre.f:5984`) begins the keywords of the Climate Extension. Th
 
 ```{r appx-d-other-climate, echo=FALSE}
 d_other_climate <- tibble::tribble(
-  ~Keyword, ~Option, ~Source, ~In_Guide, ~Text, ~Usage,
-  "END", "1", "clim/base/clin.f:89", "Yes", "Echo of the source: CLIMATE EXTENSION ACTIVE, END OF OPTIONS", "",
-  "CLIMDATA", "2", "clim/base/clin.f:101", "No", "No comment or echo text that describes the keyword.", "",
-  "MORTMULT", "3", "clim/base/clin.f:341", "Yes", "ACTIVITY CODE 2801. Echo: CLIMATE-CAUSED MORTALITY MULTIPLIERS FOR SPECIES", "",
-  "AUTOESTB", "4", "clim/base/clin.f:396", "No", "ACTIVITY CODE 2802", "",
-  "GROWMULT", "5", "clim/base/clin.f:442", "No", "ACTIVITY CODE 2803. Echo: CLIMATE-CAUSED GROWTH MULTIPLIER FOR SPECIES", "",
-  "MXDENMLT", "6", "clim/base/clin.f:492", "No", "ACTIVITY CODE 2804. Echo: CLIMATE-CAUSED MAXIMUM DENSITY ADJUSTMENT MULTIPLIER IS", "",
-  "CLIMREPT", "7", "clim/base/clin.f:529", "No", "Echo of the source: GENERATE FVS-CLIMATE REPORT", "",
-  "SETATTR", "8", "clim/base/clin.f:534", "No", "No comment or echo text that describes the keyword.", ""
+  ~Keyword, ~Name, ~Variants, ~Description, ~Usage,
+  "END", "", "All except AK, BC, CS, LS, NE, ON, SN", "Echo of the source: CLIMATE EXTENSION ACTIVE, END OF OPTIONS", "",
+  "CLIMDATA", "", "All except AK, BC, CS, LS, NE, ON, SN", "No comment or echo text that describes the keyword.", "",
+  "MORTMULT", "", "All except AK, BC, CS, LS, NE, ON, SN", "ACTIVITY CODE 2801. Echo: CLIMATE-CAUSED MORTALITY MULTIPLIERS FOR SPECIES", "",
+  "AUTOESTB", "", "All except AK, BC, CS, LS, NE, ON, SN", "ACTIVITY CODE 2802", "",
+  "GROWMULT", "", "All except AK, BC, CS, LS, NE, ON, SN", "ACTIVITY CODE 2803. Echo: CLIMATE-CAUSED GROWTH MULTIPLIER FOR SPECIES", "",
+  "MXDENMLT", "", "All except AK, BC, CS, LS, NE, ON, SN", "ACTIVITY CODE 2804. Echo: CLIMATE-CAUSED MAXIMUM DENSITY ADJUSTMENT MULTIPLIER IS", "",
+  "CLIMREPT", "", "All except AK, BC, CS, LS, NE, ON, SN", "Echo of the source: GENERATE FVS-CLIMATE REPORT", "",
+  "SETATTR", "", "All except AK, BC, CS, LS, NE, ON, SN", "No comment or echo text that describes the keyword.", ""
 )
 
-appx_d_src(d_other_climate, "Table D-19: Climate Extension keywords (source: clim/base/clin.f)")
+appx_d_show(d_other_climate, "Table D-17: Climate Extension keywords")
 ```
 
 ## ORGANON {-}
@@ -17001,46 +16963,46 @@ ORGANON (`vbase/initre.f:6206`) begins the keywords of the ORGANON keywords. The
 
 ```{r appx-d-other-organon, echo=FALSE}
 d_other_organon <- tibble::tribble(
-  ~Keyword, ~Option, ~Source, ~In_Guide, ~Text, ~Usage,
-  "END", "1", "vorganon/orin.f:106", "Yes", "Echo of the source: END OF ORGANON KEYWORDS", "",
-  "ORGINFO", "2", "vorganon/orin.f:116", "Yes", "F1 = MODEL TYPE = (1,2,3) F2 = UNEVEN-AGED = 0, EVEN-AGED = 1 F3 = NO MAXSDI_MORTALITY = 0, MAXSDI_MORTALITY = 1 F4 = HEIGHT CALIBRATION FLAG (0 = NO, 1 = YES (DEFAULT)) F5 = HEIGHT-TO-CROWN BASE CALIBRATION FLAG (0 = NO, 1 = YES (DEFAULT)) F6 = DIAMETER GROWTH CALIBRATION FLAG (0 = NO, 1 = YES (DEFAULT))", "",
-  "ORGVOLS", "3", "vorganon/orin.f:252", "No", "F1 = VOLUME COMPUTATION METHOD (0 is FVS NVEL EQUATIONS; 1 IS ORGANON OSU VOLUME EQUATIONS) DEFAULT IS 0 THESE VARIABLES ARE INITIALIZED IN SUBROUTINE **GRINIT**, AND ONLY USED IN THE CALL TO THE ORGANON **VOLCAL** SUBROUTINE WHEN ORGANON VOLUMES ARE BEING COMPUTED.", "",
-  "INPFILE", "4", "vorganon/orin.f:284", "Yes", "SUPPLEMENTAL RECORD = FILENAME USE UNIT NUMBER 80 FOR ORGANON .INP FILE INPUT", "",
-  "OSUCFVOL", "5", "vorganon/orin.f:330", "No", "DEFAULT VARIABLE F1 = SOFTWOODS CF TOP DIB, IN INCHES 0.0 CFTD F2 = SOFTWOODS CF STUMP HEIGHT, IN FEET 0.0 CFSH F3 = HARDWOODS CF TOP DIB, IN INCHES 0.0 CFTDHW THESE VARIABLES ARE: IN THE ORGANON.F77 COMMON BLOCK, INITIALIZED IN SUBROUTINE **GRINIT**, AND ONLY USED IN THE CALL TO THE ORGANON **VOLCAL** SUBROUTINE WHEN ORGANON VOLUMES ARE BEING COMPUTED (LORGVOLS=.TRUE.)", "",
-  "OSUBFVOL", "6", "vorganon/orin.f:375", "No", "DEFAULT VARIABLE F1 = BF TOP DIB, IN INCHES 6.0 LOGTD F2 = LOG TRIM ALLOWANCE, IN INCHES 8.0 LOGTA F3 = BF STUMP HT, IN FEET 0.0 LOGSH F4 = TARGET LOG LENGTH, IN FEET 32.0 LOGLL F5 = MINIMUM LOG LENGTH, IN FEET 8.0 LOGML THESE VARIABLES ARE: IN THE ORGANON.F77 COMMON BLOCK, INITIALIZED IN SUBROUTINE **GRINIT**, AND ONLY USED IN THE CALL TO THE ORGANON **VOLCAL** SUBROUTINE WHEN ORGANON VOLUMES ...", "",
-  "ORGOFF", "7", "vorganon/orin.f:436", "No", "Echo of the source: ORGANON GROWTH AND MORTALITY EQUATIONS TURNED OFF", ""
+  ~Keyword, ~Name, ~Variants, ~Description, ~Usage,
+  "END", "", "OC, OP", "Echo of the source: END OF ORGANON KEYWORDS", "",
+  "ORGINFO", "", "OC, OP", "F1 = MODEL TYPE = (1,2,3) F2 = UNEVEN-AGED = 0, EVEN-AGED = 1 F3 = NO MAXSDI_MORTALITY = 0, MAXSDI_MORTALITY = 1 F4 = HEIGHT CALIBRATION FLAG (0 = NO, 1 = YES (DEFAULT)) F5 = HEIGHT-TO-CROWN BASE CALIBRATION FLAG (0 = NO, 1 = YES (DEFAULT)) F6 = DIAMETER GROWTH CALIBRATION FLAG (0 = NO, 1 = YES (DEFAULT))", "",
+  "ORGVOLS", "", "OC, OP", "F1 = VOLUME COMPUTATION METHOD (0 is FVS NVEL EQUATIONS; 1 IS ORGANON OSU VOLUME EQUATIONS) DEFAULT IS 0 THESE VARIABLES ARE INITIALIZED IN SUBROUTINE **GRINIT**, AND ONLY USED IN THE CALL TO THE ORGANON **VOLCAL** SUBROUTINE WHEN ORGANON VOLUMES ARE BEING COMPUTED.", "",
+  "INPFILE", "", "OC, OP", "SUPPLEMENTAL RECORD = FILENAME USE UNIT NUMBER 80 FOR ORGANON .INP FILE INPUT", "",
+  "OSUCFVOL", "", "OC, OP", "DEFAULT VARIABLE F1 = SOFTWOODS CF TOP DIB, IN INCHES 0.0 CFTD F2 = SOFTWOODS CF STUMP HEIGHT, IN FEET 0.0 CFSH F3 = HARDWOODS CF TOP DIB, IN INCHES 0.0 CFTDHW THESE VARIABLES ARE: IN THE ORGANON.F77 COMMON BLOCK, INITIALIZED IN SUBROUTINE **GRINIT**, AND ONLY USED IN THE CALL TO THE ORGANON **VOLCAL** SUBROUTINE WHEN ORGANON VOLUMES ARE BEING COMPUTED (LORGVOLS=.TRUE.)", "",
+  "OSUBFVOL", "", "OC, OP", "DEFAULT VARIABLE F1 = BF TOP DIB, IN INCHES 6.0 LOGTD F2 = LOG TRIM ALLOWANCE, IN INCHES 8.0 LOGTA F3 = BF STUMP HT, IN FEET 0.0 LOGSH F4 = TARGET LOG LENGTH, IN FEET 32.0 LOGLL F5 = MINIMUM LOG LENGTH, IN FEET 8.0 LOGML THESE VARIABLES ARE: IN THE ORGANON.F77 COMMON BLOCK, INITIALIZED IN SUBROUTINE **GRINIT**, AND ONLY USED IN THE CALL TO THE ORGANON **VOLCAL** SUBROUTINE WHEN ORGANON VOLUMES ...", "",
+  "ORGOFF", "", "OC, OP", "Echo of the source: ORGANON GROWTH AND MORTALITY EQUATIONS TURNED OFF", ""
 )
 
-appx_d_src(d_other_organon, "Table D-20: ORGANON keywords (source: vorganon/orin.f)")
+appx_d_show(d_other_organon, "Table D-18: ORGANON keywords")
 ```
 
 ## Other {-}
 
-This section holds keywords that the six groups and the sections Event monitor keywords, Forest health, Economics, Cover, Regeneration Establishment, Fire and Fuels Extension, Climate Extension and ORGANON do not list. Table D-21 has the keywords that the keyword table of the source (`base/keywds.f`) holds and that the guide does not describe, apart from the forest health keywords, and the keywords of the guide that the table does not hold.
+This section holds keywords that the six groups and the sections Event monitor keywords, Forest health, Economics, Cover, Regeneration Establishment, Fire and Fuels Extension, Climate Extension and ORGANON do not list. Table D-19 has the keywords that the keyword table of the source (`base/keywds.f`) holds and that the guide does not describe, apart from the forest health keywords, and the keywords of the guide that the table does not hold.
 
 Rows from the guide and from the source are built as described in the section "Forest health".
 
 ### Keywords of the source table and of the guide that do not match {-}
 
-The keyword table of the base model is the array TABLE in `base/keywds.f:20-57`, which has 150 positions; the option processor of INITRE jumps to the code of the option by the position of the keyword (`vbase/initre.f:222-236`, a list of 147 labels). The positions 114, 118 and 120 are blank: the comment of option 114 says that the BGC extension was retired (`vbase/initre.f:4052-4058`), the comment of option 118 says that the previous option was an activity (`vbase/initre.f:4178-4185`), and the comment of option 120 says that the CRUZFILE keyword was removed on 23 July 2021 (`vbase/initre.f:4509-4516`). The positions 148 to 150 are blank and have no label in the list. Table D-21 has the table entries that the guide does not describe (the first six rows and ADDTREES, which the table of ESTAB holds) and the keywords of the guide that the tables do not hold (the last four rows). The three entries that concern forest health models, RRIN, ANIN and BMIN, are in Table D-11, and the entry ECON, which begins the keywords of the Economics Extension, is described in the section "Economics" (Table D-13).
+The keyword table of the base model is the array TABLE in `base/keywds.f:20-57`, which has 150 positions; the option processor of INITRE jumps to the code of the option by the position of the keyword (`vbase/initre.f:222-236`, a list of 147 labels). The positions 114, 118 and 120 are blank: the comment of option 114 says that the BGC extension was retired (`vbase/initre.f:4052-4058`), the comment of option 118 says that the previous option was an activity (`vbase/initre.f:4178-4185`), and the comment of option 120 says that the CRUZFILE keyword was removed on 23 July 2021 (`vbase/initre.f:4509-4516`). The positions 148 to 150 are blank and have no label in the list. Table D-19 has the table entries that the guide does not describe (the first six rows and ADDTREES, which the table of ESTAB holds) and the keywords of the guide that the tables do not hold (the last four rows). The three entries that concern forest health models, RRIN, ANIN and BMIN, are in Table D-11, and the entry ECON, which begins the keywords of the Economics Extension, is described in the section "Economics" (Table D-13).
 
 ```{r appx-d-other-base, echo=FALSE}
 d_other_base <- tibble::tribble(
-  ~Keyword, ~Option, ~Source, ~In_Guide, ~Text, ~Usage,
-  "xSALVAGE", "30", "vbase/initre.f:1281-1283", "No", "The name begins with a lower-case x. The option sets ICFLAG to 229 and continues in the code of THINPRSC at label 3805 (`vbase/initre.f:1176-1200`). FNDKEY compares the 8 characters of the keyword exactly (`base/fndkey.f:34`) and KEYRDR copies the record into KEYWRD without changing case (`base/keyrdr.f:132`), so a record has to begin with xSALVAGE to be processed as this option.", "",
-  "CFVOLEQU", "97", "vbase/initre.f:3457-3465", "No", "Writes \"THIS KEYWORD IS NO LONGER ACTIVE\" when the keyword echo is on, calls ERRGRO with warning 46, \"CFVOLEQU KEYWORD NO LONGER ACTIVE\" (`base/errgro.f:524-525`), and returns to read the next keyword. The statements that read coefficients from two supplemental records are commented out.", "",
-  "BFVOLEQU", "98", "vbase/initre.f:3541-3548", "No", "Writes \"THIS KEYWORD IS NO LONGER ACTIVE\" when the keyword echo is on, calls ERRGRO with warning 45, \"BFVOLEQU KEYWORD NO LONGER ACTIVE\" (`base/errgro.f:514-515`), and returns to read the next keyword. The statements that read coefficients from two supplemental records are commented out.", "",
-  "CLIMATE", "139", "vbase/initre.f:5981-5987", "No", "Writes \"CLIMATE EXTENSION KEYWORDS:\" when the keyword echo is on and calls CLIN, which reads the keyword records of the Climate Extension until its END keyword. Its keywords are in Table D-19.", "",
-  "PTGROUP", "142", "vbase/initre.f:6098-6195", "No (the guide has POINTGRP)", "Defines a group of points. Field 1 is the name of the group, which is changed to upper case; when it is blank the name is PTGROUP followed by the two-digit number of the group. The supplemental records hold the point numbers or the sequence numbers of points, as tokens separated by blanks, and an ampersand at the end of a record continues the list on the next record. The routine accepts 30 groups (a request after the thirtieth is skipped with error 37) and stores at most 50 codes per group; a token that is zero or not a number and a code that is already in the group are dropped. The guide describes these rules under the name POINTGRP (guide p. 50, Table D-4).", "",
-  "ORGANON", "143", "vbase/initre.f:6196-6215", "No", "In the variants OC and OP, writes \"START OF ORGANON KEYWORDS:\" when the keyword echo is on and calls ORIN, which reads the ORGANON keyword records until END. In the other variants writes \"ORGANON KEYWORDS NOT RECOGNIZED IN THIS VARIANT\" and continues. Its keywords are in Table D-20.", "",
-  "ADDTREES", "29 of the table of ESTAB", "estb/esin.f:737", "No", "No comment or echo text that describes the keyword.", "",
-  "ORGVOL", "-", "vorganon/orin.f:48-55", "Yes (guide p. 50)", "The guide describes ORGVOL. Neither the table of INITRE nor the table of ORGANON (`vorganon/orin.f:48-55`) has this name; the ORGANON table has ORGVOLS, OSUCFVOL and OSUBFVOL.", "",
-  "POINTGRP", "-", "base/keywds.f:20-57", "Yes (guide p. 50)", "The guide describes POINTGRP. The table has PTGROUP at position 142 and no POINTGRP, and no other statement of `base` or `vbase` has the name. A record that begins with POINTGRP matches no table entry (`base/fndkey.f:33-38`), and INITRE reports that the keyword was not found (`vbase/initre.f:160-165`).", "",
-  "STOP", "-", "base/keyrdr.f:59-63", "Yes (guide p. 6)", "Not in the table. Subroutine KEYRDR compares the first 8 characters of each record, changed to upper case, with STOP before it looks for a keyword; when they match it returns the code 3 (end of the keyword file).", "",
-  "COMMENT", "-", "base/keyrdr.f:83-98", "Yes (guide p. 18)", "Not in the table of `base/keywds.f`. Subroutine KEYRDR compares the first 8 characters of each record, changed to upper case, with COMMENT before it looks for a keyword. When they match it writes COMMENT when the keyword echo is on, then reads the following records and writes each one starting in column 12, until it reads a record whose first 4 characters, changed to upper case, are END followed by a blank; it writes END and goes on to the next keyword record. The tables of the root disease, blister rust and budworm processors have a keyword named COMMENT of their own (Table D-10 and Table D-12).", ""
+  ~Keyword, ~Name, ~Variants, ~Description, ~Usage,
+  "xSALVAGE", "", "All except ON", "The name begins with a lower-case x. The option sets ICFLAG to 229 and continues in the code of THINPRSC at label 3805 (`vbase/initre.f:1176-1200`). FNDKEY compares the 8 characters of the keyword exactly (`base/fndkey.f:34`) and KEYRDR copies the record into KEYWRD without changing case (`base/keyrdr.f:132`), so a record has to begin with xSALVAGE to be processed as this option.", "",
+  "CFVOLEQU", "", "All", "Writes \"THIS KEYWORD IS NO LONGER ACTIVE\" when the keyword echo is on, calls ERRGRO with warning 46, \"CFVOLEQU KEYWORD NO LONGER ACTIVE\" (`base/errgro.f:524-525`), and returns to read the next keyword. The statements that read coefficients from two supplemental records are commented out.", "",
+  "BFVOLEQU", "", "All", "Writes \"THIS KEYWORD IS NO LONGER ACTIVE\" when the keyword echo is on, calls ERRGRO with warning 45, \"BFVOLEQU KEYWORD NO LONGER ACTIVE\" (`base/errgro.f:514-515`), and returns to read the next keyword. The statements that read coefficients from two supplemental records are commented out.", "",
+  "CLIMATE", "", "All except AK, BC, CS, LS, NE, ON, SN", "Writes \"CLIMATE EXTENSION KEYWORDS:\" when the keyword echo is on and calls CLIN, which reads the keyword records of the Climate Extension until its END keyword. Its keywords are in Table D-17.", "",
+  "PTGROUP", "", "All", "Defines a group of points. Field 1 is the name of the group, which is changed to upper case; when it is blank the name is PTGROUP followed by the two-digit number of the group. The supplemental records hold the point numbers or the sequence numbers of points, as tokens separated by blanks, and an ampersand at the end of a record continues the list on the next record. The routine accepts 30 groups (a request after the thirtieth is skipped with error 37) and stores at most 50 codes per group; a token that is zero or not a number and a code that is already in the group are dropped. The guide describes these rules under the name POINTGRP (guide p. 50, Table D-4).", "",
+  "ORGANON", "", "OC, OP", "In the variants OC and OP, writes \"START OF ORGANON KEYWORDS:\" when the keyword echo is on and calls ORIN, which reads the ORGANON keyword records until END. In the other variants writes \"ORGANON KEYWORDS NOT RECOGNIZED IN THIS VARIANT\" and continues. Its keywords are in Table D-18.", "",
+  "ADDTREES", "", "All", "No comment or echo text that describes the keyword.", "",
+  "ORGVOL", "", "OC, OP", "The guide describes ORGVOL. Neither the table of INITRE nor the table of ORGANON (`vorganon/orin.f:48-55`) has this name; the ORGANON table has ORGVOLS, OSUCFVOL and OSUBFVOL.", "",
+  "POINTGRP", "", "All", "The guide describes POINTGRP. The table has PTGROUP at position 142 and no POINTGRP, and no other statement of `base` or `vbase` has the name. A record that begins with POINTGRP matches no table entry (`base/fndkey.f:33-38`), and INITRE reports that the keyword was not found (`vbase/initre.f:160-165`).", "",
+  "STOP", "", "All", "Not in the table. Subroutine KEYRDR compares the first 8 characters of each record, changed to upper case, with STOP before it looks for a keyword; when they match it returns the code 3 (end of the keyword file).", "",
+  "COMMENT", "", "All", "Not in the table of `base/keywds.f`. Subroutine KEYRDR compares the first 8 characters of each record, changed to upper case, with COMMENT before it looks for a keyword. When they match it writes COMMENT when the keyword echo is on, then reads the following records and writes each one starting in column 12, until it reads a record whose first 4 characters, changed to upper case, are END followed by a blank; it writes END and goes on to the next keyword record. The tables of the root disease, blister rust and budworm processors have a keyword named COMMENT of their own (Table D-10 and Table D-12).", ""
 )
 
-appx_d_src(d_other_base, "Table D-21: Keywords of the source tables and of the guide that do not match (source: base/keywds.f, vbase/initre.f)")
+appx_d_show(d_other_base, "Table D-19: Keywords of the source tables and of the guide that do not match")
 ```
 
 # Cover Extension {#sec-cover-extension}
