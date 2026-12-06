@@ -16333,6 +16333,18 @@ appx_d_show <- function(x, caption) {
     column_spec(5, width = "34em") %>%
     column_spec(6, width = "12em")
 }
+
+appx_d_src <- function(x, caption) {
+  kable(x, col.names = c("Keyword", "Option", "Source", "Name in the guide", "Text of the source"),
+        caption = caption, booktabs = TRUE) %>%
+    kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
+                  full_width = FALSE, font_size = 9) %>%
+    column_spec(1, bold = TRUE, width = "7em") %>%
+    column_spec(2, width = "4em") %>%
+    column_spec(3, width = "9em") %>%
+    column_spec(4, width = "4em") %>%
+    column_spec(5, width = "50em")
+}
 ```
 
 ## Program Control {-}
@@ -16632,20 +16644,6 @@ kable(d_event_monitor,
 This section holds the keywords of the forest health extensions. The guide has an entry for the keyword that begins the sequence of each of seven extensions (MISTOE, RDIN, BRUST, DFB, DFTM, MPB and WSBW) and for THINMIST, a keyword of the base model that thins trees by dwarf mistletoe rating; they are in Table D-9. Table D-10 and Table D-11 have the keywords of the keyword tables of the two forest health extensions whose keyword processors are compiled, dwarf mistletoe and root disease. Table D-12 has the entries of the keyword table of the base model that concern forest health models and that the guide does not describe, and Table D-13 has the keywords of the keyword tables of the forest health extensions whose keyword processors are not compiled.
 
 Rows from the guide are condensed in the way of the six groups. Rows from the source quote the comment that follows the header of the option in the keyword processing routine, or, when there is none, the text that the keyword echoes to the main output file when the keyword echo is on. The quoted text is not edited, except that line markers are removed and text longer than 400 characters ends with "...". The Source column gives the file and the line of the header of the option. No row was run, and the text of a row says what the source says, not what a run does. An extension processor is compiled when a `bin/FVS*_sourceList.txt` lists its file.
-
-```{r appx-d-src-setup, echo=FALSE}
-appx_d_src <- function(x, caption) {
-  kable(x, col.names = c("Keyword", "Option", "Source", "Name in the guide", "Text of the source"),
-        caption = caption, booktabs = TRUE) %>%
-    kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                  full_width = FALSE, font_size = 9) %>%
-    column_spec(1, bold = TRUE, width = "7em") %>%
-    column_spec(2, width = "4em") %>%
-    column_spec(3, width = "9em") %>%
-    column_spec(4, width = "4em") %>%
-    column_spec(5, width = "50em")
-}
-```
 
 ### Forest health keywords of the guide {-}
 
@@ -17460,7 +17458,7 @@ CVBROW takes the habitat type from the field 2 of the SHRUBS keyword, or from th
 
 ```{r cover-habitat-groups, echo=FALSE}
 cover_habitat_groups <- tibble::tribble(
-  ~Code, ~Habitat type, ~IOV, ~IUN, ~ITUN,
+  ~Code, ~Habitat_type, ~IOV, ~IUN, ~ITUN,
   "210", "PSME/AGSP", "1", "5", "6",
   "220", "PSME/FEID", "1", "5", "6",
   "260", "PSME/PHMA", "1", "2", "2",
@@ -17626,7 +17624,7 @@ Where:
 
 ```{r cover-shrub-height, echo=FALSE}
 cover_shrub_height <- tibble::tribble(
-  ~No, ~Code, ~Form, ~Variables other than the constant of CVSCON, ~Line,
+  ~No, ~Code, ~Form, ~Variables, ~Line,
   "1", "ARUV", "linear", "none", "605",
   "2", "BERB", "linear", "none", "606",
   "3", "LIBO", "linear", "none", "607",
@@ -17724,7 +17722,7 @@ Where:
 
 ```{r cover-shrub-cover, echo=FALSE}
 cover_shrub_cover <- tibble::tribble(
-  ~No, ~Code, ~Form, ~Variables other than the constant of CVSCON, ~Line,
+  ~No, ~Code, ~Form, ~Variables, ~Line,
   "1", "ARUV", "exponential", "CABHT, constant", "699",
   "2", "BERB", "exponential", "constant", "701",
   "3", "LIBO", "exponential", "SAGE, constant", "703",
@@ -17912,7 +17910,7 @@ The constants of the cover, CCON, have the same form, with the categories and th
 
 ```{r cover-shrub-const, echo=FALSE}
 cover_shrub_const <- tibble::tribble(
-  ~No, ~Code, ~Terms of HCON (height), ~Terms of CCON (cover),
+  ~No, ~Code, ~Terms_of_HCON, ~Terms_of_CCON,
   "1", "ARUV", "none", "ln ELEV",
   "2", "BERB", "overstory series", "national forest group, SLOPE, ln ELEV",
   "3", "LIBO", "none", "overstory series",
