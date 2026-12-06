@@ -15775,5 +15775,1577 @@
   "glob": "FVS*_sourceList.txt",
   "regex": "\\.\\./ie/vols\\.f",
   "expected": 21
+ },
+ {
+  "id": "cover-table",
+  "type": "regex_in_file",
+  "doc": "Table of CVIN: END, CANOPY, SHRUBS, SHRBLAYR, SHRUBHT",
+  "file": "covr/cvin.f",
+  "regex": "DATA TABLE /'END','CANOPY','SHRUBS','SHRBLAYR','SHRUBHT',"
+ },
+ {
+  "id": "cover-table2",
+  "type": "regex_in_file",
+  "doc": "Table of CVIN: SHRUBPC, DEBUG, the NO keywords, a blank, COVER, SHOWSHRB, CVNOHEAD",
+  "file": "covr/cvin.f",
+  "regex": "'SHRUBPC','DEBUG','NOCOVOUT','NOSHBOUT','NOSUMOUT',\\s*\\n\\s*&\\s*'\\s+','COVER','SHOWSHRB','CVNOHEAD',6\\*' ' /"
+ },
+ {
+  "id": "cover-isize",
+  "type": "regex_in_file",
+  "doc": "CVIN table has 20 positions",
+  "file": "covr/cvin.f",
+  "regex": "DATA ISIZE/20/, KSIZE/33/"
+ },
+ {
+  "id": "cover-snames",
+  "type": "regex_in_file",
+  "doc": "31 shrub names, a blank and -999",
+  "file": "covr/cvin.f",
+  "regex": "'COST','HODI','PREM','PRVI','SALX','SAMB','SORB',\\s*\\n\\s*&\\s*'\\s+','-999'/"
+ },
+ {
+  "id": "cover-cover-idt",
+  "type": "regex_in_file",
+  "doc": "COVER field 1 sets IDT, 1 when not above 0",
+  "file": "covr/cvin.f",
+  "regex": "IDT = 1\\s*\\n\\s*IF \\(ARRAY\\(1\\) \\.GT\\. 0\\.0\\) IDT = IFIX\\(ARRAY\\(1\\)\\)"
+ },
+ {
+  "id": "cover-cover-act",
+  "type": "regex_in_file",
+  "doc": "COVER schedules the activity 900",
+  "file": "covr/cvin.f",
+  "regex": "CALL OPNEW \\(KODE,IDT,900,0,ARRAY\\)"
+ },
+ {
+  "id": "cover-cover-unit",
+  "type": "regex_in_file",
+  "doc": "COVER field 2 sets JOSHRB",
+  "file": "covr/cvin.f",
+  "regex": "IF \\(LNOTBK\\(2\\)\\) JOSHRB = IFIX\\(ARRAY\\(2\\)\\)"
+ },
+ {
+  "id": "cover-canopy-covopt",
+  "type": "regex_in_file",
+  "doc": "CANOPY sets COVOPT 2 and field 1 changes it",
+  "file": "covr/cvin.f",
+  "regex": "COVOPT = 2\\s*\\n[^\\n]*\\n[^\\n]*\\n[^\\n]*\\n\\s*IF \\(\\.NOT\\. LNOTBK\\(1\\)\\) GO TO 1150\\s*\\n\\s*COVOPT = IFIX\\(ARRAY\\(1\\)\\)"
+ },
+ {
+  "id": "cover-shrubs-defaults",
+  "type": "regex_in_file",
+  "doc": "SHRUBS defaults SAGE -1, IHTYPE 0, IPHYS 2, IDIST 1",
+  "file": "covr/cvin.f",
+  "regex": "SAGE = -1\\.0"
+ },
+ {
+  "id": "cover-shrubs-iphys",
+  "type": "regex_in_file",
+  "doc": "SHRUBS default physiographic type 2",
+  "file": "covr/cvin.f",
+  "regex": "IPHYS = 2\\s*\\n\\s*IF \\(\\.NOT\\. LNOTBK\\(3\\)\\) GO TO 1260"
+ },
+ {
+  "id": "cover-shrubs-idist",
+  "type": "regex_in_file",
+  "doc": "SHRUBS default disturbance type 1",
+  "file": "covr/cvin.f",
+  "regex": "IDIST = 1\\s*\\n\\s*IF \\(\\.NOT\\. LNOTBK\\(4\\)\\) GO TO 1270"
+ },
+ {
+  "id": "cover-shrblayr-sort",
+  "type": "regex_in_file",
+  "doc": "SHRBLAYR sorts the layers by decreasing height",
+  "file": "covr/cvin.f",
+  "regex": "IF \\( AVGBHT\\(I\\) \\.GE\\. AVGBHT\\(J\\) \\) GO TO 130"
+ },
+ {
+  "id": "cover-shrubht-fmt",
+  "type": "regex_in_file",
+  "doc": "SHRUBHT reads 8(A4,F6.1) records",
+  "file": "covr/cvin.f",
+  "regex": "8000 FORMAT \\(8\\(A4,F6\\.1\\)\\)"
+ },
+ {
+  "id": "cover-shrubht-loop",
+  "type": "regex_in_file",
+  "doc": "SHRUBHT reads up to 4 records",
+  "file": "covr/cvin.f",
+  "regex": "DO 210 K = 1,4"
+ },
+ {
+  "id": "cover-shrubht-fall",
+  "type": "regex_in_file",
+  "doc": "SHRUBHT continues into SHRUBPC after the loop",
+  "file": "covr/cvin.f",
+  "regex": "210 CONTINUE\\s*\\n\\s*1500 CONTINUE"
+ },
+ {
+  "id": "cover-shrubpc-loop",
+  "type": "regex_in_file",
+  "doc": "SHRUBPC reads up to 4 records",
+  "file": "covr/cvin.f",
+  "regex": "DO 310 K = 1,4"
+ },
+ {
+  "id": "cover-shrubpc-eof",
+  "type": "regex_in_file",
+  "doc": "End of file in the shrub data calls ERRGRO 2",
+  "file": "covr/cvin.f",
+  "regex": "600 CONTINUE\\s*\\n\\s*CALL ERRGRO\\(\\.FALSE\\.,2\\)"
+ },
+ {
+  "id": "cover-debug-msg",
+  "type": "regex_in_file",
+  "doc": "DEBUG is no longer processed as a COVER option",
+  "file": "covr/cvin.f",
+  "regex": "IS NO LONGER PROCESSED AS A COVER OPTION"
+ },
+ {
+  "id": "cover-nocovout",
+  "type": "regex_in_file",
+  "doc": "NOCOVOUT sets LCOVER false",
+  "file": "covr/cvin.f",
+  "regex": "LCOVER = \\.FALSE\\."
+ },
+ {
+  "id": "cover-noshbout",
+  "type": "regex_in_file",
+  "doc": "NOSHBOUT sets LSHRUB false",
+  "file": "covr/cvin.f",
+  "regex": "LSHRUB = \\.FALSE\\."
+ },
+ {
+  "id": "cover-nosumout",
+  "type": "regex_in_file",
+  "doc": "NOSUMOUT sets LCVSUM false",
+  "file": "covr/cvin.f",
+  "regex": "LCVSUM = \\.FALSE\\."
+ },
+ {
+  "id": "cover-showshrb-fmt",
+  "type": "regex_in_file",
+  "doc": "SHOWSHRB reads 6(6X,A4)",
+  "file": "covr/cvin.f",
+  "regex": "8001 FORMAT \\(6\\(6X,A4\\)\\)"
+ },
+ {
+  "id": "cover-cvnohead",
+  "type": "regex_in_file",
+  "doc": "CVNOHEAD field 1 sets JCVNOH and LCVNOH",
+  "file": "covr/cvin.f",
+  "regex": "IF \\(LNOTBK\\(1\\)\\) JCVNOH=IFIX\\(ARRAY\\(1\\)\\)\\s*\\n\\s*LCVNOH=\\.TRUE\\."
+ },
+ {
+  "id": "cover-initre-cover",
+  "type": "regex_in_file",
+  "doc": "INITRE calls CVIN for COVER",
+  "file": "vbase/initre.f",
+  "regex": "4800 CONTINUE\\s*\\n\\s*CALL CVIN\\s+\\(KEYWRD,ARRAY,LNOTBK,LKECHO\\)"
+ },
+ {
+  "id": "cover-keywds-cover",
+  "type": "regex_in_file",
+  "doc": "COVER is position 46 of the base table",
+  "file": "base/keywds.f",
+  "regex": "'MCDEFECT','BFDEFECT','VOLUME','BFVOLUME','REGDMULT',\\s*\\n\\s*>\\s*'COVER'"
+ },
+ {
+  "id": "cover-init-unit",
+  "type": "regex_in_file",
+  "doc": "CVINIT sets the output unit to the main output file",
+  "file": "covr/cvinit.f",
+  "regex": "JOSHRB = JOSTND"
+ },
+ {
+  "id": "cover-init-nohead",
+  "type": "regex_in_file",
+  "doc": "CVINIT sets the CVNOHEAD unit to 24",
+  "file": "covr/cvinit.f",
+  "regex": "JCVNOH = 24"
+ },
+ {
+  "id": "cover-init-shbht",
+  "type": "regex_in_file",
+  "doc": "CVINIT sets SHRBHT to -99999.0",
+  "file": "covr/cvinit.f",
+  "regex": "SHRBHT\\(I\\) = -99999\\.0"
+ },
+ {
+  "id": "cover-go-act",
+  "type": "regex_in_file",
+  "doc": "CVGO looks for the activity 900",
+  "file": "covr/cvgo.f",
+  "regex": "CALL OPSTUS \\(900,0,29999,1,NTIMES,IDT,NPRMS,ISTAT,KODE\\)"
+ },
+ {
+  "id": "cover-nohd-return",
+  "type": "regex_in_file",
+  "doc": "CVNOHD returns when LCVNOH is false",
+  "file": "covr/cvnohd.f",
+  "regex": "IF \\(\\.NOT\\.LCVNOH\\) RETURN"
+ },
+ {
+  "id": "cover-nohd-fmt",
+  "type": "regex_in_file",
+  "doc": "CVNOHD writes the shrub columns only when the time since disturbance is up to 40",
+  "file": "covr/cvnohd.f",
+  "regex": "IF \\(TIMESD\\(I,ITHN\\) \\.LE\\. 40\\.\\) THEN"
+ },
+ {
+  "id": "cover-brow-ihcode",
+  "type": "regex_in_file",
+  "doc": "CVBROW list of 34 habitat type codes",
+  "file": "vcovr/cvbrow.f",
+  "regex": "DATA IHCODE /210,220,260,310,320,330,340,380,390,395,\\s*\\n\\s*&\\s*505,510,511,515,520,525,530,540,550,570,\\s*\\n\\s*&\\s*590,620,635,645,650,670,690,705,710,720,\\s*\\n\\s*&\\s*721,730,790,830/"
+ },
+ {
+  "id": "cover-brow-invalid",
+  "type": "regex_in_file",
+  "doc": "CVBROW invalid habitat type sets return code 10",
+  "file": "vcovr/cvbrow.f",
+  "regex": "CALL RCDSET \\(10,\\.TRUE\\.\\)"
+ },
+ {
+  "id": "cover-brow-sage",
+  "type": "regex_in_file",
+  "doc": "CVBROW time since disturbance from the stand age",
+  "file": "vcovr/cvbrow.f",
+  "regex": "IF \\(SAGE \\.LT\\. 0\\.0\\) SAGE = FLOAT\\(IAGE\\)"
+ },
+ {
+  "id": "cover-brow-sage3",
+  "type": "regex_in_file",
+  "doc": "CVBROW time since disturbance 3 when below 3",
+  "file": "vcovr/cvbrow.f",
+  "regex": "IF \\(SAGE \\.GE\\. 3\\.0\\) GO TO 20\\s*\\n\\s*SAGE = 3\\.0"
+ },
+ {
+  "id": "cover-brow-reset",
+  "type": "regex_in_file",
+  "doc": "CVBROW resets to 3 after a heavy thinning",
+  "file": "vcovr/cvbrow.f",
+  "regex": "IF \\(\\(VTEST \\.LT\\. \\.20\\)\\.OR\\.\\(PCTEST \\.GT\\. \\.50\\)\\) GO TO 37"
+ },
+ {
+  "id": "cover-brow-calib",
+  "type": "regex_in_file",
+  "doc": "CVBROW turns off the calibration after a thinning",
+  "file": "vcovr/cvbrow.f",
+  "regex": "LCALIB = \\.FALSE\\."
+ },
+ {
+  "id": "cover-brow-myact",
+  "type": "regex_in_file",
+  "doc": "CVBROW activity codes 443 and 900",
+  "file": "vcovr/cvbrow.f",
+  "regex": "DATA MYACT/443,900/"
+ },
+ {
+  "id": "cover-brow-inf-ie",
+  "type": "regex_in_file",
+  "doc": "CVBROW forest grouping for IE",
+  "file": "vcovr/cvbrow.f",
+  "regex": "CASE\\('IE'\\)\\s*\\n\\s*INF = INFOR\\(IFOR\\)"
+ },
+ {
+  "id": "cover-brow-inf-em",
+  "type": "regex_in_file",
+  "doc": "CVBROW forest grouping for EM",
+  "file": "vcovr/cvbrow.f",
+  "regex": "CASE\\('EM'\\)\\s*\\n\\s*INF=3"
+ },
+ {
+  "id": "cover-cbms-age",
+  "type": "regex_in_file",
+  "doc": "CVCBMS age from ITRE",
+  "file": "vcovr/cvcbms.f",
+  "regex": "AGE = FLOAT \\(ITRE\\(I\\) \\+ IY\\(ICYC\\+1\\) - IY\\(1\\)\\)"
+ },
+ {
+  "id": "cover-cbms-go",
+  "type": "regex_in_file",
+  "doc": "CVCBMS branches on COVOPT",
+  "file": "vcovr/cvcbms.f",
+  "regex": "GO TO \\(5, 15\\),COVOPT"
+ },
+ {
+  "id": "cover-cbms-map-ni",
+  "type": "regex_in_file",
+  "doc": "CVCBMS KT and NC use MAPNI",
+  "file": "vcovr/cvcbms.f",
+  "regex": "CASE\\('KT','NC'\\)\\s*\\n\\s*MAPISP=MAPNI"
+ },
+ {
+  "id": "cover-cbms-map-ca",
+  "type": "regex_in_file",
+  "doc": "CVCBMS CA and OC use MAPCA",
+  "file": "vcovr/cvcbms.f",
+  "regex": "CASE\\('CA','OC'\\)\\s*\\n\\s*MAPISP=MAPCA"
+ },
+ {
+  "id": "cover-cbms-map-wc",
+  "type": "regex_in_file",
+  "doc": "CVCBMS WC, PN and OP use MAPWC",
+  "file": "vcovr/cvcbms.f",
+  "regex": "CASE\\('WC','PN','OP'\\)\\s*\\n\\s*MAPISP=MAPWC"
+ },
+ {
+  "id": "cover-cbms-default",
+  "type": "regex_in_file",
+  "doc": "CVCBMS maps all species to group 1 in the other variants",
+  "file": "vcovr/cvcbms.f",
+  "regex": "CASE DEFAULT\\s*\\n\\s*MAPISP=1"
+ },
+ {
+  "id": "cover-shap-default",
+  "type": "regex_in_file",
+  "doc": "CVSHAP maps all species to group 1 in the other variants",
+  "file": "vcovr/cvshap.f",
+  "regex": "CASE DEFAULT\\s*\\n\\s*MAPISP=1"
+ },
+ {
+  "id": "cover-shap-map-ni",
+  "type": "regex_in_file",
+  "doc": "CVSHAP KT and NC use MAPNI",
+  "file": "vcovr/cvshap.f",
+  "regex": "CASE\\('KT','NC'\\)\\s*\\n\\s*MAPISP=MAPNI"
+ },
+ {
+  "id": "cover-arrays-itre",
+  "type": "regex_in_file",
+  "doc": "ITRE is the plot number of the tree",
+  "file": "common/ARRAYS.F77",
+  "regex": "ITRE -- DECODED PLOT TRANSECT NUMBER"
+ },
+ {
+  "id": "cover-excov-err",
+  "type": "regex_in_file",
+  "doc": "The stub CVIN gives the error 11",
+  "file": "base/excov.f",
+  "regex": "ENTRY CVIN \\(KEYWRD,ARRAY,LNOTBK,LKECHO\\)\\s*\\n\\s*CALL ERRGRO \\(\\.TRUE\\.,11\\)"
+ },
+ {
+  "id": "cover-errgro-11",
+  "type": "regex_in_file",
+  "doc": "FVS11 message",
+  "file": "base/errgro.f",
+  "regex": "FVS11 ERROR:  REQUESTED EXTENSION IS NOT PART"
+ },
+ {
+  "id": "cover-fvs-cvgo",
+  "type": "regex_in_file",
+  "doc": "FVS calls CVGO, CVBROW and CVCNOP at the start",
+  "file": "base/fvs.f",
+  "regex": "CALL CVGO \\(LCVGO\\)"
+ },
+ {
+  "id": "cover-fvs-cvout",
+  "type": "regex_in_file",
+  "doc": "FVS calls CVOUT at the end",
+  "file": "base/fvs.f",
+  "regex": "CALL CVOUT"
+ },
+ {
+  "id": "cover-cvscon-iphys",
+  "type": "regex_in_file",
+  "doc": "CVSCON indexes PPHYS by IPHYS",
+  "file": "covr/cvscon.f",
+  "regex": "PPHYS\\(IPHYS,ISPI\\)"
+ },
+ {
+  "id": "cover-covr-lists",
+  "type": "count_files",
+  "doc": "covr/cvin.f is in 19 source lists",
+  "dir": "bin",
+  "glob": "FVS*_sourceList.txt",
+  "regex": "covr/cvin\\.f",
+  "expected": 19
+ },
+ {
+  "id": "cover-excov-lists",
+  "type": "count_files",
+  "doc": "base/excov.f is in the 6 source lists of cs, ls, ne, sn, bc and on",
+  "dir": "bin",
+  "glob": "FVS*_sourceList.txt",
+  "regex": "base/excov\\.f",
+  "expected": 6
+ },
+ {
+  "id": "cvch-cw-trecw",
+  "type": "regex_in_file",
+  "doc": "CVCW takes the crown width from CRWDTH",
+  "file": "covr/cvcw.f",
+  "regex": "TRECW\\(I\\) = CRWDTH\\(I\\)"
+ },
+ {
+  "id": "cvch-cw-sum",
+  "type": "regex_in_file",
+  "doc": "CVCW sums the squared crown widths times trees per acre",
+  "file": "covr/cvcw.f",
+  "regex": "CRAREA = CRAREA \\+ TRECW\\(I\\)\\*TRECW\\(I\\)\\*P"
+ },
+ {
+  "id": "cvch-cw-const",
+  "type": "regex_in_file",
+  "doc": "CVCW multiplies by 0.785398",
+  "file": "covr/cvcw.f",
+  "regex": "CRAREA = CRAREA\\*0\\.785398"
+ },
+ {
+  "id": "cvch-cw-notrees",
+  "type": "regex_in_file",
+  "doc": "CVCW returns before the reset of CRAREA when there are no trees",
+  "file": "covr/cvcw.f",
+  "regex": "IF \\(ITRN \\.GT\\. 0\\) GO TO 5[\\s\\S]*?RETURN\\s*\\n\\s*5 CONTINUE[\\s\\S]*?CRAREA = 0\\.0"
+ },
+ {
+  "id": "cvch-nop-lcov",
+  "type": "regex_in_file",
+  "doc": "CVCNOP returns when LCOV is false",
+  "file": "covr/cvcnop.f",
+  "regex": "IF \\(\\.NOT\\. LCOV\\) RETURN"
+ },
+ {
+  "id": "cvch-nop-thind",
+  "type": "regex_in_file",
+  "doc": "CVCNOP records the thinning in LTHIND",
+  "file": "covr/cvcnop.f",
+  "regex": "IF \\(LTHIN\\) LTHIND\\(ICYC\\) = \\.TRUE\\."
+ },
+ {
+  "id": "cvch-nop-seq",
+  "type": "regex_in_file",
+  "doc": "CVCNOP calls CVCW, CVSHAP, CVCBMS, CVSUM and CVCLAS",
+  "file": "covr/cvcnop.f",
+  "regex": "CALL CVCW \\(LTHIN\\)[\\s\\S]*?CALL CVSHAP \\(LTHIN\\)[\\s\\S]*?CALL CVCBMS \\(LTHIN\\)[\\s\\S]*?CALL CVSUM \\(LTHIN\\)[\\s\\S]*?CALL CVCLAS\\(LTHIN\\)"
+ },
+ {
+  "id": "cvch-cbms-prethin",
+  "type": "regex_in_file",
+  "doc": "CVCBMS uses the pre-thinning stand values after a thinning or fire",
+  "file": "vcovr/cvcbms.f",
+  "regex": "IF \\(\\(LTHIN\\.OR\\.LFIRE\\)\\.AND\\.\\(ORMSQD\\.GT\\.0\\.\\)\\)RMSD = ORMSQD\\s*\\n\\s*IF \\(\\(LTHIN\\.OR\\.LFIRE\\)\\.AND\\.\\(OLDTPA\\.GT\\.0\\.\\)\\)TPA = OLDTPA"
+ },
+ {
+  "id": "cvch-cbms-cl",
+  "type": "regex_in_file",
+  "doc": "CVCBMS crown length",
+  "file": "vcovr/cvcbms.f",
+  "regex": "CL = FLOAT\\(IICR\\)\\*H/100\\."
+ },
+ {
+  "id": "cvch-cbms-rd",
+  "type": "regex_in_file",
+  "doc": "CVCBMS relative diameter",
+  "file": "vcovr/cvcbms.f",
+  "regex": "RD = D/RMSD"
+ },
+ {
+  "id": "cvch-cbms-dds",
+  "type": "regex_in_file",
+  "doc": "CVCBMS change in squared diameter",
+  "file": "vcovr/cvcbms.f",
+  "regex": "DDS = \\(2\\*D\\*DG\\(I\\) \\+ DG\\(I\\)\\*\\*2\\)/FINT\\s*\\n\\s*IF \\(DDS \\.LT\\. \\.0001\\) DDS = \\.0001"
+ },
+ {
+  "id": "cvch-cbms-large2",
+  "type": "regex_in_file",
+  "doc": "CVCBMS large trees, COVOPT 2",
+  "file": "vcovr/cvcbms.f",
+  "regex": "TRFBMS\\(I\\) = EXP \\(BINT2\\(ISPI\\) \\+ 1\\.468547\\*ALOG\\(D\\) \\+\\s*\\n\\s*&\\s*0\\.308847\\*ALOG\\(DDS\\) - 1\\.077047\\*ALOG\\(H\\)\\s*\\n\\s*&\\s*\\+ 0\\.690825\\*ALOG\\(CL\\) - 0\\.142096\\*ALNTPA\\s*\\n\\s*&\\s*\\+ 0\\.399244\\*ALOG\\(RD\\)\\)"
+ },
+ {
+  "id": "cvch-cbms-small2",
+  "type": "regex_in_file",
+  "doc": "CVCBMS small trees, COVOPT 2",
+  "file": "vcovr/cvcbms.f",
+  "regex": "TRFBMS\\(I\\) = EXP \\(BINT12\\(ISPI\\) \\+ BCL12\\(ISPI\\)\\*ALOG\\(CL\\)\\s*\\n\\s*&\\s*- 0\\.12975\\*ALNTPA \\+ 0\\.40350\\*ALOG\\(H\\)\\)"
+ },
+ {
+  "id": "cvch-cbms-bias2",
+  "type": "regex_in_file",
+  "doc": "CVCBMS small trees, COVOPT 2, bias factor",
+  "file": "vcovr/cvcbms.f",
+  "regex": "TRFBMS\\(I\\) = TRFBMS\\(I\\) \\* 1\\.13178"
+ },
+ {
+  "id": "cvch-cbms-thr",
+  "type": "regex_in_file",
+  "doc": "CVCBMS threshold of 3.5 inches in option 2",
+  "file": "vcovr/cvcbms.f",
+  "regex": "15 IF \\(D \\.LT\\. 3\\.5\\) GO TO 20"
+ },
+ {
+  "id": "cvch-cbms-large1",
+  "type": "regex_in_file",
+  "doc": "CVCBMS large trees, COVOPT 1",
+  "file": "vcovr/cvcbms.f",
+  "regex": "2\\.086241\\*ALOG\\(D\\) - 1\\.077047\\*ALOG\\(H\\)\\s*\\n\\s*&\\s*\\+ 0\\.690825\\*ALOG\\(CL\\) - 0\\.308847\\*ALOG\\(AGE\\) - 0\\.142069"
+ },
+ {
+  "id": "cvch-cbms-bias1l",
+  "type": "regex_in_file",
+  "doc": "CVCBMS large trees, COVOPT 1, bias factor",
+  "file": "vcovr/cvcbms.f",
+  "regex": "TRFBMS\\(I\\) = TRFBMS\\(I\\)\\*1\\.06877"
+ },
+ {
+  "id": "cvch-cbms-small1",
+  "type": "regex_in_file",
+  "doc": "CVCBMS small trees, COVOPT 1",
+  "file": "vcovr/cvcbms.f",
+  "regex": "TRFBMS\\(I\\) = EXP \\(BINT11\\(ISPI\\) \\+ 0\\.22823\\*ALOG\\(AGE\\)\\s*\\n\\s*&\\s*\\+ BCL11\\(ISPI\\)\\*ALOG\\(CL\\) - 0\\.13550\\*ALNTPA\\)"
+ },
+ {
+  "id": "cvch-cbms-bias1s",
+  "type": "regex_in_file",
+  "doc": "CVCBMS small trees, COVOPT 1, bias factor",
+  "file": "vcovr/cvcbms.f",
+  "regex": "TRFBMS\\(I\\) = TRFBMS\\(I\\)\\*1\\.12609"
+ },
+ {
+  "id": "cvch-cbms-bint12-other",
+  "type": "regex_in_file",
+  "doc": "BINT12 of the group 11 is -2.63387 in the source",
+  "file": "vcovr/cvcbms.f",
+  "regex": "-2\\.24876, -3\\.13488, -2\\.93508,\\s*\\n\\s*&\\s*-1\\.60998, -2\\.74410, -2\\.63387 /"
+ },
+ {
+  "id": "cvch-cbms-bint2",
+  "type": "regex_in_file",
+  "doc": "BINT2 of the groups 1 to 4",
+  "file": "vcovr/cvcbms.f",
+  "regex": "DATA BINT2 /2\\.666072, 1\\.756537, 2\\.705866, 3\\.115084,"
+ },
+ {
+  "id": "cvch-fvs-cvbrow",
+  "type": "regex_in_file",
+  "doc": "FVS calls CVBROW with the argument false at the start",
+  "file": "base/fvs.f",
+  "regex": "CALL CVBROW \\(\\.FALSE\\.\\)\\s*\\nC[\\s\\S]*?CALL CVCNOP \\(\\.FALSE\\.\\)"
+ },
+ {
+  "id": "cvch-grincr-post",
+  "type": "regex_in_file",
+  "doc": "GRINCR calls CVBROW and CVCNOP with the argument true after a thinning",
+  "file": "base/grincr.f",
+  "regex": "IF \\(ONTREM\\(7\\)\\.GT\\.0\\.0 \\.AND\\. LCVATV\\) THEN[\\s\\S]*?CALL CVBROW \\(\\.TRUE\\.\\)[\\s\\S]*?CALL CVCNOP \\(\\.TRUE\\.\\)"
+ },
+ {
+  "id": "cvch-grincr-saved",
+  "type": "regex_in_file",
+  "doc": "GRINCR saves OLDTPA and ORMSQD before CUTS",
+  "file": "base/grincr.f",
+  "regex": "OLDTPA=TPROB\\s*\\n\\s*OLDAVH=AVH\\s*\\n\\s*OLDBA=BA\\s*\\n\\s*RELDM1=RELDEN\\s*\\n\\s*ORMSQD=RMSQD"
+ },
+ {
+  "id": "cvch-gradd-cv",
+  "type": "regex_in_file",
+  "doc": "GRADD calls CVCNOP after CWIDTH",
+  "file": "base/gradd.f",
+  "regex": "CALL CWIDTH\\s*\\nC[\\s\\S]*?IF \\(LCVATV\\) CALL CVCNOP \\(\\.FALSE\\.\\)"
+ },
+ {
+  "id": "cvch-update-dbh",
+  "type": "regex_in_file",
+  "doc": "UPDATE adds the increment to the diameter",
+  "file": "base/update.f",
+  "regex": "DBH\\(I\\)=DBH\\(I\\)\\+DG\\(I\\)/BRATIO\\(IS,DBH\\(I\\),HT\\(I\\)\\)"
+ },
+ {
+  "id": "cvch-cvin-covopt",
+  "type": "regex_in_file",
+  "doc": "CANOPY field 1 sets COVOPT",
+  "file": "covr/cvin.f",
+  "regex": "COVOPT = 2\\s*\\n[\\s\\S]*?COVOPT = IFIX\\(ARRAY\\(1\\)\\)"
+ },
+ {
+  "id": "cvb2-shap-const",
+  "type": "regex_in_file",
+  "doc": "CVSHAP constants of the first group",
+  "file": "vcovr/cvshap.f",
+  "regex": "DATA CONST/\\s*\\n\\s*&\\s*-13\\.943,-37\\.395,-99\\.000,-32\\.104,-32\\.042,"
+ },
+ {
+  "id": "cvb2-shap-cr",
+  "type": "regex_in_file",
+  "doc": "CVSHAP crown ratio, crown length and crown radius",
+  "file": "vcovr/cvshap.f",
+  "regex": "RAD = TRECW\\(I\\)\\*\\.5\\s*\\n\\s*CR = ICR\\(I\\)/100\\.\\s*\\n\\s*CL = CR\\*HT\\(I\\)"
+ },
+ {
+  "id": "cvb2-shap-tpa",
+  "type": "regex_in_file",
+  "doc": "CVSHAP trees per acre",
+  "file": "vcovr/cvshap.f",
+  "regex": "TPA=TPROB\\s*\\n\\s*IF \\(LTHIN\\) TPA=OLDTPA"
+ },
+ {
+  "id": "cvb2-shap-score",
+  "type": "regex_in_file",
+  "doc": "CVSHAP discriminant score",
+  "file": "vcovr/cvshap.f",
+  "regex": "SCORE\\(J\\) = CONST\\(J,ISPI\\) \\+BCR\\(J,ISPI\\)\\*CR \\+ BHT\\(J,ISPI\\)\\*HT\\(I\\) \\+\\s*\\n\\s*&\\s*BCL\\(J,ISPI\\)\\*CL \\+ BRAD\\(J,ISPI\\)\\*RAD \\+\\s*\\n\\s*&\\s*BDBH\\(J,ISPI\\)\\*DBH\\(I\\) \\+ BTPA\\(J,ISPI\\)\\*TPA"
+ },
+ {
+  "id": "cvb2-shap-tie",
+  "type": "regex_in_file",
+  "doc": "CVSHAP keeps the lower shape when scores are equal",
+  "file": "vcovr/cvshap.f",
+  "regex": "IF \\(SCORE\\(J\\) \\.LE\\. SCORM1\\) GO TO 10"
+ },
+ {
+  "id": "cvb2-shap-loop",
+  "type": "regex_in_file",
+  "doc": "CVSHAP five shapes",
+  "file": "vcovr/cvshap.f",
+  "regex": "DO 10 J=1,5"
+ },
+ {
+  "id": "cvb2-sum-itop",
+  "type": "regex_in_file",
+  "doc": "CVSUM class of the top",
+  "file": "covr/cvsum.f",
+  "regex": "ITOP = IFIX\\(HT\\(I\\)/10\\.0001\\) \\+ 1\\s*\\n\\s*IF \\(ITOP \\.GT\\. 16\\) ITOP = 16"
+ },
+ {
+  "id": "cvb2-sum-crxht",
+  "type": "regex_in_file",
+  "doc": "CVSUM crown area by class of the top",
+  "file": "covr/cvsum.f",
+  "regex": "CRXHT\\(ITOP\\) = CRXHT\\(ITOP\\) \\+ \\.785398\\*TRECW\\(I\\)\\*TRECW\\(I\\)\\*PROB\\(I\\)"
+ },
+ {
+  "id": "cvb2-sum-sd2",
+  "type": "regex_in_file",
+  "doc": "CVSUM squared diameters by class",
+  "file": "covr/cvsum.f",
+  "regex": "SD2XHT\\(ITOP\\) = SD2XHT\\(ITOP\\) \\+ DBH\\(I\\)\\*DBH\\(I\\)\\*PROB\\(I\\)"
+ },
+ {
+  "id": "cvb2-sum-bot",
+  "type": "regex_in_file",
+  "doc": "CVSUM crown bottom and class",
+  "file": "covr/cvsum.f",
+  "regex": "BOT = HT\\(I\\) - \\(HT\\(I\\)\\*ICR\\(I\\)/100\\.\\)\\s*\\n\\s*IBOT = IFIX \\(BOT/10\\.\\) \\+ 1"
+ },
+ {
+  "id": "cvb2-sum-base",
+  "type": "regex_in_file",
+  "doc": "CVSUM base of the solid",
+  "file": "covr/cvsum.f",
+  "regex": "HC = FLOAT\\(IICR\\)\\*HT\\(I\\)/100\\.\\s*\\n\\s*BASE = BOT\\s*\\n\\s*IF \\(\\(ISHAP\\.EQ\\.1\\) \\.OR\\. \\(ISHAP\\.EQ\\.5\\)\\) BASE = BOT \\+ HC/2\\."
+ },
+ {
+  "id": "cvb2-sum-lims",
+  "type": "regex_in_file",
+  "doc": "CVSUM slab limits",
+  "file": "covr/cvsum.f",
+  "regex": "UPLIM = AMIN1\\(HT\\(I\\),CNOP\\(2\\)\\)\\s*\\n\\s*IF \\(J\\.EQ\\. ITOP\\) UPLIM = HT\\(I\\)\\s*\\n\\s*LOWLIM = AMAX1\\(BOT,CNOP\\(1\\)\\)"
+ },
+ {
+  "id": "cvb2-sum-dist",
+  "type": "regex_in_file",
+  "doc": "CVSUM slab distances",
+  "file": "covr/cvsum.f",
+  "regex": "H1 = LOWLIM - BASE\\s*\\n\\s*H2 = UPLIM - LOWLIM\\s*\\n\\s*R1 = \\(1\\.-H1/HC\\)\\*RAD\\s*\\n\\s*R2 = \\(1\\.-\\(H1\\+H2\\)/HC\\)\\*RAD"
+ },
+ {
+  "id": "cvb2-sum-rev",
+  "type": "regex_in_file",
+  "doc": "CVSUM reverses the classes of the neiloid",
+  "file": "covr/cvsum.f",
+  "regex": "IF \\(ISHAP \\.NE\\. 3\\) J1 = J\\s*\\n\\s*IF \\(ISHAP \\.EQ\\. 3\\) J1 = J1 - 1"
+ },
+ {
+  "id": "cvb2-sum-sph",
+  "type": "regex_in_file",
+  "doc": "CVSUM sphere frustum",
+  "file": "covr/cvsum.f",
+  "regex": "FRUST = CONST\\*\\(3\\*HC\\*HC - 12\\*H1\\*H1 - 12\\*H1\\*H2 - 4\\*H2\\*H2\\)"
+ },
+ {
+  "id": "cvb2-sum-sph-tot",
+  "type": "regex_in_file",
+  "doc": "CVSUM sphere totals",
+  "file": "covr/cvsum.f",
+  "regex": "CVOLUM = 2\\.09439\\*RAD\\*RAD\\*HC\\s*\\n\\s*CAREA = 1\\.57079\\*RAD\\*HC"
+ },
+ {
+  "id": "cvb2-sum-sph-h1",
+  "type": "regex_in_file",
+  "doc": "CVSUM sphere H1 when BASE is not below the slab",
+  "file": "covr/cvsum.f",
+  "regex": "IF \\(BASE\\.GE\\.LOWLIM\\) H1 = BASE - UPLIM"
+ },
+ {
+  "id": "cvb2-sum-cone",
+  "type": "regex_in_file",
+  "doc": "CVSUM cone frustum and area",
+  "file": "covr/cvsum.f",
+  "regex": "FRUST = CONST\\*\\(R1\\*R1\\+R2\\*R2\\+R1\\*R2\\)\\s*\\n\\s*PAREA = \\(R1\\+R2\\)\\*H2"
+ },
+ {
+  "id": "cvb2-sum-cone-tot",
+  "type": "regex_in_file",
+  "doc": "CVSUM cone totals",
+  "file": "covr/cvsum.f",
+  "regex": "CVOLUM = 1\\.04719\\*RAD\\*RAD\\*HC\\s*\\n\\s*CAREA = RAD\\*HC"
+ },
+ {
+  "id": "cvb2-sum-nei",
+  "type": "regex_in_file",
+  "doc": "CVSUM neiloid frustum",
+  "file": "covr/cvsum.f",
+  "regex": "FRUST = \\(3\\.14159\\*RAD\\*RAD\\*H2\\) -\\s*\\n\\s*&\\s*\\(1\\.57079\\*H2\\*RAD\\*\\*2/HC\\)\\*\\(2\\*HC-2\\*H1-H2\\)"
+ },
+ {
+  "id": "cvb2-sum-nei-area",
+  "type": "regex_in_file",
+  "doc": "CVSUM neiloid profile area",
+  "file": "covr/cvsum.f",
+  "regex": "PAREA = RAD\\*\\(\\(Y2\\+\\.66667\\*HC\\*\\(1-Y2/HC\\)\\*\\*1\\.5\\) -"
+ },
+ {
+  "id": "cvb2-sum-nei-tot",
+  "type": "regex_in_file",
+  "doc": "CVSUM neiloid totals",
+  "file": "covr/cvsum.f",
+  "regex": "CVOLUM = 1\\.57079\\*RAD\\*RAD\\*HC\\s*\\n\\s*CAREA = \\.33333\\*RAD\\*HC"
+ },
+ {
+  "id": "cvb2-sum-par",
+  "type": "regex_in_file",
+  "doc": "CVSUM paraboloid frustum",
+  "file": "covr/cvsum.f",
+  "regex": "FRUST = \\(1\\.57079\\*H2\\*RAD\\*\\*2/HC\\)\\*\\(2\\*HC-2\\*H1-H2\\)\\s*\\n\\s*PAREA = -RAD\\*1\\.33333\\*HC"
+ },
+ {
+  "id": "cvb2-sum-par-tot",
+  "type": "regex_in_file",
+  "doc": "CVSUM paraboloid totals",
+  "file": "covr/cvsum.f",
+  "regex": "CVOLUM = 1\\.57079\\*RAD\\*RAD\\*HC\\s*\\n\\s*CAREA = 1\\.33333\\*RAD\\*HC"
+ },
+ {
+  "id": "cvb2-sum-class",
+  "type": "regex_in_file",
+  "doc": "CVSUM values by class",
+  "file": "covr/cvsum.f",
+  "regex": "PROXHT\\(IP1,ITHN,J1\\) = PROXHT\\(IP1,ITHN,J1\\) \\+ PAREA\\*PROB\\(I\\)\\s*\\n\\s*VOLXHT\\(IP1,ITHN,J1\\) = VOLXHT\\(IP1,ITHN,J1\\) \\+ FRUST\\*PROB\\(I\\)\\s*\\n\\s*CFBXHT\\(IP1,ITHN,J1\\) = CFBXHT\\(IP1,ITHN,J1\\) \\+\\s*\\n\\s*&\\s*TRFBMS\\(I\\)\\*PROP\\*PROB\\(I\\)"
+ },
+ {
+  "id": "cvb2-sum-prop",
+  "type": "regex_in_file",
+  "doc": "CVSUM foliage proportion",
+  "file": "covr/cvsum.f",
+  "regex": "PROP = FRUST/CVOLUM"
+ },
+ {
+  "id": "cvb2-sum-pc",
+  "type": "regex_in_file",
+  "doc": "CVSUM crown area as a percent of the acre",
+  "file": "covr/cvsum.f",
+  "regex": "PCXHT\\(IP1,ITHN,J\\) = CRXHT\\(J\\)/435\\.6"
+ },
+ {
+  "id": "cvb2-sum-overlap",
+  "type": "regex_in_file",
+  "doc": "CVSUM overlap correction by class",
+  "file": "covr/cvsum.f",
+  "regex": "PCXHT\\(IP1,ITHN,J\\) = 100\\.\\*\\(1\\.-EXP\\(-\\.01\\*PCXHT\\(IP1,ITHN,J\\)\\)\\)"
+ },
+ {
+  "id": "cvb2-sum-overlap-tot",
+  "type": "regex_in_file",
+  "doc": "CVSUM overlap correction of the total",
+  "file": "covr/cvsum.f",
+  "regex": "TPCTCV\\(IP1,ITHN\\) = 100\\.\\*\\(1\\.-EXP\\(-\\.01\\*TPCTCV\\(IP1,ITHN\\)\\)\\)"
+ },
+ {
+  "id": "cvb2-sum-sdiam",
+  "type": "regex_in_file",
+  "doc": "CVSUM sum of diameters",
+  "file": "covr/cvsum.f",
+  "regex": "SDIAM\\(IP1,ITHN\\) = SDIAM\\(IP1,ITHN\\) \\+ DBH\\(I\\)\\*PROB\\(I\\)/12\\."
+ },
+ {
+  "id": "cvb2-sum-age",
+  "type": "regex_in_file",
+  "doc": "CVSUM stand age",
+  "file": "covr/cvsum.f",
+  "regex": "ICVAGE\\(IP1\\) = IAGE \\+ IY\\(IP1\\) - IY\\(1\\)"
+ },
+ {
+  "id": "cvb2-sum-top",
+  "type": "regex_in_file",
+  "doc": "CVSUM top height",
+  "file": "covr/cvsum.f",
+  "regex": "STDHT\\(IP1,ITHN\\) = AVH"
+ },
+ {
+  "id": "cvb2-out-skip",
+  "type": "regex_in_file",
+  "doc": "CVOUT skips the canopy display",
+  "file": "covr/cvout.f",
+  "regex": "IF \\(\\(\\.NOT\\.LCOVER\\)\\.OR\\.\\(\\.NOT\\.LCNOP\\)\\) GO TO 150"
+ },
+ {
+  "id": "cvb2-out-vol",
+  "type": "regex_in_file",
+  "doc": "CVOUT volume in hundreds of cubic feet",
+  "file": "covr/cvout.f",
+  "regex": "IO5\\(J\\) = IFIX\\(\\.5\\+VOLXHT\\(I,ITHN,J\\)/100\\.\\)"
+ },
+ {
+  "id": "cvb2-out-stock",
+  "type": "regex_in_file",
+  "doc": "CVOUT heading says stockable area",
+  "file": "covr/cvout.f",
+  "regex": "\\(BASED ON STOCKABLE AREA\\)"
+ },
+ {
+  "id": "cvb2-out-post",
+  "type": "regex_in_file",
+  "doc": "CVOUT post-thin rows",
+  "file": "covr/cvout.f",
+  "regex": "IF \\(LTHIND\\(I\\)\\) ITHN = 2"
+ },
+ {
+  "id": "cvb3-infor",
+  "type": "regex_in_file",
+  "doc": "CVBROW national forest group table",
+  "file": "vcovr/cvbrow.f",
+  "regex": "DATA INFOR /3,4,3,3,4,4,4,4,3,2,3/"
+ },
+ {
+  "id": "cvb3-inf-ie",
+  "type": "regex_in_file",
+  "doc": "CVBROW IE national forest group",
+  "file": "vcovr/cvbrow.f",
+  "regex": "CASE\\('IE'\\)\\s*\\n\\s*INF = INFOR\\(IFOR\\)"
+ },
+ {
+  "id": "cvb3-ihtype",
+  "type": "regex_in_file",
+  "doc": "CVBROW default habitat type",
+  "file": "vcovr/cvbrow.f",
+  "regex": "IF \\(IHTYPE \\.EQ\\. 0\\) IHTYPE = ICL5"
+ },
+ {
+  "id": "cvb3-badhab",
+  "type": "regex_in_file",
+  "doc": "CVBROW invalid habitat type turns the shrubs off",
+  "file": "vcovr/cvbrow.f",
+  "regex": "LBROW = \\.FALSE\\.\\s*\\n\\s*WRITE \\(JOSTND,9007\\) IHTYPE"
+ },
+ {
+  "id": "cvb3-badhab-code",
+  "type": "regex_in_file",
+  "doc": "CVBROW invalid habitat type return code",
+  "file": "vcovr/cvbrow.f",
+  "regex": "CALL RCDSET \\(10,\\.TRUE\\.\\)"
+ },
+ {
+  "id": "cvb3-iov",
+  "type": "regex_in_file",
+  "doc": "CVBROW group indices of the habitat type",
+  "file": "vcovr/cvbrow.f",
+  "regex": "IOV = IPHABO\\(ICODE\\)\\s*\\n\\s*IUN = IPHABU\\(ICODE\\)\\s*\\n\\s*ITUN = ITHABU\\(ICODE\\)"
+ },
+ {
+  "id": "cvb3-myact",
+  "type": "regex_in_file",
+  "doc": "CVBROW activities",
+  "file": "vcovr/cvbrow.f",
+  "regex": "DATA MYACT/443,900/"
+ },
+ {
+  "id": "cvb3-sage-init",
+  "type": "regex_in_file",
+  "doc": "CVBROW initial time since disturbance",
+  "file": "vcovr/cvbrow.f",
+  "regex": "IF \\(SAGE \\.LT\\. 0\\.0\\) SAGE = FLOAT\\(IAGE\\)\\s*\\n\\s*IF \\(SAGE \\.GE\\. 3\\.0\\) GO TO 20\\s*\\n\\s*SAGE = 3\\.0\\s*\\n\\s*LSAGE = \\.TRUE\\."
+ },
+ {
+  "id": "cvb3-sage-inc",
+  "type": "regex_in_file",
+  "doc": "CVBROW increase of the time since disturbance",
+  "file": "vcovr/cvbrow.f",
+  "regex": "SAGE = SAGE \\+ \\(IY\\(IP1\\) - IY\\(ICYC\\)\\)"
+ },
+ {
+  "id": "cvb3-sage-reset-get",
+  "type": "regex_in_file",
+  "doc": "CVBROW RESETAGE takes A(1) after OPGET with a maximum of 0 parameters",
+  "file": "vcovr/cvbrow.f",
+  "regex": "CALL OPGET \\(I,0,KDT,IACT,NP,A\\)\\s*\\n\\s*32 CONTINUE\\s*\\n(?:C[^\\n]*\\n)*\\s*SAGE = A\\(1\\)"
+ },
+ {
+  "id": "cvb3-a-decl",
+  "type": "regex_in_file",
+  "doc": "CVBROW array A of one element",
+  "file": "vcovr/cvbrow.f",
+  "regex": "REAL ALNHT\\(31\\),RESIDH\\(31\\),CABHT\\(31\\),CV\\(31\\),A\\(1\\)"
+ },
+ {
+  "id": "cvb3-thin-test",
+  "type": "regex_in_file",
+  "doc": "CVBROW thinning test of the time since disturbance",
+  "file": "vcovr/cvbrow.f",
+  "regex": "PCTEST = CRAREA/43560\\.\\s*\\n\\s*VTEST = OCVREM\\(7\\)/OCVCUR\\(7\\)\\s*\\n\\s*IF \\(\\(VTEST \\.LT\\. \\.20\\)\\.OR\\.\\(PCTEST \\.GT\\. \\.50\\)\\) GO TO 37\\s*\\n\\s*SAGE = 3\\.0\\s*\\n\\s*LSAGE = \\.TRUE\\."
+ },
+ {
+  "id": "cvb3-calib-off",
+  "type": "regex_in_file",
+  "doc": "CVBROW ends the calibration after a thinning",
+  "file": "vcovr/cvbrow.f",
+  "regex": "37 CONTINUE\\s*\\n\\s*LCALIB = \\.FALSE\\."
+ },
+ {
+  "id": "cvb3-lsage-sub",
+  "type": "regex_in_file",
+  "doc": "CVBROW subtracts 3 when the time was set to 3",
+  "file": "vcovr/cvbrow.f",
+  "regex": "IF \\(LSAGE\\) SAGE = SAGE - 3\\.0"
+ },
+ {
+  "id": "cvb3-sage40",
+  "type": "regex_in_file",
+  "doc": "CVBROW returns when the time since disturbance is above 40",
+  "file": "vcovr/cvbrow.f",
+  "regex": "IF \\(SAGE \\.GT\\. 40\\.\\) RETURN"
+ },
+ {
+  "id": "cvb3-timesd",
+  "type": "regex_in_file",
+  "doc": "CVBROW stores the time since disturbance",
+  "file": "vcovr/cvbrow.f",
+  "regex": "TIMESD\\(IP1,ITHN\\) = SAGE"
+ },
+ {
+  "id": "cvb3-pgt0",
+  "type": "regex_in_file",
+  "doc": "CVBROW probability that the shrub cover is above zero",
+  "file": "vcovr/cvbrow.f",
+  "regex": "PGT0\\(IP1,ITHN\\) = 1/\\(1 \\+ EXP\\(-\\(TCON\\(1\\) \\+ \\.0138\\*SAGE -\\s*\\n\\s*&\\s*0\\.00412\\*BA - \\.000213\\*BA\\*SAGE\\)\\)\\)"
+ },
+ {
+  "id": "cvb3-tcov",
+  "type": "regex_in_file",
+  "doc": "CVBROW total shrub cover",
+  "file": "vcovr/cvbrow.f",
+  "regex": "TCOV = EXP\\(TCON\\(2\\) \\+ \\.02885483\\*SAGE - \\.00020194\\*BA\\*SAGE \\+\\s*\\n\\s*&\\s*SAGE\\*TDTSD\\(IDIST\\) \\+ \\.3238953\\)"
+ },
+ {
+  "id": "cvb3-tdtsd",
+  "type": "regex_in_file",
+  "doc": "CVBROW disturbance coefficients of the total cover",
+  "file": "vcovr/cvbrow.f",
+  "regex": "DATA TDTSD /-0\\.02001682,\\s+0\\.01211542,\\s+0\\.00767395,\\s+0\\.00/"
+ },
+ {
+  "id": "cvb3-cscal",
+  "type": "regex_in_file",
+  "doc": "CVBROW linear predictor of the probability of occurrence",
+  "file": "vcovr/cvbrow.f",
+  "regex": "CSCAL = POTHER\\(1,ISPI\\)\\*TCOV \\+\\s*\\n\\s*&\\s*POTHER\\(2,ISPI\\)\\*BA \\+ POTHER\\(3,ISPI\\)/SAGE \\+\\s*\\n\\s*&\\s*POTHER\\(4,ISPI\\)\\*BA/SAGE \\+ PDTSD\\(IDIST,ISPI\\)/SAGE"
+ },
+ {
+  "id": "cvb3-pb",
+  "type": "regex_in_file",
+  "doc": "CVBROW probability of occurrence",
+  "file": "vcovr/cvbrow.f",
+  "regex": "PB\\(ISPI\\) = 1\\.0/\\(1\\.0 \\+ EXP\\(-\\(PCON\\(ISPI\\) \\+ CSCAL\\)\\)\\)"
+ },
+ {
+  "id": "cvb3-residc",
+  "type": "regex_in_file",
+  "doc": "CVBROW residual of the total cover",
+  "file": "vcovr/cvbrow.f",
+  "regex": "IF \\(\\(LCAL1\\)\\.AND\\.\\(LSTART\\)\\) RESIDC = SUMCVR - TCOV"
+ },
+ {
+  "id": "cvb3-barea",
+  "type": "regex_in_file",
+  "doc": "CVBROW minimum basal area of the logarithm",
+  "file": "vcovr/cvbrow.f",
+  "regex": "BAREA = BA\\s*\\n\\s*IF \\(BA \\.LE\\. 1\\.0\\) BAREA = 1\\.0\\s*\\n\\s*ALNBA = ALOG\\(BAREA\\)"
+ },
+ {
+  "id": "cvb3-bac",
+  "type": "regex_in_file",
+  "doc": "CVBROW centered basal areas",
+  "file": "vcovr/cvbrow.f",
+  "regex": "BAC10 = BA - 30\\.573\\s*\\n\\s*BAC23 = BA - 11\\.945\\s*\\n\\s*BAC29 = BA - 20\\.119"
+ },
+ {
+  "id": "cvb3-sh-const",
+  "type": "regex_in_file",
+  "doc": "CVBROW heights that depend on the site only",
+  "file": "vcovr/cvbrow.f",
+  "regex": "SH\\(1\\) = HCON\\(1\\)\\s*\\n\\s*SH\\(2\\) = HCON\\(2\\)\\s*\\n\\s*SH\\(3\\) = HCON\\(3\\)"
+ },
+ {
+  "id": "cvb3-sh4",
+  "type": "regex_in_file",
+  "doc": "CVBROW height of species 4",
+  "file": "vcovr/cvbrow.f",
+  "regex": "SH\\(4\\) = EXP\\(HCON\\(4\\)-0\\.582791/SAGE\\+0\\.001952\\*RESIDC\\+\\s*\\n\\s*&\\s*0\\.007388\\*TCOV\\+\\.07339\\)"
+ },
+ {
+  "id": "cvb3-sh9",
+  "type": "regex_in_file",
+  "doc": "CVBROW height of species 9 is linear",
+  "file": "vcovr/cvbrow.f",
+  "regex": "SH\\(9\\) = HCON\\(9\\)\\+0\\.070653\\*ALNBA\\+0\\.267706\\*ALDTS-0\\.005634\\*SAGE\\+"
+ },
+ {
+  "id": "cvb3-sh11",
+  "type": "regex_in_file",
+  "doc": "CVBROW height of species 11 with the disturbance coefficient",
+  "file": "vcovr/cvbrow.f",
+  "regex": "SH\\(11\\)= EXP\\(HCON\\(11\\)\\+0\\.001716\\*RESIDC\\+0\\.003271\\*TCOV-\\s*\\n\\s*&\\s*0\\.014447\\*BA/SAGE\\+BA\\*H11DTS\\(IDIST\\)\\+\\.05623\\)"
+ },
+ {
+  "id": "cvb3-sh16",
+  "type": "regex_in_file",
+  "doc": "CVBROW height of species 16 with the disturbance coefficient",
+  "file": "vcovr/cvbrow.f",
+  "regex": "SH\\(16\\)= EXP\\(HCON\\(16\\)\\+0\\.000797\\*BA\\+H16DTS\\(IDIST\\)\\*ALDTS\\+"
+ },
+ {
+  "id": "cvb3-sh18",
+  "type": "regex_in_file",
+  "doc": "CVBROW height of species 18 depends on the site only",
+  "file": "vcovr/cvbrow.f",
+  "regex": "SH\\(18\\)= EXP\\(HCON\\(18\\)\\+\\.08319\\)"
+ },
+ {
+  "id": "cvb3-sh23",
+  "type": "regex_in_file",
+  "doc": "CVBROW height of species 23 with BAC23",
+  "file": "vcovr/cvbrow.f",
+  "regex": "1\\.708042/SAGE\\+0\\.002716\\*BAC23-0\\.000027\\*BAC23\\*BAC23\\+\\.05472\\)"
+ },
+ {
+  "id": "cvb3-h11dts",
+  "type": "regex_in_file",
+  "doc": "CVBROW disturbance coefficients of the heights",
+  "file": "vcovr/cvbrow.f",
+  "regex": "DATA H11DTS / 0\\.001316,\\s+0\\.002771,\\s+0\\.001187,\\s+-0\\.005310/\\s*\\n\\s*DATA H16DTS /-0\\.013230,\\s+0\\.049648,\\s+0\\.143607,\\s+-0\\.102255/"
+ },
+ {
+  "id": "cvb3-alnht",
+  "type": "regex_in_file",
+  "doc": "CVBROW logarithm of the height with a minimum of 0.1",
+  "file": "vcovr/cvbrow.f",
+  "regex": "SHH = SH\\(ISPI\\)\\s*\\n\\s*IF \\(SHH \\.LE\\. 0\\.0\\) SHH = \\.1\\s*\\n\\s*ALNHT\\(ISPI\\) = ALOG\\(SHH\\)"
+ },
+ {
+  "id": "cvb3-residh",
+  "type": "regex_in_file",
+  "doc": "CVBROW residual of the height",
+  "file": "vcovr/cvbrow.f",
+  "regex": "IF \\(\\(LSTART\\)\\.AND\\.\\(SHRBHT\\(ISPI\\)\\.GE\\.0\\.0\\)\\)\\s*\\n\\s*&\\s*RESIDH\\(ISPI\\) = SHRBHT\\(ISPI\\) - SH\\(ISPI\\)"
+ },
+ {
+  "id": "cvb3-rdpsrt",
+  "type": "regex_in_file",
+  "doc": "CVBROW sorts the species by height",
+  "file": "vcovr/cvbrow.f",
+  "regex": "CALL RDPSRT \\(31,SH,HTINDX,\\.TRUE\\.\\)"
+ },
+ {
+  "id": "cvb3-cabht",
+  "type": "regex_in_file",
+  "doc": "CVBROW cover above the species",
+  "file": "vcovr/cvbrow.f",
+  "regex": "PBCUM = PBCUM \\+ PBCV\\(KM1\\)\\s*\\n\\s*CABHT\\(K\\) = PBCUM"
+ },
+ {
+  "id": "cvb3-cv1",
+  "type": "regex_in_file",
+  "doc": "CVBROW cover of species 1",
+  "file": "vcovr/cvbrow.f",
+  "regex": "CV\\(1\\) = EXP\\(CCON\\(1\\)-0\\.007130\\*CABHT\\(1\\)\\+\\.23176\\)"
+ },
+ {
+  "id": "cvb3-cv9",
+  "type": "regex_in_file",
+  "doc": "CVBROW cover of species 9 with the logistic form",
+  "file": "vcovr/cvbrow.f",
+  "regex": "CV\\(9\\) = 200\\./\\(EXP\\(CCON\\(9\\)-3\\.612059\\*ALNHT\\(9\\)-0\\.199540\\*RESIDH\\(9\\)\\+"
+ },
+ {
+  "id": "cvb3-cv14",
+  "type": "regex_in_file",
+  "doc": "CVBROW cover of species 14 is linear",
+  "file": "vcovr/cvbrow.f",
+  "regex": "CV\\(14\\)=CCON\\(14\\)-0\\.151413\\*CABHT\\(14\\)\\+25\\.163600\\*ALNHT\\(14\\)\\+\\s*\\n\\s*&\\s*0\\.603551\\*RESIDH\\(14\\)"
+ },
+ {
+  "id": "cvb3-cv10",
+  "type": "regex_in_file",
+  "doc": "CVBROW cover of species 10 with BAC10",
+  "file": "vcovr/cvbrow.f",
+  "regex": "CV\\(10\\)=200\\./\\(EXP\\(CCON\\(10\\)-0\\.002451\\*BAC10\\+0\\.000035\\*BAC10\\*"
+ },
+ {
+  "id": "cvb3-pbcv",
+  "type": "regex_in_file",
+  "doc": "CVBROW cover weighted by the probability",
+  "file": "vcovr/cvbrow.f",
+  "regex": "50 PBCV\\(K\\) = PB\\(K\\)\\*CV\\(K\\)"
+ },
+ {
+  "id": "cvb3-totlcv",
+  "type": "regex_in_file",
+  "doc": "CVBROW total shrub cover",
+  "file": "vcovr/cvbrow.f",
+  "regex": "TOTLCV\\(IP1,ITHN\\) = TOTLCV\\(IP1,ITHN\\) \\+ PBCV\\(K\\)"
+ },
+ {
+  "id": "cvb3-habs",
+  "type": "regex_in_file",
+  "doc": "CVBROW habitat types of the biomass equations",
+  "file": "vcovr/cvbrow.f",
+  "regex": "IF \\(\\(IHTYPE \\.NE\\. 520\\)\\.AND\\.\\(IHTYPE \\.NE\\. 530\\)\\.AND\\.\\s*\\n\\s*&\\s*\\(IHTYPE \\.NE\\. 570\\)\\) GO TO 62"
+ },
+ {
+  "id": "cvb3-igf",
+  "type": "regex_in_file",
+  "doc": "CVBROW habitat indicators",
+  "file": "vcovr/cvbrow.f",
+  "regex": "IF \\(IHTYPE \\.EQ\\. 520\\) IGFHAB=1\\s*\\n\\s*IF \\(IHTYPE \\.EQ\\. 530\\) ICEHAB=1"
+ },
+ {
+  "id": "cvb3-sbmass",
+  "type": "regex_in_file",
+  "doc": "CVBROW dormant shrub biomass",
+  "file": "vcovr/cvbrow.f",
+  "regex": "SBMASS\\(IP1,ITHN\\) = EXP\\(5\\.52\\+1\\.29\\*ALOG\\(SAGE\\)-0\\.1\\*SAGE-\\.01\\*RELDEN\\)\\s*\\n\\s*SBMASS\\(IP1,ITHN\\) = SBMASS\\(IP1,ITHN\\)\\*0\\.8921791"
+ },
+ {
+  "id": "cvb3-twigs",
+  "type": "regex_in_file",
+  "doc": "CVBROW twig production",
+  "file": "vcovr/cvbrow.f",
+  "regex": "TWIGS\\(IP1,ITHN\\) = EXP\\(2\\.67\\+0\\.98\\*ALOG\\(SAGE\\)-0\\.08\\*SAGE-0\\.09\\*RELDEN\\+\\s*\\n\\s*&\\s*0\\.69\\*IGFHAB\\+0\\.52\\*ICEHAB\\)\\s*\\n\\s*TWIGS\\(IP1,ITHN\\) = TWIGS\\(IP1,ITHN\\)\\*10\\.76387"
+ },
+ {
+  "id": "cvb3-cal-call",
+  "type": "regex_in_file",
+  "doc": "CVBROW calls CVBCAL at the start",
+  "file": "vcovr/cvbrow.f",
+  "regex": "IF \\(LSTART \\.AND\\. LCALIB\\) CALL CVBCAL\\(HTINDX\\)"
+ },
+ {
+  "id": "cvb3-cal1",
+  "type": "regex_in_file",
+  "doc": "CVBROW applies the factors of the layers",
+  "file": "vcovr/cvbrow.f",
+  "regex": "IF \\(\\.NOT\\. LCAL1\\) GO TO 64\\s*\\n\\s*DO 63 ISPI=1,31\\s*\\n\\s*SH\\(ISPI\\) = SH\\(ISPI\\)\\*BHTCF\\(ISPI\\)\\s*\\n\\s*PBCV\\(ISPI\\) = PBCV\\(ISPI\\)\\*BPCCF\\(ISPI\\)"
+ },
+ {
+  "id": "cvb3-cal2",
+  "type": "regex_in_file",
+  "doc": "CVBROW applies the factors of the species and zeroes species",
+  "file": "vcovr/cvbrow.f",
+  "regex": "IF \\(\\(SHRBHT\\(ISPI\\) \\.NE\\. 0\\.0\\)\\.AND\\.\\(SHRBPC\\(ISPI\\) \\.NE\\. 0\\.0\\)\\) GO TO 67\\s*\\n\\s*PB\\(ISPI\\) = 0\\.0\\s*\\n\\s*SH\\(ISPI\\) = 0\\.0\\s*\\n\\s*PBCV\\(ISPI\\) = 0\\.0"
+ },
+ {
+  "id": "cvb3-slopec",
+  "type": "regex_in_file",
+  "doc": "CVSCON slope terms",
+  "file": "covr/cvscon.f",
+  "regex": "SLOPEC = SLOPE - \\.266\\s*\\n\\s*SXCOS = SLOPE \\* COS\\(ASPECT\\)\\s*\\n\\s*SXSIN = SLOPE \\* SIN\\(ASPECT\\)\\s*\\n\\s*ALNEL = ALOG\\(ELEV\\)"
+ },
+ {
+  "id": "cvb3-pscal",
+  "type": "regex_in_file",
+  "doc": "CVSCON terms of the site of the probability of occurrence",
+  "file": "covr/cvscon.f",
+  "regex": "PSCAL\\(ISPI\\) = POTHER\\(1,ISPI\\) \\+ POTHER\\(2,ISPI\\)\\*SLOPE \\+\\s*\\n\\s*&\\s*POTHER\\(3,ISPI\\)\\*ELEV \\+ POTHER\\(4,ISPI\\)\\*ELEV\\*ELEV \\+\\s*\\n\\s*&\\s*POTHER\\(5,ISPI\\)\\*SXCOS \\+ POTHER\\(6,ISPI\\)\\*SXSIN"
+ },
+ {
+  "id": "cvb3-pcon",
+  "type": "regex_in_file",
+  "doc": "CVSCON constant of the probability of occurrence",
+  "file": "covr/cvscon.f",
+  "regex": "PCON\\(ISPI\\) = PHABOV\\(IOV,ISPI\\)\\+PHABUN\\(IUN,ISPI\\)\\+PPHYS\\(IPHYS,ISPI\\)\\+\\s*\\n\\s*&\\s*PFLOC\\(INF,ISPI\\) \\+ PDIST\\(IDIST,ISPI\\) \\+ PSCAL\\(ISPI\\)"
+ },
+ {
+  "id": "cvb3-tcon1",
+  "type": "regex_in_file",
+  "doc": "CVSCON constant of the probability of cover above zero",
+  "file": "covr/cvscon.f",
+  "regex": "TCON\\(1\\) = -0\\.513 \\+ 1\\.35\\*SLOPE \\+ \\.0957\\*ELEV - \\.00124\\*ELEV\\*ELEV \\+\\s*\\n\\s*&\\s*THABU1\\(ITUN\\)"
+ },
+ {
+  "id": "cvb3-tcon2",
+  "type": "regex_in_file",
+  "doc": "CVSCON constant of the total cover",
+  "file": "covr/cvscon.f",
+  "regex": "TCON\\(2\\) = 3\\.747585 \\+ \\.852539\\*SLOPEC - \\.009437\\*ELEV -\\s*\\n\\s*&\\s*0\\.975758\\*SLOPEC\\*SLOPEC \\+ TDIST\\(IDIST\\) \\+ THABU2\\(ITUN\\)"
+ },
+ {
+  "id": "cvb3-thabu",
+  "type": "regex_in_file",
+  "doc": "CVSCON habitat coefficients of the total cover",
+  "file": "covr/cvscon.f",
+  "regex": "DATA THABU1 /0\\.65403,\\s+0\\.267, -0\\.00503,\\s+0\\.454,\\s+-0\\.180, -1\\.19/\\s*\\n(?:C[^\\n]*\\n)*\\s*DATA THABU2 /0\\.0, -\\.031625, -\\.091442, -\\.27636, -\\.002983, -\\.771579/"
+ },
+ {
+  "id": "cvb3-tdist",
+  "type": "regex_in_file",
+  "doc": "CVSCON disturbance coefficients of the total cover",
+  "file": "covr/cvscon.f",
+  "regex": "DATA TDIST / 0\\.420077, -0\\.138963, 0\\.112421, 0\\.0000/"
+ },
+ {
+  "id": "cvb3-offsets-h",
+  "type": "regex_in_file",
+  "doc": "CVSCON offsets of the height categories",
+  "file": "covr/cvscon.f",
+  "regex": "IH\\(I\\) = IOV \\+ IHI\\(I\\)\\s*\\n\\s*IP\\(I\\) = IPHYS \\+ IPI\\(I\\)\\s*\\n\\s*IL\\(I\\) = INF \\+ ILI\\(I\\)\\s*\\n\\s*ID\\(I\\) = IDIST \\+ IDI\\(I\\)"
+ },
+ {
+  "id": "cvb3-offsets-c",
+  "type": "regex_in_file",
+  "doc": "CVSCON offsets of the cover categories",
+  "file": "covr/cvscon.f",
+  "regex": "IHC\\(I\\) = IOV \\+ ICH\\(I\\)\\s*\\n\\s*IPC\\(I\\) = IPHYS \\+ ICP\\(I\\)\\s*\\n\\s*ILC\\(I\\) = INF \\+ ICL\\(I\\)\\s*\\n\\s*IDC\\(I\\) = IDIST \\+ ICD\\(I\\)"
+ },
+ {
+  "id": "cvb3-hcon1",
+  "type": "regex_in_file",
+  "doc": "CVSCON HCON of species 1 is its intercept",
+  "file": "covr/cvscon.f",
+  "regex": "HCON\\(1\\) =  HARUV\\(1\\)\\s*\\n\\s*HCON\\(2\\) =  HBERB\\(1\\)\\+HBERB\\(IH\\(2\\)\\)\\s*\\n\\s*HCON\\(3\\) =  HLIBO\\(1\\)"
+ },
+ {
+  "id": "cvb3-hconst",
+  "type": "regex_in_file",
+  "doc": "CVSCON intercept 0.5 of species 1, 3 and 7",
+  "file": "covr/cvscon.f",
+  "regex": "DATA HARUV/\\s*0\\.5/|DATA HARUV/\\s*\\.5/|DATA HARUV/\\s*0\\.500000/"
+ },
+ {
+  "id": "cvb3-ccon14",
+  "type": "regex_in_file",
+  "doc": "CVSCON CCON of species 14 is its intercept",
+  "file": "covr/cvscon.f",
+  "regex": "CCON\\(14\\) = CSHCA\\(1\\)"
+ },
+ {
+  "id": "cvb3-ccon1",
+  "type": "regex_in_file",
+  "doc": "CVSCON CCON of species 1 has the elevation",
+  "file": "covr/cvscon.f",
+  "regex": "CCON\\(1\\) =  CARUV\\(1\\)\\+CARUV\\(2\\)\\*ALNEL"
+ },
+ {
+  "id": "cvb3-relpc",
+  "type": "regex_in_file",
+  "doc": "CVBCAL ratio of the observed cover of the layer",
+  "file": "covr/cvbcal.f",
+  "regex": "RELPC\\(I\\) = 0\\.00001 \\+ AVGBPC\\(I\\)/SUMCVR"
+ },
+ {
+  "id": "cvb3-rcumpc",
+  "type": "regex_in_file",
+  "doc": "CVBCAL cumulative share of the predicted cover",
+  "file": "covr/cvbcal.f",
+  "regex": "CUMULI = CUMULI \\+ PBCV\\(K\\)\\s*\\n\\s*RCUMPC = CUMULI/TOTLCV\\(1,1\\)"
+ },
+ {
+  "id": "cvb3-keepdrop",
+  "type": "regex_in_file",
+  "doc": "CVBCAL keeps or drops the last species",
+  "file": "covr/cvbcal.f",
+  "regex": "IF \\( DIFF1 \\.LE\\. DIFF2 \\) GO TO 80"
+ },
+ {
+  "id": "cvb3-lcal2",
+  "type": "regex_in_file",
+  "doc": "CVBCAL goes to the species method when LCAL2 is true",
+  "file": "covr/cvbcal.f",
+  "regex": "IF \\(LCAL2\\) GO TO 200"
+ },
+ {
+  "id": "cvb3-lastlayer",
+  "type": "regex_in_file",
+  "doc": "CVBCAL last layer ends at species 31",
+  "file": "covr/cvbcal.f",
+  "regex": "IHT\\(NKLASS,2\\) = 31"
+ },
+ {
+  "id": "cvb3-htavg",
+  "type": "regex_in_file",
+  "doc": "CVBCAL average height of the layer",
+  "file": "covr/cvbcal.f",
+  "regex": "HTAVG\\(I\\) = SUMHT\\(I\\)/\\(\\(I2-I1\\)\\+1\\)"
+ },
+ {
+  "id": "cvb3-cvfrac",
+  "type": "regex_in_file",
+  "doc": "CVBCAL cover factor of the layer",
+  "file": "covr/cvbcal.f",
+  "regex": "IF \\(CVAVG\\(I\\)\\.GT\\.0\\.0\\) CVFRAC\\(I\\) = AVGBPC\\(I\\)/CVAVG\\(I\\)\\s*\\n\\s*IF \\(HTAVG\\(I\\)\\.GT\\.0\\.0\\) HTFRAC\\(I\\) = AVGBHT\\(I\\)/HTAVG\\(I\\)"
+ },
+ {
+  "id": "cvb3-layerf",
+  "type": "regex_in_file",
+  "doc": "CVBCAL factors of the species of the layer",
+  "file": "covr/cvbcal.f",
+  "regex": "BHTCF\\(K\\) = HTFRAC\\(I\\)\\s*\\n\\s*BPCCF\\(K\\) = CVFRAC\\(I\\)"
+ },
+ {
+  "id": "cvb3-skipnocover",
+  "type": "regex_in_file",
+  "doc": "CVBCAL skips layers without cover",
+  "file": "covr/cvbcal.f",
+  "regex": "IF \\(AVGBPC\\(I\\) \\.LE\\. 0\\.0\\) GO TO 150"
+ },
+ {
+  "id": "cvb3-spf",
+  "type": "regex_in_file",
+  "doc": "CVBCAL cover factor of a species",
+  "file": "covr/cvbcal.f",
+  "regex": "BPCCF\\(ISPI\\) = SHRBPC\\(ISPI\\)/PBCV\\(ISPI\\)"
+ },
+ {
+  "id": "cvb3-spfh",
+  "type": "regex_in_file",
+  "doc": "CVBCAL height factor of a species",
+  "file": "covr/cvbcal.f",
+  "regex": "BHTCF\\(ISPI\\) = SHRBHT\\(ISPI\\)/SH\\(ISPI\\)"
+ },
+ {
+  "id": "cvb3-pbcomment",
+  "type": "regex_in_file",
+  "doc": "CVBCAL comment on PB",
+  "file": "covr/cvbcal.f",
+  "regex": "IF OBSERVED SHRBPC\\(I\\) > 0, THEN PB\\(I\\) IS RESET TO 1\\.0"
+ },
+ {
+  "id": "cvb3-iht-decl",
+  "type": "regex_in_file",
+  "doc": "CVBCAL IHT is a local array",
+  "file": "covr/cvbcal.f",
+  "regex": "INTEGER IHT\\(3,2\\)"
+ },
+ {
+  "id": "cvb3-nklass",
+  "type": "regex_in_file",
+  "doc": "CVIN counts the layers with a cover",
+  "file": "covr/cvin.f",
+  "regex": "IF \\(LNOTBK\\(I\\)\\) NKLASS=NKLASS\\+1"
+ },
+ {
+  "id": "cvb3-calfall",
+  "type": "regex_in_file",
+  "doc": "CVIN SHRUBHT falls into SHRUBPC",
+  "file": "covr/cvin.f",
+  "regex": "334\\s+CONTINUE\\s*\\n\\s*1500 CONTINUE|210 CONTINUE\\s*\\n\\s*1500 CONTINUE"
+ },
+ {
+  "id": "cvb3-init-cf",
+  "type": "regex_in_file",
+  "doc": "CVINIT factors start at 1",
+  "file": "covr/cvinit.f",
+  "regex": "BHTCF\\(I\\) = 1\\.0\\s*\\n\\s*BPCCF\\(I\\) = 1\\.0"
+ },
+ {
+  "id": "cvb3-opget-max",
+  "type": "regex_in_file",
+  "doc": "OPGET copies at most MXPM parameters",
+  "file": "base/opfind.f",
+  "regex": "NPRMS=J2-J1\\+1\\s*\\n\\s*IF \\(NPRMS \\.LE\\. MXPM\\) GOTO 20\\s*\\n\\s*J2=J2-\\(NPRMS-MXPM\\)\\s*\\n\\s*NPRMS=-NPRMS"
+ },
+ {
+  "id": "cvb3-resage",
+  "type": "regex_in_file",
+  "doc": "RESAGE processes the activity 443",
+  "file": "base/resage.f",
+  "regex": "DATA MYACT2/443/"
+ },
+ {
+  "id": "cvb3-esin-443",
+  "type": "regex_in_file",
+  "doc": "ESIN schedules RESETAGE as the activity 443 with one parameter",
+  "file": "estb/esin.f",
+  "regex": "CALL OPNEW \\(KODE,IDT,443,1,ARRAY\\(2\\)\\)"
+ },
+ {
+  "id": "cvb3-st-a1",
+  "type": "regex_in_file",
+  "doc": "CVCLAS time since disturbance of the first stages",
+  "file": "covr/cvclas.f",
+  "regex": "IF \\(SAGE \\.GT\\. 5\\.0\\) GO TO 250\\s*\\n\\s*IF \\(\\(RELDEN \\.GT\\. 30\\.0\\) \\.AND\\. \\(AVH \\.GT\\. 1\\.0\\)\\) GO TO 280\\s*\\n\\s*IF \\(\\(TALLSH \\.GT\\. 1\\.0\\) \\.OR\\. \\(TOTLCV\\(IP1,ITHN\\) \\.GT\\. 25\\.0\\)\\) GO TO 250"
+ },
+ {
+  "id": "cvb3-st-a2",
+  "type": "regex_in_file",
+  "doc": "CVCLAS tests of the stages 2 to 4",
+  "file": "covr/cvclas.f",
+  "regex": "IF \\(TALLSH \\.GT\\. 2\\.5\\) GO TO 260(?:.|\\n)*?IF \\(TALLSH \\.GT\\. 5\\.0\\) GO TO 270(?:.|\\n)*?IF \\(TOTLCV\\(IP1,ITHN\\) \\.LT\\. 70\\.0\\) GO TO 280"
+ },
+ {
+  "id": "cvb3-st-a5",
+  "type": "regex_in_file",
+  "doc": "CVCLAS tests of the stage 5",
+  "file": "covr/cvclas.f",
+  "regex": "IF \\(\\(TALLSH \\.LT\\. 5\\.0\\)\\.AND\\.\\(TOTLCV\\(IP1,ITHN\\) \\.LT\\. 50\\.0\\)\\) GO TO 290\\s*\\n\\s*IF \\(AVH \\.GT\\. 5\\.0\\) GO TO 290\\s*\\n\\s*IF \\(RELDEN \\.GT\\. 50\\.0\\) GO TO 290"
+ },
+ {
+  "id": "cvb3-st-a6",
+  "type": "regex_in_file",
+  "doc": "CVCLAS tests of the stage 6",
+  "file": "covr/cvclas.f",
+  "regex": "IF \\(\\(TALLSH \\.LT\\. 5\\.0 \\)\\.AND\\.\\(TOTLCV\\(IP1,ITHN\\) \\.LT\\. 30\\.0\\)\\) GO TO 300\\s*\\n\\s*IF \\(RELDEN \\.GT\\. 100\\.0\\) GO TO 300"
+ },
+ {
+  "id": "cvb3-st-return",
+  "type": "regex_in_file",
+  "doc": "CVCLAS returns when the time since disturbance is above 40",
+  "file": "covr/cvclas.f",
+  "regex": "IF \\(SAGE \\.GT\\. 40\\.\\) RETURN"
+ },
+ {
+  "id": "cvb3-st-range",
+  "type": "regex_in_file",
+  "doc": "CVCLAS height range of an even-aged stand",
+  "file": "covr/cvclas.f",
+  "regex": "HTRNGE = HTMAX - HTMIN\\s*\\n\\s*IF \\(HTRNGE \\.GT\\. 30\\.0\\) GO TO 110\\s*\\n\\s*STRUCT = 1\\s*\\n\\s*DIAM = RMSQD\\s*\\n\\s*IF \\(LTHIN\\) DIAM = ORMSQD"
+ },
+ {
+  "id": "cvb3-st-one",
+  "type": "regex_in_file",
+  "doc": "CVCLAS densest layer",
+  "file": "covr/cvclas.f",
+  "regex": "TEST = CRXHT\\(ONE\\)/CRAREA\\s*\\n\\s*IF \\(TEST \\.LT\\. 0\\.50\\) GO TO 120"
+ },
+ {
+  "id": "cvb3-st-two",
+  "type": "regex_in_file",
+  "doc": "CVCLAS two densest layers",
+  "file": "covr/cvclas.f",
+  "regex": "IF \\(\\(TEST \\.LT\\. 0\\.70\\) \\.OR\\. \\(ITEST \\.GT\\. 2\\)\\) GO TO 130"
+ },
+ {
+  "id": "cvb3-st-three",
+  "type": "regex_in_file",
+  "doc": "CVCLAS three densest layers",
+  "file": "covr/cvclas.f",
+  "regex": "IF \\(TEST \\.LT\\. 0\\.90\\) GO TO 140\\s*\\n\\s*ITEST = MAX0\\(ONE,TWO,THREE\\) - MIN0\\(ONE,TWO,THREE\\)\\s*\\n\\s*IF \\(ITEST \\.GT\\. 2\\) GO TO 140"
+ },
+ {
+  "id": "cvb3-st-two-story",
+  "type": "regex_in_file",
+  "doc": "CVCLAS two-storied stand",
+  "file": "covr/cvclas.f",
+  "regex": "ITEST = IABS\\(MTAG1 - MTAG2\\)\\s*\\n\\s*IF \\(ITEST \\.LT\\. 4\\) GO TO 170"
+ },
+ {
+  "id": "cvb3-st-allaged",
+  "type": "regex_in_file",
+  "doc": "CVCLAS all-aged stand",
+  "file": "covr/cvclas.f",
+  "regex": "IF \\(TEST \\.GE\\. 0\\.50\\) GO TO 180"
+ },
+ {
+  "id": "cvb3-st-undef",
+  "type": "regex_in_file",
+  "doc": "CVCLAS branch without an assignment of DIAM",
+  "file": "covr/cvclas.f",
+  "regex": "IF \\(TEST \\.LT\\. 0\\.20\\) GO TO 185[\\s\\S]*?185 CONTINUE\\s*\\n\\s*190 CONTINUE"
+ },
+ {
+  "id": "cvb3-st-diam",
+  "type": "regex_in_file",
+  "doc": "CVCLAS diameter limits of the tree stages",
+  "file": "covr/cvclas.f",
+  "regex": "IF \\(DIAM \\.GT\\. 4\\.0\\) GO TO 310(?:.|\\n)*?IF \\(DIAM \\.GT\\. 11\\.0\\) GO TO 320(?:.|\\n)*?IF \\(DIAM \\.GT\\. 24\\.0\\) GO TO 330"
+ },
+ {
+  "id": "cvb3-sum-tall",
+  "type": "regex_in_file",
+  "doc": "CVSUM tall shrubs are the species 20 to 31",
+  "file": "covr/cvsum.f",
+  "regex": "IF \\(ISPI \\.LT\\. 20\\) GO TO 70\\s*\\n\\s*TSUMPB = TSUMPB \\+ PBCV\\(ISPI\\)"
+ },
+ {
+  "id": "cvb3-sum-groups",
+  "type": "regex_in_file",
+  "doc": "CVSUM species groups",
+  "file": "covr/cvsum.f",
+  "regex": "DATA NUM /7,12,12/\\s*\\n\\s*DATA INC /0,7,19/\\s*\\n\\s*DATA IGSP /0,4,8/"
+ },
+ {
+  "id": "cvb3-sum-shtrht",
+  "type": "regex_in_file",
+  "doc": "CVSUM heights of the competition display",
+  "file": "covr/cvsum.f",
+  "regex": "DATA SHTRHT/0\\.5,1\\.0,2\\.0,3\\.0,4\\.0,5\\.0,7\\.5,10\\.0,15\\.0,20\\.0,400\\./"
+ },
+ {
+  "id": "cvb3-sum-oth",
+  "type": "regex_in_file",
+  "doc": "CVSUM other species of a group",
+  "file": "covr/cvsum.f",
+  "regex": "OTHPB = OTHPB \\+ PB\\(K\\)"
+ },
+ {
+  "id": "cvb3-sum-spb",
+  "type": "regex_in_file",
+  "doc": "CVSUM probability in percent",
+  "file": "covr/cvsum.f",
+  "regex": "SPB\\(IP1,ITHN,J\\) = 100\\.\\*PB\\(K\\)"
+ },
+ {
+  "id": "cvb3-sum-asht",
+  "type": "regex_in_file",
+  "doc": "CVSUM average height weighted by cover",
+  "file": "covr/cvsum.f",
+  "regex": "HEIGHT = HEIGHT \\+ SH\\(ISPI\\)\\*PBCV\\(ISPI\\)"
+ },
+ {
+  "id": "cvb3-out-skip",
+  "type": "regex_in_file",
+  "doc": "CVOUT skips the shrub displays",
+  "file": "covr/cvout.f",
+  "regex": "IF \\(\\(\\.NOT\\.LSHRUB\\)\\.OR\\.\\(\\.NOT\\. LBROW\\)\\) GO TO 175"
+ },
+ {
+  "id": "cvb3-out-cal1",
+  "type": "regex_in_file",
+  "doc": "CVOUT calibration display by layer",
+  "file": "covr/cvout.f",
+  "regex": "IF \\( \\.NOT\\. LCAL1 \\) GO TO 15"
+ },
+ {
+  "id": "cvb3-out-40",
+  "type": "regex_in_file",
+  "doc": "CVOUT shrub statistics above 40 years",
+  "file": "covr/cvout.f",
+  "regex": "IF \\( TIMESD\\(I,ITHN\\) \\.LE\\. 40\\. \\) GO TO 159"
+ },
+ {
+  "id": "cvb3-out-sum",
+  "type": "regex_in_file",
+  "doc": "CVOUT summary display conditions",
+  "file": "covr/cvout.f",
+  "regex": "IF \\(\\(\\.NOT\\.LCVSUM\\)\\.OR\\.\\(\\(\\.NOT\\.LCNOP\\)\\.AND\\.\\(\\.NOT\\.LBROW\\)\\)\\) GO TO 400"
+ },
+ {
+  "id": "cvb3-out-codes",
+  "type": "regex_in_file",
+  "doc": "CVOUT stage codes are written when LSHRUB is true",
+  "file": "covr/cvout.f",
+  "regex": "IF \\(LSHRUB\\) WRITE \\(JOSHRB,9050\\)"
  }
 ]
