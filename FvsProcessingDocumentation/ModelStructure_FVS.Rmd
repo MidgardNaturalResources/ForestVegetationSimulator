@@ -16469,7 +16469,7 @@ d_thinning <- tibble::tribble(
   "THINBBA", "THIN from Below to Basal Area target", "All", "Schedules a thinning from below to a basal-area-per-acre target. Only trees with dbh's and heights within the user-defined ranges are considered for removal.", "1: Year or cycle that thinning is scheduled (default 1); 2: Target basal area in square feet per acre for the segment of the dbh and height distribution defined in fields 4-7. An entry is required; 3: Cutting efficiency parameter specific to this thinning request (refer to the CUTEFF keyword for description) (range 0.01-1.0, default 1.0); 4: Smallest dbh in inches to be considered for removal (greater than or equal) (default 0.0); 5: Largest dbh in inches to be considered for removal (less than) (default 999.0); 6: Shortest tree in feet to be considered for removal (greater than or equal) (default 0); 7: Tallest tree in feet to be considered for removal (less than) (default 999); PARMS format allowed", "Related: THINxxx, SPECPREF, TCONDMLT, CUTEFF. Guide p. 76",
   "THINHT", "THIN from a HeighT range", "All", "Schedules a thinning from throughout a specified height range for any or all species to a basal area per acre or trees per acre target.", "1: Year or cycle that thinning is scheduled (default 1); 2: Shortest tree in feet to be considered for removal (greater than or equal) (default 0); 3: Tallest tree in feet to be considered for removal (less than) (default 999); 4: Cutting efficiency parameter specific to this thinning request (refer to the CUTEFF keyword for description) (range 0.01-1.0, default 1); 5: Species code for trees to be removed in this cut (default All); 6: Target trees per acre for the segment of the height distribution of the species defined in fields 2, 3, and 5 (default 0); 7: Target basal area in square feet per acre for the segment of the height distribution of the species defined in fields 2, 3, and 5 (default 0); PARMS format allowed", "Related: THINxxx, CUTEFF. Guide p. 81",
   "THINSDI", "THIN to Stand Density Index target", "All", "Schedules a thinning from a specified dbh range for any, or all, species to a stand density index (SDI) target.", "1: Year or cycle that thinning is scheduled (default 1); 2: Residual Stand Density Index (SDI) (default 0); 3: Cutting efficiency parameter specific to this thinning request (refer to the CUTEFF keyword) (range 0.01-1.0, default model); 4: Species code for trees to be removed in this cut (default 0 (All)); 5: Smallest dbh in inches to be considered for removal (greater than or equal) (default 0.0); 6: Largest dbh in inches to be considered for removal (less than) (default 999.0); 7: Cutting control flag (default 0); PARMS format allowed", "Related: THINxxx, SPECPREF, TCONDMLT, CUTEFF. Guide p. 89",
-  "POINTGRP", "POINT GRouP", "All", "Defines a group of points that can be referenced by a single name or group number. Users may define up to 30 point groups with each group containing up to 50 points.", "1: Point Group name (default PTgroupXX); Supplemental record: (s): Specify the point numbers or FVS point sequence numbers for points included in the group.", "Related: THINPT, SETPTHIN, COMPUTE, POINTREF. Guide p. 50. The name POINTGRP is not in the code; the keyword is PTGROUP (Table D-23).",
+  "POINTGRP", "POINT GRouP", "All", "Defines a group of points that can be referenced by a single name or group number. Users may define up to 30 point groups with each group containing up to 50 points.", "1: Point Group name (default PTgroupXX); Supplemental record: (s): Specify the point numbers or FVS point sequence numbers for points included in the group.", "Related: THINPT, SETPTHIN, COMPUTE, POINTREF. Guide p. 50. The name POINTGRP is not in the code; the keyword is PTGROUP (Table D-21).",
   "THINCC", "THIN to Canopy Cover target", "All", "Schedules a thinning from a specified dbh range for any, or all, species to a percent canopy cover target. Canopy cover is corrected for crown overlap.", "1: Year or cycle that thinning is scheduled (default 1); 2: Residual Canopy Cover (percent) (default 0); 3: Cutting efficiency parameter specific to this thinning request (refer to the CUTEFF keyword) (range 0.01-1.0, default model); 4: Species code for trees to be removed in this cut (default 0 (All)); 5: Smallest dbh in inches to be considered for removal (greater than or equal) (default 0.0); 6: Largest dbh in inches to be considered for removal (less than) (default 999.0); 7: Cutting control flag (default 0); PARMS format allowed", "Related: THINxxx, SPECPREF, TCONDMLT, CUTEFF, CCADJ. Guide p. 78",
   "THINRDEN", "THIN to Relative DENsity target", "All", "Schedules a thinning from a specified dbh range for any, or all, species to a relative density target.", "1: Year or cycle that thinning is scheduled (default 1); 2: Residual Relative Density (default 0); 3: Cutting efficiency parameter specific to this thinning request (refer to the CUTEFF keyword) (range 0.01-1.0, default model); 4: Species code for trees to be removed in this cut (default 0 (All)); 5: Smallest dbh in inches to be considered for removal (greater than or equal) (default 0.0); 6: Largest dbh in inches to be considered for removal (less than) (default 999.0); 7: Cutting control flag (default 0); PARMS format allowed", "Related: THINxxx, SPECPREF, TCONDMLT, CUTEFF. Guide p. 86",
   "THINRDSL", "THIN to Relative Density SiLvah target", "NE", "This keyword only works in the Northeast variant.", "1: Year or cycle that thinning is scheduled (default 1); 2: Residual Relative Density (default 0); 3: Cutting efficiency parameter specific to this thinning request (refer to the CUTEFF keyword) (range 0.01-1.0, default model); 4: Species code for trees to be removed in this cut (default 0 (All)); 5: Smallest dbh in inches to be considered for removal (greater than or equal) (default 0.0); 6: Largest dbh in inches to be considered for removal (less than) (default 999.0); 7: Cutting control flag (default 0); PARMS format allowed", "Related: THINxxx, SPECPREF, TCONDMLT, CUTEFF. Guide p. 87",
@@ -16500,7 +16500,7 @@ d_volume <- tibble::tribble(
   "BFFDLN", "Board Foot Form and Defect Log linear equation", "All", "Sets species specific parameters for a log-linear form and defect correction equation for volume estimates. In the western half of the US this affects the calculation of board foot volume.", "1: Species code whose equation is to be changed (default All); 2: Intercept term for log-linear equation (a0) (default 0); 3: Slope coefficient for log-linear equation (a1) (default 1)", "Related: MCFDLN, BFDEFECT, BFVOLUME. Guide p. 15",
   "FIAVBC", "FIA Volume, Biomass, Carbon", "All", "Used to activate FIA cubic foot volume, biomass, and carbon computation methods. This keyword allows users to produce stand (FVS_FIAVBC_Summary) and tree (FVS_FIAVBC_TreeList, FVS_FIAVBC_CutList, FVS_FIAVBC_ATRTList) level output tables that contain cubic foot volume, biomass, and carbon attributes.", "1: Define default global merchantability limit specifications; 2: Cruise type (default 0); 3: Species code to which the following fields will be applied (default All); 4: Minimum merchantable DBH in inches (default 5.0); 5: Minimum top diameter in inches (default 4.0); 6: Stump height in feet (default 1.0); 7: Minimum sawlog DBH in inches (default Softwoods); 8: Minimum sawlog top diameter in inches (default Softwoods); 9: Sawlog stump height in feet (default 1.0)", "Related: DEFECT, MCDEFECT, MCFDLN, VOLEQNUM, VOLUME, LOCATE, STDINFO. Guide p. 30",
   "MCFDLN", "Merchantable Cubic foot Form and Defect Log linear equation", "All", "Sets species specific parameters for a log-linear form and defect correction equation for cubic foot volume estimates. In the western half of the US this affects the calculation of merchantable cubic foot volume.", "1: Species code whose equation is to be changed (default all); 2: Intercept term for log-linear equation (a0) (default 0); 3: Slope coefficient for log-linear equation (a1) (default 1)", "Related: BFFDLN, MCDEFECT, VOLUME. Guide p. 40",
-  "ORGVOL", "ORGANON VOLume", "OP OC", "Sets the ORGANON Oregon State University (OSU) volume equation specifications. The ORGANON keyword block of the source has ORGVOLS, OSUCFVOL and OSUBFVOL and no ORGVOL (see \"ORGANON keywords, output table and stored state (OC and OP)\").", "1: Set the trim for the OSU volume equation (inches); 2: Set minimum log length for OSU volume equation (feet); 3: Set maximum log length for OSU volume equation (feet); 4: Set stump height (feet); 5: Set Top diameter inside bark", "Related: ORGInfo, INPFile. Guide p. 50. The name ORGVOL is not in the code; the keywords are ORGVOLS, OSUCFVOL and OSUBFVOL (Table D-23). See \"ORGANON keywords, output table and stored state (OC and OP)\"",
+  "ORGVOL", "ORGANON VOLume", "OP OC", "Sets the ORGANON Oregon State University (OSU) volume equation specifications. The ORGANON keyword block of the source has ORGVOLS, OSUCFVOL and OSUBFVOL and no ORGVOL (see \"ORGANON keywords, output table and stored state (OC and OP)\").", "1: Set the trim for the OSU volume equation (inches); 2: Set minimum log length for OSU volume equation (feet); 3: Set maximum log length for OSU volume equation (feet); 4: Set stump height (feet); 5: Set Top diameter inside bark", "Related: ORGInfo, INPFile. Guide p. 50. The name ORGVOL is not in the code; the keywords are ORGVOLS, OSUCFVOL and OSUBFVOL (Table D-21). See \"ORGANON keywords, output table and stored state (OC and OP)\"",
   "VOLUME", "cubic foot VOLUME", "All", "Sets the merchantability limits for cubic foot volume calculation. In the western half of the US, this keyword sets the merchantability limits for merchantable cubic foot volume.", "1: Year or cycle number in which merchantability limits take effect. Once in effect they remain in effect until replaced. To affect the first cycle you must specify a 0 in field 1 (default 0 (all cycles)); 2: Species code for which the limits are to be changed (default All); 3: Minimum merchantable DBH in inches; 4: Minimum top diameter; 5: Stump height in feet (default 1.0); 6: Form class (used only in Region 6). For 16-foot log equations this is the diameter inside bark at a height of 17.3 feet as a percentage of outside-bark DBH; 7: Volume calculation method (default 6); 8: Minimum sawlog DBH in inches; 9: Minimum sawlog top diameter in inches; 10: Sawlog stump height in feet (default 1.0)", "Related: BFVOLUME, MCDEFECT, MCFDLN, VOLEQNUM. Guide p. 96",
   "BFVOLUME", "Board Foot VOLUME", "All", "In the western half of the US, this keyword sets the merchantability limits for board foot volume calculation. In the eastern half of the US, this keyword sets the merchantability limits for sawlog volume calculation for both cubic foot and board foot volumes.", "1: Year or cycle number in which merchantability limits take effect. Once in effect they remain in effect until replaced. To affect the first cycle you must specify a 0 in field 1 (default 0 (all cycles)); 2: Species code for which the limits are to be changed (default All); 3: Minimum merchantable DBH in inches; 4: Minimum top diameter; 5: Stump height in feet (default 1.0); 6: Form class (used only in Region 6). For 16-foot log equations this is the diameter inside bark at a height of 17.3 feet as a percentage of outside-bark DBH; 7: Volume calculation method (default 6)", "Related: VOLUME, BFDEFECT, BFFDLN, VOLEQNUM. Guide p. 15"
 )
@@ -16510,7 +16510,9 @@ appx_d_show(d_volume, "Table D-5: Volume Controls keywords (source: keyword refe
 
 ## Input/Output Control Keywords {-}
 
-The guide lists 31 keywords in this group. The table also has ATRTLIST, which the guide describes and its group list omits, and DATABASE, which begins the keywords of the Database Extension and which the guide describes outside its group list. The keywords of the Database Extension follow Table D-6, in the subsection "Database Extension keywords" (Table D-7).
+The guide lists 31 keywords in this group. The table also has ATRTLIST, which the guide describes and its group list omits, and DATABASE, which begins the keywords of the Database Extension and which the guide describes outside its group list. The rows after DATABASE are the keywords of the Database Extension.
+
+DATABASE (`vbase/initre.f:4171`) begins the keywords of the Database Extension. Their table is at `dbsqlite/dbsin.f:43`, and the file is in the source lists of ak, bm, ca, ci, cr, cs, ec, em, hi, ie, kt, ls, nc, ne, oc, op, pn, sn, so, tt, ut, wc, ws (and, as `metric/dbsqlite/dbsin.f`, bc, on). The table has 43 keywords. The table of `metric/dbsqlite/dbsin.f`, which the source lists of the variants named above use in the metric variants, has 39 names, without VBCSUMDB, VBCTRLDB, VBCCUTDB and VBCATRDB. Rows from the source are built as described in the section "Forest health": the Description column of a row of the Database Extension quotes the echo text of the source, or says that there is none, and the last column gives the option number and the line of its header.
 
 ```{r appx-d-input-output, echo=FALSE}
 d_input_output <- tibble::tribble(
@@ -16547,70 +16549,58 @@ d_input_output <- tibble::tribble(
   "OPEN", "OPEN a file", "All", "Requests that an external file be opened for input (e.g. an addfile) or output (e.g. a treelist file). A supplemental record is required to specify a filename for the unit that is to be opened.", "1: File reference number for the input or output file. File reference numbers are a mechanism that FVS uses to keep track of external files; 2: Code for specifying the meaning of blanks in numeric fields (default 0); 3: File status code (default 0); 4: Maximum record length in the file (number of characters per line) (default 150); 5: File format switch. Choose unformatted only when the sole purpose of creating this file is for use as input to another program that requires unformatted input; Supplemental record: Specify a filename for the input or output file that is to be opened.", "Related: ADDFILE, CLOSE. Guide p. 48",
   "ORGINFO", "ORGANON INFormation", "OP OC", "Set or changes ORGANON specific parameters", "1: ORGANON version: 1 = Southwestern Oregon (SWO), 2 = Northwestern Oregon (NWO), 3 = Stand Management Cooperative (SMC) (default 1 in OC, 2 in OP); 2: Even-Age Stand (default 1); 3: Use Maximum SDI in determining mortality (default 1); 4: Include ORGANON height calibration (default 1); 5: Include ORGANON height-to-crown base calibration (default 1); 6: Include ORGANON diameter growth calibration (default 1)", "Related: ORGVol, INPFile. Guide p. 49. See \"ORGANON keywords, output table and stored state (OC and OP)\"",
   "ATRTLIST", "After TReatment Tree LIST file", "All", "Generates an after treatment tree list file.", "1: Year or cycle in which treelist is to be printed. Enter 0 (zero) to print output for every cycle (default 1); 2: File reference number for the output file. File reference numbers are a mechanism that FVS uses to keep track of external files (default 3); 3: Value to determine which header will be printed with the treelist (default 0)", "Related: TREELIST, CUTLIST. Guide p. 12",
-  "DATABASE", "DATABASE Initialization", "All", "Signifies the beginning of keywords for the Database Extension. This extension has its own unique set of keywords.", "None", "Related: END. Guide p. 23 The keywords of the Database Extension are in Table D-7."
+  "DATABASE", "DATABASE Initialization", "All", "Signifies the beginning of keywords for the Database Extension. This extension has its own unique set of keywords.", "None", "Related: END. Guide p. 23. The rows after this one are the keywords of the Database Extension.",
+  "END", "", "All", "Echo of the source: END OF DATA BASE OPTIONS", "", "Database Extension option 1 (dbsqlite/dbsin.f:110). In the guide",
+  "DSNOUT", "", "All", "Echo of the source: DSN FOR OUTPUT DATA BASE IS", "", "Database Extension option 2 (dbsqlite/dbsin.f:115). Not in the guide",
+  "SQLOUT", "", "All", "No comment or echo text that describes the keyword.", "", "Database Extension option 3 (dbsqlite/dbsin.f:178). Not in the guide",
+  "SUMMARY", "", "All", "Echo of the source: SUMMARY STATISTICS SENT TO DATABASE", "", "Database Extension option 4 (dbsqlite/dbsin.f:203). Not in the guide",
+  "COMPUTDB", "", "All", "Echo of the source: COMPUTE VARIABLES SENT TO SPECIFIED DATABASE", "", "Database Extension option 5 (dbsqlite/dbsin.f:212). Not in the guide",
+  "TREELIDB", "", "All", "Echo of the source: TREE INFORMATION FROM OUTPUT SENT TO SPECIFIED DATABASE", "", "Database Extension option 6 (dbsqlite/dbsin.f:229). Not in the guide",
+  "STANDIN", "", "All", "Echo of the source: STANDIN COMMAND FOR INPUT DATA BASE", "", "Database Extension option 7 (dbsqlite/dbsin.f:252). Not in the guide",
+  "CLIMREDB", "", "All", "Echo of the source: OUTPUT THE CLIMATE-FVS TABLE TO SPECIFIED DATABASE", "", "Database Extension option 8 (dbsqlite/dbsin.f:287). Not in the guide",
+  "DRIVERS", "", "All", "Echo of the source: KEYWORD NOT SUPPORTED", "", "Database Extension option 9 (dbsqlite/dbsin.f:294). Not in the guide",
+  "DSNIN", "", "All", "No comment or echo text that describes the keyword.", "", "Database Extension option 10 (dbsqlite/dbsin.f:299). Not in the guide",
+  "STANDSQL", "", "All", "No comment or echo text that describes the keyword.", "", "Database Extension option 11 (dbsqlite/dbsin.f:311). Not in the guide",
+  "TREESQL", "", "All", "No comment or echo text that describes the keyword.", "", "Database Extension option 12 (dbsqlite/dbsin.f:336). Not in the guide",
+  "POTFIRDB", "", "All", "Echo of the source: POTFIRE STATISTICS SENT TO SPECIFIED DATABASE", "", "Database Extension option 13 (dbsqlite/dbsin.f:376). Not in the guide",
+  "FUELSOUT", "", "All", "Echo of the source: FUELS STATISTICS SENT TO SPECIFIED DATABASE", "", "Database Extension option 14 (dbsqlite/dbsin.f:397). Not in the guide",
+  "DSNESTAB", "", "All", "No comment or echo text that describes the keyword.", "", "Database Extension option 15 (dbsqlite/dbsin.f:417). Not in the guide",
+  "SQLIN", "", "All", "No comment or echo text that describes the keyword.", "", "Database Extension option 16 (dbsqlite/dbsin.f:422). Not in the guide",
+  "CUTLIDB", "", "All", "No comment or echo text that describes the keyword.", "", "Database Extension option 17 (dbsqlite/dbsin.f:444). Not in the guide",
+  "MISRPTS", "", "All", "Echo of the source: MISTLETOE INFORMATION FROM OUTPUT SENT TO SPECIFIED DATABASE", "", "Database Extension option 18 (dbsqlite/dbsin.f:467). Not in the guide",
+  "FUELREDB", "", "All", "Echo of the source: CONSUMPTION STATS SENT TO SPECIFIED DATABASE", "", "Database Extension option 19 (dbsqlite/dbsin.f:488). Not in the guide",
+  "BURNREDB", "", "All", "Echo of the source: BURN CONDITION STATS SENT TO SPECIFIED DATABASE", "", "Database Extension option 20 (dbsqlite/dbsin.f:508). Not in the guide",
+  "MORTREDB", "", "All", "Echo of the source: FFE MORTALITY INFO SENT TO SPECIFIED DATABASE", "", "Database Extension option 21 (dbsqlite/dbsin.f:529). Not in the guide",
+  "SNAGSUDB", "", "All", "Echo of the source: SUMMARY SNAG INFO SENT TO SPECIFIED DATABASE", "", "Database Extension option 22 (dbsqlite/dbsin.f:562). Not in the guide",
+  "SNAGOUDB", "", "All", "Echo of the source: DETAILED SNAG INFO SENT TO SPECIFIED DATABASE", "", "Database Extension option 23 (dbsqlite/dbsin.f:582). Not in the guide",
+  "STRCLSDB", "", "All", "Echo of the source: STRUCTURE CLASS INFO SENT TO SPECIFIED DATABASE", "", "Database Extension option 24 (dbsqlite/dbsin.f:615). Not in the guide",
+  "PPBMMAIN", "", "All", "Echo of the source: WWPBM MAIN OUTPUT SENT TO SPECIFIED DATABASE", "", "Database Extension option 25 (dbsqlite/dbsin.f:629). Not in the guide",
+  "PPBMTREE", "", "All", "Echo of the source: WWPBM TREE-LEVEL OUTPUT SENT TO SPECIFIED DATABASE", "", "Database Extension option 26 (dbsqlite/dbsin.f:647). Not in the guide",
+  "PPBMBKP", "", "All", "Echo of the source: WWPBM DETAILED BKP OUTPUT SENT TO SPECIFIED DATABASE", "", "Database Extension option 27 (dbsqlite/dbsin.f:666). Not in the guide",
+  "PPBMVOL", "", "All", "Echo of the source: WWPBM DETAILED VOLUME OUTPUT SENT TO SPECIFIED DATABASE", "", "Database Extension option 28 (dbsqlite/dbsin.f:685). Not in the guide",
+  "CARBREDB", "", "All", "Echo of the source: CARBON REPORTS SENT TO SPECIFIED DATABASE", "", "Database Extension option 29 (dbsqlite/dbsin.f:705). Not in the guide",
+  "ECONRPTS", "", "All", "Echo of the source: ECON REPORTS SENT TO SPECIFIED DATABASE", "", "Database Extension option 30 (dbsqlite/dbsin.f:728). Not in the guide",
+  "ATRTLIDB", "", "All", "Echo of the source: TREE INFORMATION FROM OUTPUT SENT TO SPECIFIED DATABASE", "", "Database Extension option 31 (dbsqlite/dbsin.f:747). Not in the guide",
+  "DWDVLDB", "", "All", "Echo of the source: DOWN WOOD VOLUME REPORT SENT TO SPECIFIED DATABASE", "", "Database Extension option 32 (dbsqlite/dbsin.f:770). Not in the guide",
+  "DWDCVDB", "", "All", "Echo of the source: DOWN WOOD COVER REPORT SENT TO SPECIFIED DATABASE", "", "Database Extension option 33 (dbsqlite/dbsin.f:790). Not in the guide",
+  "RDSUM", "", "All", "Echo of the source: ROOT DISEASE SUMMARY TABLE SENT TO SPECIFIED DATABASE", "", "Database Extension option 34 (dbsqlite/dbsin.f:811). Not in the guide",
+  "RDDETAIL", "", "All", "Echo of the source: ROOT DISEASE DETAIL TABLE SENT TO SPECIFIED DATABASE", "", "Database Extension option 35 (dbsqlite/dbsin.f:819). Not in the guide",
+  "RDBBMORT", "", "All", "Echo of the source: ROOT DISEASE BARK BEETLE MORTALITY TABLE SENT TO SPECIFIED DATABASE", "", "Database Extension option 36 (dbsqlite/dbsin.f:827). Not in the guide",
+  "CALBSTDB", "", "All", "Echo of the source: CALIBRATION STATISTICS TABLE SENT TO SPECIFIED DATABASE", "", "Database Extension option 37 (dbsqlite/dbsin.f:834). Not in the guide",
+  "INVSTATS", "", "All", "Echo of the source: INVENTORY STATISTICS TABLES SENT TO SPECIFIED DATABASE", "", "Database Extension option 38 (dbsqlite/dbsin.f:841). Not in the guide",
+  "REGREPTS", "", "All", "Echo of the source: REGENERATION TABLES SENT TO SPECIFIED DATABASE", "", "Database Extension option 39 (dbsqlite/dbsin.f:849). Not in the guide",
+  "VBCSUMDB", "", "All except BC, ON", "Echo of the source: FIAVBC_SUMMARY STATISTICS SENT TO DATABASE (REQUIRES FIAVBC KEYWORD)", "", "Database Extension option 40 (dbsqlite/dbsin.f:860). Not in the guide",
+  "VBCTRLDB", "", "All except BC, ON", "Echo of the source: FIAVBC_TREELIST SENT TO DATABASE (REQUIRES FIAVBC KEYWORD)", "", "Database Extension option 41 (dbsqlite/dbsin.f:868). Not in the guide",
+  "VBCCUTDB", "", "All except BC, ON", "Echo of the source: FIAVBC_CUTLIST SENT TO DATABASE (REQUIRES FIAVBC KEYWORD)", "", "Database Extension option 42 (dbsqlite/dbsin.f:876). Not in the guide",
+  "VBCATRDB", "", "All except BC, ON", "Echo of the source: FIAVBC_ATRLIST SENT TO DATABASE (REQUIRES FIAVBC KEYWORD)", "", "Database Extension option 43 (dbsqlite/dbsin.f:884). Not in the guide"
 )
 
-appx_d_show(d_input_output, "Table D-6: Input/Output Control keywords (source: keyword reference guide, p. 6 and the entry of each keyword)")
-```
-
-### Database Extension keywords {-}
-
-DATABASE (`vbase/initre.f:4171`) begins the keywords of the Database Extension. Their table is at `dbsqlite/dbsin.f:43`, and the file is in the source lists of ak, bm, ca, ci, cr, cs, ec, em, hi, ie, kt, ls, nc, ne, oc, op, pn, sn, so, tt, ut, wc, ws (and, as `metric/dbsqlite/dbsin.f`, bc, on). The table has 43 keywords. The table of `metric/dbsqlite/dbsin.f`, which the source lists of the variants named above use in the metric variants, has 39 names, without VBCSUMDB, VBCTRLDB, VBCCUTDB and VBCATRDB. Rows from the source are built as described in the section "Forest health".
-
-```{r appx-d-other-database, echo=FALSE}
-d_other_database <- tibble::tribble(
-  ~Keyword, ~Option, ~Source, ~In_Guide, ~Text,
-  "END", "1", "dbsqlite/dbsin.f:110", "Yes", "Echo of the source: END OF DATA BASE OPTIONS",
-  "DSNOUT", "2", "dbsqlite/dbsin.f:115", "No", "Echo of the source: DSN FOR OUTPUT DATA BASE IS",
-  "SQLOUT", "3", "dbsqlite/dbsin.f:178", "No", "No comment or echo text that describes the keyword.",
-  "SUMMARY", "4", "dbsqlite/dbsin.f:203", "No", "Echo of the source: SUMMARY STATISTICS SENT TO DATABASE",
-  "COMPUTDB", "5", "dbsqlite/dbsin.f:212", "No", "Echo of the source: COMPUTE VARIABLES SENT TO SPECIFIED DATABASE",
-  "TREELIDB", "6", "dbsqlite/dbsin.f:229", "No", "Echo of the source: TREE INFORMATION FROM OUTPUT SENT TO SPECIFIED DATABASE",
-  "STANDIN", "7", "dbsqlite/dbsin.f:252", "No", "Echo of the source: STANDIN COMMAND FOR INPUT DATA BASE",
-  "CLIMREDB", "8", "dbsqlite/dbsin.f:287", "No", "Echo of the source: OUTPUT THE CLIMATE-FVS TABLE TO SPECIFIED DATABASE",
-  "DRIVERS", "9", "dbsqlite/dbsin.f:294", "No", "Echo of the source: KEYWORD NOT SUPPORTED",
-  "DSNIN", "10", "dbsqlite/dbsin.f:299", "No", "No comment or echo text that describes the keyword.",
-  "STANDSQL", "11", "dbsqlite/dbsin.f:311", "No", "No comment or echo text that describes the keyword.",
-  "TREESQL", "12", "dbsqlite/dbsin.f:336", "No", "No comment or echo text that describes the keyword.",
-  "POTFIRDB", "13", "dbsqlite/dbsin.f:376", "No", "Echo of the source: POTFIRE STATISTICS SENT TO SPECIFIED DATABASE",
-  "FUELSOUT", "14", "dbsqlite/dbsin.f:397", "No", "Echo of the source: FUELS STATISTICS SENT TO SPECIFIED DATABASE",
-  "DSNESTAB", "15", "dbsqlite/dbsin.f:417", "No", "No comment or echo text that describes the keyword.",
-  "SQLIN", "16", "dbsqlite/dbsin.f:422", "No", "No comment or echo text that describes the keyword.",
-  "CUTLIDB", "17", "dbsqlite/dbsin.f:444", "No", "No comment or echo text that describes the keyword.",
-  "MISRPTS", "18", "dbsqlite/dbsin.f:467", "No", "Echo of the source: MISTLETOE INFORMATION FROM OUTPUT SENT TO SPECIFIED DATABASE",
-  "FUELREDB", "19", "dbsqlite/dbsin.f:488", "No", "Echo of the source: CONSUMPTION STATS SENT TO SPECIFIED DATABASE",
-  "BURNREDB", "20", "dbsqlite/dbsin.f:508", "No", "Echo of the source: BURN CONDITION STATS SENT TO SPECIFIED DATABASE",
-  "MORTREDB", "21", "dbsqlite/dbsin.f:529", "No", "Echo of the source: FFE MORTALITY INFO SENT TO SPECIFIED DATABASE",
-  "SNAGSUDB", "22", "dbsqlite/dbsin.f:562", "No", "Echo of the source: SUMMARY SNAG INFO SENT TO SPECIFIED DATABASE",
-  "SNAGOUDB", "23", "dbsqlite/dbsin.f:582", "No", "Echo of the source: DETAILED SNAG INFO SENT TO SPECIFIED DATABASE",
-  "STRCLSDB", "24", "dbsqlite/dbsin.f:615", "No", "Echo of the source: STRUCTURE CLASS INFO SENT TO SPECIFIED DATABASE",
-  "PPBMMAIN", "25", "dbsqlite/dbsin.f:629", "No", "Echo of the source: WWPBM MAIN OUTPUT SENT TO SPECIFIED DATABASE",
-  "PPBMTREE", "26", "dbsqlite/dbsin.f:647", "No", "Echo of the source: WWPBM TREE-LEVEL OUTPUT SENT TO SPECIFIED DATABASE",
-  "PPBMBKP", "27", "dbsqlite/dbsin.f:666", "No", "Echo of the source: WWPBM DETAILED BKP OUTPUT SENT TO SPECIFIED DATABASE",
-  "PPBMVOL", "28", "dbsqlite/dbsin.f:685", "No", "Echo of the source: WWPBM DETAILED VOLUME OUTPUT SENT TO SPECIFIED DATABASE",
-  "CARBREDB", "29", "dbsqlite/dbsin.f:705", "No", "Echo of the source: CARBON REPORTS SENT TO SPECIFIED DATABASE",
-  "ECONRPTS", "30", "dbsqlite/dbsin.f:728", "No", "Echo of the source: ECON REPORTS SENT TO SPECIFIED DATABASE",
-  "ATRTLIDB", "31", "dbsqlite/dbsin.f:747", "No", "Echo of the source: TREE INFORMATION FROM OUTPUT SENT TO SPECIFIED DATABASE",
-  "DWDVLDB", "32", "dbsqlite/dbsin.f:770", "No", "Echo of the source: DOWN WOOD VOLUME REPORT SENT TO SPECIFIED DATABASE",
-  "DWDCVDB", "33", "dbsqlite/dbsin.f:790", "No", "Echo of the source: DOWN WOOD COVER REPORT SENT TO SPECIFIED DATABASE",
-  "RDSUM", "34", "dbsqlite/dbsin.f:811", "No", "Echo of the source: ROOT DISEASE SUMMARY TABLE SENT TO SPECIFIED DATABASE",
-  "RDDETAIL", "35", "dbsqlite/dbsin.f:819", "No", "Echo of the source: ROOT DISEASE DETAIL TABLE SENT TO SPECIFIED DATABASE",
-  "RDBBMORT", "36", "dbsqlite/dbsin.f:827", "No", "Echo of the source: ROOT DISEASE BARK BEETLE MORTALITY TABLE SENT TO SPECIFIED DATABASE",
-  "CALBSTDB", "37", "dbsqlite/dbsin.f:834", "No", "Echo of the source: CALIBRATION STATISTICS TABLE SENT TO SPECIFIED DATABASE",
-  "INVSTATS", "38", "dbsqlite/dbsin.f:841", "No", "Echo of the source: INVENTORY STATISTICS TABLES SENT TO SPECIFIED DATABASE",
-  "REGREPTS", "39", "dbsqlite/dbsin.f:849", "No", "Echo of the source: REGENERATION TABLES SENT TO SPECIFIED DATABASE",
-  "VBCSUMDB", "40", "dbsqlite/dbsin.f:860", "No", "Echo of the source: FIAVBC_SUMMARY STATISTICS SENT TO DATABASE (REQUIRES FIAVBC KEYWORD)",
-  "VBCTRLDB", "41", "dbsqlite/dbsin.f:868", "No", "Echo of the source: FIAVBC_TREELIST SENT TO DATABASE (REQUIRES FIAVBC KEYWORD)",
-  "VBCCUTDB", "42", "dbsqlite/dbsin.f:876", "No", "Echo of the source: FIAVBC_CUTLIST SENT TO DATABASE (REQUIRES FIAVBC KEYWORD)",
-  "VBCATRDB", "43", "dbsqlite/dbsin.f:884", "No", "Echo of the source: FIAVBC_ATRLIST SENT TO DATABASE (REQUIRES FIAVBC KEYWORD)"
-)
-
-appx_d_src(d_other_database, "Table D-7: Database Extension keywords (source: dbsqlite/dbsin.f)")
+appx_d_show(d_input_output, "Table D-6: Input/Output Control keywords and Database Extension keywords (source: keyword reference guide, p. 6 and the entry of each keyword; dbsqlite/dbsin.f)")
 ```
 
 ## Event monitor keywords {-}
 
-The Event Monitor schedules activities when a condition is true. A condition is a logical expression of stand-state variables, and the combination of a condition and a set of activities is a rule of stand management (Crookston 1990). The keywords of the Event Monitor, and the PARMS format that lets an activity keyword take expressions as parameters, are listed in Table D-8. The Event Monitor variables, functions and operators that expressions use are in Appendixes B and C of Crookston (1990) and are not repeated here. How FVS reads and evaluates the Event Monitor instructions is described in [Processing event monitor instructions](#sec-processing-event-monitor-instructions) and [Event monitor logic](#sec-event-monitor-logic).
+The Event Monitor schedules activities when a condition is true. A condition is a logical expression of stand-state variables, and the combination of a condition and a set of activities is a rule of stand management (Crookston 1990). The keywords of the Event Monitor, and the PARMS format that lets an activity keyword take expressions as parameters, are listed in Table D-7. The Event Monitor variables, functions and operators that expressions use are in Appendixes B and C of Crookston (1990) and are not repeated here. How FVS reads and evaluates the Event Monitor instructions is described in [Processing event monitor instructions](#sec-processing-event-monitor-instructions) and [Event monitor logic](#sec-event-monitor-logic).
 
 ```{r appx-d-event-monitor, echo=FALSE}
 d_event_monitor <- tibble::tribble(
@@ -16628,7 +16618,7 @@ d_event_monitor <- tibble::tribble(
 
 kable(d_event_monitor,
       col.names = c("Keyword", "Name", "Description", "Fields and supplemental records", "Rules"),
-      caption = "Table D-8: Event monitor keywords (sources: keyword reference guide and Crookston 1990, GTR INT-275)",
+      caption = "Table D-7: Event monitor keywords (sources: keyword reference guide and Crookston 1990, GTR INT-275)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
                 full_width = FALSE, font_size = 9) %>%
@@ -16641,13 +16631,13 @@ kable(d_event_monitor,
 
 ## Forest health {-}
 
-This section holds the keywords of the forest health extensions. The guide has an entry for the keyword that begins the sequence of each of seven extensions (MISTOE, RDIN, BRUST, DFB, DFTM, MPB and WSBW) and for THINMIST, a keyword of the base model that thins trees by dwarf mistletoe rating; they are in Table D-9. Table D-10 and Table D-11 have the keywords of the keyword tables of the two forest health extensions whose keyword processors are compiled, dwarf mistletoe and root disease. Table D-12 has the entries of the keyword table of the base model that concern forest health models and that the guide does not describe, and Table D-13 has the keywords of the keyword tables of the forest health extensions whose keyword processors are not compiled.
+This section holds the keywords of the forest health extensions. The guide has an entry for the keyword that begins the sequence of each of seven extensions (MISTOE, RDIN, BRUST, DFB, DFTM, MPB and WSBW) and for THINMIST, a keyword of the base model that thins trees by dwarf mistletoe rating; they are in Table D-8. Table D-9 and Table D-10 have the keywords of the keyword tables of the two forest health extensions whose keyword processors are compiled, dwarf mistletoe and root disease. Table D-11 has the entries of the keyword table of the base model that concern forest health models and that the guide does not describe, and Table D-12 has the keywords of the keyword tables of the forest health extensions whose keyword processors are not compiled.
 
 Rows from the guide are condensed in the way of the six groups. Rows from the source quote the comment that follows the header of the option in the keyword processing routine, or, when there is none, the text that the keyword echoes to the main output file when the keyword echo is on. The quoted text is not edited, except that line markers are removed and text longer than 400 characters ends with "...". The Source column gives the file and the line of the header of the option. No row was run, and the text of a row says what the source says, not what a run does. An extension processor is compiled when a `bin/FVS*_sourceList.txt` lists its file.
 
 ### Forest health keywords of the guide {-}
 
-The guide has an entry for each of the 8 keywords of Table D-9. THINMIST is a keyword of the base model. The other 7 begin the keyword sequence of an extension, which ends with the END keyword (`vbase/initre.f`, the option of each keyword calls the keyword processor of the extension). The keyword processors of DFB, DFTM, MPB and BRUST are not compiled in any variant: the routines that `base/exdfb.f`, `base/exdftm.f`, `base/exmpb.f` and `base/exbrus.f` define in their place issue error 11, "REQUESTED EXTENSION IS NOT PART OF THIS PROGRAM" (`base/errgro.f:150-157`), and these four files are in the source lists of all 25 variants. WSBW calls BWEIN, which `base/exbudl.f:41-47` defines as a return without a message.
+The guide has an entry for each of the 8 keywords of Table D-8. THINMIST is a keyword of the base model. The other 7 begin the keyword sequence of an extension, which ends with the END keyword (`vbase/initre.f`, the option of each keyword calls the keyword processor of the extension). The keyword processors of DFB, DFTM, MPB and BRUST are not compiled in any variant: the routines that `base/exdfb.f`, `base/exdftm.f`, `base/exmpb.f` and `base/exbrus.f` define in their place issue error 11, "REQUESTED EXTENSION IS NOT PART OF THIS PROGRAM" (`base/errgro.f:150-157`), and these four files are in the source lists of all 25 variants. WSBW calls BWEIN, which `base/exbudl.f:41-47` defines as a return without a message.
 
 ```{r appx-d-fh-guide, echo=FALSE}
 d_fh_guide <- tibble::tribble(
@@ -16662,7 +16652,7 @@ d_fh_guide <- tibble::tribble(
   "WSBW", "Western Spruce BudWorm model initialization", "Specialized variants that include the western spruce budworm model", "Signifies the beginning of keywords for the western spruce budworm extension. This extension has its own unique set of keywords.", "None", "Related: END. Guide p. 97. Not compiled: the call at vbase/initre.f:707 reaches the stub base/exbudl.f:41-47 (returns)"
 )
 
-appx_d_show(d_fh_guide, "Table D-9: Forest health keywords of the guide (source: keyword reference guide and the stubs of the source)")
+appx_d_show(d_fh_guide, "Table D-8: Forest health keywords of the guide (source: keyword reference guide and the stubs of the source)")
 ```
 
 ### Dwarf Mistletoe Extension keywords {-}
@@ -16684,7 +16674,7 @@ d_other_mistoe <- tibble::tribble(
   "MISTABLE", "11", "mistoe/misin.f:525", "No", "No comment or echo text that describes the keyword."
 )
 
-appx_d_src(d_other_mistoe, "Table D-10: Dwarf Mistletoe Extension keywords (source: mistoe/misin.f)")
+appx_d_src(d_other_mistoe, "Table D-9: Dwarf Mistletoe Extension keywords (source: mistoe/misin.f)")
 ```
 
 ### Western Root Disease Extension keywords {-}
@@ -16738,27 +16728,27 @@ d_other_rdin <- tibble::tribble(
   "RRTYPE", "42", "rd/rdin.f:2993", "No", "THIS KEYWORD TELLS THE MODEL WHICH DISEASE TYPES ARE ACTIVE IN THE STAND. FOR NOW, ASSUME THAT WE CAN HAVE ONLY ONE TYPE (1,2=ANNOSUS, 3=ARMILLARIA, 4=PHELLINUS)"
 )
 
-appx_d_src(d_other_rdin, "Table D-11: Western Root Disease Extension keywords (source: rd/rdin.f)")
+appx_d_src(d_other_rdin, "Table D-10: Western Root Disease Extension keywords (source: rd/rdin.f)")
 ```
 
 ### Forest health entries of the source keyword table {-}
 
-The keyword table of the base model (`base/keywds.f:20-57`) has three entries that concern forest health models and that the guide does not describe (Table D-12). RRIN (position 87) and ANIN (position 99) are obsolete: when the keyword echo is on they write that the root disease model, or the annosus root disease model, is obsolete and that the western root disease model version 3.0 has to be used, and they return to read the next keyword (`vbase/initre.f:3029-3033`, `3622-3626`). BMIN (position 126) calls the routine that reads the options of the western pine beetle model; that routine is not compiled in any variant (`base/exbm.f:127-130`).
+The keyword table of the base model (`base/keywds.f:20-57`) has three entries that concern forest health models and that the guide does not describe (Table D-11). RRIN (position 87) and ANIN (position 99) are obsolete: when the keyword echo is on they write that the root disease model, or the annosus root disease model, is obsolete and that the western root disease model version 3.0 has to be used, and they return to read the next keyword (`vbase/initre.f:3029-3033`, `3622-3626`). BMIN (position 126) calls the routine that reads the options of the western pine beetle model; that routine is not compiled in any variant (`base/exbm.f:127-130`).
 
 ```{r appx-d-fh-base, echo=FALSE}
 d_fh_base <- tibble::tribble(
   ~Keyword, ~Option, ~Source, ~In_Guide, ~Text,
   "RRIN", "87", "vbase/initre.f:3029-3033", "No", "When the keyword echo is on, writes \"ROOT DISEASE MODEL IS OBSOLETE, USE WESTERN ROOT DISEASE MODEL VER. 3.0:\" and returns to read the next keyword. The keyword RDIN (position 101) calls the root disease processor (`vbase/initre.f:3641`).",
   "ANIN", "99", "vbase/initre.f:3622-3626", "No", "When the keyword echo is on, writes \"ANNOSUS ROOT DISEASE MODEL IS OBSOLETE, USE WESTERN ROOT DISEASE MODEL VER. 3.0:\" and returns to read the next keyword.",
-  "BMIN", "126", "vbase/initre.f:4869-4873", "No", "Writes \"INDIVIDUAL STAND WWPB MODEL OPTIONS:\" when the keyword echo is on and calls BMIN. Routine BMIN is not compiled in any variant: `base/exbm.f:127-130` defines it, and it issues error 11, as the stubs of DFB, DFTM, MPB and BRUST do (see Table D-9)."
+  "BMIN", "126", "vbase/initre.f:4869-4873", "No", "Writes \"INDIVIDUAL STAND WWPB MODEL OPTIONS:\" when the keyword echo is on and calls BMIN. Routine BMIN is not compiled in any variant: `base/exbm.f:127-130` defines it, and it issues error 11, as the stubs of DFB, DFTM, MPB and BRUST do (see Table D-8)."
 )
 
-appx_d_src(d_fh_base, "Table D-12: Forest health entries of the source keyword table that the guide does not describe (source: base/keywds.f, vbase/initre.f)")
+appx_d_src(d_fh_base, "Table D-11: Forest health entries of the source keyword table that the guide does not describe (source: base/keywds.f, vbase/initre.f)")
 ```
 
 ### Extension keyword tables in no source list {-}
 
-The source tree has the keyword processors of seven extension tables, all of them for forest health models, that no `bin/FVS*_sourceList.txt` lists (`dfb/dfbin.f`, `dftm/dftmin.f`, `lpmpb/mpbin.f`, `wpbr/brin.f`, `wwpb/bmin.f`, `wwpb/bmppin.f` and the budworm keyword table `wsbwe/bwebk.f`, with `wsbwe/bwein.f`). In every variant a stub takes the place of the extension (Table D-9), so none of these keywords can be processed by a build of the source lists. The table gives the names that the tables hold; the comments of the options are in the files.
+The source tree has the keyword processors of seven extension tables, all of them for forest health models, that no `bin/FVS*_sourceList.txt` lists (`dfb/dfbin.f`, `dftm/dftmin.f`, `lpmpb/mpbin.f`, `wpbr/brin.f`, `wwpb/bmin.f`, `wwpb/bmppin.f` and the budworm keyword table `wsbwe/bwebk.f`, with `wsbwe/bwein.f`). In every variant a stub takes the place of the extension (Table D-8), so none of these keywords can be processed by a build of the source lists. The table gives the names that the tables hold; the comments of the options are in the files.
 
 ```{r appx-d-other-nc, echo=FALSE}
 d_other_nc <- tibble::tribble(
@@ -16773,7 +16763,7 @@ d_other_nc <- tibble::tribble(
 )
 
 kable(d_other_nc, col.names = c("Extension", "Start keyword", "Table of keywords", "Number", "Keywords"),
-      caption = "Table D-13: Keywords of extension tables that are in no source list (source: the files named in the Table column)", booktabs = TRUE) %>%
+      caption = "Table D-12: Keywords of extension tables that are in no source list (source: the files named in the Table column)", booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
                 full_width = FALSE, font_size = 9) %>%
   column_spec(1, bold = TRUE, width = "10em") %>%
@@ -16810,25 +16800,25 @@ d_other_econ <- tibble::tribble(
   "STRTECON", "-", "econ/ecin.f:615", "No", "Sets the start of the economic analysis and registers it on the Event Monitor: field 1 is the year or cycle (the delay in years in an IF-THEN block) and must not be negative, field 2 the discount rate in percent, field 3 the known soil expectation value (SEV) and field 4 the flag that says that the SEV is computed; the flag is set to false when field 3 is above zero or field 2 is not above zero. Echo: \"ECON START YEAR/CYCLE: ..., DISCOUNT RATE: ..., Known SEV: $ ..., SEV will be computed: ...\"."
 )
 
-appx_d_src(d_other_econ, "Table D-14: Economics Extension keywords (source: econ/ecin.f)")
+appx_d_src(d_other_econ, "Table D-13: Economics Extension keywords (source: econ/ecin.f)")
 ```
 
 ## Cover {-}
 
 This section has the keywords of the Cover Extension. The extension is described in the report of Moeur (1985, GTR INT-190), which the keyword reference guide cites in its entry of the keyword COVER. It predicts, for the stand, the crown cover statistics (the CANOPY option: the crown width, crown shape and foliage biomass of each tree record, and the trees per acre, canopy closure, crown profile area, crown volume and foliage biomass in 10-foot height classes) and the shrub statistics (the SHRUBS option: the probability of occurrence, height and cover of 31 shrub, forb, grass and fern species or groups, from the time since disturbance, the habitat type, the physiographic position and the type of disturbance). It writes three displays, the canopy cover statistics, the shrub statistics and a summary of the canopy and the shrubs (GTR pp. 1-11). The models were fitted to data from northern and central Idaho, western Montana, northeastern Washington, the Blue Mountains of eastern Oregon and northwestern Wyoming, and the report says that the predictions fit best the Northern Region and parts of the Intermountain and Pacific Northwest Regions (GTR pp. 2-3).
 
-The keyword COVER is the option 46 of the keyword table of the base model; INITRE passes it to subroutine CVIN, which then reads the following keyword records itself until the keyword END (`vbase/initre.f:2298-2305`, `covr/cvin.f:135-147`). The guide lists COVER for the variants BM, CI, EC, EM, KT, NC, NI, SO, TT, UT and WS. The source lists of 19 variants have the files of the extension (`covr/` and `vcovr/`): ak, bm, ca, ci, cr, ec, em, hi, ie, kt, nc, oc, op, pn, so, tt, ut, wc and ws. The variants cs, ls, ne and sn and the metric variants bc and on link the stub `base/excov.f` instead, and a COVER record gives the error FVS11 (the extension is not part of the program) (`base/excov.f`, `base/errgro.f:150-156`). The extension is called at the start of the projection (`base/fvs.f:288-301`), in each cycle, after the growth (`base/gradd.f:197-261`) and after a thinning (`base/grincr.f:303-339`), and writes its displays at the end of the run (`base/fvs.f:456`). Three routines of the directory `vcovr/` select data by variant with VARACD: CVCBMS (foliage biomass) and CVSHAP (crown shape) map each species of the variant to one of 11 species groups of the GTR, with the table MAPNI for KT and NC, MAPCA for CA and OC, MAPWC for WC, PN and OP, a table of its own for each of AK, BM, CI, CR, EC, EM, IE, SO, TT, UT and WS, and the group 1 for every species in the other variants (HI) (`vcovr/cvcbms.f:222-261`, `vcovr/cvshap.f:288-327`); CVBROW selects the national forest grouping of the shrub models, INF, as INFOR(IFOR) for IE, 2 for the forest code 1 and otherwise 1 for CI, 3 for EM and 1 (the Boise and Payette group) for the other variants (`vcovr/cvbrow.f:376-396`). The rows of the guide are condensed as in the six groups; Table D-15 has the entry of the keyword COVER.
+The keyword COVER is the option 46 of the keyword table of the base model; INITRE passes it to subroutine CVIN, which then reads the following keyword records itself until the keyword END (`vbase/initre.f:2298-2305`, `covr/cvin.f:135-147`). The guide lists COVER for the variants BM, CI, EC, EM, KT, NC, NI, SO, TT, UT and WS. The source lists of 19 variants have the files of the extension (`covr/` and `vcovr/`): ak, bm, ca, ci, cr, ec, em, hi, ie, kt, nc, oc, op, pn, so, tt, ut, wc and ws. The variants cs, ls, ne and sn and the metric variants bc and on link the stub `base/excov.f` instead, and a COVER record gives the error FVS11 (the extension is not part of the program) (`base/excov.f`, `base/errgro.f:150-156`). The extension is called at the start of the projection (`base/fvs.f:288-301`), in each cycle, after the growth (`base/gradd.f:197-261`) and after a thinning (`base/grincr.f:303-339`), and writes its displays at the end of the run (`base/fvs.f:456`). Three routines of the directory `vcovr/` select data by variant with VARACD: CVCBMS (foliage biomass) and CVSHAP (crown shape) map each species of the variant to one of 11 species groups of the GTR, with the table MAPNI for KT and NC, MAPCA for CA and OC, MAPWC for WC, PN and OP, a table of its own for each of AK, BM, CI, CR, EC, EM, IE, SO, TT, UT and WS, and the group 1 for every species in the other variants (HI) (`vcovr/cvcbms.f:222-261`, `vcovr/cvshap.f:288-327`); CVBROW selects the national forest grouping of the shrub models, INF, as INFOR(IFOR) for IE, 2 for the forest code 1 and otherwise 1 for CI, 3 for EM and 1 (the Boise and Payette group) for the other variants (`vcovr/cvbrow.f:376-396`). The rows of the guide are condensed as in the six groups; Table D-14 has the entry of the keyword COVER.
 
 ```{r appx-d-cover-guide, echo=FALSE}
 d_cover_guide <- tibble::tribble(
   ~Keyword, ~Name, ~Variants, ~Description, ~Fields, ~See_Also,
-  "COVER", "initialize COVER extension", "BM, CI, EC, EM, KT, NC, NI, SO, TT, UT, WS", "Signifies the beginning of keywords for the Cover extension. The Cover extension has its own unique set of keywords (see GTR INT-190, Cover: A User's Guide...) The COVER keyword sequence must be terminated with an END keyword.", "1: Year or cycle in which COVER calculations begin. COVER calculations will also be performed in all cycles after the one specified (default 1); 2: File reference number for COVER output file. If this field is left blank the COVER report will be written to the FVS output file (default 16)", "Related: END. Guide p. 20. The keywords of the extension are in Table D-16."
+  "COVER", "initialize COVER extension", "BM, CI, EC, EM, KT, NC, NI, SO, TT, UT, WS", "Signifies the beginning of keywords for the Cover extension. The Cover extension has its own unique set of keywords (see GTR INT-190, Cover: A User's Guide...) The COVER keyword sequence must be terminated with an END keyword.", "1: Year or cycle in which COVER calculations begin. COVER calculations will also be performed in all cycles after the one specified (default 1); 2: File reference number for COVER output file. If this field is left blank the COVER report will be written to the FVS output file (default 16)", "Related: END. Guide p. 20. The keywords of the extension are in Table D-15."
 )
 
-appx_d_show(d_cover_guide, "Table D-15: The Cover Extension keyword of the guide (source: keyword reference guide, p. 20)")
+appx_d_show(d_cover_guide, "Table D-14: The Cover Extension keyword of the guide (source: keyword reference guide, p. 20)")
 ```
 
-Table D-16 has the 13 keywords of the GTR (pages 13 to 19 and the appendix, page 49) and the keyword CVNOHEAD, which the table of the source has and the GTR does not; of the 13 keywords of the GTR, DATELIST is not in the table of the source. The columns give what the GTR says and what the source does (file and line); the option is the position in the table of CVIN (`covr/cvin.f:104-106`). The table of CVIN has 20 positions, 13 of them with a name (the position 11 and the positions 15 to 20 are blank).
+Table D-15 has the 13 keywords of the GTR (pages 13 to 19 and the appendix, page 49) and the keyword CVNOHEAD, which the table of the source has and the GTR does not; of the 13 keywords of the GTR, DATELIST is not in the table of the source. The columns give what the GTR says and what the source does (file and line); the option is the position in the table of CVIN (`covr/cvin.f:104-106`). The table of CVIN has 20 positions, 13 of them with a name (the position 11 and the positions 15 to 20 are blank).
 
 ```{r appx-d-cover-keywords, echo=FALSE}
 d_cover_keywords <- tibble::tribble(
@@ -16851,7 +16841,7 @@ d_cover_keywords <- tibble::tribble(
 
 kable(d_cover_keywords,
       col.names = c("Keyword", "Option", "GTR INT-190 (Moeur 1985)", "Source (file and line)"),
-      caption = "Table D-16: Cover Extension keywords of the GTR and of the source (sources: Moeur 1985, GTR INT-190, pp. 13-19 and 49; covr/cvin.f; covr/cvinit.f; vcovr/cvbrow.f; vcovr/cvcbms.f)",
+      caption = "Table D-15: Cover Extension keywords of the GTR and of the source (sources: Moeur 1985, GTR INT-190, pp. 13-19 and 49; covr/cvin.f; covr/cvinit.f; vcovr/cvbrow.f; vcovr/cvcbms.f)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
                 full_width = FALSE, font_size = 9) %>%
@@ -16865,18 +16855,7 @@ The listed differences are these. The GTR says that the output goes to the data 
 
 ## Regeneration Establishment {-}
 
-ESTAB begins the keyword sequence of the Regeneration Establishment Extension, which ends with the END keyword (`vbase/initre.f`, the option of the keyword calls the keyword processor of the extension). The guide has an entry for ESTAB among the keywords that its group list (page 6) omits, and Table D-17 has that entry. Table D-18 has the keywords of the Regeneration Establishment chapter of the guide.
-
-```{r appx-d-regen-guide, echo=FALSE}
-d_regen_guide <- tibble::tribble(
-  ~Keyword, ~Name, ~Variants, ~Description, ~Fields, ~See_Also,
-  "ESTAB", "ESTABlishment model", "All", "Signifies the beginning of keywords for the Regeneration Establishment extension.", "1: Year or cycle of disturbance or beginning of regeneration. The seedling tally sequence will begin in this year (default 0 (all cycles))", "Related: END. Guide p. 29. The keywords of the extension are in Table D-18."
-)
-
-appx_d_show(d_regen_guide, "Table D-17: The Regeneration Establishment Extension keyword that begins its sequence (source: keyword reference guide, p. 29)")
-```
-
-The Regeneration Establishment chapter of the guide (pages 101 to 111) describes 27 keywords. They are read between the ESTAB keyword and its END keyword by subroutine ESIN, which is `estb/esin.f` in the variants ak, ci, em, ie, kt and `strp/esin.f` in bm, ca, cr, cs, ec, hi, ls, nc, ne, oc, op, pn, sn, so, tt, ut, wc, ws (and, as `metric/strp/esin.f`, bc, on) (bin/FVS*_sourceList.txt); both files have the same keyword table (29 names, `estb/esin.f:53` and `strp/esin.f:49`). The guide lists the variants of each keyword in the Variants column.
+ESTAB begins the keyword sequence of the Regeneration Establishment Extension, which ends with the END keyword (`vbase/initre.f`, the option of the keyword calls the keyword processor of the extension). The guide has an entry for ESTAB in its keyword reference (page 29), which its group list (page 6) omits, and an entry in the Regeneration Establishment chapter (page 104). Table D-16 has both entries, in adjacent rows. The Regeneration Establishment chapter of the guide (pages 101 to 111) describes 27 keywords. They are read between the ESTAB keyword and its END keyword by subroutine ESIN, which is `estb/esin.f` in the variants ak, ci, em, ie, kt and `strp/esin.f` in bm, ca, cr, cs, ec, hi, ls, nc, ne, oc, op, pn, sn, so, tt, ut, wc, ws (and, as `metric/strp/esin.f`, bc, on) (bin/FVS*_sourceList.txt); both files have the same keyword table (29 names, `estb/esin.f:53` and `strp/esin.f:49`). The guide lists the variants of each keyword in the Variants column.
 
 ```{r appx-d-other-regen, echo=FALSE}
 d_other_regen <- tibble::tribble(
@@ -16886,6 +16865,7 @@ d_other_regen <- tibble::tribble(
   "BURNPREP", "BURNing site PREParation", "AK, CI, EM, KT, NI", "Specifies the percentage of regeneration plots receiving site preparation by burning. When site preparation treatments have not been specified or assigned with BURNPREP or MECHPREP keywords, default equations are invoked.", "1: Year or cycle of site preparation (default 0 (all cycles)); 2: Percentage of plots to be treated (range 0-100, default 0); PARMS format allowed", "Related: MECHPREP. Guide p. 102",
   "END", "END of regeneration sequence", "ALL", "Signifies the end of the Regeneration Establishment sequence of keywords that was begun with the ESTAB keyword. Essentially, the END keyword returns control of the simulation to the base FVS system after the Regeneration Establishment extension has been called.", "None", "Related: ESTAB. Guide p. 103",
   "ESRANSD", "EStablishment RANdom Number SeeD", "All", "Reseeds the pseudorandom number generators used in the FVS model. A 0 (zero) generates a random number seed, which causes simulation results to vary with multiple runs.", "1: Replacement value for the pseudorandom number seed (should be an odd integer) (default 55329)", "Guide p. 103",
+  "ESTAB", "ESTABlishment model", "All", "Signifies the beginning of keywords for the Regeneration Establishment extension.", "1: Year or cycle of disturbance or beginning of regeneration. The seedling tally sequence will begin in this year (default 0 (all cycles))", "Related: END. Guide p. 29",
   "ESTAB", "ESTABlishment model", "All", "Signifies the beginning of keywords for the Regeneration Establishment extension. The ESTAB keyword sequence must be terminated with an END keyword.", "1: Year or cycle of disturbance or beginning of regeneration. The seedling tally sequence will begin in this year (default Blank); PARMS format allowed", "Related: END. Guide p. 104",
   "EZCRUISE", "Easy CRUISE", "AK, CI, EM, KT, NI", "Requests prediction of the small tree component at the time of the inventory. This keyword is used if the stand inventory did not include regeneration less than 3 inches dbh.", "None", "Guide p. 104",
   "HABGROUP", "HABitat type GROUP", "AK, CI, EM, KT, NI", "Requests that an optional output table that shows habitat types within the habitat type groups shown in the regeneration summary output table be written to the standard FVS output file.", "None", "Guide p. 105",
@@ -16910,20 +16890,20 @@ d_other_regen <- tibble::tribble(
   "THRSHOLD", "automatic regeneration THReSHOLDs", "AK, CI, EM, KT, NI", "Changes the threshold values that schedule automatic regeneration tallies following thinnings. Values refer to the percentage of either trees per acre or total cubic foot volume removed in the thinnings.", "1: Lower removal percentage (range 2.5-95.0, default 10); 2: Upper removal percentage (range 5.0-97.5, default 30)", "Related: AUTALLY. Guide p. 115"
 )
 
-appx_d_show(d_other_regen, "Table D-18: Regeneration Establishment keywords of the guide (source: keyword reference guide, pages 101 to 111)")
+appx_d_show(d_other_regen, "Table D-16: Regeneration Establishment keywords of the guide (source: keyword reference guide, pages 29 and 101 to 111)")
 ```
 
 ## Fire and Fuels Extension {-}
 
-The keyword sequence of the Fire and Fuels Extension ends with the END keyword. The guide has an entry for FMIN among the keywords that its group list (page 6) omits, and Table D-19 has that entry. Table D-20 has the keywords of the table of the source. Rows from the source are built as described in the section "Forest health".
+The keyword sequence of the Fire and Fuels Extension ends with the END keyword. The guide has an entry for FMIN among the keywords that its group list (page 6) omits, and Table D-17 has that entry. Table D-18 has the keywords of the table of the source. Rows from the source are built as described in the section "Forest health".
 
 ```{r appx-d-fire-guide, echo=FALSE}
 d_fire_guide <- tibble::tribble(
   ~Keyword, ~Name, ~Variants, ~Description, ~Fields, ~See_Also,
-  "FMIN", "Fire Model INitialization", "All", "Signifies the beginning of keywords for the Fire and Fuels Extension. This extension has its own unique set of keywords.", "None", "Related: END. Guide p. 34. The keywords of the extension are in Table D-20."
+  "FMIN", "Fire Model INitialization", "All", "Signifies the beginning of keywords for the Fire and Fuels Extension. This extension has its own unique set of keywords.", "None", "Related: END. Guide p. 34. The keywords of the extension are in Table D-18."
 )
 
-appx_d_show(d_fire_guide, "Table D-19: The Fire and Fuels Extension keyword that begins its sequence (source: keyword reference guide, p. 34)")
+appx_d_show(d_fire_guide, "Table D-17: The Fire and Fuels Extension keyword that begins its sequence (source: keyword reference guide, p. 34)")
 ```
 
 FMIN (`vbase/initre.f:3732`) begins the keywords of the Fire and Fuels Extension. Their table is at `fire/base/fmin.f:43`, and the file is in the source lists of ak, bm, ca, ci, cr, cs, ec, em, hi, ie, kt, ls, nc, ne, oc, op, pn, sn, so, tt, ut, wc, ws (and, as `metric/fire/base/fmin.f`, bc, on). The table has 56 keywords. The last rows, USECFIM and CFIMCALC, are in the table of `metric/fire/base/fmin.f` only (56 names), which the source lists of the variants named above use in place of `fire/base/fmin.f`.
@@ -16989,7 +16969,7 @@ d_other_fmin <- tibble::tribble(
   "CFIMCALC", "56 of the metric table", "metric/fire/base/fmin.f:2669", "No", "THIS KEYWORD SETS SOME PARAMETERS THAT CONTROL THE MINI-SIMULATION INSIDE THE CFIM MODEL. The source reports that it is a stand-level keyword only."
 )
 
-appx_d_src(d_other_fmin, "Table D-20: Fire and Fuels Extension keywords (source: fire/base/fmin.f)")
+appx_d_src(d_other_fmin, "Table D-18: Fire and Fuels Extension keywords (source: fire/base/fmin.f)")
 ```
 
 ## Climate Extension {-}
@@ -17009,7 +16989,7 @@ d_other_climate <- tibble::tribble(
   "SETATTR", "8", "clim/base/clin.f:534", "No", "No comment or echo text that describes the keyword."
 )
 
-appx_d_src(d_other_climate, "Table D-21: Climate Extension keywords (source: clim/base/clin.f)")
+appx_d_src(d_other_climate, "Table D-19: Climate Extension keywords (source: clim/base/clin.f)")
 ```
 
 ## ORGANON {-}
@@ -17028,18 +17008,18 @@ d_other_organon <- tibble::tribble(
   "ORGOFF", "7", "vorganon/orin.f:436", "No", "Echo of the source: ORGANON GROWTH AND MORTALITY EQUATIONS TURNED OFF"
 )
 
-appx_d_src(d_other_organon, "Table D-22: ORGANON keywords (source: vorganon/orin.f)")
+appx_d_src(d_other_organon, "Table D-20: ORGANON keywords (source: vorganon/orin.f)")
 ```
 
 ## Other {-}
 
-This section holds keywords that the six groups and the sections Event monitor keywords, Forest health, Economics, Cover, Regeneration Establishment, Fire and Fuels Extension, Climate Extension and ORGANON do not list. Table D-23 has the keywords that the keyword table of the source (`base/keywds.f`) holds and that the guide does not describe, apart from the forest health keywords, and the keywords of the guide that the table does not hold.
+This section holds keywords that the six groups and the sections Event monitor keywords, Forest health, Economics, Cover, Regeneration Establishment, Fire and Fuels Extension, Climate Extension and ORGANON do not list. Table D-21 has the keywords that the keyword table of the source (`base/keywds.f`) holds and that the guide does not describe, apart from the forest health keywords, and the keywords of the guide that the table does not hold.
 
 Rows from the guide and from the source are built as described in the section "Forest health".
 
 ### Keywords of the source table and of the guide that do not match {-}
 
-The keyword table of the base model is the array TABLE in `base/keywds.f:20-57`, which has 150 positions; the option processor of INITRE jumps to the code of the option by the position of the keyword (`vbase/initre.f:222-236`, a list of 147 labels). The positions 114, 118 and 120 are blank: the comment of option 114 says that the BGC extension was retired (`vbase/initre.f:4052-4058`), the comment of option 118 says that the previous option was an activity (`vbase/initre.f:4178-4185`), and the comment of option 120 says that the CRUZFILE keyword was removed on 23 July 2021 (`vbase/initre.f:4509-4516`). The positions 148 to 150 are blank and have no label in the list. Table D-23 has the table entries that the guide does not describe (the first six rows and ADDTREES, which the table of ESTAB holds) and the keywords of the guide that the tables do not hold (the last four rows). The three entries that concern forest health models, RRIN, ANIN and BMIN, are in Table D-12, and the entry ECON, which begins the keywords of the Economics Extension, is described in the section "Economics" (Table D-14).
+The keyword table of the base model is the array TABLE in `base/keywds.f:20-57`, which has 150 positions; the option processor of INITRE jumps to the code of the option by the position of the keyword (`vbase/initre.f:222-236`, a list of 147 labels). The positions 114, 118 and 120 are blank: the comment of option 114 says that the BGC extension was retired (`vbase/initre.f:4052-4058`), the comment of option 118 says that the previous option was an activity (`vbase/initre.f:4178-4185`), and the comment of option 120 says that the CRUZFILE keyword was removed on 23 July 2021 (`vbase/initre.f:4509-4516`). The positions 148 to 150 are blank and have no label in the list. Table D-21 has the table entries that the guide does not describe (the first six rows and ADDTREES, which the table of ESTAB holds) and the keywords of the guide that the tables do not hold (the last four rows). The three entries that concern forest health models, RRIN, ANIN and BMIN, are in Table D-11, and the entry ECON, which begins the keywords of the Economics Extension, is described in the section "Economics" (Table D-13).
 
 ```{r appx-d-other-base, echo=FALSE}
 d_other_base <- tibble::tribble(
@@ -17047,17 +17027,17 @@ d_other_base <- tibble::tribble(
   "xSALVAGE", "30", "vbase/initre.f:1281-1283", "No", "The name begins with a lower-case x. The option sets ICFLAG to 229 and continues in the code of THINPRSC at label 3805 (`vbase/initre.f:1176-1200`). FNDKEY compares the 8 characters of the keyword exactly (`base/fndkey.f:34`) and KEYRDR copies the record into KEYWRD without changing case (`base/keyrdr.f:132`), so a record has to begin with xSALVAGE to be processed as this option.",
   "CFVOLEQU", "97", "vbase/initre.f:3457-3465", "No", "Writes \"THIS KEYWORD IS NO LONGER ACTIVE\" when the keyword echo is on, calls ERRGRO with warning 46, \"CFVOLEQU KEYWORD NO LONGER ACTIVE\" (`base/errgro.f:524-525`), and returns to read the next keyword. The statements that read coefficients from two supplemental records are commented out.",
   "BFVOLEQU", "98", "vbase/initre.f:3541-3548", "No", "Writes \"THIS KEYWORD IS NO LONGER ACTIVE\" when the keyword echo is on, calls ERRGRO with warning 45, \"BFVOLEQU KEYWORD NO LONGER ACTIVE\" (`base/errgro.f:514-515`), and returns to read the next keyword. The statements that read coefficients from two supplemental records are commented out.",
-  "CLIMATE", "139", "vbase/initre.f:5981-5987", "No", "Writes \"CLIMATE EXTENSION KEYWORDS:\" when the keyword echo is on and calls CLIN, which reads the keyword records of the Climate Extension until its END keyword. Its keywords are in Table D-21.",
+  "CLIMATE", "139", "vbase/initre.f:5981-5987", "No", "Writes \"CLIMATE EXTENSION KEYWORDS:\" when the keyword echo is on and calls CLIN, which reads the keyword records of the Climate Extension until its END keyword. Its keywords are in Table D-19.",
   "PTGROUP", "142", "vbase/initre.f:6098-6195", "No (the guide has POINTGRP)", "Defines a group of points. Field 1 is the name of the group, which is changed to upper case; when it is blank the name is PTGROUP followed by the two-digit number of the group. The supplemental records hold the point numbers or the sequence numbers of points, as tokens separated by blanks, and an ampersand at the end of a record continues the list on the next record. The routine accepts 30 groups (a request after the thirtieth is skipped with error 37) and stores at most 50 codes per group; a token that is zero or not a number and a code that is already in the group are dropped. The guide describes these rules under the name POINTGRP (guide p. 50, Table D-4).",
-  "ORGANON", "143", "vbase/initre.f:6196-6215", "No", "In the variants OC and OP, writes \"START OF ORGANON KEYWORDS:\" when the keyword echo is on and calls ORIN, which reads the ORGANON keyword records until END. In the other variants writes \"ORGANON KEYWORDS NOT RECOGNIZED IN THIS VARIANT\" and continues. Its keywords are in Table D-22.",
+  "ORGANON", "143", "vbase/initre.f:6196-6215", "No", "In the variants OC and OP, writes \"START OF ORGANON KEYWORDS:\" when the keyword echo is on and calls ORIN, which reads the ORGANON keyword records until END. In the other variants writes \"ORGANON KEYWORDS NOT RECOGNIZED IN THIS VARIANT\" and continues. Its keywords are in Table D-20.",
   "ADDTREES", "29 of the table of ESTAB", "estb/esin.f:737", "No", "No comment or echo text that describes the keyword.",
   "ORGVOL", "-", "vorganon/orin.f:48-55", "Yes (guide p. 50)", "The guide describes ORGVOL. Neither the table of INITRE nor the table of ORGANON (`vorganon/orin.f:48-55`) has this name; the ORGANON table has ORGVOLS, OSUCFVOL and OSUBFVOL.",
   "POINTGRP", "-", "base/keywds.f:20-57", "Yes (guide p. 50)", "The guide describes POINTGRP. The table has PTGROUP at position 142 and no POINTGRP, and no other statement of `base` or `vbase` has the name. A record that begins with POINTGRP matches no table entry (`base/fndkey.f:33-38`), and INITRE reports that the keyword was not found (`vbase/initre.f:160-165`).",
   "STOP", "-", "base/keyrdr.f:59-63", "Yes (guide p. 6)", "Not in the table. Subroutine KEYRDR compares the first 8 characters of each record, changed to upper case, with STOP before it looks for a keyword; when they match it returns the code 3 (end of the keyword file).",
-  "COMMENT", "-", "base/keyrdr.f:83-98", "Yes (guide p. 18)", "Not in the table of `base/keywds.f`. Subroutine KEYRDR compares the first 8 characters of each record, changed to upper case, with COMMENT before it looks for a keyword. When they match it writes COMMENT when the keyword echo is on, then reads the following records and writes each one starting in column 12, until it reads a record whose first 4 characters, changed to upper case, are END followed by a blank; it writes END and goes on to the next keyword record. The tables of the root disease, blister rust and budworm processors have a keyword named COMMENT of their own (Table D-11 and Table D-13)."
+  "COMMENT", "-", "base/keyrdr.f:83-98", "Yes (guide p. 18)", "Not in the table of `base/keywds.f`. Subroutine KEYRDR compares the first 8 characters of each record, changed to upper case, with COMMENT before it looks for a keyword. When they match it writes COMMENT when the keyword echo is on, then reads the following records and writes each one starting in column 12, until it reads a record whose first 4 characters, changed to upper case, are END followed by a blank; it writes END and goes on to the next keyword record. The tables of the root disease, blister rust and budworm processors have a keyword named COMMENT of their own (Table D-10 and Table D-12)."
 )
 
-appx_d_src(d_other_base, "Table D-23: Keywords of the source tables and of the guide that do not match (source: base/keywds.f, vbase/initre.f)")
+appx_d_src(d_other_base, "Table D-21: Keywords of the source tables and of the guide that do not match (source: base/keywds.f, vbase/initre.f)")
 ```
 
 # Cover Extension {#sec-cover-extension}
