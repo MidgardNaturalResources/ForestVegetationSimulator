@@ -17347,5 +17347,509 @@
   "doc": "CVOUT stage codes are written when LSHRUB is true",
   "file": "covr/cvout.f",
   "regex": "IF \\(LSHRUB\\) WRITE \\(JOSHRB,9050\\)"
+ },
+ {
+  "id": "ecn-pv",
+  "type": "regex_in_file",
+  "doc": "Present value computePV",
+  "file": "econ/eccalc.f",
+  "regex": "computePV\\s*=\\s*amt\\s*/\\s*\\(1\\.0\\s*\\+\\s*rate\\)\\*\\*time"
+ },
+ {
+  "id": "ecn-pv-cost",
+  "type": "regex_in_file",
+  "doc": "Costs accrue at the beginning of the year",
+  "file": "econ/eccalc.f",
+  "regex": "costDisc\\s*=\\s*costDisc\\s*\\+\\s*computePV\\(undiscCost\\(i\\),\\s*i-1,\\s*rate\\)"
+ },
+ {
+  "id": "ecn-pv-rev",
+  "type": "regex_in_file",
+  "doc": "Revenues accrue at the end of the year",
+  "file": "econ/eccalc.f",
+  "regex": "revDisc\\s*=\\s*revDisc\\s*\\+\\s*computePV\\(undiscRev\\(i\\),\\s*i,\\s*rate\\)"
+ },
+ {
+  "id": "ecn-pnv",
+  "type": "regex_in_file",
+  "doc": "PNV is the discounted revenue minus the discounted cost",
+  "file": "econ/eccalc.f",
+  "regex": "pnv\\s*=\\s*revDisc\\s*-\\s*costDisc"
+ },
+ {
+  "id": "ecn-fv",
+  "type": "regex_in_file",
+  "doc": "Forest value",
+  "file": "econ/eccalc.f",
+  "regex": "forestValue\\s*=\\s*pnv\\s*\\+\\s*discSev"
+ },
+ {
+  "id": "ecn-rv",
+  "type": "regex_in_file",
+  "doc": "Reproduction value",
+  "file": "econ/eccalc.f",
+  "regex": "reprodValue\\s*=\\s*pnv\\s*\\+\\s*discSev\\s*-\\s*sevInput"
+ },
+ {
+  "id": "ecn-bc",
+  "type": "regex_in_file",
+  "doc": "Benefit cost ratio",
+  "file": "econ/eccalc.f",
+  "regex": "bcRatio\\s*=\\s*revDisc\\s*/\\s*costDisc"
+ },
+ {
+  "id": "ecn-rrr",
+  "type": "regex_in_file",
+  "doc": "Realizable rate of return",
+  "file": "econ/eccalc.f",
+  "regex": "rrr\\s*=\\s*100\\.0\\s*\\*\\s*\\(\\(\\(revDisc/costDisc\\)\\s*\\*\\*\\s*\\(1\\.0/endTime\\)\\)"
+ },
+ {
+  "id": "ecn-irr-inc",
+  "type": "regex_in_file",
+  "doc": "IRR search step",
+  "file": "econ/eccalc.f",
+  "regex": "IRR_INCREMENT=0\\.0001"
+ },
+ {
+  "id": "ecn-irr-tol",
+  "type": "regex_in_file",
+  "doc": "IRR bisection tolerance",
+  "file": "econ/eccalc.f",
+  "regex": "IRR_TOLERANCE=0\\.00001"
+ },
+ {
+  "id": "ecn-irr-max",
+  "type": "regex_in_file",
+  "doc": "IRR search upper limit",
+  "file": "econ/eccalc.f",
+  "regex": "rorA\\s*<=\\s*0\\.51"
+ },
+ {
+  "id": "ecn-near-zero",
+  "type": "regex_in_file",
+  "doc": "Threshold NEAR_ZERO",
+  "file": "econ/eccalc.f",
+  "regex": "NEAR_ZERO\\s*=\\s*0\\.01"
+ },
+ {
+  "id": "ecn-pct-test",
+  "type": "regex_in_file",
+  "doc": "Test of a pre-commercial thinning",
+  "file": "econ/eccalc.f",
+  "regex": "harvest\\(pctMinUnits\\)<pctMinVolume\\)"
+ },
+ {
+  "id": "ecn-pct-test2",
+  "type": "regex_in_file",
+  "doc": "Test of a pre-commercial thinning (diameter)",
+  "file": "econ/eccalc.f",
+  "regex": "sqrt\\(dbhSq\\s*/\\s*harvest\\(TPA\\)\\)<pctMinDbh"
+ },
+ {
+  "id": "ecn-pct-units",
+  "type": "regex_in_file",
+  "doc": "No valuation without PCTSPEC",
+  "file": "econ/eccalc.f",
+  "regex": "if\\s*\\(pctMinUnits>0\\)then"
+ },
+ {
+  "id": "ecn-pct-var-hrv",
+  "type": "regex_in_file",
+  "doc": "Variable PCT cost uses the HRVVRCST arrays",
+  "file": "econ/eccalc.f",
+  "regex": "varHrvDur\\(i,:\\),\\s*time,\\s*done\\)\\s*/\\s*units"
+ },
+ {
+  "id": "ecn-hrvvr-dur",
+  "type": "regex_in_file",
+  "doc": "HRVVRCST passes fixHrvDur",
+  "file": "econ/ecin.f",
+  "regex": "fixHrvDur\\(fixHrvCnt,\\s1:MAX_RATES\\)\\)"
+ },
+ {
+  "id": "ecn-annual-time",
+  "type": "regex_in_file",
+  "doc": "Time of an annual cost",
+  "file": "econ/eccalc.f",
+  "regex": "time\\s*=\\s*beginAnalYear\\s*-\\s*econStartYear\\s*\\+\\s*j\\s*-\\s*1"
+ },
+ {
+  "id": "ecn-annual-time-rev",
+  "type": "regex_in_file",
+  "doc": "Time of an annual revenue",
+  "file": "econ/eccalc.f",
+  "regex": "time\\s*=\\s*beginAnalYear\\s*-\\s*econStartYear\\s*\\+\\s*j\\s{3,}"
+ },
+ {
+  "id": "ecn-harvtpa",
+  "type": "regex_in_file",
+  "doc": "Trees per acre removed",
+  "file": "econ/echarv.f",
+  "regex": "harvTpa\\s*=\\s*PREM2\\s*/\\s*GROSPC"
+ },
+ {
+  "id": "ecn-dbhsq",
+  "type": "regex_in_file",
+  "doc": "Sum of squared diameters",
+  "file": "econ/echarv.f",
+  "regex": "dbhSq\\s*=\\s*dbhSq\\s*\\+\\s*\\(dbh\\*dbh\\s*\\*\\s*harvTpa\\)"
+ },
+ {
+  "id": "ecn-defprop",
+  "type": "regex_in_file",
+  "doc": "Defect proportion of logs",
+  "file": "econ/echarv.f",
+  "regex": "defProp\\s*=\\s*treeVol/bfPerTree"
+ },
+ {
+  "id": "ecn-logvol",
+  "type": "regex_in_file",
+  "doc": "Log volume scaled by the defect proportion",
+  "file": "econ/echarv.f",
+  "regex": "logVol\\s*=\\s*\\(logBfVol\\(treeId,i\\)\\s*\\*\\s*harvTpa\\)\\s*/\\s*defProp"
+ },
+ {
+  "id": "ecn-diagrp",
+  "type": "regex_in_file",
+  "doc": "getDiaGrp takes the largest class",
+  "file": "econ/echarv.f",
+  "regex": "value\\s*>=\\s*classes\\(sortIndex\\(1\\)\\)"
+ },
+ {
+  "id": "ecn-echarv-start",
+  "type": "regex_in_file",
+  "doc": "ECHARV ignores harvests before the start",
+  "file": "econ/echarv.f",
+  "regex": "econStartYear\\s*>\\s*IY\\(ICYC\\)\\s*\\.or\\.\\s*PREM2\\s*<=0\\.0"
+ },
+ {
+  "id": "ecn-pretend-end",
+  "type": "regex_in_file",
+  "doc": "End year of the pretend mode",
+  "file": "econ/ecstatus.f",
+  "regex": "pretendEndYear\\s*=\\s*NINT\\(pretendDuration\\(1\\)\\)\\s*\\+\\s*IDT\\+beforeCuts-1"
+ },
+ {
+  "id": "ecn-pretend-active",
+  "type": "regex_in_file",
+  "doc": "Pretend status",
+  "file": "econ/ecstatus.f",
+  "regex": "pretendStartYear\\s*<=\\s*IY\\(ICYC\\)\\s*\\.and\\."
+ },
+ {
+  "id": "ecn-ecsetp-start",
+  "type": "regex_in_file",
+  "doc": "Default start of the analysis",
+  "file": "econ/ecsetp.f",
+  "regex": "call OPNEW\\(KODE,\\s*IY\\(1\\),\\s*ECON_START_YEAR,\\s*3,\\s*parms\\)"
+ },
+ {
+  "id": "ecn-sev-flag",
+  "type": "regex_in_file",
+  "doc": "SEV indicator set to false",
+  "file": "econ/ecin.f",
+  "regex": "realFields\\(2\\)\\s*<=\\s*0\\.0\\s*\\.or\\.\\s*realFields\\(3\\)\\s*>\\s*0\\.0"
+ },
+ {
+  "id": "ecn-appre-dur",
+  "type": "regex_in_file",
+  "doc": "Sum of the durations in calcAppreAmt",
+  "file": "econ/eccalc.f",
+  "regex": "durationTime\\s*=\\s*durationTime\\s*\\+\\s*valueDuration\\(i\\)"
+ },
+ {
+  "id": "ecn-appre-rate",
+  "type": "regex_in_file",
+  "doc": "Appreciation factor",
+  "file": "econ/eccalc.f",
+  "regex": "\\(1\\.0\\s*\\+\\s*valueRate\\(i\\)/100\\.0\\)\\*\\*valueDuration\\(i\\)"
+ },
+ {
+  "id": "ecn-sev-formula",
+  "type": "regex_in_file",
+  "doc": "SEV of an amount",
+  "file": "econ/eccalc.f",
+  "regex": "calcAppreSev\\s*=\\s*npv\\s*\\+\\s*\\(undiscAmt\\s*\\*\\s*factor\\)\\s*/\\s*\\(factor\\s*-\\s*1\\.0\\)\\s*/"
+ },
+ {
+  "id": "ecn-sev-special",
+  "type": "regex_in_file",
+  "doc": "SEV of a special cost",
+  "file": "econ/eccalc.f",
+  "regex": "sevSum\\s*=\\s*sevSum\\s*-\\s*\\(\\(parms\\(1\\)\\*factor\\)\\s*/\\s*\\(factor-1\\.0\\)\\)"
+ },
+ {
+  "id": "ecn-units",
+  "type": "regex_in_file",
+  "doc": "Units of measure",
+  "file": "common/ECNCOM.F77",
+  "regex": "TPA\\s*=\\s*1,\\s*BF_1000\\s*=\\s*2,\\s*FT3_100\\s*=\\s*3,\\s*BF_1000_LOG\\s*=\\s*4"
+ },
+ {
+  "id": "ecn-limits",
+  "type": "regex_in_file",
+  "doc": "Limits of the arrays",
+  "file": "common/ECNCOM.F77",
+  "regex": "MAX_KEYWORDS\\s*=\\s*8,\\s*MAX_LOGS\\s*=\\s*20"
+ },
+ {
+  "id": "ecn-rates",
+  "type": "regex_in_file",
+  "doc": "Number of rate changes",
+  "file": "common/ECNCOM.F77",
+  "regex": "MAX_RATES\\s*=\\s*8,\\s*MAX_REV_UNITS\\s*=\\s*5"
+ },
+ {
+  "id": "ecn-activity-codes",
+  "type": "regex_in_file",
+  "doc": "Activity codes of the extension",
+  "file": "common/ECNCOM.F77",
+  "regex": "PRETEND_ACTIVITY\\s*=\\s*2605"
+ },
+ {
+  "id": "ecn-price-ft3",
+  "type": "regex_in_file",
+  "doc": "HRVRVN price per 100 cubic feet",
+  "file": "econ/ecin.f",
+  "regex": "price\\s*=\\s*realFields\\(1\\)\\s*/\\s*100\\.0"
+ },
+ {
+  "id": "ecn-price-bf",
+  "type": "regex_in_file",
+  "doc": "HRVRVN price per 1000 board feet",
+  "file": "econ/ecin.f",
+  "regex": "price\\s*=\\s*realFields\\(1\\)\\s*/\\s*1000\\.0"
+ },
+ {
+  "id": "ecn-call-eccalc",
+  "type": "regex_in_file",
+  "doc": "ECCALC call",
+  "file": "base/gradd.f",
+  "regex": "CALL ECCALC\\(IY,\\s*ICYC,\\s*JSP,\\s*MGMID,\\s*NPLT,\\s*ITITLE\\)"
+ },
+ {
+  "id": "ecn-call-status0",
+  "type": "regex_in_file",
+  "doc": "ECSTATUS before CUTS",
+  "file": "base/grincr.f",
+  "regex": "CALL ECSTATUS\\(ICYC,\\s*NCYC,\\s*IY,\\s*0\\)"
+ },
+ {
+  "id": "ecn-call-status1",
+  "type": "regex_in_file",
+  "doc": "ECSTATUS after CUTS",
+  "file": "base/grincr.f",
+  "regex": "CALL ECSTATUS\\(ICYC,\\s*NCYC,\\s*IY,\\s*1\\)"
+ },
+ {
+  "id": "ecn-call-ecsetp",
+  "type": "regex_in_file",
+  "doc": "ECSETP call",
+  "file": "base/fvs.f",
+  "regex": "CALL ECSETP\\(IY\\)"
+ },
+ {
+  "id": "ecn-call-echarv",
+  "type": "regex_in_file",
+  "doc": "ECHARV call",
+  "file": "vbase/cuts.f",
+  "regex": "CALL ECHARV \\(BFV\\(IT\\),D,CFVOLI,GROSPC,PREM2,IS,IT,ICYC,IY\\)"
+ },
+ {
+  "id": "ecn-call-ecin",
+  "type": "regex_in_file",
+  "doc": "ECIN call",
+  "file": "vbase/initre.f",
+  "regex": "CALL ECIN\\(IRECNT,IREAD,JOSTND,NSP,ICYC,LKECHO,ISPGRP\\)"
+ },
+ {
+  "id": "ecn-call-ecinit",
+  "type": "regex_in_file",
+  "doc": "ECINIT call",
+  "file": "vbase/initre.f",
+  "regex": "CALL ECINIT"
+ },
+ {
+  "id": "ecn-call-eckey",
+  "type": "regex_in_file",
+  "doc": "ECKEY call",
+  "file": "base/oplist.f",
+  "regex": "CALL ECKEY \\(KEY,KEYWRD\\)"
+ },
+ {
+  "id": "ecn-call-pretend",
+  "type": "regex_in_file",
+  "doc": "CUTS reads the pretend status",
+  "file": "vbase/cuts.f",
+  "regex": "CALL GETISPRETENDACTIVE\\(LPRTND\\)"
+ },
+ {
+  "id": "ecn-call-ecnput",
+  "type": "regex_in_file",
+  "doc": "ECNPUT call",
+  "file": "pg/putstd.f",
+  "regex": "CALL ECNPUT \\(WK3,IPNT,ILIMIT\\)"
+ },
+ {
+  "id": "ecn-call-ecnget",
+  "type": "regex_in_file",
+  "doc": "ECNGET call",
+  "file": "pg/getstd.f",
+  "regex": "CALL ECNGET \\(WK3,IPNT,ILIMIT\\)"
+ },
+ {
+  "id": "ecn-ev-codes",
+  "type": "regex_in_file",
+  "doc": "Event Monitor codes of ECCALC",
+  "file": "econ/eccalc.f",
+  "regex": "EV_DISCCOST=30,\\s*EV_DISCREVN=31"
+ },
+ {
+  "id": "ecn-ev-names",
+  "type": "regex_in_file",
+  "doc": "Names of the variables",
+  "file": "base/algkey.f",
+  "regex": "'DISCCOST','DISCREVN','FORSTVAL','HARVCOST'"
+ },
+ {
+  "id": "ecn-tons",
+  "type": "regex_in_file",
+  "doc": "Tons per acre",
+  "file": "econ/eccalc.f",
+  "regex": "amt\\s*=\\s*revVolume\\(i,j,kk\\)\\s*\\*\\s*\\(lbsFt3Amt\\(i\\)/"
+ },
+ {
+  "id": "ecn-notable",
+  "type": "regex_in_file",
+  "doc": "NOTABLE suppresses the tables",
+  "file": "econ/ecin.f",
+  "regex": "noOutputTables\\s*=\\s*\\.TRUE\\."
+ },
+ {
+  "id": "ecn-stub",
+  "type": "regex_in_file",
+  "doc": "Stub of ECIN",
+  "file": "base/execon.f",
+  "regex": "CALL ERRGRO \\(\\.TRUE\\.,11\\)"
+ },
+ {
+  "id": "ecn-lecon",
+  "type": "regex_in_file",
+  "doc": "CHEAPO sets LECON",
+  "file": "vbase/initre.f",
+  "regex": "LECON\\s*=\\s*\\.TRUE\\."
+ },
+ {
+  "id": "ecn-estab-codes",
+  "type": "regex_in_file",
+  "doc": "Establishment activity codes",
+  "file": "econ/eccalc.f",
+  "regex": "BURN=491,\\s*MECH=493,\\s*PLANT=430"
+ },
+ {
+  "id": "ecn-spec",
+  "type": "regex_in_file",
+  "doc": "Special costs",
+  "file": "econ/eccalc.f",
+  "regex": "call OPGET2\\(SPEC_COST_ACTIVITY,\\s*IDT,\\s*beginAnalYear,"
+ },
+ {
+  "id": "ecn-ecvol-test",
+  "type": "regex_in_file",
+  "doc": "ECVOL tests isEconToBe",
+  "file": "econ/ecvol.f",
+  "regex": "if\\s*\\(\\.not\\.isEconToBe\\)\\s*return"
+ },
+ {
+  "id": "ecn-ecvol-logs",
+  "type": "regex_in_file",
+  "doc": "ECVOL copies gross cubic volume",
+  "file": "econ/ecvol.f",
+  "regex": "logFt3Vol\\(treeId,logId\\)\\s*=\\s*LOGVOL\\(4,logId\\)"
+ },
+ {
+  "id": "ecn-ecinit-pct",
+  "type": "regex_in_file",
+  "doc": "PCTSPEC default",
+  "file": "econ/ecinit.f",
+  "regex": "pctMinUnits\\s*=\\s*0"
+ },
+ {
+  "id": "ecn-process-start",
+  "type": "regex_in_file",
+  "doc": "processEconStart value of the earlier years",
+  "file": "econ/eccalc.f",
+  "regex": "endAnalYear\\s*=\\s*evntYear\\s*-\\s*1"
+ },
+ {
+  "id": "ecn-evust4",
+  "type": "regex_in_file",
+  "doc": "Variables cleared at each call",
+  "file": "econ/eccalc.f",
+  "regex": "do i = 30,39"
+ },
+ {
+  "id": "ecn-skip",
+  "type": "regex_in_file",
+  "doc": "ECCALC skips cycles before the start",
+  "file": "econ/eccalc.f",
+  "regex": "if\\s*\\(econStartYear\\s*>=\\s*IY\\(ICYC\\+1\\)\\)\\s*then"
+ },
+ {
+  "id": "ecn-cheapo-ecend",
+  "type": "regex_in_file",
+  "doc": "ECEND is an entry of ECVOLS",
+  "file": "base/ecvols.f",
+  "regex": "ENTRY ECEND"
+ },
+ {
+  "id": "ecn-cheapo-call",
+  "type": "regex_in_file",
+  "doc": "DISPLY calls ECEND only for CHEAPO",
+  "file": "vbase/disply.f",
+  "regex": "IF \\(LECON\\) CALL ECEND"
+ },
+ {
+  "id": "ecn-dbs-status",
+  "type": "regex_in_file",
+  "doc": "Database status",
+  "file": "econ/eccalc.f",
+  "regex": "call getDbsEconStatus\\(dbOutput\\)"
+ },
+ {
+  "id": "ecn-dbs-status2",
+  "type": "regex_in_file",
+  "doc": "Status 2 writes both tables",
+  "file": "dbsqlite/dbsecsum.f",
+  "regex": "status\\s*=\\s*2"
+ },
+ {
+  "id": "ecn-pretend-sub",
+  "type": "regex_in_file",
+  "doc": "Pretend harvests are subtracted",
+  "file": "econ/eccalc.f",
+  "regex": "revDisc\\s*=\\s*revDisc\\s*-\\s*computePV\\(harvRvn"
+ },
+ {
+  "id": "ecn-rate-div",
+  "type": "regex_in_file",
+  "doc": "Discount rate in decimal",
+  "file": "econ/eccalc.f",
+  "regex": "rate\\s*=\\s*discountRate\\s*/\\s*100\\.0"
+ },
+ {
+  "id": "ecn-first-start",
+  "type": "regex_in_file",
+  "doc": "Start of the first period",
+  "file": "econ/eccalc.f",
+  "regex": "beginAnalYear\\s*=\\s*econStartYear"
+ },
+ {
+  "id": "ecn-dosev",
+  "type": "regex_in_file",
+  "doc": "SEV is computed only when field 4 of STRTECON is above 0",
+  "file": "econ/ecstatus.f",
+  "regex": "if\\s*\\(strtParms\\(3\\)\\s*>\\s*0\\.0\\)\\s*doSev\\s*=\\s*\\.TRUE\\."
  }
 ]
