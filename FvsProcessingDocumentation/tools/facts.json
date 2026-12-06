@@ -17851,5 +17851,6369 @@
   "doc": "SEV is computed only when field 4 of STRTECON is above 0",
   "file": "econ/ecstatus.f",
   "regex": "if\\s*\\(strtParms\\(3\\)\\s*>\\s*0\\.0\\)\\s*doSev\\s*=\\s*\\.TRUE\\."
+ },
+ {
+  "id": "ecn-cheapo-eclbl",
+  "type": "regex_in_file",
+  "doc": "ECLBL is an entry of ECVOLS",
+  "file": "base/ecvols.f",
+  "regex": "ENTRY ECLBL"
+ },
+ {
+  "id": "ecn-cheapo-eclbl-call",
+  "type": "regex_in_file",
+  "doc": "DISPLY calls ECLBL only for CHEAPO",
+  "file": "vbase/disply.f",
+  "regex": "IF \\(LECON\\) CALL ECLBL"
+ },
+ {
+  "id": "ecn-cheapo-end-marker",
+  "type": "regex_in_file",
+  "doc": "ECEND writes the end marker",
+  "file": "base/ecvols.f",
+  "regex": "8003 FORMAT\\('-999'\\)"
+ },
+ {
+  "id": "ffe-main-lfmon-return",
+  "type": "regex_in_file",
+  "doc": "FMMAIN returns when LFMON is false",
+  "file": "fire/base/fmmain.f",
+  "regex": "IF \\(\\.NOT\\. LFMON\\) RETURN"
+ },
+ {
+  "id": "ffe-sdit-lfmon-return",
+  "type": "regex_in_file",
+  "doc": "FMSDIT returns when LFMON is false",
+  "file": "fire/base/fmsdit.f",
+  "regex": "LFMON"
+ },
+ {
+  "id": "ffe-kill-lfmon-return",
+  "type": "regex_in_file",
+  "doc": "FMKILL returns when LFMON is false",
+  "file": "fire/base/fmkill.f",
+  "regex": "LFMON"
+ },
+ {
+  "id": "ffe-init-lfmon-false",
+  "type": "regex_in_file",
+  "doc": "FMINIT sets LFMON false",
+  "file": "fire/base/fminit.f",
+  "regex": "LFMON\\s*=\\s*\\.FALSE\\."
+ },
+ {
+  "id": "ffe-init-lfmon2-true",
+  "type": "regex_in_file",
+  "doc": "FMINIT sets LFMON2 true",
+  "file": "fire/base/fminit.f",
+  "regex": "LFMON2\\s*=\\s*\\.TRUE\\."
+ },
+ {
+  "id": "ffe-fmin-lfmon-true",
+  "type": "regex_in_file",
+  "doc": "FMIN sets LFMON true for a known keyword",
+  "file": "fire/base/fmin.f",
+  "regex": "LFMON = \\.TRUE\\."
+ },
+ {
+  "id": "ffe-initre-fminit",
+  "type": "regex_in_file",
+  "doc": "INITRE calls FMINIT",
+  "file": "vbase/initre.f",
+  "regex": "CALL FMINIT"
+ },
+ {
+  "id": "ffe-initre-fmin",
+  "type": "regex_in_file",
+  "doc": "INITRE calls FMIN with ICALL=1",
+  "file": "vbase/initre.f",
+  "regex": "CALL FMIN \\(1,NSP,LKECHO\\)"
+ },
+ {
+  "id": "ffe-oplist-fmkey",
+  "type": "regex_in_file",
+  "doc": "OPLIST calls FMKEY",
+  "file": "base/oplist.f",
+  "regex": "CALL FMKEY \\(KEY,KEYWRD\\)"
+ },
+ {
+  "id": "ffe-grincr-fmsdit",
+  "type": "regex_in_file",
+  "doc": "GRINCR calls FMSDIT",
+  "file": "base/grincr.f",
+  "regex": "CALL FMSDIT"
+ },
+ {
+  "id": "ffe-gradd-fmmain",
+  "type": "regex_in_file",
+  "doc": "GRADD calls FMMAIN",
+  "file": "base/gradd.f",
+  "regex": "CALL FMMAIN"
+ },
+ {
+  "id": "ffe-gradd-fmkill",
+  "type": "regex_in_file",
+  "doc": "GRADD calls FMKILL",
+  "file": "base/gradd.f",
+  "regex": "CALL FMKILL"
+ },
+ {
+  "id": "ffe-cuts-fmsalv",
+  "type": "regex_in_file",
+  "doc": "CUTS calls FMSALV",
+  "file": "vbase/cuts.f",
+  "regex": "CALL FMSALV"
+ },
+ {
+  "id": "ffe-cuts-fmscut",
+  "type": "regex_in_file",
+  "doc": "CUTS calls FMSCUT",
+  "file": "vbase/cuts.f",
+  "regex": "CALL FMSCUT"
+ },
+ {
+  "id": "ffe-cuts-fmtrem",
+  "type": "regex_in_file",
+  "doc": "CUTS calls FMTREM",
+  "file": "vbase/cuts.f",
+  "regex": "CALL FMTREM"
+ },
+ {
+  "id": "ffe-cuts-fmprun",
+  "type": "regex_in_file",
+  "doc": "CUTS calls FMPRUN",
+  "file": "vbase/cuts.f",
+  "regex": "CALL FMPRUN"
+ },
+ {
+  "id": "ffe-triple-fmtrip",
+  "type": "regex_in_file",
+  "doc": "TRIPLE calls FMTRIP",
+  "file": "base/triple.f",
+  "regex": "CALL FMTRIP"
+ },
+ {
+  "id": "ffe-comprs-fmcmpr",
+  "type": "regex_in_file",
+  "doc": "COMPRS calls FMCMPR",
+  "file": "base/comprs.f",
+  "regex": "CALL FMCMPR"
+ },
+ {
+  "id": "ffe-tredel-fmtdel",
+  "type": "regex_in_file",
+  "doc": "TREDEL calls FMTDEL",
+  "file": "base/tredel.f",
+  "regex": "CALL FMTDEL"
+ },
+ {
+  "id": "ffe-init-harvyr",
+  "type": "regex_in_file",
+  "doc": "FMINIT defaults of the harvest year and the snag count",
+  "file": "fire/base/fminit.f",
+  "regex": "HARVYR = 0\\s*\\n\\s*NSNAG  = 0"
+ },
+ {
+  "id": "ffe-init-itrnl",
+  "type": "regex_in_file",
+  "doc": "FMINIT sets ITRNL to ITRN",
+  "file": "fire/base/fminit.f",
+  "regex": "ITRNL = ITRN"
+ },
+ {
+  "id": "ffe-init-burnyr",
+  "type": "regex_in_file",
+  "doc": "FMINIT sets BURNYR and PBURNYR to -1",
+  "file": "fire/base/fminit.f",
+  "regex": "BURNYR = -1\\s*\\n\\s*PBURNYR = -1"
+ },
+ {
+  "id": "ffe-init-jsnout",
+  "type": "regex_in_file",
+  "doc": "FMINIT sets the snag output unit to 35",
+  "file": "fire/base/fminit.f",
+  "regex": "JSNOUT=35"
+ },
+ {
+  "id": "ffe-init-potpab",
+  "type": "regex_in_file",
+  "doc": "FMINIT sets POTPAB to 100",
+  "file": "fire/base/fminit.f",
+  "regex": "POTPAB\\(1\\)=100\\.\\s*\\n\\s*POTPAB\\(2\\)=100\\."
+ },
+ {
+  "id": "ffe-init-burnseas-soiltp",
+  "type": "regex_in_file",
+  "doc": "FMINIT sets BURNSEAS to 1 and SOILTP to 3",
+  "file": "fire/base/fminit.f",
+  "regex": "BURNSEAS = 1\\s*\\n\\s*SOILTP = 3"
+ },
+ {
+  "id": "ffe-init-canopy",
+  "type": "regex_in_file",
+  "doc": "FMINIT canopy fuels defaults",
+  "file": "fire/base/fminit.f",
+  "regex": "CANMHT = 6\\.0\\s*\\n\\s*ICANSP = 0\\s*\\n\\s*CBHCUT = 30\\.0\\s*\\n\\s*FOLMC  = 100\\.0"
+ },
+ {
+  "id": "ffe-init-surfvl",
+  "type": "regex_in_file",
+  "doc": "FMINIT SURFVL defaults of all fuel models",
+  "file": "fire/base/fminit.f",
+  "regex": "SURFVL\\(I,1,2\\) = 109\\s*\\n\\s*SURFVL\\(I,1,3\\) = 30\\s*\\n\\s*SURFVL\\(I,2,1\\) = 1500\\s*\\n\\s*SURFVL\\(I,2,2\\) = 1500"
+ },
+ {
+  "id": "ffe-init-fm1",
+  "type": "regex_in_file",
+  "doc": "FMINIT load of fuel model 1",
+  "file": "fire/base/fminit.f",
+  "regex": "I = 1\\s*\\n\\s*SURFVL\\(I,1, 1\\) = 3500\\s*\\n\\s*FMLOAD\\(I,1, 1\\) =    0\\.03398"
+ },
+ {
+  "id": "ffe-init-fm14",
+  "type": "regex_in_file",
+  "doc": "FMINIT fuel model 14 is a modification of 11",
+  "file": "fire/base/fminit.f",
+  "regex": "A MODIFICATION OF 11, OHERWISE KNOWN AS 11A OR 14 OR 111"
+ },
+ {
+  "id": "ffe-init-fm25-26",
+  "type": "regex_in_file",
+  "doc": "FMINIT fuel models 25 and 26 of Region 5",
+  "file": "fire/base/fminit.f",
+  "regex": "RAY HERMIT \\(R5\\)"
+ },
+ {
+  "id": "ffe-init-fm40",
+  "type": "regex_in_file",
+  "doc": "FMINIT adds 40 fuel models",
+  "file": "fire/base/fminit.f",
+  "regex": "ADD IN THE 40 NEW FUEL MODELS"
+ },
+ {
+  "id": "ffe-init-fm204",
+  "type": "regex_in_file",
+  "doc": "FMINIT last fuel model is 204",
+  "file": "fire/base/fminit.f",
+  "regex": "SB4 \\(204\\) HIGH LOAD BLOWDOWN"
+ },
+ {
+  "id": "ffe-init-iflogic",
+  "type": "regex_in_file",
+  "doc": "FMINIT options of the fire behavior",
+  "file": "fire/base/fminit.f",
+  "regex": "IFLOGIC   = 0\\s*\\n\\s*IFMSET    = 2\\s*\\n\\s*USAV\\(1\\)   = 2000\\s*\\n\\s*USAV\\(2\\)   = 1800\\s*\\n\\s*USAV\\(3\\)   = 1500\\s*\\n\\s*UBD\\(1\\)    = 0\\.10\\s*\\n\\s*UBD\\(2\\)    = 0\\.75\\s*\\n\\s*ULHV      = 8000"
+ },
+ {
+  "id": "ffe-init-snagpool",
+  "type": "regex_in_file",
+  "doc": "FMINIT snag pool limits",
+  "file": "fire/base/fminit.f",
+  "regex": "MINHT\\(I,J\\)\\s*=\\s*1000\\.0"
+ },
+ {
+  "id": "ffe-init-nyrs",
+  "type": "regex_in_file",
+  "doc": "FMINIT NYRS is 1",
+  "file": "fire/base/fminit.f",
+  "regex": "NYRS = 1"
+ },
+ {
+  "id": "ffe-init-report-years",
+  "type": "regex_in_file",
+  "doc": "FMINIT report years are 9999",
+  "file": "fire/base/fminit.f",
+  "regex": "IFMBRB = 9999\\s*\\n\\s*IFMBRE = 9999"
+ },
+ {
+  "id": "ffe-init-carbon",
+  "type": "regex_in_file",
+  "doc": "FMINIT carbon defaults",
+  "file": "fire/base/fminit.f",
+  "regex": "CRDCAY   = 0\\.0425"
+ },
+ {
+  "id": "ffe-init-cdbrk",
+  "type": "regex_in_file",
+  "doc": "FMINIT carbon diameter breakpoints",
+  "file": "fire/base/fminit.f",
+  "regex": "CDBRK\\(1\\) =  9\\.0.*\\n\\s*CDBRK\\(2\\) = 11\\.0"
+ },
+ {
+  "id": "ffe-init-icmetrc",
+  "type": "regex_in_file",
+  "doc": "FMINIT carbon units for ON and BC",
+  "file": "fire/base/fminit.f",
+  "regex": "CASE \\('ON','BC'\\)\\s*\\n\\s*ICMETRC  = 1"
+ },
+ {
+  "id": "ffe-init-nfmsvpx",
+  "type": "regex_in_file",
+  "doc": "FMINIT number of SVS pictures",
+  "file": "fire/base/fminit.f",
+  "regex": "NFMSVPX = 3"
+ },
+ {
+  "id": "ffe-init-callvinit",
+  "type": "regex_in_file",
+  "doc": "FMINIT calls FMVINIT",
+  "file": "fire/base/fminit.f",
+  "regex": "CALL FMVINIT"
+ },
+ {
+  "id": "ffe-init-fmlnkd",
+  "type": "regex_in_file",
+  "doc": "FMLNKD returns true in FMINIT",
+  "file": "fire/base/fminit.f",
+  "regex": "ENTRY FMLNKD\\(LRET\\)(.*\\n){5}\\s*LRET = \\.TRUE\\."
+ },
+ {
+  "id": "ffe-init-salv-subscript",
+  "type": "regex_in_file",
+  "doc": "FMINIT salvage arrays use the subscript I in a loop over J",
+  "file": "fire/base/fminit.f",
+  "regex": "DO J=1,MXSNAG[\\s\\S]{0,200}?HTIHSALV\\(I\\)=0\\."
+ },
+ {
+  "id": "ffe-init-q10-commented",
+  "type": "regex_in_file",
+  "doc": "FMINIT Q10 block is commented",
+  "file": "fire/base/fminit.f",
+  "regex": "!\\s*Q10CWD\\(10\\)\\s*=\\s*2\\.65"
+ },
+ {
+  "id": "ffe-exfire-fmlnkd",
+  "type": "regex_in_file",
+  "doc": "EXFIRE FMLNKD returns false",
+  "file": "base/exfire.f",
+  "regex": "ENTRY FMLNKD\\(LACTV\\)\\s*\\n\\s*LACTV = \\.FALSE\\."
+ },
+ {
+  "id": "ffe-vinit-v2t",
+  "type": "regex_in_file",
+  "doc": "FMVINIT converts the density to tons per cubic foot",
+  "file": "fire/ie/fmvinit.f",
+  "regex": "V2T\\(I\\) = V2T\\(I\\) / 2000\\.0"
+ },
+ {
+  "id": "ffe-vinit-tfall0",
+  "type": "regex_in_file",
+  "doc": "FMVINIT of IE sets TFALL for foliage",
+  "file": "fire/ie/fmvinit.f",
+  "regex": "TFALL\\(I,0\\) = MIN\\(2\\.0, LEAFLF\\(I\\)\\)"
+ },
+ {
+  "id": "ffe-vinit-tfall1",
+  "type": "regex_in_file",
+  "doc": "FMVINIT of IE sets TFALL of the small twigs",
+  "file": "fire/ie/fmvinit.f",
+  "regex": "TFALL\\(I,1\\) = 5\\.0\\s*\\n\\s*TFALL\\(I,2\\) = TFALL\\(I,1\\)\\s*\\n\\s*TFALL\\(I,4\\) = TFALL\\(I,3\\)\\s*\\n\\s*TFALL\\(I,5\\) = TFALL\\(I,3\\)"
+ },
+ {
+  "id": "ffe-vinit-tfall2",
+  "type": "regex_in_file",
+  "doc": "FMVINIT of IE limits TFALL(I,2) to TFALL(I,3)",
+  "file": "fire/ie/fmvinit.f",
+  "regex": "IF \\(TFALL\\(I,2\\) \\.GT\\. TFALL\\(I,3\\)\\) THEN\\s*\\n\\s*TFALL\\(I,2\\) = TFALL\\(I,3\\)"
+ },
+ {
+  "id": "ffe-vinit-toduff",
+  "type": "regex_in_file",
+  "doc": "FMVINIT of IE computes TODUFF",
+  "file": "fire/ie/fmvinit.f",
+  "regex": "PRDUFF\\(I,J\\) = 0\\.02\\s*\\n\\s*TODUFF\\(I,J\\) = DKR\\(I,J\\) \\* PRDUFF\\(I,J\\)"
+ },
+ {
+  "id": "ffe-vinit-dkr-copy",
+  "type": "regex_in_file",
+  "doc": "FMVINIT of IE copies the decay rate to the four classes",
+  "file": "fire/ie/fmvinit.f",
+  "regex": "DKR\\(I,J\\) = DKR\\(I,1\\)"
+ },
+ {
+  "id": "ffe-vinit-ca-dkr-unset",
+  "type": "regex_in_file",
+  "doc": "FMVINIT of CA sets DKR to the unset state",
+  "file": "fire/ca/fmvinit.f",
+  "regex": "DKR\\(I,J\\)\\s*= -1\\."
+ },
+ {
+  "id": "ffe-vinit-ca-prduff-unset",
+  "type": "regex_in_file",
+  "doc": "FMVINIT of CA sets PRDUFF to -1",
+  "file": "fire/ca/fmvinit.f",
+  "regex": "PRDUFF\\(I,J\\) = -1\\.\\s*\\n\\s*TODUFF\\(I,J\\) =  0\\."
+ },
+ {
+  "id": "ffe-vinit-oc-dkr-unset",
+  "type": "regex_in_file",
+  "doc": "FMVINIT of OC sets DKR to the unset state",
+  "file": "fire/oc/fmvinit.f",
+  "regex": "DKR\\(I,J\\)\\s*= -1\\."
+ },
+ {
+  "id": "ffe-vinit-so-dkr-unset",
+  "type": "regex_in_file",
+  "doc": "FMVINIT of SO sets DKR to the unset state",
+  "file": "fire/so/fmvinit.f",
+  "regex": "DKR\\(I,J\\)\\s*= -1\\."
+ },
+ {
+  "id": "ffe-cba-ca-dkr-default",
+  "type": "regex_in_file",
+  "doc": "FMCBA of CA replaces an unset DKR by the default",
+  "file": "fire/ca/fmcba.f",
+  "regex": "DKR\\(I,J\\) = -1\\*DKR\\(I,J\\)\\*DKRT\\(I,J\\)"
+ },
+ {
+  "id": "ffe-cba-so-tfall",
+  "type": "regex_in_file",
+  "doc": "FMCBA of SO assigns TFALL for foliage in California",
+  "file": "fire/so/fmcba.f",
+  "regex": "TFALL\\(I,0\\) =  3\\.0\\s*\\n\\s*TFALL\\(I,1\\) = 10\\.0\\s*\\n\\s*TFALL\\(I,2\\) = 15\\.0"
+ },
+ {
+  "id": "ffe-cba-so-kodfor",
+  "type": "regex_in_file",
+  "doc": "FMCBA of SO selects TFALL by the forest code",
+  "file": "fire/so/fmcba.f",
+  "regex": "KODFOR \\.GE\\. 500 \\.AND\\. KODFOR \\.LT\\. 600"
+ },
+ {
+  "id": "ffe-vinit-cccrit-ak",
+  "type": "regex_in_file",
+  "doc": "FMVINIT of AK sets CCCRIT",
+  "file": "fire/ak/fmvinit.f",
+  "regex": "CCCRIT = 10\\.0"
+ },
+ {
+  "id": "ffe-vinit-dkrdef-comment",
+  "type": "regex_in_file",
+  "doc": "FMVINIT of CR has DKRDEF only in comments",
+  "file": "fire/cr/fmvinit.f",
+  "regex": "^CSB\\s+DKRDEF\\(1\\)=\\.007"
+ },
+ {
+  "id": "ffe-cwd-prduff",
+  "type": "regex_in_file",
+  "doc": "FMCWD moves the decayed material to duff with PRDUFF",
+  "file": "fire/base/fmcwd.f",
+  "regex": "CWD\\(I,11,2,L\\) = CWD\\(I,11,2,L\\) \\+ AMT \\* PRDUFF\\(J,L\\)"
+ },
+ {
+  "id": "ffe-cwd-toduff-commented",
+  "type": "regex_in_file",
+  "doc": "FMCWD statements with TODUFF are comments",
+  "file": "fire/base/fmcwd.f",
+  "regex": "^c\\s+&\\s+CWD\\(I,J,2,L\\) \\* TODUFF\\(J,L\\)"
+ },
+ {
+  "id": "ffe-fmin-toduff-fueldcay",
+  "type": "regex_in_file",
+  "doc": "FMIN recomputes TODUFF for FUELDCAY",
+  "file": "fire/base/fmin.f",
+  "regex": "TODUFF\\(I,IDEC\\) = DKR\\(I,IDEC\\) \\* PRDUFF\\(I,IDEC\\)"
+ },
+ {
+  "id": "ffe-src-on-fmvinit",
+  "type": "regex_in_file",
+  "doc": "The source list of ON names the FMVINIT of LS",
+  "file": "bin/FVSon_sourceList.txt",
+  "regex": "\\.\\./fire/ls/fmvinit\\.f"
+ },
+ {
+  "id": "ffe-src-hi-fmvinit",
+  "type": "regex_in_file",
+  "doc": "The source list of HI names its own FMVINIT",
+  "file": "bin/FVShi_sourceList.txt",
+  "regex": "\\.\\./hi/fmvinit\\.f"
+ },
+ {
+  "id": "ffe-src-bc-fmopcm",
+  "type": "regex_in_file",
+  "doc": "The source list of BC names FMOPCM.F77",
+  "file": "bin/FVSbc_sourceList.txt",
+  "regex": "FMOPCM\\.F77"
+ },
+ {
+  "id": "ffe-fmin-kwcnt",
+  "type": "regex_in_file",
+  "doc": "FMIN has 54 keywords",
+  "file": "fire/base/fmin.f",
+  "regex": "PARAMETER \\(KWCNT = 54\\)"
+ },
+ {
+  "id": "ffe-fmin-nvals",
+  "type": "regex_in_file",
+  "doc": "FMIN reads 12 numeric fields",
+  "file": "fire/base/fmin.f",
+  "regex": "NVALS = 12"
+ },
+ {
+  "id": "ffe-fmin-fndkey",
+  "type": "regex_in_file",
+  "doc": "FMIN looks up the keyword with FNDKEY",
+  "file": "fire/base/fmin.f",
+  "regex": "CALL FNDKEY \\(NUMBER,KEYWRD,TABLE,KWCNT,KODE"
+ },
+ {
+  "id": "ffe-fmin-fmkey-entry",
+  "type": "regex_in_file",
+  "doc": "FMKEY is an entry of FMIN",
+  "file": "fire/base/fmin.f",
+  "regex": "ENTRY FMKEY \\(KEY,PASKEY\\)\\s*\\n\\s*PASKEY= TABLE\\(KEY\\)"
+ },
+ {
+  "id": "ffe-fmin-end",
+  "type": "regex_in_file",
+  "doc": "FMIN returns at END",
+  "file": "fire/base/fmin.f",
+  "regex": "END OF FIRE MODEL OPTIONS"
+ },
+ {
+  "id": "ffe-fmin-icall-msg",
+  "type": "regex_in_file",
+  "doc": "FMIN writes a message for a stand-level keyword with ICALL=2",
+  "file": "fire/base/fmin.f",
+  "regex": "KEYWORD IS A STAND-LEVEL KEYWORD ONLY"
+ },
+ {
+  "id": "ffe-fmin-parms-25",
+  "type": "regex_in_file",
+  "doc": "FMIN error 25 for a PARMS statement outside field 2",
+  "file": "fire/base/fmin.f",
+  "regex": "IF \\(IPRMPT\\.NE\\.2\\) THEN\\s*\\n\\s*CALL FMKEYDMP \\(JOSTND,IRECNT,KEYWRD,ARRAY,KARD,NVALS\\)\\s*\\n\\s*CALL ERRGRO \\(\\.TRUE\\.,25\\)"
+ },
+ {
+  "id": "ffe-fmin-photoref",
+  "type": "regex_in_file",
+  "doc": "FMIN has 32 photo series references",
+  "file": "fire/base/fmin.f",
+  "regex": "CHARACTER\\*40 PHOTOREF\\(32\\)"
+ },
+ {
+  "id": "ffe-act-salv",
+  "type": "regex_in_file",
+  "doc": "FMSALV reads the activities 2501 and 2520",
+  "file": "fire/base/fmsalv.f",
+  "regex": "DATA    MYACT/2501,2520/"
+ },
+ {
+  "id": "ffe-act-snagout",
+  "type": "regex_in_file",
+  "doc": "FMSOUT reads the activity 2512",
+  "file": "fire/base/fmsout.f",
+  "regex": "DATA MYACT/2512/"
+ },
+ {
+  "id": "ffe-act-pileburn",
+  "type": "regex_in_file",
+  "doc": "FMTRET reads the activity 2523",
+  "file": "fire/base/fmtret.f",
+  "regex": "DATA      MYACTS /2523/"
+ },
+ {
+  "id": "ffe-act-fuelmove",
+  "type": "regex_in_file",
+  "doc": "FMFMOV reads the activity 2530",
+  "file": "fire/base/fmtret.f",
+  "regex": "DATA     MYACT/2530/"
+ },
+ {
+  "id": "ffe-act-usrfm",
+  "type": "regex_in_file",
+  "doc": "FMUSRFM reads the activities 2538, 2525 and 2549",
+  "file": "fire/base/fmusrfm.f",
+  "regex": "DATA MYACT/2538,2525,2549/"
+ },
+ {
+  "id": "ffe-act-fmmain",
+  "type": "regex_in_file",
+  "doc": "FMMAIN reads the activity 2554",
+  "file": "fire/base/fmmain.f",
+  "regex": "DATA     MYACTS/2554/"
+ },
+ {
+  "id": "ffe-act-burn",
+  "type": "regex_in_file",
+  "doc": "FMBURN reads the activities 2505, 2506, 2507, 2529 and 2539",
+  "file": "fire/vbase/fmburn.f",
+  "regex": "DATA     MYACTS/2505,2506,2507,2529,2539/"
+ },
+ {
+  "id": "ffe-act-fmodlist",
+  "type": "regex_in_file",
+  "doc": "FMCFMD2 reads the activity 2550",
+  "file": "fire/vbase/fmcfmd2.f",
+  "regex": "DATA MYACT/2550/"
+ },
+ {
+  "id": "ffe-act-snaginit",
+  "type": "regex_in_file",
+  "doc": "FMSNAG reads the activity 2522",
+  "file": "fire/vbase/fmsnag.f",
+  "regex": "DATA MYACT/2522/"
+ },
+ {
+  "id": "ffe-act-cba",
+  "type": "regex_in_file",
+  "doc": "FMCBA of IE reads the activities 2521, 2548 and 2553",
+  "file": "fire/ie/fmcba.f",
+  "regex": "DATA MYACT / 2521, 2548, 2553 /"
+ },
+ {
+  "id": "ffe-oplist-ffe-codes",
+  "type": "regex_in_file",
+  "doc": "OPLIST translates the FFE activity codes",
+  "file": "base/oplist.f",
+  "regex": "2501, 2505, 2506, 2507"
+ },
+ {
+  "id": "ffe-parm-mxsnag",
+  "type": "regex_in_file",
+  "doc": "FMPARM MXSNAG",
+  "file": "fire/base/common/FMPARM.F77",
+  "regex": "PARAMETER \\(MXSNAG=2000\\)"
+ },
+ {
+  "id": "ffe-parm-tfmax",
+  "type": "regex_in_file",
+  "doc": "FMPARM TFMAX",
+  "file": "fire/base/common/FMPARM.F77",
+  "regex": "PARAMETER \\(TFMAX=60\\)"
+ },
+ {
+  "id": "ffe-parm-mxflcl",
+  "type": "regex_in_file",
+  "doc": "FMPARM MXFLCL",
+  "file": "fire/base/common/FMPARM.F77",
+  "regex": "PARAMETER \\(MXFLCL=11\\)"
+ },
+ {
+  "id": "ffe-parm-mxfmod",
+  "type": "regex_in_file",
+  "doc": "FMPARM MXFMOD",
+  "file": "fire/base/common/FMPARM.F77",
+  "regex": "PARAMETER \\(MXFMOD=5\\)"
+ },
+ {
+  "id": "ffe-parm-mxdfmd",
+  "type": "regex_in_file",
+  "doc": "FMPARM MXDFMD",
+  "file": "fire/base/common/FMPARM.F77",
+  "regex": "PARAMETER \\(MXDFMD=256\\)"
+ },
+ {
+  "id": "ffe-parm-maxopt-p2t",
+  "type": "regex_in_file",
+  "doc": "FMPARM MAXOPT and P2T",
+  "file": "fire/base/common/FMPARM.F77",
+  "regex": "PARAMETER \\(MAXOPT=40\\)\\s*\\n\\s*PARAMETER \\(MXSNAG=2000\\)\\s*\\n\\s*PARAMETER \\(P2T=0\\.0005\\)"
+ },
+ {
+  "id": "ffe-parm-litter-comment",
+  "type": "regex_in_file",
+  "doc": "FMPARM comment gives 7 as litter and 8 as duff",
+  "file": "fire/base/common/FMPARM.F77",
+  "regex": "NOTE THAT 7=LITTER, 8=DUFF"
+ },
+ {
+  "id": "ffe-com-cwd",
+  "type": "regex_in_file",
+  "doc": "FMCOM declares CWD",
+  "file": "fire/base/common/FMCOM.F77",
+  "regex": "REAL     CWD\\(3,MXFLCL,2,5\\)"
+ },
+ {
+  "id": "ffe-com-cwd2b",
+  "type": "regex_in_file",
+  "doc": "FMCOM declares CWD2B",
+  "file": "fire/base/common/FMCOM.F77",
+  "regex": "DIMENSION CWD2B\\(4,0:5,TFMAX\\)"
+ },
+ {
+  "id": "ffe-com-crownw",
+  "type": "regex_in_file",
+  "doc": "FMCOM declares CROWNW",
+  "file": "fire/base/common/FMCOM.F77",
+  "regex": "DIMENSION CROWNW\\(MAXTRE,0:5\\)"
+ },
+ {
+  "id": "ffe-com-dkr",
+  "type": "regex_in_file",
+  "doc": "FMCOM declares DKR",
+  "file": "fire/base/common/FMCOM.F77",
+  "regex": "REAL     DKR\\(MXFLCL,4\\)"
+ },
+ {
+  "id": "ffe-fcom-surfvl",
+  "type": "regex_in_file",
+  "doc": "FMFCOM declares SURFVL as integer",
+  "file": "fire/base/common/FMFCOM.F77",
+  "regex": "INTEGER  SOILTP, SURFVL\\(MXDFMD,2,4\\)"
+ },
+ {
+  "id": "ffe-fcom-presvl",
+  "type": "regex_in_file",
+  "doc": "FMFCOM declares PRESVL(2,8)",
+  "file": "fire/base/common/FMFCOM.F77",
+  "regex": "PRESVL\\(2,8\\)"
+ },
+ {
+  "id": "ffe-fcom-presvl-comment",
+  "type": "regex_in_file",
+  "doc": "FMFCOM comment gives PRESVL as (2,7)",
+  "file": "fire/base/common/FMFCOM.F77",
+  "regex": "Dimension \\(2,7\\)"
+ },
+ {
+  "id": "ffe-fcom-fmload",
+  "type": "regex_in_file",
+  "doc": "FMFCOM declares FMLOAD",
+  "file": "fire/base/common/FMFCOM.F77",
+  "regex": "REAL     FMLOAD\\(MXDFMD,2,7\\)"
+ },
+ {
+  "id": "ffe-dout-cwd5",
+  "type": "regex_in_file",
+  "doc": "FMDOUT sums the pools into element 5",
+  "file": "fire/base/fmdout.f",
+  "regex": "CWD\\(3,J,K,5\\) = CWD\\(3,J,K,5\\) \\+ CWD\\(I,J,K,L\\)"
+ },
+ {
+  "id": "ffe-evmon-flive",
+  "type": "regex_in_file",
+  "doc": "FMEVMON gives FLIVE in tons per acre",
+  "file": "fire/base/fmevmon.f",
+  "regex": "RVAL = FLIVE\\(1\\) ! live herbs in tons/acre"
+ },
+ {
+  "id": "ffe-sdit-fmcrow",
+  "type": "regex_in_file",
+  "doc": "FMSDIT calls FMCROW",
+  "file": "fire/base/fmsdit.f",
+  "regex": "CALL FMCROW"
+ },
+ {
+  "id": "ffe-sdit-lift",
+  "type": "regex_in_file",
+  "doc": "FMSDIT scales OLDCRW by the lifted proportion per year",
+  "file": "fire/base/fmsdit.f",
+  "regex": "X = \\( \\(NEWBOT-OLDBOT\\) / OLDCRL\\(I\\) \\) / CYCLEN"
+ },
+ {
+  "id": "ffe-sdit-lift-test",
+  "type": "regex_in_file",
+  "doc": "FMSDIT lifting test",
+  "file": "fire/base/fmsdit.f",
+  "regex": "\\(OLDCRL\\(I\\) \\.GT\\. 0\\.001\\)\\.AND\\.\\(NEWBOT-OLDBOT\\.GT\\.0\\.0\\)"
+ },
+ {
+  "id": "ffe-sdit-oldcrw-min",
+  "type": "regex_in_file",
+  "doc": "FMSDIT minimum OLDCRW",
+  "file": "fire/base/fmsdit.f",
+  "regex": "OLDCRW\\(I,J\\) \\.LT\\. 0\\.0000625"
+ },
+ {
+  "id": "ffe-prun-fmcrow",
+  "type": "regex_in_file",
+  "doc": "FMPRUN calls FMCROW",
+  "file": "fire/base/fmprun.f",
+  "regex": "CALL FMCROW"
+ },
+ {
+  "id": "ffe-oldc-oldcrl",
+  "type": "regex_in_file",
+  "doc": "FMOLDC saves the crown length",
+  "file": "fire/base/fmoldc.f",
+  "regex": "OLDCRL\\(I\\) = HT\\(I\\) \\* \\(FLOAT\\(FMICR\\(I\\)\\) / 100\\.0\\)"
+ },
+ {
+  "id": "ffe-crow-grow",
+  "type": "regex_in_file",
+  "doc": "FMCROW skips a record with GROW below 1",
+  "file": "fire/ie/fmcrow.f",
+  "regex": "IF \\(GROW\\(I\\) \\.LT\\. 1\\) GROW\\(I\\) = GROW\\(I\\) \\+ 1\\s*\\n\\s*IF \\(GROW\\(I\\) \\.LT\\. 1\\) GOTO 999"
+ },
+ {
+  "id": "ffe-eff-grow",
+  "type": "regex_in_file",
+  "doc": "FMEFF sets GROW to -1",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "GROW\\(I\\) = -1"
+ },
+ {
+  "id": "ffe-crow-ie-fmcrowe",
+  "type": "regex_in_file",
+  "doc": "FMCROW of IE sends the species 18, 19 and 21 to FMCROWE",
+  "file": "fire/ie/fmcrow.f",
+  "regex": "CASE \\(18,19,21\\)\\s*\\n\\s*CALL FMCROWE"
+ },
+ {
+  "id": "ffe-crow-ie-pctile",
+  "type": "regex_in_file",
+  "doc": "FMCROW computes the height percentile",
+  "file": "fire/ie/fmcrow.f",
+  "regex": "CALL PCTILE \\(ITRN,HPOINT,PROB,HPCT,JUNK\\)"
+ },
+ {
+  "id": "ffe-crow-bc-src",
+  "type": "regex_in_file",
+  "doc": "BC has its own FMCROWW",
+  "file": "bin/FVSbc_sourceList.txt",
+  "regex": "\\.\\./canada/fire/bc/fmcroww\\.f"
+ },
+ {
+  "id": "ffe-crow-on-src",
+  "type": "regex_in_file",
+  "doc": "ON links the FMCROWE of vbase",
+  "file": "bin/FVSon_sourceList.txt",
+  "regex": "\\.\\./fire/vbase/fmcrowe\\.f"
+ },
+ {
+  "id": "ffe-croww-dompct",
+  "type": "regex_in_file",
+  "doc": "FMCROWW dominance percentile",
+  "file": "fire/base/fmcroww.f",
+  "regex": "DATA DOMPCT /60\\.0/"
+ },
+ {
+  "id": "ffe-croww-smwgt",
+  "type": "regex_in_file",
+  "doc": "FMCROWW blends small and large trees with ALGSLP",
+  "file": "fire/base/fmcroww.f",
+  "regex": "SMWGT   = ALGSLP\\(D,XVAL,YVAL,3\\)"
+ },
+ {
+  "id": "ffe-croww-ylow",
+  "type": "regex_in_file",
+  "doc": "FMCROWW weights 1, 0.5 and 0",
+  "file": "fire/base/fmcroww.f",
+  "regex": "YVAL\\(1\\) = 1\\.0\\s*\\n\\s*YVAL\\(2\\) = 0\\.5\\s*\\n\\s*YVAL\\(3\\) = 0\\.0"
+ },
+ {
+  "id": "ffe-croww-cut-default",
+  "type": "regex_in_file",
+  "doc": "FMCROWW default diameters of the blend",
+  "file": "fire/base/fmcroww.f",
+  "regex": "CASE DEFAULT    ! ALL OTHERS\\s*\\n\\s*DBHCUT = 1\\.0\\s*\\n\\s*DCTLOW = 0\\.5\\s*\\n\\s*DCTHGH = 2\\.0"
+ },
+ {
+  "id": "ffe-croww-cut-lp",
+  "type": "regex_in_file",
+  "doc": "FMCROWW diameters of the blend for lodgepole pine",
+  "file": "fire/base/fmcroww.f",
+  "regex": "CASE  \\(11\\)      ! lodgepole pine\\s*\\n\\s*DBHCUT = 1\\.0\\s*\\n\\s*DCTLOW = 0\\.5\\s*\\n\\s*DCTHGH = 3\\.0"
+ },
+ {
+  "id": "ffe-croww-cut-pj",
+  "type": "regex_in_file",
+  "doc": "FMCROWW diameters of the blend for pinyon and juniper",
+  "file": "fire/base/fmcroww.f",
+  "regex": "DBHCUT = 2\\.0\\s*\\n\\s*DCTLOW = 1\\.0\\s*\\n\\s*DCTHGH = 3\\.0"
+ },
+ {
+  "id": "ffe-croww-cut-oak",
+  "type": "regex_in_file",
+  "doc": "FMCROWW diameters of the blend for Gambel oak",
+  "file": "fire/base/fmcroww.f",
+  "regex": "DBHCUT = 4\\.0\\s*\\n\\s*DCTLOW = 3\\.0\\s*\\n\\s*DCTHGH = 5\\.0"
+ },
+ {
+  "id": "ffe-croww-dlimit",
+  "type": "regex_in_file",
+  "doc": "FMCROWW limits D to 40 inches",
+  "file": "fire/base/fmcroww.f",
+  "regex": "IF \\(D \\.GT\\. 40\\.0\\) D = 40\\.0"
+ },
+ {
+  "id": "ffe-croww-df-small",
+  "type": "regex_in_file",
+  "doc": "FMCROWW small Douglas-fir total weight",
+  "file": "fire/base/fmcroww.f",
+  "regex": "TOTWT = EXP\\(-4\\.212 \\+ 2\\.7168\\*LOG\\(H\\)\\)"
+ },
+ {
+  "id": "ffe-croww-lp-small",
+  "type": "regex_in_file",
+  "doc": "FMCROWW small lodgepole total weight",
+  "file": "fire/base/fmcroww.f",
+  "regex": "TOTWT = 0\\.03111 \\* H \\* H"
+ },
+ {
+  "id": "ffe-croww-pp-small",
+  "type": "regex_in_file",
+  "doc": "FMCROWW small ponderosa pine total weight",
+  "file": "fire/base/fmcroww.f",
+  "regex": "TOTWT = 0\\.3451 \\* H"
+ },
+ {
+  "id": "ffe-croww-df-live",
+  "type": "regex_in_file",
+  "doc": "FMCROWW Douglas-fir live crown of intermediate trees",
+  "file": "fire/base/fmcroww.f",
+  "regex": "LIVEWT = EXP\\(0\\.1508 \\+ 1\\.8621\\*LOG\\(D\\)\\)"
+ },
+ {
+  "id": "ffe-croww-part1",
+  "type": "regex_in_file",
+  "doc": "FMCROWW partition of size 1",
+  "file": "fire/base/fmcroww.f",
+  "regex": "XV\\(1\\) = XV\\(1\\) \\+ \\(LIVEWT \\* \\(P2-P1\\) \\+ DEADWT \\* DP1\\) \\* X"
+ },
+ {
+  "id": "ffe-croww-part4",
+  "type": "regex_in_file",
+  "doc": "FMCROWW partition of size 4",
+  "file": "fire/base/fmcroww.f",
+  "regex": "XV\\(4\\) = XV\\(4\\) \\+ \\(LIVEWT \\* \\(1\\.0-P4\\)\\+ DEADWT \\* \\(1\\.0-DP3\\)\\) \\* X"
+ },
+ {
+  "id": "ffe-croww-r",
+  "type": "regex_in_file",
+  "doc": "FMCROWW crown ratio in tenths",
+  "file": "fire/base/fmcroww.f",
+  "regex": "R = \\(C / H\\) \\* 10\\.0"
+ },
+ {
+  "id": "ffe-croww-bh-tfol",
+  "type": "regex_in_file",
+  "doc": "FMCROWW Black Hills foliage",
+  "file": "fire/base/fmcroww.f",
+  "regex": "TFOL = \\(0\\.0865\\*\\(\\(D\\*2\\.54\\)\\*\\*1\\.8916\\)\\*\\(TCR\\*\\*1\\.1358\\)\\)\\*2\\.2046"
+ },
+ {
+  "id": "ffe-croww-natcrs",
+  "type": "regex_in_file",
+  "doc": "FMCROWW aspen volume from NATCRS",
+  "file": "fire/base/fmcroww.f",
+  "regex": "CALL NATCRS \\(V,VM,SCFDUM"
+ },
+ {
+  "id": "ffe-croww-aspen-dbr1",
+  "type": "regex_in_file",
+  "doc": "FMCROWW aspen branch biomass equation",
+  "file": "fire/base/fmcroww.f",
+  "regex": "DBR1 = -3\\.3 - 56\\.9\\*V \\+ 581\\.8\\*D\\*D"
+ },
+ {
+  "id": "ffe-croww-aspen-xv2",
+  "type": "regex_in_file",
+  "doc": "FMCROWW aspen size 2 weight",
+  "file": "fire/base/fmcroww.f",
+  "regex": "XV\\(2\\) = XV\\(2\\) \\+ MAX\\(0\\.0,\\(DBR3\\*0\\.139\\+DFOL\\*2\\.0\\)\\*2\\.2046\\)"
+ },
+ {
+  "id": "ffe-crowe-jenkins-pine",
+  "type": "regex_in_file",
+  "doc": "FMCROWE Jenkins equation for pine",
+  "file": "fire/vbase/fmcrowe.f",
+  "regex": "TOTABV = EXP\\(-2\\.5356 \\+ 2\\.4349\\*LOG\\(D\\*2\\.54\\)\\)"
+ },
+ {
+  "id": "ffe-crowe-jenkins-unit",
+  "type": "regex_in_file",
+  "doc": "FMCROWE converts kilograms to pounds",
+  "file": "fire/vbase/fmcrowe.f",
+  "regex": "TOTABV = TOTABV \\* 2\\.2046"
+ },
+ {
+  "id": "ffe-crowe-fol-soft",
+  "type": "regex_in_file",
+  "doc": "FMCROWE foliage proportion of softwoods",
+  "file": "fire/vbase/fmcrowe.f",
+  "regex": "FOL = EXP\\(-2\\.9584 \\+ 4\\.4766/\\(D\\*2\\.54\\)\\)"
+ },
+ {
+  "id": "ffe-crowe-fol-hard",
+  "type": "regex_in_file",
+  "doc": "FMCROWE foliage proportion of hardwoods",
+  "file": "fire/vbase/fmcrowe.f",
+  "regex": "FOL = EXP\\(-4\\.0813 \\+ 5\\.8816/\\(D\\*2\\.54\\)\\)"
+ },
+ {
+  "id": "ffe-crowe-branch",
+  "type": "regex_in_file",
+  "doc": "FMCROWE branch weight",
+  "file": "fire/vbase/fmcrowe.f",
+  "regex": "BRANCH = TOTABV - \\(FOL \\+ BARK \\+ WOOD\\)"
+ },
+ {
+  "id": "ffe-crowe-cone",
+  "type": "regex_in_file",
+  "doc": "FMCROWE volume of a small tree for the stem as crown",
+  "file": "fire/vbase/fmcrowe.f",
+  "regex": "VT1 = 0\\.0015\\*DX\\*DX\\*HX"
+ },
+ {
+  "id": "ffe-crowe-dobf",
+  "type": "regex_in_file",
+  "doc": "FMCROWE diameter outside the bark of a 4 inch top",
+  "file": "fire/vbase/fmcrowe.f",
+  "regex": "DOBF = 4\\.0 / BRATIO\\(SPIYV,D,H\\)"
+ },
+ {
+  "id": "ffe-crowe-umbtw4",
+  "type": "regex_in_file",
+  "doc": "FMCROWE weight of the stem tip",
+  "file": "fire/vbase/fmcrowe.f",
+  "regex": "TEMP = \\(H - HTF\\)\\*4\\*4\\*MYPI/12/12/12\\s*\\n\\s*ELSE"
+ },
+ {
+  "id": "ffe-crowe-cylinder",
+  "type": "regex_in_file",
+  "doc": "FMCROWE adds a cylinder volume to the tip weights",
+  "file": "fire/vbase/fmcrowe.f",
+  "regex": "TEMP = MYPI\\*D\\*D/4/12/12\\*MIN\\(4\\.5,H\\)\\s*\\n\\s*IF \\(D \\.LE\\. 0\\.25\\) THEN"
+ },
+ {
+  "id": "ffe-crowe-conifer-xv1",
+  "type": "regex_in_file",
+  "doc": "FMCROWE conifer size 1 weight",
+  "file": "fire/vbase/fmcrowe.f",
+  "regex": "XV\\(1\\)=\\(TTOPW-UMBTW\\(4\\)\\)\\*P1\\+UMBTW\\(1\\)"
+ },
+ {
+  "id": "ffe-crowe-conifer-p1",
+  "type": "regex_in_file",
+  "doc": "FMCROWE shortleaf pine proportion",
+  "file": "fire/vbase/fmcrowe.f",
+  "regex": "P1 = 3\\.525\\*\\(D\\*\\*\\(-0\\.778\\)\\)\\*\\(C\\*\\*\\(-0\\.412\\)\\)"
+ },
+ {
+  "id": "ffe-pocr-msdi",
+  "type": "regex_in_file",
+  "doc": "FMPOCR relative density",
+  "file": "fire/vbase/fmpocr.f",
+  "regex": "MRD = MSDI / 1111\\.97"
+ },
+ {
+  "id": "ffe-pocr-select",
+  "type": "regex_in_file",
+  "doc": "FMPOCR selects the trees of the profile",
+  "file": "fire/vbase/fmpocr.f",
+  "regex": "IF \\(\\(LSW\\(ISP\\(I\\)\\) \\.OR\\. \\(ICANSP \\.EQ\\. 1\\)\\) \\.AND\\."
+ },
+ {
+  "id": "ffe-pocr-adcrwn",
+  "type": "regex_in_file",
+  "doc": "FMPOCR crown material per foot",
+  "file": "fire/vbase/fmpocr.f",
+  "regex": "ADCRWN = \\(CROWNW\\(I,0\\) \\+ CROWNW\\(I,1\\) \\* 0\\.5\\) \\*"
+ },
+ {
+  "id": "ffe-pocr-weibb",
+  "type": "regex_in_file",
+  "doc": "FMPOCR Weibull parameter b",
+  "file": "fire/vbase/fmpocr.f",
+  "regex": "WEIBB = 7\\.1386 - \\(0\\.0608 \\* \\(HT\\(I\\) / 3\\.28\\)\\)"
+ },
+ {
+  "id": "ffe-pocr-weibc",
+  "type": "regex_in_file",
+  "doc": "FMPOCR Weibull parameter c",
+  "file": "fire/vbase/fmpocr.f",
+  "regex": "WEIBC = 3\\.3126 - \\(0\\.0214 \\* \\(HT\\(I\\) / 3\\.28\\)\\) -"
+ },
+ {
+  "id": "ffe-pocr-wtradj",
+  "type": "regex_in_file",
+  "doc": "FMPOCR Weibull truncation",
+  "file": "fire/vbase/fmpocr.f",
+  "regex": "WTRADJ = 1 - EXP\\(-\\(\\(10/WEIBB\\)\\*\\*WEIBC\\)\\)"
+ },
+ {
+  "id": "ffe-pocr-secint",
+  "type": "regex_in_file",
+  "doc": "FMPOCR scaled layer length",
+  "file": "fire/vbase/fmpocr.f",
+  "regex": "SECINT =  10\\.0 / \\(TSCL \\+ 1\\)"
+ },
+ {
+  "id": "ffe-pocr-bh-cr",
+  "type": "regex_in_file",
+  "doc": "FMPOCR Black Hills pine in cr",
+  "file": "fire/vbase/fmpocr.f",
+  "regex": "KODFOR \\.EQ\\. 203 \\.OR\\. KODFOR \\.EQ\\. 207"
+ },
+ {
+  "id": "ffe-pocr-tcload",
+  "type": "regex_in_file",
+  "doc": "FMPOCR canopy load in pounds per square foot",
+  "file": "fire/vbase/fmpocr.f",
+  "regex": "TCLOAD = TCLOAD / 43560\\.0"
+ },
+ {
+  "id": "ffe-pocr-thr",
+  "type": "regex_in_file",
+  "doc": "FMPOCR threshold of the first and last foot",
+  "file": "fire/vbase/fmpocr.f",
+  "regex": "IF \\(CRFILL\\(J\\) \\.GT\\. 5\\.0\\) THEN"
+ },
+ {
+  "id": "ffe-pocr-13ft",
+  "type": "regex_in_file",
+  "doc": "FMPOCR 13 foot running mean",
+  "file": "fire/vbase/fmpocr.f",
+  "regex": "I1 = J-6"
+ },
+ {
+  "id": "ffe-pocr-3ft",
+  "type": "regex_in_file",
+  "doc": "FMPOCR 3 foot running mean",
+  "file": "fire/vbase/fmpocr.f",
+  "regex": "I1 = J-1"
+ },
+ {
+  "id": "ffe-pocr-abotmx",
+  "type": "regex_in_file",
+  "doc": "FMPOCR maximum of the 3 foot mean",
+  "file": "fire/vbase/fmpocr.f",
+  "regex": "IF \\(ABOT \\.GT\\. \\(ABOTMX\\+0\\.1\\)\\) THEN"
+ },
+ {
+  "id": "ffe-pocr-cbh",
+  "type": "regex_in_file",
+  "doc": "FMPOCR canopy base height",
+  "file": "fire/vbase/fmpocr.f",
+  "regex": "IF \\(ABOT \\.GE\\. CBHCUT \\.AND\\. ACTCBH \\.EQ\\. -1\\) ACTCBH = J"
+ },
+ {
+  "id": "ffe-pocr-cbd-unit",
+  "type": "regex_in_file",
+  "doc": "FMPOCR bulk density in kilograms per cubic meter",
+  "file": "fire/vbase/fmpocr.f",
+  "regex": "CBD = CBD \\* 0\\.45359237 / \\(4046\\.856422 \\* 0\\.3048\\)"
+ },
+ {
+  "id": "ffe-pocr-cbd-cap",
+  "type": "regex_in_file",
+  "doc": "FMPOCR cap of the bulk density",
+  "file": "fire/vbase/fmpocr.f",
+  "regex": "IF \\(CBD \\.GT\\. 0\\.35\\) CBD = 0\\.35"
+ },
+ {
+  "id": "ffe-pocr-call2",
+  "type": "regex_in_file",
+  "doc": "FMMAIN calls FMPOCR with ICALL 2",
+  "file": "fire/base/fmmain.f",
+  "regex": "CALL FMPOCR\\(IYR,2\\)"
+ },
+ {
+  "id": "ffe-pocr-call1",
+  "type": "regex_in_file",
+  "doc": "FMCFMD3 calls FMPOCR with ICALL 1",
+  "file": "fire/vbase/fmcfmd2.f",
+  "regex": "IF \\(BURNYR \\.NE\\. IYR\\) CALL FMPOCR\\(IYR,1\\)"
+ },
+ {
+  "id": "ffe-cadd-litter",
+  "type": "regex_in_file",
+  "doc": "FMCADD foliage litterfall",
+  "file": "fire/base/fmcadd.f",
+  "regex": "\\+ \\(CROWNW\\(I,0\\) \\* FMPROB\\(I\\)/LEAFLF\\(SP\\)\\) \\* P2T"
+ },
+ {
+  "id": "ffe-cadd-break",
+  "type": "regex_in_file",
+  "doc": "FMCADD branch breakage",
+  "file": "fire/base/fmcadd.f",
+  "regex": "AMT = \\(LIMBRK \\* FMPROB\\(I\\) \\* CROWNW\\(I,SIZE\\)\\)"
+ },
+ {
+  "id": "ffe-cadd-lift",
+  "type": "regex_in_file",
+  "doc": "FMCADD crown lifting",
+  "file": "fire/base/fmcadd.f",
+  "regex": "AMT = \\(FMPROB\\(I\\) \\* OLDCRW\\(I,SIZE\\)\\) \\* P2T"
+ },
+ {
+  "id": "ffe-cadd-down",
+  "type": "regex_in_file",
+  "doc": "FMCADD debris in waiting of year 1",
+  "file": "fire/base/fmcadd.f",
+  "regex": "DOWN = PDOWN \\* CWD2B\\(DKCL,0,IYR\\) / NYRS"
+ },
+ {
+  "id": "ffe-cadd-shift",
+  "type": "regex_in_file",
+  "doc": "FMCADD moves CWD2B one year",
+  "file": "fire/base/fmcadd.f",
+  "regex": "CWD2B\\(DKCL,SIZE,IYR\\) = CWD2B\\(DKCL,SIZE,IYR\\+1\\)"
+ },
+ {
+  "id": "ffe-cadd-hard",
+  "type": "regex_in_file",
+  "doc": "FMCADD adds litter to hard material",
+  "file": "fire/base/fmcadd.f",
+  "regex": "CWD\\(1,10,2,DKCL\\) = CWD\\(1,10,2,DKCL\\)"
+ },
+ {
+  "id": "ffe-pctile-def",
+  "type": "regex_in_file",
+  "doc": "PCTILE gives 100 to the largest",
+  "file": "base/pctile.f",
+  "regex": "A PERCNT\\(\\(I\\)=100\\.0"
+ },
+ {
+  "id": "ffe-algslp-end",
+  "type": "regex_in_file",
+  "doc": "ALGSLP returns the end values",
+  "file": "base/algslp.f",
+  "regex": "IF \\(XX\\.LT\\.X\\(1\\)\\) THEN\\s*\\n\\s*ALGSLP=Y\\(1\\)"
+ },
+ {
+  "id": "ffe-icbhmt-fmin",
+  "type": "regex_in_file",
+  "doc": "FMIN assigns ICBHMT",
+  "file": "fire/base/fmin.f",
+  "regex": "ICBHMT"
+ },
+ {
+  "id": "ffe-main-fmcba",
+  "type": "regex_in_file",
+  "doc": "FMMAIN calls FMCBA",
+  "file": "fire/base/fmmain.f",
+  "regex": "CALL FMCBA \\(IYR,0\\)"
+ },
+ {
+  "id": "ffe-main-fmfmov",
+  "type": "regex_in_file",
+  "doc": "FMMAIN calls FMFMOV",
+  "file": "fire/base/fmmain.f",
+  "regex": "CALL FMFMOV\\(IYR\\)"
+ },
+ {
+  "id": "ffe-main-nyrs1",
+  "type": "regex_in_file",
+  "doc": "FMMAIN sets NYRS to 1 for the annual loop",
+  "file": "fire/base/fmmain.f",
+  "regex": "NYRS = 1 \\s*\\n"
+ },
+ {
+  "id": "ffe-main-annual",
+  "type": "regex_in_file",
+  "doc": "FMMAIN annual calls FMSNAG, FMCWD and FMCADD in this order",
+  "file": "fire/base/fmmain.f",
+  "regex": "CALL FMSNAG \\(IYR, IY\\(1\\)\\)[\\s\\S]{0,200}CALL FMCWD\\(IYR\\)[\\s\\S]{0,200}CALL FMCADD"
+ },
+ {
+  "id": "ffe-main-cwd2b2",
+  "type": "regex_in_file",
+  "doc": "FMMAIN adds CWD2B2 to CWD2B",
+  "file": "fire/base/fmmain.f",
+  "regex": "CWD2B\\(IDC,ISZ,ITM\\) = CWD2B\\(IDC,ISZ,ITM\\)"
+ },
+ {
+  "id": "ffe-cba-percov",
+  "type": "regex_in_file",
+  "doc": "FMCBA percent cover",
+  "file": "fire/ie/fmcba.f",
+  "regex": "PERCOV = 1\\.0 - EXP\\(-TOTCRA/43560\\.\\)"
+ },
+ {
+  "id": "ffe-cba-xcov",
+  "type": "regex_in_file",
+  "doc": "FMCBA percent cover of the initiating and established stands",
+  "file": "fire/ie/fmcba.f",
+  "regex": "XCOV\\(1\\)=10\\.\\s*\\n\\s*XCOV\\(2\\)=60\\."
+ },
+ {
+  "id": "ffe-cba-flive",
+  "type": "regex_in_file",
+  "doc": "FMCBA live fuels by interpolation",
+  "file": "fire/ie/fmcba.f",
+  "regex": "FLIVE\\(I\\)=ALGSLP\\(PERCOV,XCOV,YLOAD,2\\)"
+ },
+ {
+  "id": "ffe-cba-stfuel",
+  "type": "regex_in_file",
+  "doc": "FMCBA dead fuels by interpolation",
+  "file": "fire/ie/fmcba.f",
+  "regex": "STFUEL\\(ISZ,2\\) = ALGSLP\\(PERCOV,XCOV,YLOAD,2\\)\\s*\\n\\s*STFUEL\\(ISZ,1\\) = 0"
+ },
+ {
+  "id": "ffe-cba-covini",
+  "type": "regex_in_file",
+  "doc": "FMCBA cover type of a bare stand",
+  "file": "fire/ie/fmcba.f",
+  "regex": "IF \\(COVTYP \\.EQ\\. 0\\) COVTYP = COVINI\\(ITYPE\\)"
+ },
+ {
+  "id": "ffe-cba-foto",
+  "type": "regex_in_file",
+  "doc": "FMCBA photo series replaces hard loads",
+  "file": "fire/ie/fmcba.f",
+  "regex": "IF \\(FOTOVAL\\(I\\) \\.GE\\. 0\\) STFUEL\\(I,2\\) = FOTOVAL\\(I\\)\\s*\\n\\s*IF \\(I \\.LE\\. 9\\) STFUEL\\(I,1\\) = FOTOVALS\\(I\\)"
+ },
+ {
+  "id": "ffe-cba-fuelinit-1",
+  "type": "regex_in_file",
+  "doc": "FMCBA FUELINIT field 1 is shared between the two smallest classes",
+  "file": "fire/ie/fmcba.f",
+  "regex": "STFUEL\\(1,2\\) = PRMS\\(1\\) \\* 0\\.5\\s*\\n\\s*STFUEL\\(2,2\\) = PRMS\\(1\\) \\* 0\\.5"
+ },
+ {
+  "id": "ffe-cba-fuelinit-5",
+  "type": "regex_in_file",
+  "doc": "FMCBA FUELINIT field 5 is the class 6",
+  "file": "fire/ie/fmcba.f",
+  "regex": "IF \\(PRMS\\(5\\) \\.GE\\. 0\\) STFUEL\\(6,2\\) = PRMS\\(5\\)"
+ },
+ {
+  "id": "ffe-cba-fuelsoft",
+  "type": "regex_in_file",
+  "doc": "FMCBA FUELSOFT sets the soft loads",
+  "file": "fire/ie/fmcba.f",
+  "regex": "IF \\(PRMS\\(9\\) \\.GE\\. 0\\) STFUEL\\(9,1\\) = PRMS\\(9\\)"
+ },
+ {
+  "id": "ffe-cba-share",
+  "type": "regex_in_file",
+  "doc": "FMCBA divides the fuels among the decay classes by basal area",
+  "file": "fire/ie/fmcba.f",
+  "regex": "PRCL = TBA\\(KSP\\) / TOTBA\\s*\\n\\s*IDC = DKRCLS\\(KSP\\)\\s*\\n\\s*ADD = PRCL \\* STFUEL\\(ISZ,J\\)"
+ },
+ {
+  "id": "ffe-cba-bare",
+  "type": "regex_in_file",
+  "doc": "FMCBA puts the fuels of a stand without basal area in the class of the cover type",
+  "file": "fire/ie/fmcba.f",
+  "regex": "IDC = DKRCLS\\(COVTYP\\)"
+ },
+ {
+  "id": "ffe-cba-sngcoe",
+  "type": "regex_in_file",
+  "doc": "SNGCOE of IE is a placeholder",
+  "file": "fire/ie/fmcba.f",
+  "regex": "ENTRY SNGCOE[\\s\\S]{0,200}USED ONLY FOR SO"
+ },
+ {
+  "id": "ffe-cba-ak-fuini",
+  "type": "regex_in_file",
+  "doc": "FMCBA of AK selects the dead fuels by forest type",
+  "file": "fire/ak/fmcba.f",
+  "regex": "STFUEL\\(ISZ,2\\) = FUINI\\(ISZ,FTDEADFU\\)"
+ },
+ {
+  "id": "ffe-cba-ne-fuini",
+  "type": "regex_in_file",
+  "doc": "FMCBA of NE selects the dead fuels by forest type and size class",
+  "file": "fire/ne/fmcba.f",
+  "regex": "FTDEADFU = \\(IFFEFT-1\\)\\*3 \\+ ISZCL"
+ },
+ {
+  "id": "ffe-foto-default",
+  "type": "regex_in_file",
+  "doc": "FMPHOTOVAL defaults of the hard and soft values",
+  "file": "fire/base/fmphotoval.f",
+  "regex": "FOTOVAL\\(I\\) = -1\\s*\\n\\s*IF \\(I \\.LE\\. 9\\) FOTOVALS\\(I\\) = 0\\."
+ },
+ {
+  "id": "ffe-foto-refs",
+  "type": "regex_in_file",
+  "doc": "FMPHOTOVAL has 32 references",
+  "file": "fire/base/fmphotoval.f",
+  "regex": "PHOTO SERIES REFERENCE NUMBER \\(1 - 32"
+ },
+ {
+  "id": "ffe-cwd-soft",
+  "type": "regex_in_file",
+  "doc": "FMCWD soft material decays 10 percent faster",
+  "file": "fire/base/fmcwd.f",
+  "regex": "CWD\\(I,J,1,L\\) = CWD\\(I,J,1,L\\) \\* \\(1\\.0 - \\(DKR\\(J,L\\) \\* 1\\.1\\)\\)\\*\\*NYRS"
+ },
+ {
+  "id": "ffe-cwd-hard",
+  "type": "regex_in_file",
+  "doc": "FMCWD hard decay",
+  "file": "fire/base/fmcwd.f",
+  "regex": "CWD\\(I,J,2,L\\) = CWD\\(I,J,2,L\\) \\* \\(1\\.0 -  DKR\\(J,L\\)\\)\\*\\*NYRS"
+ },
+ {
+  "id": "ffe-cwd-duff-soft",
+  "type": "regex_in_file",
+  "doc": "FMCWD duff decay soft",
+  "file": "fire/base/fmcwd.f",
+  "regex": "CWD\\(I,11,1,L\\) = CWD\\(I,11,1,L\\) \\* \\(1\\.0 - \\(DKR\\(11,L\\)\\*1\\.1\\)\\)\\*\\*NYRS"
+ },
+ {
+  "id": "ffe-cwd-duff-hard",
+  "type": "regex_in_file",
+  "doc": "FMCWD duff decay hard",
+  "file": "fire/base/fmcwd.f",
+  "regex": "CWD\\(I,11,2,L\\) = CWD\\(I,11,2,L\\) \\* \\(1\\.0 - DKR\\(11,L\\)\\)\\*\\*NYRS"
+ },
+ {
+  "id": "ffe-cwd-tosoft",
+  "type": "regex_in_file",
+  "doc": "FMCWD proportion that becomes soft",
+  "file": "fire/base/fmcwd.f",
+  "regex": "TOSOFT = NYRS\\*\\(LOG\\(1-DKR\\(J,L\\)\\)\\)/\\(LOG\\(0\\.64\\)\\)"
+ },
+ {
+  "id": "ffe-cwd-tosoft-class",
+  "type": "regex_in_file",
+  "doc": "FMCWD hard to soft transfer only for the classes below 10",
+  "file": "fire/base/fmcwd.f",
+  "regex": "IF \\(J \\.LT\\. 10\\) THEN\\s*\\n\\s*TOSOFT"
+ },
+ {
+  "id": "ffe-cwd-minimum",
+  "type": "regex_in_file",
+  "doc": "FMCWD small amounts are set to zero",
+  "file": "fire/base/fmcwd.f",
+  "regex": "IF \\(AMT \\.LT\\. 1\\.0E-9\\) AMT = 0\\.0"
+ },
+ {
+  "id": "ffe-cwd-entries",
+  "type": "regex_in_file",
+  "doc": "FMCWD has the entries CWD1, CWD2 and CWD3",
+  "file": "fire/base/fmcwd.f",
+  "regex": "ENTRY CWD1\\(ISNG, DIH, DISIN\\)"
+ },
+ {
+  "id": "ffe-fmin-fueldcay-all",
+  "type": "regex_in_file",
+  "doc": "FUELDCAY with a class above 4 sets all classes",
+  "file": "fire/base/fmin.f",
+  "regex": "DKR\\(J,IDEC\\) = DKR\\(J,4\\)"
+ },
+ {
+  "id": "ffe-fmin-fueldcay-lim",
+  "type": "regex_in_file",
+  "doc": "FUELDCAY limits the rate to 1",
+  "file": "fire/base/fmin.f",
+  "regex": "IF \\(DKR\\(I,IDEC\\) \\.GT\\. 1\\.0\\) DKR\\(I,IDEC\\) = 1\\.0"
+ },
+ {
+  "id": "ffe-fmin-duffprod-all",
+  "type": "regex_in_file",
+  "doc": "DUFFPROD field 7 sets all classes",
+  "file": "fire/base/fmin.f",
+  "regex": "PRDUFF\\(I,IDEC\\) = ARRAY\\(7\\)"
+ },
+ {
+  "id": "ffe-fmin-fuelmult",
+  "type": "regex_in_file",
+  "doc": "FUELMULT multiplies the rate",
+  "file": "fire/base/fmin.f",
+  "regex": "DKR\\(I,IDEC\\) = DKR\\(I,IDEC\\) \\* DKMULT"
+ },
+ {
+  "id": "ffe-fmin-fuelpool",
+  "type": "regex_in_file",
+  "doc": "FUELPOOL sets the decay class of a species",
+  "file": "fire/base/fmin.f",
+  "regex": "DKRCLS\\(JSP\\) = IDEC"
+ },
+ {
+  "id": "ffe-fmin-fuelmove-src",
+  "type": "regex_in_file",
+  "doc": "FUELMOVE source default is 6",
+  "file": "fire/base/fmin.f",
+  "regex": "PRMS\\(1\\) = 6\\.0"
+ },
+ {
+  "id": "ffe-fmin-fuelmove-tgt",
+  "type": "regex_in_file",
+  "doc": "FUELMOVE target default is 11",
+  "file": "fire/base/fmin.f",
+  "regex": "PRMS\\(2\\) = 11\\.0\\s*\\n\\s*IF \\(LNOTBK\\(3\\)\\) THEN\\s*\\n\\s*IF \\(\\(ARRAY\\(2\\) \\.LT\\. 0\\.0\\)"
+ },
+ {
+  "id": "ffe-fmin-fuelmove-res",
+  "type": "regex_in_file",
+  "doc": "FUELMOVE residual default is 9999",
+  "file": "fire/base/fmin.f",
+  "regex": "PRMS\\(5\\) = 9999\\.0"
+ },
+ {
+  "id": "ffe-fmov-xget",
+  "type": "regex_in_file",
+  "doc": "FMFMOV amount moved",
+  "file": "fire/base/fmtret.f",
+  "regex": "XGET = MAX\\(X, Y\\*FSRC\\(IFROM\\), FSRC\\(IFROM\\)-Z, Q-FSRC\\(ITO\\)\\)"
+ },
+ {
+  "id": "ffe-fmov-xget-limit",
+  "type": "regex_in_file",
+  "doc": "FMFMOV limits the amount to the source",
+  "file": "fire/base/fmtret.f",
+  "regex": "IF \\(XGET \\.GT\\. FSRC\\(IFROM\\)\\) XGET = FSRC\\(IFROM\\)"
+ },
+ {
+  "id": "ffe-fmov-import",
+  "type": "regex_in_file",
+  "doc": "FMFMOV import amount",
+  "file": "fire/base/fmtret.f",
+  "regex": "XGET = MAX\\(X,Q-FSRC\\(ITO\\)\\)"
+ },
+ {
+  "id": "ffe-fmov-empty",
+  "type": "regex_in_file",
+  "doc": "FMFMOV places new fuel in the unpiled hard pool of the third decay class",
+  "file": "fire/base/fmtret.f",
+  "regex": "CWD\\(1,J1,2,3\\) = FTRG\\(J1\\)"
+ },
+ {
+  "id": "ffe-fmov-scale",
+  "type": "regex_in_file",
+  "doc": "FMFMOV scales the pools",
+  "file": "fire/base/fmtret.f",
+  "regex": "CWD\\(I,J1,K,L\\) = CWD\\(I,J1,K,L\\) \\* X"
+ },
+ {
+  "id": "ffe-fmov-small",
+  "type": "regex_in_file",
+  "doc": "FMFMOV litter counts as small",
+  "file": "fire/base/fmtret.f",
+  "regex": "SMALL = SMALL   \\+ CWD\\(I, 10,K,L\\) ! LITTER IS SMALL"
+ },
+ {
+  "id": "ffe-fmov-slchng",
+  "type": "regex_in_file",
+  "doc": "FMFMOV percent change of the surface fuels",
+  "file": "fire/base/fmtret.f",
+  "regex": "SLCHNG = 100\\.0 \\* \\(LARGE \\+ SMALL - X\\) / X"
+ },
+ {
+  "id": "ffe-init-slcrit",
+  "type": "regex_in_file",
+  "doc": "FMVINIT critical change for activity fuels",
+  "file": "fire/ie/fmvinit.f",
+  "regex": "SLCRIT = 10\\.0"
+ },
+ {
+  "id": "ffe-ssee-dbhcl",
+  "type": "regex_in_file",
+  "doc": "FMSSEE diameter class",
+  "file": "fire/base/fmssee.f",
+  "regex": "DBHCL = INT\\( \\(D/2\\.0\\) \\+ 1\\.0\\)"
+ },
+ {
+  "id": "ffe-ssee-dbhcl19",
+  "type": "regex_in_file",
+  "doc": "FMSSEE last diameter class",
+  "file": "fire/base/fmssee.f",
+  "regex": "IF \\(D \\.GE\\. 36\\.0\\) THEN\\s*\\n\\s*DBHCL = 19"
+ },
+ {
+  "id": "ffe-ssee-keyword",
+  "type": "regex_in_file",
+  "doc": "FMSSEE source 4 is not counted again",
+  "file": "fire/base/fmssee.f",
+  "regex": "IF \\(ITYP \\.EQ\\. 4\\) SNGNEW\\(IT\\) = 0\\.0"
+ },
+ {
+  "id": "ffe-sadd-split",
+  "type": "regex_in_file",
+  "doc": "FMSADD splits a class at a height range of 20 feet",
+  "file": "fire/base/fmsadd.f",
+  "regex": "MAXHT\\(SPCL,DBHCL\\)-MINHT\\(SPCL,DBHCL\\)\\) \\.GT\\. 20\\.0"
+ },
+ {
+  "id": "ffe-sadd-new-record",
+  "type": "regex_in_file",
+  "doc": "FMSADD uses the next new record",
+  "file": "fire/base/fmsadd.f",
+  "regex": "IF \\(NSNAG \\.LT\\. MXSNAG\\) THEN"
+ },
+ {
+  "id": "ffe-sadd-overwrite",
+  "type": "regex_in_file",
+  "doc": "FMSADD overwrite message",
+  "file": "fire/base/fmsadd.f",
+  "regex": "OLD SNAGS OVERWRITTEN OR NEW SNAGS DISCARDED"
+ },
+ {
+  "id": "ffe-sadd-htdead",
+  "type": "regex_in_file",
+  "doc": "FMSADD averages the height at death",
+  "file": "fire/base/fmsadd.f",
+  "regex": "HTDEAD\\(X\\) = \\(HTDEAD\\(X\\) \\* DEND\\(X\\) \\+ HT\\(I\\) \\* SNGNEW\\(I\\)\\) / TOTDEN"
+ },
+ {
+  "id": "ffe-sadd-normht",
+  "type": "regex_in_file",
+  "doc": "FMSADD uses the normal height for the inventory",
+  "file": "fire/base/fmsadd.f",
+  "regex": "MAX\\(HT\\(I\\),NORMHT\\(I\\)\\*\\.01\\)"
+ },
+ {
+  "id": "ffe-sadd-dbhs",
+  "type": "regex_in_file",
+  "doc": "FMSADD averages the diameter",
+  "file": "fire/base/fmsadd.f",
+  "regex": "DBHS\\(X\\)   = \\(DBHS\\(X\\) \\* DEND\\(X\\) \\+ DBH\\(I\\) \\* SNGNEW\\(I\\)\\) / TOTDEN"
+ },
+ {
+  "id": "ffe-sadd-denih",
+  "type": "regex_in_file",
+  "doc": "FMSADD hard density",
+  "file": "fire/base/fmsadd.f",
+  "regex": "DENIH\\(X\\) = \\(1\\.0 - PSOFT\\(SPCL\\)\\) \\* DEND\\(X\\)"
+ },
+ {
+  "id": "ffe-sadd-denis",
+  "type": "regex_in_file",
+  "doc": "FMSADD soft density",
+  "file": "fire/base/fmsadd.f",
+  "regex": "DENIS\\(X\\) = PSOFT\\(SPCL\\) \\* DEND\\(X\\)"
+ },
+ {
+  "id": "ffe-sadd-xdcay",
+  "type": "regex_in_file",
+  "doc": "FMSADD root decay of the inventory snags",
+  "file": "fire/base/fmsadd.f",
+  "regex": "XDCAY = \\(1\\.0 - CRDCAY\\)\\*\\*10"
+ },
+ {
+  "id": "ffe-sadd-scro",
+  "type": "regex_in_file",
+  "doc": "FMSADD calls FMSCRO with the snags not killed by fire",
+  "file": "fire/base/fmsadd.f",
+  "regex": "CALL FMSCRO\\(I,SPCL,YEAR,UNFIRE,ITYP\\)"
+ },
+ {
+  "id": "ffe-sadd-from-fmeff",
+  "type": "regex_in_file",
+  "doc": "FMEFF calls FMSADD with 1",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "CALL FMSADD \\(IYR,1\\)"
+ },
+ {
+  "id": "ffe-sadd-from-fmtret",
+  "type": "regex_in_file",
+  "doc": "FMTRET calls FMSADD with 1",
+  "file": "fire/base/fmtret.f",
+  "regex": "CALL FMSADD \\(IYR,1\\)"
+ },
+ {
+  "id": "ffe-sadd-from-fmscut",
+  "type": "regex_in_file",
+  "doc": "FMSCUT calls FMSADD with 2",
+  "file": "fire/base/fmscut.f",
+  "regex": "CALL FMSADD \\(IY\\(ICYC\\),2\\)"
+ },
+ {
+  "id": "ffe-sadd-from-fmkill",
+  "type": "regex_in_file",
+  "doc": "FMKILL calls FMSADD with 4",
+  "file": "fire/base/fmkill.f",
+  "regex": "CALL FMSADD \\(YEAR,4\\)"
+ },
+ {
+  "id": "ffe-sadd-from-fmsdit",
+  "type": "regex_in_file",
+  "doc": "FMSDIT calls FMSADD with 3",
+  "file": "fire/base/fmsdit.f",
+  "regex": "IF \\(LFMON2\\) CALL FMSADD \\(IY\\(1\\)-IFIX\\(FINTM\\),3\\)"
+ },
+ {
+  "id": "ffe-snag-keyword",
+  "type": "regex_in_file",
+  "doc": "FMSNAG processes SNAGINIT in the first year",
+  "file": "fire/vbase/fmsnag.f",
+  "regex": "CALL FMSSEE \\(1,JSP,D,HTD,SNUM,4,DEBUG,JOSTND\\)\\s*\\n\\s*CALL FMSADD \\(YEAR,-JDO\\)"
+ },
+ {
+  "id": "ffe-snag-dzero",
+  "type": "regex_in_file",
+  "doc": "FMSNAG density equal to zero",
+  "file": "fire/vbase/fmsnag.f",
+  "regex": "DZERO = NZERO / 50\\.0"
+ },
+ {
+  "id": "ffe-snag-pbfris",
+  "type": "regex_in_file",
+  "doc": "FMSNAG post-burn rates",
+  "file": "fire/vbase/fmsnag.f",
+  "regex": "IF \\(\\(IYR - BURNYR\\) \\.LE\\. 1\\) THEN\\s*\\n\\s*PBFRIS\\(I\\) = RSOFT\\s*\\n\\s*PBFRIH\\(I\\) = 0\\.0"
+ },
+ {
+  "id": "ffe-snag-dfis",
+  "type": "regex_in_file",
+  "doc": "FMSNAG normal fall of soft snags",
+  "file": "fire/vbase/fmsnag.f",
+  "regex": "DFIS = DENIS\\(I\\) \\* DFALLN / \\(DENIS\\(I\\)\\+DENIH\\(I\\)\\)"
+ },
+ {
+  "id": "ffe-snag-dfih",
+  "type": "regex_in_file",
+  "doc": "FMSNAG normal fall of hard snags",
+  "file": "fire/vbase/fmsnag.f",
+  "regex": "DFIH = DENIH\\(I\\) \\* DFALLN / \\(DENIS\\(I\\)\\+DENIH\\(I\\)\\)"
+ },
+ {
+  "id": "ffe-snag-lasco",
+  "type": "regex_in_file",
+  "doc": "FMSNAG halves the normal fall of LASCO species after a fire",
+  "file": "fire/vbase/fmsnag.f",
+  "regex": "DFIS = DFIS \\* 0\\.5"
+ },
+ {
+  "id": "ffe-snag-lasco-ut",
+  "type": "regex_in_file",
+  "doc": "FMSNAG LASCO species of UT",
+  "file": "fire/vbase/fmsnag.f",
+  "regex": "IF \\(JSP\\.EQ\\.6 \\.OR\\. JSP\\.EQ\\.18 \\.OR\\. JSP\\.EQ\\.19\\) LASCO = \\.TRUE\\."
+ },
+ {
+  "id": "ffe-snag-remove-all",
+  "type": "regex_in_file",
+  "doc": "FMSNAG removes all snags when less than DZERO would be left",
+  "file": "fire/vbase/fmsnag.f",
+  "regex": "IF \\(DFIS \\.GT\\. \\(DENIS\\(I\\)-DZERO\\)\\) DFIS = DENIS\\(I\\)"
+ },
+ {
+  "id": "ffe-snag-cwd1",
+  "type": "regex_in_file",
+  "doc": "FMSNAG calls CWD1",
+  "file": "fire/vbase/fmsnag.f",
+  "regex": "CALL CWD1\\(I, DFIH, DFIS\\)"
+ },
+ {
+  "id": "ffe-snag-cwd2",
+  "type": "regex_in_file",
+  "doc": "FMSNAG calls CWD2",
+  "file": "fire/vbase/fmsnag.f",
+  "regex": "CALL CWD2\\(I, DENIH\\(I\\), DENIS\\(I\\), OLDHTH, OLDHTS\\)"
+ },
+ {
+  "id": "ffe-snag-soft",
+  "type": "regex_in_file",
+  "doc": "FMSNAG changes the hard flag",
+  "file": "fire/vbase/fmsnag.f",
+  "regex": "IF \\(\\(IYR - YRDEAD\\(I\\)\\) \\.GE\\. DKTIME\\) HARD\\(I\\) = \\.FALSE\\."
+ },
+ {
+  "id": "ffe-snag-ranput",
+  "type": "regex_in_file",
+  "doc": "FMSNAG restores the random number state",
+  "file": "fire/vbase/fmsnag.f",
+  "regex": "CALL RANNPUT\\(SAVESO\\)"
+ },
+ {
+  "id": "ffe-snag-height-cr",
+  "type": "regex_in_file",
+  "doc": "FMSNAG minimum height in CR, TT and UT",
+  "file": "fire/vbase/fmsnag.f",
+  "regex": "CASE \\('CR','TT','UT'\\)\\s*\\n\\s*IF \\(\\(DENIH\\(I\\) \\.GT\\. 0\\.0\\) \\.AND\\. \\(HTIH\\(I\\) \\.LT\\. 1\\.5\\)\\)"
+ },
+ {
+  "id": "ffe-sfall-ie-base",
+  "type": "regex_in_file",
+  "doc": "FMSFALL of IE base rate",
+  "file": "fire/ie/fmsfall.f",
+  "regex": "BASE = -0\\.001679 \\* D \\+ 0\\.064311"
+ },
+ {
+  "id": "ffe-sfall-ie-min",
+  "type": "regex_in_file",
+  "doc": "FMSFALL of IE minimum base rate",
+  "file": "fire/ie/fmsfall.f",
+  "regex": "IF \\(BASE \\.LT\\. 0\\.01\\) BASE = 0\\.01"
+ },
+ {
+  "id": "ffe-sfall-ie-t5",
+  "type": "regex_in_file",
+  "doc": "FMSFALL of IE time of 5 percent",
+  "file": "fire/ie/fmsfall.f",
+  "regex": "X = \\(0\\.05 - 1\\) / \\(-BASE\\*FALLX\\(KSP\\)\\)"
+ },
+ {
+  "id": "ffe-sfall-ie-fallm2",
+  "type": "regex_in_file",
+  "doc": "FMSFALL of IE rate of the last 5 percent",
+  "file": "fire/ie/fmsfall.f",
+  "regex": "FALLM2 = 0\\.05 / \\(ALLDWN\\(KSP\\) - X\\)"
+ },
+ {
+  "id": "ffe-sfall-ie-last",
+  "type": "regex_in_file",
+  "doc": "FMSFALL of IE last 5 percent",
+  "file": "fire/ie/fmsfall.f",
+  "regex": "DFALLN = DENTTL  - \\(ORIGDEN \\* \\(0\\.05 - FALLM2\\)\\)"
+ },
+ {
+  "id": "ffe-sfall-ie-rsoft",
+  "type": "regex_in_file",
+  "doc": "FMSFALL of IE post-burn rate",
+  "file": "fire/ie/fmsfall.f",
+  "regex": "RSOFT = 1 - EXP\\( LOG\\(1-PBSOFT\\) / PBTIME \\)"
+ },
+ {
+  "id": "ffe-sfall-ie-rsoft1",
+  "type": "regex_in_file",
+  "doc": "FMSFALL of IE post-burn rate when all fall",
+  "file": "fire/ie/fmsfall.f",
+  "regex": "RSOFT = 1 - EXP\\( LOG\\(DZERO/DENTTL\\) / PBTIME \\)"
+ },
+ {
+  "id": "ffe-sfall-pn-r6",
+  "type": "regex_in_file",
+  "doc": "FMSFALL of PN uses the current density",
+  "file": "fire/pn/fmsfall.f",
+  "regex": "DFALLN = BASE \\* FALLX\\(KSP\\) \\* DENTTL"
+ },
+ {
+  "id": "ffe-sfall-so-oregon",
+  "type": "regex_in_file",
+  "doc": "FMSFALL of SO uses the current density in Oregon",
+  "file": "fire/so/fmsfall.f",
+  "regex": "DFALLN = BASE \\* FALLX\\(KSP\\) \\* DENTTL"
+ },
+ {
+  "id": "ffe-sfall-src-pn",
+  "type": "regex_in_file",
+  "doc": "AK uses the FMSFALL of PN",
+  "file": "bin/FVSak_sourceList.txt",
+  "regex": "\\.\\./fire/pn/fmsfall\\.f"
+ },
+ {
+  "id": "ffe-sfall-src-ie",
+  "type": "regex_in_file",
+  "doc": "CA uses the FMSFALL of IE",
+  "file": "bin/FVSca_sourceList.txt",
+  "regex": "\\.\\./fire/ie/fmsfall\\.f"
+ },
+ {
+  "id": "ffe-sfall-src-vut",
+  "type": "regex_in_file",
+  "doc": "CR uses the FMSFALL of vut",
+  "file": "bin/FVScr_sourceList.txt",
+  "regex": "\\.\\./fire/vut/fmsfall\\.f"
+ },
+ {
+  "id": "ffe-sngdk-default",
+  "type": "regex_in_file",
+  "doc": "FMSNGDK default time to soft",
+  "file": "fire/vbase/fmsngdk.f",
+  "regex": "DKTIME = \\(1\\.24 \\* DECAYX\\(KSP\\) \\* D\\) \\+ \\(13\\.82 \\* DECAYX\\(KSP\\)\\)"
+ },
+ {
+  "id": "ffe-sngdk-ls",
+  "type": "regex_in_file",
+  "doc": "FMSNGDK time to soft in LS and ON",
+  "file": "fire/vbase/fmsngdk.f",
+  "regex": "DKTIME = 0\\.65 \\* DECAYX\\(KSP\\) \\* D"
+ },
+ {
+  "id": "ffe-sngdk-r6",
+  "type": "regex_in_file",
+  "doc": "FMSNGDK uses FMR6SDCY in PN, WC, BM, EC, AK and OP",
+  "file": "fire/vbase/fmsngdk.f",
+  "regex": "CASE\\('PN', 'WC', 'BM', 'EC', 'AK', 'OP'\\)"
+ },
+ {
+  "id": "ffe-snght-hard",
+  "type": "regex_in_file",
+  "doc": "FMSNGHT hard snag coefficients",
+  "file": "fire/vbase/fmsnght.f",
+  "regex": "HTINDX1 = 1\\s*\\n\\s*HTINDX2 = 2\\s*\\n\\s*SFTMULT = 1\\.0"
+ },
+ {
+  "id": "ffe-snght-soft",
+  "type": "regex_in_file",
+  "doc": "FMSNGHT soft snag coefficients",
+  "file": "fire/vbase/fmsnght.f",
+  "regex": "HTINDX1 = 3\\s*\\n\\s*HTINDX2 = 4\\s*\\n\\s*SFTMULT = HTXSFT"
+ },
+ {
+  "id": "ffe-snght-default",
+  "type": "regex_in_file",
+  "doc": "FMSNGHT default height loss",
+  "file": "fire/vbase/fmsnght.f",
+  "regex": "HTSNEW = HTCURR \\*\\s*\\n\\s*&\\s*\\(1\\.0 - HTR1 \\* HTX\\(KSP,HTINDX1\\) \\* SFTMULT\\)\\*\\*NYRS"
+ },
+ {
+  "id": "ffe-snght-limit",
+  "type": "regex_in_file",
+  "doc": "FMSNGHT zero height below 1.5 feet",
+  "file": "fire/vbase/fmsnght.f",
+  "regex": "IF \\(HTSNEW \\.LT\\. 1\\.5\\) HTSNEW = 0\\.0"
+ },
+ {
+  "id": "ffe-snght-r6",
+  "type": "regex_in_file",
+  "doc": "FMSNGHT uses FMR6HTLS in PN, WC, BM, EC and OP",
+  "file": "fire/vbase/fmsnght.f",
+  "regex": "CASE\\('PN', 'WC', 'BM', 'EC', 'OP'\\)"
+ },
+ {
+  "id": "ffe-snght-ci",
+  "type": "regex_in_file",
+  "doc": "FMSNGHT special rule of CI",
+  "file": "fire/vbase/fmsnght.f",
+  "regex": "WP, RC STOP LOSING HEIGHT AT 75%"
+ },
+ {
+  "id": "ffe-cwd1-hard",
+  "type": "regex_in_file",
+  "doc": "CWD1 lower limit of the hard snags",
+  "file": "fire/base/fmcwd.f",
+  "regex": "LOHT\\(2\\) = 0\\.10"
+ },
+ {
+  "id": "ffe-cwd1-soft",
+  "type": "regex_in_file",
+  "doc": "CWD1 lower limit of the soft snags",
+  "file": "fire/base/fmcwd.f",
+  "regex": "LOHT\\(1\\) = 1\\.0"
+ },
+ {
+  "id": "ffe-cwd-rhrat",
+  "type": "regex_in_file",
+  "doc": "CWD cone ratio",
+  "file": "fire/base/fmcwd.f",
+  "regex": "RHRAT =   \\(\\(HTD \\* 12\\.\\) - 54\\.\\) / \\(0\\.5 \\* DIAM\\)"
+ },
+ {
+  "id": "ffe-cwd-bph",
+  "type": "regex_in_file",
+  "doc": "CWD heights of the breakpoints",
+  "file": "fire/base/fmcwd.f",
+  "regex": "X = \\(0\\.5 \\* BP\\(J\\) \\* RHRAT\\) / 12\\.0"
+ },
+ {
+  "id": "ffe-cwd-bp",
+  "type": "regex_in_file",
+  "doc": "CWD breakpoints",
+  "file": "fire/base/fmcwd.f",
+  "regex": "DATA BP   /0\\.0, 0\\.25, 1\\., 3\\., 6\\., 12\\., 20, 35, 50, 9999\\. /"
+ },
+ {
+  "id": "ffe-cwd-p1",
+  "type": "regex_in_file",
+  "doc": "CWD cone volume above a height",
+  "file": "fire/base/fmcwd.f",
+  "regex": "P1 = \\(R2SQ\\*\\(HTD-HICUT\\)\\)/\\(R1SQ\\*HTD\\)"
+ },
+ {
+  "id": "ffe-cwd-dif",
+  "type": "regex_in_file",
+  "doc": "CWD volume of the size class",
+  "file": "fire/base/fmcwd.f",
+  "regex": "DIF = MAX\\(0\\.,\\(P2-P1\\)\\) \\* TVOLI"
+ },
+ {
+  "id": "ffe-cwd-add",
+  "type": "regex_in_file",
+  "doc": "CWD weight added to the pool",
+  "file": "fire/base/fmcwd.f",
+  "regex": "ADD = DIF \\* V2T\\(SP\\) \\* SCNV\\(K\\)"
+ },
+ {
+  "id": "ffe-cwd-scnv",
+  "type": "regex_in_file",
+  "doc": "CWD soft density factor",
+  "file": "fire/base/fmcwd.f",
+  "regex": "DATA SCNV / 0\\.80, 1\\.00 /"
+ },
+ {
+  "id": "ffe-cwd-cwdnew",
+  "type": "regex_in_file",
+  "doc": "CWD adds the input from boles",
+  "file": "fire/base/fmcwd.f",
+  "regex": "CWDNEW\\(2,J\\) = CWDNEW\\(2,J\\) \\+ ADD"
+ },
+ {
+  "id": "ffe-svol-tcf",
+  "type": "regex_in_file",
+  "doc": "FMSVOL returns the larger of a small cone and the total volume",
+  "file": "fire/base/fmsvol.f",
+  "regex": "VOL2HT = MAX\\(X,TCF\\)"
+ },
+ {
+  "id": "ffe-svol-cone",
+  "type": "regex_in_file",
+  "doc": "FMSVOL volume for very small trees",
+  "file": "fire/base/fmsvol.f",
+  "regex": "X = 0\\.005454154 \\* H"
+ },
+ {
+  "id": "ffe-scro-ilife",
+  "type": "regex_in_file",
+  "doc": "FMSCRO years of fall",
+  "file": "fire/base/fmscro.f",
+  "regex": "IF \\(REAL\\(ILIFE\\) \\.LT\\. RLIFE \\.OR\\. ILIFE \\.LE\\.0\\) ILIFE =ILIFE\\+1"
+ },
+ {
+  "id": "ffe-scro-rlife",
+  "type": "regex_in_file",
+  "doc": "FMSCRO limits the years of fall by TSOFT",
+  "file": "fire/base/fmscro.f",
+  "regex": "IF \\(RLIFE \\.GT\\. TSOFT\\) RLIFE = TSOFT"
+ },
+ {
+  "id": "ffe-scro-annual",
+  "type": "regex_in_file",
+  "doc": "FMSCRO annual amount",
+  "file": "fire/base/fmscro.f",
+  "regex": "ANNUAL = ANNUAL \\* DSNAGS / RLIFE"
+ },
+ {
+  "id": "ffe-scro-oldcrw",
+  "type": "regex_in_file",
+  "doc": "FMSCRO adds the crown lifting",
+  "file": "fire/base/fmscro.f",
+  "regex": "IF \\(SIZE \\.GT\\. 0\\) ANNUAL = ANNUAL \\+ YRSCYC\\*OLDCRW\\(I,SIZE\\)\\*X"
+ },
+ {
+  "id": "ffe-scro-ynexty",
+  "type": "regex_in_file",
+  "doc": "FMSCRO years before the first year simulated",
+  "file": "fire/base/fmscro.f",
+  "regex": "YNEXTY = IY\\(1\\) - DEADYR"
+ },
+ {
+  "id": "ffe-scro-pool",
+  "type": "regex_in_file",
+  "doc": "FMSCRO adds to CWD2B2 except at the reconciliation",
+  "file": "fire/base/fmscro.f",
+  "regex": "IF \\(ICALL \\.NE\\. 4\\) THEN\\s*\\n\\s*CWD2B2\\(DKCL,SIZE,FALLYR\\)"
+ },
+ {
+  "id": "ffe-cuts-ctcrwn-prune",
+  "type": "regex_in_file",
+  "doc": "CUTS stores the pruned proportion in CTCRWN",
+  "file": "vbase/cuts.f",
+  "regex": "CTCRWN\\(I\\)=AMAX1\\(0\\.,1\\.-\\(\\(HTI-BASNEW\\)/\\(HTI-CRBASE\\)\\)\\)"
+ },
+ {
+  "id": "ffe-cuts-def-ssng",
+  "type": "regex_in_file",
+  "doc": "CUTS defines SSNG",
+  "file": "vbase/cuts.f",
+  "regex": "SSNG  = SNAGS/ACRE CREATED BY CUTTING, BUT LEFT STANDING"
+ },
+ {
+  "id": "ffe-cuts-def-ctcrwn",
+  "type": "regex_in_file",
+  "doc": "CUTS defines CTCRWN",
+  "file": "vbase/cuts.f",
+  "regex": "CTCRWN= TREES/ACRE REMOVED BUT WHOSE CROWNS ARE STILL IN THE"
+ },
+ {
+  "id": "ffe-salv-act",
+  "type": "regex_in_file",
+  "doc": "FMSALV activities",
+  "file": "fire/base/fmsalv.f",
+  "regex": "DATA    MYACT/2501,2520/"
+ },
+ {
+  "id": "ffe-salv-reset",
+  "type": "regex_in_file",
+  "doc": "FMSALV resets the proportion cut",
+  "file": "fire/base/fmsalv.f",
+  "regex": "CWDCUT = 0\\.0\\s*\\n\\s*CUTVOL = 0\\.0\\s*\\n\\s*SALVTPA = 0\\.0\\s*\\n\\s*TONRMS = 0\\.0"
+ },
+ {
+  "id": "ffe-salv-params",
+  "type": "regex_in_file",
+  "doc": "FMSALV parameters of SALVAGE",
+  "file": "fire/base/fmsalv.f",
+  "regex": "PROP   = MIN\\(1\\.0,MAX\\(0\\.0,PRMS\\(5\\)\\)\\)\\s*\\n\\s*PROPLV = MIN\\(1\\.0,MAX\\(0\\.0,PRMS\\(6\\)\\)\\)"
+ },
+ {
+  "id": "ffe-salv-cutdih",
+  "type": "regex_in_file",
+  "doc": "FMSALV hard snags cut",
+  "file": "fire/base/fmsalv.f",
+  "regex": "CUTDIH = PROP \\* DENIH\\(I\\)"
+ },
+ {
+  "id": "ffe-salv-cutdis",
+  "type": "regex_in_file",
+  "doc": "FMSALV soft snags cut",
+  "file": "fire/base/fmsalv.f",
+  "regex": "CUTDIS = PROP \\* DENIS\\(I\\)"
+ },
+ {
+  "id": "ffe-salv-cwd1",
+  "type": "regex_in_file",
+  "doc": "FMSALV leaves the proportion PROPLV on the ground",
+  "file": "fire/base/fmsalv.f",
+  "regex": "CALL CWD1\\(I, CUTDIH\\*PROPLV, CUTDIS\\*PROPLV\\)"
+ },
+ {
+  "id": "ffe-salv-cwdcut",
+  "type": "regex_in_file",
+  "doc": "FMSALV proportion of the volume cut",
+  "file": "fire/base/fmsalv.f",
+  "regex": "IF \\(TOTVOL \\.GT\\. 0\\.0\\) CWDCUT = CWDCUT \\+ CUTVOL / TOTVOL"
+ },
+ {
+  "id": "ffe-salv-down",
+  "type": "regex_in_file",
+  "doc": "FMSALV moves the proportion of CWD2B to the pools",
+  "file": "fire/base/fmsalv.f",
+  "regex": "DOWN = PDOWN \\* CWD2B\\(DKCL,SIZE,KYR\\)"
+ },
+ {
+  "id": "ffe-salv-litter",
+  "type": "regex_in_file",
+  "doc": "FMSALV foliage of the debris in waiting goes to the litter",
+  "file": "fire/base/fmsalv.f",
+  "regex": "CWD\\(1,10,2,DKCL\\) = CWD\\(1,10,2,DKCL\\) \\+ DOWN / 2000\\.0"
+ },
+ {
+  "id": "ffe-salv-speciesc",
+  "type": "regex_in_file",
+  "doc": "FMSALV species flags of SALVSP",
+  "file": "fire/base/fmsalv.f",
+  "regex": "ISALVS = INT\\(PRMS\\(1\\)\\)\\s*\\n\\s*ISALVC = INT\\(PRMS\\(2\\)\\)"
+ },
+ {
+  "id": "ffe-salv-hard",
+  "type": "regex_in_file",
+  "doc": "FMSALV hard snags and the flag HARD",
+  "file": "fire/base/fmsalv.f",
+  "regex": "\\(HARD\\(I\\) \\.AND\\. \\(OKSOFT \\.NE\\. 2\\)\\) \\.OR\\."
+ },
+ {
+  "id": "ffe-scut-harvyr",
+  "type": "regex_in_file",
+  "doc": "FMSCUT sets the harvest year",
+  "file": "fire/base/fmscut.f",
+  "regex": "HARVYR = IY\\(ICYC\\)"
+ },
+ {
+  "id": "ffe-scut-ssee",
+  "type": "regex_in_file",
+  "doc": "FMSCUT calls FMSSEE with the source 0",
+  "file": "fire/base/fmscut.f",
+  "regex": "CALL FMSSEE \\(I,ISP\\(I\\),DBH\\(I\\),HT\\(I\\),SSNG\\(I\\),0,DEBUG,JOSTND\\)"
+ },
+ {
+  "id": "ffe-scut-x",
+  "type": "regex_in_file",
+  "doc": "FMSCUT crowns left in the stand",
+  "file": "fire/base/fmscut.f",
+  "regex": "X = CTCRWN\\(I\\) \\* P2T"
+ },
+ {
+  "id": "ffe-scut-litter",
+  "type": "regex_in_file",
+  "doc": "FMSCUT foliage to the litter",
+  "file": "fire/base/fmscut.f",
+  "regex": "CWD\\(1,10,2,IDC\\) = CWD\\(1,10,2,IDC\\) \\+ \\(CROWNW\\(I,0\\) \\* X\\)"
+ },
+ {
+  "id": "ffe-scut-wood",
+  "type": "regex_in_file",
+  "doc": "FMSCUT woody crown material to the pools",
+  "file": "fire/base/fmscut.f",
+  "regex": "CWD\\(1,ISZ,2,IDC\\) = CWD\\(1,ISZ,2,IDC\\) \\+ \\(CROWNW\\(I,ISZ\\) \\* X\\)"
+ },
+ {
+  "id": "ffe-scut-cwd3",
+  "type": "regex_in_file",
+  "doc": "FMSCUT calls CWD3",
+  "file": "fire/base/fmscut.f",
+  "regex": "CALL CWD3\\(ISP\\(I\\),DBH\\(I\\),DSNG\\(I\\),HT\\(I\\),ICR\\(I\\)\\)"
+ },
+ {
+  "id": "ffe-scut-hrvtre",
+  "type": "regex_in_file",
+  "doc": "FMSCUT harvested trees",
+  "file": "fire/base/fmscut.f",
+  "regex": "HRVTRE = \\(WK3\\(I\\) - SSNG\\(I\\) - DSNG\\(I\\)\\)"
+ },
+ {
+  "id": "ffe-scut-fmsadd",
+  "type": "regex_in_file",
+  "doc": "FMSCUT calls FMSADD with the source 2",
+  "file": "fire/base/fmscut.f",
+  "regex": "CALL FMSADD \\(IY\\(ICYC\\),2\\)"
+ },
+ {
+  "id": "ffe-scut-tonrmh",
+  "type": "regex_in_file",
+  "doc": "FMSCUT removed weight",
+  "file": "fire/base/fmscut.f",
+  "regex": "TONRMH = TONRMH - LVSNBM \\+ TKCRBM"
+ },
+ {
+  "id": "ffe-scut-lvsnbm",
+  "type": "regex_in_file",
+  "doc": "FMSCUT weight of the stems left as snags",
+  "file": "fire/base/fmscut.f",
+  "regex": "\\(X \\* V2T\\(ISP\\(I\\)\\) \\* \\(SSNG\\(I\\) \\+ DSNG\\(I\\)\\)\\)"
+ },
+ {
+  "id": "ffe-scut-vol",
+  "type": "regex_in_file",
+  "doc": "FMSCUT removed volume times weight and trees removed",
+  "file": "fire/base/fmscut.f",
+  "regex": "X = X \\* V2T\\(ISP\\(I\\)\\) \\* WK3\\(I\\)"
+ },
+ {
+  "id": "ffe-scut-fate",
+  "type": "regex_in_file",
+  "doc": "FMSCUT carbon fate of the harvest",
+  "file": "fire/base/fmscut.f",
+  "regex": "FATE\\(J, K, ICYC\\) = FATE\\(J, K, ICYC\\) \\+ X"
+ },
+ {
+  "id": "ffe-scut-biorem",
+  "type": "regex_in_file",
+  "doc": "FMSCUT biomass removed",
+  "file": "fire/base/fmscut.f",
+  "regex": "BIOREM\\(1\\) = BIOREM\\(1\\) \\+ ABIO \\* HRVTRE"
+ },
+ {
+  "id": "ffe-scut-lmerch",
+  "type": "regex_in_file",
+  "doc": "FMSCUT merchantable volume in the western variants",
+  "file": "fire/base/fmscut.f",
+  "regex": "IF \\(LVWEST\\) LMERCH = \\.TRUE\\."
+ },
+ {
+  "id": "ffe-cwd3-limits",
+  "type": "regex_in_file",
+  "doc": "CWD3 limits of the down snag",
+  "file": "fire/base/fmcwd.f",
+  "regex": "HIHT\\(2\\) = HTH\\s*\\n\\s*\\n\\s*LOHT\\(1\\) = 0\\."
+ },
+ {
+  "id": "ffe-trem-premst",
+  "type": "regex_in_file",
+  "doc": "FMTREM removed trees",
+  "file": "fire/base/fmevmon.f",
+  "regex": "PREMST\\(I\\)=AMAX1\\(0\\.,WK3\\(I\\)-SSNG1\\(I\\)-DSNG1\\(I\\)\\)"
+ },
+ {
+  "id": "ffe-trem-premcr",
+  "type": "regex_in_file",
+  "doc": "FMTREM removed crown",
+  "file": "fire/base/fmevmon.f",
+  "regex": "PREMCR\\(I\\)=CRREM\\(I\\)"
+ },
+ {
+  "id": "ffe-prun-x",
+  "type": "regex_in_file",
+  "doc": "FMPRUN uses CTCRWN without the trees per acre",
+  "file": "fire/base/fmprun.f",
+  "regex": "X = CTCRWN\\(I\\)\\*P2T"
+ },
+ {
+  "id": "ffe-prun-litter",
+  "type": "regex_in_file",
+  "doc": "FMPRUN foliage to the litter",
+  "file": "fire/base/fmprun.f",
+  "regex": "CWD\\(1,10,2,IDC\\) = CWD\\(1,10,2,IDC\\) \\+ \\(CROWNW\\(I,0\\) \\* X\\)"
+ },
+ {
+  "id": "ffe-tret-act",
+  "type": "regex_in_file",
+  "doc": "FMTRET activity of PILEBURN",
+  "file": "fire/base/fmtret.f",
+  "regex": "DATA      MYACTS /2523/"
+ },
+ {
+  "id": "ffe-tret-affect",
+  "type": "regex_in_file",
+  "doc": "FMTRET fields of the activity",
+  "file": "fire/base/fmtret.f",
+  "regex": "AFFECT = PRMS\\(2\\) / 100\\.0\\s*\\n\\s*ATREAT = PRMS\\(3\\) / 100\\.0\\s*\\n\\s*FULCON = PRMS\\(4\\) / 100\\.0\\s*\\n\\s*TRMORT = MIN\\(MAX\\(0\\.,PRMS\\(5\\) / 100\\.0\\),1\\.\\)"
+ },
+ {
+  "id": "ffe-tret-pile",
+  "type": "regex_in_file",
+  "doc": "FMTRET piles the fuel of the classes 1 to 9",
+  "file": "fire/base/fmtret.f",
+  "regex": "PILE = CWD\\(1,ISZ,K,ISPD\\) \\* AFFECT \\* FULCON"
+ },
+ {
+  "id": "ffe-tret-pile-lit",
+  "type": "regex_in_file",
+  "doc": "FMTRET piles the litter and the duff",
+  "file": "fire/base/fmtret.f",
+  "regex": "PILE = CWD\\(1,ISZ,K,ISPD\\) \\* AFFECT \\* ATREAT"
+ },
+ {
+  "id": "ffe-tret-fmois",
+  "type": "regex_in_file",
+  "doc": "FMTRET moisture level 3",
+  "file": "fire/base/fmtret.f",
+  "regex": "FMOIS = 3\\s*\\n\\s*CALL FMMOIS\\(FMOIS, MOIS\\)"
+ },
+ {
+  "id": "ffe-tret-cons",
+  "type": "regex_in_file",
+  "doc": "FMTRET calls FMCONS for piles",
+  "file": "fire/base/fmtret.f",
+  "regex": "CALL FMCONS\\(FMOIS, 1, AFFECT\\*ATREAT, IYR, 0, PSMOKE,100\\.\\)"
+ },
+ {
+  "id": "ffe-tret-pburnyr",
+  "type": "regex_in_file",
+  "doc": "FMTRET sets the year of the pile burn",
+  "file": "fire/base/fmtret.f",
+  "regex": "PBURNYR = IYR"
+ },
+ {
+  "id": "ffe-tret-kill",
+  "type": "regex_in_file",
+  "doc": "FMTRET kills a proportion of the trees",
+  "file": "fire/base/fmtret.f",
+  "regex": "TRKIL = FMPROB\\(I\\) \\* TRMORT"
+ },
+ {
+  "id": "ffe-tret-fmsadd",
+  "type": "regex_in_file",
+  "doc": "FMTRET adds the dead trees with the source 1",
+  "file": "fire/base/fmtret.f",
+  "regex": "CALL FMSADD \\(IYR,1\\)"
+ },
+ {
+  "id": "ffe-fmin-pile-def",
+  "type": "regex_in_file",
+  "doc": "FMIN defaults of a pile burn",
+  "file": "fire/base/fmin.f",
+  "regex": "PRMS\\(2\\) = 70\\.0\\s*\\n\\s*PRMS\\(3\\) = 10\\.0\\s*\\n\\s*PRMS\\(4\\) = 80\\.0\\s*\\n\\s*PRMS\\(5\\) = 0\\.0"
+ },
+ {
+  "id": "ffe-fmin-jack-def",
+  "type": "regex_in_file",
+  "doc": "FMIN defaults of a jackpot burn",
+  "file": "fire/base/fmin.f",
+  "regex": "PRMS\\(2\\) = 100\\.0\\s*\\n\\s*PRMS\\(3\\) = 30\\.0\\s*\\n\\s*PRMS\\(4\\) = 60\\.0"
+ },
+ {
+  "id": "ffe-fmin-fueltret",
+  "type": "regex_in_file",
+  "doc": "FMIN fields of FUELTRET",
+  "file": "fire/base/fmin.f",
+  "regex": "PRMS\\(1\\) = 0\\.0\\s*\\n\\s*PRMS\\(2\\) = 1\\.0\\s*\\n\\s*PRMS\\(3\\) = -1\\.0"
+ },
+ {
+  "id": "ffe-usrfm-dpmult",
+  "type": "regex_in_file",
+  "doc": "FMUSRFM table of the depth multipliers",
+  "file": "fire/base/fmusrfm.f",
+  "regex": "1\\.0,  1\\.3,  1\\.6,\\s*\\n\\s*>\\s*0\\.83, 0\\.83, 0\\.83,\\s*\\n\\s*>\\s*0\\.75, 0\\.75, 0\\.75"
+ },
+ {
+  "id": "ffe-usrfm-dpmod",
+  "type": "regex_in_file",
+  "doc": "FMUSRFM default multiplier",
+  "file": "fire/base/fmusrfm.f",
+  "regex": "IF \\(DPMOD \\.LT\\. 0\\.0\\) DPMOD = DPMULT\\(HARTYP,FTREAT\\+1\\)"
+ },
+ {
+  "id": "ffe-usrfm-5yr",
+  "type": "regex_in_file",
+  "doc": "FMUSRFM resets the treatment after 5 years",
+  "file": "fire/base/fmusrfm.f",
+  "regex": "IF \\(\\(IYR-IFTYR\\) \\.GT\\. 5\\) THEN"
+ },
+ {
+  "id": "ffe-trip-copy",
+  "type": "regex_in_file",
+  "doc": "FMTRIP copies the values",
+  "file": "fire/base/fmtrip.f",
+  "regex": "FMPROB\\(ITFN\\) = FMPROB\\(I\\) \\* WEIGHT"
+ },
+ {
+  "id": "ffe-tdel-copy",
+  "type": "regex_in_file",
+  "doc": "FMTDEL moves the record",
+  "file": "fire/base/fmtdel.f",
+  "regex": "FMPROB\\(IVAC\\) = FMPROB\\(IREC\\)"
+ },
+ {
+  "id": "ffe-cmpr-txp9",
+  "type": "regex_in_file",
+  "doc": "FMCMPR uses the crown ratio of the first record for the whole class",
+  "file": "fire/base/fmcmpr.f",
+  "regex": "TXP9  = TXP9  \\+ FMICR\\(IREC1\\) \\* XP"
+ },
+ {
+  "id": "ffe-cmpr-icr",
+  "type": "regex_in_file",
+  "doc": "FMCMPR rounds the crown ratio",
+  "file": "fire/base/fmcmpr.f",
+  "regex": "FMICR\\(IREC1\\)  = INT\\(TXP9  / TXP \\+ 0\\.5\\)"
+ },
+ {
+  "id": "ffe-cmpr-grow",
+  "type": "regex_in_file",
+  "doc": "FMCMPR truncates GROW",
+  "file": "fire/base/fmcmpr.f",
+  "regex": "GROW\\(IREC1\\)  = INT\\(TXP8  / TXP\\)"
+ },
+ {
+  "id": "ffe-f7-burn-myacts",
+  "type": "regex_in_file",
+  "doc": "FMBURN activities MOISTURE, SIMFIRE, FLAMEADJ, DROUGHT, DEFULMOD",
+  "file": "fire/vbase/fmburn.f",
+  "regex": "DATA\\s+MYACTS/2505,2506,2507,2529,2539/"
+ },
+ {
+  "id": "ffe-f7-burn-drought",
+  "type": "regex_in_file",
+  "doc": "FMBURN stores the years of the drought",
+  "file": "fire/vbase/fmburn.f",
+  "regex": "IDRYE = INT\\(REAL\\(JYR\\) \\+ DPRMS\\(1\\) - 1\\.\\)"
+ },
+ {
+  "id": "ffe-f7-burn-defulmod-range",
+  "type": "regex_in_file",
+  "doc": "FMBURN tests the fuel model number of DEFULMOD",
+  "file": "fire/vbase/fmburn.f",
+  "regex": "IF \\(IFMD \\.LT\\. 1 \\.OR\\. IFMD \\.GT\\. MXDFMD\\) LOK = \\.FALSE\\."
+ },
+ {
+  "id": "ffe-f7-burn-defulmod-sav",
+  "type": "regex_in_file",
+  "doc": "FMBURN tests the sum of the surface area to volume ratios",
+  "file": "fire/vbase/fmburn.f",
+  "regex": "IF \\(SUMPS \\.LE\\. 0\\.0001\\) LOK = \\.FALSE\\."
+ },
+ {
+  "id": "ffe-f7-burn-defulmod-ext",
+  "type": "regex_in_file",
+  "doc": "FMBURN tests the moisture of extinction",
+  "file": "fire/vbase/fmburn.f",
+  "regex": "IF \\(XEXT \\.LT\\. 0\\.0 \\.OR\\. XEXT \\.GT\\. 1\\.0\\) LOK = \\.FALSE\\."
+ },
+ {
+  "id": "ffe-f7-burn-defulmod-int",
+  "type": "regex_in_file",
+  "doc": "FMBURN stores the surface area to volume ratios as integers",
+  "file": "fire/vbase/fmburn.f",
+  "regex": "SURFVL\\(IFMD,I,J\\) = INT\\(XSUR\\(I,J\\)\\)"
+ },
+ {
+  "id": "ffe-f7-burn-fmcfmd3",
+  "type": "regex_in_file",
+  "doc": "FMBURN calls FMCFMD3",
+  "file": "fire/vbase/fmburn.f",
+  "regex": "CALL FMCFMD3\\(IYR, FMD\\)"
+ },
+ {
+  "id": "ffe-f7-burn-simfire-default",
+  "type": "regex_in_file",
+  "doc": "SIMFIRE defaults in FMBURN",
+  "file": "fire/vbase/fmburn.f",
+  "regex": "SWIND = 20\\s*\\n\\s*ATEMP = 70\\s*\\n\\s*FMOIS = 1\\s*\\n\\s*MKODE = 1\\s*\\n\\s*PSBURN = 100\\.\\s*\\n\\s*BURNSEAS = 1"
+ },
+ {
+  "id": "ffe-f7-burn-simfire-params",
+  "type": "regex_in_file",
+  "doc": "SIMFIRE parameters in FMBURN",
+  "file": "fire/vbase/fmburn.f",
+  "regex": "SWIND = CPRMS\\(1\\)\\s*\\n\\s*FMOIS = INT\\(CPRMS\\(2\\)\\)\\s*\\n\\s*ATEMP = INT\\(CPRMS\\(3\\)\\)\\s*\\n\\s*MKODE = NINT\\(CPRMS\\(4\\)\\)\\s*\\n\\s*PSBURN = CPRMS\\(5\\)\\s*\\n\\s*BURNSEAS = NINT\\(CPRMS\\(6\\)\\)"
+ },
+ {
+  "id": "ffe-f7-burn-nofire",
+  "type": "regex_in_file",
+  "doc": "FMBURN returns without SIMFIRE or without cover type",
+  "file": "fire/vbase/fmburn.f",
+  "regex": "IF \\(ICOND \\.EQ\\. 0 \\.OR\\. COVTYP \\.LE\\. 0\\) THEN"
+ },
+ {
+  "id": "ffe-f7-burn-flameadj",
+  "type": "regex_in_file",
+  "doc": "FLAMEADJ parameters in FMBURN",
+  "file": "fire/vbase/fmburn.f",
+  "regex": "FLAME  = FPRMS\\(2\\)\\s*\\n\\s*FLMULT = FPRMS\\(1\\)\\s*\\n\\s*CRBURN = FPRMS\\(3\\)"
+ },
+ {
+  "id": "ffe-f7-burn-crburn-pct",
+  "type": "regex_in_file",
+  "doc": "CRBURN of FLAMEADJ in percent",
+  "file": "fire/vbase/fmburn.f",
+  "regex": "CRBURN=CRBURN\\*\\.01"
+ },
+ {
+  "id": "ffe-f7-burn-moist-user",
+  "type": "regex_in_file",
+  "doc": "MOISTURE sets FMOIS to 0 and divides by 100",
+  "file": "fire/vbase/fmburn.f",
+  "regex": "FMOIS = 0\\s*\\n\\s*MOIS\\(1,1\\) = MPRMS\\(1\\)\\*\\.01"
+ },
+ {
+  "id": "ffe-f7-burn-wmult",
+  "type": "regex_in_file",
+  "doc": "FMBURN wind in the stand",
+  "file": "fire/vbase/fmburn.f",
+  "regex": "WMULT=ALGSLP\\(PERCOV,CANCLS,CORFAC,4\\)\\s*\\n\\s*FWIND = SWIND \\* WMULT"
+ },
+ {
+  "id": "ffe-f7-burn-fmcfmd-select",
+  "type": "regex_in_file",
+  "doc": "FMBURN calls FMCFMD again for six variants",
+  "file": "fire/vbase/fmburn.f",
+  "regex": "CASE \\('CR','CS','LS','SN','TT','UT'\\)\\s*\\n\\s*CALL FMCFMD \\(IYR, FMD\\)"
+ },
+ {
+  "id": "ffe-f7-burn-user3",
+  "type": "regex_in_file",
+  "doc": "FMBURN user values of SCH, FLAME and CRBURN",
+  "file": "fire/vbase/fmburn.f",
+  "regex": "IF \\(SCH\\.GT\\.-1\\. \\.AND\\. FLAME\\.GT\\.-1\\. \\.AND\\. CRBURN\\.GT\\.-1\\.\\) THEN"
+ },
+ {
+  "id": "ffe-f7-burn-flmult",
+  "type": "regex_in_file",
+  "doc": "FMBURN multiplies the flame length",
+  "file": "fire/vbase/fmburn.f",
+  "regex": "IF \\(FLMULT \\.NE\\. 1\\.0\\) FLAME = OLDFL \\* FLMULT"
+ },
+ {
+  "id": "ffe-f7-burn-byram-inv",
+  "type": "regex_in_file",
+  "doc": "FMBURN inverts the flame length relation",
+  "file": "fire/vbase/fmburn.f",
+  "regex": "BYRAM = 60\\.0 \\* \\(\\(FLAME / 0\\.45\\) \\*\\* \\(1\\.0 / 0\\.46\\)\\)"
+ },
+ {
+  "id": "ffe-f7-burn-sch",
+  "type": "regex_in_file",
+  "doc": "FMBURN scorch height",
+  "file": "fire/vbase/fmburn.f",
+  "regex": "SCH = \\(63\\.0 / \\(140\\.0 - ATEMP\\)\\) \\* \\(BYRAM \\*\\* \\(7\\.0 / 6\\.0\\)"
+ },
+ {
+  "id": "ffe-f7-burn-flag1",
+  "type": "regex_in_file",
+  "doc": "FMBURN skips the effects when the fire does not spread",
+  "file": "fire/vbase/fmburn.f",
+  "regex": "IF \\(FLAG\\(1\\) \\.EQ\\. 1\\) GOTO 500"
+ },
+ {
+  "id": "ffe-f7-burn-burnyr",
+  "type": "regex_in_file",
+  "doc": "FMBURN sets BURNYR",
+  "file": "fire/vbase/fmburn.f",
+  "regex": "IF \\(SCH \\.GT\\. PBSCOR\\) BURNYR = IYR"
+ },
+ {
+  "id": "ffe-f7-burn-sncs",
+  "type": "regex_in_file",
+  "doc": "FMBURN surface fire in SN and CS",
+  "file": "fire/vbase/fmburn.f",
+  "regex": "IF \\(\\(VARACD \\.EQ\\. 'SN'\\) \\.OR\\. \\(VARACD \\.EQ\\. 'CS'\\)\\) THEN\\s*\\n\\s*FIRTYPE = 3"
+ },
+ {
+  "id": "ffe-f7-burn-fmcfir",
+  "type": "regex_in_file",
+  "doc": "FMBURN calls FMCFIR",
+  "file": "fire/vbase/fmburn.f",
+  "regex": "CALL FMCFIR\\(IYR,1,WMULT,INT\\(SWIND\\),CFTMP,TMP2,TMP3,HPA\\)"
+ },
+ {
+  "id": "ffe-f7-burn-finten",
+  "type": "regex_in_file",
+  "doc": "FMBURN intensity with the crown",
+  "file": "fire/vbase/fmburn.f",
+  "regex": "FINTEN = \\(HPA\\+TCLOAD\\*7744\\.8\\*CRBURN\\)\\*RFINAL/60\\."
+ },
+ {
+  "id": "ffe-f7-burn-flb",
+  "type": "regex_in_file",
+  "doc": "FMBURN flame length of the surface relation",
+  "file": "fire/vbase/fmburn.f",
+  "regex": "FLB=0\\.45\\*FINTEN\\*\\*\\.46"
+ },
+ {
+  "id": "ffe-f7-burn-flt",
+  "type": "regex_in_file",
+  "doc": "FMBURN flame length of the crown relation",
+  "file": "fire/vbase/fmburn.f",
+  "regex": "FLT=0\\.2\\*FINTEN\\*\\*\\.667"
+ },
+ {
+  "id": "ffe-f7-burn-flame-mix",
+  "type": "regex_in_file",
+  "doc": "FMBURN flame length with the crown",
+  "file": "fire/vbase/fmburn.f",
+  "regex": "FLAME=FLB\\+CRBURN\\*\\(FLT-FLB\\)"
+ },
+ {
+  "id": "ffe-f7-burn-bisect",
+  "type": "regex_in_file",
+  "doc": "FMBURN search of the intensity",
+  "file": "fire/vbase/fmburn.f",
+  "regex": "DO 200 I=1,200"
+ },
+ {
+  "id": "ffe-f7-burn-tol",
+  "type": "regex_in_file",
+  "doc": "FMBURN tolerance of the flame length",
+  "file": "fire/vbase/fmburn.f",
+  "regex": "IF \\(TMPFLAME \\.GE\\. FLAME\\*0\\.99 \\.AND\\."
+ },
+ {
+  "id": "ffe-f7-burn-sn-fmcba",
+  "type": "regex_in_file",
+  "doc": "FMBURN calls FMCBA after a fire in SN",
+  "file": "fire/vbase/fmburn.f",
+  "regex": "IF \\(BURNYR \\.EQ\\. IYR \\.AND\\. VARACD \\.EQ\\. 'SN'\\) THEN"
+ },
+ {
+  "id": "ffe-f7-burn-fmeff",
+  "type": "regex_in_file",
+  "doc": "FMBURN calls FMEFF",
+  "file": "fire/vbase/fmburn.f",
+  "regex": "CALL FMEFF\\(IYR, FMD, FLAME, 0, PMRT, PVOLKL, MKODE,PSBURN\\)"
+ },
+ {
+  "id": "ffe-f7-burn-fmcons",
+  "type": "regex_in_file",
+  "doc": "FMBURN calls FMCONS",
+  "file": "fire/vbase/fmburn.f",
+  "regex": "CALL FMCONS\\(FMOIS, 0, 0\\.0, IYR, 0, PSMOKE,PSBURN\\)"
+ },
+ {
+  "id": "ffe-f7-burn-soil",
+  "type": "regex_in_file",
+  "doc": "FMBURN calls FMSOILHEAT",
+  "file": "fire/vbase/fmburn.f",
+  "regex": "CALL FMSOILHEAT\\(IYR, LNMOUT\\)"
+ },
+ {
+  "id": "ffe-f7-main-fmburn",
+  "type": "regex_in_file",
+  "doc": "FMMAIN calls FMBURN",
+  "file": "fire/base/fmmain.f",
+  "regex": "CALL FMBURN \\(IYR, FMD, \\.TRUE\\.\\)"
+ },
+ {
+  "id": "ffe-f7-main-fmcfmd3",
+  "type": "regex_in_file",
+  "doc": "FMMAIN calls FMCFMD3 after a fire",
+  "file": "fire/base/fmmain.f",
+  "regex": "IF \\(BURNYR \\.EQ\\. IYR\\) THEN\\s*\\n\\s*CALL FMCFMD3\\(IYR, FMD\\)"
+ },
+ {
+  "id": "ffe-f7-main-fmpofl",
+  "type": "regex_in_file",
+  "doc": "FMMAIN calls FMPOFL",
+  "file": "fire/base/fmmain.f",
+  "regex": "CALL FMPOFL \\(IYR, FMD, \\.TRUE\\.\\)"
+ },
+ {
+  "id": "ffe-f7-fmd2-ret",
+  "type": "regex_in_file",
+  "doc": "FMCFMD2 returns with user fuel models",
+  "file": "fire/vbase/fmcfmd2.f",
+  "regex": "IF \\(LUSRFM\\) RETURN"
+ },
+ {
+  "id": "ffe-f7-fmd2-myact",
+  "type": "regex_in_file",
+  "doc": "FMCFMD2 reads FMODLIST",
+  "file": "fire/vbase/fmcfmd2.f",
+  "regex": "DATA MYACT/2550/"
+ },
+ {
+  "id": "ffe-f7-fmd2-woody",
+  "type": "regex_in_file",
+  "doc": "FMCFMD2 woody fuel",
+  "file": "fire/vbase/fmcfmd2.f",
+  "regex": "IF \\(HT\\(I\\) \\.LE\\. CANMHT\\) THEN\\s*\\n\\s*WOODY = WOODY \\+ \\(CROWNW\\(I,0\\) \\+ 0\\.5\\*CROWNW\\(I,1\\)\\)\\*FMPROB\\(I\\)\\*P2T"
+ },
+ {
+  "id": "ffe-f7-fmd2-live",
+  "type": "regex_in_file",
+  "doc": "FMCFMD2 live fraction limit",
+  "file": "fire/vbase/fmcfmd2.f",
+  "regex": "IF \\(LIVEFRAC \\.LE\\. 0\\.20\\) THEN\\s*\\n\\s*IFCFT = 4"
+ },
+ {
+  "id": "ffe-f7-fmd2-herbfrac",
+  "type": "regex_in_file",
+  "doc": "FMCFMD2 herb fraction limit",
+  "file": "fire/vbase/fmcfmd2.f",
+  "regex": "IF \\(HERBFRAC \\.GE\\. 0\\.75\\) THEN"
+ },
+ {
+  "id": "ffe-f7-fmd2-herbrat",
+  "type": "regex_in_file",
+  "doc": "FMCFMD2 herb ratio limits",
+  "file": "fire/vbase/fmcfmd2.f",
+  "regex": "IF \\(HERBRAT \\.GT\\. 2\\.0\\) THEN\\s*\\n\\s*IFCFT = 1\\s*\\n\\s*ELSEIF \\(HERBRAT \\.GT\\. 0\\.25\\) THEN"
+ },
+ {
+  "id": "ffe-f7-fmd2-humid",
+  "type": "regex_in_file",
+  "doc": "FMCFMD2 humid variants",
+  "file": "fire/vbase/fmcfmd2.f",
+  "regex": "CASE \\('AK','CS','LS','NE','OP','PN','SN','WC','ON'\\)\\s*\\n\\s*LARID = \\.FALSE\\."
+ },
+ {
+  "id": "ffe-f7-fmd2-ifmset",
+  "type": "regex_in_file",
+  "doc": "FMCFMD2 fuel model set",
+  "file": "fire/vbase/fmcfmd2.f",
+  "regex": "IF \\(IFMSET \\.EQ\\. 0\\) THEN  ! use only original 13 fuel models"
+ },
+ {
+  "id": "ffe-f7-fmd2-fbbd",
+  "type": "regex_in_file",
+  "doc": "FMCFMD2 bulk density of the bed",
+  "file": "fire/vbase/fmcfmd2.f",
+  "regex": "FBBD = UBD\\(1\\) \\+ \\(WF\\*\\(UBD\\(2\\) - UBD\\(1\\)\\)\\)"
+ },
+ {
+  "id": "ffe-f7-fmd2-sav2",
+  "type": "regex_in_file",
+  "doc": "FMCFMD2 surface area of the 10-hour fuel",
+  "file": "fire/vbase/fmcfmd2.f",
+  "regex": "SURFAREA\\(2\\) = 109 \\* CURRCWD\\(2\\)"
+ },
+ {
+  "id": "ffe-f7-fmd2-sav3",
+  "type": "regex_in_file",
+  "doc": "FMCFMD2 surface area of the 100-hour fuel",
+  "file": "fire/vbase/fmcfmd2.f",
+  "regex": "SURFAREA\\(3\\) = 30 \\* CURRCWD\\(3\\)"
+ },
+ {
+  "id": "ffe-f7-fmd2-ffl",
+  "type": "regex_in_file",
+  "doc": "FMCFMD2 fine fuel of a model",
+  "file": "fire/vbase/fmcfmd2.f",
+  "regex": "FMFFL\\(I\\) = \\(FMLOAD\\(I,1,1\\)\\+FMLOAD\\(I,2,1\\)\\+FMLOAD\\(I,2,2\\)\\)/0\\.04591"
+ },
+ {
+  "id": "ffe-f7-fmd2-di1",
+  "type": "regex_in_file",
+  "doc": "FMCFMD2 departure index, surface area term",
+  "file": "fire/vbase/fmcfmd2.f",
+  "regex": "DIndex\\(I\\) = 0\\.25\\*\\(\\(FBSAV - FMSAV\\(I\\)\\)/405\\.2\\)\\*\\*2 \\+"
+ },
+ {
+  "id": "ffe-f7-fmd2-di2",
+  "type": "regex_in_file",
+  "doc": "FMCFMD2 departure index, bulk density term",
+  "file": "fire/vbase/fmcfmd2.f",
+  "regex": "0\\.25\\*\\(\\(FBBD -  FMBD\\(I\\)\\)/0\\.3992\\)\\*\\*2 \\+"
+ },
+ {
+  "id": "ffe-f7-fmd2-di3",
+  "type": "regex_in_file",
+  "doc": "FMCFMD2 departure index, fine fuel term",
+  "file": "fire/vbase/fmcfmd2.f",
+  "regex": "0\\.50\\*\\(\\(FBFFL - FMFFL\\(I\\)\\)/3\\.051\\)\\*\\*2"
+ },
+ {
+  "id": "ffe-f7-fmd2-w1",
+  "type": "regex_in_file",
+  "doc": "FMCFMD2 weight of the closest model",
+  "file": "fire/vbase/fmcfmd2.f",
+  "regex": "FWT\\(I\\) = \\(1/LOWDI\\(I\\)\\)/BOT"
+ },
+ {
+  "id": "ffe-f7-fmd2-w2",
+  "type": "regex_in_file",
+  "doc": "FMCFMD2 weight of the second model",
+  "file": "fire/vbase/fmcfmd2.f",
+  "regex": "FWT\\(J\\) = 1 - SUMWT"
+ },
+ {
+  "id": "ffe-f7-fmd2-none",
+  "type": "regex_in_file",
+  "doc": "FMCFMD2 warning without models",
+  "file": "fire/vbase/fmcfmd2.f",
+  "regex": "NO AVAILABLE "
+ },
+ {
+  "id": "ffe-f7-fmd3-89",
+  "type": "regex_in_file",
+  "doc": "FMCFMD3 loads the model 89",
+  "file": "fire/vbase/fmcfmd2.f",
+  "regex": "IFMD = 89"
+ },
+ {
+  "id": "ffe-f7-fmd3-xdep",
+  "type": "regex_in_file",
+  "doc": "FMCFMD3 depth of the model 89",
+  "file": "fire/vbase/fmcfmd2.f",
+  "regex": "XDEP = \\(FFL \\+ CURRCWD\\(2\\) \\+ CURRCWD\\(3\\)\\)/BDavg"
+ },
+ {
+  "id": "ffe-f7-fmd3-xext",
+  "type": "regex_in_file",
+  "doc": "FMCFMD3 moisture of extinction of the model 89",
+  "file": "fire/vbase/fmcfmd2.f",
+  "regex": "XEXT = \\(12 \\+ 480\\*BDavg/32\\)/100"
+ },
+ {
+  "id": "ffe-f7-fmd3-variants",
+  "type": "regex_in_file",
+  "doc": "FMCFMD3 calls FMCFMD except for seven variants",
+  "file": "fire/vbase/fmcfmd2.f",
+  "regex": "VARACD \\.EQ\\. 'ON'\\)\\) CALL FMCFMD \\(IYR, FMD\\)"
+ },
+ {
+  "id": "ffe-f7-fmd3-fmcfmd2",
+  "type": "regex_in_file",
+  "doc": "FMCFMD3 calls FMCFMD2",
+  "file": "fire/vbase/fmcfmd2.f",
+  "regex": "ELSEIF \\(IFLOGIC \\.EQ\\. 1\\) THEN\\s*\\n\\s*CALL FMCFMD2 \\(IYR, FMD\\)"
+ },
+ {
+  "id": "ffe-f7-fmd3-pocr",
+  "type": "regex_in_file",
+  "doc": "FMCFMD3 calls FMPOCR when no fire burned",
+  "file": "fire/vbase/fmcfmd2.f",
+  "regex": "IF \\(BURNYR \\.NE\\. IYR\\) CALL FMPOCR\\(IYR,1\\)"
+ },
+ {
+  "id": "ffe-f7-dyn-neg",
+  "type": "regex_in_file",
+  "doc": "FMDYN without model for negative fuels",
+  "file": "fire/base/fmdyn.f",
+  "regex": "IF \\(PT\\(1\\) \\.LT\\. 0\\.0 \\.OR\\. PT\\(2\\) \\.LT\\. 0\\.0\\) GOTO 999"
+ },
+ {
+  "id": "ffe-f7-dyn-lok",
+  "type": "regex_in_file",
+  "doc": "FMDYN candidate models",
+  "file": "fire/base/fmdyn.f",
+  "regex": "IF \\(EQWT\\(I\\) \\.GT\\. 0\\.0\\) LOK\\(I\\) = \\.TRUE\\."
+ },
+ {
+  "id": "ffe-f7-dyn-slope",
+  "type": "regex_in_file",
+  "doc": "FMDYN slope of the line",
+  "file": "fire/base/fmdyn.f",
+  "regex": "M1 = XPTS\\(I,2\\) / \\(-XPTS\\(I,1\\)\\)"
+ },
+ {
+  "id": "ffe-f7-dyn-dist",
+  "type": "regex_in_file",
+  "doc": "FMDYN distance to the line",
+  "file": "fire/base/fmdyn.f",
+  "regex": "WT\\(K\\) = SQRT\\(\\(PT\\(2\\) - NPT\\(2\\)\\)\\*\\*2 \\+ \\(PT\\(1\\) - NPT\\(1\\)\\)\\*\\*2\\)"
+ },
+ {
+  "id": "ffe-f7-dyn-inv",
+  "type": "regex_in_file",
+  "doc": "FMDYN inverse of the distance",
+  "file": "fire/base/fmdyn.f",
+  "regex": "FWT\\(I\\) = 1\\.0/\\(FWT\\(I\\) \\+ 1\\.0E-6\\)"
+ },
+ {
+  "id": "ffe-f7-dyn-share",
+  "type": "regex_in_file",
+  "doc": "FMDYN weight shared in the line",
+  "file": "fire/base/fmdyn.f",
+  "regex": "FWT2\\(K\\)  = FWT2\\(K\\) \\+ EQWT\\(J\\) \\* XWT"
+ },
+ {
+  "id": "ffe-f7-dyn-ties",
+  "type": "regex_in_file",
+  "doc": "FMDYN comment on ties",
+  "file": "fire/base/fmdyn.f",
+  "regex": "WHAT ABOUT TIES\\?"
+ },
+ {
+  "id": "ffe-f7-dyn-trunc",
+  "type": "regex_in_file",
+  "doc": "FMDYN keeps four models",
+  "file": "fire/base/fmdyn.f",
+  "regex": "DO I = 1,4\\s*\\n\\s*XWT = XWT \\+ FWT\\(I\\)"
+ },
+ {
+  "id": "ffe-f7-dyn-model8",
+  "type": "regex_in_file",
+  "doc": "FMDYN falls to the model 8",
+  "file": "fire/base/fmdyn.f",
+  "regex": "FMOD\\(1\\) = 8\\s*\\n\\s*FWT\\(1\\)  = 1\\.0\\s*\\n\\s*NFMODS  = 1"
+ },
+ {
+  "id": "ffe-f7-chkfwt",
+  "type": "regex_in_file",
+  "doc": "FMCHKFWT limit",
+  "file": "fire/base/fmchkfwt.f",
+  "regex": "IF \\(I2 \\.LE\\. MXFMOD\\) THEN"
+ },
+ {
+  "id": "ffe-f7-ie-xpts13",
+  "type": "regex_in_file",
+  "doc": "IE line of the model 13",
+  "file": "fire/ie/fmcfmd.f",
+  "regex": "45\\.,100\\.,   ! FMD  13"
+ },
+ {
+  "id": "ffe-f7-ie-xpts11",
+  "type": "regex_in_file",
+  "doc": "IE line of the models 10 and 11",
+  "file": "fire/ie/fmcfmd.f",
+  "regex": "15\\., 30\\.,   ! FMD  11"
+ },
+ {
+  "id": "ffe-f7-ie-afwt",
+  "type": "regex_in_file",
+  "doc": "Weight of the activity fuels",
+  "file": "fire/ie/fmcfmd.f",
+  "regex": "AFWT = MAX\\(0\\.0, 1\\.0 - \\(IYR - HARVYR\\) / 5\\.0\\)"
+ },
+ {
+  "id": "ffe-f7-ie-eqwt",
+  "type": "regex_in_file",
+  "doc": "IE weights of the models 10, 12 and 13",
+  "file": "fire/ie/fmcfmd.f",
+  "regex": "EQWT\\(10\\)  = 1\\.0 - AFWT\\s*\\n\\s*EQWT\\(12\\)  = 1\\.0 - AFWT\\s*\\n\\s*EQWT\\(13\\)  = 1\\.0"
+ },
+ {
+  "id": "ffe-f7-ie-cut",
+  "type": "regex_in_file",
+  "doc": "IE cut points of the cover",
+  "file": "fire/ie/fmcfmd.f",
+  "regex": "X\\(1\\) =  30\\.0\\s*\\n\\s*X\\(2\\) =  50\\.0"
+ },
+ {
+  "id": "ffe-f7-sn-eqwt",
+  "type": "regex_in_file",
+  "doc": "SN weights of the models 11, 13 and 14",
+  "file": "fire/sn/fmcfmd.f",
+  "regex": "EQWT\\(11\\)  = 0\\.0\\s*\\n\\s*EQWT\\(13\\)  = 0\\.0\\s*\\n\\s*EQWT\\(14\\)  = 0\\.0"
+ },
+ {
+  "id": "ffe-f7-sn-moiswt",
+  "type": "regex_in_file",
+  "doc": "SN weight of the model 9 by the moisture",
+  "file": "fire/sn/fmcfmd.f",
+  "regex": "MOISWT\\(9\\) = 1\\.0 - \\(MOIS\\(1,4\\) - 0\\.15\\)/0\\.1"
+ },
+ {
+  "id": "ffe-f7-sn-rcht",
+  "type": "regex_in_file",
+  "doc": "SN mean height of the junipers without test",
+  "file": "fire/sn/fmcfmd.f",
+  "regex": "RCHT = RCHT/RCTPA"
+ },
+ {
+  "id": "ffe-f7-cs-rcht",
+  "type": "regex_in_file",
+  "doc": "CS mean height of the junipers with test",
+  "file": "fire/cs/fmcfmd.f",
+  "regex": "IF \\(RCTPA \\.GT\\. 0\\) RCHT = RCHT/RCTPA"
+ },
+ {
+  "id": "ffe-f7-ls-iclss",
+  "type": "regex_in_file",
+  "doc": "LS number of lines",
+  "file": "fire/ls/fmcfmd.f",
+  "regex": "PARAMETER\\(ICLSS = 22\\)"
+ },
+ {
+  "id": "ffe-f7-on-iclss",
+  "type": "regex_in_file",
+  "doc": "ON number of lines",
+  "file": "canada/fire/on/fmcfmd.f",
+  "regex": "PARAMETER\\(ICLSS = 22\\)"
+ },
+ {
+  "id": "ffe-f7-ut-iclss",
+  "type": "regex_in_file",
+  "doc": "UT number of lines",
+  "file": "fire/vut/fmcfmd.f",
+  "regex": "PARAMETER\\(ICLSS = 12\\)"
+ },
+ {
+  "id": "ffe-f7-ws-iclss",
+  "type": "regex_in_file",
+  "doc": "WS number of lines",
+  "file": "fire/ws/fmcfmd.f",
+  "regex": "PARAMETER\\(ICLSS = 15\\)"
+ },
+ {
+  "id": "ffe-f7-ak-fm8",
+  "type": "regex_in_file",
+  "doc": "AK model 8",
+  "file": "fire/ak/fmcfmd.f",
+  "regex": "EQWT\\(8\\) = 1\\.0"
+ },
+ {
+  "id": "ffe-f7-ne-fm9",
+  "type": "regex_in_file",
+  "doc": "NE model 9",
+  "file": "fire/ne/fmcfmd.f",
+  "regex": "EQWT\\(9\\) = 1\\.0"
+ },
+ {
+  "id": "ffe-f7-vinit-cancls",
+  "type": "regex_in_file",
+  "doc": "CANCLS in FMVINIT",
+  "file": "fire/ie/fmvinit.f",
+  "regex": "CANCLS\\(4\\) *= *75\\.0"
+ },
+ {
+  "id": "ffe-f7-vinit-corfac",
+  "type": "regex_in_file",
+  "doc": "CORFAC in FMVINIT",
+  "file": "fire/ie/fmvinit.f",
+  "regex": "CORFAC\\(4\\) *= *0\\.1"
+ },
+ {
+  "id": "ffe-f7-vinit-slcrit",
+  "type": "regex_in_file",
+  "doc": "SLCRIT in FMVINIT",
+  "file": "fire/ne/fmvinit.f",
+  "regex": "SLCRIT = 10\\.0"
+ },
+ {
+  "id": "ffe-f7-mois-ie4",
+  "type": "regex_in_file",
+  "doc": "IE moisture preset 4, duff",
+  "file": "fire/ie/fmmois.f",
+  "regex": "MOIS\\(1,5\\) = 2\\.0"
+ },
+ {
+  "id": "ffe-f7-mois-return",
+  "type": "regex_in_file",
+  "doc": "FMMOIS returns for FMOIS equal to 0",
+  "file": "fire/ie/fmmois.f",
+  "regex": "IF \\(FMOIS \\.EQ\\. 0\\) THEN\\s*\\n\\s*RETURN"
+ },
+ {
+  "id": "ffe-f7-algslp",
+  "type": "regex_in_file",
+  "doc": "ALGSLP constant outside the range",
+  "file": "base/algslp.f",
+  "regex": "IF \\(XX\\.LT\\.X\\(1\\)\\) THEN\\s*\\n\\s*ALGSLP=Y\\(1\\)"
+ },
+ {
+  "id": "ffe-f7-fmsdit-slope",
+  "type": "regex_in_file",
+  "doc": "FMSDIT copies the slope",
+  "file": "fire/base/fmsdit.f",
+  "regex": "FMSLOP   = SLOPE"
+ },
+ {
+  "id": "ffe-f7-scut-harvyr",
+  "type": "regex_in_file",
+  "doc": "FMSCUT sets HARVYR",
+  "file": "fire/base/fmscut.f",
+  "regex": "HARVYR = IY\\(ICYC\\)"
+ },
+ {
+  "id": "ffe-f7-usr-myact",
+  "type": "regex_in_file",
+  "doc": "FMUSRFM activities",
+  "file": "fire/base/fmusrfm.f",
+  "regex": "DATA MYACT/2538,2525,2549/"
+ },
+ {
+  "id": "ffe-f7-usr-iflogic",
+  "type": "regex_in_file",
+  "doc": "FIRECALC sets IFLOGIC",
+  "file": "fire/base/fmusrfm.f",
+  "regex": "IFLOGIC = INT\\(PRMS\\(1\\)\\)"
+ },
+ {
+  "id": "ffe-f7-usr-ranges",
+  "type": "regex_in_file",
+  "doc": "FUELMODL excluded model numbers",
+  "file": "fire/base/fmusrfm.f",
+  "regex": "CASE \\(31:100,110:120,125:140,150:160,166:180,190:200,"
+ },
+ {
+  "id": "ffe-f7-usr-fm89",
+  "type": "regex_in_file",
+  "doc": "FIRECALC method 2 selects the model 89",
+  "file": "fire/base/fmusrfm.f",
+  "regex": "FMD = 89"
+ },
+ {
+  "id": "ffe-f7-gv-deadherb",
+  "type": "regex_in_file",
+  "doc": "FMGFMV dead herb surface area to volume ratio",
+  "file": "fire/base/fmgfmv.f",
+  "regex": "SURFVL\\(IFMD,1,4\\) = SURFVL\\(IFMD,2,2\\)"
+ },
+ {
+  "id": "ffe-f7-gv-curing",
+  "type": "regex_in_file",
+  "doc": "FMGFMV curing limits",
+  "file": "fire/base/fmgfmv.f",
+  "regex": "X\\(1\\) =  \\.30\\s*\\n\\s*X\\(2\\) =  1\\.2"
+ },
+ {
+  "id": "ffe-f7-gv-cond",
+  "type": "regex_in_file",
+  "doc": "FMGFMV curing condition",
+  "file": "fire/base/fmgfmv.f",
+  "regex": "MOIS\\(2,2\\) \\.LT\\. 1\\.2"
+ },
+ {
+  "id": "ffe-f7-gv-dpmod",
+  "type": "regex_in_file",
+  "doc": "FMGFMV depth multiplier",
+  "file": "fire/base/fmgfmv.f",
+  "regex": "DEPTH = DEPTH \\* DPMOD"
+ },
+ {
+  "id": "ffe-f7-gv-err",
+  "type": "regex_in_file",
+  "doc": "FMGFMV stops the run for an undefined model",
+  "file": "fire/base/fmgfmv.f",
+  "regex": "CALL ERRGRO\\(\\.FALSE\\.,4\\)"
+ },
+ {
+  "id": "ffe-f7-fi-rhop",
+  "type": "regex_in_file",
+  "doc": "FMFINT particle density",
+  "file": "fire/base/fmfint.f",
+  "regex": "RHOP         =   32\\.0"
+ },
+ {
+  "id": "ffe-f7-fi-tmin",
+  "type": "regex_in_file",
+  "doc": "FMFINT total mineral content",
+  "file": "fire/base/fmfint.f",
+  "regex": "TMIN         =    0\\.0555"
+ },
+ {
+  "id": "ffe-f7-fi-silfre",
+  "type": "regex_in_file",
+  "doc": "FMFINT effective mineral content",
+  "file": "fire/base/fmfint.f",
+  "regex": "SILFRE       =    0\\.01"
+ },
+ {
+  "id": "ffe-f7-fi-slope",
+  "type": "regex_in_file",
+  "doc": "FMFINT slope as a fraction",
+  "file": "fire/base/fmfint.f",
+  "regex": "IF \\(FMSLOP \\.GT\\. 1\\.0\\) THEN\\s*\\n\\s*TTHETA = FMSLOP / 100\\.0"
+ },
+ {
+  "id": "ffe-f7-fi-lhv106",
+  "type": "regex_in_file",
+  "doc": "FMFINT heat content of the model 106",
+  "file": "fire/base/fmfint.f",
+  "regex": "IF \\(FMOD\\(INB\\) \\.EQ\\. 106\\) THEN\\s*\\n\\s*LHV = 9000\\.0"
+ },
+ {
+  "id": "ffe-f7-fi-lhvu",
+  "type": "regex_in_file",
+  "doc": "FMFINT heat content with modeled loads",
+  "file": "fire/base/fmfint.f",
+  "regex": "ELSEIF \\(IFLOGIC \\.EQ\\. 2\\) THEN\\s*\\n\\s*LHV = ULHV"
+ },
+ {
+  "id": "ffe-f7-fi-fm10",
+  "type": "regex_in_file",
+  "doc": "FMFINT model 10 call",
+  "file": "fire/base/fmfint.f",
+  "regex": "CALL FMGFMV\\(IYR, 10\\)"
+ },
+ {
+  "id": "ffe-f7-fi-logs",
+  "type": "regex_in_file",
+  "doc": "FMFINT leaves out the large logs",
+  "file": "fire/base/fmfint.f",
+  "regex": "IF \\(MPS\\(I,J\\) \\.GE\\. 16\\.0\\) GOTO 202"
+ },
+ {
+  "id": "ffe-f7-fi-a",
+  "type": "regex_in_file",
+  "doc": "FMFINT surface area weight",
+  "file": "fire/base/fmfint.f",
+  "regex": "A\\(I, J\\) = FWG\\(I, J\\) \\* GS\\(I, J\\)"
+ },
+ {
+  "id": "ffe-f7-fi-gs",
+  "type": "regex_in_file",
+  "doc": "FMFINT surface area of the class",
+  "file": "fire/base/fmfint.f",
+  "regex": "GS\\(I, J\\) = MPS\\(I, J\\) / RHOP"
+ },
+ {
+  "id": "ffe-f7-fi-wo",
+  "type": "regex_in_file",
+  "doc": "FMFINT net load",
+  "file": "fire/base/fmfint.f",
+  "regex": "WO\\(I, J\\) = FWG\\(I, J\\) \\* \\(1\\.0 - TMIN\\)"
+ },
+ {
+  "id": "ffe-f7-fi-ep138",
+  "type": "regex_in_file",
+  "doc": "FMFINT weight of the dead fine fuels",
+  "file": "fire/base/fmfint.f",
+  "regex": "EP = EXP\\(-138\\.0 / SA\\)"
+ },
+ {
+  "id": "ffe-f7-fi-ep500",
+  "type": "regex_in_file",
+  "doc": "FMFINT weight of the live fine fuels",
+  "file": "fire/base/fmfint.f",
+  "regex": "EP = EXP\\(-500\\.0 / SA\\)"
+ },
+ {
+  "id": "ffe-f7-fi-xmoisl",
+  "type": "regex_in_file",
+  "doc": "FMFINT moisture of extinction of the live fuels",
+  "file": "fire/base/fmfint.f",
+  "regex": "XMOISL = 2\\.9 \\* FACTOR \\* \\(1\\.0 - FINDM / MEXT\\(1\\)\\) - 0\\.226"
+ },
+ {
+  "id": "ffe-f7-fi-qig",
+  "type": "regex_in_file",
+  "doc": "FMFINT heat of pre-ignition",
+  "file": "fire/base/fmfint.f",
+  "regex": "QIG\\(I, J\\) = 250\\.0 \\+ 1116\\.0 \\* MOIS\\(I, J\\)"
+ },
+ {
+  "id": "ffe-f7-fi-bin48",
+  "type": "regex_in_file",
+  "doc": "FMFINT size class limit 48",
+  "file": "fire/base/fmfint.f",
+  "regex": "IF \\(SIGM \\.LT\\. 48\\.0\\) THEN"
+ },
+ {
+  "id": "ffe-f7-fi-bin1200",
+  "type": "regex_in_file",
+  "doc": "FMFINT size class limit 1200",
+  "file": "fire/base/fmfint.f",
+  "regex": "ELSEIF \\(SIGM \\.LT\\. 1200\\.0\\) THEN"
+ },
+ {
+  "id": "ffe-f7-fi-mdcsa",
+  "type": "regex_in_file",
+  "doc": "FMFINT moisture damping",
+  "file": "fire/base/fmfint.f",
+  "regex": "MDCSA\\(I\\) = 1\\.0 - BETA \\* \\(2\\.59 - BETA"
+ },
+ {
+  "id": "ffe-f7-fi-mdcsa2",
+  "type": "regex_in_file",
+  "doc": "FMFINT moisture damping, cubic term",
+  "file": "fire/base/fmfint.f",
+  "regex": "\\* \\(5\\.11 - BETA \\* 3\\.52\\)\\)"
+ },
+ {
+  "id": "ffe-f7-fi-barns",
+  "type": "regex_in_file",
+  "doc": "FMFINT mineral damping",
+  "file": "fire/base/fmfint.f",
+  "regex": "BARNS\\(I\\) = \\.174 / \\(BSE\\(I\\) \\*\\* \\.19\\)"
+ },
+ {
+  "id": "ffe-f7-fi-best",
+  "type": "regex_in_file",
+  "doc": "FMFINT optimum packing ratio",
+  "file": "fire/base/fmfint.f",
+  "regex": "BEST = 3\\.348 / \\(SIGMA \\*\\* 0\\.8189\\)"
+ },
+ {
+  "id": "ffe-f7-fi-a1",
+  "type": "regex_in_file",
+  "doc": "FMFINT exponent of the reaction velocity",
+  "file": "fire/base/fmfint.f",
+  "regex": "A1 = 133\\.0 / \\(SIGMA \\*\\* 0\\.7913\\)"
+ },
+ {
+  "id": "ffe-f7-fi-gamma",
+  "type": "regex_in_file",
+  "doc": "FMFINT reaction velocity",
+  "file": "fire/base/fmfint.f",
+  "regex": "GAMMA = \\(V \\* \\(RAT \\*\\* A1\\) \\* EXP\\(A1 \\* \\(1\\.0 - RAT\\)\\)\\)"
+ },
+ {
+  "id": "ffe-f7-fi-gamma2",
+  "type": "regex_in_file",
+  "doc": "FMFINT maximum reaction velocity",
+  "file": "fire/base/fmfint.f",
+  "regex": "/ \\(495\\.0 \\+ \\.0594 \\* V\\)"
+ },
+ {
+  "id": "ffe-f7-fi-b",
+  "type": "regex_in_file",
+  "doc": "FMFINT propagating flux exponent",
+  "file": "fire/base/fmfint.f",
+  "regex": "B = \\(0\\.792 \\+ 0\\.681 \\* SQRT\\(SIGMA\\)\\) \\* \\(0\\.1 \\+ BETA1\\)"
+ },
+ {
+  "id": "ffe-f7-fi-xio",
+  "type": "regex_in_file",
+  "doc": "FMFINT propagating flux",
+  "file": "fire/base/fmfint.f",
+  "regex": "XIO = \\(XIR \\* EXP\\(B\\)\\) / \\(192\\.0 \\+ 0\\.2595 \\* SIGMA\\)"
+ },
+ {
+  "id": "ffe-f7-fi-phis",
+  "type": "regex_in_file",
+  "doc": "FMFINT slope factor",
+  "file": "fire/base/fmfint.f",
+  "regex": "PHIS = 5\\.275 \\* TTHETA \\* TTHETA"
+ },
+ {
+  "id": "ffe-f7-fi-xm1",
+  "type": "regex_in_file",
+  "doc": "FMFINT wind exponent",
+  "file": "fire/base/fmfint.f",
+  "regex": "XM1 = 0\\.02526 \\* \\(SIGMA \\*\\* 0\\.54\\)"
+ },
+ {
+  "id": "ffe-f7-fi-xn1",
+  "type": "regex_in_file",
+  "doc": "FMFINT wind factor exponent of the packing ratio",
+  "file": "fire/base/fmfint.f",
+  "regex": "XN1 = 0\\.715 \\* EXP\\(-0\\.000359 \\* SIGMA\\)"
+ },
+ {
+  "id": "ffe-f7-fi-c1",
+  "type": "regex_in_file",
+  "doc": "FMFINT wind coefficient",
+  "file": "fire/base/fmfint.f",
+  "regex": "C1 = 7\\.47 \\* EXP\\(-0\\.133 \\* \\(SIGMA \\*\\* 0\\.55\\)\\)"
+ },
+ {
+  "id": "ffe-f7-fi-w",
+  "type": "regex_in_file",
+  "doc": "FMFINT wind in feet per minute",
+  "file": "fire/base/fmfint.f",
+  "regex": "W = FWIND \\* 88\\.0"
+ },
+ {
+  "id": "ffe-f7-fi-phiw",
+  "type": "regex_in_file",
+  "doc": "FMFINT wind factor",
+  "file": "fire/base/fmfint.f",
+  "regex": "PHIW = C1 \\* \\(W \\*\\* XM1\\)"
+ },
+ {
+  "id": "ffe-f7-fi-r",
+  "type": "regex_in_file",
+  "doc": "FMFINT rate of spread",
+  "file": "fire/base/fmfint.f",
+  "regex": "R = XIO \\* \\(1\\.0 \\+ PHIS \\+ PHIW\\) / \\(RHOBQIG \\+ 1E-9\\)"
+ },
+ {
+  "id": "ffe-f7-fi-byram",
+  "type": "regex_in_file",
+  "doc": "FMFINT Byram intensity",
+  "file": "fire/base/fmfint.f",
+  "regex": "BYRAMT = XIR \\* R \\* 384\\.0 / SIGMA"
+ },
+ {
+  "id": "ffe-f7-fi-flame",
+  "type": "regex_in_file",
+  "doc": "FMFINT flame length",
+  "file": "fire/base/fmfint.f",
+  "regex": "FLAME = \\(0\\.45 \\* \\(BYRAM/ 60\\.0\\) \\*\\* 0\\.46\\)"
+ },
+ {
+  "id": "ffe-f7-fi-hpa",
+  "type": "regex_in_file",
+  "doc": "FMFINT heat per unit area",
+  "file": "fire/base/fmfint.f",
+  "regex": "HPA = SXIR\\(FTYP\\)\\*384\\.0/SSIGMA\\(FTYP\\)"
+ },
+ {
+  "id": "ffe-f7-fi-flag1",
+  "type": "regex_in_file",
+  "doc": "FMFINT FLAG(1)",
+  "file": "fire/base/fmfint.f",
+  "regex": "IF \\(MDCSA\\(1\\) \\.LE\\. 0\\.0\\) FLAG\\(1\\) = 1"
+ },
+ {
+  "id": "ffe-f7-fi-flag-reset",
+  "type": "regex_in_file",
+  "doc": "FMFINT resets FLAG(1) inside the loop of the models",
+  "file": "fire/base/fmfint.f",
+  "regex": "FLAG\\(1\\)=0\\s*\\n\\s*FLAG\\(2\\)=0\\s*\\n\\s*FLAG\\(3\\)=0"
+ },
+ {
+  "id": "ffe-f7-cf-cbd",
+  "type": "regex_in_file",
+  "doc": "FMCFIR without canopy bulk density",
+  "file": "fire/base/fmcfir.f",
+  "regex": "IF \\(CBD \\.LE\\. 0\\.0\\) THEN"
+ },
+ {
+  "id": "ffe-f7-cf-init1",
+  "type": "regex_in_file",
+  "doc": "FMCFIR critical intensity",
+  "file": "fire/base/fmcfir.f",
+  "regex": "INIT1 = \\(\\(460\\+25\\.9\\*FOLMC\\)\\)\\*\\.001333"
+ },
+ {
+  "id": "ffe-f7-cf-fwind",
+  "type": "regex_in_file",
+  "doc": "FMCFIR wind of the model 10",
+  "file": "fire/base/fmcfir.f",
+  "regex": "FWIND  = SWIND \\* 0\\.4"
+ },
+ {
+  "id": "ffe-f7-cf-oact",
+  "type": "regex_in_file",
+  "doc": "FMCFIR crowning index",
+  "file": "fire/base/fmcfir.f",
+  "regex": "OACT1\\(FMOIS\\) = \\(\\(2\\.95 \\* SRHOBQ\\(2\\) / \\(SIRXI\\(2\\) \\* CBD\\)\\)"
+ },
+ {
+  "id": "ffe-f7-cf-oact2",
+  "type": "regex_in_file",
+  "doc": "FMCFIR crowning index exponent",
+  "file": "fire/base/fmcfir.f",
+  "regex": "OACT1\\(FMOIS\\) = \\(OACT1\\(FMOIS\\)\\*\\*0\\.7\\) \\* 0\\.01137 / 0\\.4"
+ },
+ {
+  "id": "ffe-f7-cf-sirxi",
+  "type": "regex_in_file",
+  "doc": "FMCFIR test of SIRXI(2) with an integer constant",
+  "file": "fire/base/fmcfir.f",
+  "regex": "IF \\(SIRXI\\(2\\) \\.LT\\. 00001\\) THEN"
+ },
+ {
+  "id": "ffe-f7-cf-ract",
+  "type": "regex_in_file",
+  "doc": "FMCFIR spread rate of the active crown fire",
+  "file": "fire/base/fmcfir.f",
+  "regex": "RACT = 3\\.34 \\* SFRATE\\(2\\)"
+ },
+ {
+  "id": "ffe-f7-cf-rinit",
+  "type": "regex_in_file",
+  "doc": "FMCFIR critical spread rate",
+  "file": "fire/base/fmcfir.f",
+  "regex": "RINIT1 = 60\\.0\\*INIT1 / HPA"
+ },
+ {
+  "id": "ffe-f7-cf-oinit",
+  "type": "regex_in_file",
+  "doc": "FMCFIR first torching index",
+  "file": "fire/base/fmcfir.f",
+  "regex": "OINIT1\\(FMOIS\\) = \\(\\(60\\.\\*INIT1\\*SRHOBQ\\(FMOIS\\) / \\(HPA\\*SIRXI\\(FMOIS\\)\\)\\)"
+ },
+ {
+  "id": "ffe-f7-cf-oinit2",
+  "type": "regex_in_file",
+  "doc": "FMCFIR first torching index, wind",
+  "file": "fire/base/fmcfir.f",
+  "regex": "OINIT1\\(FMOIS\\) = \\(OINIT1\\(FMOIS\\)\\*\\*\\(1/B\\)\\) \\* 0\\.01137 / WMULT"
+ },
+ {
+  "id": "ffe-f7-cf-b",
+  "type": "regex_in_file",
+  "doc": "FMCFIR exponent B",
+  "file": "fire/base/fmcfir.f",
+  "regex": "B = 0\\.02526 \\* \\(SSIGMA\\(FMOIS\\)\\*\\*0\\.54\\)"
+ },
+ {
+  "id": "ffe-f7-cf-999",
+  "type": "regex_in_file",
+  "doc": "FMCFIR wind of 999",
+  "file": "fire/base/fmcfir.f",
+  "regex": "FWIND  = 999 \\* WMULT"
+ },
+ {
+  "id": "ffe-f7-cf-never",
+  "type": "regex_in_file",
+  "doc": "FMCFIR no torching",
+  "file": "fire/base/fmcfir.f",
+  "regex": "IF \\(SFRATE\\(2\\) \\.LT\\. RINIT1\\) THEN"
+ },
+ {
+  "id": "ffe-f7-cf-loop",
+  "type": "regex_in_file",
+  "doc": "FMCFIR bisection",
+  "file": "fire/base/fmcfir.f",
+  "regex": "DO 200 I=1,1000"
+ },
+ {
+  "id": "ffe-f7-cf-max",
+  "type": "regex_in_file",
+  "doc": "FMCFIR limit of the torching index",
+  "file": "fire/base/fmcfir.f",
+  "regex": "OINIT1\\(FMOIS\\) = MIN\\(OINIT1\\(FMOIS\\), 999\\.\\)"
+ },
+ {
+  "id": "ffe-f7-cf-type",
+  "type": "regex_in_file",
+  "doc": "FMCFIR type of the fire",
+  "file": "fire/base/fmcfir.f",
+  "regex": "IF \\(OINIT1\\(FMOIS\\) \\.GT\\. SWIND\\) THEN\\s*\\n\\s*IF \\(OACT1\\(FMOIS\\) \\.GT\\. SWIND\\) THEN"
+ },
+ {
+  "id": "ffe-f7-cf-cond",
+  "type": "regex_in_file",
+  "doc": "FMCFIR conditional crown fire",
+  "file": "fire/base/fmcfir.f",
+  "regex": "CFTMP = 'COND_CRN'"
+ },
+ {
+  "id": "ffe-f7-cf-cfb",
+  "type": "regex_in_file",
+  "doc": "FMCFIR crown fraction burned",
+  "file": "fire/base/fmcfir.f",
+  "regex": "CFB = \\(SFRATE\\(FMOIS\\) - RINIT1\\)/\\(SFRATE\\(2\\) - RINIT1\\)"
+ },
+ {
+  "id": "ffe-f7-cf-rfinal",
+  "type": "regex_in_file",
+  "doc": "FMCFIR spread rate of the passive fire",
+  "file": "fire/base/fmcfir.f",
+  "regex": "RFINAL = SFRATE\\(FMOIS\\) \\+ CFB \\* \\(RACT - SFRATE\\(FMOIS\\)\\)"
+ },
+ {
+  "id": "ffe-f7-cf-fm10-manual",
+  "type": "regex_in_file",
+  "doc": "FMCFIR sets the model 10 by hand",
+  "file": "fire/base/fmcfir.f",
+  "regex": "MPS\\(1, 1\\) = 2000"
+ },
+ {
+  "id": "ffe-f7-cf-ref",
+  "type": "regex_in_file",
+  "doc": "FMCFIR names Scott and Reinhardt",
+  "file": "fire/base/fmcfir.f",
+  "regex": "SCOTT AND REINHARDT 2001 PG 41"
+ },
+ {
+  "id": "ffe-f7-pf-swind",
+  "type": "regex_in_file",
+  "doc": "FMPOFL default wind",
+  "file": "fire/vbase/fmpofl.f",
+  "regex": "DATA SWIND /20, 10, 5, 0/"
+ },
+ {
+  "id": "ffe-f7-pf-loop",
+  "type": "regex_in_file",
+  "doc": "FMPOFL loop over the presets 1 and 3",
+  "file": "fire/vbase/fmpofl.f",
+  "regex": "DO 100 FMOIS = 1,3,2"
+ },
+ {
+  "id": "ffe-f7-pf-wind",
+  "type": "regex_in_file",
+  "doc": "FMPOFL wind of the preset",
+  "file": "fire/vbase/fmpofl.f",
+  "regex": "SWIND\\(FMOIS\\) = INT\\(PREWND\\(IDPL\\)\\)"
+ },
+ {
+  "id": "ffe-f7-pf-season",
+  "type": "regex_in_file",
+  "doc": "FMPOFL season",
+  "file": "fire/vbase/fmpofl.f",
+  "regex": "BURNSEAS = POTSEAS\\(IDPL\\)"
+ },
+ {
+  "id": "ffe-f7-pf-surface",
+  "type": "regex_in_file",
+  "doc": "FMPOFL surface flame length",
+  "file": "fire/vbase/fmpofl.f",
+  "regex": "PFLAM\\(FMOIS\\+1\\) = FLAME"
+ },
+ {
+  "id": "ffe-f7-pf-crown",
+  "type": "regex_in_file",
+  "doc": "FMPOFL flame length with the crown",
+  "file": "fire/vbase/fmpofl.f",
+  "regex": "PFLAM\\(FMOIS\\)=FLB\\+CRBURN\\*\\(FLT-FLB\\)"
+ },
+ {
+  "id": "ffe-f7-pf-fmeff",
+  "type": "regex_in_file",
+  "doc": "FMPOFL calls FMEFF",
+  "file": "fire/vbase/fmpofl.f",
+  "regex": "CALL FMEFF\\(IYR, FMD, PFLAM\\(FMOIS\\), 1, POMORT"
+ },
+ {
+  "id": "ffe-f7-pf-ptorch",
+  "type": "regex_in_file",
+  "doc": "FMPOFL calls FMPOFL_FMPTRH",
+  "file": "fire/vbase/fmpofl.f",
+  "regex": "CALL FMPOFL_FMPTRH\\(IYR,ITRN,FMPROB,PFLAM\\(2\\),PFLAM\\(4\\),"
+ },
+ {
+  "id": "ffe-f7-pf-ev22",
+  "type": "regex_in_file",
+  "doc": "FMPOFL sets the crowning index",
+  "file": "fire/vbase/fmpofl.f",
+  "regex": "CALL EVSET4\\(22, OACT1\\(1\\)\\)"
+ },
+ {
+  "id": "ffe-f7-pf-ev27",
+  "type": "regex_in_file",
+  "doc": "FMPOFL sets the torching index",
+  "file": "fire/vbase/fmpofl.f",
+  "regex": "CALL EVSET4\\(27, OINIT1\\(1\\)\\)"
+ },
+ {
+  "id": "ffe-f7-pf-mxreps",
+  "type": "regex_in_file",
+  "doc": "FMPTRH number of plots",
+  "file": "fire/vbase/fmpofl.f",
+  "regex": "PARAMETER \\(MXREPS=30\\)"
+ },
+ {
+  "id": "ffe-f7-pf-psize",
+  "type": "regex_in_file",
+  "doc": "FMPTRH plot size",
+  "file": "fire/vbase/fmpofl.f",
+  "regex": "PARAMETER \\(PSIZE=\\.025\\)"
+ },
+ {
+  "id": "ffe-f7-pf-cbh",
+  "type": "regex_in_file",
+  "doc": "FMPTRH canopy base height",
+  "file": "fire/vbase/fmpofl.f",
+  "regex": "CBH=HT\\(1:MXI\\)\\*\\(1\\.-\\(ICR\\(1:MXI\\)\\*\\.01\\)\\)"
+ },
+ {
+  "id": "ffe-f7-pf-crit",
+  "type": "regex_in_file",
+  "doc": "FMPTRH critical height",
+  "file": "fire/vbase/fmpofl.f",
+  "regex": "CRIT=MAX\\(5\\.,MIN\\(\\.5\\*AVHT,50\\.\\)\\)"
+ },
+ {
+  "id": "ffe-f7-pf-ran",
+  "type": "regex_in_file",
+  "doc": "FMPTRH presence of a record in the plot",
+  "file": "fire/vbase/fmpofl.f",
+  "regex": "ELSE IF \\(RAN \\.GT\\. EXP\\(-PRB\\(I\\)\\*PSIZE\\)\\) THEN"
+ },
+ {
+  "id": "ffe-f7-pf-ladder",
+  "type": "regex_in_file",
+  "doc": "FMPTRH ladder rule",
+  "file": "fire/vbase/fmpofl.f",
+  "regex": "IF \\(MXHT\\*1\\.25 \\.GT\\. CBH\\(J\\)\\) THEN"
+ },
+ {
+  "id": "ffe-f7-pf-mxnt",
+  "type": "regex_in_file",
+  "doc": "FMPTRH height ignited by the flame",
+  "file": "fire/vbase/fmpofl.f",
+  "regex": "MXNT1=LOG\\(\\(\\(FLM1/\\.0775\\)\\*\\*1\\.45\\)/30\\.5\\)"
+ },
+ {
+  "id": "ffe-f7-pf-z",
+  "type": "regex_in_file",
+  "doc": "FMPTRH standard deviate",
+  "file": "fire/vbase/fmpofl.f",
+  "regex": "Z=\\(MINCB\\(J\\)-MXNT1\\)/\\.25"
+ },
+ {
+  "id": "ffe-f7-pf-small",
+  "type": "regex_in_file",
+  "doc": "FMPTRH threshold of the probability",
+  "file": "fire/vbase/fmpofl.f",
+  "regex": "IF \\(PT1\\.LT\\.1D-7\\) PT1=0D0"
+ },
+ {
+  "id": "ffe-f7-pf-nprob",
+  "type": "regex_in_file",
+  "doc": "FMPTRH calls the normal distribution",
+  "file": "fire/vbase/fmpofl.f",
+  "regex": "CALL FMPOFL_NPROB\\(Z,Q,PT1,PDF\\)"
+ },
+ {
+  "id": "ffe-f7-pf-sncs",
+  "type": "regex_in_file",
+  "doc": "FMPOFL SN and CS without crown fire",
+  "file": "fire/vbase/fmpofl.f",
+  "regex": "IF \\(\\(VARACD \\.EQ\\. 'SN'\\) \\.OR\\. \\(VARACD \\.EQ\\. 'CS'\\)\\) THEN\\s*\\n\\s*CRBURN = 0"
+ },
+ {
+  "id": "ffe-f7-pf-select",
+  "type": "regex_in_file",
+  "doc": "FMPOFL calls FMCFMD again for six variants",
+  "file": "fire/vbase/fmpofl.f",
+  "regex": "CASE \\('CR','CS','LS','SN','TT','UT'\\)"
+ },
+ {
+  "id": "ffe-f7-pf-cftype",
+  "type": "regex_in_file",
+  "doc": "FMPOFL labels of the fire type",
+  "file": "fire/vbase/fmpofl.f",
+  "regex": "IF \\(CFTYPE\\(FMOIS\\)\\.eq\\.'SURFACE'\\) THEN"
+ },
+ {
+  "id": "ffe-f7-mpf-select",
+  "type": "regex_in_file",
+  "doc": "Metric FMPOFL list of six variants",
+  "file": "metric/fire/vbase/fmpofl.f",
+  "regex": "CASE \\('CR','CS','LS','SN','TT','UT'\\)"
+ },
+ {
+  "id": "ffe-f7-can-select",
+  "type": "regex_in_file",
+  "doc": "Canadian FMBURN list of seven variants",
+  "file": "canada/fire/bc/fmburn.f",
+  "regex": "CASE \\('CR','CS','LS','ON','SN','TT','UT'\\)"
+ },
+ {
+  "id": "ffe-f7-fmin-moist",
+  "type": "regex_in_file",
+  "doc": "MOISTURE activity",
+  "file": "fire/base/fmin.f",
+  "regex": "MYACT = 2505"
+ },
+ {
+  "id": "ffe-f7-fmin-simfire",
+  "type": "regex_in_file",
+  "doc": "SIMFIRE activity",
+  "file": "fire/base/fmin.f",
+  "regex": "MYACT = 2506"
+ },
+ {
+  "id": "ffe-f7-fmin-simfire-def",
+  "type": "regex_in_file",
+  "doc": "SIMFIRE defaults",
+  "file": "fire/base/fmin.f",
+  "regex": "PRMS\\(1\\) = 20\\.0\\s*\\n\\s*PRMS\\(2\\) = 1\\.0\\s*\\n\\s*PRMS\\(3\\) = 70\\.0\\s*\\n\\s*PRMS\\(4\\) = 1\\.0\\s*\\n\\s*PRMS\\(5\\) = 100\\.0"
+ },
+ {
+  "id": "ffe-f7-fmin-flameadj",
+  "type": "regex_in_file",
+  "doc": "FLAMEADJ activity",
+  "file": "fire/base/fmin.f",
+  "regex": "MYACT = 2507"
+ },
+ {
+  "id": "ffe-f7-fmin-flameadj-def",
+  "type": "regex_in_file",
+  "doc": "FLAMEADJ defaults",
+  "file": "fire/base/fmin.f",
+  "regex": "PRMS\\(1\\) =  1\\.0\\s*\\n\\s*PRMS\\(2\\) = -1\\.0\\s*\\n\\s*PRMS\\(3\\) = -1\\.0\\s*\\n\\s*PRMS\\(4\\) = -1\\.0"
+ },
+ {
+  "id": "ffe-f7-fmin-drought",
+  "type": "regex_in_file",
+  "doc": "DROUGHT activity",
+  "file": "fire/base/fmin.f",
+  "regex": "MYACT = 2529"
+ },
+ {
+  "id": "ffe-f7-fmin-fuelmodl",
+  "type": "regex_in_file",
+  "doc": "FUELMODL activity",
+  "file": "fire/base/fmin.f",
+  "regex": "MYACT  = 2538"
+ },
+ {
+  "id": "ffe-f7-fmin-defulmod",
+  "type": "regex_in_file",
+  "doc": "DEFULMOD activity",
+  "file": "fire/base/fmin.f",
+  "regex": "MYACT = 2539"
+ },
+ {
+  "id": "ffe-f7-fmin-firecalc",
+  "type": "regex_in_file",
+  "doc": "FIRECALC activity",
+  "file": "fire/base/fmin.f",
+  "regex": "MYACT = 2549"
+ },
+ {
+  "id": "ffe-f7-fmin-firecalc-iflogic",
+  "type": "regex_in_file",
+  "doc": "FIRECALC limits of the method",
+  "file": "fire/base/fmin.f",
+  "regex": "PRMS\\(1\\) = MAX\\(0,MIN\\(2,INT\\(ARRAY\\(2\\)\\)\\)\\)"
+ },
+ {
+  "id": "ffe-f7-fmin-fmodlist",
+  "type": "regex_in_file",
+  "doc": "FMODLIST activity",
+  "file": "fire/base/fmin.f",
+  "regex": "MYACT = 2550"
+ },
+ {
+  "id": "ffe-f7-fmin-statfuel",
+  "type": "regex_in_file",
+  "doc": "STATFUEL",
+  "file": "fire/base/fmin.f",
+  "regex": "LDYNFM = \\.FALSE\\."
+ },
+ {
+  "id": "ffe-f7-fmin-potfire",
+  "type": "regex_in_file",
+  "doc": "POTFIRE period",
+  "file": "fire/base/fmin.f",
+  "regex": "IPFLME = IY\\(1\\) \\+ 999"
+ },
+ {
+  "id": "ffe-f7-fmin-potfmois",
+  "type": "regex_in_file",
+  "doc": "POTFMOIS sets PRESVL",
+  "file": "fire/base/fmin.f",
+  "regex": "PRESVL\\(IFIRE,1\\) = 1"
+ },
+ {
+  "id": "ffe-f7-fmin-potfwind",
+  "type": "regex_in_file",
+  "doc": "POTFWIND",
+  "file": "fire/base/fmin.f",
+  "regex": "IF \\(LNOTBK\\(1\\)\\) PREWND\\(1\\)=ARRAY\\(1\\)"
+ },
+ {
+  "id": "ffe-f7-can-crosa",
+  "type": "regex_in_file",
+  "doc": "FMCANC spread rate of the active crown fire",
+  "file": "canada/fire/bc/fmcanc.f",
+  "regex": "CROSA = 11\\.021\\*\\(MWIND\\*3\\.6\\)\\*\\*0\\.8966 \\* CBD\\*\\*0\\.1901 \\*"
+ },
+ {
+  "id": "ffe-f7-can-crosa2",
+  "type": "regex_in_file",
+  "doc": "FMCANC moisture term",
+  "file": "canada/fire/bc/fmcanc.f",
+  "regex": "Exp\\(-0\\.1714\\* USEMOIS\\)"
+ },
+ {
+  "id": "ffe-f7-can-usemois",
+  "type": "regex_in_file",
+  "doc": "FMCANC moisture of the 1-hour fuel",
+  "file": "canada/fire/bc/fmcanc.f",
+  "regex": "USEMOIS = MOIS\\(1,1\\)"
+ },
+ {
+  "id": "ffe-f7-can-ccr",
+  "type": "regex_in_file",
+  "doc": "FMCANC critical spread rate",
+  "file": "canada/fire/bc/fmcanc.f",
+  "regex": "CCR = 3\\. / CBD"
+ },
+ {
+  "id": "ffe-f7-can-cac",
+  "type": "regex_in_file",
+  "doc": "FMCANC criterion",
+  "file": "canada/fire/bc/fmcanc.f",
+  "regex": "CAC = CROSA / CCR"
+ },
+ {
+  "id": "ffe-f7-can-rosp",
+  "type": "regex_in_file",
+  "doc": "FMCANC passive spread rate",
+  "file": "canada/fire/bc/fmcanc.f",
+  "regex": "ROSP = CROSA\\*Exp\\(-CAC\\)"
+ },
+ {
+  "id": "ffe-f7-can-cfb",
+  "type": "regex_in_file",
+  "doc": "FMCANC crown fraction burned",
+  "file": "canada/fire/bc/fmcanc.f",
+  "regex": "CFB = 1 - EXP\\(-\\.23\\*\\(CROSA - \\(ROS\\*FTtoM\\)\\)\\)"
+ },
+ {
+  "id": "ffe-f7-can-intsty",
+  "type": "regex_in_file",
+  "doc": "FMCANC intensity",
+  "file": "canada/fire/bc/fmcanc.f",
+  "regex": "INTSTY =  300\\*CROSA\\*"
+ },
+ {
+  "id": "ffe-f7-can-class",
+  "type": "regex_in_file",
+  "doc": "FMCANC first intensity class limit",
+  "file": "canada/fire/bc/fmcanc.f",
+  "regex": "IF \\(INTSTY \\.LT\\. 10\\.0\\) THEN"
+ },
+ {
+  "id": "ffe-f7-cfim-igtemp",
+  "type": "regex_in_file",
+  "doc": "FMCFIM ignition temperature",
+  "file": "canada/fire/bc/fmcfim.f",
+  "regex": "CFIM_INPUT\\(6\\) = 600\\.0"
+ },
+ {
+  "id": "ffe-f7-cfim-hc",
+  "type": "regex_in_file",
+  "doc": "FMCFIM heat content",
+  "file": "canada/fire/bc/fmcfim.f",
+  "regex": "CFIM_INPUT\\(18\\) = 18600\\.0"
+ },
+ {
+  "id": "ffe-f7-cfim-driver",
+  "type": "regex_in_file",
+  "doc": "FMCFIM calls the C++ driver",
+  "file": "canada/fire/bc/fmcfim.f",
+  "regex": "RC = cfim_driver\\(CFIM_INPUT,CFIM_OUTPUT,FMINFO\\)"
+ },
+ {
+  "id": "ffe-f7-cfim-canburn",
+  "type": "regex_in_file",
+  "doc": "FMCFIM sets CANBURN",
+  "file": "canada/fire/bc/fmcfim.f",
+  "regex": "IF \\(CANBURN \\.EQ\\. 0\\) CANBURN = INT\\(CFIM_OUTPUT\\(2\\)\\)"
+ },
+ {
+  "id": "ffe-f7-cfim-ros",
+  "type": "regex_in_file",
+  "doc": "FMCFIM converts the spread rate",
+  "file": "canada/fire/bc/fmcfim.f",
+  "regex": "ROS = ROS / 0\\.00508"
+ },
+ {
+  "id": "ffe-f7-usecfim-bd",
+  "type": "regex_in_file",
+  "doc": "USECFIM bulk density default",
+  "file": "metric/fire/base/fmin.f",
+  "regex": "PRMS\\(1\\) = 80\\.0"
+ },
+ {
+  "id": "ffe-f7-usecfim-on",
+  "type": "regex_in_file",
+  "doc": "USECFIM turns on CFIM",
+  "file": "metric/fire/base/fmin.f",
+  "regex": "CFIM_ON = \\.TRUE\\."
+ },
+ {
+  "id": "ffe-f7-cfimcalc-iters",
+  "type": "regex_in_file",
+  "doc": "CFIMCALC iterations default",
+  "file": "metric/fire/base/fmin.f",
+  "regex": "PRMS\\(2\\) = 150\\.0"
+ },
+ {
+  "id": "ffe-f7-excfim",
+  "type": "regex_in_file",
+  "doc": "EXCFIM entry FMCANC",
+  "file": "fire/base/excfim.f",
+  "regex": "ENTRY FMCANC \\(IYR,FMOIS,CFTMP,CANBURN,ROS,INTSTY,FCLS\\)"
+ },
+ {
+  "id": "ffe-f7-src-bc-cfim",
+  "type": "regex_in_file",
+  "doc": "bc source list has the C++ model",
+  "file": "bin/FVSbc_sourceList.txt",
+  "regex": "\\.\\./fire/cfim/cfim\\.cpp"
+ },
+ {
+  "id": "ffe-f7-src-bc-fmburn",
+  "type": "regex_in_file",
+  "doc": "bc source list has the Canadian FMBURN",
+  "file": "bin/FVSbc_sourceList.txt",
+  "regex": "\\.\\./canada/fire/bc/fmburn\\.f"
+ },
+ {
+  "id": "ffe-f7-src-ie-excfim",
+  "type": "regex_in_file",
+  "doc": "ie source list has the stub of CFIM",
+  "file": "bin/FVSie_sourceList.txt",
+  "regex": "\\.\\./fire/base/excfim\\.f"
+ },
+ {
+  "id": "ffe-f7-init-iflogic",
+  "type": "regex_in_file",
+  "doc": "FMINIT default IFLOGIC",
+  "file": "fire/base/fminit.f",
+  "regex": "IFLOGIC   = 0"
+ },
+ {
+  "id": "ffe-f7-init-ubd",
+  "type": "regex_in_file",
+  "doc": "FMINIT default bulk densities",
+  "file": "fire/base/fminit.f",
+  "regex": "UBD\\(1\\)    = 0\\.10\\s*\\n\\s*UBD\\(2\\)    = 0\\.75"
+ },
+ {
+  "id": "ffe-f8-eff-yrscyc",
+  "type": "regex_in_file",
+  "doc": "FMEFF years left in the cycle",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "YRSCYC = FLOAT\\( IY\\(ICYC\\+1\\)-IYR \\)"
+ },
+ {
+  "id": "ffe-f8-eff-bcr",
+  "type": "regex_in_file",
+  "doc": "FMEFF burns the crowns of the snags in a crown fire",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "BCR = CRBURN \\* CWD2B\\(IDC,ISZ,ITM\\)\\*PSBURN/100"
+ },
+ {
+  "id": "ffe-f8-eff-rannget",
+  "type": "regex_in_file",
+  "doc": "FMEFF saves the generator",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "CALL RANNGET\\(SAVESO\\)"
+ },
+ {
+  "id": "ffe-f8-eff-rannput",
+  "type": "regex_in_file",
+  "doc": "FMEFF restores the generator",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "CALL RANNPUT\\(SAVESO\\)"
+ },
+ {
+  "id": "ffe-f8-eff-psburn",
+  "type": "regex_in_file",
+  "doc": "FMEFF tests the record against PSBURN",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "IF \\(XRAN \\.GT\\. PSBURN\\) THEN"
+ },
+ {
+  "id": "ffe-f8-eff-crl",
+  "type": "regex_in_file",
+  "doc": "FMEFF crown length",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "CRL = HT\\(I\\) \\* \\(FLOAT\\(FMICR\\(I\\)\\) / 100\\.0\\)"
+ },
+ {
+  "id": "ffe-f8-eff-sl",
+  "type": "regex_in_file",
+  "doc": "FMEFF scorch length",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "SL  = SCH - \\(HT\\(I\\) - CRL\\)"
+ },
+ {
+  "id": "ffe-f8-eff-csv",
+  "type": "regex_in_file",
+  "doc": "FMEFF crown volume scorched",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "CSV = 100\\.0 \\* \\(SL \\* \\(2\\.0 \\* CRL - SL\\) / \\(CRL \\* CRL\\)\\)"
+ },
+ {
+  "id": "ffe-f8-eff-xm",
+  "type": "regex_in_file",
+  "doc": "FMEFF logistic equation, bark term",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "XM = EXP\\(-1\\.941 \\+ 6\\.316 \\* \\(1 - EXP\\(-FMBRKT\\(DBH\\(I\\),KSP\\)\\)\\)"
+ },
+ {
+  "id": "ffe-f8-eff-xm2",
+  "type": "regex_in_file",
+  "doc": "FMEFF logistic equation, crown term",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "- \\.000535 \\* CSV \\* CSV\\)"
+ },
+ {
+  "id": "ffe-f8-eff-pmort",
+  "type": "regex_in_file",
+  "doc": "FMEFF probability of mortality",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "PMORT = \\(1\\.0 / \\(1\\.0 \\+ XM\\)\\)"
+ },
+ {
+  "id": "ffe-f8-eff-charht",
+  "type": "regex_in_file",
+  "doc": "FMEFF char height",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "CHARHT = FLAME\\*\\.7"
+ },
+ {
+  "id": "ffe-f8-eff-mortb0",
+  "type": "regex_in_file",
+  "doc": "FMEFF coefficients b0 of SN and CS",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "DATA     MORTB0 / 1\\.0229, 0\\.1683, 1\\.2165, 0\\.8221, 2\\.775 /"
+ },
+ {
+  "id": "ffe-f8-eff-mortb1",
+  "type": "regex_in_file",
+  "doc": "FMEFF coefficients b1 of SN and CS",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "DATA     MORTB1 / -0\\.2646, -0\\.1332, -0\\.4758, -0\\.4098, -1\\.1224 /"
+ },
+ {
+  "id": "ffe-f8-eff-mortb2",
+  "type": "regex_in_file",
+  "doc": "FMEFF coefficients b2 of SN and CS",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "DATA     MORTB2 / 2\\.6232, 3\\.4152, 6\\.0415, 8\\.4682, 2\\.8312 /"
+ },
+ {
+  "id": "ffe-f8-eff-sn-xm",
+  "type": "regex_in_file",
+  "doc": "FMEFF SN and CS logistic equation, diameter",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "MORTB1\\(MORTGP\\)\\*DBH\\(I\\)\\*2\\.54 \\+"
+ },
+ {
+  "id": "ffe-f8-eff-sn-xm2",
+  "type": "regex_in_file",
+  "doc": "FMEFF SN and CS logistic equation, char",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "MORTB2\\(MORTGP\\)\\*CHARHT/3\\.28\\)"
+ },
+ {
+  "id": "ffe-f8-eff-mnmort",
+  "type": "regex_in_file",
+  "doc": "FMEFF limit of the exponent",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "MNMORT = ALOG\\(1/\\.000001 - 1\\)"
+ },
+ {
+  "id": "ffe-f8-eff-sn-group1",
+  "type": "regex_in_file",
+  "doc": "FMEFF SN group 1",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "CASE \\(63,74\\)      ! white oak and chestnut oak"
+ },
+ {
+  "id": "ffe-f8-eff-cs-group1",
+  "type": "regex_in_file",
+  "doc": "FMEFF CS group 1",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "CASE \\(47,59\\)      ! white oak and chestnut oak"
+ },
+ {
+  "id": "ffe-f8-eff-es",
+  "type": "regex_in_file",
+  "doc": "FMEFF Engelmann spruce minimum",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "IF \\(KSP \\.EQ\\. 8\\) PMORT = MAX\\(0\\.8, PMORT\\)"
+ },
+ {
+  "id": "ffe-f8-eff-ls-conifer",
+  "type": "regex_in_file",
+  "doc": "FMEFF LS conifers before greenup",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "IF \\(\\(BURNSEAS \\.LE\\. 2\\) \\.AND\\. \\(KSP \\.LE\\. 14\\)\\) PMORT = PMORT/2"
+ },
+ {
+  "id": "ffe-f8-eff-ls-bf",
+  "type": "regex_in_file",
+  "doc": "FMEFF LS balsam fir minimum",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "IF \\(KSP \\.EQ\\. 8\\) PMORT = MAX\\(0\\.7, PMORT\\)"
+ },
+ {
+  "id": "ffe-f8-eff-ls-small",
+  "type": "regex_in_file",
+  "doc": "FMEFF LS species that die under 4 inches",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "CASE \\(18,19,26,27,51,52\\)"
+ },
+ {
+  "id": "ffe-f8-eff-ls-small1",
+  "type": "regex_in_file",
+  "doc": "FMEFF LS hardwoods of 1 inch or less die",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "IF \\(\\(KSP \\.GT\\. 14\\) \\.AND\\. \\(DBH\\(I\\) \\.LE\\. 1\\)\\) PMORT = 1\\.0"
+ },
+ {
+  "id": "ffe-f8-eff-ne-conifer",
+  "type": "regex_in_file",
+  "doc": "FMEFF NE conifers before greenup",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "IF \\(\\(BURNSEAS \\.LE\\. 2\\) \\.AND\\. \\(KSP \\.LE\\. 25\\)\\) PMORT = PMORT/2"
+ },
+ {
+  "id": "ffe-f8-eff-ne-small",
+  "type": "regex_in_file",
+  "doc": "FMEFF NE species that die under 4 inches",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "CASE \\(26:29,99:100\\)"
+ },
+ {
+  "id": "ffe-f8-eff-dbh1",
+  "type": "regex_in_file",
+  "doc": "FMEFF small trees with a scorched crown die",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "IF \\(DBH\\(I\\) \\.LE\\. 1\\.0 \\.AND\\. CSV \\.GT\\. 50\\.0\\) PMORT = 1\\.0"
+ },
+ {
+  "id": "ffe-f8-eff-mult",
+  "type": "regex_in_file",
+  "doc": "FMEFF multiplier of the mortality",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "PMORT = PMORT\\*FMORTMLT\\(I\\)"
+ },
+ {
+  "id": "ffe-f8-eff-b1",
+  "type": "regex_in_file",
+  "doc": "FMEFF crown fire burns the foliage",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "BCROWN = BCROWN \\+ CRBURN \\* FMPROB\\(I\\) \\* P2T \\* CROWNW\\(I,0\\)"
+ },
+ {
+  "id": "ffe-f8-eff-b2",
+  "type": "regex_in_file",
+  "doc": "FMEFF crown fire burns half of the 0 to 0.25 inch material",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "BCROWN = BCROWN \\+ 0\\.5 \\* CRBURN \\* FMPROB\\(I\\) \\* P2T \\*"
+ },
+ {
+  "id": "ffe-f8-eff-crbnl",
+  "type": "regex_in_file",
+  "doc": "FMEFF length of the crown burned",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "CRBNL = SCH - CRBOT"
+ },
+ {
+  "id": "ffe-f8-eff-propcr",
+  "type": "regex_in_file",
+  "doc": "FMEFF proportion of the crown burned",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "IF \\(CRL\\.GT\\.0\\.\\) PROPCR = CRBNL / CRL"
+ },
+ {
+  "id": "ffe-f8-eff-crw1bn",
+  "type": "regex_in_file",
+  "doc": "FMEFF half of the 0 to 0.25 inch material that burns",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "CRW1BN = 0\\.5 \\* PROPCR \\* CROWNW\\(I,1\\)"
+ },
+ {
+  "id": "ffe-f8-eff-grow",
+  "type": "regex_in_file",
+  "doc": "FMEFF stops the growth of the crown",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "GROW\\(I\\) = -1"
+ },
+ {
+  "id": "ffe-f8-eff-fmicr",
+  "type": "regex_in_file",
+  "doc": "FMEFF new crown ratio",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "FMICR\\(I\\) = IFIX\\(100\\.0 \\* \\(CRL - CRBNL\\) / HT\\(I\\)\\)"
+ },
+ {
+  "id": "ffe-f8-eff-curkil",
+  "type": "regex_in_file",
+  "doc": "FMEFF trees killed",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "CURKIL\\(I\\) = PMORT \\* FMPROB\\(I\\)"
+ },
+ {
+  "id": "ffe-f8-eff-curkil2",
+  "type": "regex_in_file",
+  "doc": "FMEFF trees killed by the crown fire",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "CURKIL\\(I\\) = CURKIL\\(I\\) \\+ CRBURN \\* \\(FMPROB\\(I\\) - CURKIL\\(I\\)\\)"
+ },
+ {
+  "id": "ffe-f8-eff-fmssee",
+  "type": "regex_in_file",
+  "doc": "FMEFF enters the dead trees in the snag list",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "CALL FMSSEE \\(I,ISP\\(I\\),DBH\\(I\\),HT\\(I\\),CURKIL\\(I\\),1,DEBUG,JOSTND\\)"
+ },
+ {
+  "id": "ffe-f8-eff-pomort",
+  "type": "regex_in_file",
+  "doc": "FMEFF potential mortality of a record",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "POMORT = PMORT \\* FMPROB\\(I\\)"
+ },
+ {
+  "id": "ffe-f8-eff-ba",
+  "type": "regex_in_file",
+  "doc": "FMEFF basal area of the potential mortality",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "BAMORT = BAMORT \\+ POMORT \\* \\(DBH\\(I\\) / 24\\.0\\)\\*\\*2"
+ },
+ {
+  "id": "ffe-f8-eff-vol",
+  "type": "regex_in_file",
+  "doc": "FMEFF volume of the potential mortality",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "PVOLKL = PVOLKL \\+ \\(MCFV\\(I\\) \\* POMORT\\)"
+ },
+ {
+  "id": "ffe-f8-eff-volvar",
+  "type": "regex_in_file",
+  "doc": "FMEFF variants with the merchantable volume",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "IF\\(VARACD\\.EQ\\.'CS' \\.OR\\. VARACD\\.EQ\\.'LS'"
+ },
+ {
+  "id": "ffe-f8-eff-pomort-final",
+  "type": "regex_in_file",
+  "doc": "FMEFF potential mortality as a proportion of the basal area",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "IF \\(ICALL \\.NE\\. 0 \\.AND\\. TOTBA \\.NE\\. 0\\) POMORT = BAMORT / TOTBA"
+ },
+ {
+  "id": "ffe-f8-eff-fmsadd",
+  "type": "regex_in_file",
+  "doc": "FMEFF calls FMSADD",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "CALL FMSADD \\(IYR,1\\)"
+ },
+ {
+  "id": "ffe-f8-eff-svmort",
+  "type": "regex_in_file",
+  "doc": "FMEFF reports the mortality to SVS",
+  "file": "fire/vbase/fmeff.f",
+  "regex": "CALL SVMORT\\(1,FIRKIL,IYR\\)"
+ },
+ {
+  "id": "ffe-f8-brkt-ie",
+  "type": "regex_in_file",
+  "doc": "FMBRKT of ie",
+  "file": "fire/ie/fmbrkt.f",
+  "regex": "FMBRKT = DBH\\*B1\\(ISP\\)"
+ },
+ {
+  "id": "ffe-f8-brkt-sn",
+  "type": "regex_in_file",
+  "doc": "FMBRKT of sn",
+  "file": "fire/sn/fmbrkt.f",
+  "regex": "FMBRKT = DBH\\*B1\\(EQNUM\\(ISP\\)\\)"
+ },
+ {
+  "id": "ffe-f8-brkt-sn-sl",
+  "type": "regex_in_file",
+  "doc": "FMBRKT shortleaf pine of sn",
+  "file": "fire/sn/fmbrkt.f",
+  "regex": "IF \\(ISP \\.EQ\\. 5\\) THEN"
+ },
+ {
+  "id": "ffe-f8-brkt-cs-sl",
+  "type": "regex_in_file",
+  "doc": "FMBRKT shortleaf pine of cs",
+  "file": "fire/cs/fmbrkt.f",
+  "regex": "IF \\(ISP \\.EQ\\. 3\\) THEN"
+ },
+ {
+  "id": "ffe-f8-brkt-quad",
+  "type": "regex_in_file",
+  "doc": "FMBRKT quadratic of shortleaf pine",
+  "file": "fire/sn/fmbrkt.f",
+  "regex": "FMBRKT = \\(\\.07 \\+ \\.09\\*DBH\\*2\\.54 - \\.0001\\*DBH\\*DBH\\*2\\.54\\*2\\.54\\)/2\\.54"
+ },
+ {
+  "id": "ffe-f8-main-mult1",
+  "type": "regex_in_file",
+  "doc": "FMMAIN resets the multiplier",
+  "file": "fire/base/fmmain.f",
+  "regex": "FMORTMLT = 1\\."
+ },
+ {
+  "id": "ffe-f8-main-act",
+  "type": "regex_in_file",
+  "doc": "FMMAIN reads FMORTMLT",
+  "file": "fire/base/fmmain.f",
+  "regex": "DATA     MYACTS/2554/"
+ },
+ {
+  "id": "ffe-f8-main-range",
+  "type": "regex_in_file",
+  "doc": "FMMAIN diameter range of FMORTMLT",
+  "file": "fire/base/fmmain.f",
+  "regex": "IF \\(DBH\\(I\\)\\.GE\\.PRMS\\(3\\) \\.AND\\. DBH\\(I\\)\\.LT\\.PRMS\\(4\\)\\)"
+ },
+ {
+  "id": "ffe-f8-main-smoke",
+  "type": "regex_in_file",
+  "doc": "FMMAIN resets the smoke",
+  "file": "fire/base/fmmain.f",
+  "regex": "SMOKE\\(1\\) = 0\\.0"
+ },
+ {
+  "id": "ffe-f8-gradd-1",
+  "type": "regex_in_file",
+  "doc": "GRADD calls FMKILL with 1",
+  "file": "base/gradd.f",
+  "regex": "CALL FMKILL\\(1\\)"
+ },
+ {
+  "id": "ffe-f8-gradd-2",
+  "type": "regex_in_file",
+  "doc": "GRADD calls FMKILL with 2",
+  "file": "base/gradd.f",
+  "regex": "CALL FMKILL\\(2\\)"
+ },
+ {
+  "id": "ffe-f8-kill-ishag",
+  "type": "regex_in_file",
+  "doc": "FMKILL sprout age",
+  "file": "fire/base/fmkill.f",
+  "regex": "IF \\(\\(IY\\(ICYC\\+1\\) - BURNYR\\) \\.LE\\. IFINT\\) THEN"
+ },
+ {
+  "id": "ffe-f8-kill-ishag2",
+  "type": "regex_in_file",
+  "doc": "FMKILL sprout age from the pile burn",
+  "file": "fire/base/fmkill.f",
+  "regex": "ISHAG = IY\\(ICYC\\+1\\)-PBURNYR"
+ },
+ {
+  "id": "ffe-f8-kill-estump",
+  "type": "regex_in_file",
+  "doc": "FMKILL stumps for sprouting",
+  "file": "fire/base/fmkill.f",
+  "regex": "CALL ESTUMP \\(ISP\\(I\\),DBH\\(I\\),FIRKIL\\(I\\),ITRE\\(I\\),ISHAG\\)"
+ },
+ {
+  "id": "ffe-f8-kill-wk2",
+  "type": "regex_in_file",
+  "doc": "FMKILL raises WK2",
+  "file": "fire/base/fmkill.f",
+  "regex": "IF \\(FIRKIL\\(I\\) \\.GT\\. WK2\\(I\\)\\) WK2\\(I\\) = FIRKIL\\(I\\)"
+ },
+ {
+  "id": "ffe-f8-kill-icr",
+  "type": "regex_in_file",
+  "doc": "FMKILL gives the crown ratio to FVS",
+  "file": "fire/base/fmkill.f",
+  "regex": "ICR\\(I\\) = -FMICR\\(I\\)"
+ },
+ {
+  "id": "ffe-f8-kill-fmssee2",
+  "type": "regex_in_file",
+  "doc": "FMKILL enters the other mortality in the snag list",
+  "file": "fire/base/fmkill.f",
+  "regex": "CALL FMSSEE \\(I,ISP\\(I\\),DBH\\(I\\),HT\\(I\\),WK2\\(I\\)-FIRKIL\\(I\\),"
+ },
+ {
+  "id": "ffe-f8-kill-fmsadd",
+  "type": "regex_in_file",
+  "doc": "FMKILL calls FMSADD with the source 4",
+  "file": "fire/base/fmkill.f",
+  "regex": "CALL FMSADD \\(YEAR,4\\)"
+ },
+ {
+  "id": "ffe-f8-cons-ev1",
+  "type": "regex_in_file",
+  "doc": "FMCONS sets FIRE",
+  "file": "fire/ie/fmcons.f",
+  "regex": "CALL EVSET4\\(20,1\\.0\\)"
+ },
+ {
+  "id": "ffe-f8-cons-ev2",
+  "type": "regex_in_file",
+  "doc": "FMCONS sets FIREYEAR",
+  "file": "fire/ie/fmcons.f",
+  "regex": "CALL EVSET4\\(23,FLOAT\\(IYR\\)\\)"
+ },
+ {
+  "id": "ffe-f8-cons-pdia",
+  "type": "regex_in_file",
+  "doc": "FMCONS mean diameters of the large classes",
+  "file": "fire/ie/fmcons.f",
+  "regex": "DATA PDIA / 4\\.0, 8\\.0, 15\\.0, 15\\.0, 15\\.0, 15\\.0 /"
+ },
+ {
+  "id": "ffe-f8-cons-natural3",
+  "type": "regex_in_file",
+  "doc": "FMCONS natural 1 to 3 inch fuels",
+  "file": "fire/ie/fmcons.f",
+  "regex": "PRBURN\\(1,3\\) = 0\\.65"
+ },
+ {
+  "id": "ffe-f8-cons-m1",
+  "type": "regex_in_file",
+  "doc": "FMCONS activity fuels, wet limit",
+  "file": "fire/ie/fmcons.f",
+  "regex": "IF \\(MOIS\\(1,2\\) \\.LT\\. 0\\.137\\) THEN"
+ },
+ {
+  "id": "ffe-f8-cons-m2",
+  "type": "regex_in_file",
+  "doc": "FMCONS activity fuels, dry limit",
+  "file": "fire/ie/fmcons.f",
+  "regex": "ELSEIF \\(MOIS\\(1,2\\) \\.GT\\. 0\\.34\\) THEN"
+ },
+ {
+  "id": "ffe-f8-cons-cons",
+  "type": "regex_in_file",
+  "doc": "FMCONS activity fuels, proportion",
+  "file": "fire/ie/fmcons.f",
+  "regex": "CONS = \\(167\\.0 - 4\\.89 \\* MOIS\\(1,2\\) \\* 100\\.0\\) / 100\\.0"
+ },
+ {
+  "id": "ffe-f8-cons-natdia",
+  "type": "regex_in_file",
+  "doc": "FMCONS natural diameter reduction",
+  "file": "fire/ie/fmcons.f",
+  "regex": "DIARED = 3\\.38 - 0\\.027 \\* MOIS\\(1,4\\) \\* 100\\.0"
+ },
+ {
+  "id": "ffe-f8-cons-actdia",
+  "type": "regex_in_file",
+  "doc": "FMCONS activity diameter reduction",
+  "file": "fire/ie/fmcons.f",
+  "regex": "DIARED = 4\\.35 - 0\\.096 \\* MOIS\\(1,4\\) \\* 100\\.0"
+ },
+ {
+  "id": "ffe-f8-cons-lim1",
+  "type": "regex_in_file",
+  "doc": "FMCONS natural limit of the moisture",
+  "file": "fire/ie/fmcons.f",
+  "regex": "IF \\(MOIS\\(1,4\\) \\.GT\\. 1\\.25 \\.OR\\. DIARED \\.LT\\. 0\\.\\) DIARED = 0\\.0"
+ },
+ {
+  "id": "ffe-f8-cons-lim2",
+  "type": "regex_in_file",
+  "doc": "FMCONS activity limit of the moisture",
+  "file": "fire/ie/fmcons.f",
+  "regex": "IF \\(MOIS\\(1,4\\) \\.GT\\. 0\\.45 \\.OR\\. DIARED \\.LT\\. 0\\.\\) DIARED = 0\\.0"
+ },
+ {
+  "id": "ffe-f8-cons-cons2",
+  "type": "regex_in_file",
+  "doc": "FMCONS proportion of the large classes",
+  "file": "fire/ie/fmcons.f",
+  "regex": "CONS = 1\\.0 - \\(\\(PDIA\\(IL-3\\) - DIARED\\) / PDIA\\(IL-3\\)\\)\\*\\*2"
+ },
+ {
+  "id": "ffe-f8-cons-duff",
+  "type": "regex_in_file",
+  "doc": "FMCONS duff",
+  "file": "fire/ie/fmcons.f",
+  "regex": "PRDUF = 83\\.7 - 0\\.426 \\* MOIS\\(1,5\\) \\* 100\\.0"
+ },
+ {
+  "id": "ffe-f8-cons-exposr",
+  "type": "regex_in_file",
+  "doc": "FMCONS mineral soil exposure",
+  "file": "fire/ie/fmcons.f",
+  "regex": "EXPOSR = -8\\.98 \\+ 0\\.899 \\* PRDUF"
+ },
+ {
+  "id": "ffe-f8-cons-exposr10",
+  "type": "regex_in_file",
+  "doc": "FMCONS limit of the exposure",
+  "file": "fire/ie/fmcons.f",
+  "regex": "IF \\(PRDUF \\.LT\\. 10\\.0\\) EXPOSR = 0\\.0"
+ },
+ {
+  "id": "ffe-f8-cons-live",
+  "type": "regex_in_file",
+  "doc": "FMCONS live fuels",
+  "file": "fire/ie/fmcons.f",
+  "regex": "PLVBRN\\(1\\) = 1\\.0\\s*\\n\\s*PLVBRN\\(2\\) = 0\\.6"
+ },
+ {
+  "id": "ffe-f8-cons-psburn",
+  "type": "regex_in_file",
+  "doc": "FMCONS scales by PSBURN",
+  "file": "fire/ie/fmcons.f",
+  "regex": "PRBURN\\(1,I\\) = PRBURN\\(1,I\\)\\*PSBURN/100"
+ },
+ {
+  "id": "ffe-f8-cons-piles",
+  "type": "regex_in_file",
+  "doc": "FMCONS piles",
+  "file": "fire/ie/fmcons.f",
+  "regex": "EXPOSR = PLAREA \\* 100\\."
+ },
+ {
+  "id": "ffe-f8-cons-minsoil",
+  "type": "regex_in_file",
+  "doc": "FMCONS sets MINSOIL",
+  "file": "fire/ie/fmcons.f",
+  "regex": "CALL EVSET4\\(21,EXPOSR\\)"
+ },
+ {
+  "id": "ffe-f8-cons-burnprep",
+  "type": "regex_in_file",
+  "doc": "FMCONS schedules the burn preparation",
+  "file": "fire/ie/fmcons.f",
+  "regex": "CALL OPADD \\(IYR,491,0,1,PRMS,KODE\\)"
+ },
+ {
+  "id": "ffe-f8-cons-tally",
+  "type": "regex_in_file",
+  "doc": "FMCONS schedules the tally",
+  "file": "fire/ie/fmcons.f",
+  "regex": "CALL OPADD \\(IYR,427,0,1,PRMS,KODE\\)"
+ },
+ {
+  "id": "ffe-f8-cons-burned",
+  "type": "regex_in_file",
+  "doc": "FMCONS stores the consumption",
+  "file": "fire/ie/fmcons.f",
+  "regex": "BURNED\\(I,J\\) = BURNZ\\(I,J\\) \\* PRBURN\\(I,J\\)"
+ },
+ {
+  "id": "ffe-f8-cons-im",
+  "type": "regex_in_file",
+  "doc": "FMCONS moisture class of the smoke",
+  "file": "fire/ie/fmcons.f",
+  "regex": "IF \\(MOIS\\(1,4\\) \\.LE\\. \\.20\\) THEN"
+ },
+ {
+  "id": "ffe-f8-cons-im2",
+  "type": "regex_in_file",
+  "doc": "FMCONS moisture class of the smoke, second limit",
+  "file": "fire/ie/fmcons.f",
+  "regex": "ELSEIF \\(MOIS\\(1,4\\) \\.LE\\. \\.375\\) THEN"
+ },
+ {
+  "id": "ffe-f8-cons-emfacl",
+  "type": "regex_in_file",
+  "doc": "FMCONS emission factors of the live fuels",
+  "file": "fire/ie/fmcons.f",
+  "regex": "DATA EMFACL /4\\*21\\.3,4\\*25\\.1/"
+ },
+ {
+  "id": "ffe-f8-cons-burncr",
+  "type": "regex_in_file",
+  "doc": "FMCONS crown in the smoke",
+  "file": "fire/ie/fmcons.f",
+  "regex": "TSMOKE = TSMOKE \\+ BURNCR \\* EMFACL\\(4,IPM\\)"
+ },
+ {
+  "id": "ffe-f8-fout-smoke",
+  "type": "regex_in_file",
+  "doc": "FMFOUT converts the smoke to tons",
+  "file": "fire/vbase/fmfout.f",
+  "regex": "SMOKE\\(1\\) = SMOKE\\(1\\) \\* P2T"
+ },
+ {
+  "id": "ffe-f8-so-hfcorr",
+  "type": "regex_in_file",
+  "doc": "FMCONS of so, correction of the moisture",
+  "file": "fire/so/fmcons.f",
+  "regex": "HFCORR = 0\\.5 \\* BURNZ\\(1,3\\)"
+ },
+ {
+  "id": "ffe-f8-so-dfred",
+  "type": "regex_in_file",
+  "doc": "FMCONS of so, reduction of the duff",
+  "file": "fire/so/fmcons.f",
+  "regex": "DFRED = 0\\.323 \\+ 1\\.034 \\+ SQRT\\(XDIA4\\)"
+ },
+ {
+  "id": "ffe-f8-bc-wfc",
+  "type": "regex_in_file",
+  "doc": "FMCONS of bc, fine woody consumption",
+  "file": "canada/fire/bc/fmcons.f",
+  "regex": "WFC = 1\\.5 \\* \\(1 - EXP\\(-0\\.0201 \\* BUI\\)\\)"
+ },
+ {
+  "id": "ffe-f8-bc-ffc",
+  "type": "regex_in_file",
+  "doc": "FMCONS of bc, forest floor consumption",
+  "file": "canada/fire/bc/fmcons.f",
+  "regex": "FFC = -\\.216 \\* \\.009\\*CFIM_BD \\+ 0\\.014\\*BUI"
+ },
+ {
+  "id": "ffe-f8-bc-dmc",
+  "type": "regex_in_file",
+  "doc": "FMCONS of bc, duff moisture code",
+  "file": "canada/fire/bc/fmcons.f",
+  "regex": "DMC = 244\\.7 - 43\\.4\\*LOG\\(100\\*MOIS\\(1,5\\)-20\\)"
+ },
+ {
+  "id": "ffe-f8-bc-input25",
+  "type": "regex_in_file",
+  "doc": "FMCONS of bc, surface fuel burned",
+  "file": "canada/fire/bc/fmcons.f",
+  "regex": "CFIM_INPUT\\(25\\) = PRBURN\\(1,1\\) \\* ACTWFC"
+ },
+ {
+  "id": "ffe-f8-sh-keyword",
+  "type": "regex_in_file",
+  "doc": "SOILHEAT sets the soil type",
+  "file": "fire/base/fmin.f",
+  "regex": "IF \\(SOILTP \\.GT\\. 5\\) SOILTP = 5"
+ },
+ {
+  "id": "ffe-f8-sh-return",
+  "type": "regex_in_file",
+  "doc": "FMSOILHEAT returns without SOILHEAT",
+  "file": "fire/vbase/fmsoilheat.f",
+  "regex": "IF \\(ISHEATB \\.EQ\\. 9999\\) RETURN"
+ },
+ {
+  "id": "ffe-f8-sh-duff",
+  "type": "regex_in_file",
+  "doc": "FMSOILHEAT minimum duff load",
+  "file": "fire/vbase/fmsoilheat.f",
+  "regex": "fofem_input \\( 12 \\+1\\) = MAX \\(0\\.45, fofem_input \\( 12 \\+1\\)\\)"
+ },
+ {
+  "id": "ffe-f8-sh-depth",
+  "type": "regex_in_file",
+  "doc": "FMSOILHEAT duff depth",
+  "file": "fire/vbase/fmsoilheat.f",
+  "regex": "fofem_input \\( 13 \\+1\\) = \\(CWD\\(3,11,1,5\\) \\+ CWD\\(3,11,2,5\\)\\)/12"
+ },
+ {
+  "id": "ffe-f8-sh-soilmois",
+  "type": "regex_in_file",
+  "doc": "FMSOILHEAT soil moisture",
+  "file": "fire/vbase/fmsoilheat.f",
+  "regex": "soilmois=ALGSLP\\(MOIS\\(1,5\\),DUFFCAT,SMCAT,4\\)"
+ },
+ {
+  "id": "ffe-f8-sh-smcat",
+  "type": "regex_in_file",
+  "doc": "FMSOILHEAT soil moisture classes",
+  "file": "fire/vbase/fmsoilheat.f",
+  "regex": "data SMCAT /5,10,15,25/"
+ },
+ {
+  "id": "ffe-f8-sh-region-ne",
+  "type": "regex_in_file",
+  "doc": "FMSOILHEAT region of the northeastern variants",
+  "file": "fire/vbase/fmsoilheat.f",
+  "regex": "CASE \\('CS','LS','NE','ON'\\)\\s*\\n\\s*regnum = 4"
+ },
+ {
+  "id": "ffe-f8-sh-region-se",
+  "type": "regex_in_file",
+  "doc": "FMSOILHEAT region of sn",
+  "file": "fire/vbase/fmsoilheat.f",
+  "regex": "CASE \\('SN'\\)\\s*\\n\\s*regnum = 3"
+ },
+ {
+  "id": "ffe-f8-sh-call",
+  "type": "regex_in_file",
+  "doc": "FMSOILHEAT calls FM_FOFEM",
+  "file": "fire/vbase/fmsoilheat.f",
+  "regex": "fofem_rc = fm_fofem\\(fofem_input,fofem_output,fofem_msg\\)"
+ },
+ {
+  "id": "ffe-f8-fof-cm",
+  "type": "regex_in_file",
+  "doc": "FM_FOFEM runs the consumption manager",
+  "file": "fire/fofem/fm_fofem.c",
+  "regex": "i = CM_Mngr \\(&s_CI, &s_CO, gcr_EM\\);"
+ },
+ {
+  "id": "ffe-f8-fof-sh",
+  "type": "regex_in_file",
+  "doc": "FM_FOFEM runs the soil heating manager",
+  "file": "fire/fofem/fm_fofem.c",
+  "regex": "i = SH_Mngr \\(&s_SI, &s_SO, \"\", gcr_EM\\);"
+ },
+ {
+  "id": "ffe-f8-fof-layers",
+  "type": "regex_in_file",
+  "doc": "FOFEM soil layers",
+  "file": "fire/fofem/fof_sh.h",
+  "regex": "#define e_mplus1 14"
+ },
+ {
+  "id": "ffe-f8-fof-max1",
+  "type": "regex_in_file",
+  "doc": "FOFEM first temperature",
+  "file": "fire/fofem/fof_sh.h",
+  "regex": "#define e_Max1 60"
+ },
+ {
+  "id": "ffe-f8-fof-max2",
+  "type": "regex_in_file",
+  "doc": "FOFEM second temperature",
+  "file": "fire/fofem/fof_sh.h",
+  "regex": "#define e_Max2 275"
+ },
+ {
+  "id": "ffe-f9-main-dout",
+  "type": "regex_in_file",
+  "doc": "FMMAIN calls FMDOUT",
+  "file": "fire/base/fmmain.f",
+  "regex": "CALL FMDOUT \\(IYR\\)"
+ },
+ {
+  "id": "ffe-f9-main-crbout",
+  "type": "regex_in_file",
+  "doc": "FMMAIN calls FMCRBOUT",
+  "file": "fire/base/fmmain.f",
+  "regex": "CALL FMCRBOUT \\(IYR\\)"
+ },
+ {
+  "id": "ffe-f9-main-chrvout",
+  "type": "regex_in_file",
+  "doc": "FMMAIN calls FMCHRVOUT",
+  "file": "fire/base/fmmain.f",
+  "regex": "CALL FMCHRVOUT \\(IYR\\)"
+ },
+ {
+  "id": "ffe-f9-bio-b0a",
+  "type": "regex_in_file",
+  "doc": "FMCBIO coefficients b0",
+  "file": "fire/base/fmcbio.f",
+  "regex": "-2\\.0336, -2\\.2304, -2\\.5384, -2\\.5356, -2\\.0773,"
+ },
+ {
+  "id": "ffe-f9-bio-b0a2",
+  "type": "regex_in_file",
+  "doc": "FMCBIO coefficients b0, second line",
+  "file": "fire/base/fmcbio.f",
+  "regex": "-2\\.2094, -1\\.9123, -2\\.4800, -2\\.0127, -0\\.7152/"
+ },
+ {
+  "id": "ffe-f9-bio-b1a",
+  "type": "regex_in_file",
+  "doc": "FMCBIO coefficients b1",
+  "file": "fire/base/fmcbio.f",
+  "regex": "2\\.2592,  2\\.4435,  2\\.4814,  2\\.4349,  2\\.3323,"
+ },
+ {
+  "id": "ffe-f9-bio-b1a2",
+  "type": "regex_in_file",
+  "doc": "FMCBIO coefficients b1, second line",
+  "file": "fire/base/fmcbio.f",
+  "regex": "2\\.3867,  2\\.3651,  2\\.4835,  2\\.4342,  1\\.7029/"
+ },
+ {
+  "id": "ffe-f9-bio-b0m",
+  "type": "regex_in_file",
+  "doc": "FMCBIO merchantable coefficients b0",
+  "file": "fire/base/fmcbio.f",
+  "regex": "DATA B0M/ -0\\.3737, -0\\.3065/"
+ },
+ {
+  "id": "ffe-f9-bio-b1m",
+  "type": "regex_in_file",
+  "doc": "FMCBIO merchantable coefficients b1",
+  "file": "fire/base/fmcbio.f",
+  "regex": "DATA B1M/ -1\\.8055, -5\\.4240/"
+ },
+ {
+  "id": "ffe-f9-bio-b0b",
+  "type": "regex_in_file",
+  "doc": "FMCBIO root coefficients b0",
+  "file": "fire/base/fmcbio.f",
+  "regex": "DATA B0B/ -1\\.5619, -1\\.6911/"
+ },
+ {
+  "id": "ffe-f9-bio-b1b",
+  "type": "regex_in_file",
+  "doc": "FMCBIO root coefficients b1",
+  "file": "fire/base/fmcbio.f",
+  "regex": "DATA B1B/  0\\.6614,  0\\.8160/"
+ },
+ {
+  "id": "ffe-f9-bio-grp",
+  "type": "regex_in_file",
+  "doc": "FMCBIO hardwood groups",
+  "file": "fire/base/fmcbio.f",
+  "regex": "IF \\(IGRP \\.GT\\. 5\\) JGRP = 2"
+ },
+ {
+  "id": "ffe-f9-bio-dcm",
+  "type": "regex_in_file",
+  "doc": "FMCBIO diameter in centimeters",
+  "file": "fire/base/fmcbio.f",
+  "regex": "DCM    = D \\* INtoCM"
+ },
+ {
+  "id": "ffe-f9-bio-kg",
+  "type": "regex_in_file",
+  "doc": "FMCBIO conversion to tons",
+  "file": "fire/base/fmcbio.f",
+  "regex": "KGtoTI = TMtoTI / 1000\\."
+ },
+ {
+  "id": "ffe-f9-bio-abio",
+  "type": "regex_in_file",
+  "doc": "FMCBIO aboveground biomass",
+  "file": "fire/base/fmcbio.f",
+  "regex": "ABIO = EXP\\(B0A\\(IGRP\\) \\+ B1A\\(IGRP\\)\\*LOG\\(DCM\\)\\)"
+ },
+ {
+  "id": "ffe-f9-bio-rbio",
+  "type": "regex_in_file",
+  "doc": "FMCBIO coarse roots",
+  "file": "fire/base/fmcbio.f",
+  "regex": "RBIO = ABIO \\* EXP\\(B0B\\(JGRP\\) \\+ \\(B1B\\(JGRP\\) / DCM\\)\\)"
+ },
+ {
+  "id": "ffe-f9-bio-small",
+  "type": "regex_in_file",
+  "doc": "FMCBIO small trees",
+  "file": "fire/base/fmcbio.f",
+  "regex": "ABIO = ABIO \\* \\(DCM / 2\\.5\\)"
+ },
+ {
+  "id": "ffe-f9-bio-small-r",
+  "type": "regex_in_file",
+  "doc": "FMCBIO small trees, roots",
+  "file": "fire/base/fmcbio.f",
+  "regex": "RBIO = ABIO \\* EXP\\(B0B\\(JGRP\\) \\+ \\(B1B\\(JGRP\\) / 2\\.5\\)\\)"
+ },
+ {
+  "id": "ffe-f9-bio-mbio",
+  "type": "regex_in_file",
+  "doc": "FMCBIO merchantable biomass",
+  "file": "fire/base/fmcbio.f",
+  "regex": "MBIO = ABIO \\* EXP\\(B0M\\(JGRP\\) \\+ \\(B1M\\(JGRP\\) / DCM\\)\\)"
+ },
+ {
+  "id": "ffe-f9-bio-dbhmin",
+  "type": "regex_in_file",
+  "doc": "FMCBIO merchantable limit",
+  "file": "fire/base/fmcbio.f",
+  "regex": "IF \\(D \\.GE\\. DBHMIN\\(KSP\\)\\)"
+ },
+ {
+  "id": "ffe-f9-dout-biolive",
+  "type": "regex_in_file",
+  "doc": "FMDOUT BIOLIVE",
+  "file": "fire/base/fmdout.f",
+  "regex": "BIOLIVE = TOTFOL \\+ TOTLIV\\(1\\) \\+ TOTLIV\\(2\\)"
+ },
+ {
+  "id": "ffe-f9-dout-biosnag",
+  "type": "regex_in_file",
+  "doc": "FMDOUT BIOSNAG",
+  "file": "fire/base/fmdout.f",
+  "regex": "BIOSNAG = TOTSNG\\(1\\) \\+ TOTSNG\\(2\\)"
+ },
+ {
+  "id": "ffe-f9-dout-bioddw",
+  "type": "regex_in_file",
+  "doc": "FMDOUT BIODDW",
+  "file": "fire/base/fmdout.f",
+  "regex": "BIODDW = SMALL2 \\+ LARGE2"
+ },
+ {
+  "id": "ffe-f9-dout-biofl",
+  "type": "regex_in_file",
+  "doc": "FMDOUT BIOFLR",
+  "file": "fire/base/fmdout.f",
+  "regex": "BIOFLR = TOTLIT \\+ TOTDUF"
+ },
+ {
+  "id": "ffe-f9-dout-bioshrb",
+  "type": "regex_in_file",
+  "doc": "FMDOUT BIOSHRB",
+  "file": "fire/base/fmdout.f",
+  "regex": "BIOSHRB = FLIVE\\(1\\) \\+ FLIVE\\(2\\)"
+ },
+ {
+  "id": "ffe-f9-dout-biorem1",
+  "type": "regex_in_file",
+  "doc": "FMDOUT BIOREM(1)",
+  "file": "fire/base/fmdout.f",
+  "regex": "BIOREM\\(1\\) = BIOREM\\(1\\) \\+ TONRMS \\+ TONRMC"
+ },
+ {
+  "id": "ffe-f9-dout-biorem2",
+  "type": "regex_in_file",
+  "doc": "FMDOUT BIOREM(2)",
+  "file": "fire/base/fmdout.f",
+  "regex": "BIOREM\\(2\\) = TONREM"
+ },
+ {
+  "id": "ffe-f9-dout-tonrem",
+  "type": "regex_in_file",
+  "doc": "FMDOUT weight removed",
+  "file": "fire/base/fmdout.f",
+  "regex": "TONREM = TONRMS \\+ TONRMH \\+ TONRMC"
+ },
+ {
+  "id": "ffe-f9-dout-biocon1",
+  "type": "regex_in_file",
+  "doc": "FMDOUT BIOCON(1)",
+  "file": "fire/base/fmdout.f",
+  "regex": "BIOCON\\(1\\) = BURNED\\(3,10\\) \\+ BURNED\\(3,11\\)"
+ },
+ {
+  "id": "ffe-f9-dout-biocon2",
+  "type": "regex_in_file",
+  "doc": "FMDOUT BIOCON(2)",
+  "file": "fire/base/fmdout.f",
+  "regex": "BIOCON\\(2\\) = TOTCON - BIOCON\\(1\\)"
+ },
+ {
+  "id": "ffe-f9-dout-totcon",
+  "type": "regex_in_file",
+  "doc": "FMDOUT total consumed",
+  "file": "fire/base/fmdout.f",
+  "regex": "TOTCON = TOTCON \\+ BURNLV\\(1\\) \\+ BURNLV\\(2\\) \\+ BURNCR"
+ },
+ {
+  "id": "ffe-f9-dout-3in",
+  "type": "regex_in_file",
+  "doc": "FMDOUT stems of 3 inches or less",
+  "file": "fire/base/fmdout.f",
+  "regex": "IF \\(D \\.LE\\. 3\\.0\\) THEN"
+ },
+ {
+  "id": "ffe-f9-dout-soft",
+  "type": "regex_in_file",
+  "doc": "FMDOUT density of the soft down wood",
+  "file": "fire/base/fmdout.f",
+  "regex": "CWDDEN\\(1,L\\) = 18\\.72"
+ },
+ {
+  "id": "ffe-f9-dout-hard",
+  "type": "regex_in_file",
+  "doc": "FMDOUT density of the hard down wood",
+  "file": "fire/base/fmdout.f",
+  "regex": "CWDDEN\\(2,L\\) = 24\\.96"
+ },
+ {
+  "id": "ffe-f9-dout-vol",
+  "type": "regex_in_file",
+  "doc": "FMDOUT down wood volume",
+  "file": "fire/base/fmdout.f",
+  "regex": "CWDVOL\\(I,J,K,L\\) = CWD\\(I,J,K,L\\)\\*2000/CWDDEN\\(K,L\\)"
+ },
+ {
+  "id": "ffe-f9-dout-cov4",
+  "type": "regex_in_file",
+  "doc": "FMDOUT cover of the class 4",
+  "file": "fire/base/fmdout.f",
+  "regex": "CWDCOV\\(I,J,K,L\\) = 0\\.0166\\*CWDVOL\\(I,J,K,L\\)\\*\\*0\\.8715"
+ },
+ {
+  "id": "ffe-f9-dout-cov9",
+  "type": "regex_in_file",
+  "doc": "FMDOUT cover of the class 9",
+  "file": "fire/base/fmdout.f",
+  "regex": "CWDCOV\\(I,J,K,L\\) = 0\\.0949\\*CWDVOL\\(I,J,K,L\\)\\*\\*0\\.5"
+ },
+ {
+  "id": "ffe-f9-dout-dwd",
+  "type": "regex_in_file",
+  "doc": "FMDOUT classes 1 to 3 have no cover",
+  "file": "fire/base/fmdout.f",
+  "regex": "CASE \\(1,2,3\\)"
+ },
+ {
+  "id": "ffe-f9-crb-11",
+  "type": "regex_in_file",
+  "doc": "FMCRBOUT carbon released by fire",
+  "file": "fire/base/fmcrbout.f",
+  "regex": "V\\(11\\) = BIOCON\\(1\\) \\* 0\\.37 \\+ BIOCON\\(2\\) \\* 0\\.50"
+ },
+ {
+  "id": "ffe-f9-crb-050",
+  "type": "regex_in_file",
+  "doc": "FMCRBOUT carbon fraction",
+  "file": "fire/base/fmcrbout.f",
+  "regex": "V\\(I\\) = V\\(I\\) \\* 0\\.50"
+ },
+ {
+  "id": "ffe-f9-crb-037",
+  "type": "regex_in_file",
+  "doc": "FMCRBOUT carbon fraction of the forest floor",
+  "file": "fire/base/fmcrbout.f",
+  "regex": "V\\(I\\) = V\\(I\\) \\* 0\\.37"
+ },
+ {
+  "id": "ffe-f9-crb-metric1",
+  "type": "regex_in_file",
+  "doc": "FMCRBOUT metric tons per hectare",
+  "file": "fire/base/fmcrbout.f",
+  "regex": "V\\(I\\) = V\\(I\\) \\* TItoTM / ACRtoHA"
+ },
+ {
+  "id": "ffe-f9-crb-metric2",
+  "type": "regex_in_file",
+  "doc": "FMCRBOUT metric tons per acre",
+  "file": "fire/base/fmcrbout.f",
+  "regex": "V\\(I\\) = V\\(I\\) \\* TItoTM$"
+ },
+ {
+  "id": "ffe-f9-crb-total",
+  "type": "regex_in_file",
+  "doc": "FMCRBOUT total carbon",
+  "file": "fire/base/fmcrbout.f",
+  "regex": "V\\(9\\) = V\\(1\\)\\+V\\(3\\)\\+V\\(5\\)\\+V\\(6\\)\\+V\\(7\\)\\+V\\(8\\)"
+ },
+ {
+  "id": "ffe-f9-crb-dead",
+  "type": "regex_in_file",
+  "doc": "FMCRBOUT dead roots in the total",
+  "file": "fire/base/fmcrbout.f",
+  "regex": "V\\(9\\) = V\\(9\\) \\+ V\\(4\\)"
+ },
+ {
+  "id": "ffe-f9-crb-notcomputed",
+  "type": "regex_in_file",
+  "doc": "FMCRBOUT dead roots not computed",
+  "file": "fire/base/fmcrbout.f",
+  "regex": "V\\(4\\) = -1\\.0"
+ },
+ {
+  "id": "ffe-f9-crb-rem1",
+  "type": "regex_in_file",
+  "doc": "FMCRBOUT removed carbon, Jenkins",
+  "file": "fire/base/fmcrbout.f",
+  "regex": "V\\(10\\) = BIOREM\\(1\\)"
+ },
+ {
+  "id": "ffe-f9-crb-rem2",
+  "type": "regex_in_file",
+  "doc": "FMCRBOUT removed carbon, FFE",
+  "file": "fire/base/fmcrbout.f",
+  "regex": "V\\(10\\) = BIOREM\\(2\\)"
+ },
+ {
+  "id": "ffe-f9-crb-merch",
+  "type": "regex_in_file",
+  "doc": "FMCRBOUT merchantable stem of the extension",
+  "file": "fire/base/fmcrbout.f",
+  "regex": "V\\(2\\) = V\\(2\\) \\+ FMPROB\\(I\\) \\* VT \\* V2T\\(JS\\)"
+ },
+ {
+  "id": "ffe-f9-crb-lvwest",
+  "type": "regex_in_file",
+  "doc": "FMCRBOUT western variants use the merchantable volume",
+  "file": "fire/base/fmcrbout.f",
+  "regex": "IF \\(LVWEST\\) LMERCH = \\.TRUE\\."
+ },
+ {
+  "id": "ffe-f9-crb-rbio",
+  "type": "regex_in_file",
+  "doc": "FMCRBOUT live roots",
+  "file": "fire/base/fmcrbout.f",
+  "regex": "V\\(3\\) = V\\(3\\) \\+ RBIO"
+ },
+ {
+  "id": "ffe-f9-crb-carbval",
+  "type": "regex_in_file",
+  "doc": "FMCRBOUT stores CARBVAL",
+  "file": "fire/base/fmcrbout.f",
+  "regex": "CARBVAL\\(I\\) = V\\(I\\)"
+ },
+ {
+  "id": "ffe-f9-crb-decay",
+  "type": "regex_in_file",
+  "doc": "FMCRBOUT decay of the dead roots",
+  "file": "fire/base/fmcrbout.f",
+  "regex": "BIOROOT = BIOROOT \\* \\(1\\.0 - CRDCAY\\*X\\)\\*\\*NYRS"
+ },
+ {
+  "id": "ffe-f9-crb-ldcay",
+  "type": "regex_in_file",
+  "doc": "FMCRBOUT decay switch",
+  "file": "fire/base/fmcrbout.f",
+  "regex": "IF \\(CRDCAY \\.GT\\. 0\\.0\\) THEN\\s*\\n\\s*LDCAY = \\.TRUE\\."
+ },
+ {
+  "id": "ffe-f9-chr-fate",
+  "type": "regex_in_file",
+  "doc": "FMCHRVOUT fates",
+  "file": "fire/base/fmchrvout.f",
+  "regex": "V\\(IFATE\\) = V\\(IFATE\\) \\+"
+ },
+ {
+  "id": "ffe-f9-chr-emit",
+  "type": "regex_in_file",
+  "doc": "FMCHRVOUT emissions",
+  "file": "fire/base/fmchrvout.f",
+  "regex": "V\\(4\\) = V\\(4\\) \\+ \\(FATE\\(IPL,IHW,JCYC\\) \\* \\(1\\.0 - XTMP\\)\\)"
+ },
+ {
+  "id": "ffe-f9-chr-kyr",
+  "type": "regex_in_file",
+  "doc": "FMCHRVOUT years since the harvest",
+  "file": "fire/base/fmchrvout.f",
+  "regex": "KYR = IYR - IY\\(JCYC\\) \\+ 1"
+ },
+ {
+  "id": "ffe-f9-chr-101",
+  "type": "regex_in_file",
+  "doc": "FMCHRVOUT limit of the years",
+  "file": "fire/base/fmchrvout.f",
+  "regex": "IF \\(KYR \\.GE\\. 101\\) KYR = 101"
+ },
+ {
+  "id": "ffe-f9-chr-5",
+  "type": "regex_in_file",
+  "doc": "FMCHRVOUT stored carbon",
+  "file": "fire/base/fmchrvout.f",
+  "regex": "V\\(5\\) = V\\(1\\) \\+ V\\(2\\)"
+ },
+ {
+  "id": "ffe-f9-chr-6",
+  "type": "regex_in_file",
+  "doc": "FMCHRVOUT removed carbon",
+  "file": "fire/base/fmchrvout.f",
+  "regex": "V\\(6\\) = V\\(3\\) \\+ V\\(4\\) \\+ V\\(5\\)"
+ },
+ {
+  "id": "ffe-f9-chr-half",
+  "type": "regex_in_file",
+  "doc": "FMCHRVOUT carbon fraction",
+  "file": "fire/base/fmchrvout.f",
+  "regex": "V\\(I\\) = V\\(I\\) \\* 0\\.5"
+ },
+ {
+  "id": "ffe-f9-chr-carbval",
+  "type": "regex_in_file",
+  "doc": "FMCHRVOUT stores CARBVAL",
+  "file": "fire/base/fmchrvout.f",
+  "regex": "CARBVAL\\(11 \\+ I\\) = V\\(I\\)"
+ },
+ {
+  "id": "ffe-f9-scut-fate",
+  "type": "regex_in_file",
+  "doc": "FMSCUT stores the fate",
+  "file": "fire/base/fmscut.f",
+  "regex": "FATE\\(J, K, ICYC\\) = FATE\\(J, K, ICYC\\) \\+ X"
+ },
+ {
+  "id": "ffe-f9-scut-pulp",
+  "type": "regex_in_file",
+  "doc": "FMSCUT pulpwood limit",
+  "file": "fire/base/fmscut.f",
+  "regex": "IF \\(DBH\\(I\\) \\.GT\\. CDBRK\\(K\\)\\)  J = 2"
+ },
+ {
+  "id": "ffe-f9-scut-hw",
+  "type": "regex_in_file",
+  "doc": "FMSCUT hardwood",
+  "file": "fire/base/fmscut.f",
+  "regex": "IF \\(BIOGRP\\(ISP\\(I\\)\\) \\.GT\\. 5\\) K = 2"
+ },
+ {
+  "id": "ffe-f9-scut-biorem",
+  "type": "regex_in_file",
+  "doc": "FMSCUT removed biomass",
+  "file": "fire/base/fmscut.f",
+  "regex": "BIOREM\\(1\\) = BIOREM\\(1\\) \\+ ABIO \\* HRVTRE"
+ },
+ {
+  "id": "ffe-f9-scut-biorem2",
+  "type": "regex_in_file",
+  "doc": "FMSCUT crowns left in the stand",
+  "file": "fire/base/fmscut.f",
+  "regex": "BIOREM\\(1\\) = BIOREM\\(1\\) - LVCRWN"
+ },
+ {
+  "id": "ffe-f9-scut-root",
+  "type": "regex_in_file",
+  "doc": "FMSCUT roots of the cut trees",
+  "file": "fire/base/fmscut.f",
+  "regex": "BIOROOT = BIOROOT \\+ RBIO \\* \\(WK3\\(I\\) - SSNG\\(I\\)\\)"
+ },
+ {
+  "id": "ffe-f9-sadd-10",
+  "type": "regex_in_file",
+  "doc": "FMSADD decay of the roots of the snags of the inventory",
+  "file": "fire/base/fmsadd.f",
+  "regex": "XDCAY = \\(1\\.0 - CRDCAY\\)\\*\\*10"
+ },
+ {
+  "id": "ffe-f9-sadd-yrs",
+  "type": "regex_in_file",
+  "doc": "FMSADD decay of the roots of SNAGINIT",
+  "file": "fire/base/fmsadd.f",
+  "regex": "XDCAY = \\(1\\.0 - CRDCAY\\)\\*\\*PRMS\\(5\\)"
+ },
+ {
+  "id": "ffe-f9-sadd-root",
+  "type": "regex_in_file",
+  "doc": "FMSADD roots of the new snags",
+  "file": "fire/base/fmsadd.f",
+  "regex": "BIOROOT = BIOROOT \\+ \\(RBIO \\* SNGNEW\\(I\\) \\* XDCAY\\)"
+ },
+ {
+  "id": "ffe-f9-fmin-carbrept",
+  "type": "regex_in_file",
+  "doc": "CARBREPT period",
+  "file": "fire/base/fmin.f",
+  "regex": "ICRPTE = IY\\(1\\) \\+ 999"
+ },
+ {
+  "id": "ffe-f9-fmin-carbcut",
+  "type": "regex_in_file",
+  "doc": "CARBCUT period",
+  "file": "fire/base/fmin.f",
+  "regex": "ICHRVE = IY\\(1\\) \\+ 999"
+ },
+ {
+  "id": "ffe-f9-fmin-carbcalc1",
+  "type": "regex_in_file",
+  "doc": "CARBCALC method",
+  "file": "fire/base/fmin.f",
+  "regex": "IF \\(LNOTBK\\(1\\)\\) ICMETH    = MAX\\(0,MIN\\(1,INT\\(ARRAY\\(1\\)\\)\\)\\)"
+ },
+ {
+  "id": "ffe-f9-fmin-carbcalc2",
+  "type": "regex_in_file",
+  "doc": "CARBCALC units",
+  "file": "fire/base/fmin.f",
+  "regex": "IF \\(LNOTBK\\(2\\)\\) ICMETRC   = MAX\\(0,MIN\\(2,INT\\(ARRAY\\(2\\)\\)\\)\\)"
+ },
+ {
+  "id": "ffe-f9-fmin-carbcalc3",
+  "type": "regex_in_file",
+  "doc": "CARBCALC root decay",
+  "file": "fire/base/fmin.f",
+  "regex": "IF \\(LNOTBK\\(3\\)\\) CRDCAY    = MAX\\(0\\.0,MIN\\(1\\.0,ARRAY\\(3\\)\\)\\)"
+ },
+ {
+  "id": "ffe-f9-fmin-fuelout",
+  "type": "regex_in_file",
+  "doc": "FUELOUT period",
+  "file": "fire/base/fmin.f",
+  "regex": "IFLALE = IY\\(1\\) \\+ 999"
+ },
+ {
+  "id": "ffe-f9-fmin-burnrept",
+  "type": "regex_in_file",
+  "doc": "BURNREPT period",
+  "file": "fire/base/fmin.f",
+  "regex": "IFMBRE = IY\\(1\\) \\+ 999"
+ },
+ {
+  "id": "ffe-f9-fmin-fuelrept",
+  "type": "regex_in_file",
+  "doc": "FUELREPT period",
+  "file": "fire/base/fmin.f",
+  "regex": "IFMFLE = IY\\(1\\) \\+ 999"
+ },
+ {
+  "id": "ffe-f9-fmin-mortrept",
+  "type": "regex_in_file",
+  "doc": "MORTREPT period",
+  "file": "fire/base/fmin.f",
+  "regex": "IFMMRE = IY\\(1\\) \\+ 999"
+ },
+ {
+  "id": "ffe-f9-fmin-dwdvl",
+  "type": "regex_in_file",
+  "doc": "DWDVLOUT period",
+  "file": "fire/base/fmin.f",
+  "regex": "IDWRPE = IY\\(1\\) \\+ 999"
+ },
+ {
+  "id": "ffe-f9-fmin-dwdcv",
+  "type": "regex_in_file",
+  "doc": "DWDCVOUT period",
+  "file": "fire/base/fmin.f",
+  "regex": "IDWCVE = IY\\(1\\) \\+ 999"
+ },
+ {
+  "id": "ffe-f9-fmin-snagsum",
+  "type": "regex_in_file",
+  "doc": "SNAGSUM",
+  "file": "fire/base/fmin.f",
+  "regex": "IF \\(ARRAY\\(1\\)\\.GE\\. 0\\.\\) ISNGSM = 0"
+ },
+ {
+  "id": "ffe-f9-fmin-snagout",
+  "type": "regex_in_file",
+  "doc": "SNAGOUT default years",
+  "file": "fire/base/fmin.f",
+  "regex": "PRMS\\(1\\)=200\\."
+ },
+ {
+  "id": "ffe-f9-fmin-mortclas",
+  "type": "regex_in_file",
+  "doc": "MORTCLAS lower limits",
+  "file": "fire/base/fmin.f",
+  "regex": "IF \\(LNOTBK\\(IARRY\\)\\) LOWDBH\\(IARRY\\)=ARRAY\\(IARRY\\)"
+ },
+ {
+  "id": "ffe-f9-fmin-canfprof",
+  "type": "regex_in_file",
+  "doc": "CANFPROF",
+  "file": "fire/base/fmin.f",
+  "regex": "ICANPR = 1"
+ },
+ {
+  "id": "ffe-f9-fout-burn",
+  "type": "regex_in_file",
+  "doc": "FMFOUT burn conditions to the database",
+  "file": "fire/vbase/fmfout.f",
+  "regex": "CALL DBSFMBURN\\(IYR,NPLT,MOIS\\(1,1\\)\\*100"
+ },
+ {
+  "id": "ffe-f9-fout-fuel",
+  "type": "regex_in_file",
+  "doc": "FMFOUT consumption to the database",
+  "file": "fire/vbase/fmfout.f",
+  "regex": "CALL DBSFMFUEL\\(IYR,NPLT,EXPOSR"
+ },
+ {
+  "id": "ffe-f9-fout-mort",
+  "type": "regex_in_file",
+  "doc": "FMFOUT mortality to the database",
+  "file": "fire/vbase/fmfout.f",
+  "regex": "CALL DBSFMMORT\\(IYR,CLSKIL,TOTCLS,TOTBAK,TOTVOLK,DBSKODEM\\)"
+ },
+ {
+  "id": "ffe-f9-fout-ba",
+  "type": "regex_in_file",
+  "doc": "FMFOUT basal area killed",
+  "file": "fire/vbase/fmfout.f",
+  "regex": "TOTBAK\\(KSP\\)=TOTBAK\\(KSP\\)\\+\\(CURKIL\\(I\\)\\*DBH\\(I\\)\\*DBH\\(I\\)\\*\\.005454154\\)"
+ },
+ {
+  "id": "ffe-f9-fout-pduff",
+  "type": "regex_in_file",
+  "doc": "FMFOUT percent of the duff consumed",
+  "file": "fire/vbase/fmfout.f",
+  "regex": "PDUFF = 100\\. \\* \\(BURNED\\(3,11\\) /"
+ },
+ {
+  "id": "ffe-f9-fout-pgr3",
+  "type": "regex_in_file",
+  "doc": "FMFOUT percent of the large fuels consumed",
+  "file": "fire/vbase/fmfout.f",
+  "regex": "PGR3 = 100\\.0 \\* \\(SUMG3 / \\(SUMG3 \\+ TOTG3\\)\\)"
+ },
+ {
+  "id": "ffe-f9-fout-icrb",
+  "type": "regex_in_file",
+  "doc": "FMFOUT percent of the crown burned",
+  "file": "fire/vbase/fmfout.f",
+  "regex": "ICRB=INT\\(CRBURN\\*100\\.0\\+\\.5\\)"
+ },
+ {
+  "id": "ffe-f9-fout-pm25",
+  "type": "regex_in_file",
+  "doc": "FMFOUT heading of the smoke",
+  "file": "fire/vbase/fmfout.f",
+  "regex": "'  CRWNG   <2\\.5   < 10'"
+ },
+ {
+  "id": "ffe-f9-burn-comment",
+  "type": "regex_in_file",
+  "doc": "FMBURN call with the flag 0 is a comment",
+  "file": "fire/vbase/fmburn.f",
+  "regex": "C        CALL FMFOUT\\(IYR,0\\.0,0, 0,'FUELBURN'\\)"
+ },
+ {
+  "id": "ffe-f9-sout-myact",
+  "type": "regex_in_file",
+  "doc": "FMSOUT activity",
+  "file": "fire/base/fmsout.f",
+  "regex": "DATA MYACT/2512/"
+ },
+ {
+  "id": "ffe-f9-sout-first",
+  "type": "regex_in_file",
+  "doc": "FMSOUT takes the first record",
+  "file": "fire/base/fmsout.f",
+  "regex": "CALL OPDONE\\(JDO,IYR\\)\\s*\\n\\s*GOTO 6"
+ },
+ {
+  "id": "ffe-f9-sout-years",
+  "type": "regex_in_file",
+  "doc": "FMSOUT years since the death",
+  "file": "fire/base/fmsout.f",
+  "regex": "JYR = IYR - YRDEAD\\(II\\) \\+ 1"
+ },
+ {
+  "id": "ffe-f9-ssum-cycle",
+  "type": "regex_in_file",
+  "doc": "FMSSUM only at the start of the cycle",
+  "file": "fire/base/fmssum.f",
+  "regex": "IF \\(ISNGSM \\.EQ\\. -1 \\.OR\\. IYR\\.NE\\.IFMYR1\\) RETURN"
+ },
+ {
+  "id": "ffe-f9-em-flm",
+  "type": "regex_in_file",
+  "doc": "FMEVFLM",
+  "file": "fire/base/fmevmon.f",
+  "regex": "ENTRY FMEVFLM\\(RVAL, II, IRC\\)"
+ },
+ {
+  "id": "ffe-f9-em-mrt",
+  "type": "regex_in_file",
+  "doc": "FMEVMRT",
+  "file": "fire/base/fmevmon.f",
+  "regex": "ENTRY FMEVMRT\\(RVAL, II, IRC\\)"
+ },
+ {
+  "id": "ffe-f9-em-fmd",
+  "type": "regex_in_file",
+  "doc": "FMEVFMD",
+  "file": "fire/base/fmevmon.f",
+  "regex": "ENTRY FMEVFMD\\(RVAL, II, III, IRC\\)"
+ },
+ {
+  "id": "ffe-f9-em-cwd",
+  "type": "regex_in_file",
+  "doc": "FMEVCWD",
+  "file": "fire/base/fmevmon.f",
+  "regex": "ENTRY FMEVCWD\\(RVAL, ILO, IHI, IRC\\)"
+ },
+ {
+  "id": "ffe-f9-em-sng",
+  "type": "regex_in_file",
+  "doc": "FMEVSNG",
+  "file": "fire/base/fmevmon.f",
+  "regex": "ENTRY FMEVSNG\\(RVAL, IX, JX, KX, XLDBH, XHDBH, XLHT, XHHT, IRC\\)"
+ },
+ {
+  "id": "ffe-f9-em-sal",
+  "type": "regex_in_file",
+  "doc": "FMEVSAL",
+  "file": "fire/base/fmevmon.f",
+  "regex": "ENTRY FMEVSAL\\(RVAL, JX, XLDBH, XHDBH, IRC\\)"
+ },
+ {
+  "id": "ffe-f9-em-typ",
+  "type": "regex_in_file",
+  "doc": "FMEVTYP",
+  "file": "fire/base/fmevmon.f",
+  "regex": "ENTRY FMEVTYP\\(RVAL, II, IRC\\)"
+ },
+ {
+  "id": "ffe-f9-em-tbm",
+  "type": "regex_in_file",
+  "doc": "FMEVTBM",
+  "file": "fire/base/fmevmon.f",
+  "regex": "ENTRY FMEVTBM\\(RVAL,ISTAND,ITYP,IPART,JX,XLDBH,XHDBH,XLHT,XHHT,IRC\\)"
+ },
+ {
+  "id": "ffe-f9-em-srt",
+  "type": "regex_in_file",
+  "doc": "FMEVSRT",
+  "file": "fire/base/fmevmon.f",
+  "regex": "ENTRY FMEVSRT\\(RVAL, II, IRC\\)"
+ },
+ {
+  "id": "ffe-f9-em-rin",
+  "type": "regex_in_file",
+  "doc": "FMEVRIN",
+  "file": "fire/base/fmevmon.f",
+  "regex": "ENTRY FMEVRIN\\(RVAL, II, IRC\\)"
+ },
+ {
+  "id": "ffe-f9-em-carb",
+  "type": "regex_in_file",
+  "doc": "FMEVCARB",
+  "file": "fire/base/fmevmon.f",
+  "regex": "ENTRY FMEVCARB\\(RVAL, II, IRC\\)"
+ },
+ {
+  "id": "ffe-f9-em-dwd",
+  "type": "regex_in_file",
+  "doc": "FMDWD",
+  "file": "fire/base/fmevmon.f",
+  "regex": "ENTRY FMDWD\\(RVAL, IX, JX, ILO, IHI, IRC\\)"
+ },
+ {
+  "id": "ffe-f9-em-msn",
+  "type": "regex_in_file",
+  "doc": "FMEVMSN",
+  "file": "fire/base/fmevmon.f",
+  "regex": "ENTRY FMEVMSN\\(RVAL\\)"
+ },
+ {
+  "id": "ffe-f9-em-lsf",
+  "type": "regex_in_file",
+  "doc": "FMEVLSF",
+  "file": "fire/base/fmevmon.f",
+  "regex": "ENTRY FMEVLSF\\(RVAL, II, IRC\\)"
+ },
+ {
+  "id": "ffe-f9-em-flm1",
+  "type": "regex_in_file",
+  "doc": "POTFLEN first value",
+  "file": "fire/base/fmevmon.f",
+  "regex": "RVAL = PFLAM\\(1\\) ! Total severe flame length"
+ },
+ {
+  "id": "ffe-f9-em-mrt1",
+  "type": "regex_in_file",
+  "doc": "POTFMORT first value",
+  "file": "fire/base/fmevmon.f",
+  "regex": "RVAL = POTKIL\\(1\\)\\*100"
+ },
+ {
+  "id": "ffe-f9-em-carbval",
+  "type": "regex_in_file",
+  "doc": "CARBSTAT range",
+  "file": "fire/base/fmevmon.f",
+  "regex": "IF \\(II \\.GE\\. 1 \\.AND\\. II \\.LE\\. 17\\) RVAL = CARBVAL\\(II\\)"
+ },
+ {
+  "id": "ffe-f9-em-dwd-adj",
+  "type": "regex_in_file",
+  "doc": "FMDWD adjusts the size class",
+  "file": "fire/base/fmevmon.f",
+  "regex": "IF \\(ILO \\.GT\\. 1\\) ILO = ILO \\+ 2"
+ },
+ {
+  "id": "ffe-f9-em-undef",
+  "type": "regex_in_file",
+  "doc": "FMEV entries are undefined before FMMAIN",
+  "file": "fire/base/fmevmon.f",
+  "regex": "IF \\(IFMYR1\\.EQ\\.-1\\) THEN\\s*\\n\\s*IRC=1"
+ },
+ {
+  "id": "ffe-f9-ev-cwd",
+  "type": "regex_in_file",
+  "doc": "EVLDX calls FMEVCWD",
+  "file": "base/evldx.f",
+  "regex": "CALL FMEVCWD\\(RVAL, ILO, IHI, I\\)"
+ },
+ {
+  "id": "ffe-f9-ev-sng",
+  "type": "regex_in_file",
+  "doc": "EVLDX calls FMEVSNG",
+  "file": "base/evldx.f",
+  "regex": "CALL FMEVSNG\\(RVAL, L, J, K, XLDBH, XHDBH, XLHT, XHHT, I\\)"
+ },
+ {
+  "id": "ffe-f9-ev-flm",
+  "type": "regex_in_file",
+  "doc": "EVLDX calls FMEVFLM",
+  "file": "base/evldx.f",
+  "regex": "CALL FMEVFLM\\(RVAL, J, I\\)"
+ },
+ {
+  "id": "ffe-f9-ev-mrt",
+  "type": "regex_in_file",
+  "doc": "EVLDX calls FMEVMRT",
+  "file": "base/evldx.f",
+  "regex": "CALL FMEVMRT\\(RVAL, J, I\\)"
+ },
+ {
+  "id": "ffe-f9-ev-fmd",
+  "type": "regex_in_file",
+  "doc": "EVLDX calls FMEVFMD",
+  "file": "base/evldx.f",
+  "regex": "CALL FMEVFMD\\(RVAL, L, J, I\\)"
+ },
+ {
+  "id": "ffe-f9-ev-sal",
+  "type": "regex_in_file",
+  "doc": "EVLDX calls FMEVSAL",
+  "file": "base/evldx.f",
+  "regex": "CALL FMEVSAL\\(RVAL, J, XLDBH, XHDBH, I\\)"
+ },
+ {
+  "id": "ffe-f9-ev-typ",
+  "type": "regex_in_file",
+  "doc": "EVLDX calls FMEVTYP",
+  "file": "base/evldx.f",
+  "regex": "CALL FMEVTYP\\(RVAL, J, I\\)"
+ },
+ {
+  "id": "ffe-f9-ev-srt",
+  "type": "regex_in_file",
+  "doc": "EVLDX calls FMEVSRT",
+  "file": "base/evldx.f",
+  "regex": "CALL FMEVSRT\\(RVAL, J, I\\)"
+ },
+ {
+  "id": "ffe-f9-ev-rin",
+  "type": "regex_in_file",
+  "doc": "EVLDX calls FMEVRIN",
+  "file": "base/evldx.f",
+  "regex": "CALL FMEVRIN\\(RVAL, J, I\\)"
+ },
+ {
+  "id": "ffe-f9-ev-tbm",
+  "type": "regex_in_file",
+  "doc": "EVLDX calls FMEVTBM",
+  "file": "base/evldx.f",
+  "regex": "CALL FMEVTBM\\(RVAL,I1,I2,I3,I4,XLDBH,XHDBH,XLHT,XHHT,I\\)"
+ },
+ {
+  "id": "ffe-f9-ev-carb",
+  "type": "regex_in_file",
+  "doc": "EVLDX calls FMEVCARB",
+  "file": "base/evldx.f",
+  "regex": "CALL FMEVCARB\\(RVAL, J, I\\)"
+ },
+ {
+  "id": "ffe-f9-ev-lsf",
+  "type": "regex_in_file",
+  "doc": "EVLDX calls FMEVLSF",
+  "file": "base/evldx.f",
+  "regex": "CALL FMEVLSF\\(RVAL, ILO, I\\)"
+ },
+ {
+  "id": "ffe-f9-ev-dwd",
+  "type": "regex_in_file",
+  "doc": "EVLDX calls FMDWD",
+  "file": "base/evldx.f",
+  "regex": "CALL FMDWD\\(RVAL, L, J, K, M, I\\)"
+ },
+ {
+  "id": "ffe-f9-evset-fire",
+  "type": "regex_in_file",
+  "doc": "FMCONS sets FIRE",
+  "file": "fire/ie/fmcons.f",
+  "regex": "CALL EVSET4\\(20,1\\.0\\)"
+ },
+ {
+  "id": "ffe-f9-evset-ci",
+  "type": "regex_in_file",
+  "doc": "FMPOFL sets CROWNIDX",
+  "file": "fire/vbase/fmpofl.f",
+  "regex": "CALL EVSET4\\(22, OACT1\\(1\\)\\)"
+ },
+ {
+  "id": "ffe-f9-evset-cb",
+  "type": "regex_in_file",
+  "doc": "FMPOFL sets CRBASEHT",
+  "file": "fire/vbase/fmpofl.f",
+  "regex": "CALL EVSET4\\(26, FLOAT\\(ACTCBH\\)\\)"
+ },
+ {
+  "id": "ffe-f9-evset-bd",
+  "type": "regex_in_file",
+  "doc": "FMPOFL sets CRBULKDN",
+  "file": "fire/vbase/fmpofl.f",
+  "regex": "CALL EVSET4\\(28, CBD\\)"
+ },
+ {
+  "id": "ffe-f9-fmcom-cdbrk",
+  "type": "regex_in_file",
+  "doc": "FMFCOM comment on CDBRK names the hardwoods first",
+  "file": "fire/base/common/FMFCOM.F77",
+  "regex": "CDBRK\\(1\\): HARDWOOD PULP/SAWTIMBER DIAMETER BREAKPOINT"
+ },
+ {
+  "id": "ffe-f9-fmin-cdbrk",
+  "type": "regex_in_file",
+  "doc": "CARBCALC field 4 is the softwood break",
+  "file": "fire/base/fmin.f",
+  "regex": "IF \\(LNOTBK\\(4\\)\\) CDBRK\\(1\\)  = MAX\\(0\\.0,MIN\\(999\\.0,ARRAY\\(4\\)\\)\\)"
+ },
+ {
+  "id": "ffe-f10-ls-sel",
+  "type": "regex_in_file",
+  "doc": "FMLSFT selects the category with SELECT CASE on IFORTP",
+  "file": "fire/ls/fmlsft.f",
+  "regex": "SELECT CASE \\(IFORTP\\)"
+ },
+ {
+  "id": "ffe-f10-ls-nons",
+  "type": "regex_in_file",
+  "doc": "FMLSFT category 10 is the stand with no stocking",
+  "file": "fire/ls/fmlsft.f",
+  "regex": "CASE \\(999\\)\\s+IFFEFT = 10"
+ },
+ {
+  "id": "ffe-f10-ls-def",
+  "type": "regex_in_file",
+  "doc": "FMLSFT default category 1",
+  "file": "fire/ls/fmlsft.f",
+  "regex": "CASE DEFAULT\\s+IFFEFT = 1 ! white / red pine"
+ },
+ {
+  "id": "ffe-f10-ls-oakpine",
+  "type": "regex_in_file",
+  "doc": "FMLSFT oak and pine range",
+  "file": "fire/ls/fmlsft.f",
+  "regex": "CASE \\(401:409\\)\\s+IFFEFT = 5"
+ },
+ {
+  "id": "ffe-f10-ls-mbb",
+  "type": "regex_in_file",
+  "doc": "FMLSFT maple, beech, birch range",
+  "file": "fire/ls/fmlsft.f",
+  "regex": "CASE \\(801:809\\)\\s+IFFEFT = 8"
+ },
+ {
+  "id": "ffe-f10-ne-sel",
+  "type": "regex_in_file",
+  "doc": "FMNEFT selects the category with SELECT CASE on IFORTP",
+  "file": "fire/ne/fmneft.f",
+  "regex": "SELECT CASE \\(IFORTP\\)"
+ },
+ {
+  "id": "ffe-f10-ne-nons",
+  "type": "regex_in_file",
+  "doc": "FMNEFT category 11 is the stand with no stocking",
+  "file": "fire/ne/fmneft.f",
+  "regex": "CASE \\(999\\)\\s+IFFEFT = 11"
+ },
+ {
+  "id": "ffe-f10-ne-def",
+  "type": "regex_in_file",
+  "doc": "FMNEFT default category 2",
+  "file": "fire/ne/fmneft.f",
+  "regex": "CASE DEFAULT\\s+IFFEFT = 2 ! spruce - fir"
+ },
+ {
+  "id": "ffe-f10-ne-hdr",
+  "type": "regex_in_file",
+  "doc": "FMNEFT header says 10 categories",
+  "file": "fire/ne/fmneft.f",
+  "regex": "\\(1 OF 10 CATEGORIES\\)"
+ },
+ {
+  "id": "ffe-f10-ls-call",
+  "type": "regex_in_file",
+  "doc": "FMCBA of ls calls FMLSFT",
+  "file": "fire/ls/fmcba.f",
+  "regex": "CALL FMLSFT\\(IFFEFT\\)"
+ },
+ {
+  "id": "ffe-f10-ne-call",
+  "type": "regex_in_file",
+  "doc": "FMCBA of ne calls FMNEFT",
+  "file": "fire/ne/fmcba.f",
+  "regex": "CALL FMNEFT\\(IFFEFT\\)"
+ },
+ {
+  "id": "ffe-f10-ls-fuini",
+  "type": "regex_in_file",
+  "doc": "FUINI of ls has 26 columns and FULIV 9",
+  "file": "fire/ls/fmcba.f",
+  "regex": "REAL  FULIV\\(2,9\\),FUINI\\(MXFLCL,26\\)"
+ },
+ {
+  "id": "ffe-f10-ne-fuini",
+  "type": "regex_in_file",
+  "doc": "FUINI of ne has 31 columns",
+  "file": "fire/ne/fmcba.f",
+  "regex": "REAL  FULIV\\(2,1\\),FUINI\\(MXFLCL,31\\)"
+ },
+ {
+  "id": "ffe-f10-ne-col",
+  "type": "regex_in_file",
+  "doc": "ne column from the category and the size class",
+  "file": "fire/ne/fmcba.f",
+  "regex": "FTDEADFU = \\(IFFEFT-1\\)\\*3 \\+ ISZCL"
+ },
+ {
+  "id": "ffe-f10-ne-col-ns",
+  "type": "regex_in_file",
+  "doc": "ne column of the stand with no stocking",
+  "file": "fire/ne/fmcba.f",
+  "regex": "IF \\(IFFEFT \\.EQ\\. 11\\) FTDEADFU = 31"
+ },
+ {
+  "id": "ffe-f10-ls-fuini-sel",
+  "type": "regex_in_file",
+  "doc": "ls selects the dead column with SELECT CASE",
+  "file": "fire/ls/fmcba.f",
+  "regex": "LOAD DEAD FUELS AS A FUNCTION OF FOREST TYPE"
+ },
+ {
+  "id": "ffe-f10-ls-live",
+  "type": "regex_in_file",
+  "doc": "ls selects the live column from the category",
+  "file": "fire/ls/fmcba.f",
+  "regex": "FLIVE\\(I\\)=FULIV\\(I, FTLIVEFU\\)"
+ },
+ {
+  "id": "ffe-f10-stk-ns",
+  "type": "regex_in_file",
+  "doc": "STKVAL size class 5 is no stocking",
+  "file": "vbase/stkval.f",
+  "regex": "ISZCL=5\\s+!NON-STOCKED"
+ },
+ {
+  "id": "ffe-f10-stk-ss",
+  "type": "regex_in_file",
+  "doc": "STKVAL size class 3 is seedling and sapling",
+  "file": "vbase/stkval.f",
+  "regex": "ISZCL=3\\s+!SEEDLING-SAPLING"
+ },
+ {
+  "id": "ffe-f10-stk-pt",
+  "type": "regex_in_file",
+  "doc": "STKVAL size class 2 is poletimber",
+  "file": "vbase/stkval.f",
+  "regex": "ISZCL=2\\s+!POLETIMBER"
+ },
+ {
+  "id": "ffe-f10-stk-st",
+  "type": "regex_in_file",
+  "doc": "STKVAL size class 1 is sawtimber",
+  "file": "vbase/stkval.f",
+  "regex": "ISZCL=1\\s+!SAWTIMBER"
+ },
+ {
+  "id": "ffe-f10-on-fmlsft",
+  "type": "regex_in_file",
+  "doc": "Source list of on takes fmlsft of ls",
+  "file": "bin/FVSon_sourceList.txt",
+  "regex": "\\.\\./fire/ls/fmlsft\\.f"
+ },
+ {
+  "id": "ffe-f10-on-fmcba",
+  "type": "regex_in_file",
+  "doc": "Source list of on takes fmcba of ls",
+  "file": "bin/FVSon_sourceList.txt",
+  "regex": "\\.\\./fire/ls/fmcba\\.f"
+ },
+ {
+  "id": "ffe-f10-ca-jss-x",
+  "type": "regex_in_file",
+  "doc": "FINDJSS of ca: stages X and 1 are column 1",
+  "file": "fire/ca/fmcfmd.f",
+  "regex": "CASE\\(\"X\"\\)\\s+II = 1"
+ },
+ {
+  "id": "ffe-f10-ca-jss-6",
+  "type": "regex_in_file",
+  "doc": "FINDJSS of ca: stage 6 is column 18",
+  "file": "fire/ca/fmcfmd.f",
+  "regex": "CASE\\(\"6\"\\)\\s+II = 18"
+ },
+ {
+  "id": "ffe-f10-ca-jss-5d",
+  "type": "regex_in_file",
+  "doc": "FINDJSS of ca: stage 5 density D is column 17",
+  "file": "fire/ca/fmcfmd.f",
+  "regex": "CASE\\(\"5\"\\)[\\s\\S]{0,200}?CASE\\(\"D\"\\)\\s+II = 17"
+ },
+ {
+  "id": "ffe-f10-ca-jss-call",
+  "type": "regex_in_file",
+  "doc": "FMCFMD of ca calls FINDJSS",
+  "file": "fire/ca/fmcfmd.f",
+  "regex": "JSS = FINDJSS\\(SZDN\\)"
+ },
+ {
+  "id": "ffe-f10-ca-mod-8",
+  "type": "regex_in_file",
+  "doc": "FINDMOD of ca returns 8 when the label is not found",
+  "file": "fire/ca/fmcfmd.f",
+  "regex": "K = 8\\s+11 CONTINUE\\s+FINDMOD = K"
+ },
+ {
+  "id": "ffe-f10-ca-mod-use",
+  "type": "regex_in_file",
+  "doc": "FMCFMD of ca gives weight 1 to the model of the table",
+  "file": "fire/ca/fmcfmd.f",
+  "regex": "EQWT\\(FINDMOD\\(CWHRFMD\\(IFT, JSS\\),IPTR,ICLSS\\)\\) = 1\\.0"
+ },
+ {
+  "id": "ffe-f10-ca-rc",
+  "type": "regex_in_file",
+  "doc": "FMCFMD of ca sets return code 2 when the entry is invalid",
+  "file": "fire/ca/fmcfmd.f",
+  "regex": "ELSE\\s+CALL RCDSET \\(2,\\.TRUE\\.\\)\\s+ENDIF"
+ },
+ {
+  "id": "ffe-f10-nc-jss-x",
+  "type": "regex_in_file",
+  "doc": "FINDJSS of nc: stages X and 1 are column 1",
+  "file": "fire/nc/fmcfmd.f",
+  "regex": "CASE\\(\"X\"\\)\\s+II = 1"
+ },
+ {
+  "id": "ffe-f10-nc-jss-6",
+  "type": "regex_in_file",
+  "doc": "FINDJSS of nc: stage 6 is column 18",
+  "file": "fire/nc/fmcfmd.f",
+  "regex": "CASE\\(\"6\"\\)\\s+II = 18"
+ },
+ {
+  "id": "ffe-f10-nc-jss-5d",
+  "type": "regex_in_file",
+  "doc": "FINDJSS of nc: stage 5 density D is column 17",
+  "file": "fire/nc/fmcfmd.f",
+  "regex": "CASE\\(\"5\"\\)[\\s\\S]{0,200}?CASE\\(\"D\"\\)\\s+II = 17"
+ },
+ {
+  "id": "ffe-f10-nc-jss-call",
+  "type": "regex_in_file",
+  "doc": "FMCFMD of nc calls FINDJSS",
+  "file": "fire/nc/fmcfmd.f",
+  "regex": "JSS = FINDJSS\\(SZDN\\)"
+ },
+ {
+  "id": "ffe-f10-nc-mod-8",
+  "type": "regex_in_file",
+  "doc": "FINDMOD of nc returns 8 when the label is not found",
+  "file": "fire/nc/fmcfmd.f",
+  "regex": "K = 8\\s+11 CONTINUE\\s+FINDMOD = K"
+ },
+ {
+  "id": "ffe-f10-nc-mod-use",
+  "type": "regex_in_file",
+  "doc": "FMCFMD of nc gives weight 1 to the model of the table",
+  "file": "fire/nc/fmcfmd.f",
+  "regex": "EQWT\\(FINDMOD\\(CWHRFMD\\(IFT, JSS\\),IPTR,ICLSS\\)\\) = 1\\.0"
+ },
+ {
+  "id": "ffe-f10-nc-rc",
+  "type": "regex_in_file",
+  "doc": "FMCFMD of nc sets return code 2 when the entry is invalid",
+  "file": "fire/nc/fmcfmd.f",
+  "regex": "ELSE\\s+CALL RCDSET \\(2,\\.TRUE\\.\\)\\s+ENDIF"
+ },
+ {
+  "id": "ffe-f10-ws-jss-x",
+  "type": "regex_in_file",
+  "doc": "FINDJSS of ws: stages X and 1 are column 1",
+  "file": "fire/ws/fmcfmd.f",
+  "regex": "CASE\\(\"X\",\"1\"\\)[^\\n]*\\n\\s+II = 1"
+ },
+ {
+  "id": "ffe-f10-ws-jss-6",
+  "type": "regex_in_file",
+  "doc": "FINDJSS of ws: stage 6 is column 18",
+  "file": "fire/ws/fmcfmd.f",
+  "regex": "CASE\\(\"6\"\\)\\s+II = 18"
+ },
+ {
+  "id": "ffe-f10-ws-jss-5d",
+  "type": "regex_in_file",
+  "doc": "FINDJSS of ws: stage 5 density D is column 17",
+  "file": "fire/ws/fmcfmd.f",
+  "regex": "CASE\\(\"5\"\\)[\\s\\S]{0,200}?CASE\\(\"D\"\\)\\s+II = 17"
+ },
+ {
+  "id": "ffe-f10-ws-jss-call",
+  "type": "regex_in_file",
+  "doc": "FMCFMD of ws calls FINDJSS",
+  "file": "fire/ws/fmcfmd.f",
+  "regex": "JSS = FINDJSS\\(SZDN\\)"
+ },
+ {
+  "id": "ffe-f10-ws-mod-8",
+  "type": "regex_in_file",
+  "doc": "FINDMOD of ws returns 8 when the label is not found",
+  "file": "fire/ws/fmcfmd.f",
+  "regex": "K = 8\\s+11 CONTINUE\\s+FINDMOD = K"
+ },
+ {
+  "id": "ffe-f10-ws-mod-use",
+  "type": "regex_in_file",
+  "doc": "FMCFMD of ws gives weight 1 to the model of the table",
+  "file": "fire/ws/fmcfmd.f",
+  "regex": "EQWT\\(FINDMOD\\(CWHRFMD\\(IFT, JSS\\),IPTR,ICLSS\\)\\) = 1\\.0"
+ },
+ {
+  "id": "ffe-f10-ws-rc",
+  "type": "regex_in_file",
+  "doc": "FMCFMD of ws sets return code 2 when the entry is invalid",
+  "file": "fire/ws/fmcfmd.f",
+  "regex": "ELSE\\s+EQWT\\(8\\) = 1\\.0\\s+CALL RCDSET \\(2,\\.TRUE\\.\\)\\s+ENDIF"
+ },
+ {
+  "id": "ffe-f10-ca-iptr",
+  "type": "regex_in_file",
+  "doc": "IPTR of ca is 1 to 13",
+  "file": "fire/ca/fmcfmd.f",
+  "regex": "DATA IPTR / 1,2,3,4,5,6,7,8,9,10,11,12,13/"
+ },
+ {
+  "id": "ffe-f10-nc-iptr",
+  "type": "regex_in_file",
+  "doc": "IPTR of nc is 1 to 13",
+  "file": "fire/nc/fmcfmd.f",
+  "regex": "DATA IPTR / 1,2,3,4,5,6,7,8,9,10,11,12,13/"
+ },
+ {
+  "id": "ffe-f10-ws-iptr",
+  "type": "regex_in_file",
+  "doc": "IPTR of ws adds 25 and 26",
+  "file": "fire/ws/fmcfmd.f",
+  "regex": "DATA IPTR / 1,2,3,4,5,6,7,8,9,10,11,12,13,25,26 /"
+ },
+ {
+  "id": "ffe-f10-ws-iclss",
+  "type": "regex_in_file",
+  "doc": "ws has 15 fuel model positions",
+  "file": "fire/ws/fmcfmd.f",
+  "regex": "PARAMETER\\(ICLSS = 15\\)"
+ },
+ {
+  "id": "ffe-f10-ls-iptr",
+  "type": "regex_in_file",
+  "doc": "IPTR of ls adds nine labels of the 100 series",
+  "file": "fire/ls/fmcfmd.f",
+  "regex": "105,142,143,146,161,162,164,186,189 /"
+ },
+ {
+  "id": "ffe-f10-ls-iclss",
+  "type": "regex_in_file",
+  "doc": "ls has 22 fuel model positions",
+  "file": "fire/ls/fmcfmd.f",
+  "regex": "PARAMETER\\(ICLSS = 22\\)"
+ },
+ {
+  "id": "ffe-f10-ls-findmod",
+  "type": "regex_in_file",
+  "doc": "FINDMOD is a function of ls",
+  "file": "fire/ls/fmcfmd.f",
+  "regex": "INTEGER FUNCTION FINDMOD\\(JMOD,IPTR,ICLSS\\)"
+ },
+ {
+  "id": "ffe-f10-on-findmod",
+  "type": "regex_in_file",
+  "doc": "FINDMOD is a function of on",
+  "file": "canada/fire/on/fmcfmd.f",
+  "regex": "INTEGER FUNCTION FINDMOD\\(JMOD,IPTR,ICLSS\\)"
+ },
+ {
+  "id": "ffe-f10-ci-pvg",
+  "type": "regex_in_file",
+  "doc": "CIPVG returns MAPPVG(ICINDX)",
+  "file": "fire/ci/fmcba.f",
+  "regex": "ENTRY CIPVG\\(PVG\\)\\s+PVG = MAPPVG\\(ICINDX\\)"
+ },
+ {
+  "id": "ffe-f10-ci-s9b",
+  "type": "regex_in_file",
+  "doc": "CIS9B returns MAPS9B(ICINDX)",
+  "file": "fire/ci/fmcba.f",
+  "regex": "ENTRY CIS9B\\(S9B\\)\\s+S9B = MAPS9B\\(ICINDX\\)"
+ },
+ {
+  "id": "ffe-f10-ci-s9b-use",
+  "type": "regex_in_file",
+  "doc": "FMCFMD of ci calls CIS9B for the group 2",
+  "file": "fire/ci/fmcfmd.f",
+  "regex": "CALL CIS9B\\(I\\)  ! IS THIS NINEBARK OR SNOWBERRY"
+ },
+ {
+  "id": "ffe-f10-ci-s9b-k5",
+  "type": "regex_in_file",
+  "doc": "FMCFMD of ci: flag 1 gives model 5",
+  "file": "fire/ci/fmcfmd.f",
+  "regex": "IF \\(I \\.EQ\\. 1\\) THEN\\s+K = 5\\s+ELSE\\s+K = 2"
+ },
+ {
+  "id": "ffe-f10-ec-moist",
+  "type": "regex_in_file",
+  "doc": "ECMOIST returns MAPDRY(ITYPE)",
+  "file": "fire/ec/fmcba.f",
+  "regex": "ENTRY ECMOIST\\(IMD\\)\\s+IMD = MAPDRY\\(ITYPE\\)"
+ },
+ {
+  "id": "ffe-f10-ec-moist-use",
+  "type": "regex_in_file",
+  "doc": "FMCFMD of ec calls ECMOIST",
+  "file": "fire/ec/fmcfmd.f",
+  "regex": "CALL ECMOIST\\(I\\)\\s+IF \\(I \\.EQ\\. 1\\) THEN\\s+CTBA\\(MMIXCT\\) = STNDBA"
+ },
+ {
+  "id": "ffe-f10-bm-call",
+  "type": "regex_in_file",
+  "doc": "FMCFMD of bm calls BMSZCLS",
+  "file": "fire/bm/fmcfmd.f",
+  "regex": "CALL BMSZCLS\\(DBH,FMPROB,VL1,ITRN,WD\\)"
+ },
+ {
+  "id": "ffe-f10-bm-pass",
+  "type": "regex_in_file",
+  "doc": "BMSZCLS uses 50 passes and a jitter of 0.2",
+  "file": "fire/bm/fmcfmd.f",
+  "regex": "DATA PASS /50/, JITTER /0\\.2/"
+ },
+ {
+  "id": "ffe-f10-bm-jit",
+  "type": "regex_in_file",
+  "doc": "BMSZCLS jitter formula",
+  "file": "fire/bm/fmcfmd.f",
+  "regex": "DT = D\\(I\\) \\* \\(1\\.0 \\+ JITTER \\* \\(\\(XRAN \\* 2\\.0\\) - 1\\.0\\)\\)"
+ },
+ {
+  "id": "ffe-f10-bm-ba",
+  "type": "regex_in_file",
+  "doc": "BMSZCLS bin weight is DT squared times P",
+  "file": "fire/bm/fmcfmd.f",
+  "regex": "BA = DT \\* DT \\* P\\(I\\)"
+ },
+ {
+  "id": "ffe-f10-bm-edge1",
+  "type": "regex_in_file",
+  "doc": "BMSZCLS bin 4 is 9 to 15 inches",
+  "file": "fire/bm/fmcfmd.f",
+  "regex": "DT \\.GE\\.  9\\.0 \\.AND\\. DT \\.LT\\. 15\\.0"
+ },
+ {
+  "id": "ffe-f10-bm-edge2",
+  "type": "regex_in_file",
+  "doc": "BMSZCLS bin 6 is 21 to 32 inches",
+  "file": "fire/bm/fmcfmd.f",
+  "regex": "DT \\.GE\\. 21\\.0 \\.AND\\. DT \\.LT\\. 32\\.0"
+ },
+ {
+  "id": "ffe-f10-bm-comp11",
+  "type": "regex_in_file",
+  "doc": "BMSZCLS class 11 is pole plus small tree",
+  "file": "fire/bm/fmcfmd.f",
+  "regex": "S\\(11\\) = S\\(3\\)  \\+ S\\(10\\)"
+ },
+ {
+  "id": "ffe-f10-bm-c11",
+  "type": "regex_in_file",
+  "doc": "BMSZCLS complexity of class 11 is 3",
+  "file": "fire/bm/fmcfmd.f",
+  "regex": "C\\(11\\)  = 3"
+ },
+ {
+  "id": "ffe-f10-bm-tie",
+  "type": "regex_in_file",
+  "doc": "BMSZCLS tie goes to the lower complexity",
+  "file": "fire/bm/fmcfmd.f",
+  "regex": "IF \\(C\\(I\\) \\.LT\\. CCLS\\) THEN"
+ },
+ {
+  "id": "ffe-f10-bm-save",
+  "type": "regex_in_file",
+  "doc": "BMSZCLS saves the generator",
+  "file": "fire/bm/fmcfmd.f",
+  "regex": "CALL RANNGET\\(SAVESO\\)"
+ },
+ {
+  "id": "ffe-f10-bm-rest",
+  "type": "regex_in_file",
+  "doc": "BMSZCLS restores the generator",
+  "file": "fire/bm/fmcfmd.f",
+  "regex": "CALL RANNPUT\\(SAVESO\\)"
+ },
+ {
+  "id": "ffe-f10-so-call",
+  "type": "regex_in_file",
+  "doc": "FMCFMD of so calls SOSPDM",
+  "file": "fire/so/fmcfmd.f",
+  "regex": "CALL SOSPDM\\(DBH,FMPROB,ISP,ITRN,WD\\)"
+ },
+ {
+  "id": "ffe-f10-so-ca",
+  "type": "regex_in_file",
+  "doc": "FMCFMD of so tests the California forest codes",
+  "file": "fire/so/fmcfmd.f",
+  "regex": "\\(KODFOR \\.GE\\. 500 \\.AND\\. KODFOR \\.LT\\. 600\\)\\s+>\\s+\\.OR\\. KODFOR \\.EQ\\. 701"
+ },
+ {
+  "id": "ffe-f10-so-pass",
+  "type": "regex_in_file",
+  "doc": "SOSPDM uses 50 passes and a jitter of 0.2",
+  "file": "fire/so/fmcfmd.f",
+  "regex": "DATA PASS /50/, JITTER /0\\.2/"
+ },
+ {
+  "id": "ffe-f10-so-basp",
+  "type": "regex_in_file",
+  "doc": "SOSPDM starts at species 7",
+  "file": "fire/so/fmcfmd.f",
+  "regex": "BASP = 7  ! LP IS DEFAULT FOR NO BA"
+ },
+ {
+  "id": "ffe-f10-so-cmp",
+  "type": "regex_in_file",
+  "doc": "SOSPDM compares the sums with the first greater",
+  "file": "fire/so/fmcfmd.f",
+  "regex": "IF \\(XBA\\(K\\) \\.GT\\. XBA\\(BASP\\)\\) BASP = K"
+ },
+ {
+  "id": "ffe-f10-so-norm",
+  "type": "regex_in_file",
+  "doc": "SOSPDM divides by the number of passes",
+  "file": "fire/so/fmcfmd.f",
+  "regex": "WDOM\\(I\\) = WDOM\\(I\\)/REAL\\(PASS\\)"
+ },
+ {
+  "id": "ffe-f10-so-lp",
+  "type": "regex_in_file",
+  "doc": "Species 7 of so is LP",
+  "file": "so/blkdat.f",
+  "regex": "'WP ','SP ','DF ','WF ','MH ','IC ','LP ','ES '"
+ },
+ {
+  "id": "ffe-f10-pc-r",
+  "type": "regex_in_file",
+  "doc": "PCNETAVG random cover",
+  "file": "fire/ws/cwhr.f",
+  "regex": "pcRndPack = \\(1\\. - 1\\. / Exp\\(grosspercentcover / 100\\.\\)\\) \\* 100\\."
+ },
+ {
+  "id": "ffe-f10-pc-a",
+  "type": "regex_in_file",
+  "doc": "PCNETAVG weighted average",
+  "file": "fire/ws/cwhr.f",
+  "regex": "avg1 = pcRndPack / 100\\. \\* pcRndPack \\+ \\(100\\. - pcRndPack\\) / 100 \\*"
+ },
+ {
+  "id": "ffe-f10-pc-cap",
+  "type": "regex_in_file",
+  "doc": "PCNETAVG cap at 100",
+  "file": "fire/ws/cwhr.f",
+  "regex": "IF\\(AVG1 \\.GT\\. 100\\.\\)AVG1=100\\."
+ },
+ {
+  "id": "ffe-f10-pc-res",
+  "type": "regex_in_file",
+  "doc": "PCNETAVG result",
+  "file": "fire/ws/cwhr.f",
+  "regex": "pcNetAvg = \\(pcRndPack \\+ avg1\\) / 2\\."
+ },
+ {
+  "id": "ffe-f10-pc-cc",
+  "type": "regex_in_file",
+  "doc": "CWHR divides the crown areas by 435.6",
+  "file": "fire/ws/cwhr.f",
+  "regex": "CC\\(I\\) = CC\\(I\\)/435\\.60"
+ },
+ {
+  "id": "ffe-f10-pc-call",
+  "type": "regex_in_file",
+  "doc": "CWHR calls PCNETAVG",
+  "file": "fire/ws/cwhr.f",
+  "regex": "CCNETAVG = PCNETAVG\\(CC\\(0\\)\\)"
+ },
+ {
+  "id": "ffe-f10-pc-10",
+  "type": "regex_in_file",
+  "doc": "CWHR tests CCNETAVG against 10",
+  "file": "fire/ws/cwhr.f",
+  "regex": "IF \\(CCNETAVG \\.LT\\. 10\\) THEN"
+ },
+ {
+  "id": "ffe-f10-pc-150",
+  "type": "regex_in_file",
+  "doc": "CWHR stage 1 at 150 trees per acre or more",
+  "file": "fire/ws/cwhr.f",
+  "regex": "IF \\(TPA\\(0\\) \\.GE\\. 150\\.\\) THEN\\s+SZDN = \"1,-\""
+ },
+ {
+  "id": "ffe-f10-hide-jcout",
+  "type": "regex_in_file",
+  "doc": "FMHIDE returns when JCOUT is not positive",
+  "file": "fire/base/fmhide.f",
+  "regex": "IF \\(JCOUT \\.LE\\. 0\\) RETURN"
+ },
+ {
+  "id": "ffe-f10-hide-12",
+  "type": "regex_in_file",
+  "doc": "FMHIDE splits the snags at 12 inches",
+  "file": "fire/base/fmhide.f",
+  "regex": "IF \\(DBHS\\(I\\) \\.LT\\. 12\\.0\\) JCL = 1"
+ },
+ {
+  "id": "ffe-f10-hide-wr",
+  "type": "regex_in_file",
+  "doc": "FMHIDE writes the record to JCOUT",
+  "file": "fire/base/fmhide.f",
+  "regex": "WRITE\\(JCOUT,300\\) IYR,ISTD,TOTD\\(1\\),TOTD\\(2\\),TOTV\\(1\\),TOTV\\(2\\),"
+ },
+ {
+  "id": "ffe-f10-hide-zero",
+  "type": "regex_in_file",
+  "doc": "FMHIDE zeroes CWDNEW",
+  "file": "fire/base/fmhide.f",
+  "regex": "CWDNEW\\(1,I\\) = 0\\.0\\s+CWDNEW\\(2,I\\) = 0\\.0"
+ },
+ {
+  "id": "ffe-f10-hide-caller",
+  "type": "regex_in_file",
+  "doc": "Header of FMHIDE names FMMAIN as the caller",
+  "file": "fire/base/fmhide.f",
+  "regex": "CALLED FROM: FMMAIN"
+ },
+ {
+  "id": "ffe-f10-moreout",
+  "type": "regex_in_file",
+  "doc": "MOREOUT sets JCOUT to 30",
+  "file": "fire/base/fmin.f",
+  "regex": "JCOUT = 30"
+ },
+ {
+  "id": "ffe-f10-hide-lists",
+  "type": "count_files",
+  "doc": "FMHIDE is in the source lists of 25 variants",
+  "dir": "bin",
+  "glob": "FVS*_sourceList.txt",
+  "regex": "fire/base/fmhide\\.f",
+  "expected": 25
+ },
+ {
+  "id": "ffe-f10-hide-nocall",
+  "type": "count_files",
+  "doc": "No statement calls FMHIDE",
+  "dir": ".",
+  "glob": "*.f",
+  "regex": "^[^C*!\\n][^\\n]*CALL\\s+FMHIDE",
+  "expected": 0
+ },
+ {
+  "id": "ffe-f10-exfire-none",
+  "type": "count_files",
+  "doc": "No source list contains base/exfire.f (the stub of a program without the Fire and Fuels Extension)",
+  "dir": "bin",
+  "glob": "FVS*_sourceList.txt",
+  "regex": "exfire",
+  "expected": 0
+ },
+ {
+  "id": "ffe-f10-fmin-all",
+  "type": "count_files",
+  "doc": "All 25 source lists contain fmin.f of the extension (the base file or the metric file)",
+  "dir": "bin",
+  "glob": "FVS*_sourceList.txt",
+  "regex": "fire/base/fmin\\.f",
+  "expected": 25
  }
 ]
