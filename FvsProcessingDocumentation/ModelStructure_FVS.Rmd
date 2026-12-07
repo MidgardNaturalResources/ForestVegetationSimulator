@@ -10,14 +10,14 @@ output:
   html_document:
 
     toc: true
-    toc_depth: 4
+    toc_depth: 6
     toc_float: true
     number_sections: true
 
   pdf_document:
 
     toc: true
-    toc_depth: 4
+    toc_depth: 6
     number_sections: true
 
 ---
@@ -6454,7 +6454,7 @@ growth_variables <- tibble::tribble(
   "DG", "Diameter increment inside bark over YR years", "inches",
   "DDS", "Change in squared inside bark diameter over YR years", "square inches",
   "BARK", "Bark ratio, BRATIO(species, DBH, HT), inside bark diameter divided by outside bark diameter", "ratio",
-  "CR", "Crown ratio as a proportion (ICR/100); in the CS and LS variants, as a percent; in the NC species 2, 6 and 9, CRID, the product of the crown ratio and the diameter", "proportion",
+  "CR", "Crown ratio as a proportion (ICR/100); in the CS and LS variants, as a percent", "proportion",
   "BA", "Stand basal area", "square feet per acre",
   "BAL", "Basal area in trees larger than the subject tree, (1 - PCT/100) x BA, where PCT is the percentile of the tree in the basal area distribution; in the variants listed in the equation notes, BA is first divided by 100", "square feet per acre",
   "PBAL", "Basal area in larger trees on the point where the tree is located", "square feet per acre",
@@ -6483,298 +6483,1601 @@ kable(growth_variables,
   column_spec(2, width = "34em")
 ```
 
-Most species use the form of equation {4.2.1.1.1}, with coefficients that are arrays subscripted by species. The terms that are included differ by variant and species. The table that follows the equations lists the terms of each variant and species group, and the other forms are given after the table.
+The equation that DGF uses depends on the variant and the species. The next subsections are organized by the form of the equation. The first one gives, for each variant, the species groups and the equation that each group uses. The constant DGCON, which every form uses, follows. Then come the regression on ln(DDS) (form F1), the equations for the future diameter and the aspen equation (form F2), the equations of each of the variants SN, AK, CS and LS, NE, ON, CR and BC, and the species with equations of their own. The last subsection has the calibration terms and the steps of DGDRIV that follow DGF.
 
-$$
-\ln(DDS) = CONSPP + DGLD \cdot \ln(DBH) + DGDSQ \cdot DBH^{2} + CR\,(DGCR + DGCRSQ \cdot CR) + DGBAL \cdot BAL + DGDBAL\,\frac{BAL}{\ln(DBH + 1)} + \text{other terms}
-\tag{4.2.1.1.1}
-$$
+###### Forms of the equation and where each is used {#sec-dgf-form-map}
 
-Where:
+The next table gives the equation of each species group of the variants. The equations are numbered in the text that follows; a species group that appears in two rows has the equation of the first row with the change of the second row.
 
-- ln(DDS): Natural logarithm of the change in squared inside bark diameter over YR years (square inches); the value is bounded below at -9.21
-- CONSPP: Constant of the species; it is DGCON + COR, plus a density term in most variants (see the table)
-- DGCON: Site-specific constant of the species, calculated once in the entry point DGCONS
-- COR: Calibration term of the species; it is zero when no calibration is done
-- DGLD, DGDSQ, DGCR, DGCRSQ, DGBAL, DGDBAL: Coefficients of the species (arrays of the same names in subroutine DGF)
-- DBH: Diameter at breast height (inches)
-- CR: Crown ratio (proportion)
-- BAL: Basal area in larger trees (square feet per acre); the scale of BAL differs by variant and species and is shown in the table
-- Other terms: PCCF, RELDEN, RELHT, ln(BA), BA and others, as listed in the table; a term is part of the equation of a species only when the table lists it
-
-In IE, DGCON is given by equation {4.2.1.1.2}. In WC, PN, HI and OP, DGCON = DGFOR + DGEL x ELEV + DGEL2 x ELEV^2 + DGSITE x ln(SI) + (DGSASP x sin(ASP) + DGCASP x cos(ASP) + DGSLOP) x SLOPE + DGSLSQ x SLOPE^2, where the coefficients are those of the species mapped by MAPSPC, ELEV is limited to 30 for the mapped species 14, SI of the mapped species 10 is multiplied by 3.281, and SI of the mapped species 18 (WC) or 19 (PN, HI and OP) is replaced by -37.60812 x ln[1 - (SI / 114.24569)^0.4444]. DGCON of the other variants is calculated in the entry point DGCONS of each file and is not reproduced here.
-
-$$
-DGCON = DGHAB + DGFOR + DGEL \cdot ELEV + DGEL2 \cdot ELEV^{2} + \left(DGSASP \cdot \sin ASP + DGCASP \cdot \cos ASP + DGSLOP\right) SLOPE + DGSLSQ \cdot SLOPE^{2}
-\tag{4.2.1.1.2}
-$$
-
-Where:
-
-- DGCON: Constant of the species in IE; for species LM and PY, 0.001766 x SI is added, and for species AS, MM and PB, 0.00646 x SI is added
-- DGHAB: Coefficient for the habitat type of the species
-- DGFOR: Coefficient for the national forest or location of the species
-- DGEL, DGEL2: Coefficients for elevation and for elevation squared
-- ELEV: Elevation (hundreds of feet)
-- DGSASP, DGCASP, DGSLOP, DGSLSQ: Coefficients for aspect and slope
-- ASP: Aspect (radians); 0.7854 radians is subtracted from the aspect for species LM, PM, RM, PY, AS, MM and PB
-- SLOPE: Slope (proportion)
-
-**Equations of the species that grow by a future diameter.** Many species of the IE, EM, CI, BM, SO, TT and UT variants use an equation that predicts the diameter at the end of the period, DF, in place of equation {4.2.1.1.1}. Three forms are used, shown in equations {4.2.1.1.3} to {4.2.1.1.5}. The increment is calculated from the difference of the predicted and current diameters, and is converted to ln(DDS). A fourth form is used for aspen, shown in equation {4.2.1.1.6}. Each row of the next table names the form that each species uses.
-
-$$
-\begin{aligned}
-DF &= 0.25897 + 1.03129 \cdot DPP - 0.0002025464 \cdot BATEM + 0.00177 \cdot SI, \quad DF \le DPP + 1.0, \quad DF \ge DPP \\
-DIAGR &= (DF - DPP) \cdot BARK \\
-\ln(DDS) &= \ln\left[DIAGR\,(2 \cdot DPP \cdot BARK + DIAGR)\right] + CONSPP
-\end{aligned}
-\tag{4.2.1.1.3}
-$$
-
-Where:
-
-- ln(DDS): Natural logarithm of the change in squared inside bark diameter over YR years (square inches), with a minimum of -9.21
-- DPP: Diameter at breast height, with a minimum of 1.0 inch (inches)
-- BATEM: Stand basal area, with a minimum of 1.0 square foot per acre (square feet per acre)
-- SI: Site index of the species (feet)
-- BARK: Bark ratio
-- CONSPP: Constant of the species, shown in the table
-
-DF is the predicted diameter at the end of the period (inches). If DIAGR is zero or less, ln(DDS) is set to -9.21.
-
-$$
-\begin{aligned}
-DF &= 0.24506 + 1.01291 \cdot DPP - 0.00084659 \cdot BA + 0.00631 \cdot SI, \quad DF \le 36.0, \quad DF \ge DPP \\
-DIAGR &= (DF - DPP) \cdot BARK \\
-\ln(DDS) &= \ln\left[DIAGR\,(2 \cdot DPP \cdot BARK + DIAGR)\right] + COR + DGCON
-\end{aligned}
-\tag{4.2.1.1.4}
-$$
-
-Where:
-
-- ln(DDS): Natural logarithm of the change in squared inside bark diameter over YR years (square inches), with a minimum of -9.21
-- DPP: Diameter at breast height, with a minimum of 1.0 inch (inches)
-- BA: Stand basal area (square feet per acre)
-- SI: Site index of the species (feet)
-- BARK: Bark ratio
-- COR: Calibration term of the species
-- DGCON: Constant of the species from equation {4.2.1.1.2}
-
-DF is the predicted diameter at the end of the period (inches). If DIAGR is zero or less, ln(DDS) is set to -9.21.
-
-$$
-\begin{aligned}
-DF &= 1.05\left[1.55986 + 1.01825 \cdot DPP - 0.29342 \ln(BATEM) + 0.00672 \cdot SI - 0.00073 \cdot \frac{BAU}{BA}\right], \quad DF \ge DPP \\
-DIAGR &= (DF - DPP) \cdot BARK \cdot DSTAG \\
-\ln(DDS) &= \ln\left[DIAGR\,(2 \cdot DPP \cdot BARK + DIAGR)\right] + COR + DGCON
-\end{aligned}
-\tag{4.2.1.1.5}
-$$
-
-Where:
-
-- ln(DDS): Natural logarithm of the change in squared inside bark diameter over YR years (square inches), with a minimum of -9.21
-- DPP: Diameter at breast height, with a minimum of 1.0 inch (inches)
-- BATEM: Stand basal area, with a minimum of 5.0 square feet per acre (square feet per acre)
-- BA: Stand basal area (square feet per acre)
-- SI: Site index of the species (feet)
-- BAU: Basal area in the diameter classes that are larger than the class of the tree (square feet per acre); the classes are 1-inch classes numbered INT(DBH + 1), with a maximum of 41, and the basal area of the stand is calculated by subroutine BADIST
-- BARK: Bark ratio
-- DSTAG: Stagnation multiplier; 1.0 unless the SDIMAX keyword activates the stagnation option (ISTAGF is not 0) for the species, in which case DSTAG = 3.33333 x (1 - RELSDI) when RELSDI is greater than 0.7, where RELSDI is the stand SDI divided by the maximum SDI, with a maximum of 0.85
-- COR: Calibration term of the species
-- DGCON: Constant of the species from equation {4.2.1.1.2}
-
-DF is the predicted diameter at the end of the period (inches). If DIAGR is zero or less, ln(DDS) is set to -9.21.
-
-Equation {4.2.1.1.3} is the juniper and pinyon form, equation {4.2.1.1.4} is the form of the CR variant for Douglas-fir-type hardwood and other species, and equation {4.2.1.1.5} is the form of the CR variant for spruce and fir. In species GB of the UT variant the DF of equation {4.2.1.1.3} is used with the minimum BATEM of 5.0 and the DSTAG factor of equation {4.2.1.1.5}.
-
-$$
-\begin{aligned}
-POT &= \left(0.4755 - 3.8336 \times 10^{-6} \, DBH^{4.1488}\right) + 0.04510 \cdot \frac{CR}{10} \cdot DBH^{0.67266}, \quad POT \ge 0.01 \\
-FOFR &= 1.07528\left[1 - \exp\left(-1.89022 \cdot \frac{DBH}{RMSQD}\right)\right] \\
-GOFAD &= 0.21963 \,(RMSQD + 1.0)^{0.73355} \\
-VALMOD &= 1 - \exp\left[-FOFR \cdot GOFAD \sqrt{\frac{310 - BA^{*}}{310}}\right] \\
-PREDGR &= POT \cdot VALMOD \cdot (0.48630 + 0.01258 \cdot SI) \\
-ASPDG &= \ln\left(2 \cdot DBH \cdot BARK \cdot PREDGR + PREDGR^{2}\right)
-\end{aligned}
-\tag{4.2.1.1.6}
-$$
-
-Where:
-
-- CR: Crown ratio (percent)
-- RMSQD: Quadratic mean diameter of the stand (inches)
-- BA*: Stand basal area (square feet per acre), set to 305 when it is 310 or more
-- ASPDG: ln(DDS) of the aspen equation (ln square inches); the ln(DDS) of the tree is ASPDG + ln(COR2) + COR
-- DBH: Diameter at breast height (inches)
-- SI: Site index of the species (feet)
-- BARK: Bark ratio
-
-The next table lists, by variant and species, the equation that DGF uses. CONSPP is the constant of the species. BAL is shown in each row because the scale differs among rows: BAL is (1 - PCT/100) x BA, and in some rows it is divided by 100 as noted. PCCF is the crown competition factor of the point of the tree. The species are listed in the order of the variants.
-
-```{r dgf-forms, echo=FALSE}
-dgf_forms <- tibble::tribble(
-  ~Variant, ~Species, ~CONSPP, ~Equation, ~Source,
-  "IE", "WP, WL, DF, GF, WH, RC, LP, ES, AF, PP, MH, WB, LM, LL, PY, OS", "DGCON + COR + 0.01 x DGCCF x RELDEN", "Equation {4.2.1.1.1}: DGLD x ln(DBH) + DGBAL x BAL + CR x (DGCR + DGCRSQ x CR) + DGDSQ x DBH^2 + DGDBAL x BAL / ln(DBH + 1); BAL is (1 - PCT/100) x BA/100", "ie/dgf.f",
-  "IE", "PM, RM", "DGCON + COR + 0.01 x DGCCF x RELDEN", "Equation {4.2.1.1.3}", "ie/dgf.f",
-  "IE", "AS, MM, PB", "Not used", "Equation {4.2.1.1.6}", "ie/dgf.f",
-  "IE", "CO, OH", "Not used", "Equation {4.2.1.1.4}", "ie/dgf.f",
-  "BM", "WP, WL, DF, GF, MH, LP, ES, AF, PP, OS", "DGCON + COR + 0.01 x DGCCF x RELDEN", "DGLD x ln(DBH) + DGLBA x ln(BA) + CR x (DGCR + DGCRSQ x CR) + DGDSQ x DBH^2 + DGDBAL x BAL / ln(DBH + 1) + DGPCCF x PCCF; BAL is (1 - PCT/100) x BA; for trees smaller than 10.0 inches the value is blended with equation {4.2.1.1.7}", "bm/dgf.f",
-  "BM", "WP", "As above", "Terms added to the row above: 0.00121 x BAL + 0.00001 x 0.01 x RMAI x RELDEN - 0.0000016 x RELDEN, where RMAI is the mean annual increment of the stand", "bm/dgf.f",
-  "BM", "WL", "As above", "Term added to the row above: -0.000695 x BA", "bm/dgf.f",
-  "BM", "WJ", "As above", "Equation {4.2.1.1.3}", "bm/dgf.f",
-  "BM", "AS", "Not used", "Equation {4.2.1.1.6}", "bm/dgf.f",
-  "BM", "WB, LM", "As above", "DGLD x ln(DBH) + DGBAL x BAL + DGCR x CR + DGCRSQ x CR^2 + DGDSQ x DBH^2 + DGPCCF x PCCF; BAL is (1 - PCT/100) x BA/100", "bm/dgf.f",
-  "BM", "PY, YC, CW, OH", "As above", "DGLD x ln(DBH) + CR x (DGCR + DGCRSQ x CR) + DGDSQ x DBH^2 + DGDBAL x BAL / ln(DBH + 1) + DGPCCF x PCCF + DGLBA x ln(BA) + DGBAL x BAL + DGBA x BA; BAL is (1 - PCT/100) x BA", "bm/dgf.f",
-  "CI", "WP, WL, DF, GF, WH, RC, LP, ES, AF, PP, OS", "DGCON + COR + 0.01 x DGCCFA x RELDEN", "DGLD x ln(DBH) + DGLBA x ln(BA) + DGDSQ x DBH^2 + DGDBAL x PBAL / ln(DBH + 1) + DGBA x BAL / ln(DBH + 1) + DGPCCF x PCCF + CR x (DGCR + DGCRSQ x CR) + DGBAL x BAL; BAL is (1 - PCT/100) x BA; PBAL is (1 - PCT/100) x the basal area of the point", "ci/dgf.f",
-  "CI", "WB, PY, LM", "As above", "The same terms as the row above, with BAL = (1 - PCT/100) x BA/100", "ci/dgf.f",
-  "CI", "AS", "Not used", "Equation {4.2.1.1.6}", "ci/dgf.f",
-  "CI", "WJ", "As above", "Equation {4.2.1.1.3}", "ci/dgf.f",
-  "CI", "MC", "As above", "DGLD x ln(DBH) + DGBAL x BAL + CR x (DGCR + DGCRSQ x CR) + DGDSQ x DBH^2 + DGBA x BAL / ln(DBH + 1) - 0.000981 x BA; BAL is (1 - PCT/100) x BA", "ci/dgf.f",
-  "CI", "CW, OH", "Not used", "Equation {4.2.1.1.4}", "ci/dgf.f",
-  "EC", "WP, WL, DF, SF, RC, GF, LP, ES, AF, PP, MH, WF, OS", "DGCON + COR; for MH and OS, - 0.000021 x RMAI x RELDEN is added", "DGLD x ln(DBH) + DGDUM x DUMMY + CR x (DGCR + DGCRSQ x CR) + DGDSQ x DBH^2 + DGDBAL x BAL / ln(DBH + 1) + DGPCCF x PCCF + DGHCCF x RELHT x PCCF / 100 + DGCCFA x PCCF^2 / 1000; BAL is (1 - PCT/100) x BA; DUMMY is 1.0 for SF, GF and WF and 0 for the other species", "ec/dgf.f",
-  "EC", "WP", "As above", "Term added to the row above: 0.49649 x RELHT", "ec/dgf.f",
-  "EC", "WH, PY, WB, NF, LL, YC, WJ, BM, VN, PB, GC, DG, AS, CW, WO, PL, WI, OH", "DGCON + COR", "DGLD x ln(DBH) + CR x (DGCR + DGCRSQ x CR) + DGDSQ x DBH^2 + DGDBAL x BAL / ln(DBH + 1) + DGPCCF x PCCF + DGBA x BA; BAL is (1 - PCT/100) x BA", "ec/dgf.f",
-  "EC", "WH", "As above", "Term added to the row above: -0.000358 x RELHT", "ec/dgf.f",
-  "EC", "WO", "As above", "Term added to the row above: -0.00326 x BAL", "ec/dgf.f",
-  "EC", "RA", "Not used", "Red alder equation (see the list after this table)", "ec/dgf.f",
-  "EM", "LM", "DGCON + COR + 0.01 x DGCCF x RELDEN - 0.00199592 x RELDEN", "DGLD x ln(DBH) + DGBAL x BAL + CR x (DGCR + DGCRSQ x CR) + DGDSQ x DBH^2 + DGDBAL x BAL / ln(DBH + 1); BAL is (1 - PCT/100) x BA/100", "em/dgf.f",
-  "EM", "LL", "DGCON + COR + 0.01 x DGCCF x RELDEN", "The same terms as for LM", "em/dgf.f",
-  "EM", "RM", "As for LL", "Equation {4.2.1.1.3}", "em/dgf.f",
-  "EM", "AS, PB", "Not used", "Equation {4.2.1.1.6}", "em/dgf.f",
-  "EM", "GA, CW, BA, PW, NC, OH", "Not used", "Equation {4.2.1.1.4}", "em/dgf.f",
-  "EM", "WB, WL, DF, LP, ES, AF, PP, OS", "DGCON + COR + 0.01 x DGCCF x RELDEN", "DGLD x ln(DBH) + DGBAL x BAL + CR x (DGCR + DGCRSQ x CR) + DGDSQ x DBH^2 + DGDBAL x BAL / ln(DBH + 1) + DGPCCF x RELDEN^2 + DGLCCF x ln(RELDEN) + DGPCC1 x DUM1 x PCCF + DGPCC2 x DUM2 x PCCF; BAL is (1 - PCT/100) x BA; DUM1 is 1 and DUM2 is 0 when the MANAGED flag is 1, otherwise DUM1 is 0 and DUM2 is 1", "em/dgf.f",
-  "SO", "WJ", "DGCON + COR + 0.01 x DGCCF x RELDEN + 0.01 x DGMACC x RMAI x RELDEN", "Equation {4.2.1.1.3}", "so/dgf.f",
-  "SO", "AS", "Not used", "Equation {4.2.1.1.6}", "so/dgf.f",
-  "SO", "RA", "Not used", "Red alder equation (see the list after this table)", "so/dgf.f",
-  "SO", "WP, SP (Warm Springs, IFOR = 10)", "DGCON + COR", "0.844690 x ln(DBH) + 1.597250 x CR - 0.0000596 x DBH^2 - 0.003726 x BAL / ln(DBH + 1) - 0.000257 x PCCF; BAL is (1 - PCT/100) x BA", "so/dgf.f",
-  "SO", "IC (Warm Springs)", "DGCON + COR", "0.879338 x ln(DBH) + 1.970052 x CR - 0.0001323 x DBH^2 - 0.004215 x BAL / ln(DBH + 1) - 0.000173 x BA; BAL is (1 - PCT/100) x BA", "so/dgf.f",
-  "SO", "LP (Warm Springs)", "DGCON + COR", "0.554261 x ln(DBH) + 1.423849 x CR - 0.004803 x BAL / ln(DBH + 1) - 0.000627 x PCCF; BAL is (1 - PCT/100) x BA", "so/dgf.f",
-  "SO", "RC (Warm Springs)", "DGCON + COR", "0.843013 x ln(DBH) + CR x (2.878032 - 1.631418 x CR) - 0.0000644 x DBH^2 - 0.003923 x BAL / ln(DBH + 1) - 0.000552 x PCCF; BAL is (1 - PCT/100) x BA", "so/dgf.f",
-  "SO", "OS (Warm Springs)", "DGCON + COR", "0.816880 x ln(DBH) + 2.471226 x CR - 0.0002536 x DBH^2 - 0.005950 x BAL / ln(DBH + 1) - 0.000147 x BA; BAL is (1 - PCT/100) x BA", "so/dgf.f",
-  "SO", "All other species (and all species outside Warm Springs)", "DGCON + COR + 0.01 x DGCCF x RELDEN + 0.01 x DGMACC x RMAI x RELDEN", "DGLD x ln(DBH) + DGBAL x BAL + CR x (DGCR + DGCRSQ x CR) + DGDSQ x DBH^2 + DGDBAL x BAL / ln(DBH + 1) + DGPCCF x PCCF + DGLCCF x ln(RELDEN) + DGPCF2 x PCCF^2 + DGHAH x RELHT + DGLBA x ln(BA) + DGBA x BA + DUMMY; BAL is (1 - PCT/100) x BA, divided by 100 for WB", "so/dgf.f",
-  "SO", "PP", "As above", "DGLCCF is -0.20488 and DGPCF2 is 0.000001 (0 when PCCF is more than 400); for the other species both are 0", "so/dgf.f",
-  "SO", "SF", "As above", "DUMMY is -0.799079; for the other species DUMMY is 0", "so/dgf.f",
-  "SO", "ES", "As above", "Term added: 0.49649 x HOAVH, where HOAVH is HT / AVH with a maximum of 1.5", "so/dgf.f",
-  "TT", "WB, LM, DF, BS, LP, ES, AF, OS", "DGCON + COR + 0.01 x DGCCF x RELDEN", "DGLD x ln(DBH) + DGBAL x BAL + DGCR x CR + DGCRSQ x CR^2 + DGDSQ x DBH^2; BAL is (1 - PCT/100) x BA/100", "tt/dgf.f",
-  "TT", "PP", "DGCON + COR + 0.01 x DGCCF x RELDEN - 0.257322 x ln(BA)", "DGLD x ln(DBH) + CR x (DGCR + DGCRSQ x CR) + DGDSQ x DBH^2 + DGDBAL x PBAL / ln(DBH + 1); PBAL is (1 - PCT/100) x the basal area of the point", "tt/dgf.f",
-  "TT", "AS, MM", "Not used", "Equation {4.2.1.1.6}", "tt/dgf.f",
-  "TT", "PM, UJ, RM", "DGCON + COR + 0.01 x DGCCF x RELDEN", "Equation {4.2.1.1.3}; the source states that the equations of REGENT are used at all diameters for these species, so the DGF value is not used", "tt/dgf.f",
-  "TT", "BI, MC", "DGCON + COR + 0.01 x DGCCF x RELDEN", "DGLD x ln(DBH) + DGBAL x BAL + CR x (DGCR + DGCRSQ x CR) + DGDSQ x DBH^2 + DGDBAL x BAL / ln(DBH + 1) + DGPCCF x PCCF + DGBA x BA; BAL is (1 - PCT/100) x BA; the source states that REGENT is used at all diameters for these species, so the DGF value is not used", "tt/dgf.f",
-  "TT", "NC, OH", "Not used", "Equation {4.2.1.1.5}", "tt/dgf.f",
-  "UT", "PI, WJ, GO, PM, RM, UJ, OH", "DGCON + COR + 0.01 x DGCCF x RELDEN", "Equation {4.2.1.1.3}", "ut/dgf.f",
-  "UT", "AS", "Not used", "Equation {4.2.1.1.6}", "ut/dgf.f",
-  "UT", "WB, LM, DF, WF, BS, LP, ES, AF, PP, OS", "DGCON + COR + 0.01 x DGCCF x RELDEN; for ES, DGCCF is -0.154870 when the site index class ISC is 4 or more", "DGLD x ln(DBH) + DGBAL x BAL + DGCR x CR + DGCRSQ x CR^2 + DGDSQ x DBH^2 + DGPCCF x PCCF; BAL is (1 - PCT/100) x BA/100", "ut/dgf.f",
-  "UT", "BS", "As above", "The ln(DDS) of the row above is multiplied by 0.95", "ut/dgf.f",
-  "UT", "MC, BI", "DGCON + COR + 0.01 x DGCCF x RELDEN", "DGLD x ln(DBH) + DGBAL x BAL + CR x (DGCR + DGCRSQ x CR) + DGDSQ x DBH^2 + DGDBAL x BAL / ln(DBH + 1) + DGPCCF x PCCF + DGBA x BA; BAL is (1 - PCT/100) x BA", "ut/dgf.f",
-  "UT", "GB", "Not used", "Equation {4.2.1.1.3} with BATEM of 5.0 or more and DSTAG, as described above", "ut/dgf.f",
-  "UT", "NC, FC, BE", "Not used", "Equation {4.2.1.1.5}", "ut/dgf.f",
-  "WC, PN, HI and OP", "All except RW and RA", "DGCON + COR", "DGLD x ln(DBH) + CR x (DGCR + DGCRSQ x CR) + DGDSQ x DBH^2 + DGDBAL x BAL / ln(DBH + 1) + DGPCCF x PCCF + DGHAH x RELHT + DGLBA x ln(BA) + DGBAL x BAL + DGBA x BA; BAL is (1 - PCT/100) x BA", "wc/dgf.f, pn/dgf.f, hi/dgf.f, op/dgf.f",
-  "CA and OC", "All except GS, RW and TO", "DGCON + COR", "DGLD x ln(DBH) + CR x (DGCR + DGCRSQ x CR) + DGDSQ x DBH^2 + DGDBAL x BAL / ln(DBH + 1) + DGPCCF x PCCF + DGHAH x RELHT + DGLBA x ln(BA) + DGBAL x BAL", "ca/dgf.f, oc/dgf.f",
-  "KT", "All", "DGCON + COR + DGCCF x RELDEN (0.01 x DGCCF x RELDEN for species 11)", "DGLD x ln(DBH) + CR x (DGCR + DGCRSQ x CR) + DGDBAL x BAL / ln(DBH + 1) + DGCCF2 x CCF^2 + DGD2 x DBH^2 + DGLBA x ln(BA) + DGPC1 x PCCF1 + DGPC2 x PCCF1", "kt/dgf.f",
-  "NC", "All except RW, SP, IC and RF", "DGCON + COR + DGCCFA x ln(RELDEN) + DGBA x ln(BA)", "DGLD x ln(DBH) + CR x (DGCR + DGCRSQ x CR) + DGDSQ x DBH^2 + DGDBAL x BAL / ln(DBH + 1) + DGPCCF x PCCF + DGHAH x HOAVH; for WF, -0.15032 is added", "nc/dgf.f",
-  "WS", "Species of the default equation", "DGCON + COR", "DGLD x ln(DBH) + DGCR x CR + DGCRSQ x CR^2 + DGDSQ x DBH^2 + DGDBAL x BAL / ln(DBH + 1) + DGPCCF x PCCF + DGHAH x HOAVH + DGBA x ln(BA) + DGBAL x BAL; for WF and SF, -0.15032 is added", "ws/dgf.f"
+```{r dgf-form-map, echo=FALSE}
+dgf_form_map <- tibble::tribble(
+  ~Variant, ~`Species (numbers)`, ~`Equation`,
+  "IE", "WP, WL, DF, GF, WH, RC, LP, ES, AF, PP, MH, WB, LM, LL, PY, OS (1 to 14, 17, 23)", "F1, {4.2.1.1.1.20}",
+  "IE", "PM, RM (15, 16)", "F2, {4.2.1.1.1.45}",
+  "IE", "AS, MM, PB (18, 20, 21)", "Aspen, {4.2.1.1.1.50}",
+  "IE", "CO, OH (19, 22)", "F2, {4.2.1.1.1.47}",
+  "EM", "LM, LL (4, 5)", "F1, {4.2.1.1.1.20}",
+  "EM", "WB, WL, DF, LP, ES, AF, PP, OS (1, 2, 3, 7, 8, 9, 10, 18)", "F1, {4.2.1.1.1.21}",
+  "EM", "RM (6)", "F2, {4.2.1.1.1.45}",
+  "EM", "AS, PB (12, 17)", "Aspen, {4.2.1.1.1.50}",
+  "EM", "GA, CW, BA, PW, NC, OH (11, 13 to 16, 19)", "F2, {4.2.1.1.1.47}",
+  "CI", "WP, WL, DF, GF, WH, RC, LP, ES, AF, PP, OS (1 to 10, 18) and WB, PY, LM (11, 12, 16)", "F1, {4.2.1.1.1.22}",
+  "CI", "MC (15)", "F1, {4.2.1.1.1.23}",
+  "CI", "WJ (14)", "F2, {4.2.1.1.1.45}",
+  "CI", "AS (13)", "Aspen, {4.2.1.1.1.50}",
+  "CI", "CW, OH (17, 19)", "F2, {4.2.1.1.1.47}",
+  "BM", "WP, WL, DF, GF, MH, LP, ES, AF, PP, OS (1 to 5, 7 to 10, 17)", "F1, {4.2.1.1.1.24} with {4.2.1.1.1.51}",
+  "BM", "WB, LM (11, 12)", "F1, {4.2.1.1.1.25}",
+  "BM", "PY, YC, CW, OH (13, 14, 16, 18)", "F1, {4.2.1.1.1.26}",
+  "BM", "WJ (6)", "F2, {4.2.1.1.1.45}",
+  "BM", "AS (15)", "Aspen, {4.2.1.1.1.50}",
+  "KT", "All species", "F1, {4.2.1.1.1.27}",
+  "TT", "WB, LM, DF, BS, LP, ES, AF, OS (1, 2, 3, 5, 7, 8, 9, 17)", "F1, {4.2.1.1.1.28}",
+  "TT", "PP (10)", "F1, {4.2.1.1.1.29}",
+  "TT", "BI, MC (13, 16)", "F1, {4.2.1.1.1.31}",
+  "TT", "PM, UJ, RM (4, 11, 12)", "F2, {4.2.1.1.1.45}",
+  "TT", "AS, MM (6, 14)", "Aspen, {4.2.1.1.1.50}",
+  "TT", "NC, OH (15, 18)", "F2, {4.2.1.1.1.48}",
+  "UT", "WB, LM, DF, WF, BS, LP, ES, AF, PP, OS (1 to 5, 7 to 10, 23)", "F1, {4.2.1.1.1.30}",
+  "UT", "MC, BI (20, 21)", "F1, {4.2.1.1.1.31}",
+  "UT", "PI, WJ, GO, PM, RM, UJ, OH (11 to 16, 24)", "F2, {4.2.1.1.1.45}",
+  "UT", "GB (17)", "F2, {4.2.1.1.1.46}",
+  "UT", "AS (6)", "Aspen, {4.2.1.1.1.50}",
+  "UT", "NC, FC, BE (18, 19, 22)", "F2, {4.2.1.1.1.48}",
+  "SO", "All species except the rows below", "F1, {4.2.1.1.1.32}",
+  "SO", "WP, SP, IC, LP, RC, OS of the Warm Springs forest (1, 2, 6, 7, 18, 32)", "F1, {4.2.1.1.1.33}",
+  "SO", "WJ (11)", "F2, {4.2.1.1.1.45}",
+  "SO", "AS (24)", "Aspen, {4.2.1.1.1.50}",
+  "SO", "RA (22)", "Red alder, {4.2.1.1.1.74}",
+  "EC", "WP, WL, DF, SF, RC, GF, LP, ES, AF, PP, MH, WF, OS (1 to 10, 12, 16, 31)", "F1, {4.2.1.1.1.34}",
+  "EC", "WH, PY, WB, NF, LL, YC, WJ, BM, VN, PB, GC, DG, AS, CW, WO, PL, WI, OH (11, 13 to 15, 17 to 21, 23 to 30, 32)", "F1, {4.2.1.1.1.35}",
+  "EC", "RA (22)", "Red alder, {4.2.1.1.1.74}",
+  "WC, PN, HI, OP", "All species except the two rows below", "F1, {4.2.1.1.1.36}",
+  "WC, PN, HI, OP", "RW (17)", "Redwood, {4.2.1.1.1.75}",
+  "WC, PN, HI, OP", "Species mapped to the species 13 (RA)", "Red alder, {4.2.1.1.1.74}",
+  "CA, OC", "All species except GS and RW", "F1, {4.2.1.1.1.37}",
+  "CA, OC", "GS, RW (23, 50)", "Redwood, {4.2.1.1.1.75}",
+  "NC", "SP, IC, RF (2, 6, 9)", "F1, {4.2.1.1.1.39}",
+  "NC", "RW (12)", "Redwood, {4.2.1.1.1.75}",
+  "NC", "All other species", "F1, {4.2.1.1.1.38}",
+  "WS", "LP, WB, PM, KP, FP, CP, LM, GP, WE, WJ, UJ, CJ (9, 10, 12, 14 to 17, 19, 20, 25 to 27)", "F1, {4.2.1.1.1.40}",
+  "WS", "MC (41)", "F1, {4.2.1.1.1.41}",
+  "WS", "RF (7)", "F1, {4.2.1.1.1.42}",
+  "WS", "GB (21)", "F2, {4.2.1.1.1.46}",
+  "WS", "GS, RW (4, 23)", "Redwood, {4.2.1.1.1.75}",
+  "WS", "All other species", "F1, {4.2.1.1.1.43}, with {4.2.1.1.1.44} for the small trees of some species",
+  "SN", "All species", "SN, {4.2.1.1.1.53}; LL and LP of the Fort Bragg forest {4.2.1.1.1.54}",
+  "AK", "All species", "AK, {4.2.1.1.1.55}, {4.2.1.1.1.56} and {4.2.1.1.1.57}",
+  "CS, LS", "All species", "CS and LS, {4.2.1.1.1.58}",
+  "NE", "All species", "NE, {4.2.1.1.1.59} and {4.2.1.1.1.60}",
+  "ON", "All species", "ON, {4.2.1.1.1.61} and {4.2.1.1.1.62}",
+  "CR", "All species", "CR, {4.2.1.1.1.63} to {4.2.1.1.1.71}",
+  "BC", "All species in ICH, IDF, SBS and SBPS", "BC, {4.2.1.1.1.72} and {4.2.1.1.1.73}",
+  "BC", "All species in the other zones", "F1, {4.2.1.1.1.20} with {4.2.1.1.1.73}"
 )
 
-kable(dgf_forms,
-      col.names = c("Variant", "Species", "CONSPP", "Equation", "Source"),
-      caption = "Large-tree diameter increment equation, by variant and species",
+kable(dgf_form_map,
+      col.names = c("Variant", "Species (numbers)", "Equation"),
+      caption = "Equations of the large-tree diameter increment, by variant and species group",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
                 full_width = FALSE, font_size = 9) %>%
-  column_spec(1, bold = TRUE, width = "5em") %>%
-  column_spec(4, width = "32em")
+  column_spec(1, bold = TRUE, width = "6em") %>%
+  column_spec(2, width = "30em")
 ```
 
-The BM equation for trees smaller than 10.0 inches, which was fit to 5-year increments, is shown in equation {4.2.1.1.7}. For trees of 3.0 inches and larger, and smaller than 10.0 inches, the large-tree value of the table, DDSL, and the small-tree value, DDSS, are combined with the weight XWT = (10.0 - DBH) / 7.0; XWT is 1.0 for trees smaller than 3.0 inches and 0 for trees of 10.0 inches or larger.
+The numbers of the species are the numbers of the variant; each section of the equations gives the species by code.
+
+###### The constant DGCON {#sec-dgf-dgcon}
+
+RCON calls the entry point DGCONS of subroutine DGF once for the stand (`ie/rcon.f:40` in every variant except EM, which compiles `em/rcon.f:91` and passes the habitat type index IDTYPE). DGCONS stores DGCON(i), the part of the equation of species i that depends on the site, the location, and the slope and aspect of the stand. DGF adds the calibration term COR(i) to DGCON(i), and in many variants a density term, to form CONSPP (see the variable table). DGCONS of several variants also loads the coefficient of DBH squared (DGDSQ), the coefficient of the crown competition term (DGCCF), the constant of the small-tree equation (SMCON) and the attenuation of the calibration (ATTEN); only DGCON is part of the equations of this section, and the other arrays are named where they are used. In the equations of this subsection i is the species, ELEV is the stand elevation in hundreds of feet, SLOPE is the slope as a proportion, ASP is the aspect in radians and SI is the site index of the species in feet (SITEAR(i)).
+
+Every variant ends DGCONS with the same statement for the READCORD and REUSCORD multipliers, equation {4.2.1.1.1.1}, except for the species and variants named after the equation.
 
 $$
-\begin{aligned}
-DDSS_{5} &= SMCONS + SMLD \ln(DBH) + SMLBA \ln(BA) + CR\,(SMCR + SMCRSQ \cdot CR) + SMDS \cdot DBH^{2} + SMDBAL \frac{BAL}{\ln(DBH + 1)} + SMPCCF \cdot PCCF \\
-TEMDG &= 2\left(\sqrt{DBH^{2} + \exp(DDSS_{5})} - DBH\right), \qquad DDSS = \ln\left[(TEMDG + DBH)^{2} - DBH^{2}\right] \\
-\ln(DDS) &= XWT \cdot DDSS + (1 - XWT)\,DDSL
-\end{aligned}
-\tag{4.2.1.1.7}
+DGCON_{i} \leftarrow DGCON_{i} + \ln\left(COR2_{i}\right) \qquad \text{when LDCOR2 is true and } COR2_{i} > 0
+\tag{4.2.1.1.1.1}
 $$
 
 Where:
 
-- SMCONS: SMCON + COR; SMCON and the coefficients SMLD, SMLBA, SMCR, SMCRSQ, SMDS, SMDBAL and SMPCCF are arrays of the species group (index SMMAPS) in subroutine DGF
-- DDSL: ln(DDS) of the large-tree row of the table
-- XWT: Weight of the small-tree value, defined above
-- DBH: Diameter at breast height (inches)
-- BA: Stand basal area (square feet per acre)
-- CR: Crown ratio (proportion)
-- BAL: Basal area in larger trees (square feet per acre), as given in the table
-- PCCF: Crown competition factor of the point of the tree (percent)
-- ln(DDS): Natural logarithm of the change in squared inside bark diameter over YR years (square inches)
+- $DGCON_i$: Constant of the species i in the ln(DDS) equation (ln units)
+- $COR2_i$: Diameter increment multiplier of the species i that the keywords READCORD and REUSCORD give; its value is 1.0 when no keyword is used
+- LDCOR2: Logical variable that is true after READCORD or REUSCORD
 
-DDSS5 is the ln of the 5-year change in squared diameter of the small-tree equation (ln square inches), and DDSS is that value changed to 10 years; DDSS is 0 when the argument of the logarithm is zero or less.
+The statement is absent in NE and ON, whose DGCONS sets DGCON to 0 (`ne/dgf.f:188-199`, `canada/on/dgf.f:577-589`); COR2 is a multiplier of DG in these two variants (see the variable table). In AK, DGCONS only adds the statement to DGCON, which `ak/dgf.f` does not assign anywhere else (`ak/dgf.f:573-613`). In CS, LS and CR, DGCONS sets DGCON to 0 and adds the statement (`cs/dgf.f:577-602`, `ls/dgf.f:483-508`, `cr/dgf.f:210-240`). The species that use equation {4.2.1.1.1.13} have no statement of this kind. The next table gives the equation of each of the other variants.
 
-**Other forms of the equation.** The remaining variants, and some species in the variants above, use other forms. In each form the result is stored in WK2(i) as ln(DDS).
-
-1. **SN.** The equation is ln(DDS) = DGCON + COR + INTERC + LDBH x ln(DBH) + DBH2 x DBH² + LCRWN x ln(ICR) + HREL x RELHT + PLTB x BA + PNTBL x PBAL, plus a forest type term (the coefficient of the forest type group of the stand times a 0 or 1 indicator), and a plantation term (PLANT, with the indicator equal to 1 when the MANAGED keyword is used). RELHT has a maximum of 1.5, and PBAL is replaced by BAL when it is not positive. DGCON contains the site index, slope, slope times cosine and sine of the aspect, and the dummy variables of the ecological unit. ICR is the crown ratio as a percent.
-2. **AK.** The annual increment is BASEDG = exp(DGCONB1 + DGDISQ x DBH² + DGLD x ln(DBH) + DGDBAL x PBAL + DGRD x PRD + DGLNCR x ln(CR) + DGEL x ELEV + DGSLOP x SLOPE + DGSASP x SLOPE x cos(ASP) + DGLNSI x ln(SI)), where PRD is the relative density of the point, the Zeide relative density of the point divided by its maximum, and PBAL is the point basal area in larger trees. BASEDG is multiplied by YR and by the permafrost modifier, PFMOD (species TA, WS, LS, BE, OS, PB, AB, BA, AS, CW, WI, SU and OH; PFMOD is 1.0 for the other species), and by 0.45 for species AD, WI and OH, and by 0.65 for species SU. PFMOD is limited to 1.0 or less when permafrost is present and to 1.0 or more when it is absent. The result, DGPRED, is the outside bark increment. It is converted to the inside bark change in squared diameter: ln(DDS) = ln[(DBH + DGPRED)² x BARK² - (DBH x BARK)²] + COR + DGCON. Permafrost is present when the logical variable LPERM is true (`ak/dgf.f:503`), and LPERM is false when a stand starts (`ak/grinit.f:153`). Keyword PRMFROST changes it. Its field 2 is required (INITRE writes an error message and skips the record when it is blank, `vbase/initre.f:6348-6351`), and the record schedules activity 445. Subroutine GRINCR sets LPERM to false when field 2 is 0 and to true when it is 1, and leaves it as it was for any other value (`base/grincr.f:203-216`); the setting stays in effect until another PRMFROST record changes it. GRINCR processes the activity in all variants, but only the AK routines DGF and HTGF use LPERM (`ak/dgf.f:503`, `ak/htgf.f:316`).
-3. **CS and LS.** The equation is ln(DDS) = DGCON + COR + INTERC + VDBHC / DBH + DBHC x DBH + DBH2C x DBH² + RDBHC x RELDBH + RDBHSQC x RELDBH² + CRWNC x CR + CRSQC x CR² + SBAC x BAGE5 + BALC x BAL + SITEC x SI. RELDBH is DBH divided by the quadratic mean diameter of the trees that are 5.0 inches or larger, BAGE5 is the basal area of the trees that are 5.0 inches or larger, and CR is the crown ratio as a percent. The result is a change in squared diameter outside bark. It is converted to the inside bark scale in the code: DIAGRO = sqrt(DBH² + exp(lnDDS)) - DBH; DIAGRI = DIAGRO x BARK; ln(DDS) = ln[(DBH x BARK + DIAGRI)² - (DBH x BARK)²].
-4. **NE.** The potential basal area increment is POTBAG = 0.7 x DGB1 x SI x (1 - exp(-DGB2 x DBH)). The BAL modifier, BAGMOD, is returned by subroutine BALMOD. The squared diameter grows by DELD = POTBAG x BAGMOD (in units of basal area) in each of 10 annual iterations: DBH is replaced by the diameter that has a basal area of 0.0054542 x DBH² + DELD. After the 10 iterations DIAGR = (DBH_end - DBH_start) x BARK, which is multiplied by COR2 when READCORD is used and has a lower bound of 0.0001. Then ln(DDS) = ln[DIAGR x (2 x DBH x BARK + DIAGR)] + COR.
-5. **CR.** Subroutine GEMDG selects one equation for each of the 38 species of the variant and for the model type of the stand (IMODTY: 1, southwest mixed conifer; 2, southwest ponderosa pine; 3, Black Hills ponderosa pine; 4, spruce-fir; 5, lodgepole pine). The equations are shown in the table that follows this list. The variables are DPP (diameter, minimum 1.0 inch), BAT (stand basal area), BATEM (BAT with a minimum that depends on the model type: 1.0 for type 1, 21.0 for type 2, 5.0 for types 3 and 4, and 14.0 for type 5), BGTTBA (BAU / BA, the proportion of the stand basal area in diameter classes larger than the class of the tree; it is 0 for model type 1 when BAT is less than 65), SI, CR (proportion), SLOPE, ASP, RELDEN, BAL100 (BAL / 100), PBAL and PCCFI. Equations of the type "DF" predict the future diameter; DF is limited to the maximum diameter of the species, DBHMAX, and to DPP or more, and DIAGR = (DF - DPP) x BARK. Equations of the type "DDS" predict ln(DDS) directly, and DIAGR = sqrt(exp(DDS) + (DPP x BARK)^2) - DPP x BARK. DIAGR is multiplied by DSTAG when ISTAGF of the species is not 0, and by 0.80 for species PP and CI in model type 3. The result is ln(DDS) = ln[DIAGR x (2 x DPP x BARK + DIAGR)], with -9.21 when DIAGR is zero or less, and then WK2(i) = ln(DDS) + COR + DGCON. All 38 species are in a case, so the default case (ln(DDS) = -9.21) is not used.
-
-```{r cr-gemdg, echo=FALSE}
-cr_gemdg <- tibble::tribble(
-  ~Species, ~Model_Type, ~Type, ~Equation,
-  "AF, CB", "1, 2", "DF", "0.50283 + 0.93999 x DPP - 0.0016822 x BAT + 0.00791 x SI + 0.16235 x [ln(DPP)]^2",
-  "AF, CB", "3, 4, 5", "DF", "2.19459 + 0.94659 x DPP - 0.20410 x BGTTBA - 0.35970 x ln(BATEM) + 0.11326 x [ln(DPP)]^2 + 0.00615 x SI",
-  "DF", "All", "DF", "0.58234 + 0.94542 x DPP - 0.0025092 x BAT + 0.0070474 x SI - 0.14044 x BGTTBA + 0.15738 x [ln(DPP)]^2",
-  "WF", "All", "DF", "0.46172 + 1.04089 x DPP - 0.0019984 x BAT + 0.0065947 x SI - 0.09197 x BGTTBA - 0.0011355 x DPP^2",
-  "LP", "All", "DF", "1.32652 + 0.96279 x DPP - 0.17138 x BGTTBA - 0.21827 x ln(BATEM) + 0.06298 x [ln(DPP)]^2 + 0.00590 x SI",
-  "BC, PI, UJ, GO, AW, EM, BK, SO, AJ, RM, OJ, ER, PM, PD, AZ, OS", "All", "DF", "0.25897 + 1.03129 x DPP - 0.0002025464 x BATEM + 0.00177 x SI, with DF no more than DPP + 1.0 (equation {4.2.1.1.3})",
-  "PP, CI", "2", "DF", "4.10552 + 0.88872 x DPP - 0.83531 x ln(BATEM) + 0.013781 x SI - 0.52784 x BGTTBA + 0.23834 x [ln(DPP)]^2",
-  "PP, CI", "3", "DF", "2.50428 + 0.94573 x DPP - 0.45765 x ln(BATEM) + 0.01354 x SI - 0.46350 x BGTTBA + 0.05940 x [ln(DPP)]^2, and then, when the range of ages is more than 40 years and BGTTBA is more than 0.3, DF is compared with DFSWPP, the equation of model type 2 evaluated with SIMINR = 0.57593 + 0.92561 x SI in place of SI and with BATEM of 21 or more: when DF is more than DFSWPP, DF is DFSWPP if BGTTBA is 0.5 or more (with a minimum of DPP + 0.1), and otherwise (2.5 - 5.0 x BGTTBA) x DF + (-1.5 + 5.0 x BGTTBA) x DFSWPP",
-  "PP, CI", "4, 5", "DF", "2.50428 + 0.94573 x DPP - 0.45765 x ln(BATEM) + 0.01354 x SI - 0.46350 x BGTTBA + 0.05940 x [ln(DPP)]^2",
-  "PP, CI", "1", "DF", "(1 - ADJ) x DFMCPP + ADJ x DFSWPP, where DFMCPP = 0.26265 + 0.94001 x DPP - 0.0016405 x BAT + 0.0060074 x SI + 0.16328 x [ln(DPP)]^2, DFSWPP is the equation of model type 2 with BATEM of 21 or more and BGTTBA = BAU / BA (the source uses the diameter DP and not DPP in the squared logarithm term of DFSWPP), ADJ is the larger of ADJB and ADJR, ADJB is 1.0 when BAT is less than 60.1, -0.025 x BAT + 2.5 when BAT is between 60.0 and 100.0, and 0 otherwise, and ADJR is 5.0 x BARAT - 1.5 when BARAT is between 0.3 and 0.5, 1.0 when BARAT is more than 0.499, and 0 otherwise, with BARAT = the basal area of the species / BAT",
-  "SW", "All", "DF", "0.89451 + 0.95435 x DPP - 0.0012183 x BAT + 0.00159 x SI - 0.20815 x BGTTBA + 0.09987 x [ln(DPP)]^2",
-  "BS", "All", "DF", "0.50941 + 1.02697 x DPP - 0.0035783 x BAT + 0.01022 x SI - 0.00098825 x DPP^2",
-  "ES", "1, 2", "DF", "0.67074 + 1.03068 x DPP - 0.0020055 x BAT + 0.00633 x SI - 0.0010875 x DPP^2",
-  "ES", "3, 4, 5", "DF", "2.28652 + 0.94475 x DPP - 0.48056 x BGTTBA - 0.41632 x ln(BATEM) + 0.10778 x [ln(DPP)]^2 + 0.01295 x SI",
-  "WS", "All", "DF", "2.94734 + 0.88423 x DPP - 0.64449 x ln(BATEM) + 0.01207 x SI + 0.25363 x [ln(DPP)]^2",
-  "AS, NC, PW, PB, OH", "1, 2", "DF", "1.05 x [0.24506 + 1.01291 x DPP - 0.00084659 x BAT + 0.00631 x SI] (equation {4.2.1.1.4} with the factor 1.05)",
-  "AS, NC, PW, PB, OH", "3, 4, 5", "DF", "1.05 x [1.55986 + 1.01825 x DPP - 0.29342 x ln(BATEM) + 0.00672 x SI - 0.00073 x BGTTBA]",
-  "GF", "All", "DDS", "-0.057982 + 0.977362 + 0.005045 x 60 - 0.000093 x 60^2 + 0.009335 x sin(ASP) x SLOPE - 0.004469 x cos(ASP) x SLOPE - 0.033374 x SLOPE - 0.418343 x SLOPE^2 + 1.286963 x ln(DPP) - 0.217923 x ln(BAT) + 1.175105 x CR + 0.219013 x CR^2 - 0.0004408 x DPP^2 - 0.000578 x PBAL / ln(DPP + 1) - 0.000512 x PCCFI",
-  "MH", "All", "DDS", "-1.52111 + 0.08518 x 60 - 0.000943 x 60^2 + 0.13363 x sin(ASP) x SLOPE + 0.17935 x cos(ASP) x SLOPE + 0.07628 x SLOPE + 0.89778 x ln(DPP) - 0.10744 x 0.01 x RELDEN + 1.28403 x CR - 0.000484 x DPP^2 - 0.66110 x BAL100 / ln(DPP + 1)",
-  "RC", "All", "DDS", "1.61452 - 0.00175 x 60 - 0.000067 x 60^2 + 0.05534 x sin(ASP) x SLOPE - 0.06625 x cos(ASP) x SLOPE + 0.11931 x SLOPE + 0.58705 x ln(DPP) - 0.15356 x 0.01 x RELDEN + 0.74596 x BAL100 + 1.29360 x CR - 2.28375 x BAL100 / ln(DPP + 1)",
-  "WL", "All", "DDS", "0.51291 + 0.20004 + 0.03730 x 60 - 0.000433 x 60^2 + 0.03430 x sin(ASP) x SLOPE - 0.21337 x cos(ASP) x SLOPE + 0.33523 x SLOPE - 0.70216 x SLOPE^2 - 0.05438 x 0.01 x RELDEN + 0.54140 x ln(DPP) + 0.43637 x BAL100 + 1.03478 x CR + 0.07509 x CR^2 - 0.000310 x DPP^2 - 2.03256 x BAL100 / ln(DPP + 1)",
-  "LM", "All", "DDS", "1.911884 + 0.001766 x SI - 0.01752 x sin(ASP - 0.7854) x SLOPE - 0.609774 x cos(ASP - 0.7854) x SLOPE - 2.05706 x SLOPE + 2.113263 x SLOPE^2 - 0.199592 x 0.01 x RELDEN + 0.213947 x ln(DPP) - 0.358634 x BAL100 + 1.523464 x CR - 0.0006538 x DPP^2",
-  "WB", "All", "DDS", "0.01545 + 1.5675 - 0.00565 x 80 - 0.01606 x sin(ASP) x XSLOPE + 0.00270 x cos(ASP) x XSLOPE - 0.20011 x XSLOPE + 0.80110 x ln(DPP) + 0.00064 x BAL + 1.02878 x CR - 0.45448 x CR^2 - 0.00328 x BAL / ln(DPP + 1) - 0.25717 x ln(RELDEN), where XSLOPE = SLOPE / 10"
+```{r dgf-dgcon-map, echo=FALSE}
+dgf_dgcon_map <- tibble::tribble(
+  ~Variants, ~`DGCON equation`, ~`Arrays loaded besides DGCON`, ~`Source file and lines`,
+  "AK, CS, LS, CR", "None; DGCON is 0 or unassigned and only ln(COR2) is added", "ATTEN", "ak/dgf.f:573-613; cs/dgf.f:577-602; ls/dgf.f:483-508; cr/dgf.f:210-240",
+  "NE, ON", "None; DGCON is 0", "ATTEN", "ne/dgf.f:188-199; canada/on/dgf.f:577-589",
+  "IE", "{4.2.1.1.1.2}", "DGDSQ, DGCCF, ATTEN", "ie/dgf.f:539-599",
+  "EM", "{4.2.1.1.1.3}", "DGDSQ, DGCCF, ATTEN", "em/dgf.f:615-696",
+  "CI", "{4.2.1.1.1.4}", "DGDSQ, ATTEN", "ci/dgf.f:516-613",
+  "KT", "{4.2.1.1.1.5}", "DGCCF, ATTEN", "kt/dgf.f:371-406",
+  "BM", "{4.2.1.1.1.6}", "DGDSQ, DGCCF, SMCON, ATTEN", "bm/dgf.f:554-670",
+  "TT, UT", "{4.2.1.1.1.7}", "DGDSQ, DGCCF, ATTEN", "tt/dgf.f:652-758; ut/dgf.f:654-726",
+  "SO", "{4.2.1.1.1.8} and {4.2.1.1.1.9}", "DGDSQ, DGCCF, ATTEN", "so/dgf.f:775-1004",
+  "EC", "{4.2.1.1.1.10}", "DGDSQ, ATTEN", "ec/dgf.f:582-658",
+  "WC, PN, HI, OP", "{4.2.1.1.1.11} and {4.2.1.1.1.13}", "DGDSQ, ATTEN", "wc/dgf.f:462-543; pn/dgf.f:495-558; hi/dgf.f:497-560; op/dgf.f:501-565",
+  "CA, OC", "{4.2.1.1.1.12} and {4.2.1.1.1.13}", "DGDSQ, ATTEN", "ca/dgf.f:418-477; oc/dgf.f:421-480",
+  "NC", "{4.2.1.1.1.14} and {4.2.1.1.1.13}", "DGDSQ, ATTEN", "nc/dgf.f:448-513",
+  "WS", "{4.2.1.1.1.15} and {4.2.1.1.1.13}", "ATTEN", "ws/dgf.f:796-859",
+  "SN", "{4.2.1.1.1.16}", "ATTEN", "sn/dgf.f:1020-1172",
+  "BC", "{4.2.1.1.1.17} when LV2ATV is false, {4.2.1.1.1.18} when it is true", "DGDSQ, DGCCF, ATTEN, V2SEICOR; with LV2ATV false DGCCF1, DGLD1, DGBAL1, DGCR1, DGDSQ1, DGDBAL1, DGDBAL2", "canada/bc/dgf.f:2011-2233"
 )
 
-kable(cr_gemdg,
-      col.names = c("Species", "Model type", "Type", "Equation of subroutine GEMDG"),
-      caption = "Diameter increment equations of the CR variant",
+kable(dgf_dgcon_map,
+      col.names = c("Variants", "DGCON equation", "Arrays loaded besides DGCON", "Source file and lines"),
+      caption = "Equations for the constant DGCON, by variant",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
                 full_width = FALSE, font_size = 9) %>%
-  column_spec(1, bold = TRUE, width = "7em") %>%
-  column_spec(4, width = "36em")
+  column_spec(1, bold = TRUE, width = "8em")
 ```
 
-The constants 60 and 80 in the equations of GF, MH, RC, WL and WB are elevations (in hundreds of feet) fixed in the source; the equations were taken from other variants for a fixed habitat type and elevation, as the source comments state. DGCON for the CR variant is added after GEMDG returns.
+**IE, EM, CI and KT.** The four variants use the sum of equation {4.2.1.1.1.2}, which has a term for the habitat type, one for the national forest or location, and terms for the elevation, the slope and the aspect. They differ in the details that are listed after the equations.
 
-6. **ON.** The equation is annual and is in metric units. X1 = -B0 - BBAL x BALM - BHT x HTM - BSI x SIM - BBA x BAM - BDBHQ x QMDM - BAGS x AGS is constant over 10 iterations. In each iteration, ln(DG) = X1 + B1 x ln(DBHM) - B2 x DBHM, which is limited to the range -5 to 5, then exponentiated, limited to the range 0.0001 to B95 (the 95th percentile of the annual growth of the species), and added to DBHM (the diameter in centimeters). The increment in inches, converted to inside bark, is multiplied by COR2 when READCORD is used, and bounded below by 0.0001. Then ln(DDS) = ln[DIAGR x (2 x DBH x BARK + DIAGR)] + COR.
-7. **BC.** BC has two equations. When the logical LV2ATV is true, the equation has the form of equation {4.2.1.1.1} with 0.01 x (DGCCF + SEICCF) x RELDEN in the constant. In the other biogeoclimatic zones (ICH, IDF, SBS, SBPS) the annual diameter increment in centimeters is exp(CONSPP + DGLD1 x DBH + DGDSQ1 x DBH² + DGBAL1 x BAL + DGDBAL1 x BAL / DBH + DGDBAL2 x BAL / ln(DBH + 1) + DGCR1 x CR) with a lower bound of exp(-9.21); it is converted to ln(DDS) in square inches.
+$$
+DGCON_{i} = DGHAB_{h,i} + DGFOR_{f,i} + DGEL_{i} \cdot ELEV + DGEL2_{i} \cdot ELEV^{2} + \left(DGSASP_{i} \sin A_{i} + DGCASP_{i} \cos A_{i} + DGSLOP_{i}\right) SLOPE + DGSLSQ_{i} \cdot SLOPE^{2} + SIT_{i}
+\tag{4.2.1.1.1.2}
+$$
 
-**Special equations in the variants that use equation {4.2.1.1.1}.** The species in the next list use equations of another form.
+Where:
 
-- **Red alder.** For species RA in WC, PN, HI, OP, SO and EC, the diameter increment is DG = CONST - 0.166496 x DBH + 0.004618 x DBH² for DBH of 18.0 inches or less, and DG = CONST - (CONST / 10) x (DBH - 18) above 18.0, with CONST = 3.250531 - 0.003029 x BA and a lower bound of 0.1. In WC, PN, HI, OP and SO the bark ratio is evaluated as BRATIO(22, DBH, HT). Then ln(DDS) = ln[DG x (2 x DBH x BARK + DG)] + COR + ln(COR2).
-- **Redwood and giant sequoia.** For species RW in WC, PN, HI, OP and NC, RW and GS in CA and OC, and species GS and RW (species 4 and 23) in WS, the outside bark increment is DGLT = exp(CONSPP + 0.185911 x ln(DBH) - 0.000073 x DBH² - 0.001796 x PBAL - 0.42078 x PRD + 0.589318 x ln(100 x CR) - 0.000926 x 100 x SLOPE - 0.002203 x 100 x SLOPE x cos(ASP)). CONSPP does not contain COR for these species. In WC the constant of the species is -3.502444 + 0.415435 x ln(SI), and the coefficient of DBH squared is zero. DGLT is converted to ln(DDS) = ln[((DBH + DGLT) x BARK)² - (DBH x BARK)²] + COR + ln(COR2). PRD is the relative density of the point, the Zeide relative density of the point divided by its maximum. The year basis of DGLT is not stated in the code.
-- **Tanoak.** For species TO in CA and OC, DDS is multiplied by 2 (the equation is a 5-year estimate, changed to 10 years, as the source comment states).
-- **Oaks in WS.** For species 28 to 40 and 43 of WS, which are 5-year equations, DDS is multiplied by 2.
-- **OC and OP.** The equations of the FVS species predict a 10-year increment. After the ln(DDS) is computed, DDS is divided by 2 to give a 5-year estimate.
-- **WS, smaller trees.** For trees smaller than 10.0 inches, species JP uses its own equation, and species DF, WF, RF, SF and BD use another. A bound on the maximum ln(DDS), DDSMAX, is coded for some species after WK2(i) is assigned, so it has no effect.
+- $DGHAB_{h,i}$: Coefficient of the habitat type group h for the species i, with h = MAPHAB(ITYPE, i)
+- $DGFOR_{f,i}$: Coefficient of the national forest or location group f, with f = MAPLOC(IFOR, i)
+- $DGEL_i$, $DGEL2_i$: Coefficients of the elevation and of the elevation squared
+- $DGSASP_i$, $DGCASP_i$, $DGSLOP_i$, $DGSLSQ_i$: Coefficients of the aspect and of the slope
+- $A_i$: Aspect ASP, minus 0.7854 radians for the species 13 (LM), 15 (PM), 16 (RM), 17 (PY), 18 (AS), 20 (MM) and 21 (PB)
+- $SIT_i$: Site index term; 0.001766 x SI for the species 13 (LM) and 17 (PY), 0.00646 x SI for the species 18 (AS), 20 (MM) and 21 (PB), and 0 for the other species (`ie/dgf.f:569-586`)
 
-In all variants the lower bound of ln(DDS) is -9.21.
+The form is the same in the other three variants, with the following differences.
 
-**Where the calibration and user multipliers enter.** COR is included in the equation of the species, as shown above. COR2 is added in DGCON as ln(COR2) when the READCORD or REUSCORD keyword is used. The BAIMULT multiplier, XDMULT, is applied in subroutine DGDRIV, as shown in the steps for the projection cycle, and not in subroutine DGF.
+$$
+DGCON_{i} = DGHAB_{h,i} + DGFOR_{f,i} + DGEL_{i} \cdot ELEV + DGEL2_{i} \cdot ELEV^{2} + \left(DGSASP_{i} \sin A_{i} + DGCASP_{i} \cos A_{i} + DGSLOP_{i}\right) SLP_{i} + DGSLSQ_{i} \cdot SLP_{i}^{2} + SIT_{i}
+\tag{4.2.1.1.1.3}
+$$
+
+Where:
+
+- $DGHAB_{h,i}$: Coefficient of the habitat type group h; h = MAPHAB(JDTYPE, i) for the species 1 to 3, 7 to 10 and 18, where JDTYPE is the habitat type index IDTYPE, or 30 when IDTYPE is above 117, and h = MAPHAB(ITYPE, i) for the other species
+- $DGFOR_{f,i}$: Coefficient of the location group, f = MAPLOC(IFOR, i)
+- $A_i$: Aspect ASP, minus 0.7854 radians for the species 4 (LM), 6 (RM), 12 (AS) and 17 (PB)
+- $SLP_i$: Slope SLOPE, or SLOPE / 10 for the species 1 to 3 and 7 to 10 (WB, WL, DF, LP, ES, AF, PP), and 0 for the species 18 (OS)
+- $SIT_i$: 0.001766 x SI for the species 4 (LM), 0.00646 x SI for the species 12 (AS) and 17 (PB), and 0 for the others (`em/dgf.f:660-692`)
+- Other symbols: As in equation {4.2.1.1.1.2}
+
+$$
+DGCON_{i} = DGHAB_{m,i} + DGFOR_{f,i} + DGEL_{i} \cdot E_{i} + DGEL2_{i} \cdot E_{i}^{2} + \left(DGSASP_{i} \sin A_{i} + DGCASP_{i} \cos A_{i} + DGSLOP_{i}\right) SLOPE + DGSLSQ_{i} \cdot SLOPE^{2} + SIT_{i}
+\tag{4.2.1.1.1.4}
+$$
+
+Where:
+
+- $DGHAB_{m,i}$: Coefficient of the habitat class m = ICHBCL(ICINDX, i) + 1
+- $DGFOR_{f,i}$: Coefficient of the location group, f = MAPLOC(IFOR, i)
+- $E_i$: Elevation ELEV, limited to 30 for the species 15 (MC)
+- $A_i$: Aspect ASP, minus 0.7854 radians for the species 11 (WB), 12 (PY), 13 (AS) and 16 (LM)
+- $SIT_i$: 0.001766 x SI for the species 11, 12 and 16, 0.00646 x SI for the species 13 (AS), 0.227307 x ln(SI) for the species 15 (MC), and 0 for the others (`ci/dgf.f:565-580`)
+- Other symbols: As in equation {4.2.1.1.1.2}
+
+$$
+DGCON_{i} = DGHAB_{h,i} + DGFOR_{f,i} + DGEL_{i} \cdot ELEV + DGEL2_{i} \cdot ELEV^{2} + \left(DGSASP_{i} \sin ASP + DGCASP_{i} \cos ASP + DGSLOP_{i}\right) SLOPE + DGSLSQ_{i} \cdot SLOPE^{2}
+\tag{4.2.1.1.1.5}
+$$
+
+Where:
+
+- $DGHAB_{h,i}$: Coefficient of the habitat type group h = MAPHAB(KKTYPE, i)
+- $DGFOR_{f,i}$: Coefficient of the location group f = MAPLOC(KOTFOR, i); the aspect is not shifted for any species and there is no site index term (`kt/dgf.f:371-406`)
+- Other symbols: As in equation {4.2.1.1.1.2}
+
+**BM, TT and UT.** The three variants replace the habitat type term by a term of the site index of the stand, the site species ISISP. In BM the site index of each species also enters through its logarithm.
+
+$$
+DGCON_{i} = DGSIC_{i} \cdot SI_{S} + DGFOR_{f,i} + DGEL_{i} \cdot E_{i} + DGEL2_{i} \cdot E_{i}^{2} + \left(DGSASP_{i} \sin A_{i} + DGCASP_{i} \cos A_{i} + DGSLOP_{i}\right) SLOPE + DGSLSQ_{i} \cdot SLOPE^{2} + DGSITE_{i} \ln\left(T_{i}\right)
+\tag{4.2.1.1.1.6}
+$$
+
+Where:
+
+- $SI_S$: Site index of the site species of the stand, SITEAR(ISISP)
+- $DGSIC_i$: Coefficient of the site index of the stand, an array of the species
+- $DGFOR_{f,i}$: Coefficient of the location group, f = IFOR (the array has no map)
+- $E_i$: Elevation ELEV, limited to 30 for the species 16 (CW) and 18 (OH)
+- $A_i$: Aspect ASP, minus 0.7854 radians for the species 6 (WJ), 11 (WB), 12 (LM) and 15 (AS)
+- $DGSITE_i$: Coefficient of the logarithm of the site index of the species
+- $T_i$: Site index SITEAR(i) of the species, replaced by -43.78 + 2.16 x SITEAR(i) (at least 1.0) for the species 7 (LP) and by 3.28 x SITEAR(i) for the species 5 (MH)
+- Other symbols: As in equation {4.2.1.1.1.2}
+
+BM also loads the constant of the small-tree equation, SMCON, for the species 1 to 5, 7 to 10 and 17 (`bm/dgf.f:601-660`); it is described with equation {4.2.1.1.1.51}.
+
+$$
+DGCON_{i} = DGSIC_{k,i} \cdot X_{i} + DGFOR_{f,i} + DGEL_{i} \cdot E_{i} + DGEL2_{i} \cdot E_{i}^{2} + \left(DGSASP_{i} \sin A_{i} + DGCASP_{i} \cos A_{i} + DGSLOP_{i}\right) SLOPE + DGSLSQ_{i} \cdot SLOPE^{2}\ \left[+\ DGHAB_{m}\right]
+\tag{4.2.1.1.1.7}
+$$
+
+Where:
+
+- $DGSIC_{k,i}$: Coefficient of the site index term for the species i and the site species class k = IDGSIM(ISI, i), with ISI = ISMAP(ISISP)
+- $X_i$: SITEAR(ISISP), the site index of the stand, or its natural logarithm for the species 13 (BI) and 16 (MC) in TT and the species 20 (MC) and 21 (BI) in UT
+- $DGFOR_{f,i}$: Coefficient of the location group f = MAPLOC(IFOR, i)
+- $E_i$: Elevation ELEV, limited to 30 for the species 16 (MC) in TT and 20 (MC) in UT
+- $A_i$: Aspect ASP, minus 0.7854 radians for all species except the species 10 (PP), 13 (BI) and 16 (MC) in TT and the species 20 (MC) and 21 (BI) in UT
+- $DGHAB_m$: In TT, for the species 10 (PP) only, the coefficient of the habitat class m = ICHBCL(ITYPE) + 1, or m = 2 when ITYPE is 0 or less (`tt/dgf.f:652-758`, `ut/dgf.f:654-726`)
+- Other symbols: As in equation {4.2.1.1.1.2}
+
+**SO.** DGCON of SO has the form of equation {4.2.1.1.1.8}. The Warm Springs forest (IFOR = 10) has its own constants for six species, shown in equation {4.2.1.1.1.9}.
+
+$$
+DGCON_{i} = DGFOR_{f,i} + DGEL_{i} \cdot E_{i} + DGEL2_{i} \cdot E_{i}^{2} + DGMAI_{i} \cdot RMAI + DGSIC_{i} \cdot SI_{S} + DGSITE_{i} \ln\left(SI_{i}\right) + SASP_{i} + 0.86756 \ln\left(SI_{i}\right) \cdot \delta_{i,8}
+\tag{4.2.1.1.1.8}
+$$
+
+Where:
+
+- $DGFOR_{f,i}$: Coefficient of the location group f = MAPLOC(IFOR, i)
+- $E_i$: Elevation ELEV, limited to 30 for the species 21, 25, 26, 28, 29, 30, 31 and 33
+- $DGMAI_i$: Coefficient of the mean annual increment of the stand, RMAI
+- $DGSIC_i$, $SI_S$: Coefficient of the site index of the stand and the site index of the site species, SITEAR(ISISP)
+- $DGSITE_i$, $SI_i$: Coefficient of the logarithm of the site index SITEAR(i) of the species
+- $SASP_i$: $(DGSASP_i \sin A_i + DGCASP_i \cos A_i + DGSLOP_i) SLOPE + DGSLSQ_i\, SLOPE^2$, with A = ASP minus 0.7854 radians for the species 11 (WJ), 16 (WB) and 24 (AS); for the species 14 (SF) and 17 (WL), SASP is the array value SLODUM(i) when SLOPE is 0 or less
+- $\delta_{i,8}$: 1 for the species 8 (ES) and 0 for the others (`so/dgf.f:956-982`)
+
+$$
+DGCON_{i} = \begin{cases}
+-0.589570 - 0.023376\,ELEV + 0.404010 \ln\left(1.96\,SI_{1}\right) & i = 1 \text{ (WP)} \\
+-0.589570 - 0.023376\,ELEV + 0.404010 \ln\left(SI_{2}\right) & i = 2 \text{ (SP)} \\
+-1.310067 + 0.252853 \ln\left(25.0 + 1.2\,SI_{6}\right) & i = 6 \text{ (IC)} \\
+-1.084679 - 0.001124\,ELEV + 0.458662 \ln\left(12.25 + 1.325\,SI_{7}\right) + SASP_{7} & i = 7 \text{ (LP)} \\
+0.645645 - 0.050081\,ELEV + 0.000660\,ELEV^{2} + 0.139734 \ln\left(SI_{18}\right) & i = 18 \text{ (RC)} \\
+-1.277664 + 0.244694 \ln\left(3.5 + 1.45\,SI_{32}\right) + \left(0.679903 \sin ASP - 0.023186 \cos ASP\right) SLOPE & i = 32 \text{ (OS)}
+\end{cases}
+\tag{4.2.1.1.1.9}
+$$
+
+Where:
+
+- $SI_i$: Site index SITEAR(i) of the species i (feet)
+- $SASP_7$: $\left(-0.142328 \sin ASP - 0.064328 \cos ASP - 0.097297\right) SLOPE + 0.094464\, SLOPE^{2}$
+- ELEV, SLOPE, ASP: Stand elevation, slope and aspect; the species not listed use equation {4.2.1.1.1.8} (`so/dgf.f:821-914`)
+
+**EC.** DGCON of EC has no habitat term; the site index enters through the logarithm of a species-specific transformation.
+
+$$
+DGCON_{i} = DGFOR_{f,i} + DGEL_{i} \cdot E_{i} + DGEL2_{i} \cdot E_{i}^{2} + DGSITE_{i} \ln\left(X_{i}\right) + SASP_{i} + 0.3835\,\delta_{i,9}
+\tag{4.2.1.1.1.10}
+$$
+
+Where:
+
+- $DGFOR_{f,i}$: Coefficient of the location group f = MAPLOC(IFOR, i)
+- $E_i$: Elevation ELEV, limited to 30 for the species 19, 23 to 27, 29, 30 and 32
+- $DGSITE_i$: Coefficient of the logarithm of the transformed site index
+- $X_i$: SITEAR(i), multiplied by 3.281 for the species 12 (MH) and 31 (OS); for the species 28 (WO), X is -37.60812 ln[1 - (SITEAR(i) / 114.24569)^0.4444], or 125 when the bracket is 0 or less
+- $SASP_i$: $(DGSASP_i \sin ASP + DGCASP_i \cos ASP + DGSLOP_i) SLOPE + DGSLSQ_i\, SLOPE^2$; for the species 1 to 10, 12, 16 and 31, SASP is the array value SL0DUM(i) when SLOPE is 0
+- $\delta_{i,9}$: 1 for the species 9 (AF) and 0 for the others (`ec/dgf.f:628-637`)
+
+**WC, PN, HI, OP, CA, OC, NC and WS.** The variants of the Pacific coast and the Sierra Nevada use the logarithm of the site index of the species and, in most of them, a species map (MAPSPC) that points several species to the coefficients of one of them.
+
+$$
+DGCON_{i} = DGFOR_{f,j} + DGEL_{j} \cdot E_{j} + DGEL2_{j} \cdot E_{j}^{2} + DGSITE_{j} \ln\left(X_{i}\right) + \left(DGSASP_{j} \sin ASP + DGCASP_{j} \cos ASP + DGSLOP_{j}\right) SLOPE + DGSLSQ_{j} \cdot SLOPE^{2}
+\tag{4.2.1.1.1.11}
+$$
+
+Where:
+
+- $j$: Mapped species, j = MAPSPC(i); the array MAPSPC has 39 values in WC, PN, HI and OP (`wc/dgf.f:106`, `pn/dgf.f:116`, `hi/dgf.f:117`, `op/dgf.f:116`)
+- $DGFOR_{f,j}$: Coefficient of the location group f = MAPLOC(JFOR, j); in WC, JFOR is IFOR for IFOR of 6 or less, 3 for IFOR of 7, 6 for 8, 5 for 9, 4 for 10 and 3 for any other value, and in PN, HI and OP, f = MAPLOC(IFOR, j)
+- $E_j$: Elevation ELEV, limited to 30 for the mapped species j = 14
+- $X_i$: SITEAR(i), multiplied by 3.281 for the mapped species j = 10, and replaced by -37.60812 ln[1 - (SITEAR(i) / 114.24569)^0.4444] for the mapped species j = 18 in WC and j = 19 in PN, HI and OP (`wc/dgf.f:509-538`, `pn/dgf.f:525-553`, `hi/dgf.f:527-555`, `op/dgf.f:530-560`)
+- Other symbols: As in equation {4.2.1.1.1.2}
+
+The coefficient of DBH squared, DGDSQ(j), is loaded with the same map, DGDS(MAPDSQ(JFOR, j), j) in WC and DGDS(MAPDSQ(IFOR, j), j) in PN, HI and OP, and DGDSQ(j) is set to 0 for the species 17 (RW).
+
+$$
+DGCON_{i} = DGFOR_{f,j} + DGEL_{j} \cdot ELEV + DGELSQ_{j} \cdot ELEV^{2} + DGSITE_{j} \ln\left(SI_{i}\right) + \left(DGSASP_{j} \sin ASP + DGCASP_{j} \cos ASP + DGSLOP_{j}\right) SLOPE + DGSLSQ_{j} \cdot SLOPE^{2}
+\tag{4.2.1.1.1.12}
+$$
+
+Where:
+
+- $j$: Mapped species j = MAPSPC(i), an array of 50 values in CA and OC (`ca/dgf.f:116`, `oc/dgf.f:117`)
+- $DGFOR_{f,j}$: Coefficient of the location group f = MAPLOC(IFOR, j)
+- $DGELSQ_j$: Coefficient of the elevation squared (the array has this name in CA and OC; the elevation is not limited)
+- $SI_i$: Site index SITEAR(i) of the species i
+- Other symbols: As in equation {4.2.1.1.1.2}; the species 23 (GS) and 50 (RW) use equation {4.2.1.1.1.13} and DGDSQ is 0 for them, and DGDSQ(i) = DGDS(j) for the others (`ca/dgf.f:443-472`, `oc/dgf.f:446-475`)
+
+$$
+DGCON_{i} = \begin{cases}
+-3.502444 + 0.415435 \ln\left(SI_{i}\right) & i \in \{17\ \text{(WC, PN, HI, OP)};\ 23, 50\ \text{(CA, OC)};\ 12\ \text{(NC)};\ 4, 23\ \text{(WS)}\} \\
+\text{equation of the variant} & \text{other species}
+\end{cases}
+\tag{4.2.1.1.1.13}
+$$
+
+Where:
+
+- $SI_i$: Site index SITEAR(i) of the species (feet)
+- The species of the first line are redwood (RW) and giant sequoia (GS); for them equation {4.2.1.1.1.1} is not applied (`wc/dgf.f:509-538`; `ca/dgf.f:443-472`; `nc/dgf.f:469-508`; `ws/dgf.f:819-853`)
+
+$$
+DGCON_{i} = \begin{cases}
+-3.502444 + 0.415435 \ln\left(SI_{12}\right) & i = 12 \text{ (RW)} \\[1ex]
+DGLAT2_{5,i} + DGEL2_{i} \cdot ELEV + DGSLP2_{i} \cdot SLOPE + DGSLQ2_{i} \cdot SLOPE^{2} + DGSITE_{i} \cdot SI_{i} & i \in \{2, 6, 9\} \text{ (SP, IC, RF)} \\[1ex]
+DGFOR_{f,i} + DGEL2_{i} \cdot ELEV^{2} + \left(DGSASP_{i} \sin ASP + DGCASP_{i} \cos ASP + DGSLOP_{i}\right) SLOPE + DGSLSQ_{i} \cdot SLOPE^{2} + DGSITE_{i} \ln\left(SI_{3}\right) & \text{other species}
+\end{cases}
+\tag{4.2.1.1.1.14}
+$$
+
+Where:
+
+- $DGLAT2_{5,i}$: Coefficient of the latitude class, which is fixed at 5 (ILAT = 5)
+- $DGEL2_i$, $DGSLP2_i$, $DGSLQ2_i$: Coefficients of the elevation, of the slope and of the slope squared for the three species; in the third line only the coefficient of the elevation squared is used and there is no linear elevation term
+- $DGFOR_{f,i}$: Coefficient of the location group f = MAPLOC(IFOR, i)
+- $SI_3$: Site index of the species 3 (DF), which the species of the third line use
+- DGCONS of NC loops over the 12 species of the variant (`nc/dgf.f:448-485`)
+
+$$
+DGCON_{i} = \begin{cases}
+-3.502444 + 0.415435 \ln\left(SI_{i}\right) & i = 4, 23 \text{ (GS, RW)} \\[1ex]
+DGLAT9_{l} - 0.00700\,ELEV - 0.83400\,SLOPE^{2} + 0.00734\,SI_{7} & i = 7 \text{ (RF)} \\[1ex]
+DGFOR_{f,i} + DGEL_{i} E_{i} + DGELSQ_{i} E_{i}^{2} + \left(DGSASP_{i} \sin ASP + DGCASP_{i} \cos ASP + DGSLOP_{i}\right) SLOPE + DGSLSQ_{i} SLOPE^{2} + DGSITE_{i} \ln\left(T_{i}\right) & \text{other species}
+\end{cases}
+\tag{4.2.1.1.1.15}
+$$
+
+Where:
+
+- $l$: Latitude class from the stand latitude TLAT rounded to an integer: 1 for 35 or less, 2 for 36, 3 for 37, 4 for 38 and 5 for 39 or more
+- $E_i$: Elevation ELEV, limited to 30 for the species 41 (MC)
+- $T_i$: Site index SITEAR(i), or SITEAR(2) for the species 28 to 40 and 43 (`ws/dgf.f:819-840`)
+- Other symbols: As in equation {4.2.1.1.1.2}
+
+**SN.** DGCON of SN is the sum of terms of the site index, the slope and the aspect, and of eleven terms of the ecological unit of the stand.
+
+$$
+DGCON_{i} = ISIO_{i} \cdot SI_{i} + TANS_{i} \cdot SLOPE + FCOS_{i} \cdot SLOPE \cos ASP + FSIN_{i} \cdot SLOPE \sin ASP + \sum_{u=1}^{11} C_{u,i} \, K_{u}
+\tag{4.2.1.1.1.16}
+$$
+
+Where:
+
+- $ISIO_i$, $TANS_i$, $FCOS_i$, $FSIN_i$: Coefficients of the site index, of the slope and of the slope times the cosine and the sine of the aspect
+- $SI_i$: Site index SITEAR(i) of the species
+- $C_{u,i}$: Coefficient of the ecological unit u for the species i, held in the arrays PM221, PM222, PM231, P221, P222, S231T, S231L, P232, P234, P255 and P411
+- $K_u$: Indicator of the ecological unit u, 1 or 0, from the ecological unit code PCOM of the stand as shown in the next table (`sn/dgf.f:1024-1143`)
+
+```{r dgf-sn-eunit, echo=FALSE}
+dgf_sn_eunit <- tibble::tribble(
+  ~`Ecological unit code PCOM`, ~`Indicator set to 1`,
+  "M221", "KPM221",
+  "M222, M223", "KPM222",
+  "M231", "KPM231",
+  "221DD, 221DE", "KS231T",
+  "221EJ, 221EG, 221EN", "KP222",
+  "Other 221 codes", "KP221",
+  "222, 223", "KP222",
+  "231 with the fourth character A, C, D or I", "KS231T",
+  "231 with the fourth character B, E, F or G", "KS231L",
+  "231H with the fifth character A, B or C", "KS231L",
+  "231H with the fifth character D, E or F", "KP222",
+  "231H with the fifth character H or I", "KP232",
+  "232FF", "KP234",
+  "Other 232 codes", "KP232",
+  "234", "KP234",
+  "251", "KP255",
+  "255CH", "KS231L",
+  "Other 255 codes", "KP255",
+  "411", "KP411"
+)
+
+kable(dgf_sn_eunit,
+      col.names = c("Ecological unit code PCOM", "Indicator set to 1"),
+      caption = "Indicators of the ecological unit in DGCONS of SN",
+      booktabs = TRUE) %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
+                full_width = FALSE, font_size = 9) %>%
+  column_spec(1, width = "26em")
+```
+
+A code that is in none of the rows leaves all the indicators at 0. All the indicators are set to 0 first (`sn/dgf.f:1024-1037`). For the Fort Bragg forest (IFOR = 20) DGCONS also sets ATTEN to 2056 for the species 8 and to 689 for the species 13 (`sn/dgf.f:1121-1122`).
+
+**BC.** DGCON of BC depends on the logical variable LV2ATV. When it is false, DGCON comes from the coefficients of the biogeoclimatic zone and the site series, which DGCONS finds by matching the name of the stand with the zone and the site series of each species; a species with no match has DGCON = 0 (`canada/bc/dgf.f:2081-2220`).
+
+$$
+DGCON_{i} = CON^{SS}_{i} + CON^{Z}_{i} + EL^{Z}_{i} \cdot P + EL2^{Z}_{i} \cdot P^{2} + SASP^{Z}_{i} \sin ASP \cdot SLOPE + CASP^{Z}_{i} \cos ASP \cdot SLOPE
+\tag{4.2.1.1.1.17}
+$$
+
+Where:
+
+- $CON^{SS}_i$: Constant of the site series that matches the stand for the species i (field CON of the record SSKONST)
+- $CON^{Z}_i$, $EL^{Z}_i$, $EL2^{Z}_i$, $SASP^{Z}_i$, $CASP^{Z}_i$: Constant and coefficients of the elevation, of the elevation squared and of the sine and cosine of the aspect, of the zone that matches the stand (record ZNKONST)
+- $P$: Elevation in hundreds of meters, ELEV x FTtoM; for the species 1 (PW), P is limited to 5.0 to 12.0 (`canada/bc/dgf.f:2195-2205`)
+
+The same record also gives the coefficients that the BC equation of the ln(DDS) uses (CCF, LD, BAL, CR, DSQ, DBAL1, DBAL2: DGCCF1, DGLD1, DGBAL1, DGCR1, DGDSQ1, DGDBAL1 and DGDBAL2) and the attenuation ATTEN (`canada/bc/dgf.f:2208-2215`). When LV2ATV is true, the subroutine SEILTDG gives adjustment terms and DGCON has two parts for the species that have a SEI parameterization (LSPPOK(i) true), and the original equation of the NI model otherwise.
+
+$$
+\begin{aligned}
+DGCON_{i} &= DGCON1_{i} + DGCON2_{i}\\[1ex]
+DGCON1_{i} &= DGHAB_{h,i} + DGFOR_{f,i} + DGEL_{i}\,B_{3} + DGEL2_{i}\,B_{3}^{2} + \left(DGSASP_{i} \sin B_{2} + DGCASP_{i} \cos B_{2} + DGSLOP_{i}\right) B_{1} + DGSLSQ_{i}\,B_{1}^{2}\\[1ex]
+DGCON2_{i} &= SEICN2_{i} + SEIELV_{i}\,ELEV + SEIEL2_{i}\,ELEV^{2} + \left(SEISAS_{i} \sin ASP + SEICAS_{i} \cos ASP + SEISLP_{i}\right) SLOPE
+\end{aligned}
+\tag{4.2.1.1.1.18}
+$$
+
+Where:
+
+- $B_1$, $B_2$, $B_3$: Slope, aspect and elevation of the NI model stands used to fit the equation, BECADJ(1), BECADJ(2) and BECADJ(3), returned by SEILTDG
+- $DGHAB_{h,i}$, $DGFOR_{f,i}$: Coefficients of the habitat type group h = MAPHAB(ITYPE, i) and of the location group f = MAPLOC(IFOR, i); DGDSQ, DGCCF and ATTEN are loaded with the maps MAPDSQ(IFOR, i), MAPCCF(ITYPE, i) and MAPHAB(ITYPE, i)
+- $SEICN2_i$, $SEIELV_i$, $SEIEL2_i$, $SEISAS_i$, $SEICAS_i$, $SEISLP_i$: Terms of the SEI variant, returned by SEILTDG
+- For the species with LSPPOK(i) false, DGCON is equation {4.2.1.1.1.2} with the elevation, aspect and slope of the stand and without the site index term, and V2SEICOR(i) is 1.0; otherwise V2SEICOR(i) = exp(DGCON2(i)) (`canada/bc/dgf.f:2026-2077`)
+
+###### Form F1: the regression on ln(DDS) {#sec-dgf-form-f1}
+
+Most species use a regression of ln(DDS) on the tree and stand variables. The terms differ by variant and species group, so each group has its own equation below, written with the coefficient arrays of subroutine DGF (the arrays are subscripted by species, or by the species of the map named in the equation). The constant CONSPP is common to all of them (equation {4.2.1.1.1.19}). The BAL scale is given in each equation, because it is BA, or BA / 100, depending on the group. In all the equations the result is bounded below at -9.21 before it is stored in WK2(i) (`ie/dgf.f:520-521`).
+
+$$
+CONSPP_{i} = DGCON_{i} + COR_{i} + DENS_{i}, \qquad
+DENS_{i} = \begin{cases}
+0.01\,DGCCF_{i}\,RELDEN & \text{IE, EM, CI, BM, TT and UT} \\
+0.01\,DGCCF_{i}\,RELDEN + 0.01\,DGMACC_{i}\,RMAI\,RELDEN & \text{SO} \\
+DGCCF_{i}\,RELDEN & \text{KT} \\
+DGCCFA_{i}\,\ln(RELDEN) + DGBA_{i}\,\ln(BA) & \text{NC} \\
+0 & \text{EC, WC, PN, HI, OP, CA, OC and WS}
+\end{cases}
+\tag{4.2.1.1.1.19}
+$$
+
+Where:
+
+- $CONSPP_i$: Constant of the species i in the ln(DDS) equation (ln units)
+- $DGCON_i$: Site-specific constant of the species from the entry DGCONS (equations {4.2.1.1.1.1} and following)
+- $COR_i$: Calibration term of the species, 0 when no calibration is done
+- $DGCCF_i$, $DGCCFA_i$: Coefficients of the crown competition term of the species; DGCCF(i) is loaded in DGCONS from DGCCFA with the maps of equation {4.2.1.1.1.2} where the variant has them (`ie/dgf.f:443`, `em/dgf.f:485`, `ci/dgf.f:400`, `bm/dgf.f:375`, `tt/dgf.f:516`, `ut/dgf.f:530`, `so/dgf.f:535-536`, `kt/dgf.f:294-295`, `nc/dgf.f:324-325`)
+- $DGMACC_i$: Coefficient of the mean annual increment term of SO (the array has this name in `so/dgf.f`)
+- $RMAI$: Mean annual increment of the stand from subroutine MAICAL, with a maximum of 128 (`bm/maical.f:83-84`)
+- $RELDEN$: Stand crown competition factor (percent)
+- $DGBA_i$: Coefficient of ln(BA) of NC, where it is part of the constant
+- In KT the species 11 (OT) uses $0.01\,DGCCF_{i}\,RELDEN$ (`kt/dgf.f:295`). In WC, PN, HI, OP, CA, OC, NC and WS, CONSPP of the species that use equation {4.2.1.1.1.13} is DGCON only, without COR (`wc/dgf.f:352-356`, `ca/dgf.f:320-324`, `nc/dgf.f:320-326`, `ws/dgf.f:576-580`); COR is added to ln(DDS) for them after the increment is computed. EM adds $0.01 \times (-0.199592)\,RELDEN$ for the species 4 (LM) (`em/dgf.f:489`), EC subtracts $0.000021\,RMAI\,RELDEN$ for the species 12 (MH) and 31 (OS) (`ec/dgf.f:493`), TT subtracts $0.257322\,\ln(BA)$ for the species 10 (PP) (`tt/dgf.f:517-521`), and in UT the species 8 (ES) has DGCCF set to -0.154870 when the site class ISC of the stand is 4 or more (`ut/dgf.f:529`)
+
+**IE.** The species WP, WL, DF, GF, WH, RC, LP, ES, AF, PP, MH, WB, LM, LL, PY and OS (species 1 to 14, 17 and 23) use equation {4.2.1.1.1.20} (`ie/dgf.f:513-518`). The other IE species use the equations of the sections on the future diameter and on the aspen form.
+
+$$
+\ln(DDS) = CONSPP + DGLD \cdot \ln(DBH) + DGBAL \cdot BAL + CR\,(DGCR + DGCRSQ \cdot CR) + DGDSQ \cdot DBH^{2} + DGDBAL \frac{BAL}{\ln(DBH + 1)}
+\tag{4.2.1.1.1.20}
+$$
+
+Where:
+
+- $ln(DDS)$: Natural logarithm of the change in squared inside bark diameter over YR years (square inches), at least -9.21
+- $CONSPP$: Constant of equation {4.2.1.1.1.19}
+- $DGLD$, $DGBAL$, $DGCR$, $DGCRSQ$, $DGDSQ$, $DGDBAL$: Coefficients of the species (arrays of the same names; DGDSQ is loaded in DGCONS with the forest map)
+- $DBH$: Diameter at breast height (inches)
+- $CR$: Crown ratio as a proportion, ICR / 100
+- $BAL$: $(1 - PCT/100) \times BA/100$, where PCT is the percentile of the tree in the basal area distribution
+
+EM uses equation {4.2.1.1.1.20} for the species 4 (LM) and 5 (LL), with BAL = $(1 - PCT/100) \times BA/100$ (`em/dgf.f:563-566`). For the species of the next equation, EM adds terms of the crown competition factor and uses BAL = $(1 - PCT/100) \times BA$.
+
+$$
+\begin{aligned}
+\ln(DDS) &= CONSPP + DGLD \cdot \ln(DBH) + DGBAL \cdot BAL + CR\,(DGCR + DGCRSQ \cdot CR) + DGDSQ \cdot DBH^{2} + DGDBAL \frac{BAL}{\ln(DBH + 1)}\\
+&\quad + DGPCCF \cdot RELDEN^{2} + DGLCCF \cdot \ln(RELDEN) + \left(DGPCC1 \cdot DUM1 + DGPCC2 \cdot DUM2\right) PCCF
+\end{aligned}
+\tag{4.2.1.1.1.21}
+$$
+
+Where:
+
+- $DGPCCF$, $DGLCCF$, $DGPCC1$, $DGPCC2$: Coefficients of the species (arrays of the same names)
+- $RELDEN$: Stand crown competition factor, with $\ln(RELDEN)$ taken as 0 when RELDEN is 0
+- $DUM1$, $DUM2$: Indicators of the management of the stand; DUM1 is 1 and DUM2 is 0 when the MANAGED flag is 1, and DUM1 is 0 and DUM2 is 1 otherwise
+- $PCCF$: Crown competition factor of the point of the tree
+- $BAL$: $(1 - PCT/100) \times BA$
+- The species of the equation are WB, WL, DF, LP, ES, AF, PP and OS (species 1, 2, 3, 7, 8, 9, 10 and 18; `em/dgf.f:567-583`); the other symbols are those of equation {4.2.1.1.1.20}
+
+**CI.** The species WP, WL, DF, GF, WH, RC, LP, ES, AF, PP and OS (species 1 to 10 and 18) use equation {4.2.1.1.1.22} with BAL = $(1 - PCT/100) \times BA$, and the species WB, PY and LM (species 11, 12 and 16) use the same equation with BAL = $(1 - PCT/100) \times BA/100$ (`ci/dgf.f:420-426`, `489-493`).
+
+$$
+\begin{aligned}
+\ln(DDS) &= CONSPP + DGLD \cdot \ln(DBH) + DGLBA \cdot \ln(BA) + DGDSQ \cdot DBH^{2} + DGDBAL \frac{PBAL}{\ln(DBH + 1)} + DGBA \frac{BAL}{\ln(DBH + 1)}\\
+&\quad + DGPCCF \cdot PCCF + CR\,(DGCR + DGCRSQ \cdot CR) + DGBAL \cdot BAL
+\end{aligned}
+\tag{4.2.1.1.1.22}
+$$
+
+Where:
+
+- $DGLBA$, $DGBA$, $DGPCCF$: Coefficients of ln(BA), of the term BAL / ln(DBH + 1) and of PCCF; the other coefficients are those of equation {4.2.1.1.1.20}
+- $PBAL$: $(1 - PCT/100) \times$ the basal area of the point of the tree, PTBAA
+- $PCCF$: Crown competition factor of the point of the tree
+- $CONSPP$: Constant of equation {4.2.1.1.1.19}, with DGCCFA of the species
+
+The species MC (species 15) of CI has equation {4.2.1.1.1.23}, with BAL = $(1 - PCT/100) \times BA$ (`ci/dgf.f:459-463`).
+
+$$
+\ln(DDS) = CONSPP + DGLD \cdot \ln(DBH) + DGBAL \cdot BAL + CR\,(DGCR + DGCRSQ \cdot CR) + DGDSQ \cdot DBH^{2} + DGBA \frac{BAL}{\ln(DBH + 1)} - 0.000981 \cdot BA
+\tag{4.2.1.1.1.23}
+$$
+
+Where:
+
+- $BA$: Stand basal area (square feet per acre)
+- The other symbols are those of equations {4.2.1.1.1.20} and {4.2.1.1.1.22}
+
+**BM.** The species WP, WL, DF, GF, MH, LP, ES, AF, PP and OS (species 1 to 5, 7 to 10 and 17) use a large-tree equation, DDSL, and for trees smaller than 10 inches also a small-tree equation (section [Form F2](#sec-dgf-form-f2), equation {4.2.1.1.1.51}). The large-tree equation is equation {4.2.1.1.1.24}, with BAL = $(1 - PCT/100) \times BA$ (`bm/dgf.f:402-419`).
+
+$$
+\begin{aligned}
+DDSL &= CONSPP + DGLD \cdot \ln(DBH) + DGLBA \cdot \ln(BA) + CR\,(DGCR + DGCRSQ \cdot CR) + DGDSQ \cdot DBH^{2} + DGDBAL \frac{BAL}{\ln(DBH + 1)} + DGPCCF \cdot PCCF\\
+&\quad + \delta_{i,1}\left[0.00121\,BAL + 0.00001 \times 0.01\,RMAI\,RELDEN - 0.0000016\,RELDEN\right] - \delta_{i,2} \cdot 0.000695\,BA
+\end{aligned}
+\tag{4.2.1.1.1.24}
+$$
+
+Where:
+
+- $DDSL$: ln(DDS) of the large-tree equation (ln square inches)
+- $\delta_{i,1}$, $\delta_{i,2}$: 1 for the species 1 (WP) and 2 (WL) respectively, and 0 for the others
+- $RMAI$, $RELDEN$: As in equation {4.2.1.1.1.19}
+- The other symbols are those of equations {4.2.1.1.1.20} and {4.2.1.1.1.22}
+
+The species WB and LM (species 11 and 12) of BM use equation {4.2.1.1.1.25} with BAL = $(1 - PCT/100) \times BA/100$, and the species PY, YC, CW and OH (species 13, 14, 16 and 18) use equation {4.2.1.1.1.26} with BAL = $(1 - PCT/100) \times BA$ (`bm/dgf.f:509-516`, `520-529`).
+
+$$
+\ln(DDS) = CONSPP + DGLD \cdot \ln(DBH) + DGBAL \cdot BAL + DGCR \cdot CR + DGCRSQ \cdot CR^{2} + DGDSQ \cdot DBH^{2} + DGPCCF \cdot PCCF
+\tag{4.2.1.1.1.25}
+$$
+
+Where:
+
+- The symbols are those of equations {4.2.1.1.1.20} and {4.2.1.1.1.22}
+
+$$
+\ln(DDS) = CONSPP + DGLD \cdot \ln(DBH) + CR\,(DGCR + DGCRSQ \cdot CR) + DGDSQ \cdot DBH^{2} + DGDBAL \frac{BAL}{\ln(DBH + 1)} + DGPCCF \cdot PCCF + DGLBA \cdot \ln(BA) + DGBAL \cdot BAL + DGBA \cdot BA
+\tag{4.2.1.1.1.26}
+$$
+
+Where:
+
+- $DGBA$: Coefficient of BA of the species
+- The other symbols are those of equations {4.2.1.1.1.20} and {4.2.1.1.1.22}
+
+**KT.** All the species of KT use equation {4.2.1.1.1.27}, with BAL = $(1 - PCT/100) \times BA$, or $(1 - PCT/100) \times BA/100$ for the species 11 (OT) (`kt/dgf.f:339-343`).
+
+$$
+\ln(DDS) = CONSPP + DGLD \cdot \ln(DBH) + CR\,(DGCR + DGCRSQ \cdot CR) + DGDBAL \frac{BAL}{\ln(DBH + 1)} + DGCCF2 \cdot RELDEN^{2} + DGD2 \cdot DBH^{2} + DGLBA \cdot \ln(BA) + \left(DGPC1 + DGPC2\right) PCCF
+\tag{4.2.1.1.1.27}
+$$
+
+Where:
+
+- $DGCCF2$: Coefficient of the square of RELDEN, array CCFSQ
+- $DGD2$: Coefficient of DBH squared, array DGDS
+- $DGPC1$, $DGPC2$: DGPCC1 x DUM1 and DGPCC2 x DUM2, with the indicators DUM1 and DUM2 of the management of the stand as in equation {4.2.1.1.1.21}
+- The other symbols are those of equations {4.2.1.1.1.20} and {4.2.1.1.1.22}
+
+**TT.** The species WB, LM, DF, BS, LP, ES, AF and OS (species 1, 2, 3, 5, 7, 8, 9 and 17) use equation {4.2.1.1.1.28} with BAL = $(1 - PCT/100) \times BA/100$ (`tt/dgf.f:550-554`). The species PP (species 10) uses equation {4.2.1.1.1.29} with BAL replaced by the basal area of larger trees on the point (`tt/dgf.f:556-561`), and the species BI and MC (species 13 and 16) use equation {4.2.1.1.1.31} (`tt/dgf.f:595-604`).
+
+$$
+\ln(DDS) = CONSPP + DGLD \cdot \ln(DBH) + DGBAL \cdot BAL + DGCR \cdot CR + DGCRSQ \cdot CR^{2} + DGDSQ \cdot DBH^{2}
+\tag{4.2.1.1.1.28}
+$$
+
+Where:
+
+- $CONSPP$: Constant of equation {4.2.1.1.1.19}
+- $DGLD$, $DGBAL$, $DGCR$, $DGCRSQ$, $DGDSQ$: Coefficients of the species (arrays of the same names)
+- $BAL$: $(1 - PCT/100) \times BA/100$
+- $CR$: Crown ratio as a proportion
+- $DBH$: Diameter at breast height (inches)
+
+$$
+\ln(DDS) = CONSPP + DGLD \cdot \ln(DBH) + CR\,(DGCR + DGCRSQ \cdot CR) + DGDSQ \cdot DBH^{2} + DGDBAL \frac{PBAL}{\ln(DBH + 1)}
+\tag{4.2.1.1.1.29}
+$$
+
+Where:
+
+- $CONSPP$: Constant of equation {4.2.1.1.1.19} less $0.257322\,\ln(BA)$ for the species PP
+- $PBAL$: $(1 - PCT/100) \times$ the basal area of the point of the tree, PTBAA
+- $DGDBAL$: Coefficient of the term PBAL / ln(DBH + 1)
+- The other symbols are those of equation {4.2.1.1.1.28}
+
+The source states that the equations of REGENT are used at all diameters for the species PM, UJ, RM, BI and MC of TT, so the DGF values of these species (equation {4.2.1.1.1.31} and the form of equation {4.2.1.1.1.45}) are not used (`tt/dgf.f:568-571`, `589-593`).
+
+**UT.** The species WB, LM, DF, WF, BS, LP, ES, AF, PP and OS (species 1 to 5, 7 to 10 and 23) use equation {4.2.1.1.1.30} with BAL = $(1 - PCT/100) \times BA/100$; the value is multiplied by 0.95 for the species BS (species 5) (`ut/dgf.f:584-589`). The species MC and BI (species 20 and 21) use equation {4.2.1.1.1.31} (`ut/dgf.f:591-600`).
+
+$$
+\ln(DDS) = CONSPP + DGLD \cdot \ln(DBH) + DGBAL \cdot BAL + DGCR \cdot CR + DGCRSQ \cdot CR^{2} + DGDSQ \cdot DBH^{2} + DGPCCF \cdot PCCF
+\tag{4.2.1.1.1.30}
+$$
+
+Where:
+
+- $DGPCCF$: Coefficient of PCCF
+- $PCCF$: Crown competition factor of the point of the tree
+- The other symbols are those of equation {4.2.1.1.1.28}
+
+$$
+\ln(DDS) = CONSPP + DGLD \cdot \ln(DBH) + DGBAL \cdot BAL + CR\,(DGCR + DGCRSQ \cdot CR) + DGDSQ \cdot DBH^{2} + DGDBAL \frac{BAL}{\ln(DBH + 1)} + DGPCCF \cdot PCCF + DGBA \cdot BA
+\tag{4.2.1.1.1.31}
+$$
+
+Where:
+
+- $BAL$: $(1 - PCT/100) \times BA$
+- $DGBA$: Coefficient of BA of the species
+- The other symbols are those of equations {4.2.1.1.1.28} and {4.2.1.1.1.30}
+
+**SO.** Equation {4.2.1.1.1.32} is the equation of all the species of SO except the species WJ (11, equation {4.2.1.1.1.45}), RA (22, the red alder equation) and AS (24, the aspen equation), and except the species of the Warm Springs forest of equation {4.2.1.1.1.33}. The BAL of the equation is $(1 - PCT/100) \times BA$, divided by 100 for the species 16 (WB) (`so/dgf.f:696-721`).
+
+$$
+\begin{aligned}
+\ln(DDS) &= CONSPP + DGLD \cdot \ln(DBH) + DGBAL \cdot BAL + CR\,(DGCR + DGCRSQ \cdot CR) + DGDSQ \cdot DBH^{2} + DGDBAL \frac{BAL}{\ln(DBH + 1)} + DGPCCF \cdot PCCF\\
+&\quad + DGLCCF \cdot \ln(RELDEN) + DGPCF2 \cdot PCCF^{2} + DGHAH \cdot RELHT + DGLBA \cdot \ln(BA) + DGBA \cdot BA + DUMMY + 0.49649\,HOAVH\,\delta_{i,8}
+\end{aligned}
+\tag{4.2.1.1.1.32}
+$$
+
+Where:
+
+- $DGLCCF$, $DGPCF2$: Coefficients of ln(RELDEN) and of PCCF squared; both are 0 except for the species 10 (PP), for which DGLCCF is -0.20488 and DGPCF2 is 0.000001 (0 when PCCF is more than 400)
+- $DGHAH$: Coefficient of the relative height of the tree, array of the species
+- $RELHT$: HT / AVH, with a maximum of 1.5, and 0 when AVH is not above 0
+- $DUMMY$: -0.799079 for the species 14 (SF) and 0 for the others
+- $HOAVH$, $\delta_{i,8}$: HT / AVH with a maximum of 1.5, used only for the species 8 (ES; $\delta_{i,8}$ is 1 for it and 0 for the others)
+- $CONSPP$: Constant of equation {4.2.1.1.1.19}
+- The other symbols are those of equations {4.2.1.1.1.20} and {4.2.1.1.1.22}
+
+For the Warm Springs forest (IFOR = 10), the species 1 (WP), 2 (SP), 6 (IC), 7 (LP), 18 (RC) and 32 (OS) have their own equations, with CONSPP = DGCON + COR and no density term (`so/dgf.f:524-530`, `624-679`).
+
+$$
+\ln(DDS) - CONSPP = \begin{cases}
+0.844690 \ln(DBH) + 1.597250\,CR - 0.0000596\,DBH^{2} - 0.003726 \frac{BAL}{\ln(DBH + 1)} - 0.000257\,PCCF & i = 1, 2 \text{ (WP, SP)} \\[1ex]
+0.879338 \ln(DBH) + 1.970052\,CR - 0.0001323\,DBH^{2} - 0.004215 \frac{BAL}{\ln(DBH + 1)} - 0.000173\,BA & i = 6 \text{ (IC)} \\[1ex]
+0.554261 \ln(DBH) + 1.423849\,CR - 0.004803 \frac{BAL}{\ln(DBH + 1)} - 0.000627\,PCCF & i = 7 \text{ (LP)} \\[1ex]
+0.843013 \ln(DBH) + CR\,(2.878032 - 1.631418\,CR) - 0.0000644\,DBH^{2} - 0.003923 \frac{BAL}{\ln(DBH + 1)} - 0.000552\,PCCF & i = 18 \text{ (RC)} \\[1ex]
+0.816880 \ln(DBH) + 2.471226\,CR - 0.0002536\,DBH^{2} - 0.005950 \frac{BAL}{\ln(DBH + 1)} - 0.000147\,BA & i = 32 \text{ (OS)}
+\end{cases}
+\tag{4.2.1.1.1.33}
+$$
+
+Where:
+
+- $BAL$: $(1 - PCT/100) \times BA$
+- $CONSPP$: DGCON + COR, with DGCON from equation {4.2.1.1.1.9}
+- The other symbols are those of equations {4.2.1.1.1.20} and {4.2.1.1.1.22}
+
+**EC.** The species WP, WL, DF, SF, RC, GF, LP, ES, AF, PP, MH, WF and OS (species 1 to 10, 12, 16 and 31) use equation {4.2.1.1.1.34}, and the species WH, PY, WB, NF, LL, YC, WJ, BM, VN, PB, GC, DG, AS, CW, WO, PL, WI and OH (species 11, 13 to 15, 17 to 21, 23 to 30 and 32) use equation {4.2.1.1.1.35}. In both, BAL = $(1 - PCT/100) \times BA$ (`ec/dgf.f:507-539`).
+
+$$
+\begin{aligned}
+\ln(DDS) &= CONSPP + DGLD \cdot \ln(DBH) + DGDUM \cdot DUMMY + CR\,(DGCR + DGCRSQ \cdot CR) + DGDSQ \cdot DBH^{2} + DGDBAL \frac{BAL}{\ln(DBH + 1)}\\
+&\quad + DGPCCF \cdot PCCF + DGHCCF \cdot RELHT \frac{PCCF}{100} + DGCCFA \frac{PCCF^{2}}{1000} + 0.49649\,RELHT\,\delta_{i,1}
+\end{aligned}
+\tag{4.2.1.1.1.34}
+$$
+
+Where:
+
+- $CONSPP$: Constant of equation {4.2.1.1.1.19}, which for the species 12 (MH) and 31 (OS) includes $-0.000021\,RMAI\,RELDEN$
+- $DGDUM$, $DGHCCF$, $DGCCFA$: Coefficients of the species (arrays of the same names)
+- $DUMMY$: 1 for the species 4 (SF), 6 (GF) and 16 (WF) and 0 for the others
+- $RELHT$: HT / AVH, with a maximum of 1.5, and 0 when AVH is not above 0
+- $\delta_{i,1}$: 1 for the species 1 (WP) and 0 for the others
+- The other symbols are those of equations {4.2.1.1.1.20} and {4.2.1.1.1.22}
+
+$$
+\ln(DDS) = CONSPP + DGLD \cdot \ln(DBH) + CR\,(DGCR + DGCRSQ \cdot CR) + DGDSQ \cdot DBH^{2} + DGDBAL \frac{BAL}{\ln(DBH + 1)} + DGPCCF \cdot PCCF + DGBA \cdot BA - 0.000358\,RELHT\,\delta_{i,11} - 0.00326\,BAL\,\delta_{i,28}
+\tag{4.2.1.1.1.35}
+$$
+
+Where:
+
+- $\delta_{i,11}$, $\delta_{i,28}$: 1 for the species 11 (WH) and 28 (WO) respectively, and 0 for the others
+- $DGBA$: Coefficient of BA of the species
+- The other symbols are those of equations {4.2.1.1.1.20}, {4.2.1.1.1.22} and {4.2.1.1.1.34}
+
+The species RA (species 22) of EC has the red alder equation of section [Special species](#sec-dgf-special) (`ec/dgf.f:545-554`).
+
+**WC, PN, HI and OP.** The species of these variants use the equations of the species j that the array MAPSPC gives for each species i (`wc/dgf.f:348`; `pn/dgf.f`, `hi/dgf.f` and `op/dgf.f` have the same statements). The species that map to j = 13 (RA) have the red alder equation of section [Special species](#sec-dgf-special), and the species 17 (RW) the equation of the redwood form of the same section. The other species use equation {4.2.1.1.1.36} with BAL = $(1 - PCT/100) \times BA$ (`wc/dgf.f:382-439`).
+
+$$
+\ln(DDS) = CONSPP + DGLD_{j} \ln(DBH) + CR\,(DGCR_{j} + DGCRSQ_{j}\,CR) + DGDSQ_{j}\,DBH^{2} + DGDBAL_{j}\frac{BAL}{\ln(DBH + 1)} + DGPCCF_{j}\,PCCF + DGHAH_{j}\,RELHT + DGLBA_{j}\,\ln(BA) + DGBAL_{j}\,BAL + DGBA_{j}\,BA
+\tag{4.2.1.1.1.36}
+$$
+
+Where:
+
+- $j$: Mapped species, j = MAPSPC(i)
+- $CONSPP$: DGCON + COR of the species i (equation {4.2.1.1.1.19})
+- $DGLD_j$, $DGCR_j$, $DGCRSQ_j$, $DGDSQ_j$, $DGDBAL_j$, $DGPCCF_j$, $DGHAH_j$, $DGLBA_j$, $DGBAL_j$, $DGBA_j$: Coefficients of the mapped species j (arrays of the same names)
+- $RELHT$: HT / AVH, with a maximum of 1.5
+- The other symbols are those of equations {4.2.1.1.1.20} and {4.2.1.1.1.22}
+
+In OP the value of ln(DDS) is changed to a 5-year basis after the equation: $\ln(DDS) \leftarrow \ln\left[\exp(\ln(DDS)) / 2\right]$ for all the species (`op/dgf.f:480-483`); in WC, PN and HI the equations give a 10-year change.
+
+**CA and OC.** The species of CA and OC use equation {4.2.1.1.1.37} for the species j = MAPSPC(i), except the species 23 (GS) and 50 (RW), which have the form of the redwood of section [Special species](#sec-dgf-special) (`ca/dgf.f:312-388`, `oc/dgf.f`).
+
+$$
+\ln(DDS) = CONSPP + DGLD_{j} \ln(DBH) + CR\,(DGCR_{j} + DGCRSQ_{j}\,CR) + DGDSQ_{i}\,DBH^{2} + DGDBAL_{j}\frac{BAL}{\ln(DBH + 1)} + DGPCCF_{j}\,PCCF + DGHAH_{j}\,RELHT + DGLBA_{j}\,\ln(BA) + DGBAL_{j}\,BAL
+\tag{4.2.1.1.1.37}
+$$
+
+Where:
+
+- $DGDSQ_i$: Coefficient of DBH squared of the species i, loaded in DGCONS (equation {4.2.1.1.1.12})
+- The other symbols are those of equation {4.2.1.1.1.36}; there is no term in BA
+
+For the species 42 (TO), ln(DDS) is then changed to $\ln\left[2\exp(\ln(DDS))\right]$, which doubles DDS (`ca/dgf.f:392-395`, `oc/dgf.f:390-393`). In OC the value of ln(DDS) is changed to a 5-year basis for all the species, $\ln(DDS) \leftarrow \ln\left[\exp(\ln(DDS)) / 2\right]$ (`oc/dgf.f:400-403`).
+
+**NC.** DGF of NC loops over its 12 species. The species RW (12) has the redwood form of section [Special species](#sec-dgf-special). The species SP, IC and RF (species 2, 6 and 9) use equation {4.2.1.1.1.39}, and the other species use equation {4.2.1.1.1.38} (`nc/dgf.f:372-424`).
+
+$$
+\ln(DDS) = CONSPP + DGLD \cdot \ln(DBH) + CR\,(DGCR + DGCRSQ \cdot CR) + DGDSQ \cdot DBH^{2} + DGDBAL \frac{BAL}{\ln(DBH + 1)} + DGPCCF \cdot PCCF + DGHAH \cdot HOAVH - 0.15032\,\delta_{i,4}
+\tag{4.2.1.1.1.38}
+$$
+
+Where:
+
+- $CONSPP$: DGCON + COR + DGCCFA x ln(RELDEN) + DGBA x ln(BA) (equation {4.2.1.1.1.19})
+- $HOAVH$: HT / AVH, with a maximum of 1.5
+- $\delta_{i,4}$: 1 for the species 4 (WF) and 0 for the others
+- $BAL$: $(1 - PCT/100) \times BA$
+- The other symbols are those of equations {4.2.1.1.1.20} and {4.2.1.1.1.22}
+
+$$
+\begin{aligned}
+\ln(DDS) &= \max\left[CONSPP + DGLD2 \cdot \ln(DBH) + DGDSQ2 \frac{DBH^{2}}{1000} + DGCR2 \cdot CRID + DGDBA2 \frac{PBAL}{100 \ln(DBH + 1)} + DGBA2 \cdot \ln(PBA),\ -8.52\right]\\
+\ln(DDS) &\leftarrow \ln\left[\exp(\ln(DDS)) / 2\right]\\
+CRID &= \begin{cases} 1.8 & DBH < 2 \\ \dfrac{ICR^{2}}{1000\,\ln(DBH + 1)} & DBH \ge 2 \end{cases}
+\end{aligned}
+\tag{4.2.1.1.1.39}
+$$
+
+Where:
+
+- $DGLD2$, $DGDSQ2$, $DGCR2$, $DGDBA2$, $DGBA2$: Coefficients of the three species (arrays of the same names)
+- $ICR$: Crown ratio as a percent
+- $PBAL$: $(1 - PCT/100) \times PBA$, replaced by BAL when it is 0 or less
+- $PBA$: Basal area of the point of the tree, PTBAA, replaced by BA when it is 0 or less
+- $CONSPP$: As in equation {4.2.1.1.1.38}
+- The second line changes the 10-year estimate to a 5-year estimate (`nc/dgf.f:404-418`)
+
+**WS.** The equations of WS depend on the species (`ws/dgf.f:641-751`).
+
+The species LP, WB, PM, KP, FP, CP, LM, GP, WE, WJ, UJ and CJ (species 9, 10, 12, 14 to 17, 19, 20 and 25 to 27) use equation {4.2.1.1.1.40}; the species 41 (MC) uses equation {4.2.1.1.1.41}; the species 7 (RF) uses equation {4.2.1.1.1.42}; the species 21 (GB) uses the future-diameter equation {4.2.1.1.1.46} of section [Form F2](#sec-dgf-form-f2); the species 4 and 23 (GS, RW) have the form of the redwood of section [Special species](#sec-dgf-special); all the other species use equation {4.2.1.1.1.43}.
+
+$$
+\ln(DDS) = CONSPP + DGLD \cdot \ln(DBH) + DGCR \cdot CR + DGCRSQ \cdot CR^{2} + DGDSQ \cdot DBH^{2} + DGDBAL \frac{BAL}{\ln(DBH + 1)} + DGPCCF \cdot PCCF + DGHAH \cdot HOAVH + DGBA \cdot \ln(BA) + DGBAL^{*}\,BAL
+\tag{4.2.1.1.1.40}
+$$
+
+Where:
+
+- $DGBAL^{*}$: 0 for the species 9 and 10 and -0.000893 for the other species of the equation
+- $HOAVH$: HT / AVH, with a maximum of 1.5
+- $BAL$: $(1 - PCT/100) \times BA$
+- $CONSPP$: DGCON + COR
+- The other symbols are those of equations {4.2.1.1.1.20} and {4.2.1.1.1.22}; $\ln(BA)$ is taken as 0 when BA is 0 or less
+
+$$
+\ln(DDS) = CONSPP + DGLD \cdot \ln(DBH) + DGCR \cdot CR + DGCRSQ \cdot CR^{2} + DGDSQ \cdot DBH^{2} + DGDBAL \frac{BAL}{\ln(DBH + 1)} + DGPCCF \cdot PCCF + DGHAH \cdot HOAVH + DGBA \cdot BA
+\tag{4.2.1.1.1.41}
+$$
+
+Where:
+
+- The symbols are those of equation {4.2.1.1.1.40}; the term in BA replaces the term in ln(BA) and there is no term DGBAL x BAL
+
+$$
+\ln(DDS) = CONSPP + 1.53339 \ln(DBH) - 0.47442 \frac{DBH^{2}}{1000} + 0.35739\,CRID - 0.44256 \frac{PBAL}{100 \ln(DBH + 1)} - 0.12359 \ln(PBA)
+\tag{4.2.1.1.1.42}
+$$
+
+Where:
+
+- $CRID$: As in equation {4.2.1.1.1.39}
+- $PBAL$, $PBA$: As in equation {4.2.1.1.1.39}; PBA is set to BA, or to 1 when BA is not above 1, when the basal area of the point is 0 or less (`ws/dgf.f:621-630`)
+
+$$
+\begin{aligned}
+\ln(DDS) &= CONSPP + DGLD \cdot \ln(DBH) + DGCR \cdot CR + DGCRSQ \cdot CR^{2} + DGDSQ \cdot DBH^{2} + DGDBAL \frac{BAL}{\ln(DBH + 1)} + DGPCCF \cdot PCCF + DGHAH \cdot HOAVH + DGBA \cdot \ln(BA) - 0.15032\,\delta_{i,3\text{ or }13}\\
+\ln(DDS) &\leftarrow \ln\left[2\exp(\ln(DDS))\right] \qquad i = 28 \text{ to } 40 \text{ and } 43
+\end{aligned}
+\tag{4.2.1.1.1.43}
+$$
+
+Where:
+
+- $\delta_{i,3\text{ or }13}$: 1 for the species 3 (WF) and 13 (SF), 0 for the others
+- HOAVH is HT / AVH without the maximum of 1.5 in this equation
+- The second line doubles DDS for the oak species 28 to 40 and 43, whose equations are 5-year estimates (`ws/dgf.f:747-750`)
+- The other symbols are those of equation {4.2.1.1.1.40}
+
+For the species 6 (JP) and for the species 2, 3, 7, 13 and 22 (DF, WF, RF, SF and BD), trees smaller than 10.0 inches use the equations of the next display in place of the equation above. The species 5 (IC) has $0.30\,\left[0.80 + 0.004\,(SI - 50)\right]$ added to ln(DDS) (`ws/dgf.f:734-743`, `756-758`).
+
+$$
+\ln(DDS) = \begin{cases}
+CONSJP + 1.23864 \ln(DBH) + 0.64311\,CR - 0.48754 \ln(BA) - 0.00189 \frac{BAL}{\ln(DBH + 1)} - 0.00096\,PCCF & i = 6 \text{ (JP)} \\[1ex]
+CONSJP - 0.52776 \ln(BA) + 1.64163 \ln(DBH) - 0.00205 \frac{BAL}{\ln(DBH + 1)} - 0.00105\,PCCF & i = 2, 3, 7, 13, 22
+\end{cases}
+\tag{4.2.1.1.1.44}
+$$
+
+Where:
+
+- $CONSJP$: For the species 6, $COR + 0.40657 \ln(SI) + 0.56709\,SLOPE - 0.14671 \cos ASP \cdot SLOPE + 0.26785 \sin ASP \cdot SLOPE - 0.00164\,ELEV + FORCON$, with FORCON 0.74162, or 0.59493 when IFOR is 2, or 0.854515 when IGL is 2; for the species 2, 3, 7, 13 and 22, $COR + 0.233713 \ln(SI) + 1.53962$; in both, $\ln(COR2)$ is added when LDCOR2 is true (`ws/dgf.f:594-605`)
+- $SI$: Site index of the species (feet)
+
+###### Form F2: equations for the future diameter {#sec-dgf-form-f2}
+
+Several species of IE, EM, CI, BM, SO, TT, UT, WS and CR predict the diameter at the end of the period, DF, and not ln(DDS). The increment is the difference of DF and the current diameter, DPP, converted to the inside bark scale, and then to ln(DDS). Four forms of DF are used, and a fifth form, for aspen, predicts the increment directly. The next table gives the species of each form; the form of the CR variant is described in section [CR variant](#sec-dgf-cr).
+
+```{r dgf-df-map, echo=FALSE}
+dgf_df_map <- tibble::tribble(
+  ~Form, ~Variant, ~Species,
+  "Juniper and pinyon, equation {4.2.1.1.1.45}", "IE", "PM and RM (species 15 and 16)",
+  "Juniper and pinyon, equation {4.2.1.1.1.45}", "EM", "RM (species 6)",
+  "Juniper and pinyon, equation {4.2.1.1.1.45}", "CI", "WJ (species 14)",
+  "Juniper and pinyon, equation {4.2.1.1.1.45}", "BM", "WJ (species 6)",
+  "Juniper and pinyon, equation {4.2.1.1.1.45}", "SO", "WJ (species 11)",
+  "Juniper and pinyon, equation {4.2.1.1.1.45}", "TT", "PM, UJ and RM (species 4, 11 and 12)",
+  "Juniper and pinyon, equation {4.2.1.1.1.45}", "UT", "PI, WJ, GO, PM, RM, UJ and OH (species 11 to 16 and 24)",
+  "Juniper with the stagnation factor, equation {4.2.1.1.1.46}", "UT", "GB (species 17)",
+  "Juniper with the stagnation factor, equation {4.2.1.1.1.46}", "WS", "GB (species 21)",
+  "Douglas-fir-type hardwood and other species, equation {4.2.1.1.1.47}", "IE", "CO and OH (species 19 and 22)",
+  "Douglas-fir-type hardwood and other species, equation {4.2.1.1.1.47}", "EM", "GA, CW, BA, PW, NC and OH (species 11, 13 to 16 and 19)",
+  "Douglas-fir-type hardwood and other species, equation {4.2.1.1.1.47}", "CI", "CW and OH (species 17 and 19)",
+  "Spruce and fir form, equation {4.2.1.1.1.48}", "TT", "NC and OH (species 15 and 18)",
+  "Spruce and fir form, equation {4.2.1.1.1.48}", "UT", "NC, FC and BE (species 18, 19 and 22)",
+  "Aspen, equation {4.2.1.1.1.50}", "IE", "AS, MM and PB (species 18, 20 and 21)",
+  "Aspen, equation {4.2.1.1.1.50}", "EM", "AS and PB (species 12 and 17)",
+  "Aspen, equation {4.2.1.1.1.50}", "CI", "AS (species 13)",
+  "Aspen, equation {4.2.1.1.1.50}", "BM", "AS (species 15)",
+  "Aspen, equation {4.2.1.1.1.50}", "SO", "AS (species 24)",
+  "Aspen, equation {4.2.1.1.1.50}", "TT", "AS and MM (species 6 and 14)",
+  "Aspen, equation {4.2.1.1.1.50}", "UT", "AS (species 6)"
+)
+
+kable(dgf_df_map,
+      col.names = c("Form", "Variant", "Species"),
+      caption = "Species that use the equations for the future diameter and the aspen equation",
+      booktabs = TRUE) %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
+                full_width = FALSE, font_size = 9) %>%
+  column_spec(1, width = "18em") %>%
+  column_spec(2, bold = TRUE, width = "4em")
+```
+
+The juniper and pinyon form is used with CONSPP of equation {4.2.1.1.1.19} (`ie/dgf.f:466-480`, `em/dgf.f:517-531`, `ci/dgf.f:440-455`, `bm/dgf.f:482-498`, `so/dgf.f:567-583`, `tt/dgf.f:573-588`, `ut/dgf.f:561-577`).
+
+$$
+\begin{aligned}
+DF &= 0.25897 + 1.03129 \cdot DPP - 0.0002025464 \cdot BATEM + 0.00177 \cdot SI, \qquad DPP \le DF \le DPP + 1.0\\
+DIAGR &= (DF - DPP) \cdot BARK\\
+\ln(DDS) &= \begin{cases} \ln\left[DIAGR\,(2 \cdot DPP \cdot BARK + DIAGR)\right] + CONSPP & DIAGR > 0 \\ -9.21 & DIAGR \le 0 \end{cases}
+\end{aligned}
+\tag{4.2.1.1.1.45}
+$$
+
+Where:
+
+- $DF$: Predicted diameter at the end of the period (inches)
+- $DPP$: Diameter at breast height, at least 1.0 inch
+- $BATEM$: Stand basal area, at least 1.0 square foot per acre
+- $SI$: Site index of the species (feet)
+- $DIAGR$: Inside bark diameter increment (inches)
+- $BARK$: Bark ratio, BRATIO(species, DBH, HT)
+- $CONSPP$: Constant of equation {4.2.1.1.1.19}
+- $\ln(DDS)$: Natural logarithm of the change in squared inside bark diameter over YR years (square inches)
+
+The species GB of UT and WS use the same DF with a stagnation multiplier, and with BATEM of at least 5.0 (`ut/dgf.f:605-632`, `ws/dgf.f:671-688`).
+
+$$
+\begin{aligned}
+DF &= 0.25897 + 1.03129 \cdot DPP - 0.0002025464 \cdot BATEM + 0.00177 \cdot SI, \qquad DPP \le DF \le DPP + 1.0\\
+DIAGR &= (DF - DPP) \cdot BARK \cdot DSTAG_{i}\\
+\ln(DDS) &= \begin{cases} \ln\left[DIAGR\,(2 \cdot DPP \cdot BARK + DIAGR)\right] + COR + DGCON & DIAGR > 0 \\ -9.21 & DIAGR \le 0 \end{cases}
+\end{aligned}
+\tag{4.2.1.1.1.46}
+$$
+
+Where:
+
+- $BATEM$: Stand basal area, at least 5.0 square feet per acre
+- $DSTAG_i$: Stagnation multiplier of equation {4.2.1.1.1.49} when ISTAGF(i) is not 0, and 1.0 otherwise
+- $COR$, $DGCON$: Calibration term and constant of the species (equation {4.2.1.1.1.1} and following)
+- The other symbols are those of equation {4.2.1.1.1.45}
+
+Equation {4.2.1.1.1.47} is used in IE, EM and CI for the species of the table; the comments of the source say that its logic comes from CR (`ie/dgf.f:489-509`, `em/dgf.f:540-559`, `ci/dgf.f:467-484`).
+
+$$
+\begin{aligned}
+DF &= 0.24506 + 1.01291 \cdot DPP - 0.00084659 \cdot BA + 0.00631 \cdot SI, \qquad DPP \le DF \le 36.0\\
+DIAGR &= (DF - DPP) \cdot BARK\\
+\ln(DDS) &= \begin{cases} \max\left\{\ln\left[DIAGR\,(2 \cdot DPP \cdot BARK + DIAGR)\right], -9.21\right\} + COR + DGCON & DIAGR > 0 \\ -9.21 + COR + DGCON & DIAGR \le 0 \end{cases}
+\end{aligned}
+\tag{4.2.1.1.1.47}
+$$
+
+Where:
+
+- $BA$: Stand basal area (square feet per acre)
+- The other symbols are those of equations {4.2.1.1.1.45} and {4.2.1.1.1.46}
+
+Equation {4.2.1.1.1.48} is used by TT and UT for the species of the table; the comment of the source in TT says that the surrogate equations come from CR (`tt/dgf.f:606-629`, `ut/dgf.f:605-632`). Its stagnation multiplier is DSTAG of equation {4.2.1.1.1.49}.
+
+$$
+\begin{aligned}
+DF &= 1.05\left[1.55986 + 1.01825 \cdot DPP - 0.29342 \ln(BATEM) + 0.00672 \cdot SI - 0.00073 \frac{BAU}{BA}\right], \qquad DF \ge DPP\\
+DIAGR &= (DF - DPP) \cdot BARK \cdot DSTAG_{i}\\
+\ln(DDS) &= \begin{cases} \ln\left[DIAGR\,(2 \cdot DPP \cdot BARK + DIAGR)\right] + COR + DGCON & DIAGR > 0 \\ -9.21 & DIAGR \le 0 \end{cases}
+\end{aligned}
+\tag{4.2.1.1.1.48}
+$$
+
+Where:
+
+- $BATEM$: Stand basal area, at least 5.0 square feet per acre
+- $BAU$: Basal area in the 1-inch diameter classes that are larger than the class of the tree, from subroutine BADIST; the class is INT(DBH + 1), at most 41
+- The other symbols are those of equations {4.2.1.1.1.45} and {4.2.1.1.1.46}
+
+The stagnation multiplier is 1.0 in the first projection (ICYC = 0) and when BA is 0, and otherwise it depends on the relative density of the stand.
+
+$$
+\begin{aligned}
+STDSDI &= SUMTRE \left(\frac{DGQMD}{10}\right)^{1.605}, \qquad DGQMD = \sqrt{\frac{SUMD2}{SUMTRE}}\\
+RELSDI &= \min\left(\frac{STDSDI}{SDIMAX},\ 0.85\right)\\
+DSTAG &= \begin{cases} 3.33333\,(1 - RELSDI) & RELSDI > 0.7 \\ 1.0 & \text{otherwise} \end{cases}
+\end{aligned}
+\tag{4.2.1.1.1.49}
+$$
+
+Where:
+
+- $SUMD2$, $SUMTRE$: Sums of DBH squared times PROB and of PROB over the tree records below IREC2 (the records of the stand); during calibration (LSTART true) the records of recent mortality (IMC 7) are added with PROB / (FINT / FINTM)
+- $SDIMAX$: Maximum stand density index from subroutine SDICAL(1, SDIMAX); RELSDI is 0 when SDIMAX is not above 0
+- The multiplier is computed in the DGF of TT, UT, WS and CR (`tt/dgf.f:449-502`, `ut/dgf.f:454-506`, `ws/dgf.f:530-557`, `cr/dgf.f:110-161`) and is applied to a species only when ISTAGF(i) is not 0 (set by the keyword SDIMAX)
+
+For aspen the increment is predicted directly, by subroutine DGFASP (`ut/dgfasp.f`), and the species use ln(COR2) and COR in place of CONSPP (`ie/dgf.f:484-487`, `em/dgf.f:535-538`, `ci/dgf.f:433-436`, `bm/dgf.f:501-505`, `so/dgf.f:587-597`, `tt/dgf.f:563-566`, `ut/dgf.f:579-582`).
+
+$$
+\begin{aligned}
+POT &= \left(0.4755 - 3.8336 \times 10^{-6}\, DBH^{4.1488}\right) + 0.04510 \cdot \frac{ICR}{10} \cdot DBH^{0.67266}, \qquad POT = 0.01 \text{ when } POT \le 0\\
+FOFR &= 1.07528\left[1 - \exp\left(-1.89022 \cdot \frac{DBH}{RMSQD}\right)\right]\\
+GOFAD &= 0.21963\,(RMSQD + 1.0)^{0.73355}\\
+VALMOD &= 1 - \exp\left[-FOFR \cdot GOFAD \sqrt{\frac{310 - BA^{*}}{310}}\right]\\
+PREDGR &= POT \cdot VALMOD \cdot (0.48630 + 0.01258 \cdot SI)\\
+\ln(DDS) &= \ln\left(2 \cdot DBH \cdot BARK \cdot PREDGR + PREDGR^{2}\right) + \ln(COR2) + COR
+\end{aligned}
+\tag{4.2.1.1.1.50}
+$$
+
+Where:
+
+- $ICR$: Crown ratio of the tree as a percent
+- $RMSQD$: Quadratic mean diameter of the stand (inches)
+- $BA^{*}$: Stand basal area, set to 305 when it is 310 or more (square feet per acre)
+- $PREDGR$: Predicted diameter increment (inches); $\ln(DDS)$ is bounded below at -9.21 afterward
+- The other symbols are those of equation {4.2.1.1.1.45}
+
+BM combines the large-tree equation {4.2.1.1.1.24} with a small-tree equation for the trees smaller than 10 inches (`bm/dgf.f:431-470`). The small-tree equation has coefficient arrays of the species group SMMAPS(i), and its constant SMCON is loaded in DGCONS.
+
+$$
+\begin{aligned}
+DDSS_{5} &= SMCONS + SMLD \ln(DBH) + SMLBA \ln(BA) + CR\,(SMCR + SMCRSQ \cdot CR) + SMDS \cdot DBH^{2} + SMDBAL \frac{BAL}{\ln(DBH + 1)} + SMPCCF \cdot PCCF\\
+TEMDG &= 2\left(\sqrt{DBH^{2} + \exp(DDSS_{5})} - DBH\right)\\
+DDSS &= \ln\left[(TEMDG + DBH)^{2} - DBH^{2}\right], \qquad DDSS = 0 \text{ when the argument is 0 or less}\\
+XWT &= \begin{cases} 1 & DBH < 3 \\ \max\left[(10 - DBH) / 7,\ 0\right] & DBH \ge 3 \end{cases}\\
+\ln(DDS) &= XWT \cdot DDSS + (1 - XWT) \cdot DDSL
+\end{aligned}
+\tag{4.2.1.1.1.51}
+$$
+
+Where:
+
+- $SMCONS$: SMCON + COR, with the constant SMCON of equation {4.2.1.1.1.52}
+- $SMLD$, $SMLBA$, $SMCR$, $SMCRSQ$, $SMDS$, $SMDBAL$, $SMPCCF$: Coefficients of the species group (arrays of the same names with the subscript SMMAPS(i))
+- $DDSS_5$: ln of the 5-year change in squared diameter of the small-tree equation (ln square inches)
+- $DDSS$: The small-tree value changed to the length of the period; it is 0 for trees of 10 inches and larger
+- $DDSL$: ln(DDS) of the large-tree equation {4.2.1.1.1.24}
+- $XWT$: Weight of the small-tree value
+- $BAL$: $(1 - PCT/100) \times BA$; the other symbols are those of equation {4.2.1.1.1.20}
+
+$$
+SMCON_{i} = SMHAB_{m,g} + SMFOR_{f,g} + SMEL_{g} \cdot ELEV + SMEL2_{g} \cdot ELEV^{2} + \left(SMSASP_{g} \sin ASP + SMCASP_{g} \cos ASP + SMSLOP_{g}\right) SLOPE \qquad (+\ \ln(COR2_{i}))
+\tag{4.2.1.1.1.52}
+$$
+
+Where:
+
+- $g$: Species group, g = SMMAPS(i); the equation is used for the species 1 to 5, 7 to 10 and 17, and SMCON is 0 for the other species (`bm/dgf.f:601-648`)
+- $SMHAB_{m,g}$: Coefficient of the habitat class m = SMMAPH(ICL5, g) + 1
+- $SMFOR_{f,g}$: Coefficient of the location group f = IFOR
+- $SMEL_g$, $SMEL2_g$, $SMSASP_g$, $SMCASP_g$, $SMSLOP_g$: Coefficients of the elevation, the elevation squared, the aspect and the slope
+- $\ln(COR2_i)$: Added when LDCOR2 is true and COR2(i) is above 0
+
+###### The SN equation {#sec-dgf-sn}
+
+DGF of SN computes ln(DDS) as a sum of the constant of the site, the terms of the tree and the stand, the terms of the forest type group and a term for the stands that the MANAGED keyword marks. Before the equation, DGF changes three variables: BA is set to 25 when it is 0 or less, ICR of the tree to 25 when it is 0 or less, and PBA, the basal area of the point (PTBAA), to BA when it is 0 or less; PBAL is $(1 - PCT/100) \times PBA$, and BAL when that value is 0 or less (`sn/dgf.f:270-285`).
+
+$$
+\begin{aligned}
+\ln(DDS) &= CONSPP + INTERC + LDBH \ln(DBH) + DBH2 \cdot DBH^{2} + LCRWN \ln(ICR) + HREL \cdot RELHT + PLTB \cdot BA + PNTBL \cdot PBAL\\
+&\quad + FTLOHD \cdot KLOHD + FTNOHD \cdot KNOHD + FTOKPN \cdot KOKPN + FTSFHP \cdot KSFHP + FTUPHD \cdot KUPHD + FTUPOK \cdot KUPOK + FTYLPN \cdot KYLPN + PLANT \cdot KPLANT
+\end{aligned}
+\tag{4.2.1.1.1.53}
+$$
+
+Where:
+
+- $CONSPP$: DGCON + COR, where DGCON contains the site index, slope, aspect and ecological unit terms of equation {4.2.1.1.1.16}
+- $INTERC$, $LDBH$, $DBH2$, $LCRWN$, $HREL$, $PLTB$, $PNTBL$: Coefficients of the species (arrays of the same names)
+- $ICR$: Crown ratio of the tree as a percent
+- $RELHT$: HT / AVH, with a maximum of 1.5, and 0 when AVH is not above 0
+- $PBAL$: Basal area in larger trees on the point, from the PTBAA of the point
+- $FTLOHD$, $FTNOHD$, $FTOKPN$, $FTSFHP$, $FTUPHD$, $FTUPOK$, $FTYLPN$: Coefficients of the species for the seven forest type groups
+- $KLOHD$, $KNOHD$, $KOKPN$, $KSFHP$, $KUPHD$, $KUPOK$, $KYLPN$: Indicators, 1 for the group of the stand forest type IFORTP (next table) and 0 for the others
+- $PLANT$, $KPLANT$: Coefficient of the species and the indicator, which is 1 when MANAGD is above 0 (`sn/dgf.f:168-179`, `290-328`)
+
+```{r dgf-sn-ft, echo=FALSE}
+dgf_sn_ft <- tibble::tribble(
+  ~`Indicator set to 1`, ~`Forest type codes IFORTP`,
+  "KNOHD", "701, 801, 805",
+  "KSFHP", "104, 105, 121, 124",
+  "KYLPN", "141, 142, 161, 162, 163, 164, 166",
+  "KOKPN", "165, 403, 404, 405, 406, 407, 409",
+  "KUPOK", "501, 502, 503, 504, 505, 510, 514, 515",
+  "KLOHD", "168, 508, 601, 602, 605, 606, 607, 608, 702, 703, 704, 705, 706, 708",
+  "KUPHD", "103, 167, 181, 401, 402, 506, 507, 511, 512, 513, 519, 520, 802, 803, 807, 809"
+)
+
+kable(dgf_sn_ft,
+      col.names = c("Indicator set to 1", "Forest type codes IFORTP"),
+      caption = "Forest type groups of the SN diameter increment equation",
+      booktabs = TRUE) %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
+                full_width = FALSE, font_size = 9) %>%
+  column_spec(1, bold = TRUE, width = "10em")
+```
+
+A forest type that is in none of the rows leaves the seven indicators at 0 (`sn/dgf.f:184-241`). For the Fort Bragg forest (IFOR = 20), the species 8 (LL, longleaf pine) and 13 (LP, loblolly pine) have the equations of the next display in place of equation {4.2.1.1.1.53} (`sn/dgf.f:345-366`).
+
+$$
+\begin{aligned}
+DG5 &= \max\left\{0.01,\ DBH \cdot BARK \cdot Z_{i}\right\}\\
+\ln(DDS) &= \ln\left[DG5\,\left(2 \cdot DBH \cdot BARK + DG5\right)\right]\\
+Z_{i} &= \begin{cases}
+-0.4553\left(0.09737 - e^{-0.2428\,DBH}\right) + 0.05574\,\dfrac{ICR}{100} - 0.0002965\,BA - 0.00002481\,PBA - 0.001192\left(\dfrac{PCT}{100}\right)^{-0.9663} + 0.0010110\,SI - 0.007711\,RELHT & i = 8 \text{ (LL)}\\[2ex]
+-0.3428\left(-0.1741 - e^{-0.1328\,DBH}\right) + 0.1145\,\dfrac{ICR}{100} - 0.0001682\,BA - 0.00003978\,PBA - 0.159400\left(\dfrac{PCT}{100}\right)^{-0.1299} + 0.0006204\,SI + 0.02474\,RELHT & i = 13 \text{ (LP)}
+\end{cases}
+\end{aligned}
+\tag{4.2.1.1.1.54}
+$$
+
+Where:
+
+- $DG5$: Inside bark diameter increment of the equation (inches), at least 0.01
+- $Z_i$: Relative increment of the species, with the constants shown
+- $BARK$: Bark ratio, BRATIO(species, DBH, HT)
+- $SI$: Site index of the species (feet); the other symbols are those of equation {4.2.1.1.1.53}; the value of ln(DDS) is bounded below at -9.21 (`sn/dgf.f:368`)
+
+###### The AK equation {#sec-dgf-ak}
+
+DGF of AK predicts the annual outside bark diameter increment, and then converts it to the inside bark change in squared diameter. The elevation is in feet, the slope in percent and the crown ratio in percent in this equation: ELEV x 100, SLOPE x 100 and ICR (`ak/dgf.f:378-380`, `431`).
+
+$$
+\begin{aligned}
+BASEDG &= \exp\left(DGCONB1 + DGDISQ \cdot DBH^{2} + DGLD \ln(DBH) + DGDBAL \cdot PBAL + DGRD \cdot PRD + DGLNCR \ln(ICR)\right.\\
+&\qquad\ \left. + DGEL \cdot ELEV_{ft} + DGSLOP \cdot SLOPE_{\%} + DGSASP \cdot SLOPE_{\%} \cos ASP + DGLNSI \ln(SI)\right)
+\end{aligned}
+\tag{4.2.1.1.1.55}
+$$
+
+Where:
+
+- $BASEDG$: Annual outside bark diameter increment (inches per year)
+- $DGCONB1$, $DGDISQ$, $DGLD$, $DGDBAL$, $DGRD$, $DGLNCR$, $DGEL$, $DGSLOP$, $DGSASP$, $DGLNSI$: Coefficients of the species (arrays of the same names)
+- $PBAL$: Basal area in larger trees on the point, PTBALT (square feet per acre)
+- $PRD$: Relative density of the point, the Zeide relative density ZRD of the point divided by its maximum XMAXPT, and 0 when XMAXPT is 0 or less
+- $ELEV_{ft}$, $SLOPE_{\%}$: Elevation in feet (ELEV x 100) and slope in percent (SLOPE x 100)
+- $SI$: Site index of the species (feet)
+
+For the species TA, WS, LS, BE, OS, PB, AB, BA, AS, CW, WI, SU and OH (species 4 to 7, 13 and 16 to 23) the increment is multiplied by a permafrost modifier, which is the ratio of a second equation to BASEDG (`ak/dgf.f:403-414`, `496-514`).
+
+$$
+\begin{aligned}
+PFMOD &= \begin{cases} \min\left[1.0,\ \dfrac{\exp\left(PFCON + PFPRES + PFCOMP2 + PFCOMP1\right)}{BASEDG}\right] & LPERM \text{ true} \\[2ex] \max\left[1.0,\ \dfrac{\exp\left(PFCON + PFCOMP2 + PFCOMP1\right)}{BASEDG}\right] & LPERM \text{ false} \end{cases}\\
+PFCOMP1 &= PFEL \cdot ELEV_{ft} + PFSLOP \cdot SLOPE_{\%} + PFSASP \cdot SLOPE_{\%} \cos ASP\\
+PFCOMP2 &= PFDSQ \cdot DBH^{2} + PFLD \ln(DBH) + PFDBAL \cdot PBAL + PFRD \cdot PRD + PFLNCR \ln(ICR)
+\end{aligned}
+\tag{4.2.1.1.1.56}
+$$
+
+Where:
+
+- $PFMOD$: Permafrost modifier; it is 1.0 for the other species
+- $LPERM$: Logical variable for the presence of permafrost, false at the start of a stand and set by the keyword PRMFROST (activity 445; `ak/grinit.f:153`, `base/grincr.f:203-216`)
+- $PFCON$, $PFLD$, $PFDBAL$, $PFRD$: Coefficients of the species; $PFPRES$, $PFEL$, $PFSLOP$, $PFSASP$, $PFDSQ$, $PFLNCR$: coefficients that are the same for all the species
+- The other symbols are those of equation {4.2.1.1.1.55}
+
+$$
+\begin{aligned}
+DGPRED &= YR \cdot BASEDG \cdot PFMOD \cdot MULT_{i}\\
+\ln(DDS) &= \ln\left[\left(\left(DBH + DGPRED\right) BARK\right)^{2} - \left(DBH \cdot BARK\right)^{2}\right] + COR + DGCON
+\end{aligned}
+\tag{4.2.1.1.1.57}
+$$
+
+Where:
+
+- $DGPRED$: Outside bark diameter increment for the period (inches)
+- $YR$: Period length of the growth equations of the variant (see the variable table)
+- $MULT_i$: 0.45 for the species 14, 21 and 23 (AD, WI, OH), 0.65 for the species 22 (SU) and 1.0 for the others (`ak/dgf.f:527-534`)
+- $BARK$: Bark ratio BRATIO(species, DBH, HT); $\ln(DDS)$ is bounded below at -9.21 (`ak/dgf.f:542-551`)
+- $COR$, $DGCON$: Calibration term and constant of the species (equation {4.2.1.1.1.1})
+
+###### The CS and LS equation {#sec-dgf-cs}
+
+CS and LS use the same equation; they differ in the species that have limits on the quadratic mean diameter and on the crown ratio. The equation predicts the change in squared diameter outside bark, and a second step converts it to the inside bark scale (`cs/dgf.f:510-556`, `ls/dgf.f`).
+
+$$
+\begin{aligned}
+\ln(DDS_{ob}) &= CONSPP + INTERC + \frac{VDBHC}{DBH} + DBHC \cdot DBH + DBH2C \cdot DBH^{2} + RDBHC \cdot RELDBH + RDBHSQC \cdot RELDBHSQ\\
+&\quad + CRWNC \cdot CR + CRSQC \cdot CR^{2} + SBAC \cdot BAGE5 + BALC \cdot BAL + SITEC \cdot SI\\
+DIAGRO &= \sqrt{DBH^{2} + \exp\left(\ln(DDS_{ob})\right)} - DBH\\
+\ln(DDS) &= \ln\left[\left(DBH \cdot BARK + DIAGRO \cdot BARK\right)^{2} - \left(DBH \cdot BARK\right)^{2}\right]
+\end{aligned}
+\tag{4.2.1.1.1.58}
+$$
+
+Where:
+
+- $\ln(DDS_{ob})$: Natural logarithm of the change in squared diameter outside bark, at least -9.21 before the second step
+- $CONSPP$: DGCON + COR (DGCON is 0 or ln(COR2); equation {4.2.1.1.1.1})
+- $INTERC$, $VDBHC$, $DBHC$, $DBH2C$, $RDBHC$, $RDBHSQC$, $CRWNC$, $CRSQC$, $SBAC$, $BALC$, $SITEC$: Coefficients of the species (arrays of the same names)
+- $CR$: Crown ratio of the tree as a percent, set to 10 when it is 0 or less and limited by species (next table)
+- $RELDBH$: DBH / QMDGE5, and 0 when QMDGE5 is 0 or less
+- $RELDBHSQ$: DBH x DBH / QMDGE5, and 0 when QMDGE5 is 0 or less
+- $QMDGE5$: Quadratic mean diameter of the trees of 5.0 inches and larger, limited by species (next table)
+- $BAGE5$: Basal area of the trees of 5.0 inches and larger, $\sum 0.005454154\,DBH^{2}\,PROB$, set to 10 when it is 0 or less
+- $BAL$: $(1 - PCT/100) \times BA$
+- $SI$: Site index of the species (feet); $BARK$: Bark ratio BRATIO(species, DBH, HT)
+- $\ln(DDS)$ is bounded below at -9.21 again (`cs/dgf.f:414-437`, `546-556`)
+
+The limits on QMDGE5 and on CR are applied to the variables before the equation, for the species of the next table. QMDGE5 is a single variable that DGF changes in place: after a tree of a species with a limit, the smaller value stays for the trees that follow (`cs/dgf.f:460-478`, `482-494`; `ls/dgf.f:382-399`).
+
+```{r dgf-cs-limits, echo=FALSE}
+dgf_cs_limits <- tibble::tribble(
+  ~Variant, ~Variable, ~Limit, ~`Species (numbers)`,
+  "CS", "QMDGE5", "12", "50",
+  "CS", "QMDGE5", "13", "3, 10, 11, 12, 13",
+  "CS", "QMDGE5", "25", "14, 15, 16, 17, 28, 53, 54, 55, 56",
+  "CS", "QMDGE5", "40", "24",
+  "CS", "QMDGE5", "11", "51",
+  "CS", "QMDGE5", "20", "44, 45, 46, 59",
+  "CS", "QMDGE5", "30", "48, 49",
+  "CS", "QMDGE5", "17", "91",
+  "CS", "CR", "50", "7",
+  "CS", "CR", "75", "8, 9, 10",
+  "CS", "CR", "60", "28, 41",
+  "CS", "CR", "80", "44, 45, 46",
+  "CS", "CR", "85", "32, 78, 79, 80, 81, 82, 83, 84",
+  "LS", "QMDGE5", "13", "1, 2, 10, 37, 38, 39, 59",
+  "LS", "QMDGE5", "15", "11",
+  "LS", "QMDGE5", "25", "17, 30, 31, 32, 33",
+  "LS", "CR", "60", "17",
+  "LS", "CR", "85", "60, 65"
+)
+
+kable(dgf_cs_limits,
+      col.names = c("Variant", "Variable", "Maximum value", "Species (numbers)"),
+      caption = "Limits on the quadratic mean diameter and on the crown ratio in the CS and LS equation",
+      booktabs = TRUE) %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
+                full_width = FALSE, font_size = 9) %>%
+  column_spec(1, bold = TRUE, width = "4em")
+```
+
+The species with no row are not limited.
+
+###### The NE equation {#sec-dgf-ne}
+
+NE predicts the growth of the basal area of the tree in 10 annual steps. In each step the diameter is replaced by the diameter that has the basal area plus the increment, and the first step starts with the diameter of the tree (`ne/dgf.f:103-169`).
+
+$$
+\begin{aligned}
+POTBAG &= 0.7 \cdot DGB1 \cdot SI \left(1 - e^{-DGB2 \cdot D_{k}}\right)\\
+DELD &= POTBAG \cdot BAGMOD\\
+D_{k+1} &= \sqrt{\frac{DELD + 0.0054542\,D_{k}^{2}}{0.0054542}}, \qquad k = 0, \ldots, 9, \quad D_{0} = DBH\\
+DIAGR &= \max\left[0.0001,\ \left(D_{10} - DBH\right) BARK \cdot COR2\right]\\
+\ln(DDS) &= \ln\left[DIAGR\left(2 \cdot DBH \cdot BARK + DIAGR\right)\right] + COR
+\end{aligned}
+\tag{4.2.1.1.1.59}
+$$
+
+Where:
+
+- $POTBAG$: Potential basal area increment of the tree in a year (square feet)
+- $DGB1$, $DGB2$: Coefficients of the species (arrays B1 and B2)
+- $SI$: Site index of the species (feet)
+- $D_k$: Diameter at the start of the step k (inches)
+- $BAGMOD$: Modifier of the basal area increment from equation {4.2.1.1.1.60}
+- $DIAGR$: Inside bark diameter increment (inches); COR2 is applied only when LDCOR2 is true and COR2 is above 0
+- $BARK$: Bark ratio BRATIO(species, $D_{10}$, HT), computed once with the final diameter
+
+$$
+BAGMOD = \begin{cases} 1 & EBAU_{c} \le 0 \\ \max\left[\exp\left(-B3_{i}\,EBAU_{c}\right),\ 0.5\right] & EBAU_{c} > 0 \end{cases}, \qquad c = \min\left[50,\ \max\left(1,\ INT(D + 1) - 2\right)\right]
+\tag{4.2.1.1.1.60}
+$$
+
+Where:
+
+- $EBAU_c$: Basal area of the trees in the 1-inch diameter classes at or above the class c, summed from the class 50 down (square feet per acre; subroutine BADIST of `ne/badist.f`, with the class INT(DBH + 1) of each tree, at most 50, and DBH at least 1.0 inch)
+- $B3_i$: Coefficient of the species (array B3 of subroutine BALMOD)
+- $D$: Diameter of the tree at the start of the step (`ne/balmod.f:23-52`)
+
+###### The ON equation {#sec-dgf-on}
+
+DGF of ON uses metric units: diameter in centimeters, basal area in square meters per hectare, height and site index in meters. The 72 FVS species are mapped to 35 sets of coefficients by the array OSPMAP; for the eight species of the next table, a tree with the tree value class IMC of 1 uses the set that follows the one of OSPMAP (the quality set) and the indicator AGS is 1 (`canada/on/dgf.f:66-110`, `315-321`).
+
+```{r dgf-on-quality, echo=FALSE}
+dgf_on_quality <- tibble::tribble(
+  ~`FVS species`, ~Number, ~`Equation set of OSPMAP`, ~`Equation set for IMC 1`,
+  "Black ash", "15", "26", "27",
+  "Soft maple", "19", "17", "18",
+  "Black cherry", "20", "33", "34",
+  "Yellow birch", "24", "19", "20",
+  "Basswood", "25", "29", "30",
+  "Sugar maple", "26", "15", "16",
+  "American beech", "28", "24", "25",
+  "Red oak", "34", "22", "23"
+)
+
+kable(dgf_on_quality,
+      col.names = c("FVS species", "Number", "Equation set of OSPMAP", "Equation set for IMC 1"),
+      caption = "Species of ON with a second set of coefficients for quality trees",
+      booktabs = TRUE) %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
+                full_width = FALSE, font_size = 9) %>%
+  column_spec(1, bold = TRUE, width = "10em")
+```
+
+The increment of the tree is the sum of 10 annual increments, each with the same constant and a diameter that is updated.
+
+$$
+\begin{aligned}
+X1 &= -B0 - BBAL \cdot BALM - BHT \cdot HTM - BSI \cdot SIM - BBA \cdot BAM - BDBHQ \cdot QMDM - BAGS \cdot AGS\\
+DGLN_{k} &= X1 + B1 \ln\left(DBHM_{k}\right) - B2 \cdot DBHM_{k}\\
+DELD_{k} &= \min\left[\max\left(e^{\,\min\left[\max\left(DGLN_{k}, -5\right), 5\right]},\ 0.0001\right),\ B95\right]\\
+DBHM_{k+1} &= DBHM_{k} + DELD_{k}, \qquad k = 0, \ldots, 9, \quad DBHM_{0} = DBH \times 2.54
+\end{aligned}
+\tag{4.2.1.1.1.61}
+$$
+
+Where:
+
+- $B0$, $B1$, $B2$, $BBAL$, $BHT$, $BSI$, $BBA$, $BDBHQ$, $BAGS$, $B95$: Coefficients of the equation set (arrays of the same names with the subscript of the set)
+- $BALM$: $(1 - PCT/100) \times BAM$ (square meters per hectare)
+- $BAM$, $QMDM$: Stand basal area in square meters per hectare and quadratic mean diameter in centimeters
+- $HTM$, $SIM$: Height of the tree and site index of the species in meters
+- $AGS$: 1 for the quality trees of the table, and 0 otherwise
+- $B95$: 95th percentile of the annual growth of the set; the annual increment is limited to 0.0001 to B95 (centimeters)
+- $DBHM$: Diameter in centimeters; BAM, BALM, QMDM and HTM are not updated in the steps (`canada/on/dgf.f:229-231`, `328-359`)
+
+$$
+\begin{aligned}
+D &= \frac{DBHM_{10}}{2.54}, \qquad DIAGR = \max\left[0.0001,\ \left(D - DBH\right) BARK \cdot COR2\right]\\
+\ln(DDS) &= \ln\left[DIAGR\left(2 \cdot DBH \cdot BARK + DIAGR\right)\right] + COR
+\end{aligned}
+\tag{4.2.1.1.1.62}
+$$
+
+Where:
+
+- $BARK$: Bark ratio. DGF computes BARK for each tree in the loop of the species, with D as the diameter, and the final loop that assigns WK2 does not compute it again, so it uses the value of the last tree that the first loop processed (`canada/on/dgf.f:362-363`, `545-568`)
+- COR2 is applied only when LDCOR2 is true and COR2 is above 0; WK2 is assigned only when DDS is above 0 (`canada/on/dgf.f:556-566`)
+- $\ln(DDS)$ is stored in WK2 without the lower bound of -9.21 of the other variants
+
+The source has a stand-level correction of the increments of the hardwoods of the Penner (2020) model, which changes the increment TEMD of each tree with the ratio of the basal area growth of that model to the basal area growth of equation {4.2.1.1.1.61}. It is switched off by the statement LHYBRID = .FALSE., with the comment "temporarily disable the hybrid model for BlueSource 09-Mar-2022", so it does not run (`canada/on/dgf.f:393-543`).
+
+###### The CR equations {#sec-dgf-cr}
+
+DGF of CR calls subroutine GEMDG for every tree record, with the model type IMODTY of the stand (1, southwest mixed conifer; 2, southwest ponderosa pine; 3, Black Hills ponderosa pine; 4, spruce-fir; 5, lodgepole pine). GEMDG selects one equation for each of the 38 species of the variant and returns DDS; DGF then stores $WK2(i) = DDS + COR + DGCON$ (`cr/dgf.f:167-197`). The species are AF, CB, DF, GF, WF, MH, RC, WL, BC, LM, LP, PI, PP, WB, SW, UJ, BS, ES, WS, AS, NC, PW, GO, AW, EM, BK, SO, PB, AJ, RM, OJ, ER, PM, PD, AZ, CI, OS and OH (species 1 to 38); the source says that the species UJ, AJ, RM, OJ and ER use the equation of JU, NC and PW that of CO, GO, AW, EM, BK and SO that of OA, PB that of AS, PM, PD and AZ that of PI, and CI that of PP (`cr/gemdg.f:36-42`). Two kinds of equation are used. Those of the type DF predict the diameter at the end of the period, DF, and the others (type DDS) predict ln(DDS) directly. The bounds that depend on the model type are given first.
+
+$$
+\begin{aligned}
+DPP &= \max\left(DP, 1.0\right)\\
+BATEM &= \max\left(BAT, B_{\min}\right), \qquad B_{\min} = \begin{cases} 1.0 & IMODTY = 1 \\ 21.0 & IMODTY = 2 \\ 5.0 & IMODTY = 3, 4 \\ 14.0 & IMODTY = 5 \end{cases}\\
+BGTTBA &= \begin{cases} 0 & IMODTY = 1 \text{ and } BAT < 65 \\ BAU / BA & \text{otherwise} \end{cases}
+\end{aligned}
+\tag{4.2.1.1.1.63}
+$$
+
+Where:
+
+- $DP$: Diameter at breast height of the tree (inches)
+- $DPP$: Diameter at breast height, at least 1.0 inch
+- $BAT$: Stand basal area, BA (square feet per acre)
+- $BATEM$: Stand basal area with the minimum $B_{\min}$ of the model type (square feet per acre)
+- $BGTTBA$: Proportion of the stand basal area that is in the 1-inch diameter classes larger than the class of the tree, BAU / BA, with BAU from subroutine BADIST (`cr/dgf.f:178-188`, `cr/gemdg.f:57-85`)
+
+The species AF, CB, DF, WF and LP use equation {4.2.1.1.1.64}. The species AF and CB (species 1 and 2) have one equation for the model types 1 and 2 and another for the types 3, 4 and 5.
+
+$$
+DF = \begin{cases}
+0.50283 + 0.93999\,DPP - 0.0016822\,BAT + 0.00791\,SI + 0.16235\,[\ln DPP]^{2} & i = 1, 2;\ IMODTY \le 2 \\[1ex]
+2.19459 + 0.94659\,DPP - 0.20410\,BGTTBA - 0.35970\ln(BATEM) + 0.11326\,[\ln DPP]^{2} + 0.00615\,SI & i = 1, 2;\ IMODTY \ge 3 \\[1ex]
+0.58234 + 0.94542\,DPP - 0.0025092\,BAT + 0.0070474\,SI - 0.14044\,BGTTBA + 0.15738\,[\ln DPP]^{2} & i = 3 \text{ (DF)} \\[1ex]
+0.46172 + 1.04089\,DPP - 0.0019984\,BAT + 0.0065947\,SI - 0.09197\,BGTTBA - 0.0011355\,DPP^{2} & i = 5 \text{ (WF)} \\[1ex]
+1.32652 + 0.96279\,DPP - 0.17138\,BGTTBA - 0.21827\ln(BATEM) + 0.06298\,[\ln DPP]^{2} + 0.00590\,SI & i = 11 \text{ (LP)}
+\end{cases}
+\tag{4.2.1.1.1.64}
+$$
+
+Where:
+
+- $DF$: Predicted diameter at the end of the period (inches)
+- $SI$: Site index of the species (feet)
+- The other symbols are those of equation {4.2.1.1.1.63}; the equations of the species 1 to 3, 5 and 11 are at `cr/gemdg.f:94-114`, `127-134`, `190-202`
+
+The species SW, BS, ES and WS use equation {4.2.1.1.1.65}; the species ES (18) has one equation for the model types 1 and 2 and another for the types 3, 4 and 5.
+
+$$
+DF = \begin{cases}
+0.89451 + 0.95435\,DPP - 0.0012183\,BAT + 0.00159\,SI - 0.20815\,BGTTBA + 0.09987\,[\ln DPP]^{2} & i = 15 \text{ (SW)} \\[1ex]
+0.50941 + 1.02697\,DPP - 0.0035783\,BAT + 0.01022\,SI - 0.00098825\,DPP^{2} & i = 17 \text{ (BS)} \\[1ex]
+0.67074 + 1.03068\,DPP - 0.0020055\,BAT + 0.00633\,SI - 0.0010875\,DPP^{2} & i = 18 \text{ (ES)};\ IMODTY \le 2 \\[1ex]
+2.28652 + 0.94475\,DPP - 0.48056\,BGTTBA - 0.41632\ln(BATEM) + 0.10778\,[\ln DPP]^{2} + 0.01295\,SI & i = 18 \text{ (ES)};\ IMODTY \ge 3 \\[1ex]
+2.94734 + 0.88423\,DPP - 0.64449\ln(BATEM) + 0.01207\,SI + 0.25363\,[\ln DPP]^{2} & i = 19 \text{ (WS)}
+\end{cases}
+\tag{4.2.1.1.1.65}
+$$
+
+Where:
+
+- The symbols are those of equations {4.2.1.1.1.63} and {4.2.1.1.1.64} (`cr/gemdg.f:294-330`)
+
+The species PP and CI (species 13 and 36) have the equations of equation {4.2.1.1.1.66}, which depend on the model type. For the model type 1, ADJ blends the equation of the mixed conifer with that of the southwest ponderosa pine; for the model type 3, the equation is compared with that of the type 2 when the stand has a wide range of ages.
+
+$$
+DF = \begin{cases}
+(1 - ADJ)\,DFMCPP + ADJ\,DFSWPP & IMODTY = 1 \\[1ex]
+DFSWPP & IMODTY = 2 \\[1ex]
+2.50428 + 0.94573\,DPP - 0.45765\ln(BATEM) + 0.01354\,SI - 0.46350\,BGTTBA + 0.05940\,[\ln DPP]^{2} & IMODTY = 4, 5 \\[1ex]
+DF_{3} \text{ with the comparison below} & IMODTY = 3
+\end{cases}
+\tag{4.2.1.1.1.66}
+$$
+
+Where:
+
+- $DFMCPP$: $0.26265 + 0.94001\,DPP - 0.0016405\,BAT + 0.0060074\,SI + 0.16328\,[\ln DPP]^{2}$
+- $DFSWPP$: $4.10552 + 0.88872\,DPP - 0.83531\ln(BATEM') + 0.013781\,SI - 0.52784\,BGTTBA' + 0.23834\,[\ln DPP]^{2}$ for the model type 2, with BATEM and BGTTBA of equation {4.2.1.1.1.63}. For the model type 1, BATEM' is BAT with a minimum of 21.0, BGTTBA' is BAU / BA, and the logarithm in the last term is that of DP and not that of DPP (`cr/gemdg.f:210-281`)
+- $ADJ$: The larger of ADJB and ADJR. ADJB is $-0.025\,BAT + 2.5$ when BAT is above 60.0 and below 100.0, 1.0 when BAT is below 60.1 (and not in the first range), and 0 otherwise; ADJR is $5.0\,BARAT - 1.5$ when BARAT is above 0.3 and below 0.5, 1.0 when BARAT is above 0.499 (and not in the first range), and 0 otherwise
+- $BARAT$: SPBA / BAT, with SPBA the basal area of the species (TBA(i)), at least 1.0 square foot per acre (`cr/gemdg.f:214-281`)
+- $DF_3$: For the model type 3, $2.50428 + 0.94573\,DPP - 0.45765\ln(BATEM) + 0.01354\,SI - 0.46350\,BGTTBA + 0.05940\,[\ln DPP]^{2}$; when the age range of the stand AGERNG is above 40 years and BGTTBA is above 0.3, DFSWPP is computed with SIMINR = $0.57593 + 0.92561\,SI$ in place of SI and BATEM of at least 21.0, and when DF3 is above DFSWPP, DF is DFSWPP when BGTTBA is 0.5 or more (at least DPP + 0.1) and $(2.5 - 5.0\,BGTTBA)\,DF_{3} + (-1.5 + 5.0\,BGTTBA)\,DFSWPP$ otherwise
+- $AGERNG$: Range of the ages ABIRTH of the trees taller than 4.5 feet that have an age above 1 (`cr/dgf.f:97-108`)
+- The other symbols are those of equations {4.2.1.1.1.63} and {4.2.1.1.1.64}
+
+The species AS, NC, PW, PB and OH (species 20 to 22, 28 and 38) use equation {4.2.1.1.1.67}, which is multiplied by 1.05.
+
+$$
+DF = 1.05 \times \begin{cases}
+0.24506 + 1.01291\,DPP - 0.00084659\,BAT + 0.00631\,SI & IMODTY \le 2 \\[1ex]
+1.55986 + 1.01825\,DPP - 0.29342\ln(BATEM) + 0.00672\,SI - 0.00073\,BGTTBA & IMODTY \ge 3
+\end{cases}
+\tag{4.2.1.1.1.67}
+$$
+
+Where:
+
+- The symbols are those of equations {4.2.1.1.1.63} and {4.2.1.1.1.64} (`cr/gemdg.f:331-345`)
+
+The species BC, PI, UJ, GO, AW, EM, BK, SO, AJ, RM, OJ, ER, PM, PD, AZ and OS (species 9, 12, 16, 23 to 27, 29 to 35 and 37) use equation {4.2.1.1.1.68}, which is the juniper form of equation {4.2.1.1.1.45}.
+
+$$
+DF = \min\left(0.25897 + 1.03129\,DPP - 0.0002025464\,BATEM + 0.00177\,SI,\ DPP + 1.0\right)
+\tag{4.2.1.1.1.68}
+$$
+
+Where:
+
+- The symbols are those of equations {4.2.1.1.1.63} and {4.2.1.1.1.64} (`cr/gemdg.f:203-209`)
+
+The species GF, MH, RC and WL (species 4, 6, 7 and 8) predict ln(DDS) directly, with the equations of equation {4.2.1.1.1.69}. The source comments say that the equation of GF comes from the CI variant (habitat type 520, Sawtooth National Forest), that those of MH, RC and WL come from the NI variant (habitat types 710, 550 and 260; the Bitterroot National Forest for MH and WL), and that all four have a fixed elevation of 6000 feet, which is the constant 60 in the equations (`cr/gemdg.f:115-126`, `135-176`).
+
+$$
+\begin{aligned}
+DDS_{GF} &= -0.057982 + 0.977362 + 0.005045 \cdot 60 - 0.000093 \cdot 60^{2} + 0.009335 \sin ASP \cdot SLOPE - 0.004469 \cos ASP \cdot SLOPE - 0.033374\,SLOPE\\
+&\quad - 0.418343\,SLOPE^{2} + 1.286963 \ln DPP - 0.217923 \ln BAT + 1.175105\,CR + 0.219013\,CR^{2} - 0.0004408\,DPP^{2} - 0.000578 \frac{PBAL}{\ln(DPP + 1)} - 0.000512\,PCCFI\\[1ex]
+DDS_{MH} &= -1.52111 + 0.08518 \cdot 60 - 0.000943 \cdot 60^{2} + 0.13363 \sin ASP \cdot SLOPE + 0.17935 \cos ASP \cdot SLOPE + 0.07628\,SLOPE\\
+&\quad + 0.89778 \ln DPP - 0.10744 \cdot 0.01\,RELDEN + 1.28403\,CR - 0.000484\,DPP^{2} - 0.66110 \frac{BAL100}{\ln(DPP + 1)}\\[1ex]
+DDS_{RC} &= 1.61452 - 0.00175 \cdot 60 - 0.000067 \cdot 60^{2} + 0.05534 \sin ASP \cdot SLOPE - 0.06625 \cos ASP \cdot SLOPE + 0.11931\,SLOPE\\
+&\quad + 0.58705 \ln DPP - 0.15356 \cdot 0.01\,RELDEN + 0.74596\,BAL100 + 1.29360\,CR - 2.28375 \frac{BAL100}{\ln(DPP + 1)}\\[1ex]
+DDS_{WL} &= 0.51291 + 0.20004 + 0.03730 \cdot 60 - 0.000433 \cdot 60^{2} + 0.03430 \sin ASP \cdot SLOPE - 0.21337 \cos ASP \cdot SLOPE + 0.33523\,SLOPE\\
+&\quad - 0.70216\,SLOPE^{2} - 0.05438 \cdot 0.01\,RELDEN + 0.54140 \ln DPP + 0.43637\,BAL100 + 1.03478\,CR + 0.07509\,CR^{2} - 0.000310\,DPP^{2} - 2.03256 \frac{BAL100}{\ln(DPP + 1)}
+\end{aligned}
+\tag{4.2.1.1.1.69}
+$$
+
+Where:
+
+- $DDS_{GF}$, $DDS_{MH}$, $DDS_{RC}$, $DDS_{WL}$: ln(DDS) of the species 4, 6, 7 and 8 (ln square inches)
+- $ASP$, $SLOPE$: Aspect (radians) and slope (proportion) of the stand
+- $CR$: Crown ratio as a proportion
+- $PBAL$: $(1 - PCT/100) \times$ the basal area of the point of the tree, PTBAA
+- $PCCFI$: Crown competition factor of the point of the tree
+- $RELDEN$: Stand crown competition factor
+- $BAL100$: BAL / 100, with BAL = $(1 - PCT/100) \times BA$
+- $BAT$, $DPP$: As in equation {4.2.1.1.1.63}
+
+The species LM (10) and WB (14) have the equations of equation {4.2.1.1.1.70}. The source comments say that the equation of LM comes from the UT variant, with the sign of the DBH squared term changed from plus to minus to avoid runaway diameter growth, and that the equation of WB comes from the EM variant (habitat type 850) with an elevation of 8000 feet, which is the constant 80, and a slope in tenths (`cr/gemdg.f:177-189`, `282-293`).
+
+$$
+\begin{aligned}
+DDS_{LM} &= 1.911884 + 0.001766\,SI - 0.01752 \sin\left(ASP - 0.7854\right) SLOPE - 0.609774 \cos\left(ASP - 0.7854\right) SLOPE - 2.05706\,SLOPE\\
+&\quad + 2.113263\,SLOPE^{2} - 0.199592 \cdot 0.01\,RELDEN + 0.213947 \ln DPP - 0.358634\,BAL100 + 1.523464\,CR - 0.0006538\,DPP^{2}\\[1ex]
+DDS_{WB} &= 0.01545 + 1.5675 - 0.00565 \cdot 80 - 0.01606 \sin ASP \cdot XSLOPE + 0.00270 \cos ASP \cdot XSLOPE - 0.20011\,XSLOPE + 0.80110 \ln DPP\\
+&\quad + 0.00064\,BAL + 1.02878\,CR - 0.45448\,CR^{2} - 0.00328 \frac{BAL}{\ln(DPP + 1)} - 0.25717 \ln RELDEN
+\end{aligned}
+\tag{4.2.1.1.1.70}
+$$
+
+Where:
+
+- $XSLOPE$: SLOPE / 10
+- $SI$: Site index of the species (feet)
+- The other symbols are those of equation {4.2.1.1.1.69}
+
+In all the cases the increment is formed, limited and converted to ln(DDS) with equation {4.2.1.1.1.71}.
+
+$$
+\begin{aligned}
+DIAGR &= \begin{cases} \sqrt{\exp(DDS) + (DPP \cdot BARK)^{2}} - DPP \cdot BARK & \text{type DDS} \\[1ex] \left[\max\left(\min\left(DF, DBHMAX\right),\ DPP\right) - DPP\right] BARK & \text{type DF} \end{cases}\\
+DIAGR &\leftarrow DIAGR \cdot DSTAG_{i} \cdot 0.80^{\,\delta}\\
+DDS &= \begin{cases} \max\left\{\ln\left[DIAGR\,(2 \cdot DPP \cdot BARK + DIAGR)\right],\ -9.21\right\} & DIAGR > 0 \\ -9.21 & DIAGR \le 0 \end{cases}
+\end{aligned}
+\tag{4.2.1.1.1.71}
+$$
+
+Where:
+
+- $DBHMAX$: Largest diameter of the species, DBHMAX(i)
+- $DSTAG_i$: Stagnation multiplier of equation {4.2.1.1.1.49} when ISTAGF(i) is not 0, and 1.0 otherwise
+- $\delta$: 1 for the species 13 (PP) and 36 (CI) in the model type 3, and 0 otherwise
+- $BARK$: Bark ratio BRATIO(species, DBH, HT) of the tree (`cr/gemdg.f:357-375`)
+- The species of the variant are all in one case of GEMDG, so the default case, which sets DDS to -9.21, does not apply to any of them (`cr/gemdg.f:346-349`)
+
+###### The BC equations {#sec-dgf-bc}
+
+DGF of BC has two branches, which the logical variable LV2ATV selects. LV2ATV is false when the biogeoclimatic zone of the stand is ICH, IDF, SBS or SBPS, and true for the other zones (`canada/bc/becset.f:855-862`). The species of BC are PW, LW, FD, BG, HW, CW, PL, SE, BL, PY, EP, AT, AC, OC and OH (species 1 to 15). For the zones ICH, IDF, SBS and SBPS the diameters are in centimeters and the basal area in square meters per hectare, and the equations give the annual diameter increment DG in centimeters (`canada/bc/dgf.f:1904-1996`).
+
+$$
+DG = \begin{cases}
+\exp\left[\max\left(-9.21,\ CONSPP + DGLD1\,D + DGDSQ1\,D^{2} + DGBAL1\,BAL + DGDBAL1\,\dfrac{BAL}{D} + DGDBAL2\,\dfrac{BAL}{\ln(D + 1)} + DGCR1\,CR\right)\right] & \text{other species, and the species 11 and 15 in ICH} \\[2ex]
+DGLD1\;D_{2}^{\,DGDBAL1 + DGDBAL2\,BAL/D_{2}}\;\exp\left(DGDSQ1\,D_{2}^{2}\right) & \text{the species 12 and 13, and the species 11 and 15 in IDF}
+\end{cases}
+\tag{4.2.1.1.1.72}
+$$
+
+Where:
+
+- $DG$: Annual outside bark diameter increment (centimeters)
+- $D$: Diameter at breast height in centimeters, DBH x 2.54; $D_2 = \max(D, 1.0)$
+- $BAL$: $(1 - PCT/100) \times BA$ converted to square meters per hectare with the factor FT2pACRtoM2pHA
+- $CR$: Crown ratio as a proportion, at most 0.8 for the species 5 (HW) in ICH and the species 11 (EP) and 15 (OH) in ICH or IDF
+- $CONSPP$: $DGCON + COR + 0.01\,DGCCF1\,RELDN2$, with RELDN2 = RELDEN, or at least 100 for the species 5 in ICH, 7 (PL) in IDF and 11 and 15 in ICH or IDF, or at least 125 for the species 9 (BL) in ICH (`canada/bc/dgf.f:1883-1905`)
+- $DGLD1$, $DGDSQ1$, $DGBAL1$, $DGDBAL1$, $DGDBAL2$, $DGCR1$: Coefficients of the zone of the stand, loaded in DGCONS (equation {4.2.1.1.1.17})
+- For the species 11 and 15 in a zone that is neither ICH nor IDF, DGF has no statement that assigns DG, and the value of the previous tree stays (`canada/bc/dgf.f:1948-1964`)
+
+$$
+\begin{aligned}
+DDS &= \left(DG^{2} + 2 \cdot DG \cdot D \cdot BRATIO(i, D, 0)\right) \left(\frac{1}{2.54}\right)^{2}\\
+\ln(DDS) &= \max\left[-9.21,\ \ln\left(\max(0.001,\ DDS)\right)\right]
+\end{aligned}
+\tag{4.2.1.1.1.73}
+$$
+
+Where:
+
+- $DDS$: Change in squared inside bark diameter in square inches; the function BRATIO is called with the diameter in centimeters and a height of 0 (`canada/bc/dgf.f:1986-1995`)
+
+For the other zones (LV2ATV true), the diameter is in inches, BAL = $(1 - PCT/100) \times BA/100$, CONSPP = $DGCON + COR + 0.01\,(DGCCF + SEICCF)\,RELDEN$ (SEICCF is 0 for the species without a SEI parameterization), and the equation is equation {4.2.1.1.1.20} (`canada/bc/dgf.f:1868-1880`, `1938-1941`). The statements of equation {4.2.1.1.1.73} that follow (the lower bound 0.001 and the logarithm) are applied to its result too (`canada/bc/dgf.f:1992-1995`).
+
+###### Special species, conversions and bounds {#sec-dgf-special}
+
+Four groups of species have equations that are not part of the forms above. The red alder equation is the same in WC, PN, HI, OP, SO and EC: it is used for the species RA of SO and EC and for the species of WC, PN, HI and OP that MAPSPC maps to j = 13 (`wc/dgf.f:369-380`, `so/dgf.f:603-617`, `ec/dgf.f:545-554`).
+
+$$
+\begin{aligned}
+CONST &= 3.250531 - 0.003029 \cdot BA\\
+DIAGR &= \max\left\{0.1,\ \begin{cases} CONST - 0.166496 \cdot DBH + 0.004618 \cdot DBH^{2} & DBH \le 18 \\ CONST - \dfrac{CONST}{10}\,(DBH - 18) & DBH > 18 \end{cases}\right\}\\
+\ln(DDS) &= \ln\left[DIAGR\,(2 \cdot DBH \cdot BARK + DIAGR)\right] + \ln(COR2) + COR
+\end{aligned}
+\tag{4.2.1.1.1.74}
+$$
+
+Where:
+
+- $CONST$: Constant of the increment (inches)
+- $DIAGR$: Inside bark diameter increment (inches), at least 0.1
+- $BARK$: Bark ratio, BRATIO(22, DBH, HT) in WC, PN, HI, OP and SO, and BRATIO(species, DBH, HT) in EC, where the species 22 is red alder
+- $COR2$, $COR$: Multiplier of READCORD and calibration term of the species; there is no term DGCON
+
+The species RW (WC, PN, HI, OP and NC), GS and RW (CA and OC) and GS and RW (WS) have the same equation for the outside bark increment DGLT, which DGF converts to the inside bark change in squared diameter (`wc/dgf.f:398-424`, `ca/dgf.f:350-374`, `nc/dgf.f:372-397`, `ws/dgf.f:692-715`; the statement is the same in the eight files, including PN, HI, OP and OC). The species are the species 17 of WC, PN, HI and OP, 23 and 50 of CA and OC, 12 of NC and 4 and 23 of WS.
+
+$$
+\begin{aligned}
+DGLT &= \exp\left[CONSPP + 0.185911 \ln(DBH) - 0.000073\,DBH^{2} - 0.001796\,PBAL - 0.42078\,PRD + 0.589318 \ln(100\,CR) - 0.000926\,(100\,SLOPE) - 0.002203\,(100\,SLOPE) \cos ASP\right]\\
+\ln(DDS) &= \ln\left[\left(\left(DBH + DGLT\right) BRAT\right)^{2} - \left(DBH \cdot BRAT\right)^{2}\right] + COR + \ln(COR2)
+\end{aligned}
+\tag{4.2.1.1.1.75}
+$$
+
+Where:
+
+- $DGLT$: Outside bark diameter increment (inches); the source does not state the length of the period of the equation
+- $CONSPP$: DGCON of equation {4.2.1.1.1.13}, without COR (in WC the constant of the species 17 is $-3.502444 + 0.415435 \ln(SI)$ and DGDSQ is 0)
+- $PBAL$: $(1 - PCT/100) \times$ the basal area of the point of the tree, PTBAA, replaced by BAL when it is negative
+- $PRD$: Relative density of the point, ZRD of the point divided by XMAXPT, and 0 when XMAXPT is 0 or less
+- $CR$: Crown ratio as a proportion; $100\,CR$ is the crown ratio in percent
+- $SLOPE$, $ASP$: Slope (proportion) and aspect (radians) of the stand
+- $BRAT$: Bark ratio BRATIO(species, DBH, HT); NC then divides DDS by 2 (next table)
+
+Some equations are estimates for a period of another length than the period YR of the variant, and DGF converts them. The next table gives the conversions.
+
+```{r dgf-conversions, echo=FALSE}
+dgf_conversions <- tibble::tribble(
+  ~Variant, ~Species, ~`Change of DDS`, ~`Source file and lines`,
+  "OP", "All species", "Divided by 2 (10-year estimate changed to 5 years), after the equation", "op/dgf.f:480-483",
+  "OC", "All species", "Divided by 2 (10-year estimate changed to 5 years), after the equation", "oc/dgf.f:400-403",
+  "CA, OC", "TO (species 42)", "Multiplied by 2 (5-year estimate changed to 10 years), before the division of OC", "ca/dgf.f:392-395; oc/dgf.f:390-393",
+  "NC", "RW (12), SP, IC and RF (2, 6, 9)", "Divided by 2 (10-year estimate changed to 5 years)", "nc/dgf.f:394-398, 413-417",
+  "WS", "Species 28 to 40 and 43 (oaks)", "Multiplied by 2 (5-year estimate changed to 10 years)", "ws/dgf.f:745-750"
+)
+
+kable(dgf_conversions,
+      col.names = c("Variant", "Species", "Change of DDS", "Source file and lines"),
+      caption = "Conversions of the length of the period in the large-tree diameter increment equations",
+      booktabs = TRUE) %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
+                full_width = FALSE, font_size = 9) %>%
+  column_spec(1, bold = TRUE, width = "4em")
+```
+
+The lower bound of ln(DDS), -9.21, is applied at the places that the next table gives. A conversion of the table above comes before the bound in OP, OC, CA, NC and WS, so the bound applies to the converted value.
+
+```{r dgf-bound, echo=FALSE}
+dgf_bound <- tibble::tribble(
+  ~Variant, ~`Lower bound of ln(DDS)`, ~`Source file and lines`,
+  "AK, BM, CA, CI, EC, EM, HI, IE, KT, NC, OC, OP, PN, SN, SO, TT, UT, WC, WS", "-9.21 before WK2(i) is assigned", "The last statement `IF(DDS.LT.-9.21) DDS=-9.21` of each DGF, for example ie/dgf.f:520, tt/dgf.f:633, ec/dgf.f:562",
+  "CS, LS", "-9.21 before the conversion to the inside bark scale, and again after it", "cs/dgf.f:546, 555; ls/dgf.f:452, 461",
+  "CR", "-9.21 inside GEMDG, before DGF adds COR and DGCON", "cr/gemdg.f:370-375; cr/dgf.f:197",
+  "BC", "-9.21 after the logarithm", "canada/bc/dgf.f:1995",
+  "NE", "None; DIAGR is at least 0.0001", "ne/dgf.f:159",
+  "ON", "None; WK2 is assigned only when DDS is above 0", "canada/on/dgf.f:557-566"
+)
+
+kable(dgf_bound,
+      col.names = c("Variant", "Lower bound of ln(DDS)", "Source file and lines"),
+      caption = "Lower bound of ln(DDS) in the variants",
+      booktabs = TRUE) %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
+                full_width = FALSE, font_size = 9) %>%
+  column_spec(1, bold = TRUE, width = "14em")
+```
+
+For the species whose equation predicts DF or the aspen increment, the bounds of the equations of section [Form F2](#sec-dgf-form-f2) apply in addition. In WS, a maximum of ln(DDS), DDSMAX, is coded for some species after WK2(i) is assigned, so it has no effect (`ws/dgf.f:774-784`).
+
+###### Calibration terms, multipliers and the steps of DGDRIV {#sec-dgf-dgdriv}
+
+**Where the calibration and user multipliers enter.** COR is included in the equation of the species, as shown above. COR2 is added in DGCON as ln(COR2) when the READCORD or REUSCORD keyword is used (equation {4.2.1.1.1.1}); NE and ON apply it as a multiplier of the diameter increment (equations {4.2.1.1.1.59} and {4.2.1.1.1.62}), and the aspen, red alder and redwood equations add ln(COR2) in the equation itself. The BAIMULT multiplier, XDMULT, is applied in subroutine DGDRIV, as shown in the steps for the projection cycle, and not in subroutine DGF.
 
 Subroutine DGDRIV has an extra task in the two ORGANON-FVS variants (OC and OP). That is to direct estimation of large tree diameter and height growth, crown ratio change, and mortality using ORGANON equations for valid ORGANON trees. This step is done by calling the ORGANON subroutine EXECUTE and does not occur in any of the other FVS variants. Processing then continues somewhat as described below, with structural differences as discussed in [ORGANON-FVS variants](#sec-structural-differences-in-the-organon-fvs-variants).
 
@@ -6790,11 +8093,11 @@ Subroutine DGDRIV then enters its own nested species and trees-within-species DO
 
 Diameter growth is similarly assigned to tree record triples if record tripling is in effect and control returns to subroutine GRINCR. After subroutine DGDRIV, DG(i) is an inside bark increment on a YR-year basis. YR is 10 years in all variants except NC, OC, OP and SN, where it is 5 years. The source comment in subroutine GRINCR states that DG is returned on the YR basis, and the diameter increment is scaled to the cycle length by subroutine GRADD (see [Diameter increment through the projection cycle](#sec-diameter-increment-through-the-projection-cycle)).
 
-**Serial correlation and random error of the diameter increment.** Subroutine DGDRIV calls subroutine AUTCOR at the start of each cycle (and once at the start of the projection, for the calibration). AUTCOR computes, for the cycle length, the variance multiplier, VMLT, and the covariance multiplier, COVMLT, of the ln(DDS) errors, from the autocorrelation function of an ARMA(1,1) process for the annual increments, as shown in equations {4.2.1.1.8} to {4.2.1.1.10}.
+**Serial correlation and random error of the diameter increment.** Subroutine DGDRIV calls subroutine AUTCOR at the start of each cycle (and once at the start of the projection, for the calibration). AUTCOR computes, for the cycle length, the variance multiplier, VMLT, and the covariance multiplier, COVMLT, of the ln(DDS) errors, from the autocorrelation function of an ARMA(1,1) process for the annual increments, as shown in equations {4.2.1.1.1.76} to {4.2.1.1.1.78}.
 
 $$
 BJRHO_1 = \frac{(1 - \phi\theta)(\phi - \theta)}{1 + \theta(\theta - 2\phi)}, \qquad BJRHO_i = \phi \cdot BJRHO_{i-1}, \quad i = 2, \ldots, 40
-\tag{4.2.1.1.8}
+\tag{4.2.1.1.1.76}
 $$
 
 Where:
@@ -6805,24 +8108,24 @@ Where:
 
 $$
 VMLT = N + 2 \sum_{i=1}^{N-1} BJRHO_i \,(N - i)
-\tag{4.2.1.1.9}
+\tag{4.2.1.1.1.77}
 $$
 
 Where:
 
 - VMLT: Variance multiplier of the current cycle (dimensionless)
 - N: Length of the current cycle (years); N is INT(YR) at the start of the projection and FINT in the cycles
-- BJRHO_i: Autocorrelation of the annual errors at a lag of i years, equation {4.2.1.1.8} (dimensionless)
+- BJRHO_i: Autocorrelation of the annual errors at a lag of i years, equation {4.2.1.1.1.76} (dimensionless)
 
 $$
 COVMLT = \sum_{i=1}^{L} BJRHO_i \, T_i
-\tag{4.2.1.1.10}
+\tag{4.2.1.1.1.78}
 $$
 
 Where:
 
 - COVMLT: Covariance multiplier between the current cycle and the preceding cycle (dimensionless)
-- BJRHO_i: Autocorrelation of the annual errors at a lag of i years, equation {4.2.1.1.8} (dimensionless)
+- BJRHO_i: Autocorrelation of the annual errors at a lag of i years, equation {4.2.1.1.1.76} (dimensionless)
 - L: Smaller of N plus the length of the preceding cycle, minus 1, and 40
 - T_i: Number of pairs of years that are i years apart in the two cycles; T increases by 1 for each lag up to the smaller of the two cycle lengths, stays constant up to the larger of the two cycle lengths, and decreases by 1 for each lag after that
 

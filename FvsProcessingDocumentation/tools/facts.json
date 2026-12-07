@@ -33559,5 +33559,1664 @@
   "doc": "DBSSPRT year plus 1",
   "file": "dbsqlite/dbssprt.f",
   "regex": "IYEAR1=IYEAR\\+1"
+ },
+ {
+  "id": "diam-dg-ie-dgcon",
+  "type": "regex_in_file",
+  "doc": "IE DGCON terms",
+  "file": "ie/dgf.f",
+  "regex": "DGCON\\(ISPC\\)= DGHAB\\(ISPHAB,ISPC\\)[\\s\\S]{0,120}?DGFOR\\(ISPFOR,ISPC\\)[\\s\\S]{0,120}?DGEL\\(ISPC\\) \\* ELEV[\\s\\S]{0,120}?DGEL2\\(ISPC\\) \\* ELEV \\* ELEV[\\s\\S]{0,120}?DGSASP\\(ISPC\\) \\* SIN\\(TMPASP\\)[\\s\\S]{0,120}?DGCASP\\(ISPC\\) \\* COS\\(TMPASP\\)[\\s\\S]{0,120}?DGSLSQ\\(ISPC\\) \\* SLOPE \\* SLOPE"
+ },
+ {
+  "id": "diam-dg-ie-asp",
+  "type": "regex_in_file",
+  "doc": "IE aspect shift",
+  "file": "ie/dgf.f",
+  "regex": "ISPC\\.EQ\\.13\\.OR\\.ISPC\\.GE\\.15\\.AND\\.ISPC\\.LE\\.18\\.OR\\.ISPC\\.EQ\\.20[\\s\\S]{0,120}?ISPC\\.EQ\\.21\\)TMPASP=TMPASP-\\.7854"
+ },
+ {
+  "id": "diam-dg-ie-si",
+  "type": "regex_in_file",
+  "doc": "IE site terms",
+  "file": "ie/dgf.f",
+  "regex": "ISPC\\.EQ\\.13\\.OR\\.ISPC\\.EQ\\.17[\\s\\S]{0,120}?\\.001766\\*XSITE[\\s\\S]{0,120}?ISPC\\.EQ\\.18\\.OR\\.ISPC\\.EQ\\.20\\.OR\\.ISPC\\.EQ\\.21[\\s\\S]{0,120}?\\.006460\\*XSITE"
+ },
+ {
+  "id": "diam-dg-em-hab",
+  "type": "regex_in_file",
+  "doc": "EM habitat index",
+  "file": "em/dgf.f",
+  "regex": "IF\\(IDTYPE \\.GT\\. 117\\) JDTYPE=30"
+ },
+ {
+  "id": "diam-dg-em-asp",
+  "type": "regex_in_file",
+  "doc": "EM aspect shift",
+  "file": "em/dgf.f",
+  "regex": "ISPC\\.EQ\\.4 \\.OR\\. ISPC\\.EQ\\.6 \\.OR\\. ISPC\\.EQ\\.12[\\s\\S]{0,120}?ISPC\\.EQ\\.17\\)TMPASP=TMPASP-\\.7854"
+ },
+ {
+  "id": "diam-dg-em-slope",
+  "type": "regex_in_file",
+  "doc": "EM slope scaling",
+  "file": "em/dgf.f",
+  "regex": "XSLOPE=SLOPE / 10\\.0[\\s\\S]{0,120}?IF\\(ISPC \\.EQ\\. 18\\)XSLOPE=0\\.0"
+ },
+ {
+  "id": "diam-dg-em-si",
+  "type": "regex_in_file",
+  "doc": "EM site terms",
+  "file": "em/dgf.f",
+  "regex": "\\.001766\\*XSITE[\\s\\S]{0,120}?ISPC\\.EQ\\.12 \\.OR\\. ISPC\\.EQ\\.17[\\s\\S]{0,120}?\\.006460\\*XSITE"
+ },
+ {
+  "id": "diam-dg-ci-hab",
+  "type": "regex_in_file",
+  "doc": "CI habitat class",
+  "file": "ci/dgf.f",
+  "regex": "MAPHAB = ICHBCL\\(ICINDX,ISPC\\) \\+ 1"
+ },
+ {
+  "id": "diam-dg-ci-asp",
+  "type": "regex_in_file",
+  "doc": "CI aspect shift",
+  "file": "ci/dgf.f",
+  "regex": "CASE\\(11,12,13,16\\)[\\s\\S]{0,120}?TMPASP = ASPECT - 0\\.7854"
+ },
+ {
+  "id": "diam-dg-ci-elev",
+  "type": "regex_in_file",
+  "doc": "CI elevation limit",
+  "file": "ci/dgf.f",
+  "regex": "CASE\\(15\\)[\\s\\S]{0,120}?IF \\(TEMEL\\.GT\\.30\\.\\)TEMEL=30\\."
+ },
+ {
+  "id": "diam-dg-ci-si",
+  "type": "regex_in_file",
+  "doc": "CI site terms",
+  "file": "ci/dgf.f",
+  "regex": "CASE\\(11,12,16\\)[\\s\\S]{0,120}?\\.001766\\*XSITE[\\s\\S]{0,120}?CASE\\(13\\)[\\s\\S]{0,120}?\\.006460\\*XSITE[\\s\\S]{0,120}?CASE\\(15\\)[\\s\\S]{0,120}?0\\.227307\\*ALOG\\(XSITE\\)"
+ },
+ {
+  "id": "diam-dg-bm-tsite",
+  "type": "regex_in_file",
+  "doc": "BM site transformations",
+  "file": "bm/dgf.f",
+  "regex": "TSITE = -43\\.78 \\+ 2\\.16 \\* TSITE[\\s\\S]{0,120}?IF \\(TSITE\\.LE\\.1\\.\\) TSITE=1\\.[\\s\\S]{0,120}?IF\\(ISPC\\.EQ\\.5\\) TSITE = TSITE \\* 3\\.28"
+ },
+ {
+  "id": "diam-dg-bm-asp",
+  "type": "regex_in_file",
+  "doc": "BM aspect shift",
+  "file": "bm/dgf.f",
+  "regex": "ISPC\\.EQ\\.6 \\.OR\\. ISPC\\.EQ\\.11 \\.OR\\. ISPC\\.EQ\\.12 \\.OR\\. ISPC\\.EQ\\.15[\\s\\S]{0,120}?ASPTEM=ASPECT-0\\.7854"
+ },
+ {
+  "id": "diam-dg-bm-elev",
+  "type": "regex_in_file",
+  "doc": "BM elevation limit",
+  "file": "bm/dgf.f",
+  "regex": "ISPC\\.EQ\\.16 \\.OR\\. ISPC\\.EQ\\.18[\\s\\S]{0,120}?TEMEL \\.GT\\. 30\\.\\)TEMEL=30\\."
+ },
+ {
+  "id": "diam-dg-tt-cases",
+  "type": "regex_in_file",
+  "doc": "TT site cases",
+  "file": "tt/dgf.f",
+  "regex": "CASE\\(16\\)[\\s\\S]{0,120}?TEMEL\\.GT\\.30\\.\\)TEMEL=30\\.[\\s\\S]{0,120}?XSITE=ALOG\\(XSITE\\)[\\s\\S]{0,120}?CASE\\(13\\)[\\s\\S]{0,120}?XSITE=ALOG\\(XSITE\\)[\\s\\S]{0,120}?CASE\\(10\\)[\\s\\S]{0,120}?CASE DEFAULT[\\s\\S]{0,120}?ASPTEM=ASPECT-0\\.7854"
+ },
+ {
+  "id": "diam-dg-tt-hab",
+  "type": "regex_in_file",
+  "doc": "TT habitat term PP",
+  "file": "tt/dgf.f",
+  "regex": "MAPHAB = ICHBCL\\(ITYPE\\) \\+ 1[\\s\\S]{0,120}?MAPHAB = 2[\\s\\S]{0,120}?DGHAB\\(MAPHAB\\)"
+ },
+ {
+  "id": "diam-dg-ut-cases",
+  "type": "regex_in_file",
+  "doc": "UT site cases",
+  "file": "ut/dgf.f",
+  "regex": "CASE\\(20\\)[\\s\\S]{0,120}?TEMEL\\.GT\\.30\\.\\)TEMEL=30\\.[\\s\\S]{0,120}?XSITE=ALOG\\(XSITE\\)[\\s\\S]{0,120}?CASE\\(21\\)[\\s\\S]{0,120}?XSITE=ALOG\\(XSITE\\)[\\s\\S]{0,120}?CASE DEFAULT[\\s\\S]{0,120}?ASPTEM=ASPECT-0\\.7854"
+ },
+ {
+  "id": "diam-dg-so-dgcon",
+  "type": "regex_in_file",
+  "doc": "SO general DGCON",
+  "file": "so/dgf.f",
+  "regex": "DGFOR\\(ISPFOR,ISPC\\)[\\s\\S]{0,120}?DGEL\\(ISPC\\) \\* TEMEL[\\s\\S]{0,120}?DGMAI\\(ISPC\\)\\*RMAI[\\s\\S]{0,120}?DGSIC\\(ISPC\\)\\*XSITE[\\s\\S]{0,120}?DGSITE\\(ISPC\\)\\*ALOG\\(SITEAR\\(ISPC\\)\\)"
+ },
+ {
+  "id": "diam-dg-so-8",
+  "type": "regex_in_file",
+  "doc": "SO species 8 term",
+  "file": "so/dgf.f",
+  "regex": "IF\\(ISPC\\.EQ\\.8\\)[\\s\\S]{0,120}?\\.86756\\*ALOG\\(SITEAR\\(ISPC\\)\\)"
+ },
+ {
+  "id": "diam-dg-so-misc",
+  "type": "regex_in_file",
+  "doc": "SO limits",
+  "file": "so/dgf.f",
+  "regex": "ISPC\\.EQ\\.11\\.OR\\.ISPC\\.EQ\\.16\\.OR\\.ISPC\\.EQ\\.24[\\s\\S]{0,120}?ASPTEM=ASPECT-0\\.7854[\\s\\S]{0,120}?CASE\\(21,25,26,28,29,30,31,33\\)[\\s\\S]{0,120}?TEMEL\\.GT\\.30\\.\\)TEMEL=30\\."
+ },
+ {
+  "id": "diam-dg-so-slodum",
+  "type": "regex_in_file",
+  "doc": "SO SLODUM",
+  "file": "so/dgf.f",
+  "regex": "SLOPE \\.LE\\. 0\\.0\\)\\.AND\\.\\(\\(ISPC\\.EQ\\.14\\)\\.OR\\.\\(ISPC\\.EQ\\.17\\)\\)[\\s\\S]{0,120}?SASP=SLODUM\\(ISPC\\)"
+ },
+ {
+  "id": "diam-dg-so-ws2",
+  "type": "regex_in_file",
+  "doc": "SO Warm Springs IC",
+  "file": "so/dgf.f",
+  "regex": "XSITE = 25\\.0 \\+ 1\\.2 \\* SITEAR\\(ISPC\\)[\\s\\S]{0,120}?- 1\\.310067[\\s\\S]{0,120}?0\\.252853 \\* ALOG\\(XSITE\\)"
+ },
+ {
+  "id": "diam-dg-so-ws3",
+  "type": "regex_in_file",
+  "doc": "SO Warm Springs LP",
+  "file": "so/dgf.f",
+  "regex": "-0\\.142328 \\* SIN\\(ASPECT\\)[\\s\\S]{0,120}?- 0\\.064328 \\* COS\\(ASPECT\\)[\\s\\S]{0,120}?- 0\\.097297\\) \\* SLOPE[\\s\\S]{0,120}?\\+ 0\\.094464 \\* SLOPE \\* SLOPE[\\s\\S]{0,120}?XSITE= 12\\.25 \\+ 1\\.325 \\* SITEAR\\(ISPC\\)[\\s\\S]{0,120}?- 1\\.084679[\\s\\S]{0,120}?- 0\\.001124 \\* ELEV[\\s\\S]{0,120}?0\\.458662 \\* ALOG\\(XSITE\\)"
+ },
+ {
+  "id": "diam-dg-so-ws4",
+  "type": "regex_in_file",
+  "doc": "SO Warm Springs RC",
+  "file": "so/dgf.f",
+  "regex": "0\\.645645[\\s\\S]{0,120}?- 0\\.050081 \\* ELEV[\\s\\S]{0,120}?\\+ 0\\.000660 \\* ELEV \\* ELEV[\\s\\S]{0,120}?0\\.139734 \\* ALOG\\(XSITE\\)"
+ },
+ {
+  "id": "diam-dg-so-ws5",
+  "type": "regex_in_file",
+  "doc": "SO Warm Springs OS",
+  "file": "so/dgf.f",
+  "regex": "0\\.679903 \\* SIN\\(ASPECT\\)[\\s\\S]{0,120}?- 0\\.023186 \\* COS\\(ASPECT\\)[\\s\\S]{0,120}?XSITE = 3\\.5 \\+ 1\\.45 \\* SITEAR\\(ISPC\\)[\\s\\S]{0,120}?- 1\\.277664[\\s\\S]{0,120}?0\\.244694 \\* ALOG\\(XSITE\\)"
+ },
+ {
+  "id": "diam-dg-ec-dgcon",
+  "type": "regex_in_file",
+  "doc": "EC DGCON",
+  "file": "ec/dgf.f",
+  "regex": "DGFOR\\(ISPFOR,ISPC\\)[\\s\\S]{0,120}?DGEL\\(ISPC\\) \\* TEMEL[\\s\\S]{0,120}?DGSITE\\(ISPC\\)\\*ALOG\\(XSITE\\)[\\s\\S]{0,120}?IF\\(ISPC \\.EQ\\. 9\\) DGCON\\(ISPC\\)=DGCON\\(ISPC\\) \\+ 0\\.3835"
+ },
+ {
+  "id": "diam-dg-ec-site",
+  "type": "regex_in_file",
+  "doc": "EC site transformations",
+  "file": "ec/dgf.f",
+  "regex": "CASE \\(12\\)[\\s\\S]{0,120}?XSITE=XSITE\\*3\\.281[\\s\\S]{0,120}?CASE \\(28\\)[\\s\\S]{0,120}?XSITE=1-\\(XSITE/114\\.24569\\)\\*\\*\\.4444[\\s\\S]{0,120}?XSITE=125\\.[\\s\\S]{0,120}?XSITE=-37\\.60812\\*ALOG\\(XSITE\\)[\\s\\S]{0,120}?CASE \\(31\\)[\\s\\S]{0,120}?XSITE=XSITE\\*3\\.281"
+ },
+ {
+  "id": "diam-dg-ec-elev",
+  "type": "regex_in_file",
+  "doc": "EC elevation limit",
+  "file": "ec/dgf.f",
+  "regex": "CASE \\(19,23:27,29,30,32\\)[\\s\\S]{0,120}?TEMEL\\.GT\\.30\\.\\)TEMEL=30\\."
+ },
+ {
+  "id": "diam-dg-ec-sl0",
+  "type": "regex_in_file",
+  "doc": "EC SL0DUM",
+  "file": "ec/dgf.f",
+  "regex": "CASE\\(1:10,12,16,31\\)[\\s\\S]{0,120}?IF\\(SLOPE \\.EQ\\. 0\\.0\\)SASP=SL0DUM\\(ISPC\\)"
+ },
+ {
+  "id": "diam-dg-wc-site",
+  "type": "regex_in_file",
+  "doc": "WC site transformations",
+  "file": "wc/dgf.f",
+  "regex": "IF\\(JSPC\\.EQ\\.10\\)XSITE=XSITE\\*3\\.281[\\s\\S]{0,120}?IF\\(JSPC\\.EQ\\.18\\)XSITE=-37\\.60812\\*ALOG\\(1-\\(XSITE/114\\.24569\\)\\*\\*\\.4444\\)[\\s\\S]{0,120}?IF\\(JSPC\\.EQ\\.14 \\.AND\\. TEMEL\\.GT\\.30\\.\\)TEMEL=30\\."
+ },
+ {
+  "id": "diam-dg-wc-rw",
+  "type": "regex_in_file",
+  "doc": "WC redwood DGCON",
+  "file": "wc/dgf.f",
+  "regex": "IF\\(ISPC \\.EQ\\. 17\\) THEN[\\s\\S]{0,120}?-3\\.502444 \\+ 0\\.415435\\*LOG\\(SITEAR\\(ISPC\\)\\)[\\s\\S]{0,120}?DGDSQ\\(JSPC\\) = 0\\."
+ },
+ {
+  "id": "diam-dg-pn-site",
+  "type": "regex_in_file",
+  "doc": "PN site transformations",
+  "file": "pn/dgf.f",
+  "regex": "IF\\(JSPC\\.EQ\\.10\\)XSITE=XSITE\\*3\\.281[\\s\\S]{0,120}?IF\\(JSPC\\.EQ\\.19\\)XSITE=-37\\.60812\\*ALOG\\(1-\\(XSITE/114\\.24569\\)\\*\\*\\.4444\\)[\\s\\S]{0,120}?IF\\(JSPC\\.EQ\\.14 \\.AND\\. TEMEL\\.GT\\.30\\.\\)TEMEL=30\\."
+ },
+ {
+  "id": "diam-dg-pn-rw",
+  "type": "regex_in_file",
+  "doc": "PN redwood DGCON",
+  "file": "pn/dgf.f",
+  "regex": "IF\\(ISPC \\.EQ\\. 17\\) THEN[\\s\\S]{0,120}?-3\\.502444 \\+ 0\\.415435\\*LOG\\(SITEAR\\(ISPC\\)\\)[\\s\\S]{0,120}?DGDSQ\\(JSPC\\) = 0\\."
+ },
+ {
+  "id": "diam-dg-hi-site",
+  "type": "regex_in_file",
+  "doc": "HI site transformations",
+  "file": "hi/dgf.f",
+  "regex": "IF\\(JSPC\\.EQ\\.10\\)XSITE=XSITE\\*3\\.281[\\s\\S]{0,120}?IF\\(JSPC\\.EQ\\.19\\)XSITE=-37\\.60812\\*ALOG\\(1-\\(XSITE/114\\.24569\\)\\*\\*\\.4444\\)[\\s\\S]{0,120}?IF\\(JSPC\\.EQ\\.14 \\.AND\\. TEMEL\\.GT\\.30\\.\\)TEMEL=30\\."
+ },
+ {
+  "id": "diam-dg-hi-rw",
+  "type": "regex_in_file",
+  "doc": "HI redwood DGCON",
+  "file": "hi/dgf.f",
+  "regex": "IF\\(ISPC \\.EQ\\. 17\\) THEN[\\s\\S]{0,120}?-3\\.502444 \\+ 0\\.415435\\*LOG\\(SITEAR\\(ISPC\\)\\)[\\s\\S]{0,120}?DGDSQ\\(JSPC\\) = 0\\."
+ },
+ {
+  "id": "diam-dg-op-site",
+  "type": "regex_in_file",
+  "doc": "OP site transformations",
+  "file": "op/dgf.f",
+  "regex": "IF\\(JSPC\\.EQ\\.10\\)XSITE=XSITE\\*3\\.281[\\s\\S]{0,120}?IF\\(JSPC\\.EQ\\.19\\)XSITE=-37\\.60812\\*ALOG\\(1-\\(XSITE/114\\.24569\\)\\*\\*\\.4444\\)[\\s\\S]{0,120}?IF\\(JSPC\\.EQ\\.14 \\.AND\\. TEMEL\\.GT\\.30\\.\\)TEMEL=30\\."
+ },
+ {
+  "id": "diam-dg-op-rw",
+  "type": "regex_in_file",
+  "doc": "OP redwood DGCON",
+  "file": "op/dgf.f",
+  "regex": "IF\\(ISPC \\.EQ\\. 17\\) THEN[\\s\\S]{0,120}?-3\\.502444 \\+ 0\\.415435\\*LOG\\(SITEAR\\(ISPC\\)\\)[\\s\\S]{0,120}?DGDSQ\\(JSPC\\) = 0\\."
+ },
+ {
+  "id": "diam-dg-wc-jfor",
+  "type": "regex_in_file",
+  "doc": "WC forest map",
+  "file": "wc/dgf.f",
+  "regex": "IF\\(IFOR \\.LE\\. 6\\) THEN[\\s\\S]{0,120}?JFOR=IFOR[\\s\\S]{0,120}?IFOR \\.EQ\\. 7\\) THEN[\\s\\S]{0,120}?JFOR=3[\\s\\S]{0,120}?IFOR \\.EQ\\. 8\\) THEN[\\s\\S]{0,120}?JFOR=6[\\s\\S]{0,120}?IFOR \\.EQ\\. 9\\) THEN[\\s\\S]{0,120}?JFOR=5[\\s\\S]{0,120}?IFOR \\.EQ\\. 10\\) THEN[\\s\\S]{0,120}?JFOR=4[\\s\\S]{0,120}?ELSE[\\s\\S]{0,120}?JFOR=3"
+ },
+ {
+  "id": "diam-dg-ca-dgcon",
+  "type": "regex_in_file",
+  "doc": "CA DGCON",
+  "file": "ca/dgf.f",
+  "regex": "IF\\(ISPC \\.EQ\\. 23 \\.OR\\. ISPC \\.EQ\\. 50\\) THEN[\\s\\S]{0,120}?-3\\.502444 \\+ 0\\.415435\\*LOG\\(SITEAR\\(ISPC\\)\\)[\\s\\S]{0,120}?DGDSQ\\(ISPC\\) = 0\\.[\\s\\S]{0,120}?DGFOR\\(ISPFOR,JSPC\\)[\\s\\S]{0,120}?DGELSQ\\(JSPC\\)\\*ELEV\\*ELEV[\\s\\S]{0,120}?DGSITE\\(JSPC\\)\\*ALOG\\(XSITE\\)"
+ },
+ {
+  "id": "diam-dg-oc-dgcon",
+  "type": "regex_in_file",
+  "doc": "OC DGCON",
+  "file": "oc/dgf.f",
+  "regex": "IF\\(ISPC \\.EQ\\. 23 \\.OR\\. ISPC \\.EQ\\. 50\\) THEN[\\s\\S]{0,120}?-3\\.502444 \\+ 0\\.415435\\*LOG\\(SITEAR\\(ISPC\\)\\)[\\s\\S]{0,120}?DGDSQ\\(ISPC\\) = 0\\.[\\s\\S]{0,120}?DGFOR\\(ISPFOR,JSPC\\)[\\s\\S]{0,120}?DGELSQ\\(JSPC\\)\\*ELEV\\*ELEV[\\s\\S]{0,120}?DGSITE\\(JSPC\\)\\*ALOG\\(XSITE\\)"
+ },
+ {
+  "id": "diam-dg-ws-dgcon",
+  "type": "regex_in_file",
+  "doc": "WS DGCON",
+  "file": "ws/dgf.f",
+  "regex": "CASE\\(4,23\\)[\\s\\S]{0,120}?-3\\.502444 \\+ 0\\.415435\\*LOG\\(SITEAR\\(ISPC\\)\\)[\\s\\S]{0,120}?CASE\\(7\\)[\\s\\S]{0,120}?DGLAT9\\(ILAT\\) - 0\\.00700\\*ELEV[\\s\\S]{0,120}?- 0\\.83400\\*SLOPE\\*SLOPE \\+ 0\\.00734\\*SITEAR\\(ISPC\\)[\\s\\S]{0,120}?CASE DEFAULT[\\s\\S]{0,120}?IF\\(\\(ISPC\\.GE\\.28 \\.AND\\. ISPC\\.LE\\.40\\) \\.OR\\. ISPC\\.EQ\\.43\\)[\\s\\S]{0,120}?TSITE=SITEAR\\(2\\)"
+ },
+ {
+  "id": "diam-dg-ws-lat",
+  "type": "regex_in_file",
+  "doc": "WS latitude class",
+  "file": "ws/dgf.f",
+  "regex": "ITLAT = NINT\\(TLAT\\)[\\s\\S]{0,120}?ITLAT \\.LE\\. 35\\.\\) ILAT=1[\\s\\S]{0,120}?ITLAT \\.EQ\\. 36\\.\\) ILAT=2[\\s\\S]{0,120}?ITLAT \\.EQ\\. 37\\.\\) ILAT=3[\\s\\S]{0,120}?ITLAT \\.EQ\\. 38\\.\\) ILAT=4[\\s\\S]{0,120}?ITLAT \\.GE\\. 39\\.\\) ILAT=5"
+ },
+ {
+  "id": "diam-dg-ws-elev",
+  "type": "regex_in_file",
+  "doc": "WS elevation limit",
+  "file": "ws/dgf.f",
+  "regex": "ISPC\\.EQ\\.41 \\.AND\\. TEMEL\\.GT\\.30\\)TEMEL=30\\."
+ },
+ {
+  "id": "diam-dg-bc-dgcon",
+  "type": "regex_in_file",
+  "doc": "BC zone DGCON",
+  "file": "canada/bc/dgf.f",
+  "regex": "DGCON\\(I\\) = SSKONST\\(JP\\)%CON[\\s\\S]{0,120}?ZNKONST\\(IP\\)%CON[\\s\\S]{0,120}?ZNKONST\\(IP\\)%EL   \\* PELEV[\\s\\S]{0,120}?ZNKONST\\(IP\\)%EL2  \\* \\(PELEV\\*\\*2\\)[\\s\\S]{0,120}?ZNKONST\\(IP\\)%SASP \\* SIN\\(ASPECT\\) \\* SLOPE[\\s\\S]{0,120}?ZNKONST\\(IP\\)%CASP \\* COS\\(ASPECT\\) \\* SLOPE"
+ },
+ {
+  "id": "diam-dg-bc-pelev",
+  "type": "regex_in_file",
+  "doc": "BC white pine elevation",
+  "file": "canada/bc/dgf.f",
+  "regex": "PELEV = ELEV \\* FTtoM[\\s\\S]{0,120}?IF \\(I \\.EQ\\. 1\\) THEN[\\s\\S]{0,120}?PELEV = MIN\\(MAX\\(PELEV,5\\.0\\),12\\.0\\)"
+ },
+ {
+  "id": "diam-dg-cor2",
+  "type": "regex_in_file",
+  "doc": "COR2 statement",
+  "file": "ie/dgf.f",
+  "regex": "IF \\(LDCOR2\\.AND\\.COR2\\(ISPC\\)\\.GT\\.0\\.0\\) DGCON\\(ISPC\\)=DGCON\\(ISPC\\)[\\s\\S]{0,120}?ALOG\\(COR2\\(ISPC\\)\\)"
+ },
+ {
+  "id": "diam-dg-rcon-ie",
+  "type": "regex_in_file",
+  "doc": "RCON calls DGCONS",
+  "file": "ie/rcon.f",
+  "regex": "CALL DGCONS"
+ },
+ {
+  "id": "diam-dg-rcon-em",
+  "type": "regex_in_file",
+  "doc": "EM RCON calls DGCONS",
+  "file": "em/rcon.f",
+  "regex": "CALL DGCONS\\(IDTYPE\\)"
+ },
+ {
+  "id": "diam-dg-ie-asp",
+  "type": "regex_in_file",
+  "doc": "IE aspen",
+  "file": "ie/dgf.f",
+  "regex": "ISPC\\.EQ\\.18 \\.OR\\. ISPC\\.EQ\\.20 \\.OR\\. ISPC\\.EQ\\.21[\\s\\S]{0,120}?CALL DGFASP\\(D,ASPDG,CR,BARK,SI,DEBUG\\)[\\s\\S]{0,120}?DDS = ASPDG \\+ ALOG\\(COR2\\(ISPC\\)\\) \\+ COR\\(ISPC\\)"
+ },
+ {
+  "id": "diam-dg-em-f1",
+  "type": "regex_in_file",
+  "doc": "EM F1 main",
+  "file": "em/dgf.f",
+  "regex": "DGPCCF\\(ISPC\\)\\*\\(RELDEN\\*\\*2\\)[\\s\\S]{0,120}?DGLCCF\\(ISPC\\) \\* ALCCF[\\s\\S]{0,120}?DGPCC1\\(ISPC\\)\\*DUM1\\*PCCF\\(IPCCF\\)[\\s\\S]{0,120}?DGPCC2\\(ISPC\\)\\*DUM2\\*PCCF\\(IPCCF\\)"
+ },
+ {
+  "id": "diam-dg-em-lm",
+  "type": "regex_in_file",
+  "doc": "EM LM density",
+  "file": "em/dgf.f",
+  "regex": "IF\\(ISPC\\.EQ\\.4\\)CONSPP= CONSPP \\+ \\.01\\*\\(-\\.199592\\)\\*RELDEN"
+ },
+ {
+  "id": "diam-dg-em-dum",
+  "type": "regex_in_file",
+  "doc": "EM management dummies",
+  "file": "em/dgf.f",
+  "regex": "DUM1 = 0\\.0[\\s\\S]{0,120}?DUM2 = 1\\.0[\\s\\S]{0,120}?MANAGD \\.EQ\\. 1[\\s\\S]{0,120}?DUM1 = 1\\.0[\\s\\S]{0,120}?DUM2 = 0\\.0"
+ },
+ {
+  "id": "diam-dg-ci-bal",
+  "type": "regex_in_file",
+  "doc": "CI BAL scale",
+  "file": "ci/dgf.f",
+  "regex": "CASE\\(11,12,16\\)[\\s\\S]{0,120}?BAL = \\(1\\.0 - \\(PCT\\(I\\)/100\\.\\)\\) \\* BA/100\\.[\\s\\S]{0,120}?CASE DEFAULT[\\s\\S]{0,120}?BAL = \\(1\\.0 - \\(PCT\\(I\\)/100\\.\\)\\) \\* BA"
+ },
+ {
+  "id": "diam-dg-ci-mc",
+  "type": "regex_in_file",
+  "doc": "CI MC",
+  "file": "ci/dgf.f",
+  "regex": "CASE \\(15\\)[\\s\\S]{0,120}?DDS=CONSPP \\+DGLDS\\*ALOG\\(D\\) \\+ DGBALS\\*BAL \\+ CR\\*\\(DGCRS\\+CR\\*DGCRS2\\)[\\s\\S]{0,120}?\\+DGDSQS\\*D\\*D  \\+ DGBAS\\*BAL/\\(ALOG\\(D\\+1\\.0\\)\\)[\\s\\S]{0,120}?-0\\.000981\\*BA"
+ },
+ {
+  "id": "diam-dg-bm-f1",
+  "type": "regex_in_file",
+  "doc": "BM F1 large",
+  "file": "bm/dgf.f",
+  "regex": "DDSL= CONSPP \\+ CLD\\*ALOG\\(D\\)[\\s\\S]{0,120}?CLBA\\*ALBA \\+ CR\\*\\(CCR \\+ CR\\*CCR2\\)[\\s\\S]{0,120}?CDSQ\\*D\\*D  \\+ CDBAL\\*BAL/\\(ALOG\\(D\\+1\\.0\\)\\)[\\s\\S]{0,120}?CPCCF\\*PCCF\\(IPCCF\\)"
+ },
+ {
+  "id": "diam-dg-bm-wp",
+  "type": "regex_in_file",
+  "doc": "BM WP WL terms",
+  "file": "bm/dgf.f",
+  "regex": "IF\\(ISPC \\.EQ\\. 1\\) DDSL= DDSL\\+ 0\\.00121 \\* BAL[\\s\\S]{0,120}?\\.00001 \\* \\.01 \\* RMAI \\* RELDEN[\\s\\S]{0,120}?\\.0000016 \\* RELDEN[\\s\\S]{0,120}?IF\\(ISPC \\.EQ\\. 2\\) DDSL= DDSL- 0\\.000695 \\* BA"
+ },
+ {
+  "id": "diam-dg-bm-wb",
+  "type": "regex_in_file",
+  "doc": "BM WB LM",
+  "file": "bm/dgf.f",
+  "regex": "BAL = \\(1\\.0 - \\(PCT\\(I\\)/100\\.\\)\\) \\* BA/100\\.[\\s\\S]{0,120}?DDS=CONSPP \\+ DGLD\\(ISPC\\)\\*ALOG\\(D\\) \\+ DGBAL\\(ISPC\\)\\*BAL \\+[\\s\\S]{0,120}?DGCR\\(ISPC\\)\\*CR \\+ CR\\*CR\\*DGCRSQ\\(ISPC\\) \\+ DGDSQ\\(ISPC\\)\\*D\\*D \\+[\\s\\S]{0,120}?DGPCCF\\(ISPC\\)\\*PCCF\\(ITRE\\(I\\)\\)"
+ },
+ {
+  "id": "diam-dg-bm-py",
+  "type": "regex_in_file",
+  "doc": "BM PY YC CW OH",
+  "file": "bm/dgf.f",
+  "regex": "CASE\\(13,14,16,18\\)[\\s\\S]{0,120}?DDS = CONSPP \\+ DGLD\\(ISPC\\)\\*ALOG\\(D\\)[\\s\\S]{0,120}?DGDBAL\\(ISPC\\)\\*BAL/\\(ALOG\\(D\\+1\\.0\\)\\)[\\s\\S]{0,120}?DGPCCF\\(ISPC\\)\\*PCCF\\(IPCCF\\)[\\s\\S]{0,120}?DGLBA\\(ISPC\\)\\*ALOG\\(BA\\)[\\s\\S]{0,120}?DGBAL\\(ISPC\\)\\*BAL \\+ DGBA\\(ISPC\\)\\*BA"
+ },
+ {
+  "id": "diam-dg-tt-f1",
+  "type": "regex_in_file",
+  "doc": "TT F1",
+  "file": "tt/dgf.f",
+  "regex": "CASE\\(1:3,5,7:9,17\\)[\\s\\S]{0,120}?BAL = \\(1\\.0 - \\(PCT\\(I\\)/100\\.\\)\\) \\* BA100[\\s\\S]{0,120}?DDS=CONSPP \\+ DGLDS\\*ALOG\\(D\\) \\+ DGBALS\\*BAL \\+ CR\\*DGCRS\\+CR\\*CR\\*DGCRS2[\\s\\S]{0,120}?\\+DGDSQS\\*D\\*D"
+ },
+ {
+  "id": "diam-dg-ut-f1",
+  "type": "regex_in_file",
+  "doc": "UT F1",
+  "file": "ut/dgf.f",
+  "regex": "CASE\\(1:5,7:10,23\\)[\\s\\S]{0,120}?DDS=CONSPP \\+ DGLDS\\*ALOG\\(D\\) \\+ DGBALS\\*BAL \\+ CR\\*DGCRS\\+CR\\*CR\\*DGCRS2[\\s\\S]{0,120}?\\+DGDSQS\\*D\\*D \\+ DGPTCC\\*PCCF\\(ITRE\\(I\\)\\)[\\s\\S]{0,120}?IF\\(ISPC\\.EQ\\.5\\)DDS=DDS\\*0\\.95"
+ },
+ {
+  "id": "diam-dg-ut-es",
+  "type": "regex_in_file",
+  "doc": "UT ES DGCCF",
+  "file": "ut/dgf.f",
+  "regex": "IF\\(ISC\\.GE\\.4 \\.AND\\. ISPC\\.EQ\\.8\\) DGCCF\\(8\\) = -0\\.154870"
+ },
+ {
+  "id": "diam-dg-so-pp",
+  "type": "regex_in_file",
+  "doc": "SO PP terms",
+  "file": "so/dgf.f",
+  "regex": "IF\\(ISPC \\.EQ\\. 10\\)THEN[\\s\\S]{0,120}?DGLCCF = \\(-0\\.20488\\)[\\s\\S]{0,120}?DGPCF2 = \\.000001[\\s\\S]{0,120}?PCCF\\(IPCCF\\) \\.GT\\. 400\\) DGPCF2=0\\.0"
+ },
+ {
+  "id": "diam-dg-so-bal",
+  "type": "regex_in_file",
+  "doc": "SO BAL scale",
+  "file": "so/dgf.f",
+  "regex": "IF\\(ISPC\\.EQ\\.11\\.OR\\.ISPC\\.EQ\\.16\\)BAL=BAL/100\\."
+ },
+ {
+  "id": "diam-dg-so-ws-f1a",
+  "type": "regex_in_file",
+  "doc": "SO WS WP SP",
+  "file": "so/dgf.f",
+  "regex": "CASE \\(1,2\\)[\\s\\S]{0,120}?DDS = CONSPP \\+ 0\\.844690\\*ALOG\\(D\\) \\+ 1\\.597250\\*CR[\\s\\S]{0,120}?- 0\\.0000596\\*D\\*D  - 0\\.003726\\*BAL/\\(ALOG\\(D\\+1\\.0\\)\\)[\\s\\S]{0,120}?- 0\\.000257\\*PCCF\\(IPCCF\\)"
+ },
+ {
+  "id": "diam-dg-so-ws-f1b",
+  "type": "regex_in_file",
+  "doc": "SO WS IC",
+  "file": "so/dgf.f",
+  "regex": "CASE \\(6\\)[\\s\\S]{0,120}?DDS = CONSPP \\+ 0\\.879338\\*ALOG\\(D\\)[\\s\\S]{0,120}?\\+ 1\\.970052\\*CR  - 0\\.0001323\\*D\\*D[\\s\\S]{0,120}?- 0\\.004215\\*BAL/\\(ALOG\\(D\\+1\\.0\\)\\) - 0\\.000173\\*BA"
+ },
+ {
+  "id": "diam-dg-so-ws-f1c",
+  "type": "regex_in_file",
+  "doc": "SO WS LP",
+  "file": "so/dgf.f",
+  "regex": "CASE \\(7\\)[\\s\\S]{0,120}?DDS = CONSPP \\+ 0\\.554261\\*ALOG\\(D\\) \\+ 1\\.423849\\*CR[\\s\\S]{0,120}?- 0\\.004803\\*BAL/\\(ALOG\\(D\\+1\\.0\\)\\) - 0\\.000627\\*PCCF\\(IPCCF\\)"
+ },
+ {
+  "id": "diam-dg-so-ws-f1d",
+  "type": "regex_in_file",
+  "doc": "SO WS RC",
+  "file": "so/dgf.f",
+  "regex": "CASE \\(18\\)[\\s\\S]{0,120}?DDS = CONSPP \\+ 0\\.843013\\*ALOG\\(D\\)[\\s\\S]{0,120}?\\+ CR\\*\\(2\\.878032 - 1\\.631418\\*CR\\)[\\s\\S]{0,120}?- 0\\.0000644\\*D\\*D  - 0\\.003923\\*BAL/\\(ALOG\\(D\\+1\\.0\\)\\)[\\s\\S]{0,120}?- 0\\.000552\\*PCCF\\(IPCCF\\)"
+ },
+ {
+  "id": "diam-dg-so-ws-f1e",
+  "type": "regex_in_file",
+  "doc": "SO WS OS",
+  "file": "so/dgf.f",
+  "regex": "CASE \\(32\\)[\\s\\S]{0,120}?DDS = CONSPP \\+ 0\\.816880\\*ALOG\\(D\\)[\\s\\S]{0,120}?\\+ 2\\.471226\\*CR - 0\\.0002536\\*D\\*D[\\s\\S]{0,120}?- 0\\.005950\\*BAL/\\(ALOG\\(D\\+1\\.0\\)\\) - 0\\.000147\\*BA"
+ },
+ {
+  "id": "diam-dg-so-ws-cons",
+  "type": "regex_in_file",
+  "doc": "SO WS CONSPP",
+  "file": "so/dgf.f",
+  "regex": "IF\\(IFOR \\.EQ\\. 10\\) THEN[\\s\\S]{0,120}?CASE\\(1,2,6,7,18,32\\)[\\s\\S]{0,120}?CONSPP = DGCON\\(ISPC\\) \\+ COR\\(ISPC\\)"
+ },
+ {
+  "id": "diam-dg-ec-f1a",
+  "type": "regex_in_file",
+  "doc": "EC F1 a",
+  "file": "ec/dgf.f",
+  "regex": "CASE\\(1:10,12,16,31\\)[\\s\\S]{0,120}?DDS = CONSPP \\+ DGLD\\(ISPC\\)\\*ALOG\\(D\\)[\\s\\S]{0,120}?\\+ DGDUM\\(ISPC\\)\\*DUMMY \\+ CR\\*\\(DGCR\\(ISPC\\) \\+ CR\\*DGCRSQ\\(ISPC\\)\\)[\\s\\S]{0,120}?\\+ DGDSQ\\(ISPC\\)\\*D\\*D  \\+ DGDBAL\\(ISPC\\)\\*BAL/\\(ALOG\\(D\\+1\\.0\\)\\)[\\s\\S]{0,120}?\\+ DGPCCF\\(ISPC\\)\\*PCCF\\(IPCCF\\)[\\s\\S]{0,120}?\\+ DGHCCF\\(ISPC\\)\\*RELHT\\*PCCF\\(IPCCF\\)/100\\.0[\\s\\S]{0,120}?\\+ DGCCFA\\(ISPC\\) \\*PCCF\\(IPCCF\\)\\*PCCF\\(IPCCF\\)/1000\\.0[\\s\\S]{0,120}?IF\\(ISPC\\.EQ\\.1\\)DDS=DDS\\+0\\.49649\\*RELHT"
+ },
+ {
+  "id": "diam-dg-ec-cons",
+  "type": "regex_in_file",
+  "doc": "EC CONSPP",
+  "file": "ec/dgf.f",
+  "regex": "CONSPP= DGCON\\(ISPC\\) \\+ COR\\(ISPC\\)[\\s\\S]{0,120}?IF\\(ISPC\\.EQ\\.12 \\.OR\\. ISPC\\.EQ\\.31\\)CONSPP=CONSPP-0\\.000021\\*RMAI\\*RELDEN[\\s\\S]{0,120}?CASE\\(4,6,16\\)[\\s\\S]{0,120}?DUMMY = 1\\.0"
+ },
+ {
+  "id": "diam-dg-wc-f1",
+  "type": "regex_in_file",
+  "doc": "WC F1",
+  "file": "wc/dgf.f",
+  "regex": "DDS = CONSPP \\+ DGLD\\(JSPC\\)\\*ALOG\\(D\\)[\\s\\S]{0,120}?CR\\*\\(DGCR\\(JSPC\\) \\+ CR\\*DGCRSQ\\(JSPC\\)\\)[\\s\\S]{0,120}?DGDSQ\\(JSPC\\)\\*D\\*D  \\+ DGDBAL\\(JSPC\\)\\*BAL/\\(ALOG\\(D\\+1\\.0\\)\\)[\\s\\S]{0,120}?DGPCCF\\(JSPC\\)\\*PCCF\\(IPCCF\\) \\+ DGHAH\\(JSPC\\)\\*RELHT[\\s\\S]{0,120}?DGLBA\\(JSPC\\)\\*ALOG\\(BA\\)[\\s\\S]{0,120}?DGBAL\\(JSPC\\)\\*BAL \\+ DGBA\\(JSPC\\)\\*BA"
+ },
+ {
+  "id": "diam-dg-wc-ra",
+  "type": "regex_in_file",
+  "doc": "WC red alder",
+  "file": "wc/dgf.f",
+  "regex": "IF\\(JSPC \\.EQ\\. 13\\) THEN[\\s\\S]{0,120}?BARK=BRATIO\\(22,D,HT\\(I\\)\\)[\\s\\S]{0,120}?CONST=3\\.250531 - 0\\.003029\\*BA[\\s\\S]{0,120}?DIAGR = CONST - 0\\.166496\\*D \\+ 0\\.004618\\*D\\*D[\\s\\S]{0,120}?DIAGR = CONST - \\(CONST/10\\.\\)\\*\\(D-18\\.\\)[\\s\\S]{0,120}?IF\\(DIAGR \\.LT\\. 0\\.1\\) DIAGR=0\\.1"
+ },
+ {
+  "id": "diam-dg-pn-f1",
+  "type": "regex_in_file",
+  "doc": "PN F1",
+  "file": "pn/dgf.f",
+  "regex": "DDS = CONSPP \\+ DGLD\\(JSPC\\)\\*ALOG\\(D\\)[\\s\\S]{0,120}?CR\\*\\(DGCR\\(JSPC\\) \\+ CR\\*DGCRSQ\\(JSPC\\)\\)[\\s\\S]{0,120}?DGDSQ\\(JSPC\\)\\*D\\*D  \\+ DGDBAL\\(JSPC\\)\\*BAL/\\(ALOG\\(D\\+1\\.0\\)\\)[\\s\\S]{0,120}?DGPCCF\\(JSPC\\)\\*PCCF\\(IPCCF\\) \\+ DGHAH\\(JSPC\\)\\*RELHT[\\s\\S]{0,120}?DGLBA\\(JSPC\\)\\*ALOG\\(BA\\)[\\s\\S]{0,120}?DGBAL\\(JSPC\\)\\*BAL \\+ DGBA\\(JSPC\\)\\*BA"
+ },
+ {
+  "id": "diam-dg-pn-ra",
+  "type": "regex_in_file",
+  "doc": "PN red alder",
+  "file": "pn/dgf.f",
+  "regex": "IF\\(JSPC \\.EQ\\. 13\\) THEN[\\s\\S]{0,120}?BARK=BRATIO\\(22,D,HT\\(I\\)\\)[\\s\\S]{0,120}?CONST=3\\.250531 - 0\\.003029\\*BA[\\s\\S]{0,120}?DIAGR = CONST - 0\\.166496\\*D \\+ 0\\.004618\\*D\\*D[\\s\\S]{0,120}?DIAGR = CONST - \\(CONST/10\\.\\)\\*\\(D-18\\.\\)[\\s\\S]{0,120}?IF\\(DIAGR \\.LT\\. 0\\.1\\) DIAGR=0\\.1"
+ },
+ {
+  "id": "diam-dg-hi-f1",
+  "type": "regex_in_file",
+  "doc": "HI F1",
+  "file": "hi/dgf.f",
+  "regex": "DDS = CONSPP \\+ DGLD\\(JSPC\\)\\*ALOG\\(D\\)[\\s\\S]{0,120}?CR\\*\\(DGCR\\(JSPC\\) \\+ CR\\*DGCRSQ\\(JSPC\\)\\)[\\s\\S]{0,120}?DGDSQ\\(JSPC\\)\\*D\\*D  \\+ DGDBAL\\(JSPC\\)\\*BAL/\\(ALOG\\(D\\+1\\.0\\)\\)[\\s\\S]{0,120}?DGPCCF\\(JSPC\\)\\*PCCF\\(IPCCF\\) \\+ DGHAH\\(JSPC\\)\\*RELHT[\\s\\S]{0,120}?DGLBA\\(JSPC\\)\\*ALOG\\(BA\\)[\\s\\S]{0,120}?DGBAL\\(JSPC\\)\\*BAL \\+ DGBA\\(JSPC\\)\\*BA"
+ },
+ {
+  "id": "diam-dg-hi-ra",
+  "type": "regex_in_file",
+  "doc": "HI red alder",
+  "file": "hi/dgf.f",
+  "regex": "IF\\(JSPC \\.EQ\\. 13\\) THEN[\\s\\S]{0,120}?BARK=BRATIO\\(22,D,HT\\(I\\)\\)[\\s\\S]{0,120}?CONST=3\\.250531 - 0\\.003029\\*BA[\\s\\S]{0,120}?DIAGR = CONST - 0\\.166496\\*D \\+ 0\\.004618\\*D\\*D[\\s\\S]{0,120}?DIAGR = CONST - \\(CONST/10\\.\\)\\*\\(D-18\\.\\)[\\s\\S]{0,120}?IF\\(DIAGR \\.LT\\. 0\\.1\\) DIAGR=0\\.1"
+ },
+ {
+  "id": "diam-dg-op-f1",
+  "type": "regex_in_file",
+  "doc": "OP F1",
+  "file": "op/dgf.f",
+  "regex": "DDS = CONSPP \\+ DGLD\\(JSPC\\)\\*ALOG\\(D\\)[\\s\\S]{0,120}?CR\\*\\(DGCR\\(JSPC\\) \\+ CR\\*DGCRSQ\\(JSPC\\)\\)[\\s\\S]{0,120}?DGDSQ\\(JSPC\\)\\*D\\*D  \\+ DGDBAL\\(JSPC\\)\\*BAL/\\(ALOG\\(D\\+1\\.0\\)\\)[\\s\\S]{0,120}?DGPCCF\\(JSPC\\)\\*PCCF\\(IPCCF\\) \\+ DGHAH\\(JSPC\\)\\*RELHT[\\s\\S]{0,120}?DGLBA\\(JSPC\\)\\*ALOG\\(BA\\)[\\s\\S]{0,120}?DGBAL\\(JSPC\\)\\*BAL \\+ DGBA\\(JSPC\\)\\*BA"
+ },
+ {
+  "id": "diam-dg-op-ra",
+  "type": "regex_in_file",
+  "doc": "OP red alder",
+  "file": "op/dgf.f",
+  "regex": "IF\\(JSPC \\.EQ\\. 13\\) THEN[\\s\\S]{0,120}?BARK=BRATIO\\(22,D,HT\\(I\\)\\)[\\s\\S]{0,120}?CONST=3\\.250531 - 0\\.003029\\*BA[\\s\\S]{0,120}?DIAGR = CONST - 0\\.166496\\*D \\+ 0\\.004618\\*D\\*D[\\s\\S]{0,120}?DIAGR = CONST - \\(CONST/10\\.\\)\\*\\(D-18\\.\\)[\\s\\S]{0,120}?IF\\(DIAGR \\.LT\\. 0\\.1\\) DIAGR=0\\.1"
+ },
+ {
+  "id": "diam-dg-ca-f1",
+  "type": "regex_in_file",
+  "doc": "CA F1",
+  "file": "ca/dgf.f",
+  "regex": "DDS = CONSPP \\+ DGLD\\(JSPC\\)\\*ALOG\\(D\\)[\\s\\S]{0,120}?DGDSQ\\(ISPC\\)\\*D\\*D  \\+ DGDBAL\\(JSPC\\)\\*BAL/\\(ALOG\\(D\\+1\\.0\\)\\)[\\s\\S]{0,120}?DGPCCF\\(JSPC\\)\\*PCCF\\(IPCCF\\) \\+ DGHAH\\(JSPC\\)\\*RELHT[\\s\\S]{0,120}?DGLBA\\(JSPC\\)\\*ALOG\\(BA\\) \\+ DGBAL\\(JSPC\\)\\*BAL"
+ },
+ {
+  "id": "diam-dg-ca-to",
+  "type": "regex_in_file",
+  "doc": "CA tanoak",
+  "file": "ca/dgf.f",
+  "regex": "IF\\(ISPC \\.EQ\\. 42\\) THEN[\\s\\S]{0,120}?TDDS=EXP\\(DDS\\)[\\s\\S]{0,120}?DDS=ALOG\\(TDDS\\*2\\.\\)"
+ },
+ {
+  "id": "diam-dg-oc-f1",
+  "type": "regex_in_file",
+  "doc": "OC F1",
+  "file": "oc/dgf.f",
+  "regex": "DDS = CONSPP \\+ DGLD\\(JSPC\\)\\*ALOG\\(D\\)[\\s\\S]{0,120}?DGDSQ\\(ISPC\\)\\*D\\*D  \\+ DGDBAL\\(JSPC\\)\\*BAL/\\(ALOG\\(D\\+1\\.0\\)\\)[\\s\\S]{0,120}?DGPCCF\\(JSPC\\)\\*PCCF\\(IPCCF\\) \\+ DGHAH\\(JSPC\\)\\*RELHT[\\s\\S]{0,120}?DGLBA\\(JSPC\\)\\*ALOG\\(BA\\) \\+ DGBAL\\(JSPC\\)\\*BAL"
+ },
+ {
+  "id": "diam-dg-oc-to",
+  "type": "regex_in_file",
+  "doc": "OC tanoak",
+  "file": "oc/dgf.f",
+  "regex": "IF\\(ISPC \\.EQ\\. 42\\) THEN[\\s\\S]{0,120}?TDDS=EXP\\(DDS\\)[\\s\\S]{0,120}?DDS=ALOG\\(TDDS\\*2\\.\\)"
+ },
+ {
+  "id": "diam-dg-so-ra",
+  "type": "regex_in_file",
+  "doc": "SO red alder",
+  "file": "so/dgf.f",
+  "regex": "CONST=3\\.250531 - 0\\.003029\\*BA[\\s\\S]{0,120}?DIAGR = CONST - 0\\.166496\\*D \\+ 0\\.004618\\*D\\*D[\\s\\S]{0,120}?DIAGR = CONST - \\(CONST/10\\.\\)\\*\\(D-18\\.\\)[\\s\\S]{0,120}?IF\\(DIAGR \\.LT\\. 0\\.1\\) DIAGR=0\\.1[\\s\\S]{0,120}?ALOG\\(COR2\\(ISPC\\)\\)\\+COR\\(ISPC\\)"
+ },
+ {
+  "id": "diam-dg-ec-ra",
+  "type": "regex_in_file",
+  "doc": "EC red alder",
+  "file": "ec/dgf.f",
+  "regex": "CONST=3\\.250531 - 0\\.003029\\*BA[\\s\\S]{0,120}?DIAGR = CONST - 0\\.166496\\*D \\+ 0\\.004618\\*D\\*D[\\s\\S]{0,120}?DIAGR = CONST - \\(CONST/10\\.\\)\\*\\(D-18\\.\\)[\\s\\S]{0,120}?IF\\(DIAGR \\.LT\\. 0\\.1\\) DIAGR=0\\.1[\\s\\S]{0,120}?ALOG\\(COR2\\(ISPC\\)\\)\\+COR\\(ISPC\\)"
+ },
+ {
+  "id": "diam-dg-so-ra-bark",
+  "type": "regex_in_file",
+  "doc": "SO red alder bark species",
+  "file": "so/dgf.f",
+  "regex": "BARK=BRATIO\\(22,D,HT\\(I\\)\\)"
+ },
+ {
+  "id": "diam-dg-op-half",
+  "type": "regex_in_file",
+  "doc": "OP halving",
+  "file": "op/dgf.f",
+  "regex": "TDDS=EXP\\(DDS\\)[\\s\\S]{0,120}?DDS=ALOG\\(TDDS/2\\.0\\)[\\s\\S]{0,120}?IF\\(DDS\\.LT\\.-9\\.21\\) DDS=-9\\.21[\\s\\S]{0,120}?WK2\\(I\\)=DDS"
+ },
+ {
+  "id": "diam-dg-oc-half",
+  "type": "regex_in_file",
+  "doc": "OC halving",
+  "file": "oc/dgf.f",
+  "regex": "TDDS=EXP\\(DDS\\)[\\s\\S]{0,120}?DDS=ALOG\\(TDDS/2\\.0\\)[\\s\\S]{0,120}?IF\\(DDS\\.LT\\.-9\\.21\\) DDS=-9\\.21[\\s\\S]{0,120}?WK2\\(I\\)=DDS"
+ },
+ {
+  "id": "diam-dg-nc-rwhalf",
+  "type": "regex_in_file",
+  "doc": "NC RW halving",
+  "file": "nc/dgf.f",
+  "regex": "DDS = DDS \\+ COR\\(ISPC\\) \\+ LOG\\(COR2\\(ISPC\\)\\)[\\s\\S]{0,120}?TDDS=EXP\\(DDS\\)[\\s\\S]{0,120}?DDS=ALOG\\(TDDS/2\\.0\\)"
+ },
+ {
+  "id": "diam-dg-ws-a",
+  "type": "regex_in_file",
+  "doc": "WS group a",
+  "file": "ws/dgf.f",
+  "regex": "CASE \\(9:10,12,14:17,19:20,25:27\\)[\\s\\S]{0,120}?DGBAL = 0\\.0[\\s\\S]{0,120}?DGBAL = -0\\.000893[\\s\\S]{0,120}?DDS = CONSPP \\+ DGLDS\\*ALD \\+ DGCRS\\*CR \\+ DGCRS2\\*CR\\*CR[\\s\\S]{0,120}?\\+ DGDSQS\\*D\\*D \\+ DGDBLS\\*BAL/\\(ALOG\\(D\\+1\\.0\\)\\)[\\s\\S]{0,120}?\\+ DGPCFS\\*PCCF\\(IPCCF\\) \\+ DGHAHS\\*HOAVH[\\s\\S]{0,120}?\\+ DGBAS\\*ALBA \\+ DGBAL\\*BAL"
+ },
+ {
+  "id": "diam-dg-ws-rf",
+  "type": "regex_in_file",
+  "doc": "WS RF",
+  "file": "ws/dgf.f",
+  "regex": "CASE\\(7\\)[\\s\\S]{0,120}?DDS = CONSPP \\+ 1\\.53339\\*ALD - 0\\.47442\\*D\\*D/1000\\.[\\s\\S]{0,120}?\\+ 0\\.35739\\*CRID - 0\\.44256\\*PBAL/\\(ALOG\\(D\\+1\\.0\\)\\)/100\\.[\\s\\S]{0,120}?- 0\\.12359\\*ALOG\\(PBA\\)"
+ },
+ {
+  "id": "diam-dg-ws-def",
+  "type": "regex_in_file",
+  "doc": "WS default",
+  "file": "ws/dgf.f",
+  "regex": "CASE DEFAULT[\\s\\S]{0,120}?DDS = CONSPP \\+ DGLDS\\*ALD \\+ DGCRS\\*CR \\+ DGCRS2\\*CR\\*CR[\\s\\S]{0,120}?\\+ DGPCFS\\*PCCF\\(IPCCF\\) \\+ DGHAHS\\*HOAVH \\+ DGBAS\\*ALBA[\\s\\S]{0,120}?IF\\(ISPC\\.EQ\\.3 \\.OR\\. ISPC\\.EQ\\.13\\) DDS = DDS - 0\\.15032"
+ },
+ {
+  "id": "diam-dg-ws-small",
+  "type": "regex_in_file",
+  "doc": "WS small trees",
+  "file": "ws/dgf.f",
+  "regex": "IF\\(D\\.LT\\.10\\.0\\) THEN[\\s\\S]{0,120}?CASE\\(6\\)[\\s\\S]{0,120}?DDS = CONSJP \\+ 1\\.23864\\*ALD \\+ 0\\.64311\\*CR - 0\\.48754\\*ALBA[\\s\\S]{0,120}?- 0\\.00189\\*BAL/\\(ALOG\\(D\\+1\\.\\)\\) - 0\\.00096\\*PCCF\\(IPCCF\\)[\\s\\S]{0,120}?CASE\\(2,3,7,13,22\\)[\\s\\S]{0,120}?DDS = CONSJP - 0\\.52776\\*ALBA \\+ 1\\.64163\\*ALD[\\s\\S]{0,120}?- 0\\.00205\\*BAL/\\(ALOG\\(D\\+1\\.\\)\\) - 0\\.00105\\*PCCF\\(IPCCF\\)"
+ },
+ {
+  "id": "diam-dg-ws-consjp",
+  "type": "regex_in_file",
+  "doc": "WS CONSJP",
+  "file": "ws/dgf.f",
+  "regex": "FORCON=0\\.74162[\\s\\S]{0,120}?IF\\(IFOR \\.EQ\\. 2\\) FORCON=0\\.59493[\\s\\S]{0,120}?IF\\(IGL \\.EQ\\. 2\\) FORCON=0\\.854515[\\s\\S]{0,120}?CONSJP=COR\\(ISPC\\) \\+ 0\\.40657\\*ALOG\\(SI\\) \\+ 0\\.56709\\*SLOPE[\\s\\S]{0,120}?- 0\\.14671\\*COS\\(ASPECT\\)\\*SLOPE \\+ 0\\.26785\\*SIN\\(ASPECT\\)\\*SLOPE[\\s\\S]{0,120}?- 0\\.00164\\*ELEV \\+ FORCON[\\s\\S]{0,120}?CONSJP=COR\\(ISPC\\) \\+ 0\\.233713\\*ALOG\\(SI\\) \\+ 1\\.53962"
+ },
+ {
+  "id": "diam-dg-jun-forms",
+  "type": "regex_in_file",
+  "doc": "Juniper form users",
+  "file": "em/dgf.f",
+  "regex": "IF\\(ISPC\\.EQ\\.6\\)THEN[\\s\\S]{0,120}?DF = 0\\.25897 \\+ 1\\.03129 \\* DPP - 0\\.0002025464 \\* BATEM"
+ },
+ {
+  "id": "diam-dg-em-aspen",
+  "type": "regex_in_file",
+  "doc": "EM aspen",
+  "file": "em/dgf.f",
+  "regex": "ISPC\\.EQ\\.12 \\.OR\\. ISPC\\.EQ\\.17[\\s\\S]{0,120}?CALL DGFASP\\(D,ASPDG,CR,BARK,SI,DEBUG\\)[\\s\\S]{0,120}?DDS = ASPDG \\+ ALOG\\(COR2\\(ISPC\\)\\) \\+ COR\\(ISPC\\)"
+ },
+ {
+  "id": "diam-dg-ci-aspen",
+  "type": "regex_in_file",
+  "doc": "CI aspen",
+  "file": "ci/dgf.f",
+  "regex": "CASE \\(13\\)[\\s\\S]{0,120}?CALL DGFASP\\(D,ASPDG,CR,BARK,SI,DEBUG\\)[\\s\\S]{0,120}?DDS = ASPDG \\+ ALOG\\(COR2\\(ISPC\\)\\) \\+ COR\\(ISPC\\)"
+ },
+ {
+  "id": "diam-dg-bm-aspen",
+  "type": "regex_in_file",
+  "doc": "BM aspen",
+  "file": "bm/dgf.f",
+  "regex": "ELSEIF\\(ISPC \\.EQ\\. 15\\)THEN[\\s\\S]{0,120}?CALL DGFASP\\(D,ASPDG,CR,BARK,SI,DEBUG\\)[\\s\\S]{0,120}?DDS = ASPDG \\+ ALOG\\(COR2\\(ISPC\\)\\) \\+ COR\\(ISPC\\)"
+ },
+ {
+  "id": "diam-dg-tt-aspen",
+  "type": "regex_in_file",
+  "doc": "TT aspen",
+  "file": "tt/dgf.f",
+  "regex": "CASE\\(6,14\\)[\\s\\S]{0,120}?CALL DGFASP\\(D,ASPDG,CR,BARK,SI,DEBUG\\)[\\s\\S]{0,120}?DDS = ASPDG \\+ ALOG\\(COR2\\(ISPC\\)\\) \\+ COR\\(ISPC\\)"
+ },
+ {
+  "id": "diam-dg-ut-aspen",
+  "type": "regex_in_file",
+  "doc": "UT aspen",
+  "file": "ut/dgf.f",
+  "regex": "CASE\\(6\\)[\\s\\S]{0,120}?CALL DGFASP\\(D,ASPDG,CR,BARK,SI,DEBUG\\)[\\s\\S]{0,120}?DDS = ASPDG \\+ ALOG\\(COR2\\(ISPC\\)\\) \\+ COR\\(ISPC\\)"
+ },
+ {
+  "id": "diam-dg-sn-f1",
+  "type": "regex_in_file",
+  "doc": "SN equation",
+  "file": "sn/dgf.f",
+  "regex": "DDS= CONSPP \\+ INTERC\\(ISPC\\)[\\s\\S]{0,120}?LDBH\\(ISPC\\) \\* ALOG\\(D\\)[\\s\\S]{0,120}?DBH2\\(ISPC\\) \\* D \\* D[\\s\\S]{0,120}?LCRWN\\(ISPC\\) \\* ALOG\\(FLOAT\\(ICR\\(I\\)\\)\\)[\\s\\S]{0,120}?HREL\\(ISPC\\) \\* RELHT[\\s\\S]{0,120}?PLTB\\(ISPC\\) \\* BA[\\s\\S]{0,120}?PNTBL\\(ISPC\\) \\* PBAL"
+ },
+ {
+  "id": "diam-dg-sn-ft",
+  "type": "regex_in_file",
+  "doc": "SN forest type terms",
+  "file": "sn/dgf.f",
+  "regex": "FTLOHD\\(ISPC\\) \\* KLOHD[\\s\\S]{0,120}?FTNOHD\\(ISPC\\) \\* KNOHD[\\s\\S]{0,120}?FTOKPN\\(ISPC\\) \\* KOKPN[\\s\\S]{0,120}?FTSFHP\\(ISPC\\) \\* KSFHP[\\s\\S]{0,120}?FTUPHD\\(ISPC\\) \\* KUPHD[\\s\\S]{0,120}?FTUPOK\\(ISPC\\) \\* KUPOK[\\s\\S]{0,120}?FTYLPN\\(ISPC\\) \\* KYLPN[\\s\\S]{0,120}?PLANT\\(ISPC\\)  \\* KPLANT"
+ },
+ {
+  "id": "diam-dg-sn-fb8",
+  "type": "regex_in_file",
+  "doc": "SN Fort Bragg LL",
+  "file": "sn/dgf.f",
+  "regex": "IF\\(IFOR \\.EQ\\. 20 \\.AND\\. \\(ISPC \\.EQ\\. 8 \\.OR\\. ISPC \\.EQ\\. 13\\)\\)THEN[\\s\\S]{0,120}?DG5=\\(D\\*BARK\\)\\*\\(\\(-0\\.4553\\*\\(0\\.09737-EXP\\(-0\\.2428\\*D\\)\\)\\)[\\s\\S]{0,120}?\\+ 0\\.05574\\*\\(FLOAT\\(ICR\\(I\\)\\)/100\\.\\) - 0\\.0002965\\*BA[\\s\\S]{0,120}?- 0\\.00002481\\*PBA - 0\\.001192\\*\\(\\(PCT\\(I\\)/100\\.\\)\\*\\*\\(-0\\.9663\\)\\)[\\s\\S]{0,120}?\\+ 0\\.0010110\\*SITEAR\\(ISPC\\) - 0\\.007711\\*RELHT\\)"
+ },
+ {
+  "id": "diam-dg-sn-fb13",
+  "type": "regex_in_file",
+  "doc": "SN Fort Bragg LP",
+  "file": "sn/dgf.f",
+  "regex": "DG5=\\(D\\*BARK\\)\\*\\(\\(-0\\.3428\\*\\(-0\\.1741-EXP\\(-0\\.1328\\*D\\)\\)\\)[\\s\\S]{0,120}?\\+ 0\\.1145\\*\\(FLOAT\\(ICR\\(I\\)\\)/100\\.\\) - 0\\.0001682\\*BA[\\s\\S]{0,120}?- 0\\.00003978\\*PBA - 0\\.159400\\*\\(\\(PCT\\(I\\)/100\\.\\)\\*\\*\\(-0\\.1299\\)\\)[\\s\\S]{0,120}?\\+ 0\\.0006204\\*SITEAR\\(ISPC\\) \\+ 0\\.02474\\*RELHT\\)[\\s\\S]{0,120}?IF\\(DG5 \\.LT\\. 0\\.01\\)DG5=0\\.01[\\s\\S]{0,120}?DDS = ALOG\\(\\(DG5\\*\\(2\\.0\\*D\\*BARK\\+DG5\\)\\)\\)"
+ },
+ {
+  "id": "diam-dg-ne-balmod",
+  "type": "regex_in_file",
+  "doc": "NE BALMOD",
+  "file": "ne/balmod.f",
+  "regex": "ICLS=IFIX\\(D \\+ 1\\.0\\)[\\s\\S]{0,120}?ICLS=ICLS-2[\\s\\S]{0,120}?IF\\(ICLS \\.LT\\. 1\\)ICLS=1[\\s\\S]{0,120}?IF\\(ICLS \\.GT\\. 50\\)ICLS=50[\\s\\S]{0,120}?BAL=EBAU\\(ICLS\\)[\\s\\S]{0,120}?IF\\(BAL \\.LE\\. 0\\.\\)GO TO 10[\\s\\S]{0,120}?GMOD=EXP\\(-\\(B3\\(ISPC\\)\\*BAL\\)\\)[\\s\\S]{0,120}?IF\\(GMOD\\.LT\\.0\\.5\\)GMOD=0\\.5"
+ },
+ {
+  "id": "diam-dg-ne-ebau",
+  "type": "regex_in_file",
+  "doc": "NE EBAU",
+  "file": "ne/badist.f",
+  "regex": "ICLS = IFIX\\(DBH\\(I\\) \\+ 1\\.0\\)[\\s\\S]{0,120}?IF\\(ICLS \\.GT\\. 50\\) ICLS = 50[\\s\\S]{0,120}?IF\\(TDBH \\.LT\\. 1\\.0\\) TDBH=1\\.0[\\s\\S]{0,120}?TREEBA = 0\\.0054542 \\* TDBH \\* TDBH \\* PROB\\(I\\)[\\s\\S]{0,120}?EBAU\\(I\\)=EBAU\\(I\\+1\\)\\+EBAU\\(I\\)"
+ },
+ {
+  "id": "diam-dg-on-bark",
+  "type": "regex_in_file",
+  "doc": "ON bark in first loop",
+  "file": "canada/on/dgf.f",
+  "regex": "D = DBHM \\* CMtoIN[\\s\\S]{0,120}?BARK=BRATIO\\(ISPC,D,HT\\(I\\)\\)[\\s\\S]{0,120}?DIAGR=\\(D-DIAM\\(I\\)\\)\\*BARK[\\s\\S]{0,120}?TEMD\\(I\\) = DIAGR"
+ },
+ {
+  "id": "diam-dg-on-quality",
+  "type": "regex_in_file",
+  "doc": "ON quality species",
+  "file": "canada/on/dgf.f",
+  "regex": "IF \\(LQUAL\\(ISPC\\)\\.AND\\.IMC\\(I\\)\\.EQ\\.1\\) THEN[\\s\\S]{0,120}?KSP = OSPMAP\\(ISPC\\)\\+1[\\s\\S]{0,120}?AGS = 1[\\s\\S]{0,120}?KSP = OSPMAP\\(ISPC\\)[\\s\\S]{0,120}?AGS = 0"
+ },
+ {
+  "id": "diam-dg-on-hybrid",
+  "type": "regex_in_file",
+  "doc": "ON hybrid disabled",
+  "file": "canada/on/dgf.f",
+  "regex": "Temporarily disable the hybrid model for BlueSource 09-Mar-2022[\\s\\S]{0,120}?LHYBRID = \\.FALSE\\.[\\s\\S]{0,120}?IF \\(LHYBRID\\) THEN"
+ },
+ {
+  "id": "diam-dg-on-maxeq",
+  "type": "regex_in_file",
+  "doc": "ON equation count",
+  "file": "canada/on/dgf.f",
+  "regex": "PARAMETER \\(MAXEQ=35\\)"
+ },
+ {
+  "id": "diam-dg-on-lqual",
+  "type": "regex_in_file",
+  "doc": "ON LQUAL species",
+  "file": "canada/on/dgf.f",
+  "regex": "14\\*\\.FALSE\\.,[\\s\\S]{0,120}?\\.TRUE\\.,   ! FVS SPP 15 -> 26/27[\\s\\S]{0,120}?\\.TRUE\\.,   ! FVS SPP 19 -> 17/18[\\s\\S]{0,120}?\\.TRUE\\.,   ! FVS SPP 20 -> 33/34[\\s\\S]{0,120}?\\.TRUE\\.,   ! FVS SPP 24 -> 19/20[\\s\\S]{0,120}?\\.TRUE\\.,   ! FVS SPP 25 -> 29/30[\\s\\S]{0,120}?\\.TRUE\\.,   ! FVS SPP 26 -> 15/16[\\s\\S]{0,120}?\\.TRUE\\.,   ! FVS SPP 28 -> 24/25[\\s\\S]{0,120}?\\.TRUE\\.,   ! FVS SPP 34 -> 22/23"
+ },
+ {
+  "id": "diam-dg-cr-lim",
+  "type": "regex_in_file",
+  "doc": "CR limits",
+  "file": "cr/gemdg.f",
+  "regex": "IF\\(IMODTY \\.EQ\\. 1\\) THEN[\\s\\S]{0,120}?IF\\(BATEM \\.LT\\. 65\\.0\\) BGTTBA = 0\\.0[\\s\\S]{0,120}?IF\\(BATEM \\.LT\\.  1\\.0\\) BATEM = 1\\.0[\\s\\S]{0,120}?IF\\(BATEM \\.LT\\. 21\\.0\\) BATEM = 21\\.0[\\s\\S]{0,120}?IF\\(BATEM \\.LT\\. 5\\.0\\) BATEM=5\\.0[\\s\\S]{0,120}?IF\\(BATEM \\.LT\\. 5\\.0\\) BATEM = 5\\.0[\\s\\S]{0,120}?IF\\(BATEM \\.LT\\. 14\\.0\\) BATEM = 14\\.0"
+ },
+ {
+  "id": "diam-dg-cr-afcb",
+  "type": "regex_in_file",
+  "doc": "CR AF CB",
+  "file": "cr/gemdg.f",
+  "regex": "CASE\\(1:2\\)[\\s\\S]{0,120}?DF = 0\\.50283 \\+ 0\\.93999 \\* DPP - 0\\.0016822 \\* BAT \\+ 0\\.00791[\\s\\S]{0,120}?\\* SI \\+ 0\\.16235 \\* \\(ALOG\\(DPP\\)\\)\\*\\*2\\.0[\\s\\S]{0,120}?DF = 2\\.19459 \\+ 0\\.94659 \\* DPP - 0\\.20410 \\* BGTTBA[\\s\\S]{0,120}?- 0\\.35970 \\* ALOG\\(BATEM\\) \\+ 0\\.11326 \\* \\(\\(ALOG\\(DPP\\)\\)\\*\\*2\\.0\\)[\\s\\S]{0,120}?\\+ 0\\.00615 \\* SI"
+ },
+ {
+  "id": "diam-dg-cr-df",
+  "type": "regex_in_file",
+  "doc": "CR DF",
+  "file": "cr/gemdg.f",
+  "regex": "CASE\\(3\\)[\\s\\S]{0,120}?DF = 0\\.58234 \\+ 0\\.94542 \\* DPP - 0\\.0025092 \\* BAT[\\s\\S]{0,120}?\\+ 0\\.0070474 \\* SI - 0\\.14044 \\* BGTTBA \\+ 0\\.15738 \\*"
+ },
+ {
+  "id": "diam-dg-cr-wf",
+  "type": "regex_in_file",
+  "doc": "CR WF",
+  "file": "cr/gemdg.f",
+  "regex": "CASE\\(5\\)[\\s\\S]{0,120}?DF = 0\\.46172 \\+ 1\\.04089 \\* DPP - 0\\.0019984 \\* BAT \\+ 0\\.0065947[\\s\\S]{0,120}?\\* SI - 0\\.09197 \\* BGTTBA - 0\\.0011355 \\* DPP \\* DPP"
+ },
+ {
+  "id": "diam-dg-cr-lp",
+  "type": "regex_in_file",
+  "doc": "CR LP",
+  "file": "cr/gemdg.f",
+  "regex": "CASE\\(11\\)[\\s\\S]{0,120}?DF = 1\\.32652 \\+ 0\\.96279 \\* DPP - 0\\.17138 \\* BGTTBA[\\s\\S]{0,120}?- 0\\.21827 \\* ALOG\\(BATEM\\) \\+ 0\\.06298 \\* \\(\\(ALOG\\(DPP\\)\\)\\*\\*2\\.0\\)[\\s\\S]{0,120}?\\+ 0\\.00590 \\* SI"
+ },
+ {
+  "id": "diam-dg-cr-jun",
+  "type": "regex_in_file",
+  "doc": "CR juniper",
+  "file": "cr/gemdg.f",
+  "regex": "CASE\\(9,12,16,23:27,29:35,37\\)[\\s\\S]{0,120}?DF = 0\\.25897 \\+ 1\\.03129 \\* DPP - 0\\.0002025464 \\* BATEM[\\s\\S]{0,120}?\\+ 0\\.00177 \\* SI[\\s\\S]{0,120}?IF\\(\\(DF-DPP\\) \\.GT\\. 1\\.0\\) DF = DPP \\+ 1\\.0"
+ },
+ {
+  "id": "diam-dg-cr-pp1",
+  "type": "regex_in_file",
+  "doc": "CR PP type 1",
+  "file": "cr/gemdg.f",
+  "regex": "CASE\\(13,36\\)[\\s\\S]{0,120}?DFMCPP = 0\\.26265 \\+ 0\\.94001 \\* DPP - 0\\.0016405 \\* BAT[\\s\\S]{0,120}?\\+ 0\\.0060074 \\* SI \\+ 0\\.16328 \\* \\(ALOG\\(DPP\\)\\)\\*\\*2\\.0[\\s\\S]{0,120}?DFSWPP = 4\\.10552 \\+ 0\\.88872 \\* DPP[\\s\\S]{0,120}?-0\\.83531 \\* ALOG\\(BATEM\\) \\+ 0\\.013781 \\* SI - 0\\.52784 \\* BGTTBA[\\s\\S]{0,120}?\\+ 0\\.23834 \\* \\(ALOG\\(DP\\)\\)\\*\\*2\\.0[\\s\\S]{0,120}?IF\\(BAT \\.GT\\. 60\\.0 \\.AND\\. BAT \\.LT\\. 100\\.0\\) THEN[\\s\\S]{0,120}?ADJB = -0\\.025 \\* BAT \\+ 2\\.5[\\s\\S]{0,120}?ELSEIF\\(BAT \\.LT\\. 60\\.1\\) THEN[\\s\\S]{0,120}?ADJB = 1\\.0[\\s\\S]{0,120}?BAPP = SPBA[\\s\\S]{0,120}?IF\\(BAPP \\.LT\\. 1\\.0\\) BAPP = 1\\.0[\\s\\S]{0,120}?BARAT = BAPP / BAT[\\s\\S]{0,120}?IF\\(BARAT \\.GT\\. 0\\.3 \\.AND\\. BARAT \\.LT\\. 0\\.5\\) THEN[\\s\\S]{0,120}?ADJR = 5\\.0 \\* BARAT - 1\\.5[\\s\\S]{0,120}?ELSEIF\\(BARAT \\.GT\\. 0\\.499\\) THEN[\\s\\S]{0,120}?ADJR = 1\\.0[\\s\\S]{0,120}?ADJ = AMAX1\\(ADJB,ADJR\\)[\\s\\S]{0,120}?DF = \\(1\\.0 - ADJ\\) \\* DFMCPP \\+ ADJ \\* DFSWPP"
+ },
+ {
+  "id": "diam-dg-cr-sw",
+  "type": "regex_in_file",
+  "doc": "CR SW BS",
+  "file": "cr/gemdg.f",
+  "regex": "CASE\\(15\\)[\\s\\S]{0,120}?DF = 0\\.89451 \\+ 0\\.95435 \\* DPP - 0\\.0012183 \\* BAT \\+ 0\\.00159[\\s\\S]{0,120}?\\* SI - 0\\.20815 \\* BGTTBA \\+ 0\\.09987 \\* \\(ALOG\\(DPP\\)\\)\\*\\*2\\.0[\\s\\S]{0,120}?CASE\\(17\\)[\\s\\S]{0,120}?DF = 0\\.50941 \\+ 1\\.02697 \\* DPP - 0\\.0035783 \\* BAT[\\s\\S]{0,120}?\\+ 0\\.01022 \\* SI - 0\\.00098825 \\* DPP \\* DPP"
+ },
+ {
+  "id": "diam-dg-cr-es",
+  "type": "regex_in_file",
+  "doc": "CR ES WS",
+  "file": "cr/gemdg.f",
+  "regex": "CASE\\(18\\)[\\s\\S]{0,120}?DF = 0\\.67074 \\+ 1\\.03068 \\* DPP - 0\\.0020055 \\* BAT[\\s\\S]{0,120}?\\+ 0\\.00633 \\* SI - 0\\.0010875 \\* DPP \\* DPP[\\s\\S]{0,120}?DF = 2\\.28652 \\+ 0\\.94475 \\* DPP - 0\\.48056 \\* BGTTBA[\\s\\S]{0,120}?- 0\\.41632 \\* ALOG\\(BATEM\\) \\+ 0\\.10778 \\* \\(\\(ALOG\\(DPP\\)\\)\\*\\*2\\.0\\)[\\s\\S]{0,120}?\\+ 0\\.01295 \\* SI[\\s\\S]{0,120}?CASE\\(19\\)[\\s\\S]{0,120}?DF = 2\\.94734 \\+ 0\\.88423 \\* DPP - 0\\.64449 \\* ALOG\\(BATEM\\)[\\s\\S]{0,120}?\\+ 0\\.01207 \\* SI \\+ 0\\.25363 \\* \\(ALOG\\(DPP\\)\\)\\*\\*2\\.0"
+ },
+ {
+  "id": "diam-dg-cr-hw",
+  "type": "regex_in_file",
+  "doc": "CR hardwoods",
+  "file": "cr/gemdg.f",
+  "regex": "CASE\\(20,21:22,28,38\\)[\\s\\S]{0,120}?DF = 0\\.24506 \\+ 1\\.01291 \\* DPP - 0\\.00084659 \\* BAT[\\s\\S]{0,120}?\\+ 0\\.00631\\*SI[\\s\\S]{0,120}?DF = 1\\.55986 \\+ 1\\.01825 \\* DPP - 0\\.29342 \\* ALOG\\(BATEM\\)[\\s\\S]{0,120}?\\+ 0\\.00672\\*SI - 0\\.00073\\*BGTTBA[\\s\\S]{0,120}?DF = DF \\* 1\\.05"
+ },
+ {
+  "id": "diam-dg-cr-gf",
+  "type": "regex_in_file",
+  "doc": "CR GF",
+  "file": "cr/gemdg.f",
+  "regex": "CASE\\(4\\)[\\s\\S]{0,120}?DDS = -0\\.057982 \\+ 0\\.977362 \\+ 0\\.005045\\*60\\.[\\s\\S]{0,120}?- 0\\.000093\\*60\\. \\*60\\.  \\+ 0\\.009335\\*SIN\\(ASPECT\\)\\*SLOPE[\\s\\S]{0,120}?- 0\\.004469\\*COS\\(ASPECT\\)\\*SLOPE - 0\\.033374\\*SLOPE[\\s\\S]{0,120}?- 0\\.418343\\*SLOPE\\*SLOPE[\\s\\S]{0,120}?\\+ 1\\.286963\\*ALOG\\(DPP\\) - 0\\.217923\\*ALOG\\(BAT\\)[\\s\\S]{0,120}?\\+ 1\\.175105\\*CR \\+ 0\\.219013\\*CR\\*CR - 0\\.0004408\\*DPP\\*DPP[\\s\\S]{0,120}?- 0\\.000578\\*PBAL/ALOG\\(DPP\\+1\\) - 0\\.000512\\*PCCFI"
+ },
+ {
+  "id": "diam-dg-cr-mh",
+  "type": "regex_in_file",
+  "doc": "CR MH",
+  "file": "cr/gemdg.f",
+  "regex": "CASE\\(6\\)[\\s\\S]{0,120}?DDS = -1\\.52111 \\+ 0\\.08518\\*60\\.[\\s\\S]{0,120}?- 0\\.000943\\*60\\. \\*60\\.  \\+ 0\\.13363\\*SIN\\(ASPECT\\)\\*SLOPE[\\s\\S]{0,120}?\\+ 0\\.17935\\*COS\\(ASPECT\\)\\*SLOPE \\+ 0\\.07628\\*SLOPE[\\s\\S]{0,120}?\\+ 0\\.89778\\*ALOG\\(DPP\\) - 0\\.10744\\*0\\.01\\*RELDEN[\\s\\S]{0,120}?\\+ 1\\.28403\\*CR - 0\\.000484\\*DPP\\*DPP[\\s\\S]{0,120}?- 0\\.66110\\*BAL100/ALOG\\(DPP\\+1\\)"
+ },
+ {
+  "id": "diam-dg-cr-rc",
+  "type": "regex_in_file",
+  "doc": "CR RC",
+  "file": "cr/gemdg.f",
+  "regex": "CASE\\(7\\)[\\s\\S]{0,120}?DDS =  1\\.61452 - 0\\.00175\\*60\\.[\\s\\S]{0,120}?- 0\\.000067\\*60\\. \\*60\\.  \\+ 0\\.05534\\*SIN\\(ASPECT\\)\\*SLOPE[\\s\\S]{0,120}?- 0\\.06625\\*COS\\(ASPECT\\)\\*SLOPE \\+ 0\\.11931\\*SLOPE[\\s\\S]{0,120}?\\+ 0\\.58705\\*ALOG\\(DPP\\) - 0\\.15356\\*0\\.01\\*RELDEN[\\s\\S]{0,120}?\\+ 0\\.74596 \\* BAL100[\\s\\S]{0,120}?\\+ 1\\.29360\\*CR[\\s\\S]{0,120}?- 2\\.28375\\*BAL100/ALOG\\(DPP\\+1\\)"
+ },
+ {
+  "id": "diam-dg-cr-wl",
+  "type": "regex_in_file",
+  "doc": "CR WL",
+  "file": "cr/gemdg.f",
+  "regex": "CASE\\(8\\)[\\s\\S]{0,120}?DDS =  0\\.51291 \\+ 0\\.20004 \\+ 0\\.03730\\*60\\.[\\s\\S]{0,120}?- 0\\.000433\\*60\\. \\*60\\.  \\+ 0\\.03430\\*SIN\\(ASPECT\\)\\*SLOPE[\\s\\S]{0,120}?- 0\\.21337\\*COS\\(ASPECT\\)\\*SLOPE \\+ 0\\.33523\\*SLOPE[\\s\\S]{0,120}?- 0\\.70216\\*SLOPE\\*SLOPE - 0\\.05438\\*0\\.01\\*RELDEN[\\s\\S]{0,120}?\\+ 0\\.54140\\*ALOG\\(DPP\\) \\+ 0\\.43637 \\* BAL100[\\s\\S]{0,120}?\\+ 1\\.03478\\*CR \\+ 0\\.07509\\*CR\\*CR - 0\\.000310\\*DPP\\*DPP[\\s\\S]{0,120}?- 2\\.03256\\*BAL100/ALOG\\(DPP\\+1\\)"
+ },
+ {
+  "id": "diam-dg-cr-lm",
+  "type": "regex_in_file",
+  "doc": "CR LM",
+  "file": "cr/gemdg.f",
+  "regex": "CASE\\(10\\)[\\s\\S]{0,120}?CON1=SIN\\(ASPECT-0\\.7854\\)\\*SLOPE\\*\\(-0\\.01752\\)[\\s\\S]{0,120}?CON2=COS\\(ASPECT-0\\.7854\\)\\*SLOPE\\*\\(-0\\.609774\\)[\\s\\S]{0,120}?DDS =  1\\.911884 \\+ 0\\.001766\\*SI[\\s\\S]{0,120}?\\+ CON2 - 2\\.05706\\*SLOPE[\\s\\S]{0,120}?\\+ 2\\.113263\\*SLOPE\\*SLOPE - 0\\.199592\\*0\\.01\\*RELDEN[\\s\\S]{0,120}?\\+ 0\\.213947\\*ALOG\\(DPP\\) - 0\\.358634 \\* BAL100[\\s\\S]{0,120}?\\+ 1\\.523464\\*CR - 0\\.0006538\\*DPP\\*DPP"
+ },
+ {
+  "id": "diam-dg-cr-wb",
+  "type": "regex_in_file",
+  "doc": "CR WB",
+  "file": "cr/gemdg.f",
+  "regex": "CASE\\(14\\)[\\s\\S]{0,120}?XSLOPE = SLOPE/10\\.[\\s\\S]{0,120}?DDS =  0\\.01545 \\+ 1\\.5675 - 0\\.00565\\*80\\.[\\s\\S]{0,120}?- 0\\.01606\\*SIN\\(ASPECT\\)\\*XSLOPE[\\s\\S]{0,120}?\\+ 0\\.00270\\*COS\\(ASPECT\\)\\*XSLOPE - 0\\.20011\\*XSLOPE[\\s\\S]{0,120}?\\+ 0\\.80110\\*ALOG\\(DPP\\) \\+ 0\\.00064 \\* BAL[\\s\\S]{0,120}?\\+ 1\\.02878\\*CR - 0\\.45448\\*CR\\*CR[\\s\\S]{0,120}?- 0\\.00328\\*BAL/ALOG\\(DPP\\+1\\) - 0\\.25717\\*ALOG\\(RELDEN\\)"
+ },
+ {
+  "id": "diam-dg-cr-final",
+  "type": "regex_in_file",
+  "doc": "CR final",
+  "file": "cr/gemdg.f",
+  "regex": "DIAGR = SQRT\\(EXP\\(DDS\\)\\+\\(\\(DPP\\*BARK\\)\\*\\*2\\.0\\)\\)-DPP\\*BARK[\\s\\S]{0,120}?IF\\(DF \\.GT\\. DBHMAX\\(IS\\)\\) DF = DBHMAX\\(IS\\)[\\s\\S]{0,120}?IF\\(DF \\.LT\\. DPP\\) DF = DPP[\\s\\S]{0,120}?DIAGR = \\(DF - DPP\\) \\* BARK[\\s\\S]{0,120}?IF\\(ISTAGF\\(IS\\)\\.NE\\.0\\) DIAGR=DIAGR\\*DSTAG[\\s\\S]{0,120}?IF\\(IMODTY\\.EQ\\.3 \\.AND\\. \\(IS\\.EQ\\.13 \\.OR\\. IS\\.EQ\\.36\\)\\) DIAGR=DIAGR\\*0\\.80[\\s\\S]{0,120}?DDS = ALOG\\( \\(DIAGR \\* \\(2\\.0 \\* DPP \\* BARK \\+ DIAGR\\)\\) \\)[\\s\\S]{0,120}?IF\\(DDS \\.LT\\. -9\\.21\\) DDS=-9\\.21"
+ },
+ {
+  "id": "diam-dg-bc-conv",
+  "type": "regex_in_file",
+  "doc": "BC conversion",
+  "file": "canada/bc/dgf.f",
+  "regex": "DDS = \\(DDS\\*DDS \\+ 2\\.0 \\* DDS \\* D \\* BRATIO\\(ISPC,D,0\\.0\\)\\) \\*[\\s\\S]{0,120}?CMtoIN \\* CMtoIN[\\s\\S]{0,120}?DDS = MAX\\(0\\.001,DDS\\)[\\s\\S]{0,120}?DDS = LOG\\(DDS\\)[\\s\\S]{0,120}?DDS = MAX\\(-9\\.21,DDS\\)"
+ },
+ {
+  "id": "diam-dg-bc-lv2",
+  "type": "regex_in_file",
+  "doc": "BC LV2ATV definition",
+  "file": "canada/bc/becset.f",
+  "regex": "INDEX\\(BEC%Zone,'ICH'\\) \\.GT\\. 0 \\.OR\\.[\\s\\S]{0,120}?INDEX\\(BEC%Zone,'IDF'\\) \\.GT\\. 0 \\.OR\\.[\\s\\S]{0,120}?INDEX\\(BEC%Zone,'SBS'\\) \\.GT\\. 0 \\.OR\\.[\\s\\S]{0,120}?INDEX\\(BEC%Zone,'SBPS'\\) \\.GT\\. 0[\\s\\S]{0,120}?LV2ATV = \\.FALSE\\."
+ },
+ {
+  "id": "diam-dg-ak-bound",
+  "type": "regex_in_file",
+  "doc": "AK lower bound",
+  "file": "ak/dgf.f",
+  "regex": "IF\\(DDS\\.LT\\.-9\\.21\\) DDS=-9\\.21[\\s\\S]{0,200}?WK2\\(I\\)\\s*=\\s*DDS"
+ },
+ {
+  "id": "diam-dg-bm-bound",
+  "type": "regex_in_file",
+  "doc": "BM lower bound",
+  "file": "bm/dgf.f",
+  "regex": "IF\\(DDS\\.LT\\.-9\\.21\\) DDS=-9\\.21[\\s\\S]{0,200}?WK2\\(I\\)\\s*=\\s*DDS"
+ },
+ {
+  "id": "diam-dg-ca-bound",
+  "type": "regex_in_file",
+  "doc": "CA lower bound",
+  "file": "ca/dgf.f",
+  "regex": "IF\\(DDS\\.LT\\.-9\\.21\\) DDS=-9\\.21[\\s\\S]{0,200}?WK2\\(I\\)\\s*=\\s*DDS"
+ },
+ {
+  "id": "diam-dg-ci-bound",
+  "type": "regex_in_file",
+  "doc": "CI lower bound",
+  "file": "ci/dgf.f",
+  "regex": "IF\\(DDS\\.LT\\.-9\\.21\\) DDS=-9\\.21[\\s\\S]{0,200}?WK2\\(I\\)\\s*=\\s*DDS"
+ },
+ {
+  "id": "diam-dg-ec-bound",
+  "type": "regex_in_file",
+  "doc": "EC lower bound",
+  "file": "ec/dgf.f",
+  "regex": "IF\\(DDS\\.LT\\.-9\\.21\\) DDS=-9\\.21[\\s\\S]{0,200}?WK2\\(I\\)\\s*=\\s*DDS"
+ },
+ {
+  "id": "diam-dg-em-bound",
+  "type": "regex_in_file",
+  "doc": "EM lower bound",
+  "file": "em/dgf.f",
+  "regex": "IF\\(DDS\\.LT\\.-9\\.21\\) DDS=-9\\.21[\\s\\S]{0,200}?WK2\\(I\\)\\s*=\\s*DDS"
+ },
+ {
+  "id": "diam-dg-hi-bound",
+  "type": "regex_in_file",
+  "doc": "HI lower bound",
+  "file": "hi/dgf.f",
+  "regex": "IF\\(DDS\\.LT\\.-9\\.21\\) DDS=-9\\.21[\\s\\S]{0,200}?WK2\\(I\\)\\s*=\\s*DDS"
+ },
+ {
+  "id": "diam-dg-ie-bound",
+  "type": "regex_in_file",
+  "doc": "IE lower bound",
+  "file": "ie/dgf.f",
+  "regex": "IF\\(DDS\\.LT\\.-9\\.21\\) DDS=-9\\.21[\\s\\S]{0,200}?WK2\\(I\\)\\s*=\\s*DDS"
+ },
+ {
+  "id": "diam-dg-kt-bound",
+  "type": "regex_in_file",
+  "doc": "KT lower bound",
+  "file": "kt/dgf.f",
+  "regex": "IF\\(DDS\\.LT\\.-9\\.21\\) DDS=-9\\.21[\\s\\S]{0,200}?WK2\\(I\\)\\s*=\\s*DDS"
+ },
+ {
+  "id": "diam-dg-nc-bound",
+  "type": "regex_in_file",
+  "doc": "NC lower bound",
+  "file": "nc/dgf.f",
+  "regex": "IF\\(DDS\\.LT\\.-9\\.21\\) DDS=-9\\.21[\\s\\S]{0,200}?WK2\\(I\\)\\s*=\\s*DDS"
+ },
+ {
+  "id": "diam-dg-oc-bound",
+  "type": "regex_in_file",
+  "doc": "OC lower bound",
+  "file": "oc/dgf.f",
+  "regex": "IF\\(DDS\\.LT\\.-9\\.21\\) DDS=-9\\.21[\\s\\S]{0,200}?WK2\\(I\\)\\s*=\\s*DDS"
+ },
+ {
+  "id": "diam-dg-op-bound",
+  "type": "regex_in_file",
+  "doc": "OP lower bound",
+  "file": "op/dgf.f",
+  "regex": "IF\\(DDS\\.LT\\.-9\\.21\\) DDS=-9\\.21[\\s\\S]{0,200}?WK2\\(I\\)\\s*=\\s*DDS"
+ },
+ {
+  "id": "diam-dg-pn-bound",
+  "type": "regex_in_file",
+  "doc": "PN lower bound",
+  "file": "pn/dgf.f",
+  "regex": "IF\\(DDS\\.LT\\.-9\\.21\\) DDS=-9\\.21[\\s\\S]{0,200}?WK2\\(I\\)\\s*=\\s*DDS"
+ },
+ {
+  "id": "diam-dg-sn-bound",
+  "type": "regex_in_file",
+  "doc": "SN lower bound",
+  "file": "sn/dgf.f",
+  "regex": "IF\\(DDS\\.LT\\.-9\\.21\\) DDS=-9\\.21[\\s\\S]{0,200}?WK2\\(I\\)\\s*=\\s*DDS"
+ },
+ {
+  "id": "diam-dg-so-bound",
+  "type": "regex_in_file",
+  "doc": "SO lower bound",
+  "file": "so/dgf.f",
+  "regex": "IF\\(DDS\\.LT\\.-9\\.21\\) DDS=-9\\.21[\\s\\S]{0,200}?WK2\\(I\\)\\s*=\\s*DDS"
+ },
+ {
+  "id": "diam-dg-tt-bound",
+  "type": "regex_in_file",
+  "doc": "TT lower bound",
+  "file": "tt/dgf.f",
+  "regex": "IF\\(DDS\\.LT\\.-9\\.21\\) DDS=-9\\.21[\\s\\S]{0,200}?WK2\\(I\\)\\s*=\\s*DDS"
+ },
+ {
+  "id": "diam-dg-ut-bound",
+  "type": "regex_in_file",
+  "doc": "UT lower bound",
+  "file": "ut/dgf.f",
+  "regex": "IF\\(DDS\\.LT\\.-9\\.21\\) DDS=-9\\.21[\\s\\S]{0,200}?WK2\\(I\\)\\s*=\\s*DDS"
+ },
+ {
+  "id": "diam-dg-wc-bound",
+  "type": "regex_in_file",
+  "doc": "WC lower bound",
+  "file": "wc/dgf.f",
+  "regex": "IF\\(DDS\\.LT\\.-9\\.21\\) DDS=-9\\.21[\\s\\S]{0,200}?WK2\\(I\\)\\s*=\\s*DDS"
+ },
+ {
+  "id": "diam-dg-ws-bound",
+  "type": "regex_in_file",
+  "doc": "WS lower bound",
+  "file": "ws/dgf.f",
+  "regex": "IF\\(DDS\\.LT\\.-9\\.21\\) DDS=-9\\.21[\\s\\S]{0,200}?WK2\\(I\\)\\s*=\\s*DDS"
+ },
+ {
+  "id": "diam-dg-cs-bound",
+  "type": "regex_in_file",
+  "doc": "CS lower bound",
+  "file": "cs/dgf.f",
+  "regex": "IF\\(DDS\\.LT\\.-9\\.21\\) DDS=-9\\.21[\\s\\S]{0,200}?WK2\\(I\\)\\s*=\\s*DDS"
+ },
+ {
+  "id": "diam-dg-ls-bound",
+  "type": "regex_in_file",
+  "doc": "LS lower bound",
+  "file": "ls/dgf.f",
+  "regex": "IF\\(DDS\\.LT\\.-9\\.21\\) DDS=-9\\.21[\\s\\S]{0,200}?WK2\\(I\\)\\s*=\\s*DDS"
+ },
+ {
+  "id": "diam-dg-kt-dgcon",
+  "type": "regex_in_file",
+  "doc": "KT DGCON",
+  "file": "kt/dgf.f",
+  "regex": "ISPHAB=MAPHAB\\(KKTYPE,ISPC\\)[\\s\\S]{0,2500}?ISPFOR=MAPLOC\\(KOTFOR,ISPC\\)[\\s\\S]{0,2500}?DGSASP\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*SIN\\(ASPECT\\)"
+ },
+ {
+  "id": "diam-dg-bm-dgcon",
+  "type": "regex_in_file",
+  "doc": "BM DGCON",
+  "file": "bm/dgf.f",
+  "regex": "DGSIC\\(ISPC\\)\\*XSITE[\\s\\S]{0,2500}?DGFOR\\(IFOR,ISPC\\)[\\s\\S]{0,2500}?DGSITE\\(ISPC\\)\\*ALOG\\(TSITE\\)"
+ },
+ {
+  "id": "diam-dg-bm-smcon",
+  "type": "regex_in_file",
+  "doc": "BM SMCON",
+  "file": "bm/dgf.f",
+  "regex": "INDXS=SMMAPS\\(ISPC\\)[\\s\\S]{0,2500}?INDXH=SMMAPH\\(ICL5,INDXS\\)[\\s&$>]*\\+[\\s&$>]*1[\\s\\S]{0,2500}?SMHAB\\(INDXH,INDXS\\)[\\s\\S]{0,2500}?SMFOR\\(IFOR,INDXS\\)[\\s\\S]{0,2500}?SMSLOP\\(INDXS\\)\\)[\\s&$>]*\\*[\\s&$>]*SLOPE"
+ },
+ {
+  "id": "diam-dg-tt-dgcon",
+  "type": "regex_in_file",
+  "doc": "TT DGCON",
+  "file": "tt/dgf.f",
+  "regex": "DGSIC\\(IDGSIM\\(ISI,ISPC\\),ISPC\\)[\\s&$>]*\\*XSITE[\\s\\S]{0,2500}?DGFOR\\(ISPFOR,ISPC\\)[\\s\\S]{0,2500}?DGEL2\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*TEMEL[\\s&$>]*\\*[\\s&$>]*TEMEL"
+ },
+ {
+  "id": "diam-dg-ut-dgcon",
+  "type": "regex_in_file",
+  "doc": "UT DGCON",
+  "file": "ut/dgf.f",
+  "regex": "DGSIC\\(IDGSIM\\(ISI,ISPC\\),ISPC\\)[\\s&$>]*\\*XSITE[\\s\\S]{0,2500}?DGFOR\\(ISPFOR,ISPC\\)[\\s\\S]{0,2500}?DGEL2\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*TEMEL[\\s&$>]*\\*[\\s&$>]*TEMEL"
+ },
+ {
+  "id": "diam-dg-so-ws1",
+  "type": "regex_in_file",
+  "doc": "SO Warm Springs WP SP",
+  "file": "so/dgf.f",
+  "regex": "1\\.96[\\s&$>]*\\*[\\s&$>]*SITEAR\\(ISPC\\)[\\s\\S]{0,2500}?-[\\s&$>]*0\\.589570[\\s\\S]{0,2500}?-[\\s&$>]*0\\.023376[\\s&$>]*\\*[\\s&$>]*ELEV[\\s\\S]{0,2500}?0\\.404010[\\s&$>]*\\*[\\s&$>]*ALOG\\(XSITE\\)"
+ },
+ {
+  "id": "diam-dg-wc-dgcon",
+  "type": "regex_in_file",
+  "doc": "WC DGCON",
+  "file": "wc/dgf.f",
+  "regex": "JSPC=MAPSPC\\(ISPC\\)[\\s\\S]{0,2500}?DGFOR\\(ISPFOR,JSPC\\)[\\s\\S]{0,2500}?DGEL\\(JSPC\\)[\\s&$>]*\\*[\\s&$>]*TEMEL[\\s\\S]{0,2500}?DGSITE\\(JSPC\\)\\*ALOG\\(XSITE\\)"
+ },
+ {
+  "id": "diam-dg-pn-dgcon",
+  "type": "regex_in_file",
+  "doc": "PN DGCON",
+  "file": "pn/dgf.f",
+  "regex": "JSPC=MAPSPC\\(ISPC\\)[\\s\\S]{0,2500}?DGFOR\\(ISPFOR,JSPC\\)[\\s\\S]{0,2500}?DGEL\\(JSPC\\)[\\s&$>]*\\*[\\s&$>]*TEMEL[\\s\\S]{0,2500}?DGSITE\\(JSPC\\)\\*ALOG\\(XSITE\\)"
+ },
+ {
+  "id": "diam-dg-hi-dgcon",
+  "type": "regex_in_file",
+  "doc": "HI DGCON",
+  "file": "hi/dgf.f",
+  "regex": "JSPC=MAPSPC\\(ISPC\\)[\\s\\S]{0,2500}?DGFOR\\(ISPFOR,JSPC\\)[\\s\\S]{0,2500}?DGEL\\(JSPC\\)[\\s&$>]*\\*[\\s&$>]*TEMEL[\\s\\S]{0,2500}?DGSITE\\(JSPC\\)\\*ALOG\\(XSITE\\)"
+ },
+ {
+  "id": "diam-dg-op-dgcon",
+  "type": "regex_in_file",
+  "doc": "OP DGCON",
+  "file": "op/dgf.f",
+  "regex": "JSPC=MAPSPC\\(ISPC\\)[\\s\\S]{0,2500}?DGFOR\\(ISPFOR,JSPC\\)[\\s\\S]{0,2500}?DGEL\\(JSPC\\)[\\s&$>]*\\*[\\s&$>]*TEMEL[\\s\\S]{0,2500}?DGSITE\\(JSPC\\)\\*ALOG\\(XSITE\\)"
+ },
+ {
+  "id": "diam-dg-nc-dgcon",
+  "type": "regex_in_file",
+  "doc": "NC DGCON",
+  "file": "nc/dgf.f",
+  "regex": "DO[\\s&$>]*30[\\s&$>]*ISPC=1,12[\\s\\S]{0,2500}?ILAT[\\s&$>]*=[\\s&$>]*5[\\s\\S]{0,2500}?CASE\\(12\\)[\\s\\S]{0,2500}?-3\\.502444[\\s&$>]*\\+[\\s&$>]*0\\.415435\\*LOG\\(SITEAR\\(ISPC\\)\\)[\\s\\S]{0,2500}?CASE\\(2,6,9\\)[\\s\\S]{0,2500}?DGLAT2\\(ILAT,ISPC\\)[\\s&$>]*\\+[\\s&$>]*DGEL2\\(ISPC\\)\\*ELEV[\\s\\S]{0,2500}?DGSLP2\\(ISPC\\)\\*SLOPE[\\s&$>]*\\+[\\s&$>]*DGSLQ2\\(ISPC\\)\\*SLOPE\\*SLOPE[\\s\\S]{0,2500}?DGSITE\\(ISPC\\)\\*SITEAR\\(ISPC\\)[\\s\\S]{0,2500}?CASE[\\s&$>]*DEFAULT[\\s\\S]{0,2500}?DGEL2\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*ELEV[\\s&$>]*\\*[\\s&$>]*ELEV[\\s\\S]{0,2500}?DGSITE\\(ISPC\\)\\*ALOG\\(SITEAR\\(3\\)\\)"
+ },
+ {
+  "id": "diam-dg-sn-dgcon",
+  "type": "regex_in_file",
+  "doc": "SN DGCON",
+  "file": "sn/dgf.f",
+  "regex": "DGCON\\(ISPC\\)=[\\s&$>]*ISIO\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*SITEAR\\(ISPC\\)[\\s\\S]{0,2500}?TANS\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*SLOPE[\\s\\S]{0,2500}?FCOS\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*SLOPE[\\s&$>]*\\*[\\s&$>]*COS\\(ASPECT\\)[\\s\\S]{0,2500}?FSIN\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*SLOPE[\\s&$>]*\\*[\\s&$>]*SIN\\(ASPECT\\)[\\s\\S]{0,2500}?PM221\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*KPM221[\\s\\S]{0,2500}?P411\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*[\\s&$>]*KP411"
+ },
+ {
+  "id": "diam-dg-sn-eunit",
+  "type": "regex_in_file",
+  "doc": "SN ecological units",
+  "file": "sn/dgf.f",
+  "regex": "CASE\\('221'\\)[\\s\\S]{0,2500}?CASE\\('DD','DE'\\)[\\s\\S]{0,2500}?CASE\\('EJ','EG','EN'\\)[\\s\\S]{0,2500}?CASE\\('222','223'\\)[\\s\\S]{0,2500}?CASE\\('A','C','D','I'\\)[\\s\\S]{0,2500}?CASE\\('B','E','F','G'\\)[\\s\\S]{0,2500}?CASE\\('232'\\)[\\s\\S]{0,2500}?CASE\\('FF'\\)[\\s\\S]{0,2500}?CASE\\('234'\\)[\\s\\S]{0,2500}?CASE\\('251'\\)[\\s\\S]{0,2500}?CASE\\('255'\\)[\\s\\S]{0,2500}?CASE\\('CH'\\)[\\s\\S]{0,2500}?CASE\\('411'\\)"
+ },
+ {
+  "id": "diam-dg-bc-v2",
+  "type": "regex_in_file",
+  "doc": "BC V2 DGCON",
+  "file": "canada/bc/dgf.f",
+  "regex": "DGCON1\\(I\\)=[\\s&$>]*DGHAB\\(ISPHAB,I\\)[\\s&$>]*\\+[\\s&$>]*DGFOR\\(ISPFOR,I\\)[\\s\\S]{0,2500}?DGEL\\(I\\)[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*\\*[\\s&$>]*BECADJ\\(3\\)[\\s\\S]{0,2500}?DGSLSQ\\(I\\)[\\s&$>]*[\\s&$>]*\\*[\\s&$>]*BECADJ\\(1\\)[\\s&$>]*\\*[\\s&$>]*BECADJ\\(1\\)[\\s\\S]{0,2500}?DGCON2\\(I\\)[\\s&$>]*=[\\s&$>]*SEICN2\\(I\\)[\\s\\S]{0,2500}?SEIELV\\(I\\)[\\s&$>]*[\\s&$>]*\\*[\\s&$>]*ELEV[\\s\\S]{0,2500}?DGCON\\(I\\)[\\s&$>]*=[\\s&$>]*DGCON1\\(I\\)[\\s&$>]*\\+[\\s&$>]*DGCON2\\(I\\)"
+ },
+ {
+  "id": "diam-dg-ne-dgcon0",
+  "type": "regex_in_file",
+  "doc": "NE DGCON 0",
+  "file": "ne/dgf.f",
+  "regex": "ENTRY[\\s&$>]*DGCONS[\\s\\S]{0,2500}?DGCON\\(ISPC\\)=0\\."
+ },
+ {
+  "id": "diam-dg-on-dgcon0",
+  "type": "regex_in_file",
+  "doc": "ON DGCON 0",
+  "file": "canada/on/dgf.f",
+  "regex": "ENTRY[\\s&$>]*DGCONS[\\s\\S]{0,2500}?DGCON\\(ISPC\\)=0\\."
+ },
+ {
+  "id": "diam-dg-cs-dgcon0",
+  "type": "regex_in_file",
+  "doc": "CS DGCON 0",
+  "file": "cs/dgf.f",
+  "regex": "ENTRY[\\s&$>]*DGCONS[\\s\\S]{0,2500}?DGCON\\(ISPC\\)=0\\.[\\s\\S]{0,2500}?ALOG\\(COR2\\(ISPC\\)\\)"
+ },
+ {
+  "id": "diam-dg-ls-dgcon0",
+  "type": "regex_in_file",
+  "doc": "LS DGCON 0",
+  "file": "ls/dgf.f",
+  "regex": "ENTRY[\\s&$>]*DGCONS[\\s\\S]{0,2500}?DGCON\\(ISPC\\)=0\\.[\\s\\S]{0,2500}?ALOG\\(COR2\\(ISPC\\)\\)"
+ },
+ {
+  "id": "diam-dg-cr-dgcon0",
+  "type": "regex_in_file",
+  "doc": "CR DGCON 0",
+  "file": "cr/dgf.f",
+  "regex": "ENTRY[\\s&$>]*DGCONS[\\s\\S]{0,2500}?DGCON\\(ISPC\\)=[\\s&$>]*0\\.[\\s\\S]{0,2500}?ALOG\\(COR2\\(ISPC\\)\\)"
+ },
+ {
+  "id": "diam-dg-ak-dgcon",
+  "type": "regex_in_file",
+  "doc": "AK DGCON COR2",
+  "file": "ak/dgf.f",
+  "regex": "ENTRY[\\s&$>]*DGCONS[\\s\\S]{0,2500}?DGCON\\(ISPC\\)[\\s&$>]*=[\\s&$>]*DGCON\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*ALOG\\(COR2\\(ISPC\\)\\)"
+ },
+ {
+  "id": "diam-dg-ie-f1",
+  "type": "regex_in_file",
+  "doc": "IE F1",
+  "file": "ie/dgf.f",
+  "regex": "CONSPP=[\\s&$>]*DGCON\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*COR\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*0\\.01\\*DGCCF\\(ISPC\\)\\*RELDEN[\\s\\S]{0,2500}?BAL[\\s&$>]*=[\\s&$>]*\\(1\\.0-\\(PCT\\(I\\)/100\\.\\)\\)\\*BA100[\\s\\S]{0,2500}?DDS=CONSPP[\\s&$>]*\\+[\\s&$>]*DGLDS\\*ALD[\\s&$>]*\\+[\\s&$>]*DGBALS\\*BAL[\\s&$>]*\\+[\\s&$>]*CR\\*\\(DGCRS\\+CR\\*DGCRS2\\)[\\s\\S]{0,2500}?DGDSQS\\*D\\*D[\\s&$>]*[\\s&$>]*\\+[\\s&$>]*DGDBLS\\*BAL/\\(ALOG\\(D\\+1\\.0\\)\\)"
+ },
+ {
+  "id": "diam-dg-ie-df-jun",
+  "type": "regex_in_file",
+  "doc": "IE juniper form",
+  "file": "ie/dgf.f",
+  "regex": "ISPC\\.EQ\\.15[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC\\.EQ\\.16[\\s\\S]{0,2500}?DF[\\s&$>]*=[\\s&$>]*0\\.25897[\\s&$>]*\\+[\\s&$>]*1\\.03129[\\s&$>]*\\*[\\s&$>]*DPP[\\s&$>]*-[\\s&$>]*0\\.0002025464[\\s&$>]*\\*[\\s&$>]*BATEM[\\s\\S]{0,2500}?\\+[\\s&$>]*0\\.00177[\\s&$>]*\\*[\\s&$>]*SI[\\s\\S]{0,2500}?\\(DF-DPP\\)[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.0\\)[\\s&$>]*DF[\\s&$>]*=[\\s&$>]*DPP[\\s&$>]*\\+[\\s&$>]*1\\.0[\\s\\S]{0,2500}?DDS[\\s&$>]*=[\\s&$>]*ALOG\\([\\s&$>]*\\(DIAGR[\\s&$>]*\\*[\\s&$>]*\\(2\\.0[\\s&$>]*\\*[\\s&$>]*DPP[\\s&$>]*\\*[\\s&$>]*BARK[\\s&$>]*\\+[\\s&$>]*DIAGR\\)\\)[\\s&$>]*\\)[\\s&$>]*\\+[\\s&$>]*CONSPP"
+ },
+ {
+  "id": "diam-dg-ie-df-co",
+  "type": "regex_in_file",
+  "doc": "IE CO form",
+  "file": "ie/dgf.f",
+  "regex": "ISPC\\.EQ\\.19\\.OR\\.[\\s&$>]*ISPC\\.EQ\\.22[\\s\\S]{0,2500}?DF[\\s&$>]*=[\\s&$>]*0\\.24506[\\s&$>]*\\+[\\s&$>]*1\\.01291[\\s&$>]*\\*[\\s&$>]*DPP[\\s&$>]*-[\\s&$>]*0\\.00084659[\\s&$>]*\\*[\\s&$>]*BA[\\s\\S]{0,2500}?\\+[\\s&$>]*0\\.00631\\*SI[\\s\\S]{0,2500}?DF[\\s&$>]*\\.GT\\.[\\s&$>]*36\\.\\)[\\s&$>]*DF[\\s&$>]*=[\\s&$>]*36\\.[\\s\\S]{0,2500}?DDS[\\s&$>]*=[\\s&$>]*DDS\\+COR\\(ISPC\\)\\+DGCON\\(ISPC\\)"
+ },
+ {
+  "id": "diam-dg-em-cases",
+  "type": "regex_in_file",
+  "doc": "EM cases",
+  "file": "em/dgf.f",
+  "regex": "IF\\(ISPC\\.EQ\\.6\\)THEN[\\s\\S]{0,2500}?ELSEIF\\(ISPC\\.EQ\\.12[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC\\.EQ\\.17\\)THEN[\\s\\S]{0,2500}?ELSEIF\\(ISPC\\.EQ\\.11[\\s&$>]*\\.OR\\.[\\s&$>]*\\(ISPC\\.GE\\.13[\\s&$>]*\\.AND\\.[\\s&$>]*ISPC\\.LE\\.16\\)[\\s&$>]*\\.OR\\.[\\s\\S]{0,2500}?ISPC\\.EQ\\.19\\)[\\s&$>]*THEN[\\s\\S]{0,2500}?ELSEIF\\(ISPC\\.EQ\\.4[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC\\.EQ\\.5\\)THEN"
+ },
+ {
+  "id": "diam-dg-ci-f1",
+  "type": "regex_in_file",
+  "doc": "CI F1 default",
+  "file": "ci/dgf.f",
+  "regex": "CONSPP=[\\s&$>]*DGCON\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*COR\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*0\\.01\\*DGCCFA\\(ISPC\\)\\*RELDEN[\\s\\S]{0,2500}?DDS=CONSPP[\\s&$>]*\\+DGLDS\\*ALOG\\(D\\)[\\s&$>]*\\+[\\s&$>]*DGLBAS\\*ALOG\\(BA\\)[\\s\\S]{0,2500}?DGDSQS\\*D\\*D[\\s&$>]*\\+[\\s&$>]*DGDBLS\\*PBAL/\\(ALOG\\(D\\+1\\.0\\)\\)[\\s\\S]{0,2500}?DGBAS\\*BAL/\\(ALOG\\(D\\+1\\.0\\)\\)[\\s&$>]*\\+[\\s&$>]*DGPCFS\\*PCCF\\(IPCCF\\)[\\s\\S]{0,2500}?CR\\*\\(DGCRS\\+CR\\*DGCRS2\\)\\+[\\s&$>]*DGBALS\\*BAL"
+ },
+ {
+  "id": "diam-dg-ci-cases",
+  "type": "regex_in_file",
+  "doc": "CI cases",
+  "file": "ci/dgf.f",
+  "regex": "CASE[\\s&$>]*\\(13\\)[\\s\\S]{0,2500}?CASE[\\s&$>]*\\(14\\)[\\s\\S]{0,2500}?CASE[\\s&$>]*\\(15\\)[\\s\\S]{0,2500}?CASE\\(17,19\\)"
+ },
+ {
+  "id": "diam-dg-bm-blend",
+  "type": "regex_in_file",
+  "doc": "BM blend",
+  "file": "bm/dgf.f",
+  "regex": "IF\\(D\\.LT\\.10\\.\\)[\\s&$>]*THEN[\\s\\S]{0,2500}?DDSS=[\\s&$>]*SMCONS[\\s&$>]*\\+[\\s&$>]*SMLD\\(INDXS\\)\\*ALOG\\(D\\)[\\s\\S]{0,2500}?SMLBA\\(INDXS\\)\\*ALBA[\\s&$>]*\\+[\\s&$>]*CR\\*\\(SMCR\\(INDXS\\)[\\s&$>]*\\+[\\s&$>]*CR\\*SMCRSQ\\(INDXS\\)\\)[\\s\\S]{0,2500}?SMDS\\(INDXS\\)\\*D\\*D[\\s&$>]*[\\s&$>]*\\+[\\s&$>]*SMDBAL\\(INDXS\\)\\*BAL/\\(ALOG\\(D\\+1\\.0\\)\\)[\\s\\S]{0,2500}?SMPCCF\\(INDXS\\)\\*PCCF\\(IPCCF\\)[\\s\\S]{0,2500}?DSQ=EXP\\(DDSS\\)[\\s\\S]{0,2500}?TEMDG=\\(SQRT\\(D\\*D\\+DSQ\\)-D\\)\\*2\\.[\\s\\S]{0,2500}?DSQNEW=\\(TEMDG\\+D\\)\\*\\*2\\.[\\s&$>]*-[\\s&$>]*D\\*D[\\s\\S]{0,2500}?XWT=1\\.[\\s\\S]{0,2500}?IF\\(D\\.GE\\.3\\)XWT=\\(10\\.-D\\)/7\\.[\\s\\S]{0,2500}?DDS=XWT\\*DDSS[\\s&$>]*\\+[\\s&$>]*\\(1\\.-XWT\\)\\*DDSL"
+ },
+ {
+  "id": "diam-dg-kt-f1",
+  "type": "regex_in_file",
+  "doc": "KT F1",
+  "file": "kt/dgf.f",
+  "regex": "CONSPP=[\\s&$>]*DGCON\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*COR\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*DGCCF\\(ISPC\\)\\*RELDEN[\\s\\S]{0,2500}?IF\\(ISPC\\.EQ\\.11\\)[\\s&$>]*CONSPP=DGCON\\(ISPC\\)\\+COR\\(ISPC\\)\\+\\.01\\*DGCCF\\(ISPC\\)\\*RELDEN[\\s\\S]{0,2500}?IF\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*11\\)BAL=\\(1\\.0-\\(PCT\\(I\\)/100\\.\\)\\)\\*BA/100[\\s\\S]{0,2500}?DGDBLS\\*BAL/\\(ALOG\\(D\\+1\\.0\\)\\)\\+DGCCF2\\*CCF2\\+DGD2\\*D\\*D\\+[\\s\\S]{0,2500}?DGLBAS\\*ALOG\\(BA\\)[\\s&$>]*\\+[\\s&$>]*DGPC1\\*PCCF1[\\s&$>]*\\+[\\s&$>]*DGPC2\\*PCCF1"
+ },
+ {
+  "id": "diam-dg-tt-pp",
+  "type": "regex_in_file",
+  "doc": "TT PP",
+  "file": "tt/dgf.f",
+  "regex": "CONSPP[\\s&$>]*=[\\s&$>]*CONSPP[\\s&$>]*-[\\s&$>]*0\\.257322\\*ALOG\\(BA\\)[\\s\\S]{0,2500}?CASE\\(10\\)[\\s\\S]{0,2500}?DDS=CONSPP[\\s&$>]*\\+DGLDS\\*ALOG\\(D\\)[\\s&$>]*\\+[\\s&$>]*CR\\*\\(DGCRS\\+CR\\*DGCRS2\\)[\\s\\S]{0,2500}?\\+[\\s&$>]*DGDSQS\\*D\\*D[\\s&$>]*[\\s&$>]*\\+[\\s&$>]*DGDBLS\\*PBAL/\\(ALOG\\(D\\+1\\.0\\)\\)"
+ },
+ {
+  "id": "diam-dg-tt-bi",
+  "type": "regex_in_file",
+  "doc": "TT BI MC",
+  "file": "tt/dgf.f",
+  "regex": "CASE\\(13,16\\)[\\s\\S]{0,2500}?DDS=CONSPP[\\s&$>]*\\+DGLDS\\*ALD[\\s&$>]*\\+[\\s&$>]*DGBALS\\*BAL[\\s&$>]*\\+[\\s&$>]*CR\\*\\(DGCRS\\+CR\\*DGCRS2\\)[\\s\\S]{0,2500}?\\+DGDSQS\\*D\\*D[\\s&$>]*[\\s&$>]*\\+[\\s&$>]*DGDBLS\\*BAL/\\(ALOG\\(D\\+1\\.0\\)\\)[\\s\\S]{0,2500}?\\+DGPTCC\\*PCCF\\(ITRE\\(I\\)\\)[\\s\\S]{0,2500}?\\+DGBA\\(ISPC\\)\\*BA"
+ },
+ {
+  "id": "diam-dg-so-dummy",
+  "type": "regex_in_file",
+  "doc": "SO SF dummy and ES",
+  "file": "so/dgf.f",
+  "regex": "IF[\\s&$>]*\\(ISPC\\.EQ\\.14\\)THEN[\\s\\S]{0,2500}?DUMMY=-0\\.799079[\\s\\S]{0,2500}?IF\\(ISPC\\.EQ\\.8\\)DDS=DDS\\+0\\.49649\\*HOAVH"
+ },
+ {
+  "id": "diam-dg-so-cases",
+  "type": "regex_in_file",
+  "doc": "SO cases",
+  "file": "so/dgf.f",
+  "regex": "IF\\(ISPC\\.EQ\\.11\\)THEN[\\s\\S]{0,2500}?ELSEIF\\(ISPC\\.EQ\\.24\\)THEN[\\s\\S]{0,2500}?ELSEIF\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*22\\)[\\s&$>]*THEN"
+ },
+ {
+  "id": "diam-dg-ec-f1b",
+  "type": "regex_in_file",
+  "doc": "EC F1 b",
+  "file": "ec/dgf.f",
+  "regex": "CASE\\(11,13:15,17:21,23:30,32\\)[\\s\\S]{0,2500}?\\+[\\s&$>]*DGPCCF\\(ISPC\\)\\*PCCF\\(IPCCF\\)[\\s&$>]*\\+[\\s&$>]*DGBA\\(ISPC\\)\\*BA[\\s\\S]{0,2500}?IF\\(ISPC\\.EQ\\.11\\)[\\s&$>]*DDS[\\s&$>]*=[\\s&$>]*DDS[\\s&$>]*-[\\s&$>]*0\\.000358\\*RELHT[\\s\\S]{0,2500}?IF\\(ISPC\\.EQ\\.28\\)[\\s&$>]*DDS[\\s&$>]*=[\\s&$>]*DDS[\\s&$>]*-[\\s&$>]*0\\.00326\\*BAL"
+ },
+ {
+  "id": "diam-dg-wc-rwdglt",
+  "type": "regex_in_file",
+  "doc": "WC redwood increment",
+  "file": "wc/dgf.f",
+  "regex": "DGLT[\\s&$>]*=[\\s&$>]*EXP\\(CONSPP[\\s&$>]*\\+[\\s&$>]*0\\.185911\\*LOG\\(D\\)[\\s&$>]*-0\\.000073\\*D\\*D[\\s\\S]{0,2500}?-0\\.001796\\*PBAL[\\s&$>]*-[\\s&$>]*0\\.42078\\*PRD[\\s&$>]*\\+[\\s&$>]*0\\.589318\\*LOG\\(CR\\*100\\)[\\s\\S]{0,2500}?-0\\.000926\\*SLOPE\\*100[\\s&$>]*-[\\s&$>]*0\\.002203\\*\\(SLOPE\\*100\\)\\*COS\\(ASPECT\\)[\\s\\S]{0,2500}?TEMPD1[\\s&$>]*=[\\s&$>]*D[\\s&$>]*\\*[\\s&$>]*BRAT[\\s\\S]{0,2500}?DUP[\\s&$>]*=[\\s&$>]*D[\\s&$>]*\\+[\\s&$>]*DGLT[\\s\\S]{0,2500}?TEMPD2[\\s&$>]*=[\\s&$>]*DUP[\\s&$>]*\\*[\\s&$>]*BRAT[\\s\\S]{0,2500}?DDS[\\s&$>]*=[\\s&$>]*LOG\\(TEMPD2\\*\\*2[\\s&$>]*-[\\s&$>]*TEMPD1\\*\\*2\\)"
+ },
+ {
+  "id": "diam-dg-pn-rwdglt",
+  "type": "regex_in_file",
+  "doc": "PN redwood increment",
+  "file": "pn/dgf.f",
+  "regex": "DGLT[\\s&$>]*=[\\s&$>]*EXP\\(CONSPP[\\s&$>]*\\+[\\s&$>]*0\\.185911\\*LOG\\(D\\)[\\s&$>]*-0\\.000073\\*D\\*D[\\s\\S]{0,2500}?-0\\.001796\\*PBAL[\\s&$>]*-[\\s&$>]*0\\.42078\\*PRD[\\s&$>]*\\+[\\s&$>]*0\\.589318\\*LOG\\(CR\\*100\\)[\\s\\S]{0,2500}?-0\\.000926\\*SLOPE\\*100[\\s&$>]*-[\\s&$>]*0\\.002203\\*\\(SLOPE\\*100\\)\\*COS\\(ASPECT\\)[\\s\\S]{0,2500}?TEMPD1[\\s&$>]*=[\\s&$>]*D[\\s&$>]*\\*[\\s&$>]*BRAT[\\s\\S]{0,2500}?DUP[\\s&$>]*=[\\s&$>]*D[\\s&$>]*\\+[\\s&$>]*DGLT[\\s\\S]{0,2500}?TEMPD2[\\s&$>]*=[\\s&$>]*DUP[\\s&$>]*\\*[\\s&$>]*BRAT[\\s\\S]{0,2500}?DDS[\\s&$>]*=[\\s&$>]*LOG\\(TEMPD2\\*\\*2[\\s&$>]*-[\\s&$>]*TEMPD1\\*\\*2\\)"
+ },
+ {
+  "id": "diam-dg-hi-rwdglt",
+  "type": "regex_in_file",
+  "doc": "HI redwood increment",
+  "file": "hi/dgf.f",
+  "regex": "DGLT[\\s&$>]*=[\\s&$>]*EXP\\(CONSPP[\\s&$>]*\\+[\\s&$>]*0\\.185911\\*LOG\\(D\\)[\\s&$>]*-0\\.000073\\*D\\*D[\\s\\S]{0,2500}?-0\\.001796\\*PBAL[\\s&$>]*-[\\s&$>]*0\\.42078\\*PRD[\\s&$>]*\\+[\\s&$>]*0\\.589318\\*LOG\\(CR\\*100\\)[\\s\\S]{0,2500}?-0\\.000926\\*SLOPE\\*100[\\s&$>]*-[\\s&$>]*0\\.002203\\*\\(SLOPE\\*100\\)\\*COS\\(ASPECT\\)[\\s\\S]{0,2500}?TEMPD1[\\s&$>]*=[\\s&$>]*D[\\s&$>]*\\*[\\s&$>]*BRAT[\\s\\S]{0,2500}?DUP[\\s&$>]*=[\\s&$>]*D[\\s&$>]*\\+[\\s&$>]*DGLT[\\s\\S]{0,2500}?TEMPD2[\\s&$>]*=[\\s&$>]*DUP[\\s&$>]*\\*[\\s&$>]*BRAT[\\s\\S]{0,2500}?DDS[\\s&$>]*=[\\s&$>]*LOG\\(TEMPD2\\*\\*2[\\s&$>]*-[\\s&$>]*TEMPD1\\*\\*2\\)"
+ },
+ {
+  "id": "diam-dg-op-rwdglt",
+  "type": "regex_in_file",
+  "doc": "OP redwood increment",
+  "file": "op/dgf.f",
+  "regex": "DGLT[\\s&$>]*=[\\s&$>]*EXP\\(CONSPP[\\s&$>]*\\+[\\s&$>]*0\\.185911\\*LOG\\(D\\)[\\s&$>]*-0\\.000073\\*D\\*D[\\s\\S]{0,2500}?-0\\.001796\\*PBAL[\\s&$>]*-[\\s&$>]*0\\.42078\\*PRD[\\s&$>]*\\+[\\s&$>]*0\\.589318\\*LOG\\(CR\\*100\\)[\\s\\S]{0,2500}?-0\\.000926\\*SLOPE\\*100[\\s&$>]*-[\\s&$>]*0\\.002203\\*\\(SLOPE\\*100\\)\\*COS\\(ASPECT\\)[\\s\\S]{0,2500}?TEMPD1[\\s&$>]*=[\\s&$>]*D[\\s&$>]*\\*[\\s&$>]*BRAT[\\s\\S]{0,2500}?DUP[\\s&$>]*=[\\s&$>]*D[\\s&$>]*\\+[\\s&$>]*DGLT[\\s\\S]{0,2500}?TEMPD2[\\s&$>]*=[\\s&$>]*DUP[\\s&$>]*\\*[\\s&$>]*BRAT[\\s\\S]{0,2500}?DDS[\\s&$>]*=[\\s&$>]*LOG\\(TEMPD2\\*\\*2[\\s&$>]*-[\\s&$>]*TEMPD1\\*\\*2\\)"
+ },
+ {
+  "id": "diam-dg-ca-rwdglt",
+  "type": "regex_in_file",
+  "doc": "CA redwood increment",
+  "file": "ca/dgf.f",
+  "regex": "DGLT[\\s&$>]*=[\\s&$>]*EXP\\(CONSPP[\\s&$>]*\\+[\\s&$>]*0\\.185911\\*LOG\\(D\\)[\\s&$>]*-0\\.000073\\*D\\*D[\\s\\S]{0,2500}?-0\\.001796\\*PBAL[\\s&$>]*-[\\s&$>]*0\\.42078\\*PRD[\\s&$>]*\\+[\\s&$>]*0\\.589318\\*LOG\\(CR\\*100\\)[\\s\\S]{0,2500}?-0\\.000926\\*SLOPE\\*100[\\s&$>]*-[\\s&$>]*0\\.002203\\*\\(SLOPE\\*100\\)\\*COS\\(ASPECT\\)[\\s\\S]{0,2500}?TEMPD1[\\s&$>]*=[\\s&$>]*D[\\s&$>]*\\*[\\s&$>]*BRAT[\\s\\S]{0,2500}?DUP[\\s&$>]*=[\\s&$>]*D[\\s&$>]*\\+[\\s&$>]*DGLT[\\s\\S]{0,2500}?TEMPD2[\\s&$>]*=[\\s&$>]*DUP[\\s&$>]*\\*[\\s&$>]*BRAT[\\s\\S]{0,2500}?DDS[\\s&$>]*=[\\s&$>]*LOG\\(TEMPD2\\*\\*2[\\s&$>]*-[\\s&$>]*TEMPD1\\*\\*2\\)"
+ },
+ {
+  "id": "diam-dg-oc-rwdglt",
+  "type": "regex_in_file",
+  "doc": "OC redwood increment",
+  "file": "oc/dgf.f",
+  "regex": "DGLT[\\s&$>]*=[\\s&$>]*EXP\\(CONSPP[\\s&$>]*\\+[\\s&$>]*0\\.185911\\*LOG\\(D\\)[\\s&$>]*-0\\.000073\\*D\\*D[\\s\\S]{0,2500}?-0\\.001796\\*PBAL[\\s&$>]*-[\\s&$>]*0\\.42078\\*PRD[\\s&$>]*\\+[\\s&$>]*0\\.589318\\*LOG\\(CR\\*100\\)[\\s\\S]{0,2500}?-0\\.000926\\*SLOPE\\*100[\\s&$>]*-[\\s&$>]*0\\.002203\\*\\(SLOPE\\*100\\)\\*COS\\(ASPECT\\)[\\s\\S]{0,2500}?TEMPD1[\\s&$>]*=[\\s&$>]*D[\\s&$>]*\\*[\\s&$>]*BRAT[\\s\\S]{0,2500}?DUP[\\s&$>]*=[\\s&$>]*D[\\s&$>]*\\+[\\s&$>]*DGLT[\\s\\S]{0,2500}?TEMPD2[\\s&$>]*=[\\s&$>]*DUP[\\s&$>]*\\*[\\s&$>]*BRAT[\\s\\S]{0,2500}?DDS[\\s&$>]*=[\\s&$>]*LOG\\(TEMPD2\\*\\*2[\\s&$>]*-[\\s&$>]*TEMPD1\\*\\*2\\)"
+ },
+ {
+  "id": "diam-dg-nc-rwdglt",
+  "type": "regex_in_file",
+  "doc": "NC redwood increment",
+  "file": "nc/dgf.f",
+  "regex": "DGLT[\\s&$>]*=[\\s&$>]*EXP\\(CONSPP[\\s&$>]*\\+[\\s&$>]*0\\.185911\\*LOG\\(D\\)[\\s&$>]*-0\\.000073\\*D\\*D[\\s\\S]{0,2500}?-0\\.001796\\*PBAL[\\s&$>]*-[\\s&$>]*0\\.42078\\*PRD[\\s&$>]*\\+[\\s&$>]*0\\.589318\\*LOG\\(CR\\*100\\)[\\s\\S]{0,2500}?-0\\.000926\\*SLOPE\\*100[\\s&$>]*-[\\s&$>]*0\\.002203\\*\\(SLOPE\\*100\\)\\*COS\\(ASPECT\\)[\\s\\S]{0,2500}?TEMPD1[\\s&$>]*=[\\s&$>]*D[\\s&$>]*\\*[\\s&$>]*BRAT[\\s\\S]{0,2500}?DUP[\\s&$>]*=[\\s&$>]*D[\\s&$>]*\\+[\\s&$>]*DGLT[\\s\\S]{0,2500}?TEMPD2[\\s&$>]*=[\\s&$>]*DUP[\\s&$>]*\\*[\\s&$>]*BRAT[\\s\\S]{0,2500}?DDS[\\s&$>]*=[\\s&$>]*LOG\\(TEMPD2\\*\\*2[\\s&$>]*-[\\s&$>]*TEMPD1\\*\\*2\\)"
+ },
+ {
+  "id": "diam-dg-ws-rwdglt",
+  "type": "regex_in_file",
+  "doc": "WS redwood increment",
+  "file": "ws/dgf.f",
+  "regex": "DGLT[\\s&$>]*=[\\s&$>]*EXP\\(CONSPP[\\s&$>]*\\+[\\s&$>]*0\\.185911\\*LOG\\(D\\)[\\s&$>]*-0\\.000073\\*D\\*D[\\s\\S]{0,2500}?-0\\.001796\\*PBAL[\\s&$>]*-[\\s&$>]*0\\.42078\\*PRD[\\s&$>]*\\+[\\s&$>]*0\\.589318\\*LOG\\(CR\\*100\\)[\\s\\S]{0,2500}?-0\\.000926\\*SLOPE\\*100[\\s&$>]*-[\\s&$>]*0\\.002203\\*\\(SLOPE\\*100\\)\\*COS\\(ASPECT\\)[\\s\\S]{0,2500}?TEMPD1[\\s&$>]*=[\\s&$>]*D[\\s&$>]*\\*[\\s&$>]*BRAT[\\s\\S]{0,2500}?DUP[\\s&$>]*=[\\s&$>]*D[\\s&$>]*\\+[\\s&$>]*DGLT[\\s\\S]{0,2500}?TEMPD2[\\s&$>]*=[\\s&$>]*DUP[\\s&$>]*\\*[\\s&$>]*BRAT[\\s\\S]{0,2500}?DDS[\\s&$>]*=[\\s&$>]*LOG\\(TEMPD2\\*\\*2[\\s&$>]*-[\\s&$>]*TEMPD1\\*\\*2\\)"
+ },
+ {
+  "id": "diam-dg-nc-sp",
+  "type": "regex_in_file",
+  "doc": "NC SP IC RF",
+  "file": "nc/dgf.f",
+  "regex": "CRID[\\s&$>]*=[\\s&$>]*\\(\\(ICR\\(I\\)\\*ICR\\(I\\)\\)/\\(ALOG\\(D\\+1\\.0\\)\\)\\)/1000\\.0[\\s\\S]{0,2500}?IF\\(D[\\s&$>]*\\.LT\\.[\\s&$>]*2\\.0\\)CRID[\\s&$>]*=[\\s&$>]*1\\.8[\\s\\S]{0,2500}?DDS[\\s&$>]*=[\\s&$>]*CONSPP[\\s&$>]*\\+[\\s&$>]*DGLD2\\(ISPC\\)\\*ALD[\\s&$>]*\\+[\\s&$>]*DGDSQ2\\(ISPC\\)\\*D\\*D/1000\\.0[\\s\\S]{0,2500}?\\+[\\s&$>]*DGCR2\\(ISPC\\)\\*CRID[\\s&$>]*\\+[\\s&$>]*DGDBA2\\(ISPC\\)\\*PBAL/\\(ALOG\\(D\\+1\\.0\\)\\)/100\\.0[\\s\\S]{0,2500}?\\+[\\s&$>]*DGBA2\\(ISPC\\)\\*ALPBA[\\s\\S]{0,2500}?IF\\(DDS[\\s&$>]*\\.LT\\.[\\s&$>]*-8\\.52\\)[\\s&$>]*DDS=-8\\.52[\\s\\S]{0,2500}?DDS=ALOG\\(TDDS/2\\.0\\)"
+ },
+ {
+  "id": "diam-dg-ws-41",
+  "type": "regex_in_file",
+  "doc": "WS MC",
+  "file": "ws/dgf.f",
+  "regex": "CASE[\\s&$>]*\\(41\\)[\\s\\S]{0,2500}?\\+[\\s&$>]*DGPCFS\\*PCCF\\(IPCCF\\)[\\s&$>]*\\+[\\s&$>]*DGHAHS\\*HOAVH[\\s&$>]*\\+[\\s&$>]*DGBAS\\*BA"
+ },
+ {
+  "id": "diam-dg-ws-oak",
+  "type": "regex_in_file",
+  "doc": "WS oaks and IC",
+  "file": "ws/dgf.f",
+  "regex": "ISPC\\.GE\\.28[\\s&$>]*\\.AND\\.[\\s&$>]*ISPC\\.LE\\.40\\)[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC\\.EQ\\.43[\\s\\S]{0,2500}?DDS=ALOG\\(TDDS\\*2\\.0\\)[\\s\\S]{0,2500}?IF\\(ISPC\\.EQ\\.5\\)THEN[\\s\\S]{0,2500}?DDS=DDS\\+0\\.30\\*\\(0\\.80\\+0\\.004\\*\\(SI-50\\.\\)\\)"
+ },
+ {
+  "id": "diam-dg-ws-gb",
+  "type": "regex_in_file",
+  "doc": "WS GB",
+  "file": "ws/dgf.f",
+  "regex": "CASE[\\s&$>]*\\(21\\)[\\s\\S]{0,2500}?IF\\(BATEM[\\s&$>]*\\.LT\\.[\\s&$>]*5\\.0\\)[\\s&$>]*BATEM[\\s&$>]*=[\\s&$>]*5\\.0[\\s\\S]{0,2500}?DF[\\s&$>]*=[\\s&$>]*0\\.25897[\\s&$>]*\\+[\\s&$>]*1\\.03129[\\s&$>]*\\*[\\s&$>]*DPP[\\s&$>]*-[\\s&$>]*0\\.0002025464[\\s&$>]*\\*[\\s&$>]*BATEM[\\s\\S]{0,2500}?IF\\(ISTAGF\\(ISPC\\)\\.NE\\.0\\)[\\s&$>]*DIAGR=DIAGR\\*DSTAG"
+ },
+ {
+  "id": "diam-dg-tt-dstag",
+  "type": "regex_in_file",
+  "doc": "TT stagnation",
+  "file": "tt/dgf.f",
+  "regex": "STDSDI=SUMTRE\\*\\(DGQMD/10\\.0\\)\\*\\*1\\.605[\\s\\S]{0,2500}?IF\\(RELSDI[\\s&$>]*\\.GT\\.[\\s&$>]*0\\.85\\)[\\s&$>]*RELSDI[\\s&$>]*=[\\s&$>]*0\\.85[\\s\\S]{0,2500}?IF\\(RELSDI[\\s&$>]*\\.GT\\.[\\s&$>]*0\\.7\\)[\\s&$>]*DSTAG[\\s&$>]*=[\\s&$>]*3\\.33333[\\s&$>]*\\*[\\s&$>]*\\(1\\.0[\\s&$>]*-[\\s&$>]*RELSDI\\)"
+ },
+ {
+  "id": "diam-dg-ut-dstag",
+  "type": "regex_in_file",
+  "doc": "UT stagnation",
+  "file": "ut/dgf.f",
+  "regex": "STDSDI=SUMTRE\\*\\(DGQMD/10\\.0\\)\\*\\*1\\.605[\\s\\S]{0,2500}?IF\\(RELSDI[\\s&$>]*\\.GT\\.[\\s&$>]*0\\.85\\)[\\s&$>]*RELSDI[\\s&$>]*=[\\s&$>]*0\\.85[\\s\\S]{0,2500}?IF\\(RELSDI[\\s&$>]*\\.GT\\.[\\s&$>]*0\\.7\\)[\\s&$>]*DSTAG[\\s&$>]*=[\\s&$>]*3\\.33333[\\s&$>]*\\*[\\s&$>]*\\(1\\.0[\\s&$>]*-[\\s&$>]*RELSDI\\)"
+ },
+ {
+  "id": "diam-dg-ws-dstag",
+  "type": "regex_in_file",
+  "doc": "WS stagnation",
+  "file": "ws/dgf.f",
+  "regex": "STDSDI=SUMTRE\\*\\(DGQMD/10\\.0\\)\\*\\*1\\.605[\\s\\S]{0,2500}?IF\\(RELSDI[\\s&$>]*\\.GT\\.[\\s&$>]*0\\.85\\)[\\s&$>]*RELSDI[\\s&$>]*=[\\s&$>]*0\\.85[\\s\\S]{0,2500}?IF\\(RELSDI[\\s&$>]*\\.GT\\.[\\s&$>]*0\\.7\\)[\\s&$>]*DSTAG[\\s&$>]*=[\\s&$>]*3\\.33333[\\s&$>]*\\*[\\s&$>]*\\(1\\.0[\\s&$>]*-[\\s&$>]*RELSDI\\)"
+ },
+ {
+  "id": "diam-dg-cr-dstag",
+  "type": "regex_in_file",
+  "doc": "CR stagnation",
+  "file": "cr/dgf.f",
+  "regex": "STDSDI=SUMTRE\\*\\(DGQMD/10\\.0\\)\\*\\*1\\.605[\\s\\S]{0,2500}?IF\\(RELSDI[\\s&$>]*\\.GT\\.[\\s&$>]*0\\.85\\)[\\s&$>]*RELSDI[\\s&$>]*=[\\s&$>]*0\\.85[\\s\\S]{0,2500}?IF\\(RELSDI[\\s&$>]*\\.GT\\.[\\s&$>]*0\\.7\\)[\\s&$>]*DSTAG[\\s&$>]*=[\\s&$>]*3\\.33333[\\s&$>]*\\*[\\s&$>]*\\(1\\.0[\\s&$>]*-[\\s&$>]*RELSDI\\)"
+ },
+ {
+  "id": "diam-dg-tt-sf",
+  "type": "regex_in_file",
+  "doc": "TT SF form",
+  "file": "tt/dgf.f",
+  "regex": "CASE\\(15,18\\)[\\s\\S]{0,2500}?IF\\(BATEM[\\s&$>]*\\.LT\\.[\\s&$>]*5\\.0\\)[\\s&$>]*BATEM[\\s&$>]*=[\\s&$>]*5\\.0[\\s\\S]{0,2500}?DF[\\s&$>]*=[\\s&$>]*\\(1\\.55986[\\s&$>]*\\+[\\s&$>]*1\\.01825[\\s&$>]*\\*[\\s&$>]*DPP[\\s&$>]*-[\\s&$>]*0\\.29342[\\s&$>]*\\*[\\s&$>]*ALOG\\(BATEM\\)[\\s\\S]{0,2500}?\\+[\\s&$>]*0\\.00672\\*SI[\\s&$>]*-[\\s&$>]*0\\.00073\\*BAUTBA\\)\\*1\\.05[\\s\\S]{0,2500}?IF\\(ISTAGF\\(ISPC\\)\\.NE\\.0\\)[\\s&$>]*DIAGR=DIAGR\\*DSTAG"
+ },
+ {
+  "id": "diam-dg-ut-sf",
+  "type": "regex_in_file",
+  "doc": "UT SF GB form",
+  "file": "ut/dgf.f",
+  "regex": "CASE\\(17:19,22\\)[\\s\\S]{0,2500}?IF\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*17\\)THEN[\\s\\S]{0,2500}?DF[\\s&$>]*=[\\s&$>]*0\\.25897[\\s&$>]*\\+[\\s&$>]*1\\.03129[\\s&$>]*\\*[\\s&$>]*DPP[\\s&$>]*-[\\s&$>]*0\\.0002025464[\\s&$>]*\\*[\\s&$>]*BATEM[\\s\\S]{0,2500}?IF\\(\\(DF-DPP\\)[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.0\\)[\\s&$>]*DF[\\s&$>]*=[\\s&$>]*DPP[\\s&$>]*\\+[\\s&$>]*1\\.0[\\s\\S]{0,2500}?DF[\\s&$>]*=[\\s&$>]*\\(1\\.55986[\\s&$>]*\\+[\\s&$>]*1\\.01825[\\s&$>]*\\*[\\s&$>]*DPP[\\s&$>]*-[\\s&$>]*0\\.29342[\\s&$>]*\\*[\\s&$>]*ALOG\\(BATEM\\)[\\s\\S]{0,2500}?\\+[\\s&$>]*0\\.00672\\*SI[\\s&$>]*-[\\s&$>]*0\\.00073\\*BAUTBA\\)\\*1\\.05"
+ },
+ {
+  "id": "diam-dg-ci-jun",
+  "type": "regex_in_file",
+  "doc": "CI juniper form",
+  "file": "ci/dgf.f",
+  "regex": "CASE[\\s&$>]*\\(14\\)[\\s\\S]{0,2500}?DF[\\s&$>]*=[\\s&$>]*0\\.25897[\\s&$>]*\\+[\\s&$>]*1\\.03129[\\s&$>]*\\*[\\s&$>]*DPP[\\s&$>]*-[\\s&$>]*0\\.0002025464[\\s&$>]*\\*[\\s&$>]*BATEM[\\s\\S]{0,2500}?\\+[\\s&$>]*0\\.00177[\\s&$>]*\\*[\\s&$>]*SI[\\s\\S]{0,2500}?DDS[\\s&$>]*=[\\s&$>]*ALOG\\([\\s&$>]*\\(DIAGR[\\s&$>]*\\*[\\s&$>]*\\(2\\.0[\\s&$>]*\\*[\\s&$>]*DPP[\\s&$>]*\\*[\\s&$>]*BARK[\\s&$>]*\\+[\\s&$>]*DIAGR\\)\\)[\\s&$>]*\\)[\\s&$>]*\\+[\\s&$>]*CONSPP"
+ },
+ {
+  "id": "diam-dg-tt-jun",
+  "type": "regex_in_file",
+  "doc": "TT juniper form",
+  "file": "tt/dgf.f",
+  "regex": "CASE\\(4,11,12\\)[\\s\\S]{0,2500}?DF[\\s&$>]*=[\\s&$>]*0\\.25897[\\s&$>]*\\+[\\s&$>]*1\\.03129[\\s&$>]*\\*[\\s&$>]*DPP[\\s&$>]*-[\\s&$>]*0\\.0002025464[\\s&$>]*\\*[\\s&$>]*BATEM[\\s\\S]{0,2500}?\\+[\\s&$>]*0\\.00177[\\s&$>]*\\*[\\s&$>]*SI[\\s\\S]{0,2500}?DDS[\\s&$>]*=[\\s&$>]*ALOG\\([\\s&$>]*\\(DIAGR[\\s&$>]*\\*[\\s&$>]*\\(2\\.0[\\s&$>]*\\*[\\s&$>]*DPP[\\s&$>]*\\*[\\s&$>]*BARK[\\s&$>]*\\+[\\s&$>]*DIAGR\\)\\)[\\s&$>]*\\)[\\s&$>]*\\+[\\s&$>]*CONSPP"
+ },
+ {
+  "id": "diam-dg-ut-jun",
+  "type": "regex_in_file",
+  "doc": "UT juniper form",
+  "file": "ut/dgf.f",
+  "regex": "CASE\\(11:16,24\\)[\\s\\S]{0,2500}?DF[\\s&$>]*=[\\s&$>]*0\\.25897[\\s&$>]*\\+[\\s&$>]*1\\.03129[\\s&$>]*\\*[\\s&$>]*DPP[\\s&$>]*-[\\s&$>]*0\\.0002025464[\\s&$>]*\\*[\\s&$>]*BATEM[\\s\\S]{0,2500}?\\+[\\s&$>]*0\\.00177[\\s&$>]*\\*[\\s&$>]*SI[\\s\\S]{0,2500}?DDS[\\s&$>]*=[\\s&$>]*ALOG\\([\\s&$>]*\\(DIAGR[\\s&$>]*\\*[\\s&$>]*\\(2\\.0[\\s&$>]*\\*[\\s&$>]*DPP[\\s&$>]*\\*[\\s&$>]*BARK[\\s&$>]*\\+[\\s&$>]*DIAGR\\)\\)[\\s&$>]*\\)[\\s&$>]*\\+[\\s&$>]*CONSPP"
+ },
+ {
+  "id": "diam-dg-so-jun",
+  "type": "regex_in_file",
+  "doc": "SO juniper form",
+  "file": "so/dgf.f",
+  "regex": "IF\\(ISPC\\.EQ\\.11\\)THEN[\\s\\S]{0,2500}?DF[\\s&$>]*=[\\s&$>]*0\\.25897[\\s&$>]*\\+[\\s&$>]*1\\.03129[\\s&$>]*\\*[\\s&$>]*DPP[\\s&$>]*-[\\s&$>]*0\\.0002025464[\\s&$>]*\\*[\\s&$>]*BATEM[\\s\\S]{0,2500}?\\+[\\s&$>]*0\\.00177[\\s&$>]*\\*[\\s&$>]*SI[\\s\\S]{0,2500}?DDS[\\s&$>]*=[\\s&$>]*ALOG\\([\\s&$>]*\\(DIAGR[\\s&$>]*\\*[\\s&$>]*\\(2\\.0[\\s&$>]*\\*[\\s&$>]*DPP[\\s&$>]*\\*[\\s&$>]*BARK[\\s&$>]*\\+[\\s&$>]*DIAGR\\)\\)[\\s&$>]*\\)[\\s&$>]*\\+[\\s&$>]*CONSPP"
+ },
+ {
+  "id": "diam-dg-bm-jun",
+  "type": "regex_in_file",
+  "doc": "BM juniper form",
+  "file": "bm/dgf.f",
+  "regex": "IF\\(ISPC\\.[\\s&$>]*EQ\\.[\\s&$>]*6\\)THEN[\\s\\S]{0,2500}?DF[\\s&$>]*=[\\s&$>]*0\\.25897[\\s&$>]*\\+[\\s&$>]*1\\.03129[\\s&$>]*\\*[\\s&$>]*DPP[\\s&$>]*-[\\s&$>]*0\\.0002025464[\\s&$>]*\\*[\\s&$>]*BATEM[\\s\\S]{0,2500}?\\+[\\s&$>]*0\\.00177[\\s&$>]*\\*[\\s&$>]*SI[\\s\\S]{0,2500}?DDS[\\s&$>]*=[\\s&$>]*ALOG\\([\\s&$>]*\\(DIAGR[\\s&$>]*\\*[\\s&$>]*\\(2\\.0[\\s&$>]*\\*[\\s&$>]*DPP[\\s&$>]*\\*[\\s&$>]*BARK[\\s&$>]*\\+[\\s&$>]*DIAGR\\)\\)[\\s&$>]*\\)[\\s&$>]*\\+[\\s&$>]*CONSPP"
+ },
+ {
+  "id": "diam-dg-em-co",
+  "type": "regex_in_file",
+  "doc": "EM CO form",
+  "file": "em/dgf.f",
+  "regex": "ISPC\\.EQ\\.11[\\s&$>]*\\.OR\\.[\\s&$>]*\\(ISPC\\.GE\\.13[\\s&$>]*\\.AND\\.[\\s&$>]*ISPC\\.LE\\.16\\)[\\s\\S]{0,2500}?DF[\\s&$>]*=[\\s&$>]*0\\.24506[\\s&$>]*\\+[\\s&$>]*1\\.01291[\\s&$>]*\\*[\\s&$>]*DPP[\\s&$>]*-[\\s&$>]*0\\.00084659[\\s&$>]*\\*[\\s&$>]*BA[\\s\\S]{0,2500}?\\+[\\s&$>]*0\\.00631\\*SI[\\s\\S]{0,2500}?DF[\\s&$>]*\\.GT\\.[\\s&$>]*36\\.\\)[\\s&$>]*DF[\\s&$>]*=[\\s&$>]*36\\.[\\s\\S]{0,2500}?DDS[\\s&$>]*=[\\s&$>]*DDS\\+COR\\(ISPC\\)\\+DGCON\\(ISPC\\)"
+ },
+ {
+  "id": "diam-dg-ci-co",
+  "type": "regex_in_file",
+  "doc": "CI CO form",
+  "file": "ci/dgf.f",
+  "regex": "CASE\\(17,19\\)[\\s\\S]{0,2500}?DF[\\s&$>]*=[\\s&$>]*0\\.24506[\\s&$>]*\\+[\\s&$>]*1\\.01291[\\s&$>]*\\*[\\s&$>]*DPP[\\s&$>]*-[\\s&$>]*0\\.00084659[\\s&$>]*\\*[\\s&$>]*BA[\\s\\S]{0,2500}?\\+[\\s&$>]*0\\.00631\\*SI[\\s\\S]{0,2500}?DF[\\s&$>]*\\.GT\\.[\\s&$>]*36\\.\\)[\\s&$>]*DF[\\s&$>]*=[\\s&$>]*36\\.[\\s\\S]{0,2500}?DDS[\\s&$>]*=[\\s&$>]*DDS\\+COR\\(ISPC\\)\\+DGCON\\(ISPC\\)"
+ },
+ {
+  "id": "diam-dg-so-aspen",
+  "type": "regex_in_file",
+  "doc": "SO aspen",
+  "file": "so/dgf.f",
+  "regex": "ELSEIF\\(ISPC\\.EQ\\.24\\)THEN[\\s\\S]{0,2500}?CALL[\\s&$>]*DGFASP\\(D,ASPDG,CR,BARK,SI,DEBUG\\)[\\s\\S]{0,2500}?DDS[\\s&$>]*=[\\s&$>]*ASPDG[\\s&$>]*\\+[\\s&$>]*ALOG\\(COR2\\(ISPC\\)\\)[\\s&$>]*\\+[\\s&$>]*COR\\(ISPC\\)"
+ },
+ {
+  "id": "diam-dg-sn-ftgrp",
+  "type": "regex_in_file",
+  "doc": "SN forest type groups",
+  "file": "sn/dgf.f",
+  "regex": "IFORTP[\\s&$>]*\\.EQ\\.[\\s&$>]*701\\)[\\s&$>]*\\.OR\\.[\\s&$>]*\\(IFORTP[\\s&$>]*\\.EQ\\.[\\s&$>]*801\\)[\\s&$>]*\\.OR\\.[\\s\\S]{0,2500}?IFORTP[\\s&$>]*\\.EQ\\.[\\s&$>]*805[\\s\\S]{0,2500}?KNOHD=[\\s&$>]*1[\\s\\S]{0,2500}?IFORTP[\\s&$>]*\\.EQ\\.[\\s&$>]*104[\\s\\S]{0,2500}?KSFHP=[\\s&$>]*1[\\s\\S]{0,2500}?IFORTP[\\s&$>]*\\.EQ\\.[\\s&$>]*141[\\s\\S]{0,2500}?KYLPN=[\\s&$>]*1[\\s\\S]{0,2500}?IFORTP[\\s&$>]*\\.EQ\\.[\\s&$>]*165[\\s\\S]{0,2500}?KOKPN=[\\s&$>]*1[\\s\\S]{0,2500}?IFORTP[\\s&$>]*\\.EQ\\.[\\s&$>]*501[\\s\\S]{0,2500}?KUPOK=[\\s&$>]*1[\\s\\S]{0,2500}?IFORTP[\\s&$>]*\\.EQ\\.[\\s&$>]*168[\\s\\S]{0,2500}?KLOHD=[\\s&$>]*1[\\s\\S]{0,2500}?IFORTP[\\s&$>]*\\.EQ\\.[\\s&$>]*103[\\s\\S]{0,2500}?KUPHD=[\\s&$>]*1"
+ },
+ {
+  "id": "diam-dg-ak-base",
+  "type": "regex_in_file",
+  "doc": "AK BASEDG",
+  "file": "ak/dgf.f",
+  "regex": "TEMEL[\\s&$>]*=[\\s&$>]*ELEV[\\s&$>]*\\*[\\s&$>]*100\\.0[\\s\\S]{0,2500}?TEMSLP[\\s&$>]*=[\\s&$>]*SLOPE[\\s&$>]*\\*[\\s&$>]*100\\.0[\\s\\S]{0,2500}?TEMSASP[\\s&$>]*=[\\s&$>]*TEMSLP[\\s&$>]*\\*[\\s&$>]*COS\\(ASPECT\\)[\\s\\S]{0,2500}?DGEL\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*TEMEL[\\s\\S]{0,2500}?DGSLOP\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*TEMSLP[\\s\\S]{0,2500}?DGSASP\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*TEMSASP[\\s\\S]{0,2500}?DGLNSI\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*LOG\\(SSITE\\)[\\s\\S]{0,2500}?DGDISQ\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*D2[\\s\\S]{0,2500}?DGLD\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*LOG\\(D\\)[\\s\\S]{0,2500}?DGDBAL\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*PBAL[\\s\\S]{0,2500}?DGRD\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*PRD[\\s\\S]{0,2500}?DGLNCR\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*LOG\\(CR\\)[\\s\\S]{0,2500}?BASEDG[\\s&$>]*=[\\s&$>]*\\(EXP\\(DGCONB1\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*DGCOMP2[\\s&$>]*\\+[\\s&$>]*DGCOMP1\\)\\)"
+ },
+ {
+  "id": "diam-dg-ak-dds",
+  "type": "regex_in_file",
+  "doc": "AK DDS",
+  "file": "ak/dgf.f",
+  "regex": "DGPRED[\\s&$>]*=[\\s&$>]*YR[\\s&$>]*\\*[\\s&$>]*BASEDG[\\s&$>]*\\*[\\s&$>]*PFMOD[\\s\\S]{0,2500}?CASE\\(14,21,23\\)[\\s\\S]{0,2500}?DGPRED[\\s&$>]*=[\\s&$>]*DGPRED[\\s&$>]*\\*[\\s&$>]*0\\.45[\\s\\S]{0,2500}?CASE\\(22\\)[\\s\\S]{0,2500}?DGPRED[\\s&$>]*=[\\s&$>]*DGPRED[\\s&$>]*\\*[\\s&$>]*0\\.65[\\s\\S]{0,2500}?TEMPD1[\\s&$>]*=[\\s&$>]*D[\\s&$>]*\\*[\\s&$>]*BRAT[\\s\\S]{0,2500}?DUP[\\s&$>]*=[\\s&$>]*D[\\s&$>]*\\+[\\s&$>]*DGPRED[\\s\\S]{0,2500}?TEMPD2[\\s&$>]*=[\\s&$>]*DUP[\\s&$>]*\\*[\\s&$>]*BRAT[\\s\\S]{0,2500}?DDS[\\s&$>]*=[\\s&$>]*LOG\\(TEMPD2\\*\\*2[\\s&$>]*-[\\s&$>]*TEMPD1\\*\\*2\\)\\+COR\\(ISPC\\)\\+DGCON\\(ISPC\\)"
+ },
+ {
+  "id": "diam-dg-cs-eq",
+  "type": "regex_in_file",
+  "doc": "CS equation",
+  "file": "cs/dgf.f",
+  "regex": "DDS=[\\s&$>]*CONSPP[\\s\\S]{0,2500}?INTERC\\(ISPC\\)[\\s\\S]{0,2500}?VDBHC\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*1\\./D[\\s\\S]{0,2500}?DBHC\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*D[\\s\\S]{0,2500}?DBH2C\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*D[\\s&$>]*\\*[\\s&$>]*D[\\s\\S]{0,2500}?RDBHC\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*RELDBH[\\s\\S]{0,2500}?RDBHSQC\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*RELDBHSQ[\\s\\S]{0,2500}?CRWNC\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*CR[\\s\\S]{0,2500}?CRSQC\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*CR\\*CR[\\s\\S]{0,2500}?SBAC\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*BAGE5[\\s\\S]{0,2500}?BALC\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*BAL[\\s\\S]{0,2500}?SITEC\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*SITEAR\\(ISPC\\)[\\s\\S]{0,2500}?DIAGRO=[\\s&$>]*SQRT\\(DBH\\(I\\)\\*DBH\\(I\\)\\+EXP\\(DDS\\)\\)-DBH\\(I\\)[\\s\\S]{0,2500}?DIAGRI=[\\s&$>]*DIAGRO\\*BARK[\\s\\S]{0,2500}?DDS=ALOG\\(\\(\\(DBH\\(I\\)\\*BARK\\+DIAGRI\\)\\*\\*2\\.0\\)-\\(DBH\\(I\\)\\*BARK\\)\\*\\*2\\.0\\)"
+ },
+ {
+  "id": "diam-dg-cs-lim",
+  "type": "regex_in_file",
+  "doc": "CS limits",
+  "file": "cs/dgf.f",
+  "regex": "CASE\\(50\\)[\\s\\S]{0,2500}?QMDGE5=12\\.[\\s\\S]{0,2500}?CASE\\(3,10:13\\)[\\s\\S]{0,2500}?QMDGE5=13\\.[\\s\\S]{0,2500}?CASE\\(14:17,28,53:56\\)[\\s\\S]{0,2500}?QMDGE5=25\\.[\\s\\S]{0,2500}?CASE\\(24\\)[\\s\\S]{0,2500}?QMDGE5=40\\.[\\s\\S]{0,2500}?CASE\\(51\\)[\\s\\S]{0,2500}?QMDGE5=11\\.[\\s\\S]{0,2500}?CASE\\(44:46,[\\s&$>]*59\\)[\\s\\S]{0,2500}?QMDGE5=20\\.[\\s\\S]{0,2500}?CASE\\(48:49\\)[\\s\\S]{0,2500}?QMDGE5=30\\.[\\s\\S]{0,2500}?CASE\\(91\\)[\\s\\S]{0,2500}?QMDGE5=17\\.[\\s\\S]{0,2500}?CASE\\(7\\)[\\s\\S]{0,2500}?CR=50\\.[\\s\\S]{0,2500}?CASE\\(8:10\\)[\\s\\S]{0,2500}?CR=75\\.[\\s\\S]{0,2500}?CASE\\(28,41\\)[\\s\\S]{0,2500}?CR=60\\.[\\s\\S]{0,2500}?CASE\\(44:46\\)[\\s\\S]{0,2500}?CR=80\\.[\\s\\S]{0,2500}?CASE\\(32,78:84\\)[\\s\\S]{0,2500}?CR=85\\."
+ },
+ {
+  "id": "diam-dg-ls-lim",
+  "type": "regex_in_file",
+  "doc": "LS limits",
+  "file": "ls/dgf.f",
+  "regex": "CASE\\(1,2,10,37:39,59\\)[\\s\\S]{0,2500}?QMDGE5=13\\.[\\s\\S]{0,2500}?CASE\\(11\\)[\\s\\S]{0,2500}?QMDGE5=15\\.[\\s\\S]{0,2500}?CASE\\(17,30:33\\)[\\s\\S]{0,2500}?QMDGE5=25\\.[\\s\\S]{0,2500}?CASE\\(17\\)[\\s\\S]{0,2500}?CR=60\\.[\\s\\S]{0,2500}?CASE\\(60,65\\)[\\s\\S]{0,2500}?CR=85\\."
+ },
+ {
+  "id": "diam-dg-on-eq",
+  "type": "regex_in_file",
+  "doc": "ON equation",
+  "file": "canada/on/dgf.f",
+  "regex": "X1[\\s&$>]*=[\\s&$>]*-[\\s&$>]*\\(B0\\(KSP\\)\\)[\\s\\S]{0,2500}?-[\\s&$>]*\\(BBAL\\(KSP\\)[\\s&$>]*[\\s&$>]*\\*[\\s&$>]*BALM\\)[\\s\\S]{0,2500}?-[\\s&$>]*\\(BHT\\(KSP\\)[\\s&$>]*[\\s&$>]*[\\s&$>]*\\*[\\s&$>]*HTM\\)[\\s\\S]{0,2500}?-[\\s&$>]*\\(BSI\\(KSP\\)[\\s&$>]*[\\s&$>]*[\\s&$>]*\\*[\\s&$>]*SIM\\)[\\s\\S]{0,2500}?-[\\s&$>]*\\(BBA\\(KSP\\)[\\s&$>]*[\\s&$>]*[\\s&$>]*\\*[\\s&$>]*BAM\\)[\\s\\S]{0,2500}?-[\\s&$>]*\\(BDBHQ\\(KSP\\)[\\s&$>]*\\*[\\s&$>]*QMDM\\)[\\s\\S]{0,2500}?-[\\s&$>]*\\(BAGS\\(KSP\\)[\\s&$>]*[\\s&$>]*\\*[\\s&$>]*REAL\\(AGS\\)\\)[\\s\\S]{0,2500}?DO[\\s&$>]*ILOOP[\\s&$>]*=[\\s&$>]*1,10[\\s\\S]{0,2500}?DGLN[\\s&$>]*=[\\s&$>]*X1[\\s\\S]{0,2500}?\\(B1\\(KSP\\)[\\s&$>]*\\*[\\s&$>]*LOG\\(DBHM\\)\\)[\\s\\S]{0,2500}?-[\\s&$>]*\\(B2\\(KSP\\)[\\s&$>]*\\*[\\s&$>]*DBHM\\)[\\s\\S]{0,2500}?DELD[\\s&$>]*=[\\s&$>]*MIN\\(MAX\\(DGLN,-5\\.0\\),5\\.0\\)[\\s\\S]{0,2500}?DELD[\\s&$>]*=[\\s&$>]*EXP\\(DELD\\)[\\s\\S]{0,2500}?DELD[\\s&$>]*=[\\s&$>]*MIN\\(MAX\\(DELD,0\\.0001\\),B95\\(KSP\\)\\)[\\s\\S]{0,2500}?DBHM[\\s&$>]*=[\\s&$>]*DBHM[\\s&$>]*\\+[\\s&$>]*DELD"
+ },
+ {
+  "id": "diam-dg-on-final",
+  "type": "regex_in_file",
+  "doc": "ON final loop",
+  "file": "canada/on/dgf.f",
+  "regex": "DIAGR[\\s&$>]*=[\\s&$>]*TEMD\\(I\\)[\\s\\S]{0,2500}?IF\\(LDCOR2[\\s&$>]*\\.AND\\.[\\s&$>]*COR2\\(ISPC\\)[\\s&$>]*\\.GT\\.[\\s&$>]*0\\.0\\)DIAGR=[\\s&$>]*DIAGR\\*COR2\\(ISPC\\)[\\s\\S]{0,2500}?IF\\(DIAGR\\.LE\\.[\\s&$>]*\\.0001\\)[\\s&$>]*DIAGR=\\.0001[\\s\\S]{0,2500}?DDS=DIAGR\\*\\(2\\.0\\*DIAM\\(I\\)\\*BARK\\+DIAGR\\)[\\s\\S]{0,2500}?IF[\\s&$>]*\\(DDS[\\s&$>]*\\.GT\\.[\\s&$>]*0\\.0\\)[\\s&$>]*WK2\\(I\\)=ALOG\\(DDS\\)\\+COR\\(ISPC\\)"
+ },
+ {
+  "id": "diam-dg-cr-pp2",
+  "type": "regex_in_file",
+  "doc": "CR PP types 2-5",
+  "file": "cr/gemdg.f",
+  "regex": "ELSEIF[\\s&$>]*\\(IMODTY[\\s&$>]*\\.EQ\\.[\\s&$>]*2\\)[\\s&$>]*THEN[\\s\\S]{0,2500}?DF[\\s&$>]*=[\\s&$>]*4\\.10552[\\s&$>]*\\+[\\s&$>]*0\\.88872[\\s&$>]*\\*[\\s&$>]*DPP[\\s\\S]{0,2500}?-[\\s&$>]*0\\.83531[\\s&$>]*\\*[\\s&$>]*ALOG\\(BATEM\\)[\\s&$>]*\\+[\\s&$>]*0\\.013781[\\s&$>]*\\*[\\s&$>]*SI[\\s\\S]{0,2500}?-[\\s&$>]*0\\.52784[\\s&$>]*\\*[\\s&$>]*BGTTBA[\\s&$>]*\\+[\\s&$>]*0\\.23834[\\s&$>]*\\*[\\s&$>]*\\(ALOG\\(DPP\\)\\)\\*\\*2\\.0[\\s\\S]{0,2500}?ELSEIF[\\s&$>]*\\(IMODTY[\\s&$>]*\\.EQ\\.[\\s&$>]*3\\)[\\s&$>]*THEN[\\s\\S]{0,2500}?DF[\\s&$>]*=[\\s&$>]*2\\.50428[\\s&$>]*\\+[\\s&$>]*0\\.94573[\\s&$>]*\\*[\\s&$>]*DPP[\\s&$>]*-[\\s&$>]*0\\.45765[\\s&$>]*\\*[\\s&$>]*ALOG\\(BATEM\\)[\\s\\S]{0,2500}?\\+[\\s&$>]*0\\.01354\\*SI[\\s&$>]*-[\\s&$>]*0\\.46350\\*BGTTBA[\\s&$>]*\\+[\\s&$>]*0\\.05940\\*\\(ALOG\\(DPP\\)\\)\\*\\*2\\.0[\\s\\S]{0,2500}?IF\\(AGERNG\\.GT\\.40\\.[\\s&$>]*\\.AND\\.[\\s&$>]*BGTTBA\\.GT\\.0\\.3\\)[\\s&$>]*THEN[\\s\\S]{0,2500}?SIMINR[\\s&$>]*=[\\s&$>]*0\\.57593[\\s&$>]*\\+[\\s&$>]*0\\.92561\\*SI[\\s\\S]{0,2500}?IF\\(BATEM[\\s&$>]*\\.LT\\.[\\s&$>]*21\\.\\)[\\s&$>]*BATEM[\\s&$>]*=[\\s&$>]*21\\.[\\s\\S]{0,2500}?IF\\(DF[\\s&$>]*\\.GT\\.[\\s&$>]*DFSWPP\\)[\\s&$>]*THEN[\\s\\S]{0,2500}?IF\\(BGTTBA[\\s&$>]*\\.GE\\.[\\s&$>]*0\\.5\\)[\\s&$>]*THEN[\\s\\S]{0,2500}?IF\\(DF\\.LT\\.\\(DPP\\+\\.1\\)\\)DF=DPP\\+\\.1[\\s\\S]{0,2500}?DF[\\s&$>]*=[\\s&$>]*\\(2\\.5[\\s&$>]*-[\\s&$>]*5\\.0[\\s&$>]*\\*[\\s&$>]*BGTTBA\\)[\\s&$>]*\\*[\\s&$>]*DF[\\s\\S]{0,2500}?\\+[\\s&$>]*\\(-1\\.5[\\s&$>]*\\+[\\s&$>]*5\\.0[\\s&$>]*\\*[\\s&$>]*BGTTBA\\)[\\s&$>]*\\*[\\s&$>]*DFSWPP"
+ },
+ {
+  "id": "diam-dg-cr-call",
+  "type": "regex_in_file",
+  "doc": "CR DGF call",
+  "file": "cr/dgf.f",
+  "regex": "BAUTBA[\\s&$>]*=[\\s&$>]*BAU\\(ICLS\\)[\\s&$>]*/[\\s&$>]*BA[\\s\\S]{0,2500}?SPBA[\\s&$>]*=[\\s&$>]*TBA\\(ISPC\\)[\\s\\S]{0,2500}?PBAL=\\(1\\.0-\\(PCT\\(I\\)/100\\.\\)\\)\\*PTBAA\\(IPCCF\\)[\\s\\S]{0,2500}?BAL[\\s&$>]*=\\(1\\.0-\\(PCT\\(I\\)/100\\.\\)\\)\\*BA[\\s\\S]{0,2500}?CALL[\\s&$>]*GEMDG\\(DDS,IMODTY,ISPC,BAUTBA,SPBA,SSITE,D,BA,BARK,[\\s\\S]{0,2500}?WK2\\(I\\)[\\s&$>]*=[\\s&$>]*DDS[\\s&$>]*\\+[\\s&$>]*COR\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*DGCON\\(ISPC\\)"
+ },
+ {
+  "id": "diam-dg-bc-dg",
+  "type": "regex_in_file",
+  "doc": "BC DG forms",
+  "file": "canada/bc/dgf.f",
+  "regex": "RELDN2[\\s&$>]*=[\\s&$>]*RELDEN[\\s\\S]{0,2500}?CASE[\\s&$>]*\\(5\\)[\\s\\S]{0,2500}?RELDN2[\\s&$>]*=[\\s&$>]*MAX\\(100\\.0,[\\s&$>]*RELDEN\\)[\\s\\S]{0,2500}?CASE[\\s&$>]*\\(7\\)[\\s\\S]{0,2500}?CASE[\\s&$>]*\\(9\\)[\\s\\S]{0,2500}?RELDN2[\\s&$>]*=[\\s&$>]*MAX\\(125\\.0,[\\s&$>]*RELDEN\\)[\\s\\S]{0,2500}?CASE[\\s&$>]*\\(11,15\\)[\\s\\S]{0,2500}?CONSPP[\\s&$>]*=[\\s&$>]*DGCON\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*COR\\(ISPC\\)[\\s&$>]*\\+[\\s\\S]{0,2500}?DGCCF1\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*RELDN2[\\s&$>]*\\*[\\s&$>]*0\\.01"
+ },
+ {
+  "id": "diam-dg-bc-cr",
+  "type": "regex_in_file",
+  "doc": "BC crown limits",
+  "file": "canada/bc/dgf.f",
+  "regex": "D[\\s&$>]*=[\\s&$>]*DIAM\\(I\\)[\\s&$>]*\\*[\\s&$>]*INtoCM[\\s\\S]{0,2500}?BAL[\\s&$>]*=[\\s&$>]*\\(1\\.0[\\s&$>]*-[\\s&$>]*\\(PCT\\(I\\)/100\\.\\)\\)[\\s&$>]*\\*[\\s&$>]*BA[\\s&$>]*\\*[\\s&$>]*FT2pACRtoM2pHA[\\s\\S]{0,2500}?BALD1[\\s&$>]*=[\\s&$>]*BAL/D[\\s\\S]{0,2500}?BALD2[\\s&$>]*=[\\s&$>]*BAL/LOG\\(D\\+1\\.0\\)[\\s\\S]{0,2500}?CR[\\s&$>]*=[\\s&$>]*MIN\\(0\\.8,[\\s&$>]*CR\\)"
+ },
+ {
+  "id": "diam-dg-bc-forms",
+  "type": "regex_in_file",
+  "doc": "BC DG equations",
+  "file": "canada/bc/dgf.f",
+  "regex": "CASE[\\s&$>]*\\(11,15\\)[\\s\\S]{0,2500}?D2[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*=[\\s&$>]*MAX\\(D,1\\.0\\)[\\s\\S]{0,2500}?DDS[\\s&$>]*[\\s&$>]*[\\s&$>]*=[\\s&$>]*DGLD1\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*\\(D2[\\s&$>]*\\*\\*[\\s\\S]{0,2500}?\\(DGDBAL1\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*DGDBAL2\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*BALD1\\)\\)[\\s&$>]*\\*[\\s\\S]{0,2500}?EXP\\(DGDSQ1\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*D2[\\s&$>]*\\*[\\s&$>]*D2\\)[\\s\\S]{0,2500}?CASE[\\s&$>]*\\(12,13\\)[\\s\\S]{0,2500}?CASE[\\s&$>]*DEFAULT[\\s\\S]{0,2500}?DDS[\\s&$>]*=[\\s&$>]*CONSPP[\\s\\S]{0,2500}?DGLD1\\(ISPC\\)[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*\\*[\\s&$>]*D[\\s\\S]{0,2500}?DGDSQ1\\(ISPC\\)[\\s&$>]*[\\s&$>]*[\\s&$>]*\\*[\\s&$>]*D\\*D[\\s\\S]{0,2500}?DGBAL1\\(ISPC\\)[\\s&$>]*[\\s&$>]*[\\s&$>]*\\*[\\s&$>]*BAL[\\s\\S]{0,2500}?DGDBAL1\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*BALD1[\\s\\S]{0,2500}?DGDBAL2\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*BALD2[\\s\\S]{0,2500}?DGCR1\\(ISPC\\)[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*\\*[\\s&$>]*CR[\\s\\S]{0,2500}?DDS[\\s&$>]*=[\\s&$>]*EXP\\(MAX\\(-9\\.21,DDS\\)\\)"
+ },
+ {
+  "id": "diam-dg-bc-v2",
+  "type": "regex_in_file",
+  "doc": "BC V2 equation",
+  "file": "canada/bc/dgf.f",
+  "regex": "CONSPP[\\s&$>]*=[\\s&$>]*DGCON\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*COR\\(ISPC\\)[\\s&$>]*\\+[\\s\\S]{0,2500}?0\\.01[\\s&$>]*\\*[\\s&$>]*\\(DGCCF\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*SEICCF\\(ISPC\\)\\)[\\s&$>]*\\*[\\s&$>]*RELDEN[\\s\\S]{0,2500}?BAL[\\s&$>]*=[\\s&$>]*\\(1\\.0[\\s&$>]*-[\\s&$>]*\\(PCT\\(I\\)/100\\.\\)\\)[\\s&$>]*\\*[\\s&$>]*BA100[\\s\\S]{0,2500}?DDS[\\s&$>]*=[\\s&$>]*CONSPP[\\s&$>]*\\+[\\s&$>]*DGLDS\\*ALD[\\s&$>]*\\+[\\s&$>]*DGBALS\\*BAL[\\s&$>]*\\+[\\s&$>]*CR\\*\\(DGCRS\\+CR\\*DGCRS2\\)[\\s\\S]{0,2500}?\\+DGDSQS\\*D\\*D[\\s&$>]*[\\s&$>]*\\+[\\s&$>]*DGDBLS\\*BAL/\\(ALOG\\(D\\+1\\.0\\)\\)"
+ },
+ {
+  "id": "diam-dg-bm-cases",
+  "type": "regex_in_file",
+  "doc": "BM cases",
+  "file": "bm/dgf.f",
+  "regex": "CASE\\(1:5,7:10,17\\)[\\s\\S]{0,8000}?CASE\\(6,11,12,15\\)[\\s\\S]{0,8000}?CASE\\(13,14,16,18\\)"
+ },
+ {
+  "id": "diam-dg-so-f1",
+  "type": "regex_in_file",
+  "doc": "SO F1",
+  "file": "so/dgf.f",
+  "regex": "CONSPP=[\\s&$>]*DGCON\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*COR\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*0\\.01\\*DGCCF\\(ISPC\\)\\*RELDEN[\\s\\S]{0,8000}?0\\.01\\*DGMACC\\(ISPC\\)\\*RMAI\\*RELDEN[\\s\\S]{0,8000}?DDS=CONSPP[\\s&$>]*\\+DGLDS\\*ALD[\\s&$>]*\\+[\\s&$>]*DGBALS\\*BAL[\\s&$>]*\\+[\\s&$>]*CR\\*\\(DGCRS\\+CR\\*DGCRS2\\)[\\s\\S]{0,8000}?\\+DGDSQS\\*D\\*D[\\s&$>]*[\\s&$>]*\\+[\\s&$>]*DGDBLS\\*BAL/\\(ALOG\\(D\\+1\\.0\\)\\)[\\s\\S]{0,8000}?\\+DGPCCF\\(ISPC\\)\\*PCCF\\(IPCCF\\)[\\s\\S]{0,8000}?\\+DGLCCF[\\s&$>]*\\*[\\s&$>]*ALCCF[\\s&$>]*\\+[\\s&$>]*DGPCF2[\\s&$>]*\\*[\\s&$>]*\\(PCCF\\(IPCCF\\)\\*\\*2\\)[\\s\\S]{0,8000}?\\+DGHAH\\(ISPC\\)\\*RELHT[\\s\\S]{0,8000}?\\+DGLBA\\(ISPC\\)\\*ALOG\\(BA\\)[\\s\\S]{0,8000}?\\+DGBA\\(ISPC\\)\\*BA[\\s&$>]*\\+[\\s&$>]*DUMMY"
+ },
+ {
+  "id": "diam-dg-nc-f1",
+  "type": "regex_in_file",
+  "doc": "NC F1",
+  "file": "nc/dgf.f",
+  "regex": "CONSPP=[\\s&$>]*DGCON\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*COR\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*DGCCFA\\(ISPC\\)\\*ALRD[\\s\\S]{0,8000}?\\+[\\s&$>]*DGBA\\(ISPC\\)\\*ALBA[\\s\\S]{0,8000}?DDS=CONSPP[\\s&$>]*\\+[\\s&$>]*DGLDS\\*ALD[\\s&$>]*[\\s&$>]*\\+[\\s&$>]*CR\\*\\(DGCRS\\+CR\\*DGCRS2\\)[\\s\\S]{0,8000}?\\+[\\s&$>]*DGDSQS\\*D\\*D[\\s&$>]*[\\s&$>]*\\+[\\s&$>]*DGDBLS\\*BAL/\\(ALOG\\(D\\+1\\.0\\)\\)[\\s\\S]{0,8000}?\\+[\\s&$>]*DGPCCF\\(ISPC\\)\\*PCCF\\(IPCCF\\)[\\s&$>]*\\+[\\s&$>]*DGHAH\\(ISPC\\)\\*HOAVH[\\s\\S]{0,8000}?IF\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*4\\)DDS[\\s&$>]*=[\\s&$>]*DDS[\\s&$>]*-[\\s&$>]*0\\.15032"
+ },
+ {
+  "id": "diam-dg-dgfasp",
+  "type": "regex_in_file",
+  "doc": "Aspen increment",
+  "file": "ut/dgfasp.f",
+  "regex": "ASPCR=CR/10\\.0[\\s\\S]{0,2500}?POT=\\(\\.4755[\\s&$>]*-[\\s&$>]*3\\.8336E-6[\\s&$>]*\\*[\\s&$>]*D[\\s&$>]*\\*\\*4\\.1488\\)[\\s\\S]{0,2500}?\\(4\\.510E-2[\\s&$>]*\\*[\\s&$>]*ASPCR[\\s&$>]*\\*[\\s&$>]*D[\\s&$>]*\\*\\*\\.67266\\)[\\s\\S]{0,2500}?IF\\(POT[\\s&$>]*\\.LE\\.[\\s&$>]*0\\.0\\)POT[\\s&$>]*=[\\s&$>]*0\\.01[\\s\\S]{0,2500}?FOFR=1\\.07528[\\s&$>]*\\*[\\s&$>]*\\(1\\.0[\\s&$>]*-[\\s&$>]*EXP\\(-1\\.89022[\\s&$>]*\\*[\\s&$>]*REL\\)\\)[\\s\\S]{0,2500}?GOFAD=2\\.1963E-1[\\s&$>]*\\*[\\s&$>]*\\(RMSQD[\\s&$>]*\\+[\\s&$>]*1\\.0\\)[\\s&$>]*\\*\\*0\\.73355[\\s\\S]{0,2500}?IF\\(BAACT[\\s&$>]*\\.GE\\.[\\s&$>]*310\\.0\\)[\\s&$>]*BAACT=305\\.[\\s\\S]{0,2500}?VALMOD=1\\.0[\\s&$>]*-[\\s&$>]*EXP\\(-FOFR[\\s&$>]*\\*[\\s&$>]*GOFAD[\\s&$>]*\\*[\\s&$>]*\\(\\(310\\.0-BAACT\\)/310\\.0\\)[\\s\\S]{0,2500}?PREDGR=POT[\\s&$>]*\\*[\\s&$>]*VALMOD[\\s&$>]*\\*[\\s&$>]*\\(\\.48630[\\s&$>]*\\+[\\s&$>]*0\\.01258[\\s&$>]*\\*[\\s&$>]*XSITE\\)[\\s\\S]{0,2500}?ASPDG=ALOG\\(2\\.0\\*D\\*BARK\\*PREDGR[\\s&$>]*\\+[\\s&$>]*PREDGR\\*PREDGR\\)"
+ },
+ {
+  "id": "diam-dg-ak-pf",
+  "type": "regex_in_file",
+  "doc": "AK permafrost",
+  "file": "ak/dgf.f",
+  "regex": "CASE[\\s&$>]*\\(4:7,[\\s&$>]*13,[\\s&$>]*16:23\\)[\\s\\S]{0,8000}?PFEL[\\s&$>]*\\*[\\s&$>]*TEMEL[\\s\\S]{0,8000}?PFSLOP[\\s&$>]*\\*[\\s&$>]*TEMSLP[\\s\\S]{0,8000}?PFSASP[\\s&$>]*\\*[\\s&$>]*TEMSASP[\\s\\S]{0,8000}?PFDSQ[\\s&$>]*\\*[\\s&$>]*D2[\\s\\S]{0,8000}?PFLD\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*LOG\\(D\\)[\\s\\S]{0,8000}?PFDBAL\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*PBAL[\\s\\S]{0,8000}?PFRD\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*PRD[\\s\\S]{0,8000}?PFLNCR[\\s&$>]*\\*[\\s&$>]*LOG\\(CR\\)[\\s\\S]{0,8000}?IF[\\s&$>]*\\(LPERM\\)[\\s&$>]*THEN[\\s\\S]{0,8000}?PFMOD[\\s&$>]*=[\\s&$>]*EXP\\(PFCON\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*PFPRES[\\s&$>]*\\+[\\s&$>]*PFCOMP2[\\s&$>]*\\+[\\s\\S]{0,8000}?IF[\\s&$>]*\\(PFMOD\\.GT\\.1\\.0\\)PFMOD=1\\.0[\\s\\S]{0,8000}?PFMOD[\\s&$>]*=[\\s&$>]*EXP\\(PFCON\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*PFCOMP2[\\s&$>]*\\+[\\s\\S]{0,8000}?IF[\\s&$>]*\\(PFMOD\\.LT\\.1\\.0\\)PFMOD=1\\.0"
+ },
+ {
+  "id": "diam-dg-ak-pbal",
+  "type": "regex_in_file",
+  "doc": "AK PBAL",
+  "file": "ak/dgf.f",
+  "regex": "CR[\\s&$>]*=[\\s&$>]*REAL\\(ICR\\(I\\)\\)[\\s\\S]{0,2500}?PBAL[\\s&$>]*=[\\s&$>]*PTBALT\\(I\\)[\\s\\S]{0,2500}?PRD[\\s&$>]*=[\\s&$>]*ZRD\\(ITRE\\(I\\)\\)[\\s&$>]*/[\\s&$>]*XMAXPT\\(ITRE\\(I\\)\\)"
+ },
+ {
+  "id": "diam-dg-cs-aux",
+  "type": "regex_in_file",
+  "doc": "CS auxiliary",
+  "file": "cs/dgf.f",
+  "regex": "IF\\(D\\.LT\\.5\\.\\)GO[\\s&$>]*TO[\\s&$>]*10[\\s\\S]{0,2500}?BAGE5=BAGE5\\+D\\*D\\*P\\*0\\.005454154[\\s\\S]{0,2500}?IF\\(SDQGE5\\.GT\\.0\\.\\)QMDGE5=SQRT\\(SDQGE5/T\\)[\\s\\S]{0,2500}?IF\\(BAGE5[\\s&$>]*\\.LE\\.[\\s&$>]*0\\.\\)[\\s&$>]*BAGE5[\\s&$>]*=[\\s&$>]*10\\.[\\s\\S]{0,2500}?IF\\(CR[\\s&$>]*\\.LE\\.[\\s&$>]*0\\.\\)[\\s&$>]*CR=[\\s&$>]*10\\.[\\s\\S]{0,2500}?IF\\(QMDGE5\\.GT\\.0\\.0\\)[\\s&$>]*RELDBH=D/QMDGE5[\\s\\S]{0,2500}?IF\\(QMDGE5\\.GT\\.0\\.0\\)[\\s&$>]*RELDBHSQ=D\\*D/QMDGE5"
+ },
+ {
+  "id": "diam-dg-ne-eq",
+  "type": "regex_in_file",
+  "doc": "NE equation",
+  "file": "ne/dgf.f",
+  "regex": "DO[\\s&$>]*1000[\\s&$>]*ILOOP=1,10[\\s\\S]{0,2500}?POTBAG[\\s&$>]*=[\\s&$>]*DGB1\\*SITEAR\\(ISPC\\)\\*\\(1\\.0-EXP\\(-\\(DGB2\\*D\\)\\)\\)[\\s\\S]{0,2500}?POTBAG[\\s&$>]*=[\\s&$>]*POTBAG[\\s&$>]*\\*0\\.7[\\s\\S]{0,2500}?CALL[\\s&$>]*BALMOD\\(ISPC,D,BAGMOD\\)[\\s\\S]{0,2500}?DELD=POTBAG\\*BAGMOD[\\s\\S]{0,2500}?QTRBA=DELD\\+\\(D\\*D\\*\\.0054542\\)[\\s\\S]{0,2500}?QDBH=\\(QTRBA/\\.0054542\\)\\*\\*\\.5[\\s\\S]{0,2500}?DIAGR=\\(TEMD\\(I\\)-DIAM\\(I\\)\\)\\*BARK[\\s\\S]{0,2500}?IF[\\s&$>]*\\(LDCOR2[\\s&$>]*\\.AND\\.[\\s&$>]*COR2\\(ISPC\\)[\\s&$>]*\\.GT\\.[\\s&$>]*0\\.0\\)[\\s&$>]*DIAGR=DIAGR\\*COR2\\(ISPC\\)[\\s\\S]{0,2500}?IF\\(DIAGR\\.LE\\.[\\s&$>]*\\.0001\\)[\\s&$>]*DIAGR=\\.0001[\\s\\S]{0,2500}?DDS=DIAGR\\*\\(2\\.0\\*DIAM\\(I\\)\\*BARK\\+DIAGR\\)[\\s\\S]{0,2500}?WK2\\(I\\)=ALOG\\(DDS\\)\\+COR\\(ISPC\\)"
+ },
+ {
+  "id": "diam-dg-sn-adj",
+  "type": "regex_in_file",
+  "doc": "SN adjustments",
+  "file": "sn/dgf.f",
+  "regex": "IF[\\s&$>]*\\(MANAGD[\\s&$>]*\\.GT\\.[\\s&$>]*0\\)[\\s&$>]*KPLANT=[\\s&$>]*1[\\s\\S]{0,8000}?IF\\(BA[\\s&$>]*\\.LE\\.[\\s&$>]*0\\.\\)[\\s&$>]*BA=[\\s&$>]*25\\.[\\s\\S]{0,8000}?IF\\(ICR\\(I\\)[\\s&$>]*\\.LE\\.[\\s&$>]*0\\)[\\s&$>]*ICR\\(I\\)=[\\s&$>]*25[\\s\\S]{0,8000}?PBA=PTBAA\\(ITRE\\(I\\)\\)[\\s\\S]{0,8000}?IF\\(PBA\\.LE\\.0\\.0[\\s&$>]*\\)PBA[\\s&$>]*=[\\s&$>]*BA[\\s\\S]{0,8000}?IF\\(PBAL\\.LE\\.0\\.0\\)PBAL[\\s&$>]*=[\\s&$>]*BAL"
+ },
+ {
+  "id": "diam-dg-ie-aspen",
+  "type": "regex_in_file",
+  "doc": "IE aspen",
+  "file": "ie/dgf.f",
+  "regex": "ISPC\\.EQ\\.18[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC\\.EQ\\.20[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC\\.EQ\\.21[\\s\\S]{0,2500}?CALL[\\s&$>]*DGFASP\\(D,ASPDG,CR,BARK,SI,DEBUG\\)[\\s\\S]{0,2500}?DDS[\\s&$>]*=[\\s&$>]*ASPDG[\\s&$>]*\\+[\\s&$>]*ALOG\\(COR2\\(ISPC\\)\\)[\\s&$>]*\\+[\\s&$>]*COR\\(ISPC\\)"
+ },
+ {
+  "id": "diam-dg-tt-fcases",
+  "type": "regex_in_file",
+  "doc": "TT cases",
+  "file": "tt/dgf.f",
+  "regex": "CASE\\(6,14\\)[\\s\\S]{0,2500}?CASE\\(4,11,12\\)[\\s\\S]{0,2500}?CASE\\(15,18\\)"
+ },
+ {
+  "id": "diam-dg-ut-fcases",
+  "type": "regex_in_file",
+  "doc": "UT cases",
+  "file": "ut/dgf.f",
+  "regex": "CASE\\(11:16,24\\)[\\s\\S]{0,2500}?CASE\\(6\\)[\\s\\S]{0,2500}?CASE\\(20:21\\)[\\s\\S]{0,2500}?CASE\\(17:19,22\\)"
+ },
+ {
+  "id": "diam-dg-bc-v2eq",
+  "type": "regex_in_file",
+  "doc": "BC V2 equation",
+  "file": "canada/bc/dgf.f",
+  "regex": "CONSPP[\\s&$>]*=[\\s&$>]*DGCON\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*COR\\(ISPC\\)[\\s&$>]*\\+[\\s\\S]{0,2500}?0\\.01[\\s&$>]*\\*[\\s&$>]*\\(DGCCF\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*SEICCF\\(ISPC\\)\\)[\\s&$>]*\\*[\\s&$>]*RELDEN[\\s\\S]{0,2500}?BAL[\\s&$>]*=[\\s&$>]*\\(1\\.0[\\s&$>]*-[\\s&$>]*\\(PCT\\(I\\)/100\\.\\)\\)[\\s&$>]*\\*[\\s&$>]*BA100[\\s\\S]{0,2500}?DDS[\\s&$>]*=[\\s&$>]*CONSPP[\\s&$>]*\\+[\\s&$>]*DGLDS\\*ALD[\\s&$>]*\\+[\\s&$>]*DGBALS\\*BAL[\\s&$>]*\\+[\\s&$>]*CR\\*\\(DGCRS\\+CR\\*DGCRS2\\)[\\s\\S]{0,2500}?\\+DGDSQS\\*D\\*D[\\s&$>]*[\\s&$>]*\\+[\\s&$>]*DGDBLS\\*BAL/\\(ALOG\\(D\\+1\\.0\\)\\)"
  }
 ]
