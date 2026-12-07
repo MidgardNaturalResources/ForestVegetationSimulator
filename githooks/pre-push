@@ -1,0 +1,28 @@
+#!/bin/sh
+# Refuses every push except to an approved branch (githooks/allowed-branch).
+# Deletions, tags and all other refs are refused.
+# git passes one line per ref on stdin: <local ref> <local sha> <remote ref> <remote sha>
+dir=$(cd "$(dirname "$0")" && pwd)
+ALLOWED=$(grep -v '^[[:space:]]*#' "$dir/allowed-branch" 2>/dev/null | tr -s '[:space:]' ' ')
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$local_sha" in
+    *[!0]*) ;;
+    *)
+      echo "pre-push: push refused. Deleting '$remote_ref' is not allowed." >&2
+      exit 1
+      ;;
+  esac
+  ok=0
+  for b in $ALLOWED; do
+    if [ "$remote_ref" = "refs/heads/$b" ]; then
+      ok=1
+    fi
+  done
+  if [ "$ok" != 1 ]; then
+    echo "pre-push: push refused. '$remote_ref' is not an approved target. Pushes are allowed only to: $ALLOWED" >&2
+    echo "pre-push: do not create new branches." >&2
+    exit 1
+  fi
+done
+exit 0

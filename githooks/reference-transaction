@@ -1,0 +1,34 @@
+#!/bin/sh
+# Refuses the creation of any branch (refs/heads/*) that is not approved
+# (githooks/allowed-branch). Covers git branch, checkout -b, switch -c, worktree add
+# and the automatic creation of a local branch from a remote one.
+# git calls this hook with the state as $1 and, on stdin, one line per ref:
+# <old oid> <new oid> <ref name>. Only the "prepared" state can abort the change.
+[ "$1" = "prepared" ] || exit 0
+dir=$(cd "$(dirname "$0")" && pwd)
+ALLOWED=$(grep -v '^[[:space:]]*#' "$dir/allowed-branch" 2>/dev/null | tr -s '[:space:]' ' ')
+
+while read -r old new ref; do
+  case "$ref" in
+    refs/heads/*) ;;
+    *) continue ;;
+  esac
+  # creation: the old value is all zeros and the new value is not
+  case "$old" in
+    *[!0]*) continue ;;
+  esac
+  case "$new" in
+    *[!0]*) ;;
+    *) continue ;;
+  esac
+  name=${ref#refs/heads/}
+  for b in $ALLOWED; do
+    if [ "$name" = "$b" ]; then
+      continue 2
+    fi
+  done
+  echo "reference-transaction: creating branch '$name' refused. Only these branches are approved: $ALLOWED" >&2
+  echo "reference-transaction: do not create new branches." >&2
+  exit 1
+done
+exit 0

@@ -1,0 +1,22 @@
+#!/bin/sh
+# Refuses every commit that is not on an approved branch.
+# Approved branches are listed in githooks/allowed-branch, one per line.
+dir=$(cd "$(dirname "$0")" && pwd)
+ALLOWED=$(grep -v '^[[:space:]]*#' "$dir/allowed-branch" 2>/dev/null | tr -s '[:space:]' ' ')
+
+branch=$(git symbolic-ref --short -q HEAD)
+
+if [ -z "$branch" ]; then
+  echo "pre-commit: commit refused. HEAD is detached; commits are allowed only on: $ALLOWED" >&2
+  exit 1
+fi
+
+for ok in $ALLOWED; do
+  if [ "$branch" = "$ok" ]; then
+    exit 0
+  fi
+done
+
+echo "pre-commit: commit refused. Branch '$branch' is not approved. Commits are allowed only on: $ALLOWED" >&2
+echo "pre-commit: do not create new branches." >&2
+exit 1
