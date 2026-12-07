@@ -35218,5 +35218,1762 @@
   "doc": "BC V2 equation",
   "file": "canada/bc/dgf.f",
   "regex": "CONSPP[\\s&$>]*=[\\s&$>]*DGCON\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*COR\\(ISPC\\)[\\s&$>]*\\+[\\s\\S]{0,2500}?0\\.01[\\s&$>]*\\*[\\s&$>]*\\(DGCCF\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*SEICCF\\(ISPC\\)\\)[\\s&$>]*\\*[\\s&$>]*RELDEN[\\s\\S]{0,2500}?BAL[\\s&$>]*=[\\s&$>]*\\(1\\.0[\\s&$>]*-[\\s&$>]*\\(PCT\\(I\\)/100\\.\\)\\)[\\s&$>]*\\*[\\s&$>]*BA100[\\s\\S]{0,2500}?DDS[\\s&$>]*=[\\s&$>]*CONSPP[\\s&$>]*\\+[\\s&$>]*DGLDS\\*ALD[\\s&$>]*\\+[\\s&$>]*DGBALS\\*BAL[\\s&$>]*\\+[\\s&$>]*CR\\*\\(DGCRS\\+CR\\*DGCRS2\\)[\\s\\S]{0,2500}?\\+DGDSQS\\*D\\*D[\\s&$>]*[\\s&$>]*\\+[\\s&$>]*DGDBLS\\*BAL/\\(ALOG\\(D\\+1\\.0\\)\\)"
+ },
+ {
+  "id": "diam-ht-ak-htcon",
+  "type": "regex_in_file",
+  "doc": "AK HTCON",
+  "file": "ak/htgf.f",
+  "regex": "ENTRY[\\s&$>]*HTCONS[\\s\\S]{0,2000}?DO[\\s&$>]*\\d+[\\s&$>]*ISPC[\\s&$>]*?[\\s&$>]*=[\\s&$>]*[\\s&$>]*?1,MAXSP[\\s\\S]{0,2000}?HTCON\\(ISPC\\)\\s*[\\s&$>]*=[\\s&$>]*\\s*0\\.0[\\s\\S]{0,2000}?IF\\(LHCOR2[\\s&$>]*\\.AND\\.[\\s&$>]*HCOR2\\(ISPC\\)\\.GT\\.0\\.0\\)[\\s&$>]*HTCON\\(ISPC\\)[\\s&$>]*=[\\s&$>]*[\\s\\S]{0,2000}?HTCON\\(ISPC\\)\\+ALOG\\(HCOR2\\(ISPC\\)\\)"
+ },
+ {
+  "id": "diam-ht-bm-htcon",
+  "type": "regex_in_file",
+  "doc": "BM HTCON",
+  "file": "bm/htgf.f",
+  "regex": "ENTRY[\\s&$>]*HTCONS[\\s\\S]{0,2000}?DO[\\s&$>]*\\d+[\\s&$>]*ISPC[\\s&$>]*?[\\s&$>]*=[\\s&$>]*[\\s&$>]*?1,MAXSP[\\s\\S]{0,2000}?HTCON\\(ISPC\\)\\s*[\\s&$>]*=[\\s&$>]*\\s*0\\.0[\\s\\S]{0,2000}?IF\\(LHCOR2[\\s&$>]*\\.AND\\.[\\s&$>]*HCOR2\\(ISPC\\)\\.GT\\.0\\.0\\)[\\s&$>]*HTCON\\(ISPC\\)[\\s&$>]*=[\\s&$>]*[\\s\\S]{0,2000}?HTCON\\(ISPC\\)\\+ALOG\\(HCOR2\\(ISPC\\)\\)"
+ },
+ {
+  "id": "diam-ht-ca-htcon",
+  "type": "regex_in_file",
+  "doc": "CA HTCON",
+  "file": "ca/htgf.f",
+  "regex": "ENTRY[\\s&$>]*HTCONS[\\s\\S]{0,2000}?DO[\\s&$>]*\\d+[\\s&$>]*ISPC[\\s&$>]*?[\\s&$>]*=[\\s&$>]*[\\s&$>]*?1,MAXSP[\\s\\S]{0,2000}?HTCON\\(ISPC\\)\\s*[\\s&$>]*=[\\s&$>]*\\s*0\\.0[\\s\\S]{0,2000}?IF\\(LHCOR2[\\s&$>]*\\.AND\\.[\\s&$>]*HCOR2\\(ISPC\\)\\.GT\\.0\\.0\\)[\\s&$>]*HTCON\\(ISPC\\)[\\s&$>]*=[\\s&$>]*[\\s\\S]{0,2000}?HTCON\\(ISPC\\)\\+ALOG\\(HCOR2\\(ISPC\\)\\)"
+ },
+ {
+  "id": "diam-ht-cr-htcon",
+  "type": "regex_in_file",
+  "doc": "CR HTCON",
+  "file": "cr/htgf.f",
+  "regex": "ENTRY[\\s&$>]*HTCONS[\\s\\S]{0,2000}?DO[\\s&$>]*\\d+[\\s&$>]*ISPC[\\s&$>]*?[\\s&$>]*=[\\s&$>]*[\\s&$>]*?1,MAXSP[\\s\\S]{0,2000}?HTCON\\(ISPC\\)\\s*[\\s&$>]*=[\\s&$>]*\\s*0\\.0[\\s\\S]{0,2000}?IF\\(LHCOR2[\\s&$>]*\\.AND\\.[\\s&$>]*HCOR2\\(ISPC\\)\\.GT\\.0\\.0\\)[\\s&$>]*HTCON\\(ISPC\\)[\\s&$>]*=[\\s&$>]*[\\s\\S]{0,2000}?HTCON\\(ISPC\\)\\+ALOG\\(HCOR2\\(ISPC\\)\\)"
+ },
+ {
+  "id": "diam-ht-cs-htcon",
+  "type": "regex_in_file",
+  "doc": "CS HTCON",
+  "file": "cs/htgf.f",
+  "regex": "ENTRY[\\s&$>]*HTCONS[\\s\\S]{0,2000}?DO[\\s&$>]*\\d+[\\s&$>]*ISPC[\\s&$>]*?[\\s&$>]*=[\\s&$>]*[\\s&$>]*?1,MAXSP[\\s\\S]{0,2000}?HTCON\\(ISPC\\)\\s*[\\s&$>]*=[\\s&$>]*\\s*0\\.0[\\s\\S]{0,2000}?IF\\(LHCOR2[\\s&$>]*\\.AND\\.[\\s&$>]*HCOR2\\(ISPC\\)\\.GT\\.0\\.0\\)[\\s&$>]*HTCON\\(ISPC\\)[\\s&$>]*=[\\s&$>]*[\\s\\S]{0,2000}?HTCON\\(ISPC\\)\\+ALOG\\(HCOR2\\(ISPC\\)\\)"
+ },
+ {
+  "id": "diam-ht-ec-htcon",
+  "type": "regex_in_file",
+  "doc": "EC HTCON",
+  "file": "ec/htgf.f",
+  "regex": "ENTRY[\\s&$>]*HTCONS[\\s\\S]{0,2000}?DO[\\s&$>]*\\d+[\\s&$>]*ISPC[\\s&$>]*?[\\s&$>]*=[\\s&$>]*[\\s&$>]*?1,MAXSP[\\s\\S]{0,2000}?HTCON\\(ISPC\\)\\s*[\\s&$>]*=[\\s&$>]*\\s*0\\.0[\\s\\S]{0,2000}?IF\\(LHCOR2[\\s&$>]*\\.AND\\.[\\s&$>]*HCOR2\\(ISPC\\)\\.GT\\.0\\.0\\)[\\s&$>]*HTCON\\(ISPC\\)[\\s&$>]*=[\\s&$>]*[\\s\\S]{0,2000}?HTCON\\(ISPC\\)\\+ALOG\\(HCOR2\\(ISPC\\)\\)"
+ },
+ {
+  "id": "diam-ht-hi-htcon",
+  "type": "regex_in_file",
+  "doc": "HI HTCON",
+  "file": "hi/htgf.f",
+  "regex": "ENTRY[\\s&$>]*HTCONS[\\s\\S]{0,2000}?DO[\\s&$>]*\\d+[\\s&$>]*ISPC[\\s&$>]*?[\\s&$>]*=[\\s&$>]*[\\s&$>]*?1,MAXSP[\\s\\S]{0,2000}?HTCON\\(ISPC\\)\\s*[\\s&$>]*=[\\s&$>]*\\s*0\\.0[\\s\\S]{0,2000}?IF\\(LHCOR2[\\s&$>]*\\.AND\\.[\\s&$>]*HCOR2\\(ISPC\\)\\.GT\\.0\\.0\\)[\\s&$>]*HTCON\\(ISPC\\)[\\s&$>]*=[\\s&$>]*[\\s\\S]{0,2000}?HTCON\\(ISPC\\)\\+ALOG\\(HCOR2\\(ISPC\\)\\)"
+ },
+ {
+  "id": "diam-ht-ls-htcon",
+  "type": "regex_in_file",
+  "doc": "LS HTCON",
+  "file": "ls/htgf.f",
+  "regex": "ENTRY[\\s&$>]*HTCONS[\\s\\S]{0,2000}?DO[\\s&$>]*\\d+[\\s&$>]*ISPC[\\s&$>]*?[\\s&$>]*=[\\s&$>]*[\\s&$>]*?1,MAXSP[\\s\\S]{0,2000}?HTCON\\(ISPC\\)\\s*[\\s&$>]*=[\\s&$>]*\\s*0\\.0[\\s\\S]{0,2000}?IF\\(LHCOR2[\\s&$>]*\\.AND\\.[\\s&$>]*HCOR2\\(ISPC\\)\\.GT\\.0\\.0\\)[\\s&$>]*HTCON\\(ISPC\\)[\\s&$>]*=[\\s&$>]*[\\s\\S]{0,2000}?HTCON\\(ISPC\\)\\+ALOG\\(HCOR2\\(ISPC\\)\\)"
+ },
+ {
+  "id": "diam-ht-nc-htcon",
+  "type": "regex_in_file",
+  "doc": "NC HTCON",
+  "file": "nc/htgf.f",
+  "regex": "ENTRY[\\s&$>]*HTCONS[\\s\\S]{0,2000}?DO[\\s&$>]*\\d+[\\s&$>]*ISPC[\\s&$>]*?[\\s&$>]*=[\\s&$>]*[\\s&$>]*?1,MAXSP[\\s\\S]{0,2000}?HTCON\\(ISPC\\)\\s*[\\s&$>]*=[\\s&$>]*\\s*0\\.0[\\s\\S]{0,2000}?IF\\(LHCOR2[\\s&$>]*\\.AND\\.[\\s&$>]*HCOR2\\(ISPC\\)\\.GT\\.0\\.0\\)[\\s&$>]*HTCON\\(ISPC\\)[\\s&$>]*=[\\s&$>]*[\\s\\S]{0,2000}?HTCON\\(ISPC\\)\\+ALOG\\(HCOR2\\(ISPC\\)\\)"
+ },
+ {
+  "id": "diam-ht-ne-htcon",
+  "type": "regex_in_file",
+  "doc": "NE HTCON",
+  "file": "ne/htgf.f",
+  "regex": "ENTRY[\\s&$>]*HTCONS[\\s\\S]{0,2000}?DO[\\s&$>]*\\d+[\\s&$>]*ISPC[\\s&$>]*?[\\s&$>]*=[\\s&$>]*[\\s&$>]*?1,MAXSP[\\s\\S]{0,2000}?HTCON\\(ISPC\\)\\s*[\\s&$>]*=[\\s&$>]*\\s*0\\.0[\\s\\S]{0,2000}?IF\\(LHCOR2[\\s&$>]*\\.AND\\.[\\s&$>]*HCOR2\\(ISPC\\)\\.GT\\.0\\.0\\)[\\s&$>]*HTCON\\(ISPC\\)[\\s&$>]*=[\\s&$>]*[\\s\\S]{0,2000}?HTCON\\(ISPC\\)\\+ALOG\\(HCOR2\\(ISPC\\)\\)"
+ },
+ {
+  "id": "diam-ht-oc-htcon",
+  "type": "regex_in_file",
+  "doc": "OC HTCON",
+  "file": "oc/htgf.f",
+  "regex": "ENTRY[\\s&$>]*HTCONS[\\s\\S]{0,2000}?DO[\\s&$>]*\\d+[\\s&$>]*ISPC[\\s&$>]*?[\\s&$>]*=[\\s&$>]*[\\s&$>]*?1,MAXSP[\\s\\S]{0,2000}?HTCON\\(ISPC\\)\\s*[\\s&$>]*=[\\s&$>]*\\s*0\\.0[\\s\\S]{0,2000}?IF\\(LHCOR2[\\s&$>]*\\.AND\\.[\\s&$>]*HCOR2\\(ISPC\\)\\.GT\\.0\\.0\\)[\\s&$>]*HTCON\\(ISPC\\)[\\s&$>]*=[\\s&$>]*[\\s\\S]{0,2000}?HTCON\\(ISPC\\)\\+ALOG\\(HCOR2\\(ISPC\\)\\)"
+ },
+ {
+  "id": "diam-ht-op-htcon",
+  "type": "regex_in_file",
+  "doc": "OP HTCON",
+  "file": "op/htgf.f",
+  "regex": "ENTRY[\\s&$>]*HTCONS[\\s\\S]{0,2000}?DO[\\s&$>]*\\d+[\\s&$>]*ISPC[\\s&$>]*?[\\s&$>]*=[\\s&$>]*[\\s&$>]*?1,MAXSP[\\s\\S]{0,2000}?HTCON\\(ISPC\\)\\s*[\\s&$>]*=[\\s&$>]*\\s*0\\.0[\\s\\S]{0,2000}?IF\\(LHCOR2[\\s&$>]*\\.AND\\.[\\s&$>]*HCOR2\\(ISPC\\)\\.GT\\.0\\.0\\)[\\s&$>]*HTCON\\(ISPC\\)[\\s&$>]*=[\\s&$>]*[\\s\\S]{0,2000}?HTCON\\(ISPC\\)\\+ALOG\\(HCOR2\\(ISPC\\)\\)"
+ },
+ {
+  "id": "diam-ht-sn-htcon",
+  "type": "regex_in_file",
+  "doc": "SN HTCON",
+  "file": "sn/htgf.f",
+  "regex": "ENTRY[\\s&$>]*HTCONS[\\s\\S]{0,2000}?DO[\\s&$>]*\\d+[\\s&$>]*ISPC[\\s&$>]*?[\\s&$>]*=[\\s&$>]*[\\s&$>]*?1,MAXSP[\\s\\S]{0,2000}?HTCON\\(ISPC\\)\\s*[\\s&$>]*=[\\s&$>]*\\s*0\\.0[\\s\\S]{0,2000}?IF\\(LHCOR2[\\s&$>]*\\.AND\\.[\\s&$>]*HCOR2\\(ISPC\\)\\.GT\\.0\\.0\\)[\\s&$>]*HTCON\\(ISPC\\)[\\s&$>]*=[\\s&$>]*[\\s\\S]{0,2000}?HTCON\\(ISPC\\)\\+ALOG\\(HCOR2\\(ISPC\\)\\)"
+ },
+ {
+  "id": "diam-ht-so-htcon",
+  "type": "regex_in_file",
+  "doc": "SO HTCON",
+  "file": "so/htgf.f",
+  "regex": "ENTRY[\\s&$>]*HTCONS[\\s\\S]{0,2000}?DO[\\s&$>]*\\d+[\\s&$>]*ISPC[\\s&$>]*?[\\s&$>]*=[\\s&$>]*[\\s&$>]*?1,MAXSP[\\s\\S]{0,2000}?HTCON\\(ISPC\\)\\s*[\\s&$>]*=[\\s&$>]*\\s*0\\.0[\\s\\S]{0,2000}?IF\\(LHCOR2[\\s&$>]*\\.AND\\.[\\s&$>]*HCOR2\\(ISPC\\)\\.GT\\.0\\.0\\)[\\s&$>]*HTCON\\(ISPC\\)[\\s&$>]*=[\\s&$>]*[\\s\\S]{0,2000}?HTCON\\(ISPC\\)\\+ALOG\\(HCOR2\\(ISPC\\)\\)"
+ },
+ {
+  "id": "diam-ht-tt-htcon",
+  "type": "regex_in_file",
+  "doc": "TT HTCON",
+  "file": "tt/htgf.f",
+  "regex": "ENTRY[\\s&$>]*HTCONS[\\s\\S]{0,2000}?DO[\\s&$>]*\\d+[\\s&$>]*ISPC[\\s&$>]*?[\\s&$>]*=[\\s&$>]*[\\s&$>]*?1,MAXSP[\\s\\S]{0,2000}?HTCON\\(ISPC\\)\\s*[\\s&$>]*=[\\s&$>]*\\s*0\\.0[\\s\\S]{0,2000}?IF\\(LHCOR2[\\s&$>]*\\.AND\\.[\\s&$>]*HCOR2\\(ISPC\\)\\.GT\\.0\\.0\\)[\\s&$>]*HTCON\\(ISPC\\)[\\s&$>]*=[\\s&$>]*[\\s\\S]{0,2000}?HTCON\\(ISPC\\)\\+ALOG\\(HCOR2\\(ISPC\\)\\)"
+ },
+ {
+  "id": "diam-ht-ut-htcon",
+  "type": "regex_in_file",
+  "doc": "UT HTCON",
+  "file": "ut/htgf.f",
+  "regex": "ENTRY[\\s&$>]*HTCONS[\\s\\S]{0,2000}?DO[\\s&$>]*\\d+[\\s&$>]*ISPC[\\s&$>]*?[\\s&$>]*=[\\s&$>]*[\\s&$>]*?1,MAXSP[\\s\\S]{0,2000}?HTCON\\(ISPC\\)\\s*[\\s&$>]*=[\\s&$>]*\\s*0\\.0[\\s\\S]{0,2000}?IF\\(LHCOR2[\\s&$>]*\\.AND\\.[\\s&$>]*HCOR2\\(ISPC\\)\\.GT\\.0\\.0\\)[\\s&$>]*HTCON\\(ISPC\\)[\\s&$>]*=[\\s&$>]*[\\s\\S]{0,2000}?HTCON\\(ISPC\\)\\+ALOG\\(HCOR2\\(ISPC\\)\\)"
+ },
+ {
+  "id": "diam-ht-wc-htcon",
+  "type": "regex_in_file",
+  "doc": "WC HTCON",
+  "file": "wc/htgf.f",
+  "regex": "ENTRY[\\s&$>]*HTCONS[\\s\\S]{0,2000}?DO[\\s&$>]*\\d+[\\s&$>]*ISPC[\\s&$>]*?[\\s&$>]*=[\\s&$>]*[\\s&$>]*?1,MAXSP[\\s\\S]{0,2000}?HTCON\\(ISPC\\)\\s*[\\s&$>]*=[\\s&$>]*\\s*0\\.0[\\s\\S]{0,2000}?IF\\(LHCOR2[\\s&$>]*\\.AND\\.[\\s&$>]*HCOR2\\(ISPC\\)\\.GT\\.0\\.0\\)[\\s&$>]*HTCON\\(ISPC\\)[\\s&$>]*=[\\s&$>]*[\\s\\S]{0,2000}?HTCON\\(ISPC\\)\\+ALOG\\(HCOR2\\(ISPC\\)\\)"
+ },
+ {
+  "id": "diam-ht-on-htcon",
+  "type": "regex_in_file",
+  "doc": "ON HTCON",
+  "file": "canada/on/htgf.f",
+  "regex": "ENTRY[\\s&$>]*HTCONS[\\s\\S]{0,2000}?HTCON\\(ISPC\\)[\\s&$>]*=[\\s&$>]*\\s*0\\.0"
+ },
+ {
+  "id": "diam-ht-ie-htcon",
+  "type": "regex_in_file",
+  "doc": "IE HTCON",
+  "file": "ie/htgf.f",
+  "regex": "ENTRY[\\s&$>]*HTCONS[\\s\\S]{0,3200}?IHT[\\s&$>]*=[\\s&$>]*MAPHAB\\(ITYPE\\)[\\s\\S]{0,3200}?HGHCH[\\s&$>]*=[\\s&$>]*HGHC\\(IHT\\)[\\s\\S]{0,3200}?H2COF[\\s&$>]*=[\\s&$>]*HGH2\\(IHT\\)[\\s\\S]{0,3200}?HDGCOF[\\s&$>]*=[\\s&$>]*HGLDD\\(IHT\\)[\\s\\S]{0,3200}?IF\\(ISPC\\.LE\\.12\\.OR\\.ISPC\\.EQ\\.14\\.OR\\.ISPC\\.EQ\\.23\\)THEN[\\s\\S]{0,3200}?HTCON\\(ISPC\\)[\\s&$>]*=[\\s&$>]*HGHCH\\+HGSC\\(ISPC\\)[\\s\\S]{0,3200}?HTCON\\(ISPC\\)[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.0[\\s\\S]{0,3200}?HTCON\\(ISPC\\)\\+ALOG\\(HCOR2\\(ISPC\\)\\)"
+ },
+ {
+  "id": "diam-ht-kt-htcon",
+  "type": "regex_in_file",
+  "doc": "KT HTCON",
+  "file": "kt/htgf.f",
+  "regex": "ENTRY[\\s&$>]*HTCONS[\\s\\S]{0,3200}?IHT[\\s&$>]*=[\\s&$>]*MAPHAB\\(ITYPE\\)[\\s\\S]{0,3200}?HGHCH[\\s&$>]*=[\\s&$>]*HGHC\\(IHT\\)[\\s\\S]{0,3200}?H2COF[\\s&$>]*=[\\s&$>]*HGH2\\(IHT\\)[\\s\\S]{0,3200}?HDGCOF[\\s&$>]*=[\\s&$>]*HGLDD\\(IHT\\)[\\s\\S]{0,3200}?HTCON\\(ISPC\\)[\\s&$>]*=[\\s&$>]*HGHCH\\+HGSC\\(ISPC\\)[\\s\\S]{0,3200}?HTCON\\(ISPC\\)\\+ALOG\\(HCOR2\\(ISPC\\)\\)"
+ },
+ {
+  "id": "diam-ht-ci-htcon",
+  "type": "regex_in_file",
+  "doc": "CI HTCON",
+  "file": "ci/htgf.f",
+  "regex": "ENTRY[\\s&$>]*HTCONS[\\s\\S]{0,3200}?HGHCH[\\s&$>]*=[\\s&$>]*HGHC\\(ITYPE\\)[\\s\\S]{0,3200}?H2COF[\\s&$>]*=[\\s&$>]*HGH2\\(ITYPE\\)[\\s\\S]{0,3200}?HDGCOF[\\s&$>]*=[\\s&$>]*HGLDD\\(ITYPE\\)[\\s\\S]{0,3200}?CASE[\\s&$>]*\\(11:17,19\\)[\\s\\S]{0,3200}?HTCON\\(ISPC\\)[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.0[\\s\\S]{0,3200}?CASE[\\s&$>]*DEFAULT[\\s\\S]{0,3200}?HTCON\\(ISPC\\)[\\s&$>]*=[\\s&$>]*HGHCH\\+HGSC\\(ISPC\\)[\\s\\S]{0,3200}?HTCON\\(ISPC\\)\\+ALOG\\(HCOR2\\(ISPC\\)\\)"
+ },
+ {
+  "id": "diam-ht-em-htcon",
+  "type": "regex_in_file",
+  "doc": "EM HTCON",
+  "file": "em/htgf.f",
+  "regex": "ENTRY[\\s&$>]*HTCONS[\\s\\S]{0,3200}?IHT[\\s&$>]*=[\\s&$>]*MAPHAB\\(ITYPE\\)[\\s\\S]{0,3200}?IF\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*5\\)THEN[\\s\\S]{0,3200}?HTCON\\(ISPC\\)[\\s&$>]*=[\\s&$>]*HGHCH[\\s&$>]*-[\\s&$>]*0\\.5478[\\s\\S]{0,3200}?HTCON\\(ISPC\\)[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.0[\\s\\S]{0,3200}?HTCON\\(ISPC\\)\\+ALOG\\(HCOR2\\(ISPC\\)\\)"
+ },
+ {
+  "id": "diam-ht-ws-htcon",
+  "type": "regex_in_file",
+  "doc": "WS HTCON",
+  "file": "ws/htgf.f",
+  "regex": "ENTRY[\\s&$>]*HTCONS[\\s\\S]{0,6000}?ITLAT[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*NINT\\(TLAT\\)[\\s\\S]{0,6000}?IF\\(ITLAT[\\s&$>]*\\.LE\\.[\\s&$>]*35\\.\\)[\\s&$>]*ILAT[\\s&$>]*=[\\s&$>]*1[\\s\\S]{0,6000}?IF\\(ITLAT[\\s&$>]*\\.EQ\\.[\\s&$>]*36\\.\\)[\\s&$>]*ILAT[\\s&$>]*=[\\s&$>]*2[\\s\\S]{0,6000}?IF\\(ITLAT[\\s&$>]*\\.EQ\\.[\\s&$>]*37\\.\\)[\\s&$>]*ILAT[\\s&$>]*=[\\s&$>]*3[\\s\\S]{0,6000}?IF\\(ITLAT[\\s&$>]*\\.EQ\\.[\\s&$>]*38\\.\\)[\\s&$>]*ILAT[\\s&$>]*=[\\s&$>]*4[\\s\\S]{0,6000}?IF\\(ITLAT[\\s&$>]*\\.GE\\.[\\s&$>]*39\\.\\)[\\s&$>]*ILAT[\\s&$>]*=[\\s&$>]*5[\\s\\S]{0,6000}?CASE[\\s&$>]*\\(21\\)[\\s\\S]{0,6000}?CASE[\\s&$>]*\\(41\\)[\\s\\S]{0,6000}?CASE[\\s&$>]*\\(9:10,12,14:17,19:20,25:27\\)[\\s\\S]{0,6000}?CASE[\\s&$>]*DEFAULT[\\s\\S]{0,6000}?HTCON\\(ISPC\\)[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*HGLAT2\\(ILAT,ISPC\\)[\\s&$>]*\\+[\\s&$>]*HGEL2\\(ISPC\\)\\*ELEV[\\s\\S]{0,6000}?\\+[\\s&$>]*HGELQ2\\(ISPC\\)\\*ELEV\\*ELEV[\\s&$>]*\\+[\\s&$>]*HGSL2\\(ISPC\\)\\*SLOPE[\\s\\S]{0,6000}?\\+[\\s&$>]*HGSI\\(ISPC\\)\\*SITEAR\\(ISPC\\)[\\s\\S]{0,6000}?CANNOT[\\s&$>]*INCORPORATE[\\s&$>]*HCOR2"
+ },
+ {
+  "id": "diam-ht-bc-htcon",
+  "type": "regex_in_file",
+  "doc": "BC HTCON",
+  "file": "canada/bc/htgf.f",
+  "regex": "ENTRY[\\s&$>]*HTCONS[\\s\\S]{0,10000}?IF[\\s&$>]*\\(LV2ATV\\)[\\s&$>]*THEN[\\s\\S]{0,10000}?IHT[\\s&$>]*=[\\s&$>]*MAPHAB\\(ITYPE\\)[\\s\\S]{0,10000}?HGHCH[\\s&$>]*=[\\s&$>]*HGHC\\(IHT\\)[\\s\\S]{0,10000}?H2COF[\\s&$>]*=[\\s&$>]*HGH2\\(IHT\\)[\\s\\S]{0,10000}?HDGCOF[\\s&$>]*=[\\s&$>]*HGLDD\\(IHT\\)[\\s\\S]{0,10000}?HTCON\\(ISPC\\)[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*HGHCH[\\s&$>]*\\+[\\s&$>]*HGSC\\(ISPC\\)[\\s\\S]{0,10000}?IF\\(LHCOR2[\\s&$>]*\\.AND\\.[\\s&$>]*HCOR2\\(ISPC\\)\\.GT\\.[\\s&$>]*0\\.0\\)[\\s\\S]{0,10000}?HTCON\\(ISPC\\)[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*HTCON\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*ALOG\\(HCOR2\\(ISPC\\)\\)[\\s\\S]{0,10000}?LTH%MLT\\(ISPC\\)[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.0[\\s\\S]{0,10000}?LTH%MLT\\(ISPC\\)[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*HCOR2\\(ISPC\\)"
+ },
+ {
+  "id": "diam-ht-ak-scale",
+  "type": "regex_in_file",
+  "doc": "AK scaling",
+  "file": "ak/htgf.f",
+  "regex": "SCALE[\\s&$>]*=[\\s&$>]*FINT/YR[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*SCALE\\*XHT\\*HTG\\(I\\)\\*EXP\\(HTCON\\(ISPC\\)\\)[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG\\(I\\)\\*MISHGF\\(I,ISPC\\)[\\s\\S]{0,24000}?IF\\(\\(HT\\(I\\)\\+HTG\\(I\\)\\)\\.GT\\.SIZCAP\\(ISPC,4\\)\\)THEN[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*SIZCAP\\(ISPC,4\\)-HT\\(I\\)[\\s\\S]{0,24000}?IF\\(HTG\\(I\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-bm-scale",
+  "type": "regex_in_file",
+  "doc": "BM scaling",
+  "file": "bm/htgf.f",
+  "regex": "SCALE[\\s&$>]*=[\\s&$>]*FINT/YR[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*SCALE\\*XHT\\*HTG\\(I\\)\\*EXP\\(HTCON\\(ISPC\\)\\)[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG\\(I\\)\\*MISHGF\\(I,ISPC\\)[\\s\\S]{0,24000}?IF\\(\\(HT\\(I\\)\\+HTG\\(I\\)\\)\\.GT\\.SIZCAP\\(ISPC,4\\)\\)THEN[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*SIZCAP\\(ISPC,4\\)-HT\\(I\\)[\\s\\S]{0,24000}?IF\\(HTG\\(I\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-so-scale",
+  "type": "regex_in_file",
+  "doc": "SO scaling",
+  "file": "so/htgf.f",
+  "regex": "SCALE[\\s&$>]*=[\\s&$>]*FINT/YR[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*SCALE\\*XHT\\*HTG\\(I\\)\\*EXP\\(HTCON\\(ISPC\\)\\)[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG\\(I\\)\\*MISHGF\\(I,ISPC\\)[\\s\\S]{0,24000}?IF\\(\\(HT\\(I\\)\\+HTG\\(I\\)\\)\\.GT\\.SIZCAP\\(ISPC,4\\)\\)THEN[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*SIZCAP\\(ISPC,4\\)-HT\\(I\\)[\\s\\S]{0,24000}?IF\\(HTG\\(I\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-ec-scale",
+  "type": "regex_in_file",
+  "doc": "EC scaling",
+  "file": "ec/htgf.f",
+  "regex": "SCALE[\\s&$>]*=[\\s&$>]*FINT/YR[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*SCALE\\*XHT\\*HTG\\(I\\)\\*EXP\\(HTCON\\(ISPC\\)\\)[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG\\(I\\)\\*MISHGF\\(I,ISPC\\)[\\s\\S]{0,24000}?IF\\(\\(HT\\(I\\)\\+HTG\\(I\\)\\)\\.GT\\.SIZCAP\\(ISPC,4\\)\\)THEN[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*SIZCAP\\(ISPC,4\\)-HT\\(I\\)[\\s\\S]{0,24000}?IF\\(HTG\\(I\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-wc-scale",
+  "type": "regex_in_file",
+  "doc": "WC scaling",
+  "file": "wc/htgf.f",
+  "regex": "SCALE[\\s&$>]*=[\\s&$>]*FINT/YR[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*SCALE\\*XHT\\*HTG\\(I\\)\\*EXP\\(HTCON\\(ISPC\\)\\)[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG\\(I\\)\\*MISHGF\\(I,ISPC\\)[\\s\\S]{0,24000}?IF\\(\\(HT\\(I\\)\\+HTG\\(I\\)\\)\\.GT\\.SIZCAP\\(ISPC,4\\)\\)THEN[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*SIZCAP\\(ISPC,4\\)-HT\\(I\\)[\\s\\S]{0,24000}?IF\\(HTG\\(I\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-hi-scale",
+  "type": "regex_in_file",
+  "doc": "HI scaling",
+  "file": "hi/htgf.f",
+  "regex": "SCALE[\\s&$>]*=[\\s&$>]*FINT/YR[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*SCALE\\*XHT\\*HTG\\(I\\)\\*EXP\\(HTCON\\(ISPC\\)\\)[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG\\(I\\)\\*MISHGF\\(I,ISPC\\)[\\s\\S]{0,24000}?IF\\(\\(HT\\(I\\)\\+HTG\\(I\\)\\)\\.GT\\.SIZCAP\\(ISPC,4\\)\\)THEN[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*SIZCAP\\(ISPC,4\\)-HT\\(I\\)[\\s\\S]{0,24000}?IF\\(HTG\\(I\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-op-scale",
+  "type": "regex_in_file",
+  "doc": "OP scaling",
+  "file": "op/htgf.f",
+  "regex": "SCALE[\\s&$>]*=[\\s&$>]*FINT/YR[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*SCALE\\*XHT\\*HTG\\(I\\)\\*EXP\\(HTCON\\(ISPC\\)\\)[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG\\(I\\)\\*MISHGF\\(I,ISPC\\)[\\s\\S]{0,24000}?IF\\(\\(HT\\(I\\)\\+HTG\\(I\\)\\)\\.GT\\.SIZCAP\\(ISPC,4\\)\\)THEN[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*SIZCAP\\(ISPC,4\\)-HT\\(I\\)[\\s\\S]{0,24000}?IF\\(HTG\\(I\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-ca-scale",
+  "type": "regex_in_file",
+  "doc": "CA scaling",
+  "file": "ca/htgf.f",
+  "regex": "SCALE[\\s&$>]*=[\\s&$>]*FINT/YR[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*SCALE\\*XHT\\*HTG\\(I\\)\\*EXP\\(HTCON\\(ISPC\\)\\)[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG\\(I\\)\\*MISHGF\\(I,ISPC\\)[\\s\\S]{0,24000}?IF\\(\\(HT\\(I\\)\\+HTG\\(I\\)\\)\\.GT\\.SIZCAP\\(ISPC,4\\)\\)THEN[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*SIZCAP\\(ISPC,4\\)-HT\\(I\\)[\\s\\S]{0,24000}?IF\\(HTG\\(I\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-oc-scale",
+  "type": "regex_in_file",
+  "doc": "OC scaling",
+  "file": "oc/htgf.f",
+  "regex": "SCALE[\\s&$>]*=[\\s&$>]*FINT/YR[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*SCALE\\*XHT\\*HTG\\(I\\)\\*EXP\\(HTCON\\(ISPC\\)\\)[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG\\(I\\)\\*MISHGF\\(I,ISPC\\)[\\s\\S]{0,24000}?IF\\(\\(HT\\(I\\)\\+HTG\\(I\\)\\)\\.GT\\.SIZCAP\\(ISPC,4\\)\\)THEN[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*SIZCAP\\(ISPC,4\\)-HT\\(I\\)[\\s\\S]{0,24000}?IF\\(HTG\\(I\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-nc-scale",
+  "type": "regex_in_file",
+  "doc": "NC scaling",
+  "file": "nc/htgf.f",
+  "regex": "SCALE[\\s&$>]*=[\\s&$>]*FINT/YR[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*SCALE\\*XHT\\*HTG\\(I\\)\\*EXP\\(HTCON\\(ISPC\\)\\)[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG\\(I\\)\\*MISHGF\\(I,ISPC\\)[\\s\\S]{0,24000}?IF\\(\\(HT\\(I\\)\\+HTG\\(I\\)\\)\\.GT\\.SIZCAP\\(ISPC,4\\)\\)THEN[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*SIZCAP\\(ISPC,4\\)-HT\\(I\\)[\\s\\S]{0,24000}?IF\\(HTG\\(I\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-tt-scale",
+  "type": "regex_in_file",
+  "doc": "TT scaling",
+  "file": "tt/htgf.f",
+  "regex": "SCALE[\\s&$>]*=[\\s&$>]*FINT/YR[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG\\(I\\)\\*SCALE\\*XHMULT\\(ISPC\\)\\*EXP\\(HTCON\\(ISPC\\)\\)[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG\\(I\\)\\*MISHGF\\(I,ISPC\\)[\\s\\S]{0,24000}?IF\\(\\(HT\\(I\\)\\+HTG\\(I\\)\\)\\.GT\\.SIZCAP\\(ISPC,4\\)\\)THEN[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*SIZCAP\\(ISPC,4\\)-HT\\(I\\)[\\s\\S]{0,24000}?IF\\(HTG\\(I\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-ut-scale",
+  "type": "regex_in_file",
+  "doc": "UT scaling",
+  "file": "ut/htgf.f",
+  "regex": "SCALE[\\s&$>]*=[\\s&$>]*FINT/YR[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG\\(I\\)\\*SCALE\\*XHMULT\\(ISPC\\)\\*EXP\\(HTCON\\(ISPC\\)\\)[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG\\(I\\)\\*MISHGF\\(I,ISPC\\)[\\s\\S]{0,24000}?IF\\(\\(HT\\(I\\)\\+HTG\\(I\\)\\)\\.GT\\.SIZCAP\\(ISPC,4\\)\\)THEN[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*SIZCAP\\(ISPC,4\\)-HT\\(I\\)[\\s\\S]{0,24000}?IF\\(HTG\\(I\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-cr-scale",
+  "type": "regex_in_file",
+  "doc": "CR scaling",
+  "file": "cr/htgf.f",
+  "regex": "SCALE[\\s&$>]*=[\\s&$>]*FINT/YR[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*[\\s&$>]*HTG\\(I\\)\\*EXP\\(HTCON\\(ISPC\\)\\)\\*SCALE\\*XHMULT\\(ISPC\\)[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG\\(I\\)\\*MISHGF\\(I,ISPC\\)[\\s\\S]{0,24000}?IF\\(\\(HT\\(I\\)\\+HTG\\(I\\)\\)\\.GT\\.SIZCAP\\(ISPC,4\\)\\)THEN[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*SIZCAP\\(ISPC,4\\)-HT\\(I\\)[\\s\\S]{0,24000}?IF\\(HTG\\(I\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-sn-scale",
+  "type": "regex_in_file",
+  "doc": "SN scaling",
+  "file": "sn/htgf.f",
+  "regex": "SCALE[\\s&$>]*=[\\s&$>]*FINT/YR[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG\\(I\\)\\*XHT\\*SCALE\\*EXP\\(HTCON\\(ISPC\\)\\)[\\s\\S]{0,24000}?IF\\(\\(HT\\(I\\)\\+HTG\\(I\\)\\)\\.GT\\.SIZCAP\\(ISPC,4\\)\\)THEN[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*SIZCAP\\(ISPC,4\\)-HT\\(I\\)[\\s\\S]{0,24000}?IF\\(HTG\\(I\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-ls-scale",
+  "type": "regex_in_file",
+  "doc": "LS scaling",
+  "file": "ls/htgf.f",
+  "regex": "SCALE[\\s&$>]*=[\\s&$>]*FINT/YR[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*SCALE\\*XHT\\*HTG\\(I\\)\\*EXP\\(HTCON\\(ISPC\\)\\)[\\s\\S]{0,24000}?IF\\(\\(HT\\(I\\)\\+HTG\\(I\\)\\)\\.GT\\.SIZCAP\\(ISPC,4\\)\\)THEN[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*SIZCAP\\(ISPC,4\\)-HT\\(I\\)[\\s\\S]{0,24000}?IF\\(HTG\\(I\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-ne-scale",
+  "type": "regex_in_file",
+  "doc": "NE scaling",
+  "file": "ne/htgf.f",
+  "regex": "SCALE[\\s&$>]*=[\\s&$>]*FINT/YR[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*SCALE\\*XHT\\*HTG\\(I\\)\\*EXP\\(HTCON\\(ISPC\\)\\)[\\s\\S]{0,24000}?IF\\(\\(HT\\(I\\)\\+HTG\\(I\\)\\)\\.GT\\.SIZCAP\\(ISPC,4\\)\\)THEN[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*SIZCAP\\(ISPC,4\\)-HT\\(I\\)[\\s\\S]{0,24000}?IF\\(HTG\\(I\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-cs-scale",
+  "type": "regex_in_file",
+  "doc": "CS scaling",
+  "file": "cs/htgf.f",
+  "regex": "SCALE[\\s&$>]*=[\\s&$>]*FINT/YR[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*SCALE\\*XHT\\*HTG\\(I\\)\\*EXP\\(HTCON\\(ISPC\\)\\)[\\s\\S]{0,24000}?IF\\(\\(HT\\(I\\)\\+HTG\\(I\\)\\)\\.GT\\.SIZCAP\\(ISPC,4\\)\\)THEN[\\s\\S]{0,24000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*SIZCAP\\(ISPC,4\\)-HT\\(I\\)[\\s\\S]{0,24000}?IF\\(HTG\\(I\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-ie-scale",
+  "type": "regex_in_file",
+  "doc": "IE scaling",
+  "file": "ie/htgf.f",
+  "regex": "SELECT[\\s&$>]*CASE[\\s&$>]*\\(ISPC\\)[\\s\\S]{0,1500}?CASE[\\s&$>]*\\(13,15:22\\)[\\s\\S]{0,1500}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG\\(I\\)\\*SCALE\\*XHT\\*EXP\\(HTCON\\(ISPC\\)\\)[\\s\\S]{0,1500}?CASE[\\s&$>]*DEFAULT[\\s\\S]{0,1500}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG\\(I\\)\\*SCALE\\*XHT[\\s\\S]{0,1500}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG\\(I\\)\\*MISHGF\\(I,ISPC\\)"
+ },
+ {
+  "id": "diam-ht-ci-scale",
+  "type": "regex_in_file",
+  "doc": "CI scaling",
+  "file": "ci/htgf.f",
+  "regex": "CASE[\\s&$>]*\\(11:17,19\\)[\\s\\S]{0,1500}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG\\(I\\)\\*SCALE\\*XHT\\*EXP\\(HTCON\\(ISPC\\)\\)[\\s\\S]{0,1500}?CASE[\\s&$>]*DEFAULT[\\s\\S]{0,1500}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG\\(I\\)\\*SCALE\\*XHT[\\s\\S]{0,1500}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG\\(I\\)\\*MISHGF\\(I,ISPC\\)"
+ },
+ {
+  "id": "diam-ht-kt-scale",
+  "type": "regex_in_file",
+  "doc": "KT scaling",
+  "file": "kt/htgf.f",
+  "regex": "HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG\\(I\\)\\*SCALE\\*XHT[\\s\\S]{0,1600}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG\\(I\\)\\*MISHGF\\(I,ISPC\\)"
+ },
+ {
+  "id": "diam-ht-em-scale",
+  "type": "regex_in_file",
+  "doc": "EM scaling",
+  "file": "em/htgf.f",
+  "regex": "HTG\\(I\\)[\\s&$>]*=[\\s&$>]*SCALE\\*XHT\\*HTG\\(I\\)[\\s\\S]{0,1600}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG\\(I\\)\\*MISHGF\\(I,ISPC\\)"
+ },
+ {
+  "id": "diam-ht-ws-scale",
+  "type": "regex_in_file",
+  "doc": "WS XHT2",
+  "file": "ws/htgf.f",
+  "regex": "IF\\(LHCOR2[\\s&$>]*\\.AND\\.[\\s&$>]*HCOR2\\(ISPC\\)\\.GT\\.0\\.0\\)[\\s&$>]*THEN[\\s\\S]{0,1600}?XHT2[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*HCOR2\\(ISPC\\)[\\s\\S]{0,1600}?XHT2[\\s&$>]*=[\\s&$>]*1\\.0"
+ },
+ {
+  "id": "diam-ht-ws-scale-htg",
+  "type": "regex_in_file",
+  "doc": "WS HTG scaling",
+  "file": "ws/htgf.f",
+  "regex": "HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG\\(I\\)\\*SCALE\\*XHMULT\\(ISPC\\)\\*XHT2[\\s\\S]{0,8000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*SCALE\\*XHT\\*HTG\\(I\\)\\*XHT2"
+ },
+ {
+  "id": "diam-ht-on-scale",
+  "type": "regex_in_file",
+  "doc": "ON XHT2",
+  "file": "canada/on/htgf.f",
+  "regex": "XHT2[\\s&$>]*=[\\s&$>]*HCOR2\\(ISPC\\)[\\s\\S]{0,12000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*SCALE\\*XHT\\*HTG\\(I\\)\\*XHT2"
+ },
+ {
+  "id": "diam-ht-bc-scale",
+  "type": "regex_in_file",
+  "doc": "BC scaling",
+  "file": "canada/bc/htgf.f",
+  "regex": "Y[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*SCALE\\*XHT[\\s\\S]{0,6000}?Y[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*Y[\\s&$>]*\\*[\\s&$>]*MISHGF\\(I,ISPC\\)[\\s\\S]{0,6000}?IF[\\s&$>]*\\(LV2ATV\\)[\\s&$>]*THEN[\\s\\S]{0,6000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*\\(EXP\\(CON\\+HDGCOF\\*ALOG\\(DG\\(I\\)\\)\\)\\+BIAS\\)[\\s&$>]*\\*[\\s&$>]*Y[\\s\\S]{0,6000}?HTG\\(I\\)[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*V3HTG\\(ISPC,HTI,D,DG\\(I\\)\\)[\\s&$>]*\\*[\\s&$>]*Y[\\s\\S]{0,6000}?IF\\(\\(HT\\(I\\)\\+HTG\\(I\\)\\)\\.GT\\.SIZCAP\\(ISPC,4\\)\\)THEN"
+ },
+ {
+  "id": "diam-ht-kt-hdg",
+  "type": "regex_in_file",
+  "doc": "KT HDG",
+  "file": "kt/htgf.f",
+  "regex": "DATA[\\s&$>]*HGLD/[\\s\\S]{0,2400}?DATA[\\s&$>]*BIAS/[\\s&$>]*\\.4809[\\s&$>]*/,[\\s&$>]*HGLH/[\\s&$>]*0\\.23315[\\s&$>]*/[\\s\\S]{0,2400}?CON[\\s&$>]*=[\\s&$>]*HTCON\\(ISPC\\)\\+H2COF\\*HTI\\*HTI\\+HGLD\\(ISPC\\)\\*ALOG\\(D\\)\\+[\\s\\S]{0,2400}?HGLH\\*ALOG\\(HTI\\)[\\s\\S]{0,2400}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*EXP\\(CON\\+HDGCOF\\*ALOG\\(DG\\(I\\)\\)\\)\\+BIAS[\\s\\S]{0,2400}?IF\\(HTG\\(I\\)\\.LT\\.0\\.1\\)HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-ie-hdg",
+  "type": "regex_in_file",
+  "doc": "IE HDG",
+  "file": "ie/htgf.f",
+  "regex": "DATA[\\s&$>]*BIAS/[\\s&$>]*\\.4809[\\s&$>]*/,[\\s&$>]*HGLH/[\\s&$>]*0\\.23315[\\s&$>]*/[\\s\\S]{0,2400}?IF\\(ISPC\\.LE\\.12[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC\\.EQ\\.14[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC\\.EQ\\.23\\)THEN[\\s\\S]{0,2400}?CON[\\s&$>]*=[\\s&$>]*HTCON\\(ISPC\\)\\+H2COF\\*HTI\\*HTI\\+HGLD\\(ISPC\\)\\*ALOG\\(D\\)\\+[\\s\\S]{0,2400}?HGLH\\*ALOG\\(HTI\\)[\\s\\S]{0,2400}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*EXP\\(CON\\+HDGCOF\\*ALOG\\(DG\\(I\\)\\)\\)\\+BIAS[\\s\\S]{0,2400}?IF\\(HTG\\(I\\)\\.LT\\.0\\.1\\)HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1[\\s\\S]{0,2400}?ELSEIF\\(ISPC\\.EQ\\.15[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC\\.EQ\\.16\\)THEN"
+ },
+ {
+  "id": "diam-ht-ci-hdg",
+  "type": "regex_in_file",
+  "doc": "CI HDG",
+  "file": "ci/htgf.f",
+  "regex": "DATA[\\s&$>]*BIAS/[\\s&$>]*\\.4809[\\s&$>]*/,[\\s&$>]*HGLH/[\\s&$>]*0\\.23315[\\s&$>]*/"
+ },
+ {
+  "id": "diam-ht-ci-hdg2",
+  "type": "regex_in_file",
+  "doc": "CI HDG equation",
+  "file": "ci/htgf.f",
+  "regex": "CASE[\\s&$>]*DEFAULT[\\s\\S]{0,6000}?CON[\\s&$>]*=[\\s&$>]*HTCON\\(ISPC\\)\\+H2COF\\*HTI\\*HTI\\+HGLD\\(ISPC\\)\\*ALOG\\(D\\)\\+[\\s\\S]{0,6000}?HGLH\\*ALOG\\(HTI\\)[\\s\\S]{0,6000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*EXP\\(CON\\+HDGCOF\\*ALOG\\(DG\\(I\\)\\)\\)\\+BIAS[\\s\\S]{0,6000}?IF\\(HTG\\(I\\)\\.LT\\.0\\.1\\)HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-em-hdg",
+  "type": "regex_in_file",
+  "doc": "EM LL HDG",
+  "file": "em/htgf.f",
+  "regex": "ELSEIF\\(ISPC\\.EQ\\.5\\)THEN[\\s\\S]{0,2400}?CON[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*HTCON\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*H2COF\\*H\\*H[\\s&$>]*-[\\s&$>]*0\\.1997\\*ALOG\\(D\\)[\\s&$>]*\\+[\\s\\S]{0,2400}?0\\.23315\\*ALOG\\(H\\)[\\s\\S]{0,2400}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*EXP\\(CON\\+HDGCOF\\*ALOG\\(DG\\(I\\)\\)\\)[\\s&$>]*\\+[\\s&$>]*0\\.4809[\\s\\S]{0,2400}?IF\\(HTG\\(I\\)\\.LT\\.0\\.1\\)HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1[\\s\\S]{0,2400}?ELSEIF\\(ISPC\\.EQ\\.6\\)THEN"
+ },
+ {
+  "id": "diam-ht-tt-hdg",
+  "type": "regex_in_file",
+  "doc": "TT PP HDG",
+  "file": "tt/htgf.f",
+  "regex": "CASE[\\s&$>]*\\(10\\)[\\s\\S]{0,2400}?CON[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*2\\.03035[\\s&$>]*\\+[\\s&$>]*0\\.7316[\\s&$>]*-[\\s&$>]*0\\.00013358\\*HTI\\*HTI[\\s&$>]*-[\\s&$>]*0\\.5657\\*ALOG\\(D\\)[\\s&$>]*\\+[\\s\\S]{0,2400}?0\\.23315\\*ALOG\\(HTI\\)[\\s\\S]{0,2400}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*EXP\\(CON[\\s&$>]*\\+[\\s&$>]*0\\.62144\\*ALOG\\(DG\\(I\\)\\)\\)[\\s&$>]*\\+[\\s&$>]*0\\.4809[\\s\\S]{0,2400}?IF\\(HTG\\(I\\)\\.LT\\.0\\.1\\)HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-bc-hdg",
+  "type": "regex_in_file",
+  "doc": "BC HDG",
+  "file": "canada/bc/htgf.f",
+  "regex": "IF[\\s&$>]*\\(LV2ATV\\)[\\s&$>]*THEN[\\s\\S]{0,2400}?CON[\\s&$>]*=[\\s&$>]*HTCON\\(ISPC\\)\\+H2COF\\*HTI\\*HTI\\+HGLD\\(ISPC\\)\\*ALOG\\(D\\)\\+[\\s\\S]{0,2400}?HGLH\\*ALOG\\(HTI\\)[\\s\\S]{0,2400}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*\\(EXP\\(CON\\+HDGCOF\\*ALOG\\(DG\\(I\\)\\)\\)\\+BIAS\\)[\\s&$>]*\\*[\\s&$>]*Y"
+ },
+ {
+  "id": "diam-ht-ie-jsb-k",
+  "type": "regex_in_file",
+  "doc": "IE crown class",
+  "file": "ie/htgf.f",
+  "regex": "IICR[\\s&$>]*=[\\s&$>]*[\\s&$>]*INT\\(REAL\\(ICR\\(I\\)\\)/10\\.0[\\s&$>]*\\+[\\s&$>]*0\\.5\\)[\\s\\S]{0,1500}?IF\\(IICR[\\s&$>]*\\.GT\\.[\\s&$>]*9\\)[\\s&$>]*IICR[\\s&$>]*=[\\s&$>]*9[\\s\\S]{0,1500}?GO[\\s&$>]*TO\\(101,101,102,102,102,102,102,103,103\\),IICR"
+ },
+ {
+  "id": "diam-ht-ie-jsb-z",
+  "type": "regex_in_file",
+  "doc": "IE Johnson Z",
+  "file": "ie/htgf.f",
+  "regex": "FBY1[\\s&$>]*=[\\s&$>]*ALOG\\(Y1/\\(1\\.0[\\s&$>]*-[\\s&$>]*Y1\\)\\)[\\s\\S]{0,1500}?FBY2[\\s&$>]*=[\\s&$>]*[\\s&$>]*?ALOG\\(Y2/\\(1\\.0[\\s&$>]*-[\\s&$>]*Y2\\)\\)[\\s\\S]{0,1500}?Z[\\s&$>]*=[\\s&$>]*\\([\\s&$>]*?COF4[\\s&$>]*\\+[\\s&$>]*COF6\\*FBY2[\\s&$>]*-[\\s&$>]*COF7\\*\\([\\s&$>]*COF3[\\s&$>]*\\+[\\s\\S]{0,1500}?COF5\\*FBY1\\)\\)\\*\\(1\\.0[\\s&$>]*-[\\s&$>]*COF7\\*\\*2\\)\\*\\*\\(-0\\.5\\)"
+ },
+ {
+  "id": "diam-ht-ie-jsb-zadj",
+  "type": "regex_in_file",
+  "doc": "IE ZADJ",
+  "file": "ie/htgf.f",
+  "regex": "ZADJ[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\.1[\\s&$>]*-[\\s&$>]*\\.10273\\*Z[\\s&$>]*\\+[\\s&$>]*\\.00273\\*Z\\*Z[\\s\\S]{0,1500}?IF\\(ZADJ[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.0\\)ZADJ[\\s&$>]*=[\\s&$>]*0\\.0[\\s\\S]{0,1500}?Z[\\s&$>]*=[\\s&$>]*Z\\+ZADJ"
+ },
+ {
+  "id": "diam-ht-ie-jsb-zacc",
+  "type": "regex_in_file",
+  "doc": "IE ZACC",
+  "file": "ie/htgf.f",
+  "regex": "IXAGE[\\s&$>]*=[\\s&$>]*IAGE[\\s&$>]*\\+[\\s&$>]*IY\\(ICYC\\)[\\s&$>]*-IY\\(1\\)[\\s\\S]{0,3600}?IXAGE[\\s&$>]*\\.LT\\.[\\s&$>]*40\\.?[\\s&$>]*\\.AND\\.[\\s&$>]*IXAGE[\\s&$>]*\\.GT\\.[\\s&$>]*10\\.?[\\s&$>]*\\.AND\\.[\\s\\S]{0,3600}?IF\\(Z[\\s&$>]*\\.GT\\.[\\s&$>]*2\\.0\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*184[\\s\\S]{0,3600}?\\.3564\\*DG\\(I\\)\\*FINT/YR[\\s\\S]{0,3600}?IF\\(RELDEN[\\s&$>]*\\.LT\\.[\\s&$>]*100\\.0\\)CLOSUR[\\s&$>]*=[\\s&$>]*1\\.0[\\s\\S]{0,3600}?IF\\(IICR[\\s&$>]*\\.EQ\\.[\\s&$>]*9[\\s&$>]*\\.OR\\.[\\s&$>]*IICR[\\s&$>]*\\.EQ\\.[\\s&$>]*8\\)ZADJ[\\s&$>]*=[\\s&$>]*ZADJ\\*1\\.1[\\s\\S]{0,3600}?IF\\(Z[\\s&$>]*\\.GT\\.[\\s&$>]*2\\.0\\)Z[\\s&$>]*=[\\s&$>]*2\\.0"
+ },
+ {
+  "id": "diam-ht-ci-jsb-k",
+  "type": "regex_in_file",
+  "doc": "CI crown class",
+  "file": "ci/htgf.f",
+  "regex": "IICR[\\s&$>]*=[\\s&$>]*[\\s&$>]*INT\\(REAL\\(ICR\\(I\\)\\)/10\\.0[\\s&$>]*\\+[\\s&$>]*0\\.5\\)[\\s\\S]{0,1500}?IF\\(IICR[\\s&$>]*\\.GT\\.[\\s&$>]*9\\)[\\s&$>]*IICR[\\s&$>]*=[\\s&$>]*9[\\s\\S]{0,1500}?GO[\\s&$>]*TO\\(101,101,102,102,102,102,102,103,103\\),IICR"
+ },
+ {
+  "id": "diam-ht-ci-jsb-z",
+  "type": "regex_in_file",
+  "doc": "CI Johnson Z",
+  "file": "ci/htgf.f",
+  "regex": "FBY1[\\s&$>]*=[\\s&$>]*ALOG\\(Y1/\\(1\\.0[\\s&$>]*-[\\s&$>]*Y1\\)\\)[\\s\\S]{0,1500}?FBY2[\\s&$>]*=[\\s&$>]*[\\s&$>]*?ALOG\\(Y2/\\(1\\.0[\\s&$>]*-[\\s&$>]*Y2\\)\\)[\\s\\S]{0,1500}?Z[\\s&$>]*=[\\s&$>]*\\([\\s&$>]*?COF4[\\s&$>]*\\+[\\s&$>]*COF6\\*FBY2[\\s&$>]*-[\\s&$>]*COF7\\*\\([\\s&$>]*COF3[\\s&$>]*\\+[\\s\\S]{0,1500}?COF5\\*FBY1\\)\\)\\*\\(1\\.0[\\s&$>]*-[\\s&$>]*COF7\\*\\*2\\)\\*\\*\\(-0\\.5\\)"
+ },
+ {
+  "id": "diam-ht-ci-jsb-zadj",
+  "type": "regex_in_file",
+  "doc": "CI ZADJ",
+  "file": "ci/htgf.f",
+  "regex": "ZADJ[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\.1[\\s&$>]*-[\\s&$>]*\\.10273\\*Z[\\s&$>]*\\+[\\s&$>]*\\.00273\\*Z\\*Z[\\s\\S]{0,1500}?IF\\(ZADJ[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.0\\)ZADJ[\\s&$>]*=[\\s&$>]*0\\.0[\\s\\S]{0,1500}?Z[\\s&$>]*=[\\s&$>]*Z\\+ZADJ"
+ },
+ {
+  "id": "diam-ht-ci-jsb-zacc",
+  "type": "regex_in_file",
+  "doc": "CI ZACC",
+  "file": "ci/htgf.f",
+  "regex": "IXAGE[\\s&$>]*=[\\s&$>]*IAGE[\\s&$>]*\\+[\\s&$>]*IY\\(ICYC\\)[\\s&$>]*-IY\\(1\\)[\\s\\S]{0,3600}?IXAGE[\\s&$>]*\\.LT\\.[\\s&$>]*40\\.?[\\s&$>]*\\.AND\\.[\\s&$>]*IXAGE[\\s&$>]*\\.GT\\.[\\s&$>]*10\\.?[\\s&$>]*\\.AND\\.[\\s\\S]{0,3600}?IF\\(Z[\\s&$>]*\\.GT\\.[\\s&$>]*2\\.0\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*184[\\s\\S]{0,3600}?\\.3564\\*DG\\(I\\)\\*FINT/YR[\\s\\S]{0,3600}?IF\\(RELDEN[\\s&$>]*\\.LT\\.[\\s&$>]*100\\.0\\)CLOSUR[\\s&$>]*=[\\s&$>]*1\\.0[\\s\\S]{0,3600}?IF\\(IICR[\\s&$>]*\\.EQ\\.[\\s&$>]*9[\\s&$>]*\\.OR\\.[\\s&$>]*IICR[\\s&$>]*\\.EQ\\.[\\s&$>]*8\\)ZADJ[\\s&$>]*=[\\s&$>]*ZADJ\\*1\\.1[\\s\\S]{0,3600}?IF\\(Z[\\s&$>]*\\.GT\\.[\\s&$>]*2\\.0\\)Z[\\s&$>]*=[\\s&$>]*2\\.0"
+ },
+ {
+  "id": "diam-ht-em-jsb-k",
+  "type": "regex_in_file",
+  "doc": "EM crown class",
+  "file": "em/htgf.f",
+  "regex": "IICR[\\s&$>]*=[\\s&$>]*[\\s&$>]*INT\\(ICR\\(I\\)/10\\.0[\\s&$>]*\\+[\\s&$>]*0\\.5\\)[\\s\\S]{0,1500}?IF\\(IICR[\\s&$>]*\\.GT\\.[\\s&$>]*9\\)[\\s&$>]*IICR[\\s&$>]*=[\\s&$>]*9[\\s\\S]{0,1500}?GO[\\s&$>]*TO\\(101,101,102,102,102,102,102,103,103\\),IICR"
+ },
+ {
+  "id": "diam-ht-em-jsb-z",
+  "type": "regex_in_file",
+  "doc": "EM Johnson Z",
+  "file": "em/htgf.f",
+  "regex": "FBY1[\\s&$>]*=[\\s&$>]*ALOG\\(Y1/\\(1\\.0[\\s&$>]*-[\\s&$>]*Y1\\)\\)[\\s\\S]{0,1500}?FBY2[\\s&$>]*=[\\s&$>]*[\\s&$>]*?ALOG\\(Y2/\\(1\\.0[\\s&$>]*-[\\s&$>]*Y2\\)\\)[\\s\\S]{0,1500}?Z[\\s&$>]*=[\\s&$>]*\\([\\s&$>]*?COF4[\\s&$>]*\\+[\\s&$>]*COF6\\*FBY2[\\s&$>]*-[\\s&$>]*COF7\\*\\([\\s&$>]*COF3[\\s&$>]*\\+[\\s\\S]{0,1500}?COF5\\*FBY1\\)\\)\\*\\(1\\.0[\\s&$>]*-[\\s&$>]*COF7\\*\\*2\\)\\*\\*\\(-0\\.5\\)"
+ },
+ {
+  "id": "diam-ht-em-jsb-zadj",
+  "type": "regex_in_file",
+  "doc": "EM ZADJ",
+  "file": "em/htgf.f",
+  "regex": "ZADJ[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\.1[\\s&$>]*-[\\s&$>]*\\.10273\\*Z[\\s&$>]*\\+[\\s&$>]*\\.00273\\*Z\\*Z[\\s\\S]{0,1500}?IF\\(ZADJ[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.0\\)ZADJ[\\s&$>]*=[\\s&$>]*0\\.0[\\s\\S]{0,1500}?Z[\\s&$>]*=[\\s&$>]*Z\\+ZADJ"
+ },
+ {
+  "id": "diam-ht-em-jsb-zacc",
+  "type": "regex_in_file",
+  "doc": "EM ZACC",
+  "file": "em/htgf.f",
+  "regex": "IXAGE[\\s&$>]*=[\\s&$>]*IAGE[\\s&$>]*\\+[\\s&$>]*IY\\(ICYC\\)[\\s&$>]*-IY\\(1\\)[\\s\\S]{0,3600}?IXAGE[\\s&$>]*\\.LT\\.[\\s&$>]*40\\.?[\\s&$>]*\\.AND\\.[\\s&$>]*IXAGE[\\s&$>]*\\.GT\\.[\\s&$>]*10\\.?[\\s&$>]*\\.AND\\.[\\s\\S]{0,3600}?IF\\(Z[\\s&$>]*\\.GT\\.[\\s&$>]*2\\.0\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*184[\\s\\S]{0,3600}?\\.3564\\*DG\\(I\\)\\*FINT/YR[\\s\\S]{0,3600}?IF\\(RELDEN[\\s&$>]*\\.LT\\.[\\s&$>]*100\\.0\\)CLOSUR[\\s&$>]*=[\\s&$>]*1\\.0[\\s\\S]{0,3600}?IF\\(IICR[\\s&$>]*\\.EQ\\.[\\s&$>]*9[\\s&$>]*\\.OR\\.[\\s&$>]*IICR[\\s&$>]*\\.EQ\\.[\\s&$>]*8\\)ZADJ[\\s&$>]*=[\\s&$>]*ZADJ\\*1\\.1[\\s\\S]{0,3600}?IF\\(Z[\\s&$>]*\\.GT\\.[\\s&$>]*2\\.0\\)Z[\\s&$>]*=[\\s&$>]*2\\.0"
+ },
+ {
+  "id": "diam-ht-bm-jsb-k",
+  "type": "regex_in_file",
+  "doc": "BM crown class",
+  "file": "bm/htgf.f",
+  "regex": "IICR[\\s&$>]*=[\\s&$>]*[\\s&$>]*INT\\(REAL\\(ICR\\(I\\)\\)/10\\.0[\\s&$>]*\\+[\\s&$>]*0\\.5\\)[\\s\\S]{0,1500}?IF\\(IICR[\\s&$>]*\\.GT\\.[\\s&$>]*9\\)[\\s&$>]*IICR[\\s&$>]*=[\\s&$>]*9[\\s\\S]{0,1500}?GO[\\s&$>]*TO\\(101,101,102,102,102,102,102,103,103\\),IICR"
+ },
+ {
+  "id": "diam-ht-bm-jsb-z",
+  "type": "regex_in_file",
+  "doc": "BM Johnson Z",
+  "file": "bm/htgf.f",
+  "regex": "FBY1[\\s&$>]*=[\\s&$>]*ALOG\\(Y1/\\(1\\.0[\\s&$>]*-[\\s&$>]*Y1\\)\\)[\\s\\S]{0,1500}?FBY2[\\s&$>]*=[\\s&$>]*[\\s&$>]*?ALOG\\(Y2/\\(1\\.0[\\s&$>]*-[\\s&$>]*Y2\\)\\)[\\s\\S]{0,1500}?Z[\\s&$>]*=[\\s&$>]*\\([\\s&$>]*?COF\\(4,K\\)[\\s&$>]*\\+[\\s&$>]*COF\\(6,K\\)\\*FBY2[\\s&$>]*-[\\s&$>]*COF\\(7,K\\)\\*\\([\\s&$>]*COF\\(3,K\\)[\\s&$>]*\\+[\\s\\S]{0,1500}?COF\\(5,K\\)\\*FBY1\\)\\)\\*\\(1\\.0[\\s&$>]*-[\\s&$>]*COF\\(7,K\\)\\*\\*2\\)\\*\\*\\(-0\\.5\\)"
+ },
+ {
+  "id": "diam-ht-bm-jsb-zadj",
+  "type": "regex_in_file",
+  "doc": "BM ZADJ",
+  "file": "bm/htgf.f",
+  "regex": "ZADJ[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\.1[\\s&$>]*-[\\s&$>]*\\.10273\\*Z[\\s&$>]*\\+[\\s&$>]*\\.00273\\*Z\\*Z[\\s\\S]{0,1500}?IF\\(ZADJ[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.0\\)ZADJ[\\s&$>]*=[\\s&$>]*0\\.0[\\s\\S]{0,1500}?Z[\\s&$>]*=[\\s&$>]*Z\\+ZADJ"
+ },
+ {
+  "id": "diam-ht-bm-jsb-zacc",
+  "type": "regex_in_file",
+  "doc": "BM ZACC",
+  "file": "bm/htgf.f",
+  "regex": "IXAGE[\\s&$>]*=[\\s&$>]*IAGE[\\s&$>]*\\+[\\s&$>]*IY\\(ICYC\\)[\\s&$>]*-IY\\(1\\)[\\s\\S]{0,3600}?IXAGE[\\s&$>]*\\.LT\\.[\\s&$>]*40\\.?[\\s&$>]*\\.AND\\.[\\s&$>]*IXAGE[\\s&$>]*\\.GT\\.[\\s&$>]*10\\.?[\\s&$>]*\\.AND\\.[\\s\\S]{0,3600}?IF\\(Z[\\s&$>]*\\.GT\\.[\\s&$>]*2\\.0\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*184[\\s\\S]{0,3600}?\\.3564\\*DG\\(I\\)\\*FINT/YR[\\s\\S]{0,3600}?IF\\(RELDEN[\\s&$>]*\\.LT\\.[\\s&$>]*100\\.0\\)CLOSUR[\\s&$>]*=[\\s&$>]*1\\.0[\\s\\S]{0,3600}?IF\\(IICR[\\s&$>]*\\.EQ\\.[\\s&$>]*9[\\s&$>]*\\.OR\\.[\\s&$>]*IICR[\\s&$>]*\\.EQ\\.[\\s&$>]*8\\)ZADJ[\\s&$>]*=[\\s&$>]*ZADJ\\*1\\.1[\\s\\S]{0,3600}?IF\\(Z[\\s&$>]*\\.GT\\.[\\s&$>]*2\\.0\\)Z[\\s&$>]*=[\\s&$>]*2\\.0"
+ },
+ {
+  "id": "diam-ht-so-jsb-k",
+  "type": "regex_in_file",
+  "doc": "SO crown class",
+  "file": "so/htgf.f",
+  "regex": "IICR[\\s&$>]*=[\\s&$>]*[\\s&$>]*INT\\(REAL\\(ICR\\(I\\)\\)/10\\.0[\\s&$>]*\\+[\\s&$>]*0\\.5\\)[\\s\\S]{0,1500}?IF\\(IICR[\\s&$>]*\\.GT\\.[\\s&$>]*9\\)[\\s&$>]*IICR[\\s&$>]*=[\\s&$>]*9[\\s\\S]{0,1500}?GO[\\s&$>]*TO\\(101,101,102,102,102,102,102,103,103\\),IICR"
+ },
+ {
+  "id": "diam-ht-so-jsb-z",
+  "type": "regex_in_file",
+  "doc": "SO Johnson Z",
+  "file": "so/htgf.f",
+  "regex": "FBY1[\\s&$>]*=[\\s&$>]*ALOG\\(Y1/\\(1\\.0[\\s&$>]*-[\\s&$>]*Y1\\)\\)[\\s\\S]{0,1500}?FBY2[\\s&$>]*=[\\s&$>]*[\\s&$>]*?ALOG\\(Y2/\\(1\\.0[\\s&$>]*-[\\s&$>]*Y2\\)\\)[\\s\\S]{0,1500}?Z[\\s&$>]*=[\\s&$>]*\\([\\s&$>]*?COF\\(4,K\\)[\\s&$>]*\\+[\\s&$>]*COF\\(6,K\\)\\*FBY2[\\s&$>]*-[\\s&$>]*COF\\(7,K\\)\\*\\([\\s&$>]*COF\\(3,K\\)[\\s&$>]*\\+[\\s\\S]{0,1500}?COF\\(5,K\\)\\*FBY1\\)\\)\\*\\(1\\.0[\\s&$>]*-[\\s&$>]*COF\\(7,K\\)\\*\\*2\\)\\*\\*\\(-0\\.5\\)"
+ },
+ {
+  "id": "diam-ht-so-jsb-zadj",
+  "type": "regex_in_file",
+  "doc": "SO ZADJ",
+  "file": "so/htgf.f",
+  "regex": "ZADJ[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\.1[\\s&$>]*-[\\s&$>]*\\.10273\\*Z[\\s&$>]*\\+[\\s&$>]*\\.00273\\*Z\\*Z[\\s\\S]{0,1500}?IF\\(ZADJ[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.0\\)ZADJ[\\s&$>]*=[\\s&$>]*0\\.0[\\s\\S]{0,1500}?Z[\\s&$>]*=[\\s&$>]*Z\\+ZADJ"
+ },
+ {
+  "id": "diam-ht-so-jsb-zacc",
+  "type": "regex_in_file",
+  "doc": "SO ZACC",
+  "file": "so/htgf.f",
+  "regex": "IXAGE[\\s&$>]*=[\\s&$>]*IAGE[\\s&$>]*\\+[\\s&$>]*IY\\(ICYC\\)[\\s&$>]*-IY\\(1\\)[\\s\\S]{0,3600}?IXAGE[\\s&$>]*\\.LT\\.[\\s&$>]*40\\.?[\\s&$>]*\\.AND\\.[\\s&$>]*IXAGE[\\s&$>]*\\.GT\\.[\\s&$>]*10\\.?[\\s&$>]*\\.AND\\.[\\s\\S]{0,3600}?IF\\(Z[\\s&$>]*\\.GT\\.[\\s&$>]*2\\.0\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*184[\\s\\S]{0,3600}?\\.3564\\*DG\\(I\\)\\*FINT/YR[\\s\\S]{0,3600}?IF\\(RELDEN[\\s&$>]*\\.LT\\.[\\s&$>]*100\\.0\\)CLOSUR[\\s&$>]*=[\\s&$>]*1\\.0[\\s\\S]{0,3600}?IF\\(IICR[\\s&$>]*\\.EQ\\.[\\s&$>]*9[\\s&$>]*\\.OR\\.[\\s&$>]*IICR[\\s&$>]*\\.EQ\\.[\\s&$>]*8\\)ZADJ[\\s&$>]*=[\\s&$>]*ZADJ\\*1\\.1[\\s\\S]{0,3600}?IF\\(Z[\\s&$>]*\\.GT\\.[\\s&$>]*2\\.0\\)Z[\\s&$>]*=[\\s&$>]*2\\.0"
+ },
+ {
+  "id": "diam-ht-tt-jsb-k",
+  "type": "regex_in_file",
+  "doc": "TT crown class",
+  "file": "tt/htgf.f",
+  "regex": "IICR[\\s&$>]*=[\\s&$>]*[\\s&$>]*INT\\(REAL\\(ICR\\(I\\)\\)/10\\.0[\\s&$>]*\\+[\\s&$>]*0\\.5\\)[\\s\\S]{0,1500}?IF\\(IICR[\\s&$>]*\\.GT\\.[\\s&$>]*9\\)[\\s&$>]*IICR[\\s&$>]*=[\\s&$>]*9[\\s\\S]{0,1500}?GO[\\s&$>]*TO\\(101,101,102,102,102,102,102,103,103\\),IICR"
+ },
+ {
+  "id": "diam-ht-tt-jsb-z",
+  "type": "regex_in_file",
+  "doc": "TT Johnson Z",
+  "file": "tt/htgf.f",
+  "regex": "FBY1[\\s&$>]*=[\\s&$>]*ALOG\\(Y1/\\(1\\.0[\\s&$>]*-[\\s&$>]*Y1\\)\\)[\\s\\S]{0,1500}?FBY2[\\s&$>]*=[\\s&$>]*[\\s&$>]*?ALOG\\(Y2/\\(1\\.0[\\s&$>]*-[\\s&$>]*Y2\\)\\)[\\s\\S]{0,1500}?Z[\\s&$>]*=[\\s&$>]*\\([\\s&$>]*?COF\\(4,K\\)[\\s&$>]*\\+[\\s&$>]*COF\\(6,K\\)\\*FBY2[\\s&$>]*-[\\s&$>]*COF\\(7,K\\)\\*\\([\\s&$>]*COF\\(3,K\\)[\\s&$>]*\\+[\\s\\S]{0,1500}?COF\\(5,K\\)\\*FBY1\\)\\)\\*\\(1\\.0[\\s&$>]*-[\\s&$>]*COF\\(7,K\\)\\*\\*2\\)\\*\\*\\(-0\\.5\\)"
+ },
+ {
+  "id": "diam-ht-tt-jsb-zadj",
+  "type": "regex_in_file",
+  "doc": "TT ZADJ",
+  "file": "tt/htgf.f",
+  "regex": "ZADJ[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\.1[\\s&$>]*-[\\s&$>]*\\.10273\\*Z[\\s&$>]*\\+[\\s&$>]*\\.00273\\*Z\\*Z[\\s\\S]{0,1500}?IF\\(ZADJ[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.0\\)ZADJ[\\s&$>]*=[\\s&$>]*0\\.0[\\s\\S]{0,1500}?Z[\\s&$>]*=[\\s&$>]*Z\\+ZADJ"
+ },
+ {
+  "id": "diam-ht-tt-jsb-zacc",
+  "type": "regex_in_file",
+  "doc": "TT ZACC",
+  "file": "tt/htgf.f",
+  "regex": "IXAGE[\\s&$>]*=[\\s&$>]*IAGE[\\s&$>]*\\+[\\s&$>]*IY\\(ICYC\\)[\\s&$>]*-IY\\(1\\)[\\s\\S]{0,3600}?IXAGE[\\s&$>]*\\.LT\\.[\\s&$>]*40\\.?[\\s&$>]*\\.AND\\.[\\s&$>]*IXAGE[\\s&$>]*\\.GT\\.[\\s&$>]*10\\.?[\\s&$>]*\\.AND\\.[\\s\\S]{0,3600}?IF\\(Z[\\s&$>]*\\.GT\\.[\\s&$>]*2\\.0\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*184[\\s\\S]{0,3600}?\\.3564\\*DG\\(I\\)\\*FINT/YR[\\s\\S]{0,3600}?IF\\(RELDEN[\\s&$>]*\\.LT\\.[\\s&$>]*100\\.0\\)CLOSUR[\\s&$>]*=[\\s&$>]*1\\.0[\\s\\S]{0,3600}?IF\\(IICR[\\s&$>]*\\.EQ\\.[\\s&$>]*9[\\s&$>]*\\.OR\\.[\\s&$>]*IICR[\\s&$>]*\\.EQ\\.[\\s&$>]*8\\)ZADJ[\\s&$>]*=[\\s&$>]*ZADJ\\*1\\.1[\\s\\S]{0,3600}?IF\\(Z[\\s&$>]*\\.GT\\.[\\s&$>]*2\\.0\\)Z[\\s&$>]*=[\\s&$>]*2\\.0"
+ },
+ {
+  "id": "diam-ht-ut-jsb-k",
+  "type": "regex_in_file",
+  "doc": "UT crown class",
+  "file": "ut/htgf.f",
+  "regex": "IICR[\\s&$>]*=[\\s&$>]*[\\s&$>]*INT\\(REAL\\(ICR\\(I\\)\\)/10\\.0[\\s&$>]*\\+[\\s&$>]*0\\.5\\)[\\s\\S]{0,1500}?IF\\(IICR[\\s&$>]*\\.GT\\.[\\s&$>]*9\\)[\\s&$>]*IICR[\\s&$>]*=[\\s&$>]*9[\\s\\S]{0,1500}?GO[\\s&$>]*TO\\(101,101,102,102,102,102,102,103,103\\),IICR"
+ },
+ {
+  "id": "diam-ht-ut-jsb-z",
+  "type": "regex_in_file",
+  "doc": "UT Johnson Z",
+  "file": "ut/htgf.f",
+  "regex": "FBY1[\\s&$>]*=[\\s&$>]*ALOG\\(Y1/\\(1\\.0[\\s&$>]*-[\\s&$>]*Y1\\)\\)[\\s\\S]{0,1500}?FBY2[\\s&$>]*=[\\s&$>]*[\\s&$>]*?ALOG\\(Y2/\\(1\\.0[\\s&$>]*-[\\s&$>]*Y2\\)\\)[\\s\\S]{0,1500}?Z[\\s&$>]*=[\\s&$>]*\\([\\s&$>]*?COF\\(4,K\\)[\\s&$>]*\\+[\\s&$>]*COF\\(6,K\\)\\*FBY2[\\s&$>]*-[\\s&$>]*COF\\(7,K\\)\\*\\([\\s&$>]*COF\\(3,K\\)[\\s&$>]*\\+[\\s\\S]{0,1500}?COF\\(5,K\\)\\*FBY1\\)\\)\\*\\(1\\.0[\\s&$>]*-[\\s&$>]*COF\\(7,K\\)\\*\\*2\\)\\*\\*\\(-0\\.5\\)"
+ },
+ {
+  "id": "diam-ht-ut-jsb-zadj",
+  "type": "regex_in_file",
+  "doc": "UT ZADJ",
+  "file": "ut/htgf.f",
+  "regex": "ZADJ[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\.1[\\s&$>]*-[\\s&$>]*\\.10273\\*Z[\\s&$>]*\\+[\\s&$>]*\\.00273\\*Z\\*Z[\\s\\S]{0,1500}?IF\\(ZADJ[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.0\\)ZADJ[\\s&$>]*=[\\s&$>]*0\\.0[\\s\\S]{0,1500}?Z[\\s&$>]*=[\\s&$>]*Z\\+ZADJ"
+ },
+ {
+  "id": "diam-ht-ut-jsb-zacc",
+  "type": "regex_in_file",
+  "doc": "UT ZACC",
+  "file": "ut/htgf.f",
+  "regex": "IXAGE[\\s&$>]*=[\\s&$>]*IAGE[\\s&$>]*\\+[\\s&$>]*IY\\(ICYC\\)[\\s&$>]*-IY\\(1\\)[\\s\\S]{0,3600}?IXAGE[\\s&$>]*\\.LT\\.[\\s&$>]*40\\.?[\\s&$>]*\\.AND\\.[\\s&$>]*IXAGE[\\s&$>]*\\.GT\\.[\\s&$>]*10\\.?[\\s&$>]*\\.AND\\.[\\s\\S]{0,3600}?IF\\(Z[\\s&$>]*\\.GT\\.[\\s&$>]*2\\.0\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*184[\\s\\S]{0,3600}?\\.3564\\*DG\\(I\\)\\*FINT/YR[\\s\\S]{0,3600}?IF\\(RELDEN[\\s&$>]*\\.LT\\.[\\s&$>]*100\\.0\\)CLOSUR[\\s&$>]*=[\\s&$>]*1\\.0[\\s\\S]{0,3600}?IF\\(IICR[\\s&$>]*\\.EQ\\.[\\s&$>]*9[\\s&$>]*\\.OR\\.[\\s&$>]*IICR[\\s&$>]*\\.EQ\\.[\\s&$>]*8\\)ZADJ[\\s&$>]*=[\\s&$>]*ZADJ\\*1\\.1[\\s\\S]{0,3600}?IF\\(Z[\\s&$>]*\\.GT\\.[\\s&$>]*2\\.0\\)Z[\\s&$>]*=[\\s&$>]*2\\.0"
+ },
+ {
+  "id": "diam-ht-ie-jsb-h",
+  "type": "regex_in_file",
+  "doc": "IE Johnson H",
+  "file": "ie/htgf.f",
+  "regex": "DIA[\\s&$>]*=[\\s&$>]*[\\s&$>]*D[\\s&$>]*\\+[\\s&$>]*DG\\(I\\)/BRATIO\\(ISPC,D,HTI\\)[\\s\\S]{0,1600}?IF\\(\\(0\\.1[\\s&$>]*\\+[\\s&$>]*COF1\\)[\\s&$>]*\\.GT\\.[\\s&$>]*DIA\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*185[\\s\\S]{0,1600}?PSI[\\s&$>]*=[\\s&$>]*[\\s&$>]*COF8\\*\\(\\(DIA-0\\.1\\)/\\(0\\.1[\\s&$>]*\\+[\\s&$>]*COF1[\\s&$>]*-[\\s&$>]*DIA\\)\\)\\*\\*COF9[\\s\\S]{0,1600}?\\*[\\s&$>]*\\(EXP\\(Z\\*\\(\\(1\\.0[\\s&$>]*-[\\s&$>]*COF7\\*\\*2[\\s&$>]*[\\s&$>]*\\)\\)\\*\\*0\\.5/COF6\\)\\)[\\s\\S]{0,1600}?H[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(\\(PSI/\\(1\\.0[\\s&$>]*\\+[\\s&$>]*PSI\\)\\)\\*[\\s&$>]*COF2\\)[\\s&$>]*\\+[\\s&$>]*4\\.5[\\s\\S]{0,1600}?IF\\(H[\\s&$>]*\\.LT\\.[\\s&$>]*HT\\(I\\)\\)[\\s&$>]*H[\\s&$>]*=[\\s&$>]*HT\\(I\\)[\\s\\S]{0,1600}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(H[\\s&$>]*-[\\s&$>]*HT\\(I\\)\\)"
+ },
+ {
+  "id": "diam-ht-ci-jsb-h",
+  "type": "regex_in_file",
+  "doc": "CI Johnson H",
+  "file": "ci/htgf.f",
+  "regex": "DIA[\\s&$>]*=[\\s&$>]*[\\s&$>]*D[\\s&$>]*\\+[\\s&$>]*DG\\(I\\)/BRATIO\\(ISPC,D,HTI\\)[\\s\\S]{0,1600}?IF\\(\\(0\\.1[\\s&$>]*\\+[\\s&$>]*COF1\\)[\\s&$>]*\\.GT\\.[\\s&$>]*DIA\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*185[\\s\\S]{0,1600}?PSI[\\s&$>]*=[\\s&$>]*[\\s&$>]*COF8\\*\\(\\(DIA-0\\.1\\)/\\(0\\.1[\\s&$>]*\\+[\\s&$>]*COF1[\\s&$>]*-[\\s&$>]*DIA\\)\\)\\*\\*COF9[\\s\\S]{0,1600}?\\*[\\s&$>]*\\(EXP\\(Z\\*\\(\\(1\\.0[\\s&$>]*-[\\s&$>]*COF7\\*\\*2[\\s&$>]*[\\s&$>]*\\)\\)\\*\\*0\\.5/COF6\\)\\)[\\s\\S]{0,1600}?H[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(\\(PSI/\\(1\\.0[\\s&$>]*\\+[\\s&$>]*PSI\\)\\)\\*[\\s&$>]*COF2\\)[\\s&$>]*\\+[\\s&$>]*4\\.5[\\s\\S]{0,1600}?IF\\(H[\\s&$>]*\\.LT\\.[\\s&$>]*HT\\(I\\)\\)[\\s&$>]*H[\\s&$>]*=[\\s&$>]*HT\\(I\\)[\\s\\S]{0,1600}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(H[\\s&$>]*-[\\s&$>]*HT\\(I\\)\\)"
+ },
+ {
+  "id": "diam-ht-em-jsb-h",
+  "type": "regex_in_file",
+  "doc": "EM Johnson H",
+  "file": "em/htgf.f",
+  "regex": "DIA[\\s&$>]*=[\\s&$>]*[\\s&$>]*D[\\s&$>]*\\+[\\s&$>]*DG\\(I\\)/BRATIO\\(ISPC,D,H\\)[\\s\\S]{0,1600}?IF\\(\\(0\\.1[\\s&$>]*\\+[\\s&$>]*COF1\\)[\\s&$>]*\\.GT\\.[\\s&$>]*DIA\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*185[\\s\\S]{0,1600}?PSI[\\s&$>]*=[\\s&$>]*[\\s&$>]*COF8\\*\\(\\(DIA-0\\.1\\)/\\(0\\.1[\\s&$>]*\\+[\\s&$>]*COF1[\\s&$>]*-[\\s&$>]*DIA\\)\\)\\*\\*COF9[\\s\\S]{0,1600}?\\*[\\s&$>]*\\(EXP\\(Z\\*\\(\\(1\\.0[\\s&$>]*-[\\s&$>]*COF7\\*\\*2[\\s&$>]*[\\s&$>]*\\)\\)\\*\\*0\\.5/COF6\\)\\)[\\s\\S]{0,1600}?H[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(\\(PSI/\\(1\\.0[\\s&$>]*\\+[\\s&$>]*PSI\\)\\)\\*[\\s&$>]*COF2\\)[\\s&$>]*\\+[\\s&$>]*4\\.5[\\s\\S]{0,1600}?IF\\(H[\\s&$>]*\\.LT\\.[\\s&$>]*HT\\(I\\)\\)[\\s&$>]*H[\\s&$>]*=[\\s&$>]*HT\\(I\\)[\\s\\S]{0,1600}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(H[\\s&$>]*-[\\s&$>]*HT\\(I\\)\\)"
+ },
+ {
+  "id": "diam-ht-bm-jsb-h",
+  "type": "regex_in_file",
+  "doc": "BM Johnson H",
+  "file": "bm/htgf.f",
+  "regex": "DIA[\\s&$>]*=[\\s&$>]*[\\s&$>]*DBH\\(I\\)[\\s&$>]*\\+[\\s&$>]*DG\\(I\\)/BARK[\\s\\S]{0,1600}?IF\\(\\(XI1[\\s&$>]*\\+[\\s&$>]*COF\\(1,K\\)\\)[\\s&$>]*\\.GT\\.[\\s&$>]*DIA\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*185[\\s\\S]{0,1600}?PSI[\\s&$>]*=[\\s&$>]*[\\s&$>]*COF\\(8,K\\)\\*\\(\\(DIA-XI1\\)/\\(XI1[\\s&$>]*\\+[\\s&$>]*COF\\(1,K\\)[\\s&$>]*-[\\s&$>]*DIA\\)\\)\\*\\*COF\\(9,K\\)[\\s\\S]{0,1600}?\\*[\\s&$>]*\\(EXP\\(Z\\*\\(\\(1\\.0[\\s&$>]*-[\\s&$>]*COF\\(7,K\\)\\*\\*2[\\s&$>]*[\\s&$>]*\\)\\)\\*\\*0\\.5/COF\\(6,K\\)\\)\\)[\\s\\S]{0,1600}?HHT[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(\\(PSI/\\(1\\.0[\\s&$>]*\\+[\\s&$>]*PSI\\)\\)\\*[\\s&$>]*COF\\(2,K\\)\\)[\\s&$>]*\\+[\\s&$>]*XI2[\\s\\S]{0,1600}?IF\\(HHT[\\s&$>]*\\.LT\\.[\\s&$>]*HTI\\)[\\s&$>]*HHT[\\s&$>]*=[\\s&$>]*HTI[\\s\\S]{0,1600}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*[\\s&$>]*HHT[\\s&$>]*-[\\s&$>]*HTI[\\s\\S]{0,1600}?IF\\(HTG\\(I\\)\\.LT\\.0\\.1\\)HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-so-jsb-h",
+  "type": "regex_in_file",
+  "doc": "SO Johnson H",
+  "file": "so/htgf.f",
+  "regex": "DIA[\\s&$>]*=[\\s&$>]*[\\s&$>]*DBH\\(I\\)[\\s&$>]*\\+[\\s&$>]*DG\\(I\\)/BARK[\\s\\S]{0,1600}?IF\\(\\(XI1[\\s&$>]*\\+[\\s&$>]*COF\\(1,K\\)\\)[\\s&$>]*\\.GT\\.[\\s&$>]*DIA\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*185[\\s\\S]{0,1600}?PSI[\\s&$>]*=[\\s&$>]*[\\s&$>]*COF\\(8,K\\)\\*\\(\\(DIA-XI1\\)/\\(XI1[\\s&$>]*\\+[\\s&$>]*COF\\(1,K\\)[\\s&$>]*-[\\s&$>]*DIA\\)\\)\\*\\*COF\\(9,K\\)[\\s\\S]{0,1600}?\\*[\\s&$>]*\\(EXP\\(Z\\*\\(\\(1\\.0[\\s&$>]*-[\\s&$>]*COF\\(7,K\\)\\*\\*2[\\s&$>]*[\\s&$>]*\\)\\)\\*\\*0\\.5/COF\\(6,K\\)\\)\\)[\\s\\S]{0,1600}?HHT[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(\\(PSI/\\(1\\.0[\\s&$>]*\\+[\\s&$>]*PSI\\)\\)\\*[\\s&$>]*COF\\(2,K\\)\\)[\\s&$>]*\\+[\\s&$>]*XI2[\\s\\S]{0,1600}?IF\\(HHT[\\s&$>]*\\.LT\\.[\\s&$>]*HTI\\)[\\s&$>]*HHT[\\s&$>]*=[\\s&$>]*HTI[\\s\\S]{0,1600}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*[\\s&$>]*HHT[\\s&$>]*-[\\s&$>]*HTI[\\s\\S]{0,1600}?IF\\(HTG\\(I\\)\\.LT\\.0\\.1\\)HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-tt-jsb-h",
+  "type": "regex_in_file",
+  "doc": "TT Johnson H",
+  "file": "tt/htgf.f",
+  "regex": "IF\\(\\(XI1[\\s&$>]*\\+[\\s&$>]*COF\\(1,K\\)\\)[\\s&$>]*\\.GT\\.[\\s&$>]*DIA\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*185[\\s\\S]{0,1600}?PSI[\\s&$>]*=[\\s&$>]*[\\s&$>]*COF\\(8,K\\)\\*\\(\\(DIA-XI1\\)/\\(XI1[\\s&$>]*\\+[\\s&$>]*COF\\(1,K\\)[\\s&$>]*-[\\s&$>]*DIA\\)\\)\\*\\*COF\\(9,K\\)[\\s\\S]{0,1600}?H[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(\\(PSI/\\(1\\.0[\\s&$>]*\\+[\\s&$>]*PSI\\)\\)\\*[\\s&$>]*COF\\(2,K\\)\\)[\\s&$>]*\\+[\\s&$>]*XI2[\\s\\S]{0,1600}?IF\\(H[\\s&$>]*\\.LT\\.[\\s&$>]*HT\\(I\\)\\)[\\s&$>]*H[\\s&$>]*=[\\s&$>]*HT\\(I\\)[\\s\\S]{0,1600}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*[\\s&$>]*H[\\s&$>]*-[\\s&$>]*HT\\(I\\)[\\s\\S]{0,1600}?IF\\(HTG\\(I\\)\\.LT\\.0\\.1\\)HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-ut-jsb-h",
+  "type": "regex_in_file",
+  "doc": "UT Johnson H",
+  "file": "ut/htgf.f",
+  "regex": "IF\\(\\(XI1[\\s&$>]*\\+[\\s&$>]*COF\\(1,K\\)\\)[\\s&$>]*\\.GT\\.[\\s&$>]*DIA\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*185[\\s\\S]{0,1600}?PSI[\\s&$>]*=[\\s&$>]*[\\s&$>]*COF\\(8,K\\)\\*\\(\\(DIA-XI1\\)/\\(XI1[\\s&$>]*\\+[\\s&$>]*COF\\(1,K\\)[\\s&$>]*-[\\s&$>]*DIA\\)\\)\\*\\*COF\\(9,K\\)[\\s\\S]{0,1600}?H[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(\\(PSI/\\(1\\.0[\\s&$>]*\\+[\\s&$>]*PSI\\)\\)\\*[\\s&$>]*COF\\(2,K\\)\\)[\\s&$>]*\\+[\\s&$>]*XI2[\\s\\S]{0,1600}?IF\\(H[\\s&$>]*\\.LT\\.[\\s&$>]*HT\\(I\\)\\)[\\s&$>]*H[\\s&$>]*=[\\s&$>]*HT\\(I\\)[\\s\\S]{0,1600}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*[\\s&$>]*H[\\s&$>]*-[\\s&$>]*HT\\(I\\)[\\s\\S]{0,1600}?IF\\(HTG\\(I\\)\\.LT\\.0\\.1\\)HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-bm-zbias",
+  "type": "regex_in_file",
+  "doc": "BM ZBIAS",
+  "file": "bm/htgf.f",
+  "regex": "ZBIAS[\\s&$>]*=[\\s&$>]*AZBIAS\\+BZBIAS\\*ELEV[\\s\\S]{0,1500}?IF\\(ISPC\\.EQ\\.15\\)ZBIAS[\\s&$>]*=[\\s&$>]*AZBIAS\\+BZBIAS\\*\\(ELEV-20\\.\\)[\\s\\S]{0,1500}?IF\\(ELEV[\\s&$>]*\\.LT\\.[\\s&$>]*55\\.[\\s&$>]*\\.OR\\.[\\s&$>]*ELEV[\\s&$>]*\\.GT\\.[\\s&$>]*80\\.0\\)ZBIAS[\\s&$>]*=[\\s&$>]*0\\.0[\\s\\S]{0,1500}?ZTEST[\\s&$>]*=[\\s&$>]*Z-ZBIAS[\\s\\S]{0,1500}?IF\\(ZTEST[\\s&$>]*\\.GE\\.[\\s&$>]*2\\.0[\\s&$>]*\\.AND\\.[\\s&$>]*ZBIAS[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.0\\)ZBIAS[\\s&$>]*=[\\s&$>]*0\\.0[\\s\\S]{0,1500}?Z[\\s&$>]*=[\\s&$>]*Z-ZBIAS"
+ },
+ {
+  "id": "diam-ht-so-zbias",
+  "type": "regex_in_file",
+  "doc": "SO ZBIAS",
+  "file": "so/htgf.f",
+  "regex": "ZBIAS[\\s&$>]*=[\\s&$>]*AZBIAS\\(ISPC\\)\\+BZBIAS\\(ISPC\\)\\*ELEV[\\s\\S]{0,1500}?IF\\(ISPC\\.EQ\\.24\\)ZBIAS[\\s&$>]*=[\\s&$>]*AZBIAS\\(ISPC\\)\\+BZBIAS\\(ISPC\\)\\*\\(ELEV-20\\.\\)[\\s\\S]{0,1500}?IF\\(ELEV[\\s&$>]*\\.LT\\.[\\s&$>]*55\\.[\\s&$>]*\\.OR\\.[\\s&$>]*ELEV[\\s&$>]*\\.GT\\.[\\s&$>]*80\\.0\\)ZBIAS[\\s&$>]*=[\\s&$>]*0\\.0[\\s\\S]{0,1500}?ZTEST[\\s&$>]*=[\\s&$>]*Z-ZBIAS[\\s\\S]{0,1500}?IF\\(ZTEST[\\s&$>]*\\.GE\\.[\\s&$>]*2\\.0[\\s&$>]*\\.AND\\.[\\s&$>]*ZBIAS[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.0\\)ZBIAS[\\s&$>]*=[\\s&$>]*0\\.0[\\s\\S]{0,1500}?Z[\\s&$>]*=[\\s&$>]*Z-ZBIAS"
+ },
+ {
+  "id": "diam-ht-tt-zbias",
+  "type": "regex_in_file",
+  "doc": "TT ZBIAS",
+  "file": "tt/htgf.f",
+  "regex": "ZBIAS[\\s&$>]*=[\\s&$>]*AZBIAS\\(ISPC\\)\\+BZBIAS\\(ISPC\\)\\*ELEV[\\s\\S]{0,1500}?IF\\(ISPC\\.EQ\\.6[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC\\.EQ\\.14\\)[\\s\\S]{0,1500}?ZBIAS[\\s&$>]*=[\\s&$>]*AZBIAS\\(ISPC\\)\\+BZBIAS\\(ISPC\\)\\*\\(ELEV-20\\.\\)[\\s\\S]{0,1500}?IF\\(ELEV[\\s&$>]*\\.LT\\.[\\s&$>]*55\\.[\\s&$>]*\\.OR\\.[\\s&$>]*ELEV[\\s&$>]*\\.GT\\.[\\s&$>]*80\\.0\\)ZBIAS[\\s&$>]*=[\\s&$>]*0\\.0[\\s\\S]{0,1500}?ZTEST[\\s&$>]*=[\\s&$>]*Z-ZBIAS[\\s\\S]{0,1500}?Z[\\s&$>]*=[\\s&$>]*Z-ZBIAS"
+ },
+ {
+  "id": "diam-ht-ut-zbias",
+  "type": "regex_in_file",
+  "doc": "UT ZBIAS",
+  "file": "ut/htgf.f",
+  "regex": "ZBIAS[\\s&$>]*=[\\s&$>]*AZBIAS\\(ISPC\\)\\+BZBIAS\\(ISPC\\)\\*\\(ELEV[\\s&$>]*-[\\s&$>]*20\\.0\\)[\\s\\S]{0,1500}?IF\\(ELEV[\\s&$>]*\\.LT\\.[\\s&$>]*80\\.[\\s&$>]*\\.OR\\.[\\s&$>]*ELEV[\\s&$>]*\\.GT\\.[\\s&$>]*105\\.0\\)ZBIAS[\\s&$>]*=[\\s&$>]*0\\.0[\\s\\S]{0,1500}?ZTEST[\\s&$>]*=[\\s&$>]*Z-ZBIAS[\\s\\S]{0,1500}?Z[\\s&$>]*=[\\s&$>]*Z-ZBIAS"
+ },
+ {
+  "id": "diam-ht-bm-zadj-sp",
+  "type": "regex_in_file",
+  "doc": "BM ZADJ species",
+  "file": "bm/htgf.f",
+  "regex": "IF\\(ISPC\\.EQ\\.12[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC\\.EQ\\.15\\)THEN[\\s\\S]{0,1500}?ZADJ[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\.1[\\s&$>]*-[\\s&$>]*\\.10273\\*Z"
+ },
+ {
+  "id": "diam-ht-so-zadj-sp",
+  "type": "regex_in_file",
+  "doc": "SO ZADJ species",
+  "file": "so/htgf.f",
+  "regex": "IF\\(ISPC\\.EQ\\.24\\)THEN[\\s\\S]{0,1500}?ZADJ[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\.1[\\s&$>]*-[\\s&$>]*\\.10273\\*Z"
+ },
+ {
+  "id": "diam-ht-tt-zadj-sp",
+  "type": "regex_in_file",
+  "doc": "TT ZADJ species",
+  "file": "tt/htgf.f",
+  "regex": "IF\\(ISPC\\.EQ\\.6[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC\\.EQ\\.14\\)THEN[\\s\\S]{0,1500}?ZADJ[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\.1[\\s&$>]*-[\\s&$>]*\\.10273\\*Z"
+ },
+ {
+  "id": "diam-ht-ie-zadj-sp",
+  "type": "regex_in_file",
+  "doc": "IE ZADJ species",
+  "file": "ie/htgf.f",
+  "regex": "IF\\(ISPC\\.NE\\.13[\\s&$>]*\\.AND\\.[\\s&$>]*ISPC\\.NE\\.17\\)THEN[\\s\\S]{0,1500}?ZADJ[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\.1[\\s&$>]*-[\\s&$>]*\\.10273\\*Z"
+ },
+ {
+  "id": "diam-ht-em-zadj-sp",
+  "type": "regex_in_file",
+  "doc": "EM ZADJ species",
+  "file": "em/htgf.f",
+  "regex": "IF\\(ISPC[\\s&$>]*\\.NE\\.[\\s&$>]*4\\)THEN[\\s\\S]{0,1500}?ZADJ[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\.1[\\s&$>]*-[\\s&$>]*\\.10273\\*Z"
+ },
+ {
+  "id": "diam-ht-ci-zadj-sp",
+  "type": "regex_in_file",
+  "doc": "CI ZADJ species",
+  "file": "ci/htgf.f",
+  "regex": "CASE[\\s&$>]*\\(13,17,19\\)[\\s\\S]{0,1500}?ZADJ[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\.1[\\s&$>]*-[\\s&$>]*\\.10273\\*Z"
+ },
+ {
+  "id": "diam-ht-tt-jsb-k2",
+  "type": "regex_in_file",
+  "doc": "TT group index",
+  "file": "tt/htgf.f",
+  "regex": "IF\\(ISPC[\\s&$>]*\\.LE\\.[\\s&$>]*10\\)THEN[\\s\\S]{0,1500}?JSPC[\\s&$>]*=[\\s&$>]*ISPC[\\s\\S]{0,1500}?ELSEIF\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*14\\)THEN[\\s\\S]{0,1500}?JSPC[\\s&$>]*=[\\s&$>]*6[\\s\\S]{0,1500}?JSPC[\\s&$>]*=[\\s&$>]*11[\\s\\S]{0,1500}?K[\\s&$>]*=[\\s&$>]*\\(JSPC-[\\s&$>]*1\\)\\*3[\\s&$>]*[\\s&$>]*\\+[\\s&$>]*KEYCR"
+ },
+ {
+  "id": "diam-ht-ut-jsb-k2",
+  "type": "regex_in_file",
+  "doc": "UT group index",
+  "file": "ut/htgf.f",
+  "regex": "IF\\(ISPC[\\s&$>]*\\.LE\\.[\\s&$>]*10\\)THEN[\\s\\S]{0,1500}?JSPC[\\s&$>]*=[\\s&$>]*ISPC[\\s\\S]{0,1500}?IF\\(JSPC[\\s&$>]*\\.EQ\\.[\\s&$>]*5\\)[\\s&$>]*JSPC[\\s&$>]*=[\\s&$>]*8[\\s\\S]{0,1500}?JSPC[\\s&$>]*=[\\s&$>]*11[\\s\\S]{0,1500}?IF\\(MPCRSI\\(ISPC\\)[\\s&$>]*\\.EQ\\.[\\s&$>]*0\\)[\\s&$>]*K[\\s&$>]*=[\\s&$>]*\\(JSPC-[\\s&$>]*1\\)\\*5[\\s&$>]*[\\s&$>]*\\+[\\s&$>]*KEYCR[\\s\\S]{0,1500}?IF\\(MPCRSI\\(ISPC\\)\\.EQ\\.1\\)[\\s&$>]*K[\\s&$>]*=[\\s&$>]*\\(JSPC-1\\)\\*5\\+LSIMAP"
+ },
+ {
+  "id": "diam-ht-ut-lsimap",
+  "type": "regex_in_file",
+  "doc": "UT LSIMAP",
+  "file": "ut/htgf.f",
+  "regex": "LSIGRP[\\s&$>]*=[\\s&$>]*INT\\(XSITE/10\\.0[\\s&$>]*-[\\s&$>]*\\.5\\)[\\s\\S]{0,1500}?IF\\(LSIGRP[\\s&$>]*\\.LT\\.[\\s&$>]*2\\)[\\s&$>]*LSIGRP[\\s&$>]*=[\\s&$>]*2[\\s\\S]{0,1500}?IF\\(LSIGRP[\\s&$>]*\\.GT\\.[\\s&$>]*6\\)[\\s&$>]*LSIGRP[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*6[\\s\\S]{0,1500}?LSIMAP[\\s&$>]*=[\\s&$>]*LSIGRP-1"
+ },
+ {
+  "id": "diam-ht-ut-bs",
+  "type": "regex_in_file",
+  "doc": "UT BS 0.95",
+  "file": "ut/htgf.f",
+  "regex": "IF\\(ISPC\\.EQ\\.5\\)HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG\\(I\\)\\*0\\.95[\\s\\S]{0,1500}?IF\\(HTG\\(I\\)\\.LT\\.0\\.1\\)HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-ie-jsb-d",
+  "type": "regex_in_file",
+  "doc": "IE Johnson stops",
+  "file": "ie/htgf.f",
+  "regex": "IF[\\s&$>]*\\(HTI\\.LE\\.[\\s&$>]*4\\.5\\)[\\s&$>]*GOTO[\\s&$>]*180[\\s\\S]{0,2400}?IF\\(\\(0\\.1[\\s&$>]*\\+[\\s&$>]*COF1\\)[\\s&$>]*\\.LE\\.[\\s&$>]*D\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*180[\\s\\S]{0,2400}?IF\\(\\(4\\.5[\\s&$>]*\\+[\\s&$>]*COF2\\)[\\s&$>]*\\.LE\\.[\\s&$>]*HTI\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*180[\\s\\S]{0,2400}?TEMD[\\s&$>]*=[\\s&$>]*D[\\s\\S]{0,2400}?IF\\(TEMD[\\s&$>]*\\.LE\\.[\\s&$>]*0\\.2\\)TEMD[\\s&$>]*=[\\s&$>]*0\\.2"
+ },
+ {
+  "id": "diam-ht-em-jsb-d",
+  "type": "regex_in_file",
+  "doc": "EM Johnson stops",
+  "file": "em/htgf.f",
+  "regex": "IF\\(DBH\\(I\\)[\\s&$>]*\\.LE\\.[\\s&$>]*0\\.1[\\s&$>]*\\.OR\\.[\\s&$>]*HT\\(I\\)\\.LE\\.[\\s&$>]*4\\.5\\)GO[\\s&$>]*TO[\\s&$>]*180[\\s\\S]{0,10000}?TEMD[\\s&$>]*=[\\s&$>]*D[\\s\\S]{0,10000}?IF\\(TEMD[\\s&$>]*\\.LE\\.[\\s&$>]*0\\.2\\)TEMD[\\s&$>]*=[\\s&$>]*0\\.2"
+ },
+ {
+  "id": "diam-ht-em-htg",
+  "type": "regex_in_file",
+  "doc": "EM POTHTG adjustment",
+  "file": "em/htgf.f",
+  "regex": "C1MOD[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.117148[\\s\\S]{0,3600}?C2MOD[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*-4\\.26558[\\s\\S]{0,3600}?C3MOD[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*2\\.54119[\\s\\S]{0,3600}?C4MOD[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.250537[\\s\\S]{0,3600}?IF\\(H[\\s&$>]*\\.LE\\.[\\s&$>]*4\\.5\\)GO[\\s&$>]*TO[\\s&$>]*60[\\s\\S]{0,3600}?CR[\\s&$>]*=[\\s&$>]*ICR\\(I\\)/100\\.0[\\s\\S]{0,3600}?CALL[\\s&$>]*POTHTG\\(I,ISPC,H,SI50,SI100,PHTG,DEBUG\\)[\\s\\S]{0,3600}?PHTG[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*PHTG[\\s&$>]*\\*[\\s&$>]*0\\.706[\\s&$>]*\\*[\\s&$>]*\\(1\\.0-EXP\\(-10\\.19\\*CR\\)\\)[\\s&$>]*\\*[\\s\\S]{0,3600}?\\(1\\.0-EXP\\(-0\\.1\\*18\\.158\\*DG\\(I\\)\\)\\)\\*\\*0\\.944[\\s\\S]{0,3600}?\\+[\\s&$>]*0\\.0265[\\s&$>]*\\*[\\s&$>]*H[\\s\\S]{0,3600}?CRMOD[\\s&$>]*=[\\s&$>]*1\\.0[\\s\\S]{0,3600}?RLHTMD[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*EXP\\(C3MOD\\*\\(\\(H/AVH\\)\\*\\*C4MOD-1\\.0\\)\\)[\\s\\S]{0,3600}?HTMOD[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*CRMOD[\\s&$>]*\\*[\\s&$>]*RLHTMD[\\s\\S]{0,3600}?IF\\(HTMOD[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.0\\)[\\s&$>]*HTMOD[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.0[\\s\\S]{0,3600}?HTG\\(I\\)[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*PHTG\\*HTMOD[\\s\\S]{0,3600}?IF\\(HTG\\(I\\)\\.LT\\.0\\.1\\)HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-pothtg-a",
+  "type": "regex_in_file",
+  "doc": "EM POTHTG Alexander curve",
+  "file": "em/pothtg.f",
+  "regex": "CCF[\\s&$>]*=[\\s&$>]*[\\s&$>]*125\\.0[\\s\\S]{0,1500}?A[\\s&$>]*=[\\s&$>]*[\\s&$>]*9\\.72443[\\s&$>]*-[\\s&$>]*0\\.00091\\*SI100\\*CCF[\\s&$>]*-[\\s&$>]*H[\\s\\S]{0,1500}?B[\\s&$>]*=[\\s&$>]*[\\s&$>]*-0\\.23733[\\s&$>]*\\+[\\s&$>]*0\\.0149\\*SI100[\\s\\S]{0,1500}?C[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.00160[\\s&$>]*-[\\s&$>]*0\\.00005\\*SI100[\\s\\S]{0,1500}?TEM[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*B\\*B[\\s&$>]*-[\\s&$>]*4\\.0\\*A\\*C[\\s\\S]{0,1500}?IF\\(TEM[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.0\\)TEM[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.0[\\s\\S]{0,1500}?EFAGE[\\s&$>]*=[\\s&$>]*\\(-B[\\s&$>]*\\+[\\s&$>]*SQRT\\(TEM\\)\\)/\\(2\\.0\\*C\\)[\\s\\S]{0,1500}?EFAGE[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*-A/B[\\s\\S]{0,1500}?EFAG10[\\s&$>]*=[\\s&$>]*[\\s&$>]*EFAGE[\\s&$>]*\\+[\\s&$>]*10\\.0[\\s\\S]{0,1500}?PHTG[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*-2\\.3733[\\s&$>]*\\+[\\s&$>]*0\\.00160\\*\\(EFAG10\\*EFAG10-EFAGE\\*EFAGE\\)[\\s&$>]*\\+[\\s\\S]{0,1500}?0\\.1490\\*SI100[\\s&$>]*-[\\s&$>]*0\\.00005\\*SI100\\*\\(EFAG10\\*EFAG10-[\\s\\S]{0,1500}?EFAGE\\*EFAGE\\)"
+ },
+ {
+  "id": "diam-ht-pothtg-df",
+  "type": "regex_in_file",
+  "doc": "EM POTHTG DF curve",
+  "file": "em/pothtg.f",
+  "regex": "Z1[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.3197[\\s\\S]{0,1500}?Z2[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.0232[\\s\\S]{0,1500}?TEMHT[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*H[\\s&$>]*-[\\s&$>]*4\\.5[\\s\\S]{0,1500}?IF\\(TEMHT[\\s&$>]*\\.EQ\\.[\\s&$>]*1\\.\\)[\\s&$>]*TEMHT[\\s&$>]*=[\\s&$>]*1\\.1[\\s\\S]{0,1500}?TEMSI[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*SI50[\\s&$>]*-[\\s&$>]*4\\.5[\\s\\S]{0,1500}?TERM1[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(42\\.397\\*TEMSI\\*\\*Z1\\)/TEMHT-1\\.0[\\s\\S]{0,1500}?IF\\(TERM1[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.0\\)[\\s&$>]*THEN[\\s\\S]{0,1500}?PHTG[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.0[\\s\\S]{0,1500}?EFAGE[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*EXP[\\s&$>]*\\(\\(TERM1[\\s&$>]*\\+[\\s&$>]*Z2\\*ALOG\\(TEMSI\\)[\\s&$>]*-[\\s&$>]*9\\.7278\\)/\\(-1\\.2934\\)\\)[\\s\\S]{0,1500}?H10[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(42\\.397\\*TEMSI\\*\\*Z1\\)/\\(1\\.0[\\s&$>]*\\+[\\s&$>]*EXP\\(9\\.7278-[\\s\\S]{0,1500}?1\\.2934\\*ALOG\\(EFAG10\\)[\\s&$>]*-[\\s&$>]*ALOG\\(TEMSI\\)\\*Z2\\)\\)[\\s\\S]{0,1500}?PHTG[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*H10[\\s&$>]*-[\\s&$>]*TEMHT"
+ },
+ {
+  "id": "diam-ht-pothtg-esaf",
+  "type": "regex_in_file",
+  "doc": "EM POTHTG ES AF curve",
+  "file": "em/pothtg.f",
+  "regex": "A[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*SI100[\\s\\S]{0,1500}?B[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.931764[\\s\\S]{0,1500}?C[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.01679[\\s\\S]{0,1500}?D[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.302381[\\s\\S]{0,1500}?IF\\(H[\\s&$>]*\\.GE\\.[\\s&$>]*A\\)THEN[\\s\\S]{0,1500}?PHTG[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.0[\\s\\S]{0,1500}?TERM1[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*ALOG\\(\\(1\\.0-\\(\\(H/A\\)\\*\\*\\(1\\.0-D\\)\\)\\)/B\\)[\\s\\S]{0,1500}?EFAGE[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*TERM1/\\(-C\\)[\\s\\S]{0,1500}?H10[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*A\\*\\(1\\.0[\\s&$>]*-[\\s&$>]*B\\*EXP\\(-C\\*EFAG10\\)\\)\\*\\*\\(1\\.0/\\(1\\.0-D\\)\\)[\\s\\S]{0,1500}?PHTG[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*H10-H"
+ },
+ {
+  "id": "diam-ht-pothtg-pp",
+  "type": "regex_in_file",
+  "doc": "EM POTHTG PP curve",
+  "file": "em/pothtg.f",
+  "regex": "P1[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*3\\.635794[\\s\\S]{0,1500}?P2[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.916307[\\s\\S]{0,1500}?P3[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*6\\.09478[\\s\\S]{0,1500}?P4[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.96483[\\s\\S]{0,1500}?P5[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.277025[\\s\\S]{0,1500}?TERM1[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(\\(P1\\*SI100\\*\\*P2\\)/H\\)-1\\.0[\\s\\S]{0,1500}?IF\\(TERM1[\\s&$>]*\\.LE\\.[\\s&$>]*0\\.0\\)[\\s&$>]*THEN[\\s\\S]{0,1500}?TERM2[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*TERM1-P3[\\s&$>]*\\+[\\s&$>]*P5\\*ALOG\\(SI100\\)[\\s\\S]{0,1500}?EFAGE[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*EXP\\(TERM2/\\(-P4\\)\\)[\\s\\S]{0,1500}?H10[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*P1\\*SI100\\*\\*P2/\\(1\\.0[\\s&$>]*\\+[\\s&$>]*EXP\\(P3-P4\\*ALOG\\(EFAG10\\)[\\s&$>]*-[\\s\\S]{0,1500}?P5\\*ALOG\\(SI100\\)\\)\\)[\\s\\S]{0,1500}?PHTG[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*H10-H"
+ },
+ {
+  "id": "diam-ht-pothtg-sel",
+  "type": "regex_in_file",
+  "doc": "EM POTHTG species",
+  "file": "em/pothtg.f",
+  "regex": "IF\\(ISPEC[\\s&$>]*\\.EQ\\.[\\s&$>]*1[\\s&$>]*\\.OR\\.[\\s&$>]*ISPEC[\\s&$>]*\\.EQ\\.[\\s&$>]*7[\\s&$>]*\\.OR\\.[\\s\\S]{0,1500}?ISPEC[\\s&$>]*\\.EQ\\.[\\s&$>]*2[\\s&$>]*\\.OR\\.[\\s&$>]*ISPEC[\\s&$>]*\\.EQ\\.[\\s&$>]*18\\)GO[\\s&$>]*TO[\\s&$>]*100[\\s\\S]{0,1500}?IF\\(ISPEC[\\s&$>]*\\.EQ\\.[\\s&$>]*3\\)GO[\\s&$>]*TO[\\s&$>]*200[\\s\\S]{0,1500}?IF\\(ISPEC[\\s&$>]*\\.EQ\\.[\\s&$>]*8[\\s&$>]*\\.OR\\.[\\s&$>]*ISPEC[\\s&$>]*\\.EQ\\.[\\s&$>]*9\\)GO[\\s&$>]*TO[\\s&$>]*300[\\s\\S]{0,1500}?IF\\(ISPEC[\\s&$>]*\\.EQ\\.[\\s&$>]*10\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*400[\\s\\S]{0,1500}?IF\\(ISPEC\\.EQ\\.12[\\s&$>]*\\.OR\\.[\\s&$>]*ISPEC\\.EQ\\.17\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*500"
+ },
+ {
+  "id": "diam-ht-em-sel",
+  "type": "regex_in_file",
+  "doc": "EM HTGF species",
+  "file": "em/htgf.f",
+  "regex": "IF\\(ISPC\\.LE\\.3[\\s&$>]*\\.OR\\.[\\s&$>]*\\(ISPC\\.GE\\.7[\\s&$>]*\\.AND\\.[\\s&$>]*ISPC\\.LE\\.10\\)[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC\\.EQ\\.18\\)[\\s\\S]{0,3600}?ELSEIF\\(ISPC\\.EQ\\.5\\)THEN[\\s\\S]{0,3600}?ELSEIF\\(ISPC\\.EQ\\.6\\)THEN[\\s\\S]{0,3600}?GO[\\s&$>]*TO[\\s&$>]*30[\\s\\S]{0,3600}?ELSE[\\s\\S]{0,3600}?IICR[\\s&$>]*=[\\s&$>]*[\\s&$>]*INT\\(ICR\\(I\\)/10\\.0[\\s&$>]*\\+[\\s&$>]*0\\.5\\)[\\s\\S]{0,3600}?IF\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*4\\)THEN[\\s\\S]{0,3600}?COF1[\\s&$>]*=[\\s&$>]*COFLM\\(1,K\\)[\\s\\S]{0,3600}?COF1[\\s&$>]*=[\\s&$>]*COFAS\\(1,K\\)"
+ },
+ {
+  "id": "diam-ht-em-si",
+  "type": "regex_in_file",
+  "doc": "EM site index",
+  "file": "em/htgf.f",
+  "regex": "IF\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*3\\)[\\s&$>]*THEN[\\s\\S]{0,1500}?SI50[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*SITEAR\\(ISPC\\)[\\s\\S]{0,1500}?IF\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*1[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*2[\\s&$>]*\\.OR\\.[\\s\\S]{0,1500}?\\(ISPC\\.GE\\.7[\\s&$>]*\\.AND\\.[\\s&$>]*ISPC\\.LE\\.10\\)[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*18\\)[\\s&$>]*THEN[\\s\\S]{0,1500}?SI100[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*SITEAR\\(ISPC\\)"
+ },
+ {
+  "id": "diam-ht-wc-hgmdcr",
+  "type": "regex_in_file",
+  "doc": "WC crown ratio modifier",
+  "file": "wc/htgf.f",
+  "regex": "DATA[\\s&$>]*CRA[\\s&$>]*/100\\.0/,[\\s&$>]*CRB[\\s&$>]*/3\\.0/,[\\s&$>]*CRC[\\s&$>]*/-5\\.0/[\\s\\S]{0,36000}?HGMDCR[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(CRA[\\s&$>]*\\*[\\s&$>]*\\(ICR\\(I\\)/100\\.0?\\)\\*\\*CRB\\)[\\s&$>]*\\*[\\s&$>]*EXP\\(CRC\\*\\(ICR\\(I\\)/100\\.0?\\)\\)[\\s\\S]{0,36000}?IF[\\s&$>]*\\(HGMDCR[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.0?\\)[\\s&$>]*HGMDCR[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.0?"
+ },
+ {
+  "id": "diam-ht-wc-relht",
+  "type": "regex_in_file",
+  "doc": "WC relative height",
+  "file": "wc/htgf.f",
+  "regex": "RELHT[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.0?[\\s\\S]{0,1500}?IF\\(AVH[\\s&$>]*\\.GT\\.[\\s&$>]*0\\.0?\\)[\\s&$>]*RELHT[\\s&$>]*=[\\s&$>]*HT\\(I\\)/AVH[\\s\\S]{0,1500}?IF\\(RELHT[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.5\\)RELHT[\\s&$>]*=[\\s&$>]*1\\.5"
+ },
+ {
+  "id": "diam-ht-wc-htgmod",
+  "type": "regex_in_file",
+  "doc": "WC modifier",
+  "file": "wc/htgf.f",
+  "regex": "FCTRKX[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\([\\s&$>]*\\(RHK(?:\\(ISPC\\))?/RHYXS(?:\\(ISPC\\))?\\)\\*\\*\\(RHM(?:\\(ISPC\\))?-1\\.0?\\)[\\s&$>]*\\)[\\s&$>]*-[\\s&$>]*1\\.0?[\\s\\S]{0,1600}?FCTRRB[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*-1\\.0\\*\\([\\s&$>]*RHR(?:\\(ISPC\\))?/\\(1\\.0-RHB(?:\\(ISPC\\))?\\)[\\s&$>]*\\)[\\s\\S]{0,1600}?FCTRXB[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*RHX\\*\\*\\(1\\.0-RHB(?:\\(ISPC\\))?\\)[\\s&$>]*-[\\s&$>]*RHXS(?:\\(ISPC\\))?\\*\\*\\(1\\.0-RHB(?:\\(ISPC\\))?\\)[\\s\\S]{0,1600}?FCTRM[\\s&$>]*[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*-1\\.0/\\(RHM(?:\\(ISPC\\))?-1\\.0?\\)[\\s\\S]{0,1600}?HGMDRH[\\s&$>]*?[\\s&$>]*=[\\s&$>]*[\\s&$>]*RHK(?:\\(ISPC\\))?[\\s&$>]*\\*[\\s&$>]*\\([\\s&$>]*1\\.0[\\s&$>]*\\+[\\s&$>]*FCTRKX\\*EXP\\(FCTRRB\\*FCTRXB\\)[\\s&$>]*\\)[\\s&$>]*\\*\\*[\\s&$>]*FCTRM[\\s\\S]{0,1600}?WTCR[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\.25[\\s\\S]{0,1600}?WTRH[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.0[\\s&$>]*-[\\s&$>]*WTCR[\\s\\S]{0,1600}?HTGMOD[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*WTCR\\*HGMDCR[\\s&$>]*\\+[\\s&$>]*WTRH\\*HGMDRH[\\s\\S]{0,1600}?IF[\\s&$>]*\\(HTGMOD[\\s&$>]*\\.GE\\.[\\s&$>]*2\\.0?\\)[\\s&$>]*HTGMOD[\\s&$>]*=[\\s&$>]*[\\s&$>]*2\\.0?[\\s\\S]{0,1600}?IF[\\s&$>]*\\(HTGMOD[\\s&$>]*\\.LE\\.[\\s&$>]*0?\\.[01]\\)[\\s&$>]*HTGMOD[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-hi-hgmdcr",
+  "type": "regex_in_file",
+  "doc": "HI crown ratio modifier",
+  "file": "hi/htgf.f",
+  "regex": "DATA[\\s&$>]*CRA[\\s&$>]*/100\\.0/,[\\s&$>]*CRB[\\s&$>]*/3\\.0/,[\\s&$>]*CRC[\\s&$>]*/-5\\.0/[\\s\\S]{0,36000}?HGMDCR[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(CRA[\\s&$>]*\\*[\\s&$>]*\\(ICR\\(I\\)/100\\.0?\\)\\*\\*CRB\\)[\\s&$>]*\\*[\\s&$>]*EXP\\(CRC\\*\\(ICR\\(I\\)/100\\.0?\\)\\)[\\s\\S]{0,36000}?IF[\\s&$>]*\\(HGMDCR[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.0?\\)[\\s&$>]*HGMDCR[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.0?"
+ },
+ {
+  "id": "diam-ht-hi-relht",
+  "type": "regex_in_file",
+  "doc": "HI relative height",
+  "file": "hi/htgf.f",
+  "regex": "RELHT[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.0?[\\s\\S]{0,1500}?IF\\(AVH[\\s&$>]*\\.GT\\.[\\s&$>]*0\\.0?\\)[\\s&$>]*RELHT[\\s&$>]*=[\\s&$>]*HT\\(I\\)/AVH[\\s\\S]{0,1500}?IF\\(RELHT[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.5\\)RELHT[\\s&$>]*=[\\s&$>]*1\\.5"
+ },
+ {
+  "id": "diam-ht-hi-htgmod",
+  "type": "regex_in_file",
+  "doc": "HI modifier",
+  "file": "hi/htgf.f",
+  "regex": "FCTRKX[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\([\\s&$>]*\\(RHK(?:\\(ISPC\\))?/RHYXS(?:\\(ISPC\\))?\\)\\*\\*\\(RHM(?:\\(ISPC\\))?-1\\.0?\\)[\\s&$>]*\\)[\\s&$>]*-[\\s&$>]*1\\.0?[\\s\\S]{0,1600}?FCTRRB[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*-1\\.0\\*\\([\\s&$>]*RHR(?:\\(ISPC\\))?/\\(1\\.0-RHB(?:\\(ISPC\\))?\\)[\\s&$>]*\\)[\\s\\S]{0,1600}?FCTRXB[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*RHX\\*\\*\\(1\\.0-RHB(?:\\(ISPC\\))?\\)[\\s&$>]*-[\\s&$>]*RHXS(?:\\(ISPC\\))?\\*\\*\\(1\\.0-RHB(?:\\(ISPC\\))?\\)[\\s\\S]{0,1600}?FCTRM[\\s&$>]*[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*-1\\.0/\\(RHM(?:\\(ISPC\\))?-1\\.0?\\)[\\s\\S]{0,1600}?HGMDRH[\\s&$>]*?[\\s&$>]*=[\\s&$>]*[\\s&$>]*RHK(?:\\(ISPC\\))?[\\s&$>]*\\*[\\s&$>]*\\([\\s&$>]*1\\.0[\\s&$>]*\\+[\\s&$>]*FCTRKX\\*EXP\\(FCTRRB\\*FCTRXB\\)[\\s&$>]*\\)[\\s&$>]*\\*\\*[\\s&$>]*FCTRM[\\s\\S]{0,1600}?WTCR[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\.25[\\s\\S]{0,1600}?WTRH[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.0[\\s&$>]*-[\\s&$>]*WTCR[\\s\\S]{0,1600}?HTGMOD[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*WTCR\\*HGMDCR[\\s&$>]*\\+[\\s&$>]*WTRH\\*HGMDRH[\\s\\S]{0,1600}?IF[\\s&$>]*\\(HTGMOD[\\s&$>]*\\.GE\\.[\\s&$>]*2\\.0?\\)[\\s&$>]*HTGMOD[\\s&$>]*=[\\s&$>]*[\\s&$>]*2\\.0?[\\s\\S]{0,1600}?IF[\\s&$>]*\\(HTGMOD[\\s&$>]*\\.LE\\.[\\s&$>]*0?\\.[01]\\)[\\s&$>]*HTGMOD[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-op-hgmdcr",
+  "type": "regex_in_file",
+  "doc": "OP crown ratio modifier",
+  "file": "op/htgf.f",
+  "regex": "DATA[\\s&$>]*CRA[\\s&$>]*/100\\.0/,[\\s&$>]*CRB[\\s&$>]*/3\\.0/,[\\s&$>]*CRC[\\s&$>]*/-5\\.0/[\\s\\S]{0,36000}?HGMDCR[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(CRA[\\s&$>]*\\*[\\s&$>]*\\(ICR\\(I\\)/100\\.0?\\)\\*\\*CRB\\)[\\s&$>]*\\*[\\s&$>]*EXP\\(CRC\\*\\(ICR\\(I\\)/100\\.0?\\)\\)[\\s\\S]{0,36000}?IF[\\s&$>]*\\(HGMDCR[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.0?\\)[\\s&$>]*HGMDCR[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.0?"
+ },
+ {
+  "id": "diam-ht-op-relht",
+  "type": "regex_in_file",
+  "doc": "OP relative height",
+  "file": "op/htgf.f",
+  "regex": "RELHT[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.0?[\\s\\S]{0,1500}?IF\\(AVH[\\s&$>]*\\.GT\\.[\\s&$>]*0\\.0?\\)[\\s&$>]*RELHT[\\s&$>]*=[\\s&$>]*HT\\(I\\)/AVH[\\s\\S]{0,1500}?IF\\(RELHT[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.5\\)RELHT[\\s&$>]*=[\\s&$>]*1\\.5"
+ },
+ {
+  "id": "diam-ht-op-htgmod",
+  "type": "regex_in_file",
+  "doc": "OP modifier",
+  "file": "op/htgf.f",
+  "regex": "FCTRKX[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\([\\s&$>]*\\(RHK(?:\\(ISPC\\))?/RHYXS(?:\\(ISPC\\))?\\)\\*\\*\\(RHM(?:\\(ISPC\\))?-1\\.0?\\)[\\s&$>]*\\)[\\s&$>]*-[\\s&$>]*1\\.0?[\\s\\S]{0,1600}?FCTRRB[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*-1\\.0\\*\\([\\s&$>]*RHR(?:\\(ISPC\\))?/\\(1\\.0-RHB(?:\\(ISPC\\))?\\)[\\s&$>]*\\)[\\s\\S]{0,1600}?FCTRXB[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*RHX\\*\\*\\(1\\.0-RHB(?:\\(ISPC\\))?\\)[\\s&$>]*-[\\s&$>]*RHXS(?:\\(ISPC\\))?\\*\\*\\(1\\.0-RHB(?:\\(ISPC\\))?\\)[\\s\\S]{0,1600}?FCTRM[\\s&$>]*[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*-1\\.0/\\(RHM(?:\\(ISPC\\))?-1\\.0?\\)[\\s\\S]{0,1600}?HGMDRH[\\s&$>]*?[\\s&$>]*=[\\s&$>]*[\\s&$>]*RHK(?:\\(ISPC\\))?[\\s&$>]*\\*[\\s&$>]*\\([\\s&$>]*1\\.0[\\s&$>]*\\+[\\s&$>]*FCTRKX\\*EXP\\(FCTRRB\\*FCTRXB\\)[\\s&$>]*\\)[\\s&$>]*\\*\\*[\\s&$>]*FCTRM[\\s\\S]{0,1600}?WTCR[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\.25[\\s\\S]{0,1600}?WTRH[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.0[\\s&$>]*-[\\s&$>]*WTCR[\\s\\S]{0,1600}?HTGMOD[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*WTCR\\*HGMDCR[\\s&$>]*\\+[\\s&$>]*WTRH\\*HGMDRH[\\s\\S]{0,1600}?IF[\\s&$>]*\\(HTGMOD[\\s&$>]*\\.GE\\.[\\s&$>]*2\\.0?\\)[\\s&$>]*HTGMOD[\\s&$>]*=[\\s&$>]*[\\s&$>]*2\\.0?[\\s\\S]{0,1600}?IF[\\s&$>]*\\(HTGMOD[\\s&$>]*\\.LE\\.[\\s&$>]*0?\\.[01]\\)[\\s&$>]*HTGMOD[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-ec-hgmdcr",
+  "type": "regex_in_file",
+  "doc": "EC crown ratio modifier",
+  "file": "ec/htgf.f",
+  "regex": "DATA[\\s&$>]*CRA[\\s&$>]*/100\\.0/,[\\s&$>]*CRB[\\s&$>]*/3\\.0/,[\\s&$>]*CRC[\\s&$>]*/-5\\.0/[\\s\\S]{0,36000}?HGMDCR[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(CRA[\\s&$>]*\\*[\\s&$>]*\\(ICR\\(I\\)/100\\.0?\\)\\*\\*CRB\\)[\\s&$>]*\\*[\\s&$>]*EXP\\(CRC\\*\\(ICR\\(I\\)/100\\.0?\\)\\)[\\s\\S]{0,36000}?IF[\\s&$>]*\\(HGMDCR[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.0?\\)[\\s&$>]*HGMDCR[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.0?"
+ },
+ {
+  "id": "diam-ht-ec-relht",
+  "type": "regex_in_file",
+  "doc": "EC relative height",
+  "file": "ec/htgf.f",
+  "regex": "RELHT[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.0?[\\s\\S]{0,1500}?IF\\(AVH[\\s&$>]*\\.GT\\.[\\s&$>]*0\\.0?\\)[\\s&$>]*RELHT[\\s&$>]*=[\\s&$>]*HT\\(I\\)/AVH[\\s\\S]{0,1500}?IF\\(RELHT[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.5\\)RELHT[\\s&$>]*=[\\s&$>]*1\\.5"
+ },
+ {
+  "id": "diam-ht-ec-htgmod",
+  "type": "regex_in_file",
+  "doc": "EC modifier",
+  "file": "ec/htgf.f",
+  "regex": "FCTRKX[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\([\\s&$>]*\\(RHK(?:\\(ISPC\\))?/RHYXS(?:\\(ISPC\\))?\\)\\*\\*\\(RHM(?:\\(ISPC\\))?-1\\.0?\\)[\\s&$>]*\\)[\\s&$>]*-[\\s&$>]*1\\.0?[\\s\\S]{0,1600}?FCTRRB[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*-1\\.0\\*\\([\\s&$>]*RHR(?:\\(ISPC\\))?/\\(1\\.0-RHB(?:\\(ISPC\\))?\\)[\\s&$>]*\\)[\\s\\S]{0,1600}?FCTRXB[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*RHX\\*\\*\\(1\\.0-RHB(?:\\(ISPC\\))?\\)[\\s&$>]*-[\\s&$>]*RHXS(?:\\(ISPC\\))?\\*\\*\\(1\\.0-RHB(?:\\(ISPC\\))?\\)[\\s\\S]{0,1600}?FCTRM[\\s&$>]*[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*-1\\.0/\\(RHM(?:\\(ISPC\\))?-1\\.0?\\)[\\s\\S]{0,1600}?HGMDRH[\\s&$>]*?[\\s&$>]*=[\\s&$>]*[\\s&$>]*RHK(?:\\(ISPC\\))?[\\s&$>]*\\*[\\s&$>]*\\([\\s&$>]*1\\.0[\\s&$>]*\\+[\\s&$>]*FCTRKX\\*EXP\\(FCTRRB\\*FCTRXB\\)[\\s&$>]*\\)[\\s&$>]*\\*\\*[\\s&$>]*FCTRM[\\s\\S]{0,1600}?WTCR[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\.25[\\s\\S]{0,1600}?WTRH[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.0[\\s&$>]*-[\\s&$>]*WTCR[\\s\\S]{0,1600}?HTGMOD[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*WTCR\\*HGMDCR[\\s&$>]*\\+[\\s&$>]*WTRH\\*HGMDRH[\\s\\S]{0,1600}?IF[\\s&$>]*\\(HTGMOD[\\s&$>]*\\.GE\\.[\\s&$>]*2\\.0?\\)[\\s&$>]*HTGMOD[\\s&$>]*=[\\s&$>]*[\\s&$>]*2\\.0?[\\s\\S]{0,1600}?IF[\\s&$>]*\\(HTGMOD[\\s&$>]*\\.LE\\.[\\s&$>]*0?\\.[01]\\)[\\s&$>]*HTGMOD[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-so-hgmdcr",
+  "type": "regex_in_file",
+  "doc": "SO crown ratio modifier",
+  "file": "so/htgf.f",
+  "regex": "DATA[\\s&$>]*CRA[\\s&$>]*/100\\.0/,[\\s&$>]*CRB[\\s&$>]*/3\\.0/,[\\s&$>]*CRC[\\s&$>]*/-5\\.0/[\\s\\S]{0,36000}?HGMDCR[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(CRA[\\s&$>]*\\*[\\s&$>]*\\(ICR\\(I\\)/100\\.0?\\)\\*\\*CRB\\)[\\s&$>]*\\*[\\s&$>]*EXP\\(CRC\\*\\(ICR\\(I\\)/100\\.0?\\)\\)[\\s\\S]{0,36000}?IF[\\s&$>]*\\(HGMDCR[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.0?\\)[\\s&$>]*HGMDCR[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.0?"
+ },
+ {
+  "id": "diam-ht-so-relht",
+  "type": "regex_in_file",
+  "doc": "SO relative height",
+  "file": "so/htgf.f",
+  "regex": "RELHT[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.0?[\\s\\S]{0,1500}?IF\\(AVH[\\s&$>]*\\.GT\\.[\\s&$>]*0\\.0?\\)[\\s&$>]*RELHT[\\s&$>]*=[\\s&$>]*HT\\(I\\)/AVH[\\s\\S]{0,1500}?IF\\(RELHT[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.5\\)RELHT[\\s&$>]*=[\\s&$>]*1\\.5"
+ },
+ {
+  "id": "diam-ht-so-htgmod",
+  "type": "regex_in_file",
+  "doc": "SO modifier",
+  "file": "so/htgf.f",
+  "regex": "FCTRKX[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\([\\s&$>]*\\(RHK(?:\\(ISPC\\))?/RHYXS(?:\\(ISPC\\))?\\)\\*\\*\\(RHM(?:\\(ISPC\\))?-1\\.0?\\)[\\s&$>]*\\)[\\s&$>]*-[\\s&$>]*1\\.0?[\\s\\S]{0,1600}?FCTRRB[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*-1\\.0\\*\\([\\s&$>]*RHR(?:\\(ISPC\\))?/\\(1\\.0-RHB(?:\\(ISPC\\))?\\)[\\s&$>]*\\)[\\s\\S]{0,1600}?FCTRXB[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*RHX\\*\\*\\(1\\.0-RHB(?:\\(ISPC\\))?\\)[\\s&$>]*-[\\s&$>]*RHXS(?:\\(ISPC\\))?\\*\\*\\(1\\.0-RHB(?:\\(ISPC\\))?\\)[\\s\\S]{0,1600}?FCTRM[\\s&$>]*[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*-1\\.0/\\(RHM(?:\\(ISPC\\))?-1\\.0?\\)[\\s\\S]{0,1600}?HGMDRH[\\s&$>]*?[\\s&$>]*=[\\s&$>]*[\\s&$>]*RHK(?:\\(ISPC\\))?[\\s&$>]*\\*[\\s&$>]*\\([\\s&$>]*1\\.0[\\s&$>]*\\+[\\s&$>]*FCTRKX\\*EXP\\(FCTRRB\\*FCTRXB\\)[\\s&$>]*\\)[\\s&$>]*\\*\\*[\\s&$>]*FCTRM[\\s\\S]{0,1600}?WTCR[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\.25[\\s\\S]{0,1600}?WTRH[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.0[\\s&$>]*-[\\s&$>]*WTCR[\\s\\S]{0,1600}?HTGMOD[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*WTCR\\*HGMDCR[\\s&$>]*\\+[\\s&$>]*WTRH\\*HGMDRH[\\s\\S]{0,1600}?IF[\\s&$>]*\\(HTGMOD[\\s&$>]*\\.GE\\.[\\s&$>]*2\\.0?\\)[\\s&$>]*HTGMOD[\\s&$>]*=[\\s&$>]*[\\s&$>]*2\\.0?[\\s\\S]{0,1600}?IF[\\s&$>]*\\(HTGMOD[\\s&$>]*\\.LE\\.[\\s&$>]*0?\\.[01]\\)[\\s&$>]*HTGMOD[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-tt-hgmdcr",
+  "type": "regex_in_file",
+  "doc": "TT crown ratio modifier",
+  "file": "tt/htgf.f",
+  "regex": "DATA[\\s&$>]*CRA[\\s&$>]*/100\\.0/,[\\s&$>]*CRB[\\s&$>]*/3\\.0/,[\\s&$>]*CRC[\\s&$>]*/-5\\.0/[\\s\\S]{0,36000}?HGMDCR[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(CRA[\\s&$>]*\\*[\\s&$>]*\\(ICR\\(I\\)/100\\.0?\\)\\*\\*CRB\\)[\\s&$>]*\\*[\\s&$>]*EXP\\(CRC\\*\\(ICR\\(I\\)/100\\.0?\\)\\)[\\s\\S]{0,36000}?IF[\\s&$>]*\\(HGMDCR[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.0?\\)[\\s&$>]*HGMDCR[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.0?"
+ },
+ {
+  "id": "diam-ht-tt-relht",
+  "type": "regex_in_file",
+  "doc": "TT relative height",
+  "file": "tt/htgf.f",
+  "regex": "RELHT[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.0?[\\s\\S]{0,1500}?IF\\(AVH[\\s&$>]*\\.GT\\.[\\s&$>]*0\\.0?\\)[\\s&$>]*RELHT[\\s&$>]*=[\\s&$>]*HT\\(I\\)/AVH[\\s\\S]{0,1500}?IF\\(RELHT[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.5\\)RELHT[\\s&$>]*=[\\s&$>]*1\\.5"
+ },
+ {
+  "id": "diam-ht-tt-htgmod",
+  "type": "regex_in_file",
+  "doc": "TT modifier",
+  "file": "tt/htgf.f",
+  "regex": "FCTRKX[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\([\\s&$>]*\\(RHK(?:\\(ISPC\\))?/RHYXS(?:\\(ISPC\\))?\\)\\*\\*\\(RHM(?:\\(ISPC\\))?-1\\.0?\\)[\\s&$>]*\\)[\\s&$>]*-[\\s&$>]*1\\.0?[\\s\\S]{0,1600}?FCTRRB[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*-1\\.0\\*\\([\\s&$>]*RHR(?:\\(ISPC\\))?/\\(1\\.0-RHB(?:\\(ISPC\\))?\\)[\\s&$>]*\\)[\\s\\S]{0,1600}?FCTRXB[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*RHX\\*\\*\\(1\\.0-RHB(?:\\(ISPC\\))?\\)[\\s&$>]*-[\\s&$>]*RHXS(?:\\(ISPC\\))?\\*\\*\\(1\\.0-RHB(?:\\(ISPC\\))?\\)[\\s\\S]{0,1600}?FCTRM[\\s&$>]*[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*-1\\.0/\\(RHM(?:\\(ISPC\\))?-1\\.0?\\)[\\s\\S]{0,1600}?HGMDRH[\\s&$>]*?[\\s&$>]*=[\\s&$>]*[\\s&$>]*RHK(?:\\(ISPC\\))?[\\s&$>]*\\*[\\s&$>]*\\([\\s&$>]*1\\.0[\\s&$>]*\\+[\\s&$>]*FCTRKX\\*EXP\\(FCTRRB\\*FCTRXB\\)[\\s&$>]*\\)[\\s&$>]*\\*\\*[\\s&$>]*FCTRM[\\s\\S]{0,1600}?WTCR[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\.25[\\s\\S]{0,1600}?WTRH[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.0[\\s&$>]*-[\\s&$>]*WTCR[\\s\\S]{0,1600}?HTGMOD[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*WTCR\\*HGMDCR[\\s&$>]*\\+[\\s&$>]*WTRH\\*HGMDRH[\\s\\S]{0,1600}?IF[\\s&$>]*\\(HTGMOD[\\s&$>]*\\.GE\\.[\\s&$>]*2\\.0?\\)[\\s&$>]*HTGMOD[\\s&$>]*=[\\s&$>]*[\\s&$>]*2\\.0?[\\s\\S]{0,1600}?IF[\\s&$>]*\\(HTGMOD[\\s&$>]*\\.LE\\.[\\s&$>]*0?\\.[01]\\)[\\s&$>]*HTGMOD[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-ut-hgmdcr",
+  "type": "regex_in_file",
+  "doc": "UT crown ratio modifier",
+  "file": "ut/htgf.f",
+  "regex": "DATA[\\s&$>]*CRA[\\s&$>]*/100\\.0/,[\\s&$>]*CRB[\\s&$>]*/3\\.0/,[\\s&$>]*CRC[\\s&$>]*/-5\\.0/[\\s\\S]{0,36000}?HGMDCR[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(CRA[\\s&$>]*\\*[\\s&$>]*\\(ICR\\(I\\)/100\\.0?\\)\\*\\*CRB\\)[\\s&$>]*\\*[\\s&$>]*EXP\\(CRC\\*\\(ICR\\(I\\)/100\\.0?\\)\\)[\\s\\S]{0,36000}?IF[\\s&$>]*\\(HGMDCR[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.0?\\)[\\s&$>]*HGMDCR[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.0?"
+ },
+ {
+  "id": "diam-ht-ut-relht",
+  "type": "regex_in_file",
+  "doc": "UT relative height",
+  "file": "ut/htgf.f",
+  "regex": "RELHT[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.0?[\\s\\S]{0,1500}?IF\\(AVH[\\s&$>]*\\.GT\\.[\\s&$>]*0\\.0?\\)[\\s&$>]*RELHT[\\s&$>]*=[\\s&$>]*HT\\(I\\)/AVH[\\s\\S]{0,1500}?IF\\(RELHT[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.5\\)RELHT[\\s&$>]*=[\\s&$>]*1\\.5"
+ },
+ {
+  "id": "diam-ht-ut-htgmod",
+  "type": "regex_in_file",
+  "doc": "UT modifier",
+  "file": "ut/htgf.f",
+  "regex": "FCTRKX[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\([\\s&$>]*\\(RHK(?:\\(ISPC\\))?/RHYXS(?:\\(ISPC\\))?\\)\\*\\*\\(RHM(?:\\(ISPC\\))?-1\\.0?\\)[\\s&$>]*\\)[\\s&$>]*-[\\s&$>]*1\\.0?[\\s\\S]{0,1600}?FCTRRB[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*-1\\.0\\*\\([\\s&$>]*RHR(?:\\(ISPC\\))?/\\(1\\.0-RHB(?:\\(ISPC\\))?\\)[\\s&$>]*\\)[\\s\\S]{0,1600}?FCTRXB[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*RHX\\*\\*\\(1\\.0-RHB(?:\\(ISPC\\))?\\)[\\s&$>]*-[\\s&$>]*RHXS(?:\\(ISPC\\))?\\*\\*\\(1\\.0-RHB(?:\\(ISPC\\))?\\)[\\s\\S]{0,1600}?FCTRM[\\s&$>]*[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*-1\\.0/\\(RHM(?:\\(ISPC\\))?-1\\.0?\\)[\\s\\S]{0,1600}?HGMDRH[\\s&$>]*?[\\s&$>]*=[\\s&$>]*[\\s&$>]*RHK(?:\\(ISPC\\))?[\\s&$>]*\\*[\\s&$>]*\\([\\s&$>]*1\\.0[\\s&$>]*\\+[\\s&$>]*FCTRKX\\*EXP\\(FCTRRB\\*FCTRXB\\)[\\s&$>]*\\)[\\s&$>]*\\*\\*[\\s&$>]*FCTRM[\\s\\S]{0,1600}?WTCR[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\.25[\\s\\S]{0,1600}?WTRH[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.0[\\s&$>]*-[\\s&$>]*WTCR[\\s\\S]{0,1600}?HTGMOD[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*WTCR\\*HGMDCR[\\s&$>]*\\+[\\s&$>]*WTRH\\*HGMDRH[\\s\\S]{0,1600}?IF[\\s&$>]*\\(HTGMOD[\\s&$>]*\\.GE\\.[\\s&$>]*2\\.0?\\)[\\s&$>]*HTGMOD[\\s&$>]*=[\\s&$>]*[\\s&$>]*2\\.0?[\\s\\S]{0,1600}?IF[\\s&$>]*\\(HTGMOD[\\s&$>]*\\.LE\\.[\\s&$>]*0?\\.[01]\\)[\\s&$>]*HTGMOD[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-ws-hgmdcr",
+  "type": "regex_in_file",
+  "doc": "WS crown ratio modifier",
+  "file": "ws/htgf.f",
+  "regex": "DATA[\\s&$>]*CRA[\\s&$>]*/100\\.0/,[\\s&$>]*CRB[\\s&$>]*/3\\.0/,[\\s&$>]*CRC[\\s&$>]*/-5\\.0/[\\s\\S]{0,36000}?HGMDCR[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(CRA[\\s&$>]*\\*[\\s&$>]*\\(ICR\\(I\\)/100\\.0?\\)\\*\\*CRB\\)[\\s&$>]*\\*[\\s&$>]*EXP\\(CRC\\*\\(ICR\\(I\\)/100\\.0?\\)\\)[\\s\\S]{0,36000}?IF[\\s&$>]*\\(HGMDCR[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.0?\\)[\\s&$>]*HGMDCR[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.0?"
+ },
+ {
+  "id": "diam-ht-ws-relht",
+  "type": "regex_in_file",
+  "doc": "WS relative height",
+  "file": "ws/htgf.f",
+  "regex": "RELHT[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.0?[\\s\\S]{0,1500}?IF\\(AVH[\\s&$>]*\\.GT\\.[\\s&$>]*0\\.0?\\)[\\s&$>]*RELHT[\\s&$>]*=[\\s&$>]*HT\\(I\\)/AVH[\\s\\S]{0,1500}?IF\\(RELHT[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.5\\)RELHT[\\s&$>]*=[\\s&$>]*1\\.5"
+ },
+ {
+  "id": "diam-ht-ws-htgmod",
+  "type": "regex_in_file",
+  "doc": "WS modifier",
+  "file": "ws/htgf.f",
+  "regex": "FCTRKX[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\([\\s&$>]*\\(RHK(?:\\(ISPC\\))?/RHYXS(?:\\(ISPC\\))?\\)\\*\\*\\(RHM(?:\\(ISPC\\))?-1\\.0?\\)[\\s&$>]*\\)[\\s&$>]*-[\\s&$>]*1\\.0?[\\s\\S]{0,1600}?FCTRRB[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*-1\\.0\\*\\([\\s&$>]*RHR(?:\\(ISPC\\))?/\\(1\\.0-RHB(?:\\(ISPC\\))?\\)[\\s&$>]*\\)[\\s\\S]{0,1600}?FCTRXB[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*RHX\\*\\*\\(1\\.0-RHB(?:\\(ISPC\\))?\\)[\\s&$>]*-[\\s&$>]*RHXS(?:\\(ISPC\\))?\\*\\*\\(1\\.0-RHB(?:\\(ISPC\\))?\\)[\\s\\S]{0,1600}?FCTRM[\\s&$>]*[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*-1\\.0/\\(RHM(?:\\(ISPC\\))?-1\\.0?\\)[\\s\\S]{0,1600}?HGMDRH[\\s&$>]*?[\\s&$>]*=[\\s&$>]*[\\s&$>]*RHK(?:\\(ISPC\\))?[\\s&$>]*\\*[\\s&$>]*\\([\\s&$>]*1\\.0[\\s&$>]*\\+[\\s&$>]*FCTRKX\\*EXP\\(FCTRRB\\*FCTRXB\\)[\\s&$>]*\\)[\\s&$>]*\\*\\*[\\s&$>]*FCTRM[\\s\\S]{0,1600}?WTCR[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\.25[\\s\\S]{0,1600}?WTRH[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.0[\\s&$>]*-[\\s&$>]*WTCR[\\s\\S]{0,1600}?HTGMOD[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*WTCR\\*HGMDCR[\\s&$>]*\\+[\\s&$>]*WTRH\\*HGMDRH[\\s\\S]{0,1600}?IF[\\s&$>]*\\(HTGMOD[\\s&$>]*\\.GE\\.[\\s&$>]*2\\.0?\\)[\\s&$>]*HTGMOD[\\s&$>]*=[\\s&$>]*[\\s&$>]*2\\.0?[\\s\\S]{0,1600}?IF[\\s&$>]*\\(HTGMOD[\\s&$>]*\\.LE\\.[\\s&$>]*0?\\.[01]\\)[\\s&$>]*HTGMOD[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-bm-hgmdcr",
+  "type": "regex_in_file",
+  "doc": "BM crown ratio modifier",
+  "file": "bm/htgf.f",
+  "regex": "DATA[\\s&$>]*CRA[\\s&$>]*/100\\.0/,[\\s&$>]*CRB[\\s&$>]*/3\\.0/,[\\s&$>]*CRC[\\s&$>]*/-5\\.0/[\\s\\S]{0,36000}?HGMDCR[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(CRA[\\s&$>]*\\*[\\s&$>]*\\(ICR\\(I\\)/100\\.0?\\)\\*\\*CRB\\)[\\s&$>]*\\*[\\s&$>]*EXP\\(CRC\\*\\(ICR\\(I\\)/100\\.0?\\)\\)[\\s\\S]{0,36000}?IF[\\s&$>]*\\(HGMDCR[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.0?\\)[\\s&$>]*HGMDCR[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.0?"
+ },
+ {
+  "id": "diam-ht-bm-relht",
+  "type": "regex_in_file",
+  "doc": "BM relative height",
+  "file": "bm/htgf.f",
+  "regex": "RELHT[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.0?[\\s\\S]{0,1500}?IF\\(AVH[\\s&$>]*\\.GT\\.[\\s&$>]*0\\.0?\\)[\\s&$>]*RELHT[\\s&$>]*=[\\s&$>]*HT\\(I\\)/AVH[\\s\\S]{0,1500}?IF\\(RELHT[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.5\\)RELHT[\\s&$>]*=[\\s&$>]*1\\.5"
+ },
+ {
+  "id": "diam-ht-bm-htgmod",
+  "type": "regex_in_file",
+  "doc": "BM modifier",
+  "file": "bm/htgf.f",
+  "regex": "FCTRKX[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\([\\s&$>]*\\(RHK(?:\\(ISPC\\))?/RHYXS(?:\\(ISPC\\))?\\)\\*\\*\\(RHM(?:\\(ISPC\\))?-1\\.0?\\)[\\s&$>]*\\)[\\s&$>]*-[\\s&$>]*1\\.0?[\\s\\S]{0,1600}?FCTRRB[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*-1\\.0\\*\\([\\s&$>]*RHR(?:\\(ISPC\\))?/\\(1\\.0-RHB(?:\\(ISPC\\))?\\)[\\s&$>]*\\)[\\s\\S]{0,1600}?FCTRXB[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*RHX\\*\\*\\(1\\.0-RHB(?:\\(ISPC\\))?\\)[\\s&$>]*-[\\s&$>]*RHXS(?:\\(ISPC\\))?\\*\\*\\(1\\.0-RHB(?:\\(ISPC\\))?\\)[\\s\\S]{0,1600}?FCTRM[\\s&$>]*[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*-1\\.0/\\(RHM(?:\\(ISPC\\))?-1\\.0?\\)[\\s\\S]{0,1600}?HGMDRH[\\s&$>]*?[\\s&$>]*=[\\s&$>]*[\\s&$>]*RHK(?:\\(ISPC\\))?[\\s&$>]*\\*[\\s&$>]*\\([\\s&$>]*1\\.0[\\s&$>]*\\+[\\s&$>]*FCTRKX\\*EXP\\(FCTRRB\\*FCTRXB\\)[\\s&$>]*\\)[\\s&$>]*\\*\\*[\\s&$>]*FCTRM[\\s\\S]{0,1600}?WTCR[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\.25[\\s\\S]{0,1600}?WTRH[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.0[\\s&$>]*-[\\s&$>]*WTCR[\\s\\S]{0,1600}?HTGMOD[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*WTCR\\*HGMDCR[\\s&$>]*\\+[\\s&$>]*WTRH\\*HGMDRH[\\s\\S]{0,1600}?IF[\\s&$>]*\\(HTGMOD[\\s&$>]*\\.GE\\.[\\s&$>]*2\\.0?\\)[\\s&$>]*HTGMOD[\\s&$>]*=[\\s&$>]*[\\s&$>]*2\\.0?[\\s\\S]{0,1600}?IF[\\s&$>]*\\(HTGMOD[\\s&$>]*\\.LE\\.[\\s&$>]*0?\\.[01]\\)[\\s&$>]*HTGMOD[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-sn-hgmdcr",
+  "type": "regex_in_file",
+  "doc": "SN crown ratio modifier",
+  "file": "sn/htgf.f",
+  "regex": "DATA[\\s&$>]*CRA[\\s&$>]*/100\\.0/,[\\s&$>]*CRB[\\s&$>]*/3\\.0/,[\\s&$>]*CRC[\\s&$>]*/-5\\.0/[\\s\\S]{0,36000}?HGMDCR[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(CRA[\\s&$>]*\\*[\\s&$>]*\\(ICR\\(I\\)/100\\.0?\\)\\*\\*CRB\\)[\\s&$>]*\\*[\\s&$>]*EXP\\(CRC\\*\\(ICR\\(I\\)/100\\.0?\\)\\)[\\s\\S]{0,36000}?IF[\\s&$>]*\\(HGMDCR[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.0?\\)[\\s&$>]*HGMDCR[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.0?"
+ },
+ {
+  "id": "diam-ht-sn-relht",
+  "type": "regex_in_file",
+  "doc": "SN relative height",
+  "file": "sn/htgf.f",
+  "regex": "RELHT[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.0?[\\s\\S]{0,1500}?IF\\(AVH[\\s&$>]*\\.GT\\.[\\s&$>]*0\\.0?\\)[\\s&$>]*RELHT[\\s&$>]*=[\\s&$>]*HT\\(I\\)/AVH[\\s\\S]{0,1500}?IF\\(RELHT[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.5\\)RELHT[\\s&$>]*=[\\s&$>]*1\\.5"
+ },
+ {
+  "id": "diam-ht-sn-htgmod",
+  "type": "regex_in_file",
+  "doc": "SN modifier",
+  "file": "sn/htgf.f",
+  "regex": "FCTRKX[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\([\\s&$>]*\\(RHK(?:\\(ISPC\\))?/RHYXS(?:\\(ISPC\\))?\\)\\*\\*\\(RHM(?:\\(ISPC\\))?-1\\.0?\\)[\\s&$>]*\\)[\\s&$>]*-[\\s&$>]*1\\.0?[\\s\\S]{0,1600}?FCTRRB[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*-1\\.0\\*\\([\\s&$>]*RHR(?:\\(ISPC\\))?/\\(1\\.0-RHB(?:\\(ISPC\\))?\\)[\\s&$>]*\\)[\\s\\S]{0,1600}?FCTRXB[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*RHX\\*\\*\\(1\\.0-RHB(?:\\(ISPC\\))?\\)[\\s&$>]*-[\\s&$>]*RHXS(?:\\(ISPC\\))?\\*\\*\\(1\\.0-RHB(?:\\(ISPC\\))?\\)[\\s\\S]{0,1600}?FCTRM[\\s&$>]*[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*-1\\.0/\\(RHM(?:\\(ISPC\\))?-1\\.0?\\)[\\s\\S]{0,1600}?HGMDRH[\\s&$>]*?[\\s&$>]*=[\\s&$>]*[\\s&$>]*RHK(?:\\(ISPC\\))?[\\s&$>]*\\*[\\s&$>]*\\([\\s&$>]*1\\.0[\\s&$>]*\\+[\\s&$>]*FCTRKX\\*EXP\\(FCTRRB\\*FCTRXB\\)[\\s&$>]*\\)[\\s&$>]*\\*\\*[\\s&$>]*FCTRM[\\s\\S]{0,1600}?WTCR[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\.25[\\s\\S]{0,1600}?WTRH[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.0[\\s&$>]*-[\\s&$>]*WTCR[\\s\\S]{0,1600}?HTGMOD[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*WTCR\\*HGMDCR[\\s&$>]*\\+[\\s&$>]*WTRH\\*HGMDRH[\\s\\S]{0,1600}?IF[\\s&$>]*\\(HTGMOD[\\s&$>]*\\.GE\\.[\\s&$>]*2\\.0?\\)[\\s&$>]*HTGMOD[\\s&$>]*=[\\s&$>]*[\\s&$>]*2\\.0?[\\s\\S]{0,1600}?IF[\\s&$>]*\\(HTGMOD[\\s&$>]*\\.LE\\.[\\s&$>]*0?\\.[01]\\)[\\s&$>]*HTGMOD[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-ci-mc",
+  "type": "regex_in_file",
+  "doc": "CI MC curve and modifier",
+  "file": "ci/htgf.f",
+  "regex": "CASE[\\s&$>]*\\(15\\)[\\s\\S]{0,3600}?HGUESS[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(SINDX[\\s&$>]*-[\\s&$>]*4\\.5\\)[\\s&$>]*/[\\s&$>]*\\([\\s&$>]*0\\.6192[\\s&$>]*-[\\s&$>]*5\\.3394/\\(SINDX[\\s&$>]*-[\\s&$>]*4\\.5\\)[\\s\\S]{0,3600}?\\+[\\s&$>]*240\\.29[\\s&$>]*\\*[\\s&$>]*AGP10\\*\\*\\(-1\\.4\\)[\\s&$>]*\\+\\(3368\\.9/\\(SINDX[\\s&$>]*-[\\s&$>]*4\\.5\\)\\)\\*AGP10\\*\\*\\(-1\\.4\\)\\)[\\s\\S]{0,3600}?HGMDCR[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(100\\.0\\*\\(ICR\\(I\\)/100\\.0\\)\\*\\*3\\.0\\)\\*[\\s&$>]*EXP\\(\\(-5\\.0\\)\\*\\(ICR\\(I\\)/100\\.0\\)\\)[\\s\\S]{0,3600}?RHB[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(-1\\.45\\)[\\s\\S]{0,3600}?RHR[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*15\\.0[\\s\\S]{0,3600}?RHM[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.10[\\s\\S]{0,3600}?RHYXS[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.10[\\s\\S]{0,3600}?WTCR[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\.25[\\s\\S]{0,3600}?IF[\\s&$>]*\\(HTGMOD[\\s&$>]*\\.GE\\.[\\s&$>]*2\\.0\\)[\\s&$>]*HTGMOD[\\s&$>]*=[\\s&$>]*[\\s&$>]*2\\.0[\\s\\S]{0,3600}?IF[\\s&$>]*\\(HTGMOD[\\s&$>]*\\.LE\\.[\\s&$>]*0\\.0\\)[\\s&$>]*HTGMOD[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.1[\\s\\S]{0,3600}?HTG\\(I\\)[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*POTHTG[\\s&$>]*\\*[\\s&$>]*HTGMOD[\\s\\S]{0,3600}?IF\\(TEMPH[\\s&$>]*\\.GT\\.[\\s&$>]*HTMAX\\)THEN[\\s\\S]{0,3600}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTMAX[\\s&$>]*-[\\s&$>]*H[\\s\\S]{0,3600}?IF\\(HTG\\(I\\)\\.LT\\.0\\.1\\)HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-tt-rh",
+  "type": "regex_in_file",
+  "doc": "TT MC BI constants",
+  "file": "tt/htgf.f",
+  "regex": "SELECT[\\s&$>]*CASE[\\s&$>]*\\(ISPC\\)[\\s\\S]{0,1500}?CASE[\\s&$>]*\\(16\\)[\\s\\S]{0,1500}?RHB[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(-1\\.45\\)[\\s\\S]{0,1500}?RHR[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*15\\.0[\\s\\S]{0,1500}?RHM[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.10[\\s\\S]{0,1500}?RHYXS[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.10[\\s\\S]{0,1500}?CASE[\\s&$>]*\\(13\\)[\\s\\S]{0,1500}?RHB[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(-1\\.10\\)[\\s\\S]{0,1500}?RHR[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*20\\.0[\\s\\S]{0,1500}?RHM[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.10[\\s\\S]{0,1500}?RHYXS[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.20"
+ },
+ {
+  "id": "diam-ht-ut-rh",
+  "type": "regex_in_file",
+  "doc": "UT MC BI constants",
+  "file": "ut/htgf.f",
+  "regex": "SELECT[\\s&$>]*CASE[\\s&$>]*\\(ISPC\\)[\\s\\S]{0,1500}?CASE[\\s&$>]*\\(20\\)[\\s\\S]{0,1500}?RHB[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(-1\\.45\\)[\\s\\S]{0,1500}?RHR[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*15\\.0[\\s\\S]{0,1500}?RHM[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.10[\\s\\S]{0,1500}?RHYXS[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.10[\\s\\S]{0,1500}?CASE[\\s&$>]*\\(21\\)[\\s\\S]{0,1500}?RHB[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(-1\\.10\\)[\\s\\S]{0,1500}?RHR[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*20\\.0[\\s\\S]{0,1500}?RHM[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.10[\\s\\S]{0,1500}?RHYXS[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.20"
+ },
+ {
+  "id": "diam-ht-ws-mc",
+  "type": "regex_in_file",
+  "doc": "WS MC",
+  "file": "ws/htgf.f",
+  "regex": "CASE[\\s&$>]*\\(41\\)[\\s\\S]{0,12000}?RHB[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(-1\\.45\\)[\\s\\S]{0,12000}?RHR[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*15\\.0[\\s\\S]{0,12000}?RHM[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.10[\\s\\S]{0,12000}?RHYXS[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.10[\\s\\S]{0,12000}?HTGMOD[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*WTCR\\*HGMDCR[\\s&$>]*\\+[\\s&$>]*WTRH\\*HGMDRH"
+ },
+ {
+  "id": "diam-ht-tt-bi",
+  "type": "regex_in_file",
+  "doc": "TT BI MC curve",
+  "file": "tt/htgf.f",
+  "regex": "CASE[\\s&$>]*\\(13,16\\)[\\s\\S]{0,6000}?HGUESS[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(SINDX[\\s&$>]*-[\\s&$>]*4\\.5\\)[\\s&$>]*/[\\s&$>]*\\([\\s&$>]*0\\.6192[\\s&$>]*-[\\s&$>]*5\\.3394/\\(SINDX[\\s&$>]*-[\\s&$>]*4\\.5\\)[\\s\\S]{0,6000}?\\+[\\s&$>]*240\\.29[\\s&$>]*\\*[\\s&$>]*AGP10\\*\\*\\(-1\\.4\\)[\\s&$>]*\\+\\(3368\\.9/\\(SINDX[\\s&$>]*-[\\s&$>]*4\\.5\\)\\)\\*AGP10\\*\\*\\(-1\\.4\\)\\)"
+ },
+ {
+  "id": "diam-ht-ut-bi",
+  "type": "regex_in_file",
+  "doc": "UT MC BI curve",
+  "file": "ut/htgf.f",
+  "regex": "CASE[\\s&$>]*\\(20,21\\)[\\s\\S]{0,6000}?HGUESS[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(SINDX[\\s&$>]*-[\\s&$>]*4\\.5\\)[\\s&$>]*/[\\s&$>]*\\([\\s&$>]*0\\.6192[\\s&$>]*-[\\s&$>]*5\\.3394/\\(SINDX[\\s&$>]*-[\\s&$>]*4\\.5\\)[\\s\\S]{0,6000}?\\+[\\s&$>]*240\\.29[\\s&$>]*\\*[\\s&$>]*AGP10\\*\\*\\(-1\\.4\\)[\\s&$>]*\\+\\(3368\\.9/\\(SINDX[\\s&$>]*-[\\s&$>]*4\\.5\\)\\)\\*AGP10\\*\\*\\(-1\\.4\\)\\)"
+ },
+ {
+  "id": "diam-ht-ws-mc-curve",
+  "type": "regex_in_file",
+  "doc": "WS MC curve",
+  "file": "ws/htgf.f",
+  "regex": "CASE[\\s&$>]*\\(41\\)[\\s\\S]{0,6000}?HGUESS[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(SINDX[\\s&$>]*-[\\s&$>]*4\\.5\\)[\\s&$>]*/[\\s&$>]*\\([\\s&$>]*0\\.6192[\\s&$>]*-[\\s&$>]*5\\.3394/\\(SINDX[\\s&$>]*-[\\s&$>]*4\\.5\\)[\\s\\S]{0,6000}?\\+[\\s&$>]*240\\.29[\\s&$>]*\\*[\\s&$>]*AGP10\\*\\*\\(-1\\.4\\)[\\s&$>]*\\+\\(3368\\.9/\\(SINDX[\\s&$>]*-[\\s&$>]*4\\.5\\)\\)[\\s\\S]{0,6000}?\\*AGP10\\*\\*\\(-1\\.4\\)\\)"
+ },
+ {
+  "id": "diam-ht-ca-xmod",
+  "type": "regex_in_file",
+  "doc": "CA XMOD",
+  "file": "ca/htgf.f",
+  "regex": "XMOD[\\s&$>]*=[\\s&$>]*1\\.0[\\s\\S]{0,1500}?CRATIO[\\s&$>]*=[\\s&$>]*ICR\\(I\\)/100\\.0[\\s\\S]{0,1500}?RELHT[\\s&$>]*=[\\s&$>]*H/AVH[\\s\\S]{0,1500}?IF\\(RELHT[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.0\\)RELHT[\\s&$>]*=[\\s&$>]*1\\.0[\\s\\S]{0,1500}?IF\\(PCCF\\(ITRE\\(I\\)\\)[\\s&$>]*\\.LT\\.[\\s&$>]*100\\.0\\)RELHT[\\s&$>]*=[\\s&$>]*1\\.0[\\s\\S]{0,1500}?CRMOD[\\s&$>]*=[\\s&$>]*\\(1\\.0-EXP\\(-4\\.26558\\*CRATIO\\)\\)[\\s\\S]{0,1500}?RHMOD[\\s&$>]*=[\\s&$>]*\\(EXP\\(2\\.54119\\*\\(RELHT\\*\\*0\\.250537-1\\.0\\)\\)\\)[\\s\\S]{0,1500}?XMOD[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.016605\\*CRMOD\\*RHMOD[\\s\\S]{0,1500}?HTG\\(I\\)[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*POTHTG[\\s&$>]*\\*[\\s&$>]*XMOD[\\s\\S]{0,1500}?IF\\(HTG\\(I\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-oc-xmod",
+  "type": "regex_in_file",
+  "doc": "OC XMOD",
+  "file": "oc/htgf.f",
+  "regex": "XMOD[\\s&$>]*=[\\s&$>]*1\\.0[\\s\\S]{0,1500}?CRATIO[\\s&$>]*=[\\s&$>]*ICR\\(I\\)/100\\.0[\\s\\S]{0,1500}?RELHT[\\s&$>]*=[\\s&$>]*H/AVH[\\s\\S]{0,1500}?IF\\(RELHT[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.0\\)RELHT[\\s&$>]*=[\\s&$>]*1\\.0[\\s\\S]{0,1500}?IF\\(PCCF\\(ITRE\\(I\\)\\)[\\s&$>]*\\.LT\\.[\\s&$>]*100\\.0\\)RELHT[\\s&$>]*=[\\s&$>]*1\\.0[\\s\\S]{0,1500}?CRMOD[\\s&$>]*=[\\s&$>]*\\(1\\.0-EXP\\(-4\\.26558\\*CRATIO\\)\\)[\\s\\S]{0,1500}?RHMOD[\\s&$>]*=[\\s&$>]*\\(EXP\\(2\\.54119\\*\\(RELHT\\*\\*0\\.250537-1\\.0\\)\\)\\)[\\s\\S]{0,1500}?XMOD[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.016605\\*CRMOD\\*RHMOD[\\s\\S]{0,1500}?HTG\\(I\\)[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*POTHTG[\\s&$>]*\\*[\\s&$>]*XMOD[\\s\\S]{0,1500}?IF\\(HTG\\(I\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-so-xmod",
+  "type": "regex_in_file",
+  "doc": "SO XMOD",
+  "file": "so/htgf.f",
+  "regex": "CASE[\\s&$>]*\\(9,27\\)[\\s\\S]{0,3200}?XMOD[\\s&$>]*=[\\s&$>]*1\\.0[\\s\\S]{0,3200}?CRATIO[\\s&$>]*=[\\s&$>]*ICR\\(I\\)/100\\.0[\\s\\S]{0,3200}?RELHT[\\s&$>]*=[\\s&$>]*H/AVH[\\s\\S]{0,3200}?IF\\(PCCF\\(ITRE\\(I\\)\\)[\\s&$>]*\\.LT\\.[\\s&$>]*100\\.0\\)RELHT[\\s&$>]*=[\\s&$>]*1\\.0[\\s\\S]{0,3200}?CRMOD[\\s&$>]*=[\\s&$>]*\\(1\\.0-EXP\\(-4\\.26558\\*CRATIO\\)\\)[\\s\\S]{0,3200}?XMOD[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.016605\\*CRMOD\\*RHMOD[\\s\\S]{0,3200}?HTG\\(I\\)[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*POTHTG[\\s&$>]*\\*[\\s&$>]*XMOD"
+ },
+ {
+  "id": "diam-ht-ws-xmod",
+  "type": "regex_in_file",
+  "doc": "WS XMOD",
+  "file": "ws/htgf.f",
+  "regex": "CASE[\\s&$>]*\\(4,9:10,12,14:17,19:20,23,25:27\\)[\\s\\S]{0,12000}?XMOD[\\s&$>]*=[\\s&$>]*1\\.0[\\s\\S]{0,12000}?CRATIO[\\s&$>]*=[\\s&$>]*ICR\\(I\\)/100\\.0[\\s\\S]{0,12000}?IF\\(PCCF\\(ITRE\\(I\\)\\)[\\s&$>]*\\.LT\\.[\\s&$>]*100\\.0\\)RELHT[\\s&$>]*=[\\s&$>]*1\\.0[\\s\\S]{0,12000}?CRMOD[\\s&$>]*=[\\s&$>]*\\(1\\.0-EXP\\(-4\\.26558\\*CRATIO\\)\\)[\\s\\S]{0,12000}?XMOD[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.016605\\*CRMOD\\*RHMOD[\\s\\S]{0,12000}?HTG\\(I\\)[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*POTHTG[\\s&$>]*\\*[\\s&$>]*XMOD[\\s\\S]{0,12000}?IF\\(HTG\\(I\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-nc-xmod",
+  "type": "regex_in_file",
+  "doc": "NC XMOD",
+  "file": "nc/htgf.f",
+  "regex": "IF\\(PCCF\\(ITRE\\(I\\)\\)[\\s&$>]*\\.LT\\.[\\s&$>]*50\\.0\\)GO[\\s&$>]*TO[\\s&$>]*170[\\s\\S]{0,1600}?RELHT[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*H/AVH[\\s\\S]{0,1600}?IF\\(PCCF\\(ITRE\\(I\\)\\)[\\s&$>]*\\.LT\\.[\\s&$>]*100\\.0\\)[\\s&$>]*RELHT[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(RELHT[\\s&$>]*\\+[\\s&$>]*1\\.0\\)[\\s&$>]*/[\\s&$>]*2\\.0[\\s\\S]{0,1600}?IF\\(RELHT[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.0\\)RELHT[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.0[\\s\\S]{0,1600}?CR[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*ICR\\(I\\)/10\\.[\\s\\S]{0,1600}?XMOD[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*-0\\.02647[\\s&$>]*\\+[\\s&$>]*0\\.71338\\*RELHT\\*RELHT[\\s&$>]*\\+[\\s&$>]*0\\.06851\\*CR[\\s\\S]{0,1600}?HTG\\(I\\)[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*POTHTG[\\s&$>]*\\*[\\s&$>]*XMOD[\\s\\S]{0,1600}?IF\\(HTG\\(I\\)[\\s&$>]*\\.LE\\.[\\s&$>]*0\\.1\\)HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.01"
+ },
+ {
+  "id": "diam-ht-wc-wo",
+  "type": "regex_in_file",
+  "doc": "WC WO",
+  "file": "wc/htgf.f",
+  "regex": "IF[\\s&$>]*\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*28\\)[\\s&$>]*THEN[\\s\\S]{0,1500}?MAXGUESS[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*SINDX[\\s&$>]*-[\\s&$>]*18\\.6024/ALOG\\(2\\.7[\\s&$>]*\\+[\\s&$>]*BA\\)[\\s\\S]{0,1500}?D2[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*DBH\\(I\\)[\\s&$>]*\\+[\\s&$>]*DG\\(I\\)[\\s\\S]{0,1500}?IF[\\s&$>]*\\(D2[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.\\)[\\s&$>]*D2[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.1[\\s\\S]{0,1500}?HGUESS2[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*4\\.5[\\s&$>]*\\+[\\s&$>]*MAXGUESS\\*\\(1-EXP\\(-0\\.137428\\*D2\\)\\)\\*\\*1\\.38994[\\s\\S]{0,1500}?HGUESS1[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*4\\.5[\\s&$>]*\\+[\\s&$>]*MAXGUESS\\*\\(1-EXP\\(-0\\.137428\\*D1?\\)\\)\\*\\*1\\.38994[\\s\\S]{0,1500}?POTHTG[\\s&$>]*?[\\s&$>]*=[\\s&$>]*[\\s&$>]*HGUESS2[\\s&$>]*-[\\s&$>]*HGUESS1[\\s\\S]{0,1500}?IF\\(POTHTG[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)POTHTG[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-ec-wo",
+  "type": "regex_in_file",
+  "doc": "EC WO",
+  "file": "ec/htgf.f",
+  "regex": "IF[\\s&$>]*\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*28\\)[\\s&$>]*THEN[\\s\\S]{0,1500}?MAXGUESS[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*SINDX[\\s&$>]*-[\\s&$>]*18\\.6024/ALOG\\(2\\.7[\\s&$>]*\\+[\\s&$>]*BA\\)[\\s\\S]{0,1500}?D2[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*DBH\\(I\\)[\\s&$>]*\\+[\\s&$>]*DG\\(I\\)[\\s\\S]{0,1500}?IF[\\s&$>]*\\(D2[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.\\)[\\s&$>]*D2[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.1[\\s\\S]{0,1500}?HGUESS2[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*4\\.5[\\s&$>]*\\+[\\s&$>]*MAXGUESS\\*\\(1-EXP\\(-0\\.137428\\*D2\\)\\)\\*\\*1\\.38994[\\s\\S]{0,1500}?HGUESS1[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*4\\.5[\\s&$>]*\\+[\\s&$>]*MAXGUESS\\*\\(1-EXP\\(-0\\.137428\\*D1?\\)\\)\\*\\*1\\.38994[\\s\\S]{0,1500}?POTHTG[\\s&$>]*?[\\s&$>]*=[\\s&$>]*[\\s&$>]*HGUESS2[\\s&$>]*-[\\s&$>]*HGUESS1[\\s\\S]{0,1500}?IF\\(POTHTG[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)POTHTG[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-op-wo",
+  "type": "regex_in_file",
+  "doc": "OP WO half",
+  "file": "op/htgf.f",
+  "regex": "POTHTG[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(HGUESS2[\\s&$>]*-[\\s&$>]*HGUESS1\\)[\\s&$>]*/[\\s&$>]*2\\.0"
+ },
+ {
+  "id": "diam-ht-wc-pothtg",
+  "type": "regex_in_file",
+  "doc": "WC POTHTG limit",
+  "file": "wc/htgf.f",
+  "regex": "IF[\\s&$>]*\\(SITAGE[\\s&$>]*\\.GE\\.[\\s&$>]*AGMAX\\)[\\s&$>]*THEN[\\s\\S]{0,1500}?POTHTG[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.10[\\s\\S]{0,1500}?IF\\(ISPC\\.EQ\\.2[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC\\.EQ\\.3\\)THEN[\\s\\S]{0,1500}?POTHTG[\\s&$>]*=[\\s&$>]*\\(0\\.2\\+0\\.00264\\*SINDX\\)\\*10\\.[\\s\\S]{0,1500}?AGP10[\\s&$>]*=[\\s&$>]*[\\s&$>]*SITAGE\\+10\\.0[\\s\\S]{0,1500}?CALL[\\s&$>]*HTCALC\\(SINDX,ISPC,AGP10,HGUESS,JOSTND,DEBUG\\)[\\s\\S]{0,1500}?POTHTG[\\s&$>]*=[\\s&$>]*[\\s&$>]*HGUESS-SITHT"
+ },
+ {
+  "id": "diam-ht-op-pothtg",
+  "type": "regex_in_file",
+  "doc": "OP POTHTG limit",
+  "file": "op/htgf.f",
+  "regex": "POTHTG[\\s&$>]*=[\\s&$>]*\\(0\\.2\\+0\\.00264\\*SINDX\\)\\*5\\.[\\s\\S]{0,3600}?AGP10[\\s&$>]*=[\\s&$>]*[\\s&$>]*SITAGE[\\s&$>]*\\+[\\s&$>]*5\\.0"
+ },
+ {
+  "id": "diam-ht-wc-htmax",
+  "type": "regex_in_file",
+  "doc": "WC HTMAX exception",
+  "file": "wc/htgf.f",
+  "regex": "IF\\(H[\\s&$>]*\\.GT\\.HTMAX\\)[\\s&$>]*THEN[\\s\\S]{0,1500}?IF\\(H[\\s&$>]*\\.GE\\.[\\s&$>]*HTMAX2\\)[\\s&$>]*THEN[\\s\\S]{0,1500}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.5[\\s&$>]*\\*[\\s&$>]*DG\\(I\\)[\\s\\S]{0,1500}?IF\\(HTG\\(I\\)\\.LT\\.0\\.1\\)HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1[\\s\\S]{0,1500}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*SCALE\\*XHT\\*HTG\\(I\\)\\*EXP\\(HTCON\\(ISPC\\)\\)[\\s\\S]{0,1500}?GO[\\s&$>]*TO[\\s&$>]*161"
+ },
+ {
+  "id": "diam-ht-ec-htmax",
+  "type": "regex_in_file",
+  "doc": "EC HTMAX exception",
+  "file": "ec/htgf.f",
+  "regex": "CASE[\\s&$>]*\\(11,13:15,17:30,32\\)[\\s\\S]{0,1600}?IF\\(H[\\s&$>]*\\.GT\\.HTMAX\\)[\\s&$>]*THEN[\\s\\S]{0,1600}?IF\\(H[\\s&$>]*\\.GE\\.[\\s&$>]*HTMAX2\\)[\\s&$>]*THEN[\\s\\S]{0,1600}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.5[\\s&$>]*\\*[\\s&$>]*DG\\(I\\)[\\s\\S]{0,1600}?GO[\\s&$>]*TO[\\s&$>]*161[\\s\\S]{0,1600}?CASE[\\s&$>]*DEFAULT[\\s\\S]{0,1600}?IF\\(H[\\s&$>]*\\.GE\\.[\\s&$>]*HTMAX\\)THEN[\\s\\S]{0,1600}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-ec-cap",
+  "type": "regex_in_file",
+  "doc": "EC cap",
+  "file": "ec/htgf.f",
+  "regex": "CASE[\\s&$>]*\\(11,13:15,17:30,32\\)[\\s\\S]{0,3600}?IF\\(TEMPH[\\s&$>]*\\.GT\\.[\\s&$>]*HTMAX2\\)[\\s&$>]*HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTMAX2-H[\\s\\S]{0,3600}?CASE[\\s&$>]*DEFAULT[\\s\\S]{0,3600}?IF\\(TEMPH[\\s&$>]*\\.GT\\.[\\s&$>]*HTMAX\\)[\\s&$>]*HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTMAX-H[\\s\\S]{0,3600}?IF\\(HTG\\(I\\)\\.LT\\.0\\.1\\)HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-wc-cap",
+  "type": "regex_in_file",
+  "doc": "WC cap",
+  "file": "wc/htgf.f",
+  "regex": "TEMPH[\\s&$>]*=[\\s&$>]*H[\\s&$>]*\\+[\\s&$>]*HTG\\(I\\)[\\s\\S]{0,10000}?IF\\(TEMPH[\\s&$>]*\\.GT\\.[\\s&$>]*HTMAX2\\)[\\s&$>]*HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTMAX2-H[\\s\\S]{0,10000}?IF\\(HTG\\(I\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-bm-htmax",
+  "type": "regex_in_file",
+  "doc": "BM HTMAX exception",
+  "file": "bm/htgf.f",
+  "regex": "IF\\(H[\\s&$>]*\\.GE\\.[\\s&$>]*HTMAX\\)[\\s&$>]*THEN[\\s\\S]{0,1500}?SI[\\s&$>]*=[\\s&$>]*SITEAR\\(ISPC\\)[\\s\\S]{0,1500}?IF\\(SI[\\s&$>]*\\.GT\\.[\\s&$>]*SHI\\)SI[\\s&$>]*=[\\s&$>]*SHI[\\s\\S]{0,1500}?IF\\(SI[\\s&$>]*\\.LE\\.[\\s&$>]*SLO\\)SI[\\s&$>]*=[\\s&$>]*SLO[\\s&$>]*\\+[\\s&$>]*0\\.5[\\s\\S]{0,1500}?RELSI[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(SI[\\s&$>]*-SLO\\)/\\(SHI[\\s&$>]*-[\\s&$>]*SLO\\)[\\s\\S]{0,1500}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*AASM\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*BASM\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*RELSI[\\s\\S]{0,1500}?IF\\(HTG\\(I\\)\\.LT\\.0\\.1\\)HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1[\\s\\S]{0,1500}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG\\(I\\)\\*XHT\\*SCALE\\*EXP\\(HTCON\\(ISPC\\)\\)"
+ },
+ {
+  "id": "diam-ht-bm-pothtg",
+  "type": "regex_in_file",
+  "doc": "BM POTHTG limit",
+  "file": "bm/htgf.f",
+  "regex": "IF[\\s&$>]*\\(SITAGE[\\s&$>]*\\.GT\\.[\\s&$>]*AGMAX\\)[\\s&$>]*THEN[\\s\\S]{0,1600}?POTHTG[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.1[\\s\\S]{0,1600}?IF\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*10[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*17\\)[\\s&$>]*THEN[\\s\\S]{0,1600}?POTHTG[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*-1\\.31[\\s&$>]*\\+[\\s&$>]*0\\.05[\\s&$>]*\\*[\\s&$>]*SINDX[\\s\\S]{0,1600}?IF\\(POTHTG[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*POTHTG[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.1[\\s\\S]{0,1600}?AGP10[\\s&$>]*=[\\s&$>]*[\\s&$>]*SITAGE[\\s&$>]*\\+[\\s&$>]*10\\."
+ },
+ {
+  "id": "diam-ht-bm-pothtg2",
+  "type": "regex_in_file",
+  "doc": "BM POTHTG call",
+  "file": "bm/htgf.f",
+  "regex": "CALL[\\s&$>]*HTCALC[\\s&$>]*\\(SINDX,ISPC,AGP10,HGUESS,JOSTND,DEBUG\\)[\\s\\S]{0,1600}?POTHTG[\\s&$>]*=[\\s&$>]*HGUESS[\\s&$>]*-[\\s&$>]*SITHT[\\s\\S]{0,1600}?IF\\(POTHTG[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)POTHTG[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-bm-wj",
+  "type": "regex_in_file",
+  "doc": "BM WJ",
+  "file": "bm/htgf.f",
+  "regex": "IF\\(ISPC\\.EQ\\.6\\)GO[\\s&$>]*TO[\\s&$>]*999[\\s\\S]{0,12000}?TEMPH[\\s&$>]*=[\\s&$>]*H[\\s&$>]*\\+[\\s&$>]*HTG\\(I\\)[\\s\\S]{0,12000}?IF\\(HTG\\(I\\)\\.LT\\.0\\.1\\)HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-ec-pothtg",
+  "type": "regex_in_file",
+  "doc": "EC POTHTG limit",
+  "file": "ec/htgf.f",
+  "regex": "IF[\\s&$>]*\\(SITAGE[\\s&$>]*\\.GE\\.[\\s&$>]*AGMAX\\)[\\s&$>]*THEN[\\s\\S]{0,1600}?POTHTG[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.10[\\s\\S]{0,1600}?IF\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*10\\)[\\s&$>]*THEN[\\s\\S]{0,1600}?POTHTG[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*-1\\.31[\\s&$>]*\\+[\\s&$>]*0\\.05[\\s&$>]*\\*[\\s&$>]*SINDX[\\s\\S]{0,1600}?AGP10[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*SITAGE\\+10\\.[\\s\\S]{0,1600}?CALL[\\s&$>]*HTCALC\\(SINDX,ISPC,AGP10,HGUESS,JOSTND,DEBUG\\)[\\s\\S]{0,1600}?IF\\(POTHTG[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)POTHTG[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-so-pothtg",
+  "type": "regex_in_file",
+  "doc": "SO POTHTG limit",
+  "file": "so/htgf.f",
+  "regex": "CASE[\\s&$>]*\\(9,27\\)[\\s\\S]{0,2000}?IF[\\s&$>]*\\(SITAGE[\\s&$>]*\\.GT\\.[\\s&$>]*AGMAX\\)[\\s&$>]*THEN[\\s\\S]{0,2000}?POTHTG[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.10[\\s\\S]{0,2000}?CASE[\\s&$>]*DEFAULT[\\s\\S]{0,2000}?IF\\(H[\\s&$>]*\\.GE\\.[\\s&$>]*HTMAX\\)THEN[\\s\\S]{0,2000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1[\\s\\S]{0,2000}?CASE[\\s&$>]*\\(10\\)[\\s\\S]{0,2000}?POTHTG[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*-1\\.31[\\s&$>]*\\+[\\s&$>]*0\\.05[\\s&$>]*\\*[\\s&$>]*SINDX[\\s\\S]{0,2000}?IF\\(POTHTG[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*POTHTG[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-so-sel",
+  "type": "regex_in_file",
+  "doc": "SO species routes",
+  "file": "so/htgf.f",
+  "regex": "IF\\(ISPC\\.EQ\\.11\\)GO[\\s&$>]*TO[\\s&$>]*999[\\s\\S]{0,10000}?CASE[\\s&$>]*\\(9,27\\)[\\s\\S]{0,10000}?CALL[\\s&$>]*HTCALC\\(IFOR,SINDX,ISPC,AGP10,HGUESS,JOSTND,DEBUG\\)[\\s\\S]{0,10000}?CASE[\\s&$>]*\\(16,24\\)[\\s\\S]{0,10000}?IF\\(ISPC\\.EQ\\.16\\)THEN[\\s\\S]{0,10000}?COF\\(K,J\\)[\\s&$>]*=[\\s&$>]*COF1\\(K,J\\)[\\s\\S]{0,10000}?COF\\(K,J\\)[\\s&$>]*=[\\s&$>]*COF6\\(K,J\\)[\\s\\S]{0,10000}?CASE[\\s&$>]*DEFAULT[\\s\\S]{0,10000}?IF\\(ISPC\\.EQ\\.16\\.OR\\.ISPC\\.EQ\\.24\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*999"
+ },
+ {
+  "id": "diam-ht-nc-pothtg",
+  "type": "regex_in_file",
+  "doc": "NC POTHTG",
+  "file": "nc/htgf.f",
+  "regex": "IF\\(H[\\s&$>]*\\.GE\\.[\\s&$>]*HTMAX\\)THEN[\\s\\S]{0,1600}?IF[\\s&$>]*\\(SITAGE[\\s&$>]*\\.GE\\.[\\s&$>]*AGMAX\\)[\\s&$>]*THEN[\\s\\S]{0,1600}?POTHTG[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.10[\\s\\S]{0,1600}?GO[\\s&$>]*TO[\\s&$>]*140[\\s\\S]{0,1600}?AGP05[\\s&$>]*=[\\s&$>]*[\\s&$>]*SITAGE[\\s&$>]*\\+[\\s&$>]*5\\.0[\\s\\S]{0,1600}?CALL[\\s&$>]*HTCALC\\(SINDX,ISPC,AGP05,HGUESS,JOSTND,DEBUG\\)[\\s\\S]{0,1600}?POTHTG[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*HGUESS[\\s&$>]*-[\\s&$>]*SITHT"
+ },
+ {
+  "id": "diam-ht-ca-pothtg",
+  "type": "regex_in_file",
+  "doc": "CA POTHTG",
+  "file": "ca/htgf.f",
+  "regex": "IF[\\s&$>]*\\(SITAGE[\\s&$>]*\\.GT\\.[\\s&$>]*AGMAX\\)[\\s&$>]*THEN[\\s\\S]{0,1600}?POTHTG[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.10[\\s\\S]{0,1600}?GO[\\s&$>]*TO[\\s&$>]*1320[\\s\\S]{0,1600}?AGP10[\\s&$>]*=[\\s&$>]*[\\s&$>]*SITAGE[\\s&$>]*\\+[\\s&$>]*10\\.0[\\s\\S]{0,1600}?CALL[\\s&$>]*HTCALC\\(IFOR,SINDX,ISPC,AGP10,HGUESS,JOSTND,DEBUG\\)[\\s\\S]{0,1600}?POTHTG[\\s&$>]*=[\\s&$>]*[\\s&$>]*HGUESS[\\s&$>]*-[\\s&$>]*SITHT"
+ },
+ {
+  "id": "diam-ht-oc-pothtg",
+  "type": "regex_in_file",
+  "doc": "OC POTHTG",
+  "file": "oc/htgf.f",
+  "regex": "IF[\\s&$>]*\\(SITAGE[\\s&$>]*\\.GT\\.[\\s&$>]*AGMAX\\)[\\s&$>]*THEN[\\s\\S]{0,1600}?POTHTG[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.10[\\s\\S]{0,1600}?AGP10[\\s&$>]*=[\\s&$>]*[\\s&$>]*SITAGE[\\s&$>]*\\+[\\s&$>]*5\\.0[\\s\\S]{0,1600}?CALL[\\s&$>]*HTCALC\\(IFOR,SINDX,ISPC,AGP10,HGUESS,JOSTND,DEBUG\\)"
+ },
+ {
+  "id": "diam-ht-ws-pothtg",
+  "type": "regex_in_file",
+  "doc": "WS POTHTG",
+  "file": "ws/htgf.f",
+  "regex": "CASE[\\s&$>]*DEFAULT[\\s\\S]{0,6000}?IF[\\s&$>]*\\(SITAGE[\\s&$>]*\\.GT\\.[\\s&$>]*AGMAX\\)[\\s&$>]*THEN[\\s\\S]{0,6000}?POTHTG[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.10[\\s\\S]{0,6000}?GO[\\s&$>]*TO[\\s&$>]*1320[\\s\\S]{0,6000}?AGP10[\\s&$>]*=[\\s&$>]*[\\s&$>]*SITAGE\\+10\\.0[\\s\\S]{0,6000}?CALL[\\s&$>]*HTCALC\\(IFOR,SINDX,ISPC,AGP10,HGUESS,JOSTND,DEBUG\\)[\\s\\S]{0,6000}?POTHTG[\\s&$>]*=[\\s&$>]*[\\s&$>]*HGUESS[\\s&$>]*-[\\s&$>]*SITHT"
+ },
+ {
+  "id": "diam-ht-ci-mc-limit",
+  "type": "regex_in_file",
+  "doc": "CI MC limit",
+  "file": "ci/htgf.f",
+  "regex": "CASE[\\s&$>]*\\(15\\)[\\s\\S]{0,4800}?IF\\(H[\\s&$>]*\\.GE\\.[\\s&$>]*HTMAX\\)\\s?THEN[\\s\\S]{0,4800}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1[\\s\\S]{0,4800}?IF[\\s&$>]*\\(SITAGE[\\s&$>]*\\.GT\\.[\\s&$>]*AGMAX\\)[\\s&$>]*THEN[\\s\\S]{0,4800}?POTHTG[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.10[\\s\\S]{0,4800}?AGP10[\\s&$>]*=[\\s&$>]*[\\s&$>]*SITAGE\\+10\\.0"
+ },
+ {
+  "id": "diam-ht-tt-mc-limit",
+  "type": "regex_in_file",
+  "doc": "TT MC limit",
+  "file": "tt/htgf.f",
+  "regex": "CASE[\\s&$>]*\\(13,16\\)[\\s\\S]{0,4800}?IF\\(H[\\s&$>]*\\.GE\\.[\\s&$>]*HTMAX\\)\\s?THEN[\\s\\S]{0,4800}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1[\\s\\S]{0,4800}?IF[\\s&$>]*\\(SITAGE[\\s&$>]*\\.GT\\.[\\s&$>]*AGMAX\\)[\\s&$>]*THEN[\\s\\S]{0,4800}?POTHTG[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.10[\\s\\S]{0,4800}?AGP10[\\s&$>]*=[\\s&$>]*[\\s&$>]*SITAGE\\+10\\.0"
+ },
+ {
+  "id": "diam-ht-ut-mc-limit",
+  "type": "regex_in_file",
+  "doc": "UT MC limit",
+  "file": "ut/htgf.f",
+  "regex": "CASE[\\s&$>]*\\(20,21\\)[\\s\\S]{0,4800}?IF\\(H[\\s&$>]*\\.GE\\.[\\s&$>]*HTMAX\\)\\s?THEN[\\s\\S]{0,4800}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1[\\s\\S]{0,4800}?IF[\\s&$>]*\\(SITAGE[\\s&$>]*\\.GT\\.[\\s&$>]*AGMAX\\)[\\s&$>]*THEN[\\s\\S]{0,4800}?POTHTG[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.10[\\s\\S]{0,4800}?AGP10[\\s&$>]*=[\\s&$>]*[\\s&$>]*SITAGE\\+10\\.0"
+ },
+ {
+  "id": "diam-ht-ws-mc-limit",
+  "type": "regex_in_file",
+  "doc": "WS MC limit",
+  "file": "ws/htgf.f",
+  "regex": "CASE[\\s&$>]*\\(41\\)[\\s\\S]{0,4800}?IF\\(H[\\s&$>]*\\.GE\\.[\\s&$>]*HTMAX\\)\\s?THEN[\\s\\S]{0,4800}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1[\\s\\S]{0,4800}?IF[\\s&$>]*\\(SITAGE[\\s&$>]*\\.GT\\.[\\s&$>]*AGMAX\\)[\\s&$>]*THEN[\\s\\S]{0,4800}?POTHTG[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.10[\\s\\S]{0,4800}?AGP10[\\s&$>]*=[\\s&$>]*[\\s&$>]*SITAGE\\+10\\.0"
+ },
+ {
+  "id": "diam-ht-wc-findag",
+  "type": "regex_in_file",
+  "doc": "WC FINDAG loop",
+  "file": "wc/findag.f",
+  "regex": "TOLER[\\s&$>]*=[\\s&$>]*2\\.0[\\s\\S]{0,2400}?AG[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*2\\.0[\\s\\S]{0,2400}?HTMAX[\\s&$>]*=[\\s&$>]*HDRAT1\\(MAPPHD\\)\\*D\\+HDRAT2\\(MAPPHD\\)[\\s\\S]{0,2400}?HTMAX2[\\s&$>]*=[\\s&$>]*HDRAT1\\(MAPPHD\\)\\*D2\\+HDRAT2\\(MAPPHD\\)[\\s\\S]{0,2400}?IF\\(H[\\s&$>]*\\.GE\\.[\\s&$>]*HTMAX\\)[\\s&$>]*THEN[\\s\\S]{0,2400}?SITAGE[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*AGMAX1[\\s&$>]*\\+[\\s&$>]*\\(H[\\s&$>]*-[\\s&$>]*HTMAX\\)/0\\.10[\\s\\S]{0,2400}?SITHT[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*H[\\s\\S]{0,2400}?INCRNG[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0[\\s\\S]{0,2400}?CALL[\\s&$>]*HTCALC\\(SINDX,ISPC,AG,HGUESS,JOSTND,DEBUG\\)[\\s\\S]{0,2400}?IF\\(HGUESS[\\s&$>]*\\.LT\\.[\\s&$>]*1\\.\\)GO[\\s&$>]*TO[\\s&$>]*175[\\s\\S]{0,2400}?DIFF[\\s&$>]*=[\\s&$>]*ABS\\(HGUESS-H\\)[\\s\\S]{0,2400}?IF\\(DIFF[\\s&$>]*\\.LE\\.[\\s&$>]*TOLER[\\s&$>]*\\.OR\\.[\\s&$>]*H[\\s&$>]*\\.LT\\.[\\s&$>]*HGUESS\\)THEN[\\s\\S]{0,2400}?SITAGE[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*AG[\\s\\S]{0,2400}?SITHT[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*HGUESS[\\s\\S]{0,2400}?IF\\(OLDHG\\.NE\\.0\\.0[\\s&$>]*\\.AND\\.[\\s&$>]*DIFF\\.GE\\.0\\.05\\)[\\s&$>]*INCRNG[\\s&$>]*=[\\s&$>]*1[\\s\\S]{0,2400}?IF\\(INCRNG\\.EQ\\.1[\\s&$>]*\\.AND\\.[\\s&$>]*DIFF[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.05\\)THEN[\\s\\S]{0,2400}?AG[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*AG[\\s&$>]*\\+[\\s&$>]*2\\.[\\s\\S]{0,2400}?IF\\(AG[\\s&$>]*\\.GT\\.[\\s&$>]*AGMAX1\\)[\\s&$>]*THEN[\\s\\S]{0,2400}?SITAGE[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*AGMAX1"
+ },
+ {
+  "id": "diam-ht-wc-findag-dat",
+  "type": "regex_in_file",
+  "doc": "WC FINDAG constants",
+  "file": "wc/findag.f",
+  "regex": "DATA[\\s&$>]*AGMAX[\\s&$>]*[\\s&$>]*/[\\s&$>]*MAXSP\\*200\\.[\\s&$>]*/[\\s\\S]{0,1500}?DATA[\\s&$>]*MAPHD[\\s&$>]*[\\s&$>]*/3\\*1,2\\*2,6,2,2\\*3,2,4,4\\*5,2\\*6,3,2\\*7,8\\*8,5\\*3,4\\*8,2\\*6/"
+ },
+ {
+  "id": "diam-ht-bm-findag",
+  "type": "regex_in_file",
+  "doc": "BM FINDAG",
+  "file": "bm/findag.f",
+  "regex": "AGMAX1[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*AGMAX\\(ISPC\\)[\\s\\S]{0,1500}?HTMAX1[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*AHMAX\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*BHMAX\\(ISPC\\)\\*SINDX[\\s\\S]{0,1500}?IF\\(ISPC\\.EQ\\.5\\)HTMAX1[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*HTMAX1[\\s&$>]*\\*[\\s&$>]*3\\.281"
+ },
+ {
+  "id": "diam-ht-ec-findag",
+  "type": "regex_in_file",
+  "doc": "EC FINDAG",
+  "file": "ec/findag.f",
+  "regex": "CASE[\\s&$>]*\\(1:10,16\\)[\\s\\S]{0,1600}?AG[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.5[\\s\\S]{0,1600}?IF\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*10\\)[\\s&$>]*AG[\\s&$>]*=[\\s&$>]*\\(98\\.38\\*EXP\\(SINDX\\*\\(-0\\.0422\\)\\)\\)\\+1\\.0[\\s\\S]{0,1600}?IF\\(AG[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.5\\)AG[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.5[\\s\\S]{0,1600}?IF\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*3\\)AG[\\s&$>]*=[\\s&$>]*18\\.0[\\s\\S]{0,1600}?HTMAX1[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*AHMAX\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*BHMAX\\(ISPC\\)\\*SINDX[\\s\\S]{0,1600}?CASE[\\s&$>]*\\(12,31\\)[\\s\\S]{0,1600}?AG[\\s&$>]*=[\\s&$>]*0\\.5[\\s\\S]{0,1600}?HTMAX1[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*AHMAX\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*BHMAX\\(ISPC\\)\\*SINDX\\*3\\.281[\\s\\S]{0,1600}?CASE[\\s&$>]*\\(11,13:15,17:30,32\\)[\\s\\S]{0,1600}?AG[\\s&$>]*=[\\s&$>]*2\\.0[\\s\\S]{0,1600}?HTMAX1[\\s&$>]*=[\\s&$>]*AHMAX\\(ISPC\\)\\*D1[\\s&$>]*\\+[\\s&$>]*BHMAX\\(ISPC\\)[\\s\\S]{0,1600}?HTMAX2[\\s&$>]*=[\\s&$>]*AHMAX\\(ISPC\\)\\*D2[\\s&$>]*\\+[\\s&$>]*BHMAX\\(ISPC\\)"
+ },
+ {
+  "id": "diam-ht-so-findag",
+  "type": "regex_in_file",
+  "doc": "SO FINDAG",
+  "file": "so/findag.f",
+  "regex": "AGMAX1[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*AGMAX\\(ISPC\\)[\\s\\S]{0,1500}?IF\\(IFOR\\.GT\\.3[\\s&$>]*\\.AND\\.[\\s&$>]*IFOR\\.LT\\.10\\)[\\s&$>]*AGMAX1[\\s&$>]*=[\\s&$>]*400\\.[\\s\\S]{0,1500}?HTMAX1[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*HTMAX\\(ISPC\\)[\\s\\S]{0,1500}?AG[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*2\\.0[\\s\\S]{0,1500}?IF\\(ISPC\\.EQ\\.2[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC\\.EQ\\.10\\)[\\s&$>]*AG[\\s&$>]*=[\\s&$>]*\\(98\\.38\\*EXP\\(SINDX\\*\\(-0\\.0422\\)\\)\\)\\+1\\.0[\\s\\S]{0,1500}?IF\\(AG[\\s&$>]*\\.LT\\.[\\s&$>]*2\\.0\\)AG[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*2\\.0[\\s\\S]{0,1500}?IF\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*3\\)AG[\\s&$>]*=[\\s&$>]*18\\.0"
+ },
+ {
+  "id": "diam-ht-ca-findag",
+  "type": "regex_in_file",
+  "doc": "CA FINDAG",
+  "file": "ca/findag.f",
+  "regex": "DATA[\\s&$>]*AGEMAX/[\\s&$>]*MAXSP\\*200\\.[\\s&$>]*/[\\s\\S]{0,4800}?AGMAX[\\s&$>]*=[\\s&$>]*AGEMAX\\(ISPC\\)[\\s\\S]{0,4800}?IF\\(IFOR[\\s&$>]*\\.LE\\.[\\s&$>]*5\\)[\\s&$>]*AGMAX[\\s&$>]*=[\\s&$>]*400\\."
+ },
+ {
+  "id": "diam-ht-nc-findag",
+  "type": "regex_in_file",
+  "doc": "NC FINDAG",
+  "file": "nc/findag.f",
+  "regex": "DATA[\\s&$>]*AGMAX/MAXSP\\*200\\.0/[\\s\\S]{0,4800}?AGMAX1[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*AGMAX\\(ISPC\\)[\\s\\S]{0,4800}?HTMAX1[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*300\\."
+ },
+ {
+  "id": "diam-ht-ci-findag",
+  "type": "regex_in_file",
+  "doc": "CI FINDAG MC",
+  "file": "ci/findag.f",
+  "regex": "CASE[\\s&$>]*\\(15\\)[\\s\\S]{0,1500}?AGMAX1[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*50\\.[\\s\\S]{0,1500}?HTMAX1[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*20\\."
+ },
+ {
+  "id": "diam-ht-tt-findag",
+  "type": "regex_in_file",
+  "doc": "TT FINDAG",
+  "file": "tt/findag.f",
+  "regex": "DATA[\\s&$>]*AGMAX/[\\s\\S]{0,1500}?100\\.,[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.,[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.,[\\s&$>]*[\\s&$>]*50\\.[\\s\\S]{0,1500}?DATA[\\s&$>]*HTMAX/[\\s\\S]{0,1500}?100\\.,[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.,[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.,[\\s&$>]*[\\s&$>]*20\\.[\\s\\S]{0,1500}?AGMAX1[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*AGMAX\\(ISPC\\)[\\s\\S]{0,1500}?HTMAX1[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*HTMAX\\(ISPC\\)"
+ },
+ {
+  "id": "diam-ht-ut-findag",
+  "type": "regex_in_file",
+  "doc": "UT FINDAG",
+  "file": "ut/findag.f",
+  "regex": "DATA[\\s&$>]*AGMAX/[\\s\\S]{0,1500}?50\\.[\\s\\S]{0,1500}?100\\.[\\s\\S]{0,1500}?DATA[\\s&$>]*HTMAX/[\\s\\S]{0,1500}?20\\.[\\s\\S]{0,1500}?100\\.[\\s\\S]{0,1500}?AGMAX1[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*AGMAX\\(ISPC\\)[\\s\\S]{0,1500}?HTMAX1[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*HTMAX\\(ISPC\\)"
+ },
+ {
+  "id": "diam-ht-ie-findag",
+  "type": "regex_in_file",
+  "doc": "IE FINDAG",
+  "file": "ie/findag.f",
+  "regex": "SITAGE[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(H\\*2\\.54\\*12\\.0/26\\.9825\\)\\*\\*\\(1\\.0/1\\.1752\\)"
+ },
+ {
+  "id": "diam-ht-cr-findag",
+  "type": "regex_in_file",
+  "doc": "CR FINDAG",
+  "file": "cr/findag.f",
+  "regex": "ICLS[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*IFIX\\(D1\\+1\\.0\\)[\\s\\S]{0,1500}?IF\\(ICLS[\\s&$>]*\\.GT\\.[\\s&$>]*41\\)[\\s&$>]*ICLS[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*41[\\s\\S]{0,1500}?BAUTBA[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*BAU\\(ICLS\\)/BA[\\s\\S]{0,1500}?CALL[\\s&$>]*FNDAG\\(I,EFFAGE,SITE,H,BAUTBA,ISPC,DEBUG\\)[\\s\\S]{0,1500}?SITAGE[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*EFFAGE[\\s\\S]{0,1500}?IF\\(SITAGE[\\s&$>]*\\.LE\\.[\\s&$>]*0\\.0\\)[\\s&$>]*SITAGE[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.0"
+ },
+ {
+  "id": "diam-ht-wc-htcalc-a",
+  "type": "regex_in_file",
+  "doc": "WC HTCALC species map",
+  "file": "wc/htcalc.f",
+  "regex": "CASE[\\s&$>]*\\(1\\)[\\s\\S]{0,10000}?CASE[\\s&$>]*\\(2,3\\)[\\s\\S]{0,10000}?CASE[\\s&$>]*\\(4,10\\)[\\s\\S]{0,10000}?CASE[\\s&$>]*\\(5\\)[\\s\\S]{0,10000}?CASE[\\s&$>]*\\(7\\)[\\s\\S]{0,10000}?CASE[\\s&$>]*\\(8,16:18,21,23:27,29,31:37,39\\)[\\s\\S]{0,10000}?CASE[\\s&$>]*\\(9,12,15\\)[\\s\\S]{0,10000}?CASE[\\s&$>]*\\(11\\)[\\s\\S]{0,10000}?CASE[\\s&$>]*\\(13,14\\)[\\s\\S]{0,10000}?CASE[\\s&$>]*\\(19\\)[\\s\\S]{0,10000}?CASE[\\s&$>]*\\(20\\)[\\s\\S]{0,10000}?CASE[\\s&$>]*\\(22\\)[\\s\\S]{0,10000}?CASE[\\s&$>]*\\(30\\)[\\s\\S]{0,10000}?CASE[\\s&$>]*\\(28\\)[\\s\\S]{0,10000}?CASE[\\s&$>]*DEFAULT"
+ },
+ {
+  "id": "diam-ht-wc-htcalc-b",
+  "type": "regex_in_file",
+  "doc": "WC HTCALC curves",
+  "file": "wc/htcalc.f",
+  "regex": "0\\.0071839[\\s&$>]*\\+[\\s&$>]*0\\.0000571[\\s&$>]*\\*[\\s&$>]*SM45[\\s\\S]{0,36000}?1\\.39005[\\s\\S]{0,36000}?84\\.93\\*EXP\\(X3\\)[\\s\\S]{0,36000}?2\\.75780\\*SINDX\\*\\*0\\.83312[\\s\\S]{0,36000}?22\\.71944\\*SINDX\\*\\*\\(-0\\.63557\\)[\\s\\S]{0,36000}?3\\.0495E6\\*TERM\\*TERM[\\s\\S]{0,36000}?-564\\.38[\\s&$>]*\\+[\\s&$>]*22\\.25\\*\\(SINDX[\\s&$>]*-[\\s&$>]*4\\.5\\)[\\s\\S]{0,36000}?128\\.8952205[\\s\\S]{0,36000}?0\\.0045042[\\s\\S]{0,36000}?-0\\.0968[\\s&$>]*\\+[\\s&$>]*0\\.02679\\*AG[\\s&$>]*-[\\s&$>]*0\\.00009309\\*AG\\*AG[\\s\\S]{0,36000}?135\\.354483[\\s\\S]{0,36000}?0\\.0007403\\*SINDX[\\s\\S]{0,36000}?1\\.46897\\*AG[\\s\\S]{0,36000}?-0\\.954038[\\s&$>]*\\+[\\s&$>]*0\\.109757\\*Z"
+ },
+ {
+  "id": "diam-ht-pn-htcalc",
+  "type": "regex_in_file",
+  "doc": "PN HTCALC species map",
+  "file": "pn/htcalc.f",
+  "regex": "CASE[\\s&$>]*\\(1\\)[\\s\\S]{0,12000}?CASE[\\s&$>]*\\(2,3\\)[\\s\\S]{0,12000}?CASE[\\s&$>]*\\(4,10\\)[\\s\\S]{0,12000}?CASE[\\s&$>]*\\(5\\)[\\s\\S]{0,12000}?CASE[\\s&$>]*\\(7\\)[\\s\\S]{0,12000}?CASE[\\s&$>]*\\(8,17,21,23:27,29,31:37,39\\)[\\s\\S]{0,12000}?CASE[\\s&$>]*\\(9,12,15\\)[\\s\\S]{0,12000}?CASE[\\s&$>]*\\(20\\)[\\s\\S]{0,12000}?CASE[\\s&$>]*\\(30\\)[\\s\\S]{0,12000}?CASE[\\s&$>]*\\(16,28\\)[\\s\\S]{0,12000}?CASE[\\s&$>]*\\(6,18\\)"
+ },
+ {
+  "id": "diam-ht-hi-htcalc",
+  "type": "regex_in_file",
+  "doc": "HI HTCALC species map",
+  "file": "hi/htcalc.f",
+  "regex": "CASE[\\s&$>]*\\(8,17,21,23:27,29,31:43,45\\)[\\s\\S]{0,36000}?CASE[\\s&$>]*\\(16,28\\)[\\s\\S]{0,36000}?CASE[\\s&$>]*\\(6,18\\)"
+ },
+ {
+  "id": "diam-ht-pn-az",
+  "type": "regex_in_file",
+  "doc": "PN AZ BZ curve",
+  "file": "pn/htcalc.f",
+  "regex": "AZ[\\s&$>]*=[\\s&$>]*-0\\.2050542[\\s&$>]*\\+[\\s&$>]*1\\.449615\\*ALOG\\(AG\\)[\\s\\S]{0,1500}?-[\\s&$>]*0\\.01780992\\*ALOG\\(AG\\)\\*\\*3\\.[\\s\\S]{0,1500}?1\\.095593E-23[\\s\\S]{0,1500}?BZ[\\s&$>]*=[\\s&$>]*-5\\.611879[\\s&$>]*\\+[\\s&$>]*2\\.418604\\*ALOG\\(AG\\)[\\s\\S]{0,1500}?7\\.964197E-27[\\s\\S]{0,1500}?86\\.43\\*EXP\\(BZ\\)"
+ },
+ {
+  "id": "diam-ht-bm-htcalc",
+  "type": "regex_in_file",
+  "doc": "BM HTCALC species map",
+  "file": "bm/htcalc.f",
+  "regex": "CASE[\\s&$>]*\\(1\\)[\\s\\S]{0,16000}?CASE[\\s&$>]*\\(2\\)[\\s\\S]{0,16000}?CASE[\\s&$>]*\\(3\\)[\\s\\S]{0,16000}?CASE[\\s&$>]*\\(4\\)[\\s\\S]{0,16000}?CASE[\\s&$>]*\\(5\\)[\\s\\S]{0,16000}?CASE[\\s&$>]*\\(7\\)[\\s\\S]{0,16000}?CASE[\\s&$>]*\\(8\\)[\\s\\S]{0,16000}?CASE[\\s&$>]*\\(9\\)[\\s\\S]{0,16000}?CASE[\\s&$>]*\\(10,17\\)[\\s\\S]{0,16000}?CASE[\\s&$>]*\\(13,14,16,18\\)"
+ },
+ {
+  "id": "diam-ht-ec-htcalc",
+  "type": "regex_in_file",
+  "doc": "EC HTCALC species map",
+  "file": "ec/htcalc.f",
+  "regex": "CASE[\\s&$>]*\\(1\\)[\\s\\S]{0,20000}?CASE[\\s&$>]*\\(2,17\\)[\\s\\S]{0,20000}?CASE[\\s&$>]*\\(3\\)[\\s\\S]{0,20000}?CASE[\\s&$>]*\\(4,6,16\\)[\\s\\S]{0,20000}?CASE[\\s&$>]*\\(5\\)[\\s\\S]{0,20000}?CASE[\\s&$>]*\\(7\\)[\\s\\S]{0,20000}?CASE[\\s&$>]*\\(8\\)[\\s\\S]{0,20000}?CASE[\\s&$>]*\\(9\\)[\\s\\S]{0,20000}?CASE[\\s&$>]*\\(10\\)[\\s\\S]{0,20000}?CASE[\\s&$>]*\\(11\\)[\\s\\S]{0,20000}?CASE[\\s&$>]*\\(12,31\\)[\\s\\S]{0,20000}?CASE[\\s&$>]*\\(15\\)[\\s\\S]{0,20000}?CASE[\\s&$>]*\\(22\\)[\\s\\S]{0,20000}?CASE[\\s&$>]*\\(28\\)"
+ },
+ {
+  "id": "diam-ht-so-htcalc",
+  "type": "regex_in_file",
+  "doc": "SO HTCALC species map",
+  "file": "so/htcalc.f",
+  "regex": "CASE[\\s&$>]*\\(1\\)[\\s\\S]{0,12000}?CASE[\\s&$>]*\\(3,32\\)[\\s\\S]{0,12000}?CASE[\\s&$>]*\\(4,6,12,14\\)[\\s\\S]{0,12000}?CASE[\\s&$>]*\\(5\\)[\\s\\S]{0,12000}?CASE[\\s&$>]*\\(7\\)[\\s\\S]{0,12000}?CASE[\\s&$>]*\\(8\\)[\\s\\S]{0,12000}?CASE[\\s&$>]*\\(9\\)[\\s\\S]{0,12000}?SELECT[\\s&$>]*CASE[\\s&$>]*\\(JFOR\\)[\\s\\S]{0,12000}?CASE[\\s&$>]*\\(1:3,10\\)[\\s\\S]{0,12000}?CASE[\\s&$>]*\\(2,10\\)[\\s\\S]{0,12000}?CASE[\\s&$>]*\\(13\\)[\\s\\S]{0,12000}?CASE[\\s&$>]*\\(15\\)[\\s\\S]{0,12000}?CASE[\\s&$>]*\\(17\\)[\\s\\S]{0,12000}?CASE[\\s&$>]*\\(18\\)[\\s\\S]{0,12000}?CASE[\\s&$>]*\\(19\\)[\\s\\S]{0,12000}?CASE[\\s&$>]*\\(20,21,23,25,26,28:31,33\\)[\\s\\S]{0,12000}?CASE[\\s&$>]*\\(22\\)[\\s\\S]{0,12000}?CASE[\\s&$>]*\\(27\\)[\\s\\S]{0,12000}?CASE[\\s&$>]*\\(11,16,24\\)"
+ },
+ {
+  "id": "diam-ht-so-dun",
+  "type": "regex_in_file",
+  "doc": "SO Dunning",
+  "file": "so/htcalc.f",
+  "regex": "DATA[\\s&$>]*DUNL1/[\\s&$>]*-88\\.9,[\\s&$>]*-82\\.2,[\\s&$>]*-78\\.3,[\\s&$>]*-82\\.1,[\\s&$>]*-56\\.0,[\\s&$>]*-33\\.8[\\s&$>]*/[\\s\\S]{0,6000}?DATA[\\s&$>]*DUNL3/[\\s&$>]*2\\.375,[\\s&$>]*2\\.025,[\\s&$>]*1\\.650,[\\s&$>]*1\\.225,[\\s&$>]*1\\.075,[\\s&$>]*0\\.875[\\s&$>]*/[\\s\\S]{0,6000}?IF\\(SINDX[\\s&$>]*\\.LE\\.[\\s&$>]*44\\.\\)[\\s&$>]*THEN[\\s\\S]{0,6000}?INDX[\\s&$>]*=[\\s&$>]*6[\\s\\S]{0,6000}?INDX[\\s&$>]*=[\\s&$>]*5[\\s\\S]{0,6000}?INDX[\\s&$>]*=[\\s&$>]*4[\\s\\S]{0,6000}?INDX[\\s&$>]*=[\\s&$>]*3[\\s\\S]{0,6000}?INDX[\\s&$>]*=[\\s&$>]*2[\\s\\S]{0,6000}?INDX[\\s&$>]*=[\\s&$>]*1[\\s\\S]{0,6000}?IF\\(AG[\\s&$>]*\\.LE\\.[\\s&$>]*40\\.\\)[\\s&$>]*THEN[\\s\\S]{0,6000}?HGUESS[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*DUNL3\\(INDX\\)[\\s&$>]*\\*[\\s&$>]*AG[\\s\\S]{0,6000}?HGUESS[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*DUNL1\\(INDX\\)[\\s&$>]*\\+[\\s&$>]*DUNL2\\(INDX\\)\\*ALOG\\(AG\\)"
+ },
+ {
+  "id": "diam-ht-ca-htcalc",
+  "type": "regex_in_file",
+  "doc": "CA HTCALC species map",
+  "file": "ca/htcalc.f",
+  "regex": "SELECT[\\s&$>]*CASE[\\s&$>]*\\(JFOR\\)[\\s\\S]{0,6000}?CASE[\\s&$>]*\\(1:5\\)[\\s\\S]{0,6000}?CASE[\\s&$>]*DEFAULT[\\s\\S]{0,6000}?SELECT[\\s&$>]*CASE[\\s&$>]*\\(KSPEC\\)[\\s\\S]{0,6000}?CASE[\\s&$>]*\\(1:4,7,8,16,22,23,25,50\\)[\\s\\S]{0,6000}?CASE[\\s&$>]*\\(15,17:20\\)[\\s\\S]{0,6000}?CASE[\\s&$>]*\\(5,6,9\\)[\\s\\S]{0,6000}?CASE[\\s&$>]*\\(10:14,21\\)[\\s\\S]{0,6000}?CASE[\\s&$>]*\\(24,30:32,35,39,40\\)[\\s\\S]{0,6000}?CASE[\\s&$>]*\\(42\\)[\\s\\S]{0,6000}?CASE[\\s&$>]*\\(26:29,33,37,38\\)[\\s\\S]{0,6000}?CASE[\\s&$>]*\\(34,36,41,43:49\\)"
+ },
+ {
+  "id": "diam-ht-ca-curves",
+  "type": "regex_in_file",
+  "doc": "CA HTCALC curves",
+  "file": "ca/htcalc.f",
+  "regex": "-6\\.21693[\\s&$>]*\\+[\\s&$>]*0\\.281176\\*ALOG\\(SINDX-4\\.5\\)[\\s&$>]*\\+[\\s&$>]*1\\.14354\\*ALOG\\(AG\\)[\\s\\S]{0,24000}?-6\\.54707[\\s&$>]*\\+[\\s&$>]*0\\.288169\\*ALOG\\(SINDX-4\\.5\\)[\\s&$>]*\\+[\\s&$>]*1\\.21297\\*ALOG\\(AG\\)[\\s\\S]{0,24000}?HGUESS[\\s&$>]*=[\\s&$>]*HGUESS\\*1\\.05[\\s\\S]{0,24000}?HGUESS[\\s&$>]*=[\\s&$>]*HGUESS\\*1\\.10[\\s\\S]{0,24000}?HGUESS[\\s&$>]*=[\\s&$>]*HGUESS[\\s&$>]*\\*[\\s&$>]*0\\.70[\\s\\S]{0,24000}?SINDX[\\s&$>]*/[\\s&$>]*\\(0\\.204[\\s&$>]*\\+[\\s&$>]*39\\.787/AG\\)[\\s\\S]{0,24000}?SINDX[\\s&$>]*/[\\s&$>]*\\(0\\.375[\\s&$>]*\\+[\\s&$>]*31\\.233/AG\\)[\\s\\S]{0,24000}?SINDX[\\s&$>]*/[\\s&$>]*\\(0\\.649[\\s&$>]*\\+[\\s&$>]*17\\.556/AG\\)"
+ },
+ {
+  "id": "diam-ht-nc-htcalc",
+  "type": "regex_in_file",
+  "doc": "NC HTCALC",
+  "file": "nc/htcalc.f",
+  "regex": "CASE[\\s&$>]*\\(1,3,12\\)[\\s\\S]{0,12000}?-0\\.954038[\\s&$>]*\\+[\\s&$>]*0\\.109757\\*Z[\\s\\S]{0,12000}?B[\\s&$>]*=[\\s&$>]*0\\.055818[\\s&$>]*\\+[\\s&$>]*0\\.0079224\\*Z[\\s\\S]{0,12000}?C[\\s&$>]*=[\\s&$>]*-0\\.0007338[\\s&$>]*\\+[\\s&$>]*0\\.0001977\\*Z[\\s\\S]{0,12000}?CASE[\\s&$>]*\\(4,6,9\\)[\\s\\S]{0,12000}?38\\.0202\\*AG\\*\\*\\(-1\\.05213\\)\\*EXP\\(0\\.009557\\*AG\\)[\\s\\S]{0,12000}?101\\.842894\\*\\(1\\.0[\\s&$>]*-[\\s&$>]*EXP\\(-0\\.001442\\*AG\\*\\*1\\.679259\\)\\)[\\s\\S]{0,12000}?CASE[\\s&$>]*\\(5\\)[\\s\\S]{0,12000}?CASE[\\s&$>]*\\(7\\)[\\s\\S]{0,12000}?HGUESS[\\s&$>]*=[\\s&$>]*HGUESS\\*\\.80[\\s\\S]{0,12000}?CASE[\\s&$>]*\\(8,11\\)[\\s\\S]{0,12000}?HGUESS[\\s&$>]*=[\\s&$>]*HGUESS\\*0\\.85[\\s\\S]{0,12000}?CASE[\\s&$>]*\\(2,10\\)[\\s\\S]{0,12000}?\\(1\\.88\\*SINDX[\\s&$>]*-[\\s&$>]*7\\.178\\)"
+ },
+ {
+  "id": "diam-ht-ws-htcalc",
+  "type": "regex_in_file",
+  "doc": "WS HTCALC map",
+  "file": "ws/htcalc.f",
+  "regex": "HTCALC[\\s&$>]*\\(IFOR,SINDX,ISPC,AG,HGUESS,JOSTND,DEBUG\\)[\\s\\S]{0,16000}?CASE[\\s&$>]*\\(1:6,8:20,22:27,42\\)[\\s\\S]{0,16000}?CASE[\\s&$>]*\\(28:40,43\\)[\\s\\S]{0,16000}?HGUESS[\\s&$>]*=[\\s&$>]*HGUESS\\*\\.80[\\s\\S]{0,16000}?CASE[\\s&$>]*\\(7\\)[\\s\\S]{0,16000}?CASE[\\s&$>]*\\(41\\)[\\s\\S]{0,16000}?CASE[\\s&$>]*\\(21\\)"
+ },
+ {
+  "id": "diam-ht-gem-he1",
+  "type": "regex_in_file",
+  "doc": "GEMHT type 1",
+  "file": "cr/gemht.f",
+  "regex": "IF\\(IMODTY[\\s&$>]*\\.EQ\\.[\\s&$>]*1\\)[\\s&$>]*THEN[\\s\\S]{0,1600}?BATEM[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*BAT[\\s&$>]*\\*[\\s&$>]*0\\.01[\\s\\S]{0,1600}?IF\\(BATEM[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.8\\)[\\s&$>]*BATEM[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.8[\\s\\S]{0,1600}?IF\\(AGETEM[\\s&$>]*\\.GT\\.[\\s&$>]*210\\.\\)[\\s&$>]*AGETEM[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*210\\.[\\s\\S]{0,1600}?IF\\(SI[\\s&$>]*\\.LT\\.[\\s&$>]*80\\.\\)[\\s&$>]*AGETEM[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*AMAX1\\(AGETEM,\\(110\\.0[\\s&$>]*-[\\s&$>]*SI\\)\\)[\\s\\S]{0,1600}?HG[\\s&$>]*=[\\s&$>]*109\\.559129\\*\\(1\\.0-0\\.975884\\*EXP\\(-0\\.014377\\*AGETEM\\)\\)\\*\\*1\\.289266[\\s\\S]{0,1600}?HL[\\s&$>]*=[\\s&$>]*[\\s&$>]*72\\.512644\\*\\(1\\.0-0\\.876961\\*EXP\\(-0\\.020066\\*AGETEM\\)\\)\\*\\*2\\.016632[\\s\\S]{0,1600}?HHE[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*-\\(\\(HG[\\s&$>]*-[\\s&$>]*HL\\)[\\s&$>]*\\*[\\s&$>]*\\(\\(82\\.488[\\s&$>]*-[\\s&$>]*SI\\)[\\s&$>]*/[\\s&$>]*26\\.279\\)\\)[\\s&$>]*\\+[\\s&$>]*HG[\\s\\S]{0,1600}?IF\\(AP[\\s&$>]*\\.LT\\.[\\s&$>]*20\\.\\)[\\s&$>]*HHE[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(0\\.02348[\\s&$>]*\\*[\\s&$>]*SI[\\s&$>]*-[\\s&$>]*0\\.93429\\)[\\s&$>]*\\*[\\s&$>]*AP[\\s&$>]*\\+[\\s&$>]*4\\.5[\\s\\S]{0,1600}?IF\\(RATIO[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.768\\)[\\s&$>]*RATIO[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.768"
+ },
+ {
+  "id": "diam-ht-gem-he2",
+  "type": "regex_in_file",
+  "doc": "GEMHT type 2",
+  "file": "cr/gemht.f",
+  "regex": "ELSEIF\\(IMODTY[\\s&$>]*\\.EQ\\.[\\s&$>]*2\\)[\\s&$>]*THEN[\\s\\S]{0,1600}?IF\\(SI[\\s&$>]*\\.LT\\.[\\s&$>]*80\\.\\)[\\s&$>]*AGETEM[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*AMAX1\\(AGETEM,\\(120\\.0[\\s&$>]*-[\\s&$>]*SI\\)\\)[\\s\\S]{0,1600}?HG[\\s&$>]*=[\\s&$>]*106\\.493954\\*\\(1\\.0-0\\.938775\\*EXP\\(-0\\.016066\\*AGETEM\\)\\)\\*\\*1\\.550720[\\s\\S]{0,1600}?HL[\\s&$>]*=[\\s&$>]*[\\s&$>]*78\\.078735\\*\\(1\\.0-0\\.843715\\*EXP\\(-0\\.020412\\*AGETEM\\)\\)\\*\\*2\\.280435[\\s\\S]{0,1600}?HHE[\\s&$>]*=[\\s&$>]*[\\s&$>]*-\\(\\(HG[\\s&$>]*-[\\s&$>]*HL\\)[\\s&$>]*\\*[\\s&$>]*\\(\\(81\\.5585[\\s&$>]*-[\\s&$>]*SI\\)[\\s&$>]*/[\\s&$>]*21\\.7149\\)\\)[\\s&$>]*\\+[\\s&$>]*HG[\\s\\S]{0,1600}?IF\\(AP[\\s&$>]*\\.LT\\.[\\s&$>]*20\\.\\)[\\s&$>]*HHE[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(0\\.02463[\\s&$>]*\\*[\\s&$>]*SI[\\s&$>]*-[\\s&$>]*1\\.1025\\)[\\s&$>]*\\*[\\s&$>]*AP[\\s&$>]*\\+[\\s&$>]*4\\.5"
+ },
+ {
+  "id": "diam-ht-gem-he3",
+  "type": "regex_in_file",
+  "doc": "GEMHT type 3",
+  "file": "cr/gemht.f",
+  "regex": "ELSEIF\\(IMODTY[\\s&$>]*\\.EQ\\.[\\s&$>]*3\\)[\\s&$>]*THEN[\\s\\S]{0,2000}?IF\\(BATEM[\\s&$>]*\\.LT\\.[\\s&$>]*20\\.0\\)[\\s&$>]*BATEM[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*20\\.0[\\s\\S]{0,2000}?HTMAX[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(SI[\\s&$>]*\\+[\\s&$>]*0\\.3846\\)[\\s&$>]*\\*[\\s&$>]*1\\.2999886[\\s\\S]{0,2000}?IF\\(H[\\s&$>]*\\.GE\\.[\\s&$>]*HTMAX\\)[\\s&$>]*THEN[\\s\\S]{0,2000}?IF\\(AGETEM[\\s&$>]*\\.GT\\.[\\s&$>]*165\\.\\)[\\s&$>]*THEN[\\s\\S]{0,2000}?TEMHT[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(SI[\\s&$>]*\\+[\\s&$>]*0\\.3846\\)[\\s&$>]*\\*[\\s&$>]*\\(-0\\.5234[\\s&$>]*\\+[\\s&$>]*1\\.8234[\\s&$>]*\\*[\\s\\S]{0,2000}?EXP\\(-\\(1\\.0989[\\s&$>]*-[\\s&$>]*0\\.006105[\\s&$>]*\\*[\\s&$>]*AGETEM\\)\\*\\*2\\.35\\)\\)[\\s\\S]{0,2000}?AGE10[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*AGETEM[\\s&$>]*\\+[\\s&$>]*10\\.0[\\s\\S]{0,2000}?IF\\(RATIO[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.793\\)[\\s&$>]*RATIO[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.793[\\s\\S]{0,2000}?PHG[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*HHE[\\s&$>]*-[\\s&$>]*TEMHT[\\s\\S]{0,2000}?IF\\(PHG[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.0\\)[\\s&$>]*PHG[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.0[\\s\\S]{0,2000}?HGE[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*PHG[\\s&$>]*\\*[\\s&$>]*RATIO[\\s\\S]{0,2000}?HHE[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*H[\\s&$>]*\\+[\\s&$>]*HGE"
+ },
+ {
+  "id": "diam-ht-gem-he4",
+  "type": "regex_in_file",
+  "doc": "GEMHT type 4",
+  "file": "cr/gemht.f",
+  "regex": "ELSEIF\\(IMODTY[\\s&$>]*\\.EQ\\.[\\s&$>]*4\\)[\\s&$>]*THEN[\\s\\S]{0,1600}?IF\\(AGETEM[\\s&$>]*\\.LT\\.[\\s&$>]*30\\.0\\)[\\s&$>]*AGETEM[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*30\\.0[\\s\\S]{0,1600}?HHE[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(2\\.75780\\*SI\\*\\*0\\.83312\\)[\\s&$>]*\\*[\\s&$>]*\\(\\(1\\.0[\\s&$>]*-[\\s&$>]*EXP\\(-0\\.015701\\*AGETEM\\)\\)[\\s\\S]{0,1600}?\\*\\*\\(22\\.71944\\*SI\\*\\*\\(-0\\.63557\\)\\)\\)[\\s&$>]*\\+[\\s&$>]*4\\.5[\\s\\S]{0,1600}?IF\\(AP[\\s&$>]*\\.LT\\.[\\s&$>]*AGETEM\\)[\\s&$>]*HHE[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(\\(HHE[\\s&$>]*-[\\s&$>]*4\\.5\\)[\\s&$>]*/[\\s&$>]*AGETEM\\)[\\s&$>]*\\*[\\s&$>]*AP\\+4\\.5[\\s\\S]{0,1600}?IF\\(RATIO[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.728\\)[\\s&$>]*RATIO[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.728"
+ },
+ {
+  "id": "diam-ht-gem-he5",
+  "type": "regex_in_file",
+  "doc": "GEMHT type 5",
+  "file": "cr/gemht.f",
+  "regex": "ELSEIF\\(IMODTY[\\s&$>]*\\.EQ\\.[\\s&$>]*5\\)[\\s&$>]*THEN[\\s\\S]{0,1600}?APTEM[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*AGETEM[\\s\\S]{0,1600}?IF\\(AGETEM[\\s&$>]*\\.GT\\.[\\s&$>]*200\\.0\\)[\\s&$>]*AGETEM[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*200\\.0[\\s\\S]{0,1600}?CCFTEM[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*CCF[\\s&$>]*-[\\s&$>]*125\\.0[\\s\\S]{0,1600}?HHE[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*9\\.89331[\\s&$>]*-[\\s&$>]*0\\.19177[\\s&$>]*\\*[\\s&$>]*AGETEM[\\s&$>]*\\+[\\s&$>]*0\\.00124[\\s&$>]*\\*[\\s&$>]*AGETEM[\\s&$>]*\\*[\\s&$>]*AGETEM[\\s\\S]{0,1600}?-[\\s&$>]*0\\.00082[\\s&$>]*\\*[\\s&$>]*CCFTEM[\\s&$>]*\\*[\\s&$>]*SI[\\s&$>]*\\+[\\s&$>]*0\\.01387[\\s&$>]*\\*[\\s&$>]*AGETEM[\\s&$>]*\\*[\\s&$>]*SI[\\s\\S]{0,1600}?-[\\s&$>]*0\\.0000455[\\s&$>]*\\*[\\s&$>]*AGETEM[\\s&$>]*\\*[\\s&$>]*AGETEM[\\s&$>]*\\*[\\s&$>]*SI[\\s\\S]{0,1600}?IF\\(APTEM[\\s&$>]*\\.LE\\.[\\s&$>]*30\\.0\\)[\\s&$>]*HHE[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(HHE[\\s&$>]*/[\\s&$>]*AGETEM\\)[\\s&$>]*\\*[\\s&$>]*APTEM[\\s\\S]{0,1600}?IF\\(RATIO[\\s&$>]*\\.LE\\.[\\s&$>]*0\\.742\\)[\\s&$>]*RATIO[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.742"
+ },
+ {
+  "id": "diam-ht-gem-hu1",
+  "type": "regex_in_file",
+  "doc": "GEMHT HHU species 1 to 3",
+  "file": "cr/gemht.f",
+  "regex": "SELECT[\\s&$>]*CASE[\\s&$>]*\\(IS\\)[\\s\\S]{0,2000}?CASE[\\s&$>]*\\(1:2\\)[\\s\\S]{0,2000}?HHU[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*4\\.514294[\\s&$>]*\\*[\\s&$>]*\\(SI\\*\\*0\\.755380\\)[\\s&$>]*\\*[\\s&$>]*\\(\\(1\\.0-EXP\\(-0\\.080869\\*DP\\)\\)[\\s\\S]{0,2000}?\\*\\*[\\s&$>]*\\(1\\.409884[\\s&$>]*\\*[\\s&$>]*BATEM[\\s&$>]*\\*\\*[\\s&$>]*\\(0\\.003919\\)\\)\\)[\\s&$>]*\\+[\\s&$>]*4\\.5[\\s\\S]{0,2000}?HHU[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(15\\.5[\\s&$>]*\\+[\\s&$>]*1\\.1[\\s&$>]*\\*[\\s&$>]*SI\\)[\\s&$>]*\\*[\\s&$>]*\\(\\(1\\.0[\\s&$>]*-[\\s&$>]*EXP\\(-0\\.097152[\\s&$>]*\\*[\\s&$>]*DP\\)\\)[\\s\\S]{0,2000}?\\*\\*[\\s&$>]*\\(4\\.698567[\\s&$>]*\\*[\\s&$>]*BATEM[\\s&$>]*\\*\\*[\\s&$>]*\\(-0\\.252630\\)\\)\\)[\\s&$>]*\\+[\\s&$>]*4\\.5[\\s\\S]{0,2000}?CASE[\\s&$>]*\\(3\\)[\\s\\S]{0,2000}?HHU[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*13\\.096420[\\s&$>]*\\*[\\s&$>]*\\(SI\\*\\*0\\.480509\\)[\\s\\S]{0,2000}?CASE[\\s&$>]*\\(5\\)[\\s\\S]{0,2000}?HHU[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*13\\.822088[\\s&$>]*\\*[\\s&$>]*\\(SI\\*\\*0\\.462393\\)"
+ },
+ {
+  "id": "diam-ht-gem-htgi",
+  "type": "regex_in_file",
+  "doc": "GEMHT increment species",
+  "file": "cr/gemht.f",
+  "regex": "CASE[\\s&$>]*\\(4\\)[\\s\\S]{0,2400}?CON[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*2\\.03035[\\s&$>]*-[\\s&$>]*0\\.6458[\\s&$>]*-[\\s&$>]*0\\.00013358\\*H\\*H[\\s&$>]*-[\\s&$>]*0\\.09775\\*ALOG\\(DP\\)[\\s\\S]{0,2400}?HTGI[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*EXP\\(CON[\\s&$>]*\\+[\\s&$>]*0\\.62144\\*ALOG\\(DGI\\)\\)[\\s&$>]*\\+[\\s&$>]*0\\.4809[\\s\\S]{0,2400}?IF\\(TEMSI[\\s&$>]*\\.LE\\.[\\s&$>]*80\\.\\)[\\s&$>]*THEN[\\s\\S]{0,2400}?ADJFAC[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.1[\\s&$>]*\\+[\\s&$>]*0\\.0125\\*TEMSI[\\s\\S]{0,2400}?ADJFAC[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*-0\\.7[\\s&$>]*\\+[\\s&$>]*0\\.0225\\*TEMSI[\\s\\S]{0,2400}?CASE[\\s&$>]*\\(6\\)[\\s\\S]{0,2400}?CON[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.74090[\\s&$>]*-[\\s&$>]*0\\.6458[\\s&$>]*-[\\s&$>]*0\\.0000446\\*H\\*H[\\s\\S]{0,2400}?ADJFAC[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.36[\\s&$>]*\\+[\\s&$>]*0\\.012\\*TEMSI[\\s\\S]{0,2400}?CASE[\\s&$>]*\\(7\\)[\\s\\S]{0,2400}?CON[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*2\\.21104[\\s&$>]*-[\\s&$>]*0\\.9941[\\s&$>]*-[\\s&$>]*0\\.00003631\\*H\\*H[\\s&$>]*-[\\s&$>]*0\\.1219\\*ALOG\\(DP\\)[\\s\\S]{0,2400}?ADJFAC[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.0875[\\s&$>]*\\+[\\s&$>]*0\\.01375\\*TEMSI[\\s\\S]{0,2400}?IF\\(ADJFAC[\\s&$>]*\\.LT\\.[\\s&$>]*1\\.0\\)[\\s&$>]*ADJFAC[\\s&$>]*=[\\s&$>]*1\\.0[\\s\\S]{0,2400}?CASE[\\s&$>]*\\(8\\)[\\s\\S]{0,2400}?CON[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.81759[\\s&$>]*\\+[\\s&$>]*0\\.1433[\\s&$>]*-[\\s&$>]*0\\.00002607\\*H\\*H[\\s&$>]*-[\\s&$>]*0\\.3899\\*ALOG\\(DP\\)[\\s\\S]{0,2400}?ADJFAC[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.23337[\\s&$>]*\\+[\\s&$>]*0\\.008333\\*TEMSI"
+ },
+ {
+  "id": "diam-ht-gem-10",
+  "type": "regex_in_file",
+  "doc": "GEMHT species 10",
+  "file": "cr/gemht.f",
+  "regex": "CASE[\\s&$>]*\\(10\\)[\\s\\S]{0,2400}?D10[\\s&$>]*=[\\s&$>]*DP\\+DGI/BARK[\\s\\S]{0,2400}?IF\\(DP\\.GT\\.45\\.1[\\s&$>]*\\.OR\\.[\\s&$>]*H\\.GT\\.94\\.5[\\s&$>]*\\.OR\\.[\\s&$>]*D10\\.GT\\.45\\.1\\)[\\s&$>]*THEN[\\s\\S]{0,2400}?Y1[\\s&$>]*=[\\s&$>]*\\(DP-0\\.1\\)/45\\.[\\s\\S]{0,2400}?Y2[\\s&$>]*=[\\s&$>]*\\(H-4\\.5\\)/90\\.[\\s\\S]{0,2400}?Z[\\s&$>]*=[\\s&$>]*\\(0\\.30546[\\s&$>]*\\+[\\s&$>]*0\\.94823\\*FBY2[\\s&$>]*-[\\s&$>]*0\\.70453\\*\\(1\\.64770\\+1\\.35015\\*FBY1\\)\\)[\\s\\S]{0,2400}?PSI[\\s&$>]*=[\\s&$>]*2\\.46480\\*\\(\\(D10-0\\.1\\)/\\(45\\.1-D10\\)\\)\\*\\*1\\.00316[\\s\\S]{0,2400}?H2[\\s&$>]*=[\\s&$>]*\\(\\(PSI/\\(1\\.0\\+PSI\\)\\)\\*90\\.\\)\\+4\\.5[\\s\\S]{0,2400}?IF\\(H2[\\s&$>]*\\.LT\\.[\\s&$>]*H\\)[\\s&$>]*H2[\\s&$>]*=[\\s&$>]*H\\+0\\.1[\\s\\S]{0,2400}?IF\\(TEMSI[\\s&$>]*\\.LT\\.[\\s&$>]*40\\)[\\s&$>]*THEN[\\s\\S]{0,2400}?ADJFAC[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.2[\\s&$>]*\\+[\\s&$>]*0\\.015\\*TEMSI[\\s\\S]{0,2400}?ADJFAC[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*-0\\.1[\\s&$>]*\\+[\\s&$>]*0\\.0225\\*TEMSI"
+ },
+ {
+  "id": "diam-ht-gem-hu2",
+  "type": "regex_in_file",
+  "doc": "GEMHT HHU other species",
+  "file": "cr/gemht.f",
+  "regex": "CASE[\\s&$>]*\\(11,14\\)[\\s\\S]{0,3200}?HHU[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(8\\.5[\\s&$>]*\\+[\\s&$>]*1\\.1[\\s&$>]*\\*[\\s&$>]*SI\\)[\\s\\S]{0,3200}?CASE[\\s&$>]*\\(9,12,16,23:27,29:35,37\\)[\\s\\S]{0,3200}?HHU[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*42\\.269377[\\s&$>]*\\*[\\s&$>]*\\(1\\.0[\\s&$>]*-[\\s&$>]*EXP\\(-0\\.165687[\\s&$>]*\\*[\\s&$>]*DP\\)\\)[\\s\\S]{0,3200}?CASE[\\s&$>]*\\(13,36\\)[\\s\\S]{0,3200}?24\\.244690[\\s\\S]{0,3200}?40\\.78321[\\s\\S]{0,3200}?32\\.108633[\\s\\S]{0,3200}?CASE[\\s&$>]*\\(15\\)[\\s\\S]{0,3200}?18\\.967185[\\s\\S]{0,3200}?CASE[\\s&$>]*\\(17,19\\)[\\s\\S]{0,3200}?54\\.180173[\\s\\S]{0,3200}?CASE[\\s&$>]*\\(18\\)[\\s\\S]{0,3200}?10\\.616238[\\s\\S]{0,3200}?6\\.262899[\\s\\S]{0,3200}?CASE[\\s&$>]*\\(20,21:22,28,38\\)[\\s\\S]{0,3200}?14\\.187987[\\s\\S]{0,3200}?CASE[\\s&$>]*DEFAULT"
+ },
+ {
+  "id": "diam-ht-cr-htgf",
+  "type": "regex_in_file",
+  "doc": "CR HTGF assembly",
+  "file": "cr/htgf.f",
+  "regex": "ADJUST[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*HTOSI\\(IMODTY,ISPC\\)[\\s\\S]{0,3600}?IF\\(IMODTY\\.EQ\\.1[\\s&$>]*\\.OR\\.[\\s&$>]*IMODTY\\.EQ\\.2[\\s&$>]*\\.OR\\.[\\s&$>]*IMODTY\\.EQ\\.4\\)THEN[\\s\\S]{0,3600}?AP[\\s&$>]*=[\\s&$>]*AP-\\(4\\.5/\\(0\\.1\\+SSITE/50\\.\\)\\)[\\s\\S]{0,3600}?AP[\\s&$>]*=[\\s&$>]*AP-\\(4\\.5/\\(-0\\.642\\+0\\.02285\\*TSITE\\)\\)[\\s\\S]{0,3600}?AP[\\s&$>]*=[\\s&$>]*AP-\\(4\\.5/\\(0\\.25\\+0\\.00467\\*SSITE\\)\\)[\\s\\S]{0,3600}?AP[\\s&$>]*=[\\s&$>]*AP-\\(4\\.5/\\(-0\\.22\\+0\\.0155\\*TSITE\\)\\)[\\s\\S]{0,3600}?IF\\(AP\\.LT\\.1\\.\\)AP[\\s&$>]*=[\\s&$>]*1\\.[\\s\\S]{0,3600}?IF\\(IHTG[\\s&$>]*\\.EQ\\.[\\s&$>]*1\\)[\\s&$>]*THEN[\\s\\S]{0,3600}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTGI\\*ADJUST[\\s\\S]{0,3600}?AGEFUT[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*AP[\\s&$>]*\\+[\\s&$>]*10\\.0[\\s\\S]{0,3600}?DFUT[\\s&$>]*=[\\s&$>]*D[\\s&$>]*\\+[\\s&$>]*DGI/BARK[\\s\\S]{0,3600}?IF\\(IMODTY[\\s&$>]*\\.EQ\\.[\\s&$>]*3\\)[\\s&$>]*THEN[\\s\\S]{0,3600}?HHE2[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*HHE1[\\s\\S]{0,3600}?HHE1[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*HT\\(I\\)[\\s\\S]{0,3600}?HTG\\(I\\)[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(HHE2[\\s&$>]*-[\\s&$>]*HHE1\\)\\*ADJUST"
+ },
+ {
+  "id": "diam-ht-cr-htgf2",
+  "type": "regex_in_file",
+  "doc": "CR HTGF H30 and mix",
+  "file": "cr/htgf.f",
+  "regex": "IF\\(IMODTY\\.EQ\\.5[\\s&$>]*\\.AND\\.[\\s&$>]*ABIRTH\\(I\\)\\.LE\\.31\\.\\)THEN[\\s\\S]{0,3600}?IF\\(TCCF\\.LE\\.125\\.\\)TCCF[\\s&$>]*=[\\s&$>]*0\\.[\\s\\S]{0,3600}?H30[\\s&$>]*=[\\s&$>]*5\\.25621[\\s&$>]*\\+[\\s&$>]*0\\.37515\\*SSITE[\\s&$>]*-[\\s&$>]*0\\.00082\\*TCCF\\*SSITE[\\s\\S]{0,3600}?H30[\\s&$>]*=[\\s&$>]*H30\\*ABIRTH\\(I\\)/31\\.[\\s\\S]{0,3600}?THTG[\\s&$>]*=[\\s&$>]*H30-HT\\(I\\)[\\s\\S]{0,3600}?IF\\(THTG[\\s&$>]*\\.GT\\.[\\s&$>]*HTG\\(I\\)\\)THEN[\\s\\S]{0,3600}?IF\\(AGERNG[\\s&$>]*\\.GT\\.[\\s&$>]*40\\.0[\\s&$>]*\\.AND\\.[\\s&$>]*BA[\\s&$>]*\\.GE\\.[\\s&$>]*70\\.0\\)[\\s&$>]*THEN[\\s\\S]{0,3600}?IF\\(PCT\\(I\\)[\\s&$>]*\\.LE\\.[\\s&$>]*10\\.\\)HTG\\(I\\)[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*HHU2[\\s&$>]*-[\\s&$>]*HHU1[\\s\\S]{0,3600}?XWT[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(\\(PCT\\(I\\)-10\\.\\)\\*\\(10\\./3\\.\\)\\)/100\\.[\\s\\S]{0,3600}?HTG\\(I\\)[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*XWT\\*HGE[\\s&$>]*\\+[\\s&$>]*\\(1\\.0-XWT\\)\\*HGU[\\s\\S]{0,3600}?IF\\(ISPC\\.EQ\\.20[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC\\.EQ\\.28\\)[\\s&$>]*THEN[\\s\\S]{0,3600}?ASPFAC[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.6253[\\s&$>]*\\+[\\s&$>]*0\\.00583\\*TEMSI[\\s\\S]{0,3600}?HTG\\(I\\)[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*HTG\\(I\\)[\\s&$>]*\\+[\\s&$>]*ZZRAN\\*0\\.1[\\s\\S]{0,3600}?IF\\(ISTAGF\\(ISPC\\)\\.NE\\.0\\)HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG\\(I\\)\\*\\(DSTAG\\+1\\.0\\)\\*\\.5[\\s\\S]{0,3600}?IF\\(HTG\\(I\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HTG\\(I\\)[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-tt-inline",
+  "type": "regex_in_file",
+  "doc": "TT inline GEMHT",
+  "file": "tt/htgf.f",
+  "regex": "CASE[\\s&$>]*\\(15,18\\)[\\s\\S]{0,6000}?TSITE[\\s&$>]*=[\\s&$>]*SITEAR\\(ISPC\\)[\\s\\S]{0,6000}?IF\\(TSITE\\.LT\\.20\\.\\)TSITE[\\s&$>]*=[\\s&$>]*20\\.[\\s\\S]{0,6000}?AP[\\s&$>]*=[\\s&$>]*AP-\\(4\\.5/\\(-0\\.22\\+0\\.0155\\*TSITE\\)\\)[\\s\\S]{0,6000}?IF\\(AP\\.LT\\.1\\.\\)AP[\\s&$>]*=[\\s&$>]*1\\.[\\s\\S]{0,6000}?AGETEM[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*AP[\\s\\S]{0,6000}?IF\\(AGETEM[\\s&$>]*\\.LT\\.[\\s&$>]*30\\.0\\)[\\s&$>]*AGETEM[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*30\\.0[\\s\\S]{0,6000}?HHE1[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(2\\.75780\\*TSITE\\*\\*0\\.83312\\)[\\s&$>]*\\*[\\s&$>]*\\(\\(1\\.0[\\s&$>]*-[\\s&$>]*EXP\\(-0\\.015701\\*AGETEM\\)\\)[\\s\\S]{0,6000}?\\*\\*\\(22\\.71944\\*TSITE\\*\\*\\(-0\\.63557\\)\\)\\)[\\s&$>]*\\+[\\s&$>]*4\\.5[\\s\\S]{0,6000}?IF\\(AP[\\s&$>]*\\.LT\\.[\\s&$>]*AGETEM\\)[\\s&$>]*HHE1[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(\\(HHE1[\\s&$>]*-[\\s&$>]*4\\.5\\)[\\s&$>]*/[\\s&$>]*AGETEM\\)[\\s&$>]*\\*[\\s&$>]*AP\\+4\\.5[\\s\\S]{0,6000}?IF\\(RATIO[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.728\\)[\\s&$>]*RATIO[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.728[\\s\\S]{0,6000}?AGEFUT[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*AP[\\s&$>]*\\+[\\s&$>]*10\\.0[\\s\\S]{0,6000}?DFUT[\\s&$>]*=[\\s&$>]*D[\\s&$>]*\\+[\\s&$>]*DGI/BARK[\\s\\S]{0,6000}?HTG\\(I\\)[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(HHE2[\\s&$>]*-[\\s&$>]*HHE1\\)\\*ADJUST[\\s\\S]{0,6000}?IF\\(AGERNG[\\s&$>]*\\.GT\\.[\\s&$>]*40\\.0[\\s&$>]*\\.AND\\.[\\s&$>]*BA[\\s&$>]*\\.GE\\.[\\s&$>]*70\\.0\\)[\\s&$>]*THEN[\\s\\S]{0,6000}?XWT[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(\\(PCT\\(I\\)-10\\.\\)\\*\\(10\\./3\\.\\)\\)/100\\.[\\s\\S]{0,6000}?HTG\\(I\\)[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*HTG\\(I\\)[\\s&$>]*\\+[\\s&$>]*ZZRAN\\*0\\.1[\\s\\S]{0,6000}?IF\\(ISTAGF\\(ISPC\\)\\.NE\\.0\\)HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG\\(I\\)\\*\\(DSTAG\\+1\\.0\\)\\*\\.5[\\s\\S]{0,6000}?IF\\(HTG\\(I\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HTG\\(I\\)[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-ut-inline",
+  "type": "regex_in_file",
+  "doc": "UT inline GEMHT",
+  "file": "ut/htgf.f",
+  "regex": "CASE[\\s&$>]*\\(17:19,22\\)[\\s\\S]{0,6000}?TSITE[\\s&$>]*=[\\s&$>]*SITEAR\\(ISPC\\)[\\s\\S]{0,6000}?IF\\(TSITE\\.LT\\.20\\.\\)TSITE[\\s&$>]*=[\\s&$>]*20\\.[\\s\\S]{0,6000}?AP[\\s&$>]*=[\\s&$>]*AP-\\(4\\.5/\\(-0\\.22\\+0\\.0155\\*TSITE\\)\\)[\\s\\S]{0,6000}?IF\\(AP\\.LT\\.1\\.\\)AP[\\s&$>]*=[\\s&$>]*1\\.[\\s\\S]{0,6000}?AGETEM[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*AP[\\s\\S]{0,6000}?IF\\(AGETEM[\\s&$>]*\\.LT\\.[\\s&$>]*30\\.0\\)[\\s&$>]*AGETEM[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*30\\.0[\\s\\S]{0,6000}?HHE1[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(2\\.75780\\*TSITE\\*\\*0\\.83312\\)[\\s&$>]*\\*[\\s&$>]*\\(\\(1\\.0[\\s&$>]*-[\\s&$>]*EXP\\(-0\\.015701\\*AGETEM\\)\\)[\\s\\S]{0,6000}?\\*\\*\\(22\\.71944\\*TSITE\\*\\*\\(-0\\.63557\\)\\)\\)[\\s&$>]*\\+[\\s&$>]*4\\.5[\\s\\S]{0,6000}?IF\\(AP[\\s&$>]*\\.LT\\.[\\s&$>]*AGETEM\\)[\\s&$>]*HHE1[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(\\(HHE1[\\s&$>]*-[\\s&$>]*4\\.5\\)[\\s&$>]*/[\\s&$>]*AGETEM\\)[\\s&$>]*\\*[\\s&$>]*AP\\+4\\.5[\\s\\S]{0,6000}?IF\\(RATIO[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.728\\)[\\s&$>]*RATIO[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.728[\\s\\S]{0,6000}?AGEFUT[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*AP[\\s&$>]*\\+[\\s&$>]*10\\.0[\\s\\S]{0,6000}?DFUT[\\s&$>]*=[\\s&$>]*D[\\s&$>]*\\+[\\s&$>]*DGI/BARK[\\s\\S]{0,6000}?HTG\\(I\\)[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(HHE2[\\s&$>]*-[\\s&$>]*HHE1\\)\\*ADJUST[\\s\\S]{0,6000}?IF\\(AGERNG[\\s&$>]*\\.GT\\.[\\s&$>]*40\\.0[\\s&$>]*\\.AND\\.[\\s&$>]*BA[\\s&$>]*\\.GE\\.[\\s&$>]*70\\.0\\)[\\s&$>]*THEN[\\s\\S]{0,6000}?XWT[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(\\(PCT\\(I\\)-10\\.\\)\\*\\(10\\./3\\.\\)\\)/100\\.[\\s\\S]{0,6000}?HTG\\(I\\)[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*HTG\\(I\\)[\\s&$>]*\\+[\\s&$>]*ZZRAN\\*0\\.1[\\s\\S]{0,6000}?IF\\(ISTAGF\\(ISPC\\)\\.NE\\.0\\)HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG\\(I\\)\\*\\(DSTAG\\+1\\.0\\)\\*\\.5[\\s\\S]{0,6000}?IF\\(HTG\\(I\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HTG\\(I\\)[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-ws-inline",
+  "type": "regex_in_file",
+  "doc": "WS inline GEMHT",
+  "file": "ws/htgf.f",
+  "regex": "CASE[\\s&$>]*\\(21\\)[\\s\\S]{0,6000}?TSITE[\\s&$>]*=[\\s&$>]*SITEAR\\(ISPC\\)[\\s\\S]{0,6000}?IF\\(TSITE\\.LT\\.20\\.\\)TSITE[\\s&$>]*=[\\s&$>]*20\\.[\\s\\S]{0,6000}?AP[\\s&$>]*=[\\s&$>]*AP-\\(4\\.5/\\(-0\\.22\\+0\\.0155\\*TSITE\\)\\)[\\s\\S]{0,6000}?IF\\(AP\\.LT\\.1\\.\\)AP[\\s&$>]*=[\\s&$>]*1\\.[\\s\\S]{0,6000}?AGETEM[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*AP[\\s\\S]{0,6000}?IF\\(AGETEM[\\s&$>]*\\.LT\\.[\\s&$>]*30\\.0\\)[\\s&$>]*AGETEM[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*30\\.0[\\s\\S]{0,6000}?HHE1[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(2\\.75780\\*TSITE\\*\\*0\\.83312\\)[\\s&$>]*\\*[\\s&$>]*\\(\\(1\\.0[\\s&$>]*-[\\s&$>]*EXP\\(-0\\.015701\\*AGETEM\\)\\)[\\s\\S]{0,6000}?\\*\\*\\(22\\.71944\\*TSITE\\*\\*\\(-0\\.63557\\)\\)\\)[\\s&$>]*\\+[\\s&$>]*4\\.5[\\s\\S]{0,6000}?IF\\(AP[\\s&$>]*\\.LT\\.[\\s&$>]*AGETEM\\)[\\s&$>]*HHE1[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(\\(HHE1[\\s&$>]*-[\\s&$>]*4\\.5\\)[\\s&$>]*/[\\s&$>]*AGETEM\\)[\\s&$>]*\\*[\\s&$>]*AP\\+4\\.5[\\s\\S]{0,6000}?IF\\(RATIO[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.728\\)[\\s&$>]*RATIO[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.728[\\s\\S]{0,6000}?AGEFUT[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*AP[\\s&$>]*\\+[\\s&$>]*10\\.0[\\s\\S]{0,6000}?DFUT[\\s&$>]*=[\\s&$>]*D[\\s&$>]*\\+[\\s&$>]*DGI/BARK[\\s\\S]{0,6000}?HTG\\(I\\)[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(HHE2[\\s&$>]*-[\\s&$>]*HHE1\\)\\*ADJUST[\\s\\S]{0,6000}?IF\\(AGERNG[\\s&$>]*\\.GT\\.[\\s&$>]*40\\.0[\\s&$>]*\\.AND\\.[\\s&$>]*BA[\\s&$>]*\\.GE\\.[\\s&$>]*70\\.0\\)[\\s&$>]*THEN[\\s\\S]{0,6000}?XWT[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(\\(PCT\\(I\\)-10\\.\\)\\*\\(10\\./3\\.\\)\\)/100\\.[\\s\\S]{0,6000}?HTG\\(I\\)[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*HTG\\(I\\)[\\s&$>]*\\+[\\s&$>]*ZZRAN\\*0\\.1[\\s\\S]{0,6000}?IF\\(ISTAGF\\(ISPC\\)\\.NE\\.0\\)HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG\\(I\\)\\*\\(DSTAG\\+1\\.0\\)\\*\\.5[\\s\\S]{0,6000}?IF\\(HTG\\(I\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HTG\\(I\\)[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-tt-adj",
+  "type": "regex_in_file",
+  "doc": "TT inline HHU and ADJUST",
+  "file": "tt/htgf.f",
+  "regex": "ADJUST[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.78[\\s&$>]*\\+[\\s&$>]*0\\.0023\\*SITEAR\\(ISPC\\)[\\s\\S]{0,12000}?HHU1[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(-2\\.04\\+1\\.4534\\*TSITE\\)[\\s&$>]*\\*[\\s&$>]*\\(\\(1\\.0-EXP\\(-0\\.058112\\*D\\)\\)[\\s\\S]{0,12000}?\\*\\*[\\s&$>]*\\(1\\.894400[\\s&$>]*\\*[\\s&$>]*BATEM[\\s&$>]*\\*\\*[\\s&$>]*\\(-0\\.192979\\)\\)\\)[\\s&$>]*\\+[\\s&$>]*4\\.5[\\s\\S]{0,12000}?IF\\(BATEM[\\s&$>]*\\.LT\\.[\\s&$>]*10\\.\\)[\\s&$>]*BATEM[\\s&$>]*=[\\s&$>]*10\\."
+ },
+ {
+  "id": "diam-ht-ut-adj",
+  "type": "regex_in_file",
+  "doc": "UT inline HHU and ADJUST",
+  "file": "ut/htgf.f",
+  "regex": "IF\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*17\\)THEN[\\s\\S]{0,6000}?ADJUST[\\s&$>]*=[\\s&$>]*1\\.0[\\s\\S]{0,6000}?ELSEIF\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*22\\)THEN[\\s\\S]{0,6000}?ADJUST[\\s&$>]*=[\\s&$>]*1\\.3-[\\s&$>]*0\\.02\\*\\(SITEAR\\(ISPC\\)-15\\.\\)[\\s\\S]{0,6000}?ADJUST[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.78[\\s&$>]*\\+[\\s&$>]*0\\.0023\\*SITEAR\\(ISPC\\)[\\s\\S]{0,6000}?HHU1[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*42\\.269377[\\s&$>]*\\*[\\s&$>]*\\(1\\.0[\\s&$>]*-[\\s&$>]*EXP\\(-0\\.165687[\\s&$>]*\\*[\\s&$>]*D\\)\\)[\\s\\S]{0,6000}?\\*\\*[\\s&$>]*1\\.184734[\\s&$>]*\\+[\\s&$>]*4\\.5[\\s\\S]{0,6000}?HHU1[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(-2\\.04\\+1\\.4534\\*TSITE\\)"
+ },
+ {
+  "id": "diam-ht-ws-adj",
+  "type": "regex_in_file",
+  "doc": "WS inline GB",
+  "file": "ws/htgf.f",
+  "regex": "CASE[\\s&$>]*\\(21\\)[\\s\\S]{0,6000}?ADJUST[\\s&$>]*=[\\s&$>]*1\\.0[\\s\\S]{0,6000}?HHU1[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*42\\.269377[\\s&$>]*\\*[\\s&$>]*\\(1\\.0[\\s&$>]*-[\\s&$>]*EXP\\(-0\\.165687[\\s&$>]*\\*[\\s&$>]*D\\)\\)[\\s\\S]{0,6000}?\\*\\*[\\s&$>]*1\\.184734[\\s&$>]*\\+[\\s&$>]*4\\.5"
+ },
+ {
+  "id": "diam-ht-sn-curve",
+  "type": "regex_in_file",
+  "doc": "SN curve",
+  "file": "sn/htcalc.f",
+  "regex": "B1[\\s&$>]*=[\\s&$>]*[\\s&$>]*LTBHEC\\(1,ISPC\\)[\\s\\S]{0,1600}?IF[\\s&$>]*\\(\\(PCOM\\(1:1\\)[\\s&$>]*\\.NE\\.[\\s&$>]*\\'M\\'\\)[\\s&$>]*\\.AND\\.[\\s&$>]*\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*45\\)\\)[\\s&$>]*THEN[\\s\\S]{0,1600}?B1[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.1789[\\s\\S]{0,1600}?B2[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.0[\\s\\S]{0,1600}?B3[\\s&$>]*=[\\s&$>]*[\\s&$>]*-\\.0339[\\s\\S]{0,1600}?B4[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.8117[\\s\\S]{0,1600}?B5[\\s&$>]*=[\\s&$>]*[\\s&$>]*-\\.0001[\\s\\S]{0,1600}?HB[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.[\\s\\S]{0,1600}?HTMAX[\\s&$>]*=[\\s&$>]*\\(B1\\*SI\\*\\*B2\\)[\\s\\S]{0,1600}?IF\\(HTMAX-H\\.LE\\.1\\.\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*900[\\s\\S]{0,1600}?AGET[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\./B3\\*\\(ALOG\\(1-\\(\\(H-HB\\)/B1/SI\\*\\*B2\\)\\*\\*\\(1\\./B4/SI\\*\\*B5\\)\\)\\)[\\s\\S]{0,1600}?HTG0[\\s&$>]*=[\\s&$>]*[\\s&$>]*[\\s&$>]*HB[\\s&$>]*\\+[\\s&$>]*B1\\*SI\\*\\*B2\\*\\(1\\.-EXP\\(B3\\*AGET\\)\\)\\*\\*\\(B4\\*SI\\*\\*B5\\)[\\s\\S]{0,1600}?HTGP5[\\s&$>]*=[\\s&$>]*[\\s&$>]*HB[\\s&$>]*\\+[\\s&$>]*B1\\*SI\\*\\*B2\\*\\(1\\.-EXP\\(B3\\*\\(AGET\\+5\\.\\)\\)\\)\\*\\*\\(B4\\*SI\\*\\*B5\\)[\\s\\S]{0,1600}?HTG1[\\s&$>]*=[\\s&$>]*[\\s&$>]*HTGP5[\\s&$>]*-[\\s&$>]*HTG0"
+ },
+ {
+  "id": "diam-ht-sn-htgf",
+  "type": "regex_in_file",
+  "doc": "SN HTGF",
+  "file": "sn/htgf.f",
+  "regex": "CALL[\\s&$>]*HTCALC[\\s&$>]*\\(MODE0,ISPC,AGET,HTI,HTMAX,HTG1,JOSTND,DEBUG\\)[\\s\\S]{0,3600}?IF\\(HTMAX-HTI\\.LE\\.1\\.\\)[\\s&$>]*THEN[\\s\\S]{0,3600}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.10[\\s\\S]{0,3600}?CALL[\\s&$>]*HTCALC[\\s&$>]*\\(MODE9,ISPC,AGET,HTI,HTMAX,HTG1,JOSTND,DEBUG\\)[\\s\\S]{0,3600}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*[\\s&$>]*HTG1[\\s&$>]*\\*[\\s&$>]*\\(HTGMOD\\)[\\s\\S]{0,3600}?IF\\(HTG\\(I\\)\\.LT\\.0\\.1\\)HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-ls-curve",
+  "type": "regex_in_file",
+  "doc": "LS HTCALC curve",
+  "file": "ls/htcalc.f",
+  "regex": "IF\\(IVAR[\\s&$>]*\\.EQ\\.[\\s&$>]*1\\)THEN[\\s\\S]{0,2000}?INDX[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*MAPLS\\(ISPC\\)[\\s\\S]{0,2000}?INDX[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*MAPCS\\(ISPC\\)[\\s\\S]{0,2000}?INDX[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*MAPNE\\(ISPC\\)[\\s\\S]{0,2000}?HTMAX[\\s&$>]*=[\\s&$>]*\\(B1\\*SI\\*\\*B2\\)[\\s\\S]{0,2000}?IF\\(HTMAX-H\\.LE\\.1\\.\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*900[\\s\\S]{0,2000}?AGET[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\./B3\\*\\(ALOG\\(1-\\(\\(H-BH\\)/B1/SI\\*\\*B2\\)\\*\\*\\(1\\./B4/SI\\*\\*B5\\)\\)\\)[\\s\\S]{0,2000}?HTG0[\\s&$>]*=[\\s&$>]*[\\s&$>]*[\\s&$>]*BH[\\s&$>]*\\+[\\s&$>]*B1\\*SI\\*\\*B2\\*\\(1\\.-EXP\\(B3\\*AGET\\)\\)\\*\\*\\(B4\\*SI\\*\\*B5\\)[\\s\\S]{0,2000}?HTGP5[\\s&$>]*=[\\s&$>]*[\\s&$>]*BH[\\s&$>]*\\+[\\s&$>]*B1\\*SI\\*\\*B2\\*\\(1\\.-EXP\\(B3\\*\\(AGET\\+YRS\\)\\)\\)\\*\\*\\(B4\\*SI\\*\\*B5\\)[\\s\\S]{0,2000}?HTG1[\\s&$>]*=[\\s&$>]*[\\s&$>]*HTGP5[\\s&$>]*-[\\s&$>]*HTG0"
+ },
+ {
+  "id": "diam-ht-ls-gmod",
+  "type": "regex_in_file",
+  "doc": "LS GMOD",
+  "file": "ls/htgf.f",
+  "regex": "YRS[\\s&$>]*=[\\s&$>]*10\\.[\\s\\S]{0,3600}?CALL[\\s&$>]*HTCALC[\\s&$>]*\\(MODE0,IVAR,ISPC,SITEAR\\(ISPC\\),YRS,H,AGET,HTMAX,[\\s\\S]{0,3600}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG1[\\s\\S]{0,3600}?CALL[\\s&$>]*BALMOD\\(ISPC,DBH\\(I\\),BA,RMSQD,GMOD,DEBUG\\)[\\s\\S]{0,3600}?RELHTA[\\s&$>]*=[\\s&$>]*MIN\\(\\(HT\\(I\\)/AVH\\),1\\.0\\)[\\s\\S]{0,3600}?GMOD[\\s&$>]*=[\\s&$>]*\\(1\\.0-\\(\\(1\\.0-GMOD\\)\\*\\(1\\.0-RELHTA\\)\\)\\)\\*0\\.8[\\s\\S]{0,3600}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG\\(I\\)\\*\\(1\\.0\\+OLDRN\\(I\\)\\)\\*GMOD[\\s\\S]{0,3600}?IF\\(HTG\\(I\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-cs-gmod",
+  "type": "regex_in_file",
+  "doc": "CS GMOD",
+  "file": "cs/htgf.f",
+  "regex": "YRS[\\s&$>]*=[\\s&$>]*10\\.[\\s\\S]{0,3600}?CALL[\\s&$>]*HTCALC[\\s&$>]*\\(MODE0,IVAR,ISPC,SITEAR\\(ISPC\\),YRS,H,AGET,HTMAX,[\\s\\S]{0,3600}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG1[\\s\\S]{0,3600}?CALL[\\s&$>]*BALMOD\\(ISPC,DBH\\(I\\),BAL,BA,GMOD,DEBUG\\)[\\s\\S]{0,3600}?RELHTA[\\s&$>]*=[\\s&$>]*MIN\\(\\(HT\\(I\\)/AVH\\),1\\.0\\)[\\s\\S]{0,3600}?GMOD[\\s&$>]*=[\\s&$>]*\\(1\\.0-\\(\\(1\\.0-GMOD\\)\\*\\(1\\.0-RELHTA\\)\\)\\)\\*0\\.8[\\s\\S]{0,3600}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG\\(I\\)\\*\\(1\\.0\\+OLDRN\\(I\\)\\)\\*GMOD[\\s\\S]{0,3600}?IF\\(HTG\\(I\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-ne-gmod",
+  "type": "regex_in_file",
+  "doc": "NE GMOD",
+  "file": "ne/htgf.f",
+  "regex": "YRS[\\s&$>]*=[\\s&$>]*10\\.[\\s\\S]{0,3600}?CALL[\\s&$>]*HTCALC[\\s&$>]*\\(MODE0,IVAR,ISPC,SITEAR\\(ISPC\\),YRS,H,AGET,HTMAX,[\\s\\S]{0,3600}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG1[\\s\\S]{0,3600}?CALL[\\s&$>]*BALMOD\\(ISPC,DBH\\(I\\),GMOD\\)[\\s\\S]{0,3600}?RELHTA[\\s&$>]*=[\\s&$>]*MIN\\(\\(HT\\(I\\)/AVH\\),1\\.0\\)[\\s\\S]{0,3600}?GMOD[\\s&$>]*=[\\s&$>]*\\(1\\.0-\\(\\(1\\.0-GMOD\\)\\*\\(1\\.0-RELHTA\\)\\)\\)\\*0\\.8[\\s\\S]{0,3600}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG\\(I\\)\\*\\(1\\.0\\+OLDRN\\(I\\)\\)\\*GMOD[\\s\\S]{0,3600}?IF\\(HTG\\(I\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-ls-balmod",
+  "type": "regex_in_file",
+  "doc": "LS BALMOD",
+  "file": "ls/balmod.f",
+  "regex": "GM[\\s&$>]*=[\\s&$>]*1\\.[\\s\\S]{0,1600}?IF[\\s&$>]*\\(RMSQD[\\s&$>]*\\.LE\\.[\\s&$>]*0\\.0\\)[\\s&$>]*THEN[\\s\\S]{0,1600}?OMEGA[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*B4\\(ISPC\\)[\\s\\S]{0,1600}?ELSEIF[\\s&$>]*\\(D/RMSQD\\.LT\\.CHECK\\(ISPC\\)\\)[\\s&$>]*THEN[\\s\\S]{0,1600}?EXPVAL[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*B2\\(ISPC\\)\\*D/RMSQD[\\s\\S]{0,1600}?IF[\\s&$>]*\\(EXPVAL[\\s&$>]*\\.GT\\.[\\s&$>]*86\\)[\\s&$>]*EXPVAL[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*86\\.0[\\s\\S]{0,1600}?OMEGA[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*B1\\(ISPC\\)\\*\\(1-EXP\\(-1\\.0\\*EXPVAL\\)\\)\\*\\*B3\\(ISPC\\)\\+B4\\(ISPC\\)[\\s\\S]{0,1600}?BETA[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*C1\\(ISPC\\)\\*\\(RMSQD\\+1\\.0\\)\\*\\*C2\\(ISPC\\)[\\s\\S]{0,1600}?ARG[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(BAMAX1\\(ISPC\\)/BATEMP\\)-1\\.0[\\s\\S]{0,1600}?IF[\\s&$>]*\\(ARG[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.0\\)[\\s&$>]*ARG[\\s&$>]*=[\\s&$>]*0\\.0[\\s\\S]{0,1600}?GM[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.0-EXP\\(-1\\.0\\*OMEGA\\*BETA\\*SQRT\\(ARG\\)\\)[\\s\\S]{0,1600}?IF\\(GM\\.LT\\.0\\.2\\)GM[\\s&$>]*=[\\s&$>]*0\\.2"
+ },
+ {
+  "id": "diam-ht-cs-balmod",
+  "type": "regex_in_file",
+  "doc": "CS BALMOD",
+  "file": "cs/balmod.f",
+  "regex": "TRBA[\\s&$>]*=[\\s&$>]*D\\*D\\*\\.005454[\\s\\S]{0,1600}?IF\\(TEMBA\\.GT\\.200\\.\\)TEMBA[\\s&$>]*=[\\s&$>]*200\\.[\\s\\S]{0,1600}?PART1[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*-1\\.0\\*\\(B1\\(ISPC\\)/\\(BAL\\+TRBA\\)\\+B2\\(ISPC\\)\\*D\\*D\\)[\\s\\S]{0,1600}?PART2[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(1\\.-TEMBA/210\\.\\)\\*\\*\\.5[\\s\\S]{0,1600}?PART3[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*PART1[\\s&$>]*\\*[\\s&$>]*PART2[\\s\\S]{0,1600}?IF\\(PART3\\.GT\\.-85\\)[\\s&$>]*PART4[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*EXP\\(PART3\\)[\\s\\S]{0,1600}?GMOD[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*B3\\(ISPC\\)\\*\\(1\\.-PART4\\)[\\s\\S]{0,1600}?IF\\(GMOD[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.15\\)GMOD[\\s&$>]*=[\\s&$>]*0\\.15"
+ },
+ {
+  "id": "diam-ht-ne-balmod",
+  "type": "regex_in_file",
+  "doc": "NE BALMOD",
+  "file": "ne/balmod.f",
+  "regex": "GMOD[\\s&$>]*=[\\s&$>]*1\\.[\\s\\S]{0,1500}?ICLS[\\s&$>]*=[\\s&$>]*IFIX\\(D[\\s&$>]*\\+[\\s&$>]*1\\.0\\)[\\s\\S]{0,1500}?ICLS[\\s&$>]*=[\\s&$>]*ICLS-2[\\s\\S]{0,1500}?IF\\(ICLS[\\s&$>]*\\.LT\\.[\\s&$>]*1\\)ICLS[\\s&$>]*=[\\s&$>]*1[\\s\\S]{0,1500}?IF\\(ICLS[\\s&$>]*\\.GT\\.[\\s&$>]*50\\)ICLS[\\s&$>]*=[\\s&$>]*50[\\s\\S]{0,1500}?BAL[\\s&$>]*=[\\s&$>]*EBAU\\(ICLS\\)[\\s\\S]{0,1500}?IF\\(BAL[\\s&$>]*\\.LE\\.[\\s&$>]*0\\.\\)GO[\\s&$>]*TO[\\s&$>]*10[\\s\\S]{0,1500}?GMOD[\\s&$>]*=[\\s&$>]*EXP\\(-\\(B3\\(ISPC\\)\\*BAL\\)\\)[\\s\\S]{0,1500}?IF\\(GMOD\\.LT\\.0\\.5\\)GMOD[\\s&$>]*=[\\s&$>]*0\\.5"
+ },
+ {
+  "id": "diam-ht-on-balmod",
+  "type": "regex_in_file",
+  "doc": "ON BALMOD stub",
+  "file": "canada/on/balmod.f",
+  "regex": "GM[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.0[\\s\\S]{0,1500}?RETURN"
+ },
+ {
+  "id": "diam-ht-ak-htgf",
+  "type": "regex_in_file",
+  "doc": "AK HTGF",
+  "file": "ak/htgf.f",
+  "regex": "TEMEL[\\s&$>]*=[\\s&$>]*ELEV\\*100[\\s\\S]{0,6000}?IF\\(DG\\(I\\)[\\s&$>]*\\.LE\\.[\\s&$>]*0\\.\\)DG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.0001[\\s\\S]{0,6000}?BRAT[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*BRATIO\\(ISPC,D,H\\)[\\s\\S]{0,6000}?DG10[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*DGLT/BRAT[\\s\\S]{0,6000}?IF\\(H[\\s&$>]*\\.LT\\.[\\s&$>]*4\\.5\\)[\\s&$>]*DG10[\\s&$>]*=[\\s&$>]*0\\.1[\\s\\S]{0,6000}?BASEHG[\\s&$>]*=[\\s&$>]*EXP\\(B1[\\s&$>]*\\+[\\s&$>]*B2\\*D\\*\\*2[\\s&$>]*\\+[\\s&$>]*B3\\*LOG\\(D\\)[\\s&$>]*\\+[\\s&$>]*B4\\*TEMEL[\\s&$>]*\\+[\\s\\S]{0,6000}?B5\\*LOG\\(XSITE\\)[\\s&$>]*\\+[\\s&$>]*B6\\*LOG\\(DG10\\)\\)"
+ },
+ {
+  "id": "diam-ht-ak-pf",
+  "type": "regex_in_file",
+  "doc": "AK PFHMOD",
+  "file": "ak/htgf.f",
+  "regex": "CASE[\\s&$>]*\\(4:7,[\\s&$>]*13,[\\s&$>]*16:23\\)[\\s\\S]{0,2000}?IF\\(LPERM\\)[\\s&$>]*THEN[\\s\\S]{0,2000}?PFHMOD[\\s&$>]*=[\\s&$>]*EXP\\(B1[\\s&$>]*\\+[\\s&$>]*B2[\\s&$>]*\\+[\\s&$>]*B3\\*\\(D\\)\\*\\*2[\\s&$>]*\\+[\\s&$>]*B4\\*LOG\\(D\\)[\\s&$>]*\\+[\\s\\S]{0,2000}?B5\\*TEMEL[\\s&$>]*\\+[\\s&$>]*B6\\*LOG\\(DG10\\)\\)/BASEHG[\\s\\S]{0,2000}?IF[\\s&$>]*\\(PFHMOD\\.GT\\.1\\.0\\)PFHMOD[\\s&$>]*=[\\s&$>]*1\\.0[\\s\\S]{0,2000}?PFHMOD[\\s&$>]*=[\\s&$>]*EXP\\(B1[\\s&$>]*\\+[\\s&$>]*B3\\*\\(D\\)\\*\\*2[\\s&$>]*\\+[\\s&$>]*B4\\*LOG\\(D\\)[\\s&$>]*\\+[\\s&$>]*B5\\*TEMEL[\\s&$>]*\\+[\\s\\S]{0,2000}?IF[\\s&$>]*\\(PFHMOD\\.LT\\.1\\.0\\)PFHMOD[\\s&$>]*=[\\s&$>]*1\\.0[\\s\\S]{0,2000}?CASE[\\s&$>]*DEFAULT[\\s\\S]{0,2000}?PFHMOD[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.0"
+ },
+ {
+  "id": "diam-ht-ak-pot",
+  "type": "regex_in_file",
+  "doc": "AK POTHTG",
+  "file": "ak/htgf.f",
+  "regex": "POTHTG[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*YR[\\s&$>]*\\*[\\s&$>]*BASEHG[\\s&$>]*\\*[\\s&$>]*PFHMOD[\\s\\S]{0,2000}?CASE[\\s&$>]*\\(14,21,23\\)[\\s\\S]{0,2000}?POTHTG[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*POTHTG[\\s&$>]*\\*[\\s&$>]*0\\.45[\\s\\S]{0,2000}?CASE[\\s&$>]*\\(22\\)[\\s\\S]{0,2000}?POTHTG[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*POTHTG[\\s&$>]*\\*[\\s&$>]*0\\.65[\\s\\S]{0,2000}?IF\\(HT\\(I\\)[\\s&$>]*\\.GE\\.[\\s&$>]*HTLO\\(ISPC\\)[\\s&$>]*\\.AND\\.[\\s&$>]*HT\\(I\\)[\\s&$>]*\\.LT\\.[\\s&$>]*HTHI\\(ISPC\\)\\)[\\s&$>]*THEN[\\s\\S]{0,2000}?HGBND[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.0[\\s&$>]*-[\\s&$>]*\\(\\(HT\\(I\\)[\\s&$>]*-[\\s&$>]*HTLO\\(ISPC\\)\\)/\\(HTHI\\(ISPC\\)[\\s&$>]*-[\\s&$>]*HTLO\\(ISPC\\)\\)\\)[\\s\\S]{0,2000}?IF\\(HGBND[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HGBND[\\s&$>]*=[\\s&$>]*0\\.1[\\s\\S]{0,2000}?ELSEIF[\\s&$>]*\\(HT\\(I\\)[\\s&$>]*\\.LT\\.[\\s&$>]*HTLO\\(ISPC\\)\\)[\\s&$>]*THEN[\\s\\S]{0,2000}?HGBND[\\s&$>]*=[\\s&$>]*1\\.0[\\s\\S]{0,2000}?HGBND[\\s&$>]*=[\\s&$>]*0\\.1[\\s\\S]{0,2000}?POTHTG[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*POTHTG[\\s&$>]*\\*[\\s&$>]*HGBND[\\s\\S]{0,2000}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*[\\s&$>]*POTHTG[\\s\\S]{0,2000}?IF\\(HTG\\(I\\)[\\s&$>]*\\.LE\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HTG\\(I\\)[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.1[\\s\\S]{0,2000}?IF\\(DG\\(I\\)[\\s&$>]*\\.LE\\.[\\s&$>]*0\\.04\\)[\\s&$>]*HTG\\(I\\)[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-on-htgf",
+  "type": "regex_in_file",
+  "doc": "ON HTGF",
+  "file": "canada/on/htgf.f",
+  "regex": "DBH10[\\s&$>]*=[\\s&$>]*[\\s&$>]*DBH\\(I\\)\\+DG\\(I\\)/BARK[\\s\\S]{0,3600}?BA10[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*BA10[\\s&$>]*\\+[\\s&$>]*0\\.0054542[\\s&$>]*\\*[\\s&$>]*X[\\s\\S]{0,3600}?QMD10[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*SQRT\\(SUMDBHSQ/XTREES\\)[\\s\\S]{0,3600}?IF\\(BA10[\\s&$>]*\\.LT\\.[\\s&$>]*BA\\)[\\s&$>]*BA10[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*BA[\\s\\S]{0,3600}?CALL[\\s&$>]*HTONT\\(ISPC,DBH\\(I\\),RMSQD,BA,HTNOW\\)[\\s\\S]{0,3600}?CALL[\\s&$>]*HTONT\\(ISPC,DBH10,QMD10,BA10,HT10\\)[\\s\\S]{0,3600}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HT10-HTNOW[\\s\\S]{0,3600}?CALL[\\s&$>]*BALMOD\\(ISPC,DBH\\(I\\),BA,RMSQD,GM,DEBUG\\)[\\s\\S]{0,3600}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG\\(I\\)\\*GM[\\s\\S]{0,3600}?IF\\(HTG\\(I\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "diam-ht-on-htont",
+  "type": "regex_in_file",
+  "doc": "ON HTONT",
+  "file": "canada/on/htont.f",
+  "regex": "DBHM[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*D_IN[\\s&$>]*[\\s&$>]*\\*[\\s&$>]*INtoCM[\\s\\S]{0,2000}?BAM[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*BA_FT[\\s&$>]*\\*[\\s&$>]*FT2pACRtoM2pHA[\\s\\S]{0,2000}?DBHQM[\\s&$>]*[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*Q_IN[\\s&$>]*\\*[\\s&$>]*INtoCM[\\s\\S]{0,2000}?SIM[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*SITEAR\\(ISISP\\)[\\s&$>]*\\*[\\s&$>]*FTtoM[\\s\\S]{0,2000}?KSP[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*OSPMAP_P\\(ISPC\\)[\\s\\S]{0,2000}?HTM[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*1\\.3[\\s\\S]{0,2000}?\\+[\\s&$>]*\\(B0\\(KSP\\)[\\s\\S]{0,2000}?\\+[\\s&$>]*\\(BSI\\(KSP\\)[\\s&$>]*[\\s&$>]*[\\s&$>]*\\*[\\s&$>]*SIM\\)[\\s\\S]{0,2000}?\\+[\\s&$>]*\\(BDBHQ\\(KSP\\)[\\s&$>]*\\*[\\s&$>]*DBHQM[\\s&$>]*\\)[\\s\\S]{0,2000}?\\+[\\s&$>]*\\(BBA\\(KSP\\)[\\s&$>]*[\\s&$>]*[\\s&$>]*\\*[\\s&$>]*BAM[\\s&$>]*\\)\\)[\\s\\S]{0,2000}?\\*[\\s&$>]*\\(1\\.0[\\s&$>]*-[\\s&$>]*EXP\\(-B1\\(KSP\\)[\\s&$>]*\\*[\\s&$>]*DBHM\\*\\*B2\\(KSP\\)\\)\\)[\\s\\S]{0,2000}?HT_FT[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*HTM[\\s&$>]*[\\s&$>]*\\*[\\s&$>]*MtoFT"
+ },
+ {
+  "id": "diam-ht-on-sp",
+  "type": "regex_in_file",
+  "doc": "ON Sharma Parton branch",
+  "file": "canada/on/htont.f",
+  "regex": "DATA[\\s&$>]*OSPMAP_SP[\\s&$>]*/[\\s\\S]{0,10000}?0,[\\s&$>]*[\\s&$>]*0,[\\s&$>]*[\\s&$>]*0,[\\s&$>]*[\\s&$>]*0,[\\s&$>]*[\\s&$>]*0,[\\s&$>]*[\\s&$>]*0,[\\s&$>]*[\\s&$>]*0,[\\s&$>]*[\\s&$>]*0,[\\s&$>]*[\\s&$>]*0,[\\s&$>]*[\\s&$>]*0,[\\s&$>]*[\\s&$>]*!10[\\s\\S]{0,10000}?KSP[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*OSPMAP_SP\\(ISPC\\)[\\s\\S]{0,10000}?IF[\\s&$>]*\\(ICYC\\.GT\\.1[\\s&$>]*\\.AND\\.[\\s&$>]*KSP\\.NE\\.0\\)[\\s&$>]*THEN"
+ },
+ {
+  "id": "diam-ht-metric",
+  "type": "regex_in_file",
+  "doc": "Metric constants",
+  "file": "common/METRIC.F77",
+  "regex": "PARAMETER[\\s&$>]*\\(MtoFT[\\s&$>]*[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*3\\.28084\\)[\\s\\S]{0,12000}?PARAMETER[\\s&$>]*\\(INtoCM[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*2\\.54\\)[\\s\\S]{0,12000}?PARAMETER[\\s&$>]*\\(FTtoM[\\s&$>]*[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.3048\\)[\\s\\S]{0,12000}?PARAMETER[\\s&$>]*\\(FT2pACRtoM2pHA[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.2295643\\)"
+ },
+ {
+  "id": "diam-ht-bc-v3",
+  "type": "regex_in_file",
+  "doc": "BC V3HTG",
+  "file": "canada/bc/htgf.f",
+  "regex": "REAL[\\s&$>]*FUNCTION[\\s&$>]*V3HTG\\(ISPC,HT,DBH,DG\\)[\\s\\S]{0,1500}?V3HTG[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.0[\\s\\S]{0,1500}?IF[\\s&$>]*\\(\\.NOT\\.[\\s&$>]*LTH%FIT\\(ISPC\\)\\)[\\s&$>]*RETURN[\\s\\S]{0,1500}?HTM[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*HT[\\s&$>]*[\\s&$>]*\\*[\\s&$>]*FTtoM[\\s\\S]{0,1500}?D[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*DBH[\\s&$>]*\\*[\\s&$>]*INtoCM[\\s\\S]{0,1500}?DGM[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*DG[\\s&$>]*[\\s&$>]*\\*[\\s&$>]*INtoCM[\\s\\S]{0,1500}?CASE[\\s&$>]*\\(7,8,11,12,13,15\\)[\\s\\S]{0,1500}?HTGM[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(LTH%CN\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*LTH%CNSI\\(ISPC\\)[\\s&$>]*\\+[\\s\\S]{0,1500}?\\(LTH%DG\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*DGM[\\s&$>]*\\+[\\s&$>]*LTH%DG2\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*DGM[\\s&$>]*\\*[\\s&$>]*DGM\\)\\)[\\s&$>]*\\*[\\s\\S]{0,1500}?\\(HTM[\\s&$>]*\\*\\*[\\s&$>]*\\(LTH%DBH1\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*LTH%DBH2\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*D\\)\\)[\\s&$>]*\\*[\\s\\S]{0,1500}?EXP\\(LTH%HT2\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*HTM[\\s&$>]*\\*[\\s&$>]*HTM\\)[\\s\\S]{0,1500}?CASE[\\s&$>]*DEFAULT[\\s\\S]{0,1500}?HTGM[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(LTH%A1\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*LTH%SI\\(ISPC\\)\\)[\\s&$>]*\\*[\\s\\S]{0,1500}?HTM[\\s&$>]*\\*\\*[\\s&$>]*\\(LTH%B1\\(ISPC\\)[\\s&$>]*\\+[\\s\\S]{0,1500}?\\(LTH%B2\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*D\\)[\\s&$>]*\\+[\\s&$>]*\\(LTH%B3\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*DGM\\)\\)[\\s&$>]*\\*[\\s\\S]{0,1500}?EXP\\(LTH%C\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*HTM[\\s&$>]*\\*[\\s&$>]*HTM\\)[\\s\\S]{0,1500}?V3HTG[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*HTGM[\\s&$>]*\\*[\\s&$>]*MtoFT[\\s&$>]*\\*[\\s&$>]*LTH%MLT\\(ISPC\\)"
+ },
+ {
+  "id": "diam-ht-ws-alba",
+  "type": "regex_in_file",
+  "doc": "WS ln BA",
+  "file": "ws/htgf.f",
+  "regex": "IF\\(BA\\.GT\\.0\\.0\\)ALBA[\\s&$>]*=[\\s&$>]*ALOG\\(BA\\)"
+ },
+ {
+  "id": "diam-ht-ws-def",
+  "type": "regex_in_file",
+  "doc": "WS default equation",
+  "file": "ws/htgf.f",
+  "regex": "BAL[\\s&$>]*=[\\s&$>]*\\(\\(100\\.0-PCT\\(I\\)\\)/100\\.0\\)\\*BA[\\s\\S]{0,3600}?IF\\(BAL[\\s&$>]*\\.LE\\.[\\s&$>]*0\\.0\\)BAL[\\s&$>]*=[\\s&$>]*\\.001[\\s\\S]{0,3600}?HTG\\(I\\)[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*HTCON\\(ISPC\\)[\\s\\S]{0,3600}?\\+[\\s&$>]*HGDG2\\(ISPC\\)\\*DG\\(I\\)[\\s\\S]{0,3600}?\\+[\\s&$>]*HGRDG2\\(ISPC\\)\\*SQRT\\(DG\\(I\\)\\)[\\s&$>]*\\+[\\s&$>]*HGBA2\\(ISPC\\)\\*BA[\\s\\S]{0,3600}?\\+[\\s&$>]*HGBAI2\\(ISPC\\)\\*\\(\\(\\(DBH\\(I\\)\\+DG\\(I\\)\\)\\*\\*2\\.0\\)-[\\s&$>]*DBH\\(I\\)\\*DBH\\(I\\)\\)[\\s\\S]{0,3600}?\\+[\\s&$>]*HGLBA2\\(ISPC\\)\\*ALBA[\\s&$>]*\\+[\\s&$>]*HGBLT2\\(ISPC\\)\\*BAL[\\s\\S]{0,3600}?\\+[\\s&$>]*HGBAD2\\(ISPC\\)\\*BAL/DBH\\(I\\)[\\s&$>]*\\+[\\s&$>]*HGCR2\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*FLOAT\\(ICR\\(I\\)\\)[\\s\\S]{0,3600}?\\+[\\s&$>]*HGDSQ\\(ISPC\\)\\*DBH\\(I\\)\\*DBH\\(I\\)[\\s\\S]{0,3600}?CASE[\\s&$>]*\\(42\\)[\\s\\S]{0,3600}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG\\(I\\)[\\s&$>]*\\*1\\.5[\\s\\S]{0,3600}?CASE[\\s&$>]*\\(2,22\\)[\\s\\S]{0,3600}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG\\(I\\)[\\s&$>]*\\*1\\.25[\\s\\S]{0,3600}?CASE[\\s&$>]*\\(3,13\\)[\\s\\S]{0,3600}?CASE[\\s&$>]*\\(5\\)[\\s\\S]{0,3600}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG\\(I\\)[\\s&$>]*\\*1\\.2[\\s\\S]{0,3600}?CASE[\\s&$>]*\\(6\\)[\\s\\S]{0,3600}?CASE[\\s&$>]*\\(7\\)[\\s\\S]{0,3600}?CASE[\\s&$>]*\\(8,18\\)[\\s\\S]{0,3600}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG\\(I\\)\\*1\\.15[\\s\\S]{0,3600}?CASE[\\s&$>]*\\(34:39\\)[\\s\\S]{0,3600}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG\\(I\\)\\*0\\.75[\\s\\S]{0,3600}?IF\\(HTG\\(I\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.5\\)[\\s&$>]*HTG\\(I\\)[\\s&$>]*=[\\s&$>]*0\\.5[\\s\\S]{0,3600}?IF\\(DG\\(I\\)\\.LT\\.1\\.0[\\s&$>]*\\.AND\\.[\\s&$>]*DBH\\(I\\)\\.GT\\.30\\.\\)[\\s&$>]*HTG\\(I\\)[\\s&$>]*=[\\s&$>]*HTG\\(I\\)\\*DG\\(I\\)[\\s\\S]{0,3600}?BAI[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*\\(\\(DBH\\(I\\)[\\s&$>]*\\+[\\s&$>]*DG\\(I\\)\\)\\*\\*2\\.0\\)[\\s&$>]*-[\\s&$>]*DBH\\(I\\)\\*DBH\\(I\\)[\\s\\S]{0,3600}?IF\\(ISPC\\.EQ\\.42[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC\\.EQ\\.6\\)[\\s&$>]*THEN[\\s\\S]{0,3600}?MAXHTG[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*-2\\.16[\\s&$>]*\\+[\\s&$>]*4\\.22[\\s&$>]*\\*[\\s&$>]*ALOG\\(BAI\\)[\\s\\S]{0,3600}?CASE[\\s&$>]*\\(28:33,40,43\\)[\\s\\S]{0,3600}?HTMAX[\\s&$>]*=[\\s&$>]*EXP\\(MXHTG1\\(ISPC\\)\\+MXHTG2\\(ISPC\\)/[\\s\\S]{0,3600}?\\(\\(DBH\\(I\\)\\+DG\\(INDX\\)\\+1\\.\\)\\*\\*2\\.0\\)\\)\\+4\\.5[\\s\\S]{0,3600}?HTMAX[\\s&$>]*=[\\s&$>]*EXP\\(MXHTG1\\(ISPC\\)\\+MXHTG2\\(ISPC\\)/\\(DBH\\(I\\)\\+DG\\(INDX\\)\\+1\\.\\)\\)\\+4\\.5[\\s\\S]{0,3600}?IF\\(HTNEW[\\s&$>]*\\.GT\\.[\\s&$>]*HTMAX\\)[\\s&$>]*HTG\\(INDX\\)[\\s&$>]*=[\\s&$>]*HTMAX-HT\\(I\\)[\\s\\S]{0,3600}?IF\\(HTG\\(INDX\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)HTG\\(INDX\\)[\\s&$>]*=[\\s&$>]*0\\.1[\\s\\S]{0,3600}?HTG\\(ITFN\\)[\\s&$>]*=[\\s&$>]*TEMHTG[\\s&$>]*\\*[\\s&$>]*DG\\(ITFN\\)/DGI[\\s\\S]{0,3600}?IF\\(DGI[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.01\\)[\\s&$>]*DGI[\\s&$>]*=[\\s&$>]*0\\.01"
+ },
+ {
+  "id": "diam-ht-wc-lthtg",
+  "type": "regex_in_file",
+  "doc": "WC redwood",
+  "file": "wc/htgf.f",
+  "regex": "CASE[\\s&$>]*\\(17\\)[\\s\\S]{0,3600}?DGLT[\\s&$>]*=[\\s&$>]*DG\\(I\\)[\\s\\S]{0,3600}?DG10[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*DGLT/BARK[\\s\\S]{0,3600}?IF\\(H[\\s&$>]*\\.LT\\.[\\s&$>]*4\\.5\\)[\\s&$>]*DG10[\\s&$>]*=[\\s&$>]*0\\.1[\\s\\S]{0,3600}?LTHTG[\\s&$>]*=[\\s&$>]*EXP\\(1\\.412947[\\s&$>]*-[\\s&$>]*0\\.000204\\*D1?\\*\\*2[\\s&$>]*\\+[\\s&$>]*0\\.31971\\*LOG\\(D1?\\)[\\s&$>]*\\+[\\s\\S]{0,3600}?0\\.394005\\*LOG\\(SINDX\\)[\\s&$>]*\\+[\\s&$>]*0\\.399888\\*LOG\\(DG10\\)[\\s&$>]*-[\\s&$>]*0\\.451708\\*LOG\\(H\\)\\)[\\s\\S]{0,3600}?IF\\(H[\\s&$>]*\\.GE\\.[\\s&$>]*217\\.0[\\s&$>]*\\.AND\\.[\\s&$>]*H[\\s&$>]*\\.LT\\.[\\s&$>]*380\\.0\\)[\\s&$>]*THEN[\\s\\S]{0,3600}?HGBND[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.0[\\s&$>]*-[\\s&$>]*\\(\\(H[\\s&$>]*-[\\s&$>]*217\\.0\\)/\\(380\\.0[\\s&$>]*-[\\s&$>]*217\\.0\\)\\)[\\s\\S]{0,3600}?IF\\(HGBND[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HGBND[\\s&$>]*=[\\s&$>]*0\\.1[\\s\\S]{0,3600}?ELSEIF[\\s&$>]*\\(H[\\s&$>]*\\.LT\\.[\\s&$>]*217\\.0\\)[\\s&$>]*THEN[\\s\\S]{0,3600}?HGBND[\\s&$>]*=[\\s&$>]*1\\.0[\\s\\S]{0,3600}?HGBND[\\s&$>]*=[\\s&$>]*0\\.1[\\s\\S]{0,3600}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*LTHTG[\\s&$>]*\\*[\\s&$>]*HGBND"
+ },
+ {
+  "id": "diam-ht-hi-lthtg",
+  "type": "regex_in_file",
+  "doc": "HI redwood",
+  "file": "hi/htgf.f",
+  "regex": "CASE[\\s&$>]*\\(17\\)[\\s\\S]{0,3600}?DGLT[\\s&$>]*=[\\s&$>]*DG\\(I\\)[\\s\\S]{0,3600}?DG10[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*DGLT/BARK[\\s\\S]{0,3600}?IF\\(H[\\s&$>]*\\.LT\\.[\\s&$>]*4\\.5\\)[\\s&$>]*DG10[\\s&$>]*=[\\s&$>]*0\\.1[\\s\\S]{0,3600}?LTHTG[\\s&$>]*=[\\s&$>]*EXP\\(1\\.412947[\\s&$>]*-[\\s&$>]*0\\.000204\\*D1?\\*\\*2[\\s&$>]*\\+[\\s&$>]*0\\.31971\\*LOG\\(D1?\\)[\\s&$>]*\\+[\\s\\S]{0,3600}?0\\.394005\\*LOG\\(SINDX\\)[\\s&$>]*\\+[\\s&$>]*0\\.399888\\*LOG\\(DG10\\)[\\s&$>]*-[\\s&$>]*0\\.451708\\*LOG\\(H\\)\\)[\\s\\S]{0,3600}?IF\\(H[\\s&$>]*\\.GE\\.[\\s&$>]*217\\.0[\\s&$>]*\\.AND\\.[\\s&$>]*H[\\s&$>]*\\.LT\\.[\\s&$>]*380\\.0\\)[\\s&$>]*THEN[\\s\\S]{0,3600}?HGBND[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.0[\\s&$>]*-[\\s&$>]*\\(\\(H[\\s&$>]*-[\\s&$>]*217\\.0\\)/\\(380\\.0[\\s&$>]*-[\\s&$>]*217\\.0\\)\\)[\\s\\S]{0,3600}?IF\\(HGBND[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HGBND[\\s&$>]*=[\\s&$>]*0\\.1[\\s\\S]{0,3600}?ELSEIF[\\s&$>]*\\(H[\\s&$>]*\\.LT\\.[\\s&$>]*217\\.0\\)[\\s&$>]*THEN[\\s\\S]{0,3600}?HGBND[\\s&$>]*=[\\s&$>]*1\\.0[\\s\\S]{0,3600}?HGBND[\\s&$>]*=[\\s&$>]*0\\.1[\\s\\S]{0,3600}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*LTHTG[\\s&$>]*\\*[\\s&$>]*HGBND"
+ },
+ {
+  "id": "diam-ht-ca-lthtg",
+  "type": "regex_in_file",
+  "doc": "CA redwood",
+  "file": "ca/htgf.f",
+  "regex": "DGLT[\\s&$>]*=[\\s&$>]*DG\\(I\\)[\\s\\S]{0,3600}?CASE[\\s&$>]*\\(23,50\\)[\\s\\S]{0,3600}?DG10[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*DGLT/BRAT[\\s\\S]{0,3600}?IF\\(H[\\s&$>]*\\.LT\\.[\\s&$>]*4\\.5\\)[\\s&$>]*DG10[\\s&$>]*=[\\s&$>]*0\\.1[\\s\\S]{0,3600}?LTHTG[\\s&$>]*=[\\s&$>]*EXP\\(1\\.412947[\\s&$>]*-[\\s&$>]*0\\.000204\\*D1?\\*\\*2[\\s&$>]*\\+[\\s&$>]*0\\.31971\\*LOG\\(D1?\\)[\\s&$>]*\\+[\\s\\S]{0,3600}?0\\.394005\\*LOG\\(SINDX\\)[\\s&$>]*\\+[\\s&$>]*0\\.399888\\*LOG\\(DG10\\)[\\s&$>]*-[\\s&$>]*0\\.451708\\*LOG\\(H\\)\\)[\\s\\S]{0,3600}?IF\\(H[\\s&$>]*\\.GE\\.[\\s&$>]*217\\.0[\\s&$>]*\\.AND\\.[\\s&$>]*H[\\s&$>]*\\.LT\\.[\\s&$>]*380\\.0\\)[\\s&$>]*THEN[\\s\\S]{0,3600}?HGBND[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.0[\\s&$>]*-[\\s&$>]*\\(\\(H[\\s&$>]*-[\\s&$>]*217\\.0\\)/\\(380\\.0[\\s&$>]*-[\\s&$>]*217\\.0\\)\\)[\\s\\S]{0,3600}?IF\\(HGBND[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HGBND[\\s&$>]*=[\\s&$>]*0\\.1[\\s\\S]{0,3600}?ELSEIF[\\s&$>]*\\(H[\\s&$>]*\\.LT\\.[\\s&$>]*217\\.0\\)[\\s&$>]*THEN[\\s\\S]{0,3600}?HGBND[\\s&$>]*=[\\s&$>]*1\\.0[\\s\\S]{0,3600}?HGBND[\\s&$>]*=[\\s&$>]*0\\.1[\\s\\S]{0,3600}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*LTHTG[\\s&$>]*\\*[\\s&$>]*HGBND"
+ },
+ {
+  "id": "diam-ht-ws-lthtg",
+  "type": "regex_in_file",
+  "doc": "WS redwood",
+  "file": "ws/htgf.f",
+  "regex": "DGLT[\\s&$>]*=[\\s&$>]*DG\\(I\\)[\\s\\S]{0,3600}?CASE[\\s&$>]*\\(4,23\\)[\\s\\S]{0,3600}?DG10[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*DGLT/BRAT[\\s\\S]{0,3600}?IF\\(H[\\s&$>]*\\.LT\\.[\\s&$>]*4\\.5\\)[\\s&$>]*DG10[\\s&$>]*=[\\s&$>]*0\\.1[\\s\\S]{0,3600}?LTHTG[\\s&$>]*=[\\s&$>]*EXP\\(1\\.412947[\\s&$>]*-[\\s&$>]*0\\.000204\\*D1?\\*\\*2[\\s&$>]*\\+[\\s&$>]*0\\.31971\\*LOG\\(D1?\\)[\\s&$>]*\\+[\\s\\S]{0,3600}?0\\.394005\\*LOG\\(SINDX\\)[\\s&$>]*\\+[\\s&$>]*0\\.399888\\*LOG\\(DG10\\)[\\s&$>]*-[\\s&$>]*0\\.451708\\*LOG\\(H\\)\\)[\\s\\S]{0,3600}?IF\\(H[\\s&$>]*\\.GE\\.[\\s&$>]*217\\.0[\\s&$>]*\\.AND\\.[\\s&$>]*H[\\s&$>]*\\.LT\\.[\\s&$>]*380\\.0\\)[\\s&$>]*THEN[\\s\\S]{0,3600}?HGBND[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.0[\\s&$>]*-[\\s&$>]*\\(\\(H[\\s&$>]*-[\\s&$>]*217\\.0\\)/\\(380\\.0[\\s&$>]*-[\\s&$>]*217\\.0\\)\\)[\\s\\S]{0,3600}?IF\\(HGBND[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HGBND[\\s&$>]*=[\\s&$>]*0\\.1[\\s\\S]{0,3600}?ELSEIF[\\s&$>]*\\(H[\\s&$>]*\\.LT\\.[\\s&$>]*217\\.0\\)[\\s&$>]*THEN[\\s\\S]{0,3600}?HGBND[\\s&$>]*=[\\s&$>]*1\\.0[\\s\\S]{0,3600}?HGBND[\\s&$>]*=[\\s&$>]*0\\.1[\\s\\S]{0,3600}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*LTHTG[\\s&$>]*\\*[\\s&$>]*HGBND"
+ },
+ {
+  "id": "diam-ht-op-lthtg",
+  "type": "regex_in_file",
+  "doc": "OP redwood",
+  "file": "op/htgf.f",
+  "regex": "DGLT[\\s&$>]*=[\\s&$>]*DG\\(I\\)[\\s\\S]{0,3600}?DGLT[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*DGLT[\\s&$>]*\\*[\\s&$>]*2\\.0[\\s\\S]{0,3600}?DG10[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*DGLT/BARK[\\s\\S]{0,3600}?LTHTG[\\s&$>]*=[\\s&$>]*EXP\\(1\\.412947[\\s&$>]*-[\\s&$>]*0\\.000204\\*D1?\\*\\*2[\\s&$>]*\\+[\\s&$>]*0\\.31971\\*LOG\\(D1?\\)[\\s&$>]*\\+[\\s\\S]{0,3600}?0\\.394005\\*LOG\\(SINDX\\)[\\s&$>]*\\+[\\s&$>]*0\\.399888\\*LOG\\(DG10\\)[\\s&$>]*-[\\s&$>]*0\\.451708\\*LOG\\(H\\)\\)[\\s\\S]{0,3600}?LTHTG[\\s&$>]*[\\s&$>]*=[\\s&$>]*LTHTG[\\s&$>]*\\*[\\s&$>]*0\\.5[\\s\\S]{0,3600}?IF\\(H[\\s&$>]*\\.GE\\.[\\s&$>]*217\\.0[\\s&$>]*\\.AND\\.[\\s&$>]*H[\\s&$>]*\\.LT\\.[\\s&$>]*380\\.0\\)[\\s&$>]*THEN[\\s\\S]{0,3600}?HGBND[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.0[\\s&$>]*-[\\s&$>]*\\(\\(H[\\s&$>]*-[\\s&$>]*217\\.0\\)/\\(380\\.0[\\s&$>]*-[\\s&$>]*217\\.0\\)\\)[\\s\\S]{0,3600}?IF\\(HGBND[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HGBND[\\s&$>]*=[\\s&$>]*0\\.1[\\s\\S]{0,3600}?ELSEIF[\\s&$>]*\\(H[\\s&$>]*\\.LT\\.[\\s&$>]*217\\.0\\)[\\s&$>]*THEN[\\s\\S]{0,3600}?HGBND[\\s&$>]*=[\\s&$>]*1\\.0[\\s\\S]{0,3600}?HGBND[\\s&$>]*=[\\s&$>]*0\\.1[\\s\\S]{0,3600}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*LTHTG[\\s&$>]*\\*[\\s&$>]*HGBND"
+ },
+ {
+  "id": "diam-ht-oc-lthtg",
+  "type": "regex_in_file",
+  "doc": "OC redwood",
+  "file": "oc/htgf.f",
+  "regex": "DGLT[\\s&$>]*=[\\s&$>]*DG\\(I\\)[\\s\\S]{0,3600}?CASE[\\s&$>]*\\(23,50\\)[\\s\\S]{0,3600}?DGLT[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*DGLT[\\s&$>]*\\*[\\s&$>]*2\\.0[\\s\\S]{0,3600}?DG10[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*DGLT/BRAT[\\s\\S]{0,3600}?LTHTG[\\s&$>]*=[\\s&$>]*EXP\\(1\\.412947[\\s&$>]*-[\\s&$>]*0\\.000204\\*D1?\\*\\*2[\\s&$>]*\\+[\\s&$>]*0\\.31971\\*LOG\\(D1?\\)[\\s&$>]*\\+[\\s\\S]{0,3600}?0\\.394005\\*LOG\\(SINDX\\)[\\s&$>]*\\+[\\s&$>]*0\\.399888\\*LOG\\(DG10\\)[\\s&$>]*-[\\s&$>]*0\\.451708\\*LOG\\(H\\)\\)[\\s\\S]{0,3600}?LTHTG[\\s&$>]*[\\s&$>]*=[\\s&$>]*LTHTG[\\s&$>]*\\*[\\s&$>]*0\\.5[\\s\\S]{0,3600}?IF\\(H[\\s&$>]*\\.GE\\.[\\s&$>]*217\\.0[\\s&$>]*\\.AND\\.[\\s&$>]*H[\\s&$>]*\\.LT\\.[\\s&$>]*380\\.0\\)[\\s&$>]*THEN[\\s\\S]{0,3600}?HGBND[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.0[\\s&$>]*-[\\s&$>]*\\(\\(H[\\s&$>]*-[\\s&$>]*217\\.0\\)/\\(380\\.0[\\s&$>]*-[\\s&$>]*217\\.0\\)\\)[\\s\\S]{0,3600}?IF\\(HGBND[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HGBND[\\s&$>]*=[\\s&$>]*0\\.1[\\s\\S]{0,3600}?ELSEIF[\\s&$>]*\\(H[\\s&$>]*\\.LT\\.[\\s&$>]*217\\.0\\)[\\s&$>]*THEN[\\s\\S]{0,3600}?HGBND[\\s&$>]*=[\\s&$>]*1\\.0[\\s\\S]{0,3600}?HGBND[\\s&$>]*=[\\s&$>]*0\\.1[\\s\\S]{0,3600}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*LTHTG[\\s&$>]*\\*[\\s&$>]*HGBND"
+ },
+ {
+  "id": "diam-ht-nc-lthtg",
+  "type": "regex_in_file",
+  "doc": "NC redwood",
+  "file": "nc/htgf.f",
+  "regex": "DGLT[\\s&$>]*=[\\s&$>]*DG\\(I\\)[\\s\\S]{0,3600}?CASE[\\s&$>]*\\(12\\)[\\s\\S]{0,3600}?DGLT[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*DGLT[\\s&$>]*\\*[\\s&$>]*2\\.0[\\s\\S]{0,3600}?DG10[\\s&$>]*[\\s&$>]*=[\\s&$>]*[\\s&$>]*DGLT/BRAT[\\s\\S]{0,3600}?IF\\(H[\\s&$>]*\\.LT\\.[\\s&$>]*4\\.5\\)[\\s&$>]*DG10[\\s&$>]*=[\\s&$>]*0\\.1[\\s\\S]{0,3600}?LTHTG[\\s&$>]*=[\\s&$>]*EXP\\(1\\.412947[\\s&$>]*-[\\s&$>]*0\\.000204\\*D1?\\*\\*2[\\s&$>]*\\+[\\s&$>]*0\\.31971\\*LOG\\(D1?\\)[\\s&$>]*\\+[\\s\\S]{0,3600}?0\\.394005\\*LOG\\(SINDX\\)[\\s&$>]*\\+[\\s&$>]*0\\.399888\\*LOG\\(DG10\\)[\\s&$>]*-[\\s&$>]*0\\.451708\\*LOG\\(H\\)\\)[\\s\\S]{0,3600}?LTHTG[\\s&$>]*[\\s&$>]*=[\\s&$>]*LTHTG[\\s&$>]*\\*[\\s&$>]*0\\.5[\\s\\S]{0,3600}?IF\\(H[\\s&$>]*\\.GE\\.[\\s&$>]*217\\.0[\\s&$>]*\\.AND\\.[\\s&$>]*H[\\s&$>]*\\.LT\\.[\\s&$>]*380\\.0\\)[\\s&$>]*THEN[\\s\\S]{0,3600}?HGBND[\\s&$>]*=[\\s&$>]*[\\s&$>]*1\\.0[\\s&$>]*-[\\s&$>]*\\(\\(H[\\s&$>]*-[\\s&$>]*217\\.0\\)/\\(380\\.0[\\s&$>]*-[\\s&$>]*217\\.0\\)\\)[\\s\\S]{0,3600}?IF\\(HGBND[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HGBND[\\s&$>]*=[\\s&$>]*0\\.1[\\s\\S]{0,3600}?ELSEIF[\\s&$>]*\\(H[\\s&$>]*\\.LT\\.[\\s&$>]*217\\.0\\)[\\s&$>]*THEN[\\s\\S]{0,3600}?HGBND[\\s&$>]*=[\\s&$>]*1\\.0[\\s\\S]{0,3600}?HGBND[\\s&$>]*=[\\s&$>]*0\\.1[\\s\\S]{0,3600}?HTG\\(I\\)[\\s&$>]*=[\\s&$>]*LTHTG[\\s&$>]*\\*[\\s&$>]*HGBND"
+ },
+ {
+  "id": "diam-ht-em-refs",
+  "type": "regex_in_file",
+  "doc": "EM curve references",
+  "file": "em/htgf.f",
+  "regex": "WB[\\s&$>]*100[\\s&$>]*ALEXANDER[\\s&$>]*TACKLE[\\s&$>]*AND[\\s&$>]*DAHMS[\\s&$>]*REDUCED[\\s&$>]*TO[\\s&$>]*\\.75[\\s\\S]{0,1500}?DF[\\s&$>]*50[\\s&$>]*MONSERUD[\\s\\S]{0,1500}?LP[\\s&$>]*100[\\s&$>]*ALEXANDER[\\s&$>]*TACKLE[\\s&$>]*AND[\\s&$>]*DAHMS[\\s\\S]{0,1500}?AF[\\s&$>]*100[\\s&$>]*ALEXANDER[\\s\\S]{0,1500}?ES[\\s&$>]*100[\\s&$>]*ALEXANDER[\\s\\S]{0,1500}?PP[\\s&$>]*100[\\s&$>]*MEYER[\\s&$>]*BULL[\\s&$>]*630"
  }
 ]
