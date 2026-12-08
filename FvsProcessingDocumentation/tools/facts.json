@@ -39978,5 +39978,1720 @@
   "doc": "YR is 5 years in sn",
   "file": "sn/blkdat.f",
   "regex": "DATA[\\s&$>]*YR[\\s&$>]*/[\\s&$>]*5\\.0[\\s&$>]*/"
+ },
+ {
+  "id": "smht-ak-regent-141-141",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ak/regent.f:141",
+  "file": "ak/regent.f",
+  "regex": "DATA[\\s&$>]*REGYR[\\s&$>]*/[\\s&$>]*10\\.0[\\s&$>]*/"
+ },
+ {
+  "id": "smht-cs-regent-99-99",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite cs/regent.f:99",
+  "file": "cs/regent.f",
+  "regex": "DATA[\\s&$>]*REGYR/10\\.0/"
+ },
+ {
+  "id": "smht-ca-regent-104-110",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ca/regent.f:104-110",
+  "file": "ca/regent.f",
+  "regex": "LSKIPH=\\.FALSE\\.[\\s\\S]{0,120}?CALL[\\s&$>]*DBCHK[\\s&$>]*\\(DEBUG,'REGENT',6,ICYC\\)"
+ },
+ {
+  "id": "smht-nc-regent-97-97",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite nc/regent.f:97",
+  "file": "nc/regent.f",
+  "regex": "DATA[\\s&$>]*REGYR/5\\.0/"
+ },
+ {
+  "id": "smht-sn-regent-99-99",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite sn/regent.f:99",
+  "file": "sn/regent.f",
+  "regex": "DATA[\\s&$>]*REGYR/5\\.0/"
+ },
+ {
+  "id": "smht-so-regent-253-257",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite so/regent.f:253-257",
+  "file": "so/regent.f",
+  "regex": "REGYR=5\\.[\\s\\S]{0,131}?REGYR=10\\.[\\s\\S]{0,132}?SCALE=FNT/REGYR"
+ },
+ {
+  "id": "smht-ws-regent-266-271",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ws/regent.f:266-271",
+  "file": "ws/regent.f",
+  "regex": "IF\\(ISPC\\.EQ\\.21[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC\\.EQ\\.41\\)THEN[\\s\\S]{0,120}?REGYR=10\\.[\\s\\S]{0,131}?REGYR=5\\.[\\s\\S]{0,132}?SCALE=FNT/REGYR"
+ },
+ {
+  "id": "smht-cs-regent-116-124",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite cs/regent.f:116-124",
+  "file": "cs/regent.f",
+  "regex": "FNT=FINT[\\s\\S]{0,120}?IF\\(LSTART\\)[\\s&$>]*FNT=IFINTH[\\s\\S]{0,120}?IF\\(LESTB\\)[\\s&$>]*THEN[\\s\\S]{0,120}?IF\\(FINT\\.LE\\.5\\.0\\)[\\s&$>]*THEN[\\s\\S]{0,120}?LSKIPH=\\.TRUE\\.[\\s\\S]{0,133}?FNT=FNT\\-5\\.0"
+ },
+ {
+  "id": "smht-cs-regent-181-184",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite cs/regent.f:181-184",
+  "file": "cs/regent.f",
+  "regex": "IF\\(LSKIPH\\)[\\s&$>]*THEN[\\s\\S]{0,120}?HTG\\(K\\)=0\\.0[\\s\\S]{0,120}?GO[\\s&$>]*TO[\\s&$>]*4"
+ },
+ {
+  "id": "smht-cs-regent-164-165",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite cs/regent.f:164-165",
+  "file": "cs/regent.f",
+  "regex": "IF\\(LESTB\\)[\\s&$>]*THEN[\\s\\S]{0,120}?IF\\(I\\.LT\\.ITRNIN\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*25"
+ },
+ {
+  "id": "smht-cs-regent-164-177",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite cs/regent.f:164-177",
+  "file": "cs/regent.f",
+  "regex": "IF\\(LESTB\\)[\\s&$>]*THEN[\\s\\S]{0,120}?IF\\(I\\.LT\\.ITRNIN\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*25[\\s\\S]{0,292}?IF\\(RAN[\\s&$>]*\\.LT\\.[\\s&$>]*\\-1\\.0[\\s&$>]*\\.OR\\.[\\s&$>]*RAN[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.0\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*1[\\s\\S]{0,120}?CR[\\s&$>]*=[\\s&$>]*CR[\\s&$>]*\\+[\\s&$>]*0\\.07985[\\s&$>]*\\*[\\s&$>]*RAN[\\s\\S]{0,153}?IF\\(CR[\\s&$>]*\\.LT\\.[\\s&$>]*\\.20\\)[\\s&$>]*CR[\\s&$>]*=[\\s&$>]*\\.20[\\s\\S]{0,120}?ICR\\(I\\)=NINT\\(CR\\*100\\.0\\)"
+ },
+ {
+  "id": "smht-ca-regent-161-175",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ca/regent.f:161-175",
+  "file": "ca/regent.f",
+  "regex": "IF\\(LESTB\\)[\\s&$>]*THEN[\\s\\S]{0,120}?IF\\(I\\.LT\\.ITRNIN\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*25[\\s\\S]{0,317}?IF\\(RAN[\\s&$>]*\\.LT\\.[\\s&$>]*\\-1\\.0[\\s&$>]*\\.OR\\.[\\s&$>]*RAN[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.0\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*1[\\s\\S]{0,120}?CR[\\s&$>]*=[\\s&$>]*CR[\\s&$>]*\\+[\\s&$>]*0\\.07985[\\s&$>]*\\*[\\s&$>]*RAN[\\s\\S]{0,153}?IF\\(CR[\\s&$>]*\\.LT\\.[\\s&$>]*\\.20\\)[\\s&$>]*CR[\\s&$>]*=[\\s&$>]*\\.20[\\s\\S]{0,120}?ICR\\(I\\)=INT\\(\\(CR\\*100\\.0\\)\\+0\\.5\\)"
+ },
+ {
+  "id": "smht-ec-regent-283-293",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ec/regent.f:283-293",
+  "file": "ec/regent.f",
+  "regex": "IPCCF=ITRE\\(I\\)[\\s\\S]{0,120}?CR[\\s&$>]*=[\\s&$>]*0\\.89722[\\s&$>]*\\-[\\s&$>]*0\\.0000461\\*PCCF\\(IPCCF\\)[\\s\\S]{0,224}?CR[\\s&$>]*=[\\s&$>]*CR[\\s&$>]*\\+[\\s&$>]*0\\.07985[\\s&$>]*\\*[\\s&$>]*RAN[\\s\\S]{0,120}?IF\\(CR[\\s&$>]*\\.GT\\.[\\s&$>]*\\.90\\)[\\s&$>]*CR[\\s&$>]*=[\\s&$>]*\\.90[\\s\\S]{0,120}?IF\\(CR[\\s&$>]*\\.LT\\.[\\s&$>]*\\.20\\)[\\s&$>]*CR[\\s&$>]*=[\\s&$>]*\\.20[\\s\\S]{0,120}?ICR\\(I\\)=INT\\(\\(CR\\*100\\.0\\)\\+0\\.5\\)"
+ },
+ {
+  "id": "smht-bm-regent-359-359",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite bm/regent.f:359",
+  "file": "bm/regent.f",
+  "regex": "HTGR[\\s&$>]*=[\\s&$>]*\\(HTGR[\\s&$>]*\\+ZZRAN\\*0\\.1\\)\\*XRHGRO[\\s&$>]*\\*[\\s&$>]*SCALE"
+ },
+ {
+  "id": "smht-ec-regent-334-341",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ec/regent.f:334-341",
+  "file": "ec/regent.f",
+  "regex": "SELECT[\\s&$>]*CASE[\\s&$>]*\\(ISPC\\)[\\s\\S]{0,120}?CASE\\(1:10,12,16,31\\)[\\s\\S]{0,168}?IF\\(HTGR[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.0\\)[\\s&$>]*HTGR[\\s&$>]*=[\\s&$>]*0\\.0[\\s\\S]{0,120}?CASE\\(11,13:15,17:30,32\\)[\\s\\S]{0,120}?HTGR[\\s&$>]*=[\\s&$>]*\\(HTGR[\\s&$>]*\\+ZZRAN\\*0\\.1\\)\\*XRHGRO[\\s&$>]*\\*[\\s&$>]*SCALE[\\s&$>]*\\*[\\s&$>]*WK4\\(I\\)[\\s\\S]{0,120}?IF\\(HTGR[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HTGR[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "smht-so-regent-387-387",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite so/regent.f:387",
+  "file": "so/regent.f",
+  "regex": "HTGR[\\s&$>]*=[\\s&$>]*\\(HTGR[\\s&$>]*\\+ZZRAN\\*0\\.1\\)\\*XRHGRO[\\s&$>]*\\*[\\s&$>]*SCALE"
+ },
+ {
+  "id": "smht-cr-regent-313-313",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite cr/regent.f:313",
+  "file": "cr/regent.f",
+  "regex": "HTGR[\\s&$>]*=[\\s&$>]*\\(HTGR[\\s&$>]*\\+ZZRAN\\*0\\.2\\)\\*XRHGRO[\\s&$>]*\\*[\\s&$>]*SCALE[\\s&$>]*\\*[\\s&$>]*WK4\\(I\\)"
+ },
+ {
+  "id": "smht-ut-regent-345-352",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ut/regent.f:345-352",
+  "file": "ut/regent.f",
+  "regex": "SELECT[\\s&$>]*CASE[\\s&$>]*\\(ISPC\\)[\\s\\S]{0,120}?CASE\\(1:16,23:24\\)[\\s\\S]{0,168}?CASE\\(17:19,22\\)[\\s\\S]{0,120}?HTGR[\\s&$>]*=[\\s&$>]*\\(HTGR[\\s&$>]*\\+ZZRAN\\*0\\.2\\)\\*XRHGRO[\\s&$>]*\\*[\\s&$>]*SCALE[\\s&$>]*\\*[\\s&$>]*WK4\\(I\\)[\\s\\S]{0,120}?CASE\\(20,21\\)[\\s\\S]{0,120}?HTGR[\\s&$>]*=[\\s&$>]*\\(HTGR[\\s&$>]*\\+ZZRAN\\*0\\.1\\)\\*XRHGRO[\\s&$>]*\\*[\\s&$>]*SCALE"
+ },
+ {
+  "id": "smht-ws-regent-357-362",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ws/regent.f:357-362",
+  "file": "ws/regent.f",
+  "regex": "SELECT[\\s&$>]*CASE[\\s&$>]*\\(ISPC\\)[\\s\\S]{0,120}?CASE\\(21\\)[\\s\\S]{0,120}?HTGR[\\s&$>]*=[\\s&$>]*\\(HTGR[\\s&$>]*\\+ZZRAN\\*0\\.2\\)\\*XRHGRO[\\s&$>]*\\*[\\s&$>]*SCALE[\\s&$>]*\\*[\\s&$>]*WK4\\(I\\)[\\s\\S]{0,120}?CASE[\\s&$>]*DEFAULT[\\s\\S]{0,120}?HTGR[\\s&$>]*=[\\s&$>]*\\(HTGR[\\s&$>]*\\+ZZRAN\\*0\\.1\\)\\*XRHGRO[\\s&$>]*\\*[\\s&$>]*SCALE"
+ },
+ {
+  "id": "smht-wc-regent-266-267",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite wc/regent.f:266-267",
+  "file": "wc/regent.f",
+  "regex": "HTGR[\\s&$>]*=\\(HTGR\\+ZZRAN\\*0\\.1\\)\\*XRHGRO\\*SCALE\\*CON\\*WK4\\(I\\)[\\s\\S]{0,120}?IF\\(HTGR[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HTGR[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "smht-ec-regent-338-339",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ec/regent.f:338-339",
+  "file": "ec/regent.f",
+  "regex": "CASE\\(11,13:15,17:30,32\\)[\\s\\S]{0,120}?HTGR[\\s&$>]*=[\\s&$>]*\\(HTGR[\\s&$>]*\\+ZZRAN\\*0\\.1\\)\\*XRHGRO[\\s&$>]*\\*[\\s&$>]*SCALE[\\s&$>]*\\*[\\s&$>]*WK4\\(I\\)"
+ },
+ {
+  "id": "smht-ca-regent-94-94",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ca/regent.f:94",
+  "file": "ca/regent.f",
+  "regex": "DATA[\\s&$>]*XMAX/[\\s&$>]*22\\*4\\.0,[\\s&$>]*10\\.0,[\\s&$>]*26\\*4\\.0,[\\s&$>]*10\\.0/,XMIN/MAXSP\\*2\\.0/"
+ },
+ {
+  "id": "smht-oc-regent-102-102",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite oc/regent.f:102",
+  "file": "oc/regent.f",
+  "regex": "DATA[\\s&$>]*XMAX/[\\s&$>]*22\\*4\\.0,[\\s&$>]*10\\.0,[\\s&$>]*26\\*4\\.0,[\\s&$>]*10\\.0[\\s&$>]*/,XMIN/[\\s&$>]*MAXSP\\*2\\.0[\\s&$>]*/"
+ },
+ {
+  "id": "smht-ws-regent-166-178",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ws/regent.f:166-178",
+  "file": "ws/regent.f",
+  "regex": "DATA[\\s&$>]*XMAX/[\\s&$>]*3\\.5,[\\s&$>]*[\\s&$>]*3\\.5,[\\s&$>]*[\\s&$>]*3\\.5,[\\s&$>]*[\\s&$>]*10\\.0,[\\s&$>]*[\\s&$>]*3\\.5,[\\s&$>]*[\\s&$>]*3\\.5,[\\s&$>]*[\\s&$>]*3\\.5,[\\s&$>]*[\\s&$>]*3\\.5,[\\s&$>]*[\\s&$>]*4\\.0,[\\s&$>]*[\\s&$>]*4\\.0,[\\s&$>]*3\\.5,[\\s&$>]*[\\s&$>]*4\\.0,[\\s&$>]*[\\s&$>]*3\\.5,[\\s&$>]*[\\s&$>]*[\\s&$>]*4\\.0,[\\s&$>]*[\\s&$>]*4\\.0,[\\s&$>]*[\\s&$>]*4\\.0,[\\s&$>]*[\\s&$>]*4\\.0,[\\s&$>]*[\\s&$>]*3\\.5,[\\s&$>]*[\\s&$>]*4\\.0,[\\s&$>]*[\\s&$>]*4\\.0,[\\s&$>]*199\\.,[\\s&$>]*[\\s&$>]*3\\.5,[\\s&$>]*[\\s&$>]*10\\.0,[\\s&$>]*[\\s&$>]*3\\.5,[\\s&$>]*[\\s&$>]*4\\.0,[\\s&$>]*[\\s&$>]*4\\.0,[\\s&$>]*[\\s&$>]*4\\.0,[\\s&$>]*[\\s&$>]*3\\.5,[\\s&$>]*[\\s&$>]*3\\.5,[\\s&$>]*[\\s&$>]*3\\.5,[\\s&$>]*3\\.5,[\\s&$>]*[\\s&$>]*3\\.5,[\\s&$>]*[\\s&$>]*[\\s&$>]*3\\.5,[\\s&$>]*[\\s&$>]*3\\.5,[\\s&$>]*[\\s&$>]*3\\.5,[\\s&$>]*[\\s&$>]*3\\.5,[\\s&$>]*[\\s&$>]*3\\.5,[\\s&$>]*[\\s&$>]*3\\.5,[\\s&$>]*[\\s&$>]*3\\.5,[\\s&$>]*[\\s&$>]*3\\.5,[\\s&$>]*4\\.0,[\\s&$>]*[\\s&$>]*3\\.5,[\\s&$>]*[\\s&$>]*3\\.5/[\\s\\S]{0,122}?DATA[\\s&$>]*XMIN/[\\s&$>]*2\\.0,[\\s&$>]*[\\s&$>]*2\\.0,[\\s&$>]*[\\s&$>]*2\\.0,[\\s&$>]*[\\s&$>]*2\\.0,[\\s&$>]*[\\s&$>]*2\\.0,[\\s&$>]*[\\s&$>]*2\\.0,[\\s&$>]*[\\s&$>]*2\\.0,[\\s&$>]*[\\s&$>]*2\\.0,[\\s&$>]*[\\s&$>]*2\\.0,[\\s&$>]*[\\s&$>]*2\\.0,[\\s&$>]*2\\.0,[\\s&$>]*[\\s&$>]*2\\.0,[\\s&$>]*[\\s&$>]*2\\.0,[\\s&$>]*[\\s&$>]*2\\.0,[\\s&$>]*[\\s&$>]*2\\.0,[\\s&$>]*[\\s&$>]*2\\.0,[\\s&$>]*[\\s&$>]*2\\.0,[\\s&$>]*[\\s&$>]*2\\.0,[\\s&$>]*[\\s&$>]*2\\.0,[\\s&$>]*[\\s&$>]*2\\.0,[\\s&$>]*99\\.,[\\s&$>]*[\\s&$>]*2\\.0,[\\s&$>]*[\\s&$>]*2\\.0,[\\s&$>]*[\\s&$>]*2\\.0,[\\s&$>]*[\\s&$>]*2\\.0,[\\s&$>]*[\\s&$>]*2\\.0,[\\s&$>]*[\\s&$>]*2\\.0,[\\s&$>]*[\\s&$>]*1\\.0,[\\s&$>]*[\\s&$>]*1\\.0,[\\s&$>]*[\\s&$>]*1\\.0,[\\s&$>]*1\\.0,[\\s&$>]*[\\s&$>]*1\\.0,[\\s&$>]*[\\s&$>]*1\\.0,[\\s&$>]*[\\s&$>]*2\\.0,[\\s&$>]*[\\s&$>]*2\\.0,[\\s&$>]*[\\s&$>]*2\\.0,[\\s&$>]*[\\s&$>]*2\\.0,[\\s&$>]*[\\s&$>]*2\\.0,[\\s&$>]*[\\s&$>]*2\\.0,[\\s&$>]*[\\s&$>]*1\\.0,[\\s&$>]*2\\.0,[\\s&$>]*[\\s&$>]*2\\.0,[\\s&$>]*[\\s&$>]*1\\.0/"
+ },
+ {
+  "id": "smht-ca-regent-229-241",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ca/regent.f:229-241",
+  "file": "ca/regent.f",
+  "regex": "IF\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*50[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*23\\)[\\s&$>]*THEN[\\s\\S]{0,120}?LTHG[\\s&$>]*=[\\s&$>]*HTG\\(K\\)[\\s\\S]{0,143}?HTGR[\\s&$>]*=[\\s&$>]*HTGR[\\s\\S]{0,133}?HTGR[\\s&$>]*=[\\s&$>]*\\(HTGR[\\s&$>]*\\+[\\s&$>]*LTHG\\)/2\\.0[\\s\\S]{0,134}?HTG\\(K\\)=HTGR\\*\\(1\\.0\\-XWT\\)[\\s&$>]*\\+[\\s&$>]*XWT\\*LTHG[\\s\\S]{0,299}?HTG\\(K\\)=HTGR\\*\\(1\\.0\\-XWT\\)[\\s&$>]*\\+[\\s&$>]*XWT\\*HTG\\(K\\)"
+ },
+ {
+  "id": "smht-ws-regent-376-388",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ws/regent.f:376-388",
+  "file": "ws/regent.f",
+  "regex": "IF\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*4[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*23\\)[\\s&$>]*THEN[\\s\\S]{0,120}?LTHG[\\s&$>]*=[\\s&$>]*HTG\\(K\\)[\\s\\S]{0,143}?HTGR[\\s&$>]*=[\\s&$>]*HTGR[\\s\\S]{0,133}?HTGR[\\s&$>]*=[\\s&$>]*\\(HTGR[\\s&$>]*\\+[\\s&$>]*LTHG\\)/2\\.0[\\s\\S]{0,134}?HTG\\(K\\)=HTGR\\*\\(1\\.0\\-XWT\\)[\\s&$>]*\\+[\\s&$>]*XWT\\*LTHG[\\s\\S]{0,299}?HTG\\(K\\)=HTGR\\*\\(1\\.0\\-XWT\\)[\\s&$>]*\\+[\\s&$>]*XWT\\*HTG\\(K\\)"
+ },
+ {
+  "id": "smht-wc-regent-278-291",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite wc/regent.f:278-291",
+  "file": "wc/regent.f",
+  "regex": "IF\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*17\\)[\\s&$>]*THEN[\\s\\S]{0,120}?LTHG[\\s&$>]*=[\\s&$>]*HTG\\(K\\)[\\s&$>]*![\\s&$>]*LTHG[\\s&$>]*USED[\\s&$>]*TO[\\s&$>]*TRACK[\\s&$>]*VALUE[\\s&$>]*PRE[\\s&$>]*MODIFICATION[\\s\\S]{0,120}?IF\\(\\.NOT\\.[\\s&$>]*LESTB\\)[\\s&$>]*HTGR=\\(HTGR\\+HTG\\(K\\)\\)/2\\.0[\\s\\S]{0,121}?HTG\\(K\\)=HTGR\\*\\(1\\.0\\-XWT\\)[\\s&$>]*\\+[\\s&$>]*XWT\\*HTG\\(K\\)[\\s\\S]{0,301}?HTG\\(K\\)=HTGR\\*\\(1\\.0\\-XWT\\)[\\s&$>]*\\+[\\s&$>]*XWT\\*HTG\\(K\\)[\\s\\S]{0,121}?IF\\(HTG\\(K\\)[\\s&$>]*\\.LT\\.[\\s&$>]*\\.1\\)[\\s&$>]*HTG\\(K\\)[\\s&$>]*=[\\s&$>]*\\.1"
+ },
+ {
+  "id": "smht-nc-regent-214-227",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite nc/regent.f:214-227",
+  "file": "nc/regent.f",
+  "regex": "IF\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*12\\)[\\s&$>]*THEN[\\s\\S]{0,120}?LTHG[\\s&$>]*=[\\s&$>]*HTG\\(K\\)[\\s\\S]{0,143}?HTGR2[\\s&$>]*=[\\s&$>]*HTGR[\\s\\S]{0,133}?HTGR2[\\s&$>]*=[\\s&$>]*\\(HTGR[\\s&$>]*\\+[\\s&$>]*LTHG\\)/2\\.0[\\s\\S]{0,134}?HTG\\(K\\)=HTGR2\\*\\(1\\.0\\-XWT\\)[\\s&$>]*\\+[\\s&$>]*XWT\\*LTHG[\\s\\S]{0,297}?HTG\\(K\\)=HTGR\\*\\(1\\.0\\-XWT\\)[\\s&$>]*\\+[\\s&$>]*XWT\\*HTG\\(K\\)"
+ },
+ {
+  "id": "smht-ak-regent-309-326",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ak/regent.f:309-326",
+  "file": "ak/regent.f",
+  "regex": "LTHG[\\s&$>]*=[\\s&$>]*HTG\\(K\\)[\\s\\S]{0,262}?IF\\(LESTB\\)[\\s&$>]*THEN[\\s\\S]{0,120}?HTGR=[\\s&$>]*HTGR[\\s\\S]{0,131}?HTGR=[\\s&$>]*\\(HTGR[\\s&$>]*\\+[\\s&$>]*LTHG\\)/2\\.0[\\s\\S]{0,218}?HTG\\(K\\)=[\\s&$>]*HTGR\\*\\(1\\.0\\-XWT\\)[\\s&$>]*\\+[\\s&$>]*XWT\\*LTHG[\\s\\S]{0,375}?IF\\(HTG\\(K\\)[\\s&$>]*\\.LT\\.[\\s&$>]*\\.1\\)[\\s&$>]*HTG\\(K\\)[\\s&$>]*=[\\s&$>]*\\.1"
+ },
+ {
+  "id": "smht-bm-regent-365-373",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite bm/regent.f:365-373",
+  "file": "bm/regent.f",
+  "regex": "XWT=\\(D\\-XMN\\)/\\(XMX\\-XMN\\)[\\s\\S]{0,120}?IF\\(D\\.LE\\.XMN[\\s&$>]*\\.OR\\.[\\s&$>]*LESTB\\)[\\s&$>]*XWT[\\s&$>]*=[\\s&$>]*0\\.0[\\s\\S]{0,308}?HTG\\(K\\)=HTGR\\*\\(1\\.0\\-XWT\\)[\\s&$>]*\\+[\\s&$>]*XWT\\*HTG\\(K\\)[\\s\\S]{0,120}?IF\\(HTG\\(K\\)[\\s&$>]*\\.LT\\.[\\s&$>]*\\.1\\)[\\s&$>]*HTG\\(K\\)[\\s&$>]*=[\\s&$>]*\\.1"
+ },
+ {
+  "id": "smht-ec-regent-347-355",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ec/regent.f:347-355",
+  "file": "ec/regent.f",
+  "regex": "XWT=\\(D\\-XMN\\)/\\(XMX\\-XMN\\)[\\s\\S]{0,120}?IF\\(D\\.LE\\.XMN[\\s&$>]*\\.OR\\.[\\s&$>]*LESTB\\)[\\s&$>]*XWT[\\s&$>]*=[\\s&$>]*0\\.0[\\s\\S]{0,308}?HTG\\(K\\)=HTGR\\*\\(1\\.0\\-XWT\\)[\\s&$>]*\\+[\\s&$>]*XWT\\*HTG\\(K\\)[\\s\\S]{0,120}?IF\\(HTG\\(K\\)[\\s&$>]*\\.LT\\.[\\s&$>]*\\.1\\)[\\s&$>]*HTG\\(K\\)[\\s&$>]*=[\\s&$>]*\\.1"
+ },
+ {
+  "id": "smht-so-regent-393-401",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite so/regent.f:393-401",
+  "file": "so/regent.f",
+  "regex": "XWT=\\(D\\-XMN\\)/\\(XMX\\-XMN\\)[\\s\\S]{0,120}?IF\\(D\\.LE\\.XMN\\.OR\\.LESTB\\)[\\s&$>]*XWT[\\s&$>]*=[\\s&$>]*0\\.0[\\s\\S]{0,308}?HTG\\(K\\)=HTGR\\*\\(1\\.0\\-XWT\\)[\\s&$>]*\\+[\\s&$>]*XWT\\*HTG\\(K\\)[\\s\\S]{0,120}?IF\\(HTG\\(K\\)[\\s&$>]*\\.LT\\.[\\s&$>]*\\.1\\)[\\s&$>]*HTG\\(K\\)[\\s&$>]*=[\\s&$>]*\\.1"
+ },
+ {
+  "id": "smht-cr-regent-319-325",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite cr/regent.f:319-325",
+  "file": "cr/regent.f",
+  "regex": "XWT=\\(D\\-XMN\\)/\\(XMX\\-XMN\\)[\\s\\S]{0,120}?IF\\(D\\.LE\\.XMN[\\s&$>]*\\.OR\\.[\\s&$>]*LESTB\\)[\\s&$>]*XWT[\\s&$>]*=[\\s&$>]*0\\.0"
+ },
+ {
+  "id": "smht-ut-regent-358-366",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ut/regent.f:358-366",
+  "file": "ut/regent.f",
+  "regex": "XWT=\\(D\\-XMN\\)/\\(XMX\\-XMN\\)[\\s\\S]{0,120}?IF\\(D\\.LE\\.XMN[\\s&$>]*\\.OR\\.[\\s&$>]*LESTB\\)[\\s&$>]*XWT[\\s&$>]*=[\\s&$>]*0\\.0[\\s\\S]{0,308}?HTG\\(K\\)=HTGR\\*\\(1\\.0\\-XWT\\)[\\s&$>]*\\+[\\s&$>]*XWT\\*HTG\\(K\\)[\\s\\S]{0,120}?IF\\(HTG\\(K\\)[\\s&$>]*\\.LT\\.[\\s&$>]*\\.1\\)[\\s&$>]*HTG\\(K\\)[\\s&$>]*=[\\s&$>]*\\.1"
+ },
+ {
+  "id": "smht-ca-regent-222-243",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ca/regent.f:222-243",
+  "file": "ca/regent.f",
+  "regex": "XWT=\\(D\\-XMN\\)/\\(XMX\\-XMN\\)[\\s\\S]{0,120}?IF\\(D\\.LE\\.XMN[\\s&$>]*\\.OR\\.[\\s&$>]*LESTB\\)[\\s&$>]*XWT[\\s&$>]*=[\\s&$>]*0\\.0[\\s\\S]{0,399}?HTGR[\\s&$>]*=[\\s&$>]*HTGR[\\s\\S]{0,133}?HTGR[\\s&$>]*=[\\s&$>]*\\(HTGR[\\s&$>]*\\+[\\s&$>]*LTHG\\)/2\\.0[\\s\\S]{0,354}?HTG\\(K\\)=HTGR\\*\\(1\\.0\\-XWT\\)[\\s&$>]*\\+[\\s&$>]*XWT\\*HTG\\(K\\)[\\s\\S]{0,132}?IF\\(HTG\\(K\\)[\\s&$>]*\\.LT\\.[\\s&$>]*\\.1\\)[\\s&$>]*HTG\\(K\\)[\\s&$>]*=[\\s&$>]*\\.1"
+ },
+ {
+  "id": "smht-bm-regent-377-380",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite bm/regent.f:377-380",
+  "file": "bm/regent.f",
+  "regex": "IF\\(\\(H\\+HTG\\(K\\)\\)\\.GT\\.SIZCAP\\(ISPC,4\\)\\)THEN[\\s\\S]{0,120}?HTG\\(K\\)=SIZCAP\\(ISPC,4\\)\\-H[\\s\\S]{0,120}?IF\\(HTG\\(K\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HTG\\(K\\)=0\\.1"
+ },
+ {
+  "id": "smht-ca-regent-247-250",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ca/regent.f:247-250",
+  "file": "ca/regent.f",
+  "regex": "IF\\(\\(H\\+HTG\\(K\\)\\)\\.GT\\.SIZCAP\\(ISPC,4\\)\\)THEN[\\s\\S]{0,120}?HTG\\(K\\)=SIZCAP\\(ISPC,4\\)\\-H[\\s\\S]{0,120}?IF\\(HTG\\(K\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HTG\\(K\\)=0\\.1"
+ },
+ {
+  "id": "smht-wc-regent-298-301",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite wc/regent.f:298-301",
+  "file": "wc/regent.f",
+  "regex": "IF\\(\\(H\\+HTG\\(K\\)\\)\\.GT\\.SIZCAP\\(ISPC,4\\)\\)THEN[\\s\\S]{0,120}?HTG\\(K\\)=SIZCAP\\(ISPC,4\\)\\-H[\\s\\S]{0,120}?IF\\(HTG\\(K\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HTG\\(K\\)=0\\.1"
+ },
+ {
+  "id": "smht-ls-regent-99-99",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ls/regent.f:99",
+  "file": "ls/regent.f",
+  "regex": "DATA[\\s&$>]*REGYR/10\\.0/"
+ },
+ {
+  "id": "smht-ne-regent-99-99",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ne/regent.f:99",
+  "file": "ne/regent.f",
+  "regex": "DATA[\\s&$>]*REGYR/10\\.0/"
+ },
+ {
+  "id": "smht-canada-on-regent-79-79",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite canada/on/regent.f:79",
+  "file": "canada/on/regent.f",
+  "regex": "DATA[\\s&$>]*REGYR/10\\.0/"
+ },
+ {
+  "id": "smht-cs-regent-196-218",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite cs/regent.f:196-218",
+  "file": "cs/regent.f",
+  "regex": "MODE0=[\\s&$>]*0[\\s\\S]{0,120}?IVAR=2[\\s\\S]{0,470}?HTGR[\\s&$>]*=[\\s&$>]*0\\.10[\\s\\S]{0,171}?MODE0=9[\\s\\S]{0,147}?H=HT\\(I\\)[\\s\\S]{0,120}?CALL[\\s&$>]*HTCALC[\\s&$>]*\\(MODE0,IVAR,ISPC,SITEAR\\(ISPC\\),YRS,H,AGET,HTMAX,[\\s&$>]*HTGR,JOSTND,DEBUG\\)"
+ },
+ {
+  "id": "smht-ls-regent-195-217",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ls/regent.f:195-217",
+  "file": "ls/regent.f",
+  "regex": "MODE0=[\\s&$>]*0[\\s\\S]{0,120}?IVAR=1[\\s\\S]{0,394}?IF\\(HTMAX\\-H\\.LE\\.1\\.\\)[\\s&$>]*THEN[\\s\\S]{0,188}?HTGR[\\s&$>]*=[\\s&$>]*0\\.10[\\s\\S]{0,218}?H=HT\\(I\\)[\\s\\S]{0,120}?CALL[\\s&$>]*HTCALC[\\s&$>]*\\(MODE0,IVAR,ISPC,SITEAR\\(ISPC\\),YRS,H,AGET,HTMAX,"
+ },
+ {
+  "id": "smht-ne-regent-195-216",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ne/regent.f:195-216",
+  "file": "ne/regent.f",
+  "regex": "MODE0=[\\s&$>]*0[\\s\\S]{0,120}?IVAR=3[\\s\\S]{0,470}?HTGR[\\s&$>]*=[\\s&$>]*0\\.10[\\s\\S]{0,171}?MODE0=9[\\s\\S]{0,147}?H=HT\\(I\\)[\\s\\S]{0,120}?CALL[\\s&$>]*HTCALC[\\s&$>]*\\(MODE0,IVAR,ISPC,SITEAR\\(ISPC\\),YRS,H,AGET,HTMAX,"
+ },
+ {
+  "id": "smht-canada-on-regent-176-218",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite canada/on/regent.f:176-218",
+  "file": "canada/on/regent.f",
+  "regex": "MODE0=[\\s&$>]*0[\\s\\S]{0,120}?IVAR=3[\\s\\S]{0,1213}?HTGR[\\s&$>]*=[\\s&$>]*0\\.10[\\s\\S]{0,171}?MODE0=9[\\s\\S]{0,177}?P2=PCT\\(I\\)[\\s\\S]{0,120}?CALL[\\s&$>]*HTCALC[\\s&$>]*\\(MODE0,IVAR,ISPC,SITEAR\\(ISPC\\),BA,YRS,H,AGET,HTMAX,"
+ },
+ {
+  "id": "smht-sn-regent-206-224",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite sn/regent.f:206-224",
+  "file": "sn/regent.f",
+  "regex": "MODE0=[\\s&$>]*0[\\s\\S]{0,120}?AGET=0\\.[\\s\\S]{0,402}?HTGR[\\s&$>]*=[\\s&$>]*0\\.10[\\s\\S]{0,171}?MODE9=[\\s&$>]*9[\\s\\S]{0,120}?HTGR=0\\.[\\s\\S]{0,120}?CALL[\\s&$>]*HTCALC[\\s&$>]*\\(MODE9,ISPC,AGET,H,HTMAX,HTGR,JOSTND,DEBUG\\)"
+ },
+ {
+  "id": "smht-cs-regent-134-134",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite cs/regent.f:134",
+  "file": "cs/regent.f",
+  "regex": "SCALE=[\\s&$>]*FNT/REGYR"
+ },
+ {
+  "id": "smht-cs-regent-225-225",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite cs/regent.f:225",
+  "file": "cs/regent.f",
+  "regex": "HTGR[\\s&$>]*=HTGR\\*CON\\*SCALE\\*HGADJ\\(ISPC\\)\\*XRHGRO"
+ },
+ {
+  "id": "smht-sn-regent-134-134",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite sn/regent.f:134",
+  "file": "sn/regent.f",
+  "regex": "SCALE=[\\s&$>]*FNT/REGYR"
+ },
+ {
+  "id": "smht-sn-regent-233-233",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite sn/regent.f:233",
+  "file": "sn/regent.f",
+  "regex": "HTGR[\\s&$>]*=HTGR\\*CON\\*SCALE\\*HGADJ\\(ISPC\\)\\*XRHGRO"
+ },
+ {
+  "id": "smht-cs-regent-233-239",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite cs/regent.f:233-239",
+  "file": "cs/regent.f",
+  "regex": "CALL[\\s&$>]*BALMOD\\(ISPC,D,BAL,BA,GMOD,DEBUG\\)[\\s\\S]{0,219}?RELHTA=0\\.[\\s\\S]{0,120}?IF\\(AVH[\\s&$>]*\\.GT\\.[\\s&$>]*0\\.\\)RELHTA=MIN\\(\\(HT\\(I\\)/AVH\\),1\\.0\\)[\\s\\S]{0,120}?GMOD=1\\.0\\-\\(\\(1\\.0\\-GMOD\\)\\*\\(1\\.0\\-RELHTA\\)\\)[\\s\\S]{0,120}?HTGR=HTGR\\*GMOD"
+ },
+ {
+  "id": "smht-ls-regent-233-240",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ls/regent.f:233-240",
+  "file": "ls/regent.f",
+  "regex": "CALL[\\s&$>]*BALMOD\\(ISPC,D,BA,RMSQD,GMOD,DEBUG\\)[\\s\\S]{0,230}?RELHTA=0\\.[\\s\\S]{0,120}?IF\\(AVH[\\s&$>]*\\.GT\\.[\\s&$>]*0\\.\\)RELHTA=MIN\\(\\(HT\\(I\\)/AVH\\),1\\.0\\)[\\s\\S]{0,120}?GMOD=1\\.0\\-\\(\\(1\\.0\\-GMOD\\)\\*\\(1\\.0\\-RELHTA\\)\\)[\\s\\S]{0,120}?HTGR=HTGR\\*GMOD"
+ },
+ {
+  "id": "smht-ne-regent-232-238",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ne/regent.f:232-238",
+  "file": "ne/regent.f",
+  "regex": "CALL[\\s&$>]*BALMOD\\(ISPC,D,GMOD\\)[\\s\\S]{0,219}?RELHTA=0\\.[\\s\\S]{0,120}?IF\\(AVH[\\s&$>]*\\.GT\\.[\\s&$>]*0\\.\\)RELHTA=MIN\\(\\(HT\\(I\\)/AVH\\),1\\.0\\)[\\s\\S]{0,120}?GMOD=1\\.0\\-\\(\\(1\\.0\\-GMOD\\)\\*\\(1\\.0\\-RELHTA\\)\\)[\\s\\S]{0,120}?HTGR=HTGR\\*GMOD"
+ },
+ {
+  "id": "smht-canada-on-regent-234-241",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite canada/on/regent.f:234-241",
+  "file": "canada/on/regent.f",
+  "regex": "CALL[\\s&$>]*BALMOD\\(ISPC,D,BA,RMSQD,GMOD,DEBUG\\)[\\s\\S]{0,232}?RELHTA=0\\.[\\s\\S]{0,120}?IF\\(AVH[\\s&$>]*\\.GT\\.[\\s&$>]*0\\.\\)RELHTA=MIN\\(\\(HT\\(I\\)/AVH\\),1\\.0\\)[\\s\\S]{0,120}?GMOD=1\\.0\\-\\(\\(1\\.0\\-GMOD\\)\\*\\(1\\.0\\-RELHTA\\)\\)[\\s\\S]{0,120}?HTGR=HTGR\\*GMOD"
+ },
+ {
+  "id": "smht-canada-on-htcalc-346-362",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite canada/on/htcalc.f:346-362",
+  "file": "canada/on/htcalc.f",
+  "regex": "INDX[\\s&$>]*=[\\s&$>]*MAPLS\\(ISPC\\)[\\s&$>]*![\\s&$>]*based[\\s&$>]*on[\\s&$>]*LS[\\s&$>]*only[\\s\\S]{0,121}?B1=[\\s&$>]*LTBHEC\\(1,INDX\\)[\\s\\S]{0,170}?B4=[\\s&$>]*LTBHEC\\(4,INDX\\)[\\s\\S]{0,120}?B5=[\\s&$>]*LTBHEC\\(5,INDX\\)[\\s\\S]{0,260}?HTMAX=\\(B1\\*SI\\*\\*B2\\)[\\s\\S]{0,187}?IF\\(HTMAX\\-H\\.LE\\.1\\.\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*900"
+ },
+ {
+  "id": "smht-canada-on-htcalc-391-393",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite canada/on/htcalc.f:391-393",
+  "file": "canada/on/htcalc.f",
+  "regex": "BAL=BA\\*\\(100\\.0\\-PCT1\\)\\*0\\.01[\\s\\S]{0,120}?CALL[\\s&$>]*ONSTHG[\\s&$>]*\\(HTG1,[\\s&$>]*ISPC,[\\s&$>]*D,[\\s&$>]*H,[\\s&$>]*SI,[\\s&$>]*BAL\\)[\\s\\S]{0,120}?HTG1[\\s&$>]*=[\\s&$>]*HTG1\\*YRS"
+ },
+ {
+  "id": "smht-cs-regent-98-98",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite cs/regent.f:98",
+  "file": "cs/regent.f",
+  "regex": "DATA[\\s&$>]*XMIN[\\s&$>]*/[\\s&$>]*MAXSP\\*3\\.0[\\s&$>]*/,[\\s&$>]*XMAX/[\\s&$>]*MAXSP\\*5\\.0[\\s&$>]*/"
+ },
+ {
+  "id": "smht-ne-regent-98-98",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ne/regent.f:98",
+  "file": "ne/regent.f",
+  "regex": "DATA[\\s&$>]*XMIN[\\s&$>]*/[\\s&$>]*MAXSP\\*1\\.5[\\s&$>]*/,[\\s&$>]*XMAX/[\\s&$>]*MAXSP\\*5\\.0[\\s&$>]*/"
+ },
+ {
+  "id": "smht-sn-regent-98-98",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite sn/regent.f:98",
+  "file": "sn/regent.f",
+  "regex": "DATA[\\s&$>]*XMIN[\\s&$>]*/[\\s&$>]*MAXSP\\*1\\.0[\\s&$>]*/,[\\s&$>]*XMAX/[\\s&$>]*MAXSP\\*3\\.0[\\s&$>]*/"
+ },
+ {
+  "id": "smht-canada-on-regent-78-78",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite canada/on/regent.f:78",
+  "file": "canada/on/regent.f",
+  "regex": "DATA[\\s&$>]*XMIN[\\s&$>]*/[\\s&$>]*MAXSP\\*3\\.15[\\s&$>]*/,[\\s&$>]*XMAX/[\\s&$>]*MAXSP\\*4\\.72[\\s&$>]*/"
+ },
+ {
+  "id": "smht-cs-regent-261-267",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite cs/regent.f:261-267",
+  "file": "cs/regent.f",
+  "regex": "RAN=0\\.[\\s\\S]{0,120}?IF\\(DGSD[\\s&$>]*\\.GE\\.[\\s&$>]*1\\.0\\)[\\s&$>]*THEN[\\s\\S]{0,137}?RAN[\\s&$>]*=[\\s&$>]*BACHLO\\(0\\.0,1\\.0,RANN\\)[\\s\\S]{0,120}?IF\\(RAN\\.LT\\.\\-1\\.0[\\s&$>]*\\.OR\\.[\\s&$>]*RAN\\.GT\\.1\\.0\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*3[\\s\\S]{0,132}?HTGR[\\s&$>]*=[\\s&$>]*HTGR[\\s&$>]*\\+[\\s&$>]*RAN\\*0\\.1\\*HTGR"
+ },
+ {
+  "id": "smht-sn-regent-254-260",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite sn/regent.f:254-260",
+  "file": "sn/regent.f",
+  "regex": "RAN=0\\.[\\s\\S]{0,120}?IF\\(DGSD[\\s&$>]*\\.GE\\.[\\s&$>]*1\\.0\\)[\\s&$>]*THEN[\\s\\S]{0,137}?RAN[\\s&$>]*=[\\s&$>]*BACHLO\\(0\\.0,1\\.0,RANN\\)[\\s\\S]{0,120}?IF\\(RAN\\.LT\\.\\-1\\.0[\\s&$>]*\\.OR\\.[\\s&$>]*RAN\\.GT\\.1\\.0\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*3[\\s\\S]{0,132}?HTGR[\\s&$>]*=[\\s&$>]*HTGR[\\s&$>]*\\+[\\s&$>]*RAN\\*0\\.1\\*HTGR"
+ },
+ {
+  "id": "smht-cs-regent-248-282",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite cs/regent.f:248-282",
+  "file": "cs/regent.f",
+  "regex": "XWT=\\(D\\-XMN\\)/\\(XMX\\-XMN\\)[\\s\\S]{0,120}?IF\\(D\\.LE\\.XMN[\\s&$>]*\\.OR\\.[\\s&$>]*LESTB\\)[\\s&$>]*XWT[\\s&$>]*=[\\s&$>]*0\\.0[\\s\\S]{0,551}?IF\\(RAN\\.LT\\.\\-1\\.0[\\s&$>]*\\.OR\\.[\\s&$>]*RAN\\.GT\\.1\\.0\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*3[\\s\\S]{0,132}?HTGR[\\s&$>]*=[\\s&$>]*HTGR[\\s&$>]*\\+[\\s&$>]*RAN\\*0\\.1\\*HTGR[\\s\\S]{0,416}?HTG\\(K\\)=SIZCAP\\(ISPC,4\\)\\-H[\\s\\S]{0,120}?IF\\(HTG\\(K\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HTG\\(K\\)=0\\.1"
+ },
+ {
+  "id": "smht-ls-regent-249-281",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ls/regent.f:249-281",
+  "file": "ls/regent.f",
+  "regex": "XWT=\\(D\\-XMN\\)/\\(XMX\\-XMN\\)[\\s\\S]{0,120}?IF\\(D\\.LE\\.XMN[\\s&$>]*\\.OR\\.[\\s&$>]*LESTB\\)[\\s&$>]*XWT[\\s&$>]*=[\\s&$>]*0\\.0[\\s\\S]{0,516}?RAN[\\s&$>]*=[\\s&$>]*BACHLO\\(0\\.0,1\\.0,RANN\\)[\\s\\S]{0,120}?IF\\(RAN\\.LT\\.\\-1\\.0[\\s&$>]*\\.OR\\.[\\s&$>]*RAN\\.GT\\.1\\.0\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*3[\\s\\S]{0,418}?IF\\(\\(H\\+HTG\\(K\\)\\)\\.GT\\.SIZCAP\\(ISPC,4\\)\\)THEN[\\s\\S]{0,120}?HTG\\(K\\)=SIZCAP\\(ISPC,4\\)\\-H"
+ },
+ {
+  "id": "smht-ne-regent-247-279",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ne/regent.f:247-279",
+  "file": "ne/regent.f",
+  "regex": "XWT=\\(D\\-XMN\\)/\\(XMX\\-XMN\\)[\\s\\S]{0,120}?IF\\(D\\.LE\\.XMN[\\s&$>]*\\.OR\\.[\\s&$>]*LESTB\\)[\\s&$>]*XWT[\\s&$>]*=[\\s&$>]*0\\.0[\\s\\S]{0,516}?RAN[\\s&$>]*=[\\s&$>]*BACHLO\\(0\\.0,1\\.0,RANN\\)[\\s\\S]{0,120}?IF\\(RAN\\.LT\\.\\-1\\.0[\\s&$>]*\\.OR\\.[\\s&$>]*RAN\\.GT\\.1\\.0\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*3[\\s\\S]{0,418}?IF\\(\\(H\\+HTG\\(K\\)\\)\\.GT\\.SIZCAP\\(ISPC,4\\)\\)THEN[\\s\\S]{0,120}?HTG\\(K\\)=SIZCAP\\(ISPC,4\\)\\-H"
+ },
+ {
+  "id": "smht-canada-on-regent-250-282",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite canada/on/regent.f:250-282",
+  "file": "canada/on/regent.f",
+  "regex": "XWT=\\(D\\-XMN\\)/\\(XMX\\-XMN\\)[\\s\\S]{0,120}?IF\\(D\\.LE\\.XMN[\\s&$>]*\\.OR\\.[\\s&$>]*LESTB\\)[\\s&$>]*XWT[\\s&$>]*=[\\s&$>]*0\\.0[\\s\\S]{0,517}?RAN[\\s&$>]*=[\\s&$>]*BACHLO\\(0\\.0,1\\.0,RANN\\)[\\s\\S]{0,120}?IF\\(RAN\\.LT\\.\\-1\\.0[\\s&$>]*\\.OR\\.[\\s&$>]*RAN\\.GT\\.1\\.0\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*3[\\s\\S]{0,419}?IF\\(\\(H\\+HTG\\(K\\)\\)\\.GT\\.SIZCAP\\(ISPC,4\\)\\)THEN[\\s\\S]{0,120}?HTG\\(K\\)=SIZCAP\\(ISPC,4\\)\\-H"
+ },
+ {
+  "id": "smht-sn-regent-241-275",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite sn/regent.f:241-275",
+  "file": "sn/regent.f",
+  "regex": "XWT=\\(D\\-XMN\\)/\\(XMX\\-XMN\\)[\\s\\S]{0,120}?IF\\(D\\.LE\\.XMN[\\s&$>]*\\.OR\\.[\\s&$>]*LESTB\\)[\\s&$>]*XWT[\\s&$>]*=[\\s&$>]*0\\.0[\\s\\S]{0,551}?IF\\(RAN\\.LT\\.\\-1\\.0[\\s&$>]*\\.OR\\.[\\s&$>]*RAN\\.GT\\.1\\.0\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*3[\\s\\S]{0,132}?HTGR[\\s&$>]*=[\\s&$>]*HTGR[\\s&$>]*\\+[\\s&$>]*RAN\\*0\\.1\\*HTGR[\\s\\S]{0,416}?HTG\\(K\\)=SIZCAP\\(ISPC,4\\)\\-H[\\s\\S]{0,120}?IF\\(HTG\\(K\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HTG\\(K\\)=0\\.1"
+ },
+ {
+  "id": "smht-cs-regent-159-159",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite cs/regent.f:159",
+  "file": "cs/regent.f",
+  "regex": "IF\\(D[\\s&$>]*\\.GE\\.[\\s&$>]*XMX\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*25"
+ },
+ {
+  "id": "smht-canada-on-onsthg-102-125",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite canada/on/onsthg.f:102-125",
+  "file": "canada/on/onsthg.f",
+  "regex": "![\\s&$>]*need[\\s&$>]*SI[\\s&$>]*[\\s&$>]*BAL[\\s\\S]{0,121}?HM[\\s&$>]*[\\s&$>]*[\\s&$>]*=[\\s&$>]*MAX\\(0\\.05,[\\s&$>]*HT[\\s&$>]*\\*[\\s&$>]*FTtoM\\)[\\s\\S]{0,195}?KSP[\\s&$>]*=[\\s&$>]*OSPMAP\\(ISPC\\)[\\s\\S]{0,121}?HTG[\\s&$>]*=[\\s&$>]*\\+[\\s&$>]*[\\s&$>]*B00\\(KSP\\)[\\s&$>]*\\+[\\s&$>]*\\(B01\\(KSP\\)[\\s&$>]*[\\s&$>]*\\*[\\s&$>]*LHM\\)[\\s&$>]*\\+[\\s&$>]*\\(B02\\(KSP\\)[\\s&$>]*[\\s&$>]*\\*[\\s&$>]*HM\\)[\\s&$>]*\\+[\\s&$>]*\\(BSI\\(KSP\\)[\\s&$>]*[\\s&$>]*\\*[\\s&$>]*SIM\\)[\\s&$>]*\\+[\\s&$>]*\\(BBAL\\(KSP\\)[\\s&$>]*\\*[\\s&$>]*BALM\\)[\\s\\S]{0,329}?HTG[\\s&$>]*=[\\s&$>]*MIN\\(MAX\\(HTG,0\\.0001\\),B95\\(KSP\\)\\)[\\s\\S]{0,120}?HTG[\\s&$>]*=[\\s&$>]*HTG[\\s&$>]*\\*[\\s&$>]*MtoFT"
+ },
+ {
+  "id": "smht-canada-on-onsthg-44-100",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite canada/on/onsthg.f:44-100",
+  "file": "canada/on/onsthg.f",
+  "regex": "DATA[\\s&$>]*OSPMAP/[\\s&$>]*5,[\\s&$>]*[\\s&$>]*5,[\\s&$>]*[\\s&$>]*3,[\\s&$>]*[\\s&$>]*4,[\\s&$>]*[\\s&$>]*1,[\\s&$>]*[\\s&$>]*7,[\\s&$>]*[\\s&$>]*8,[\\s&$>]*12,[\\s&$>]*[\\s&$>]*9,[\\s&$>]*14,[\\s&$>]*[\\s&$>]*!10[\\s&$>]*13,[\\s&$>]*11,[\\s&$>]*28,[\\s&$>]*28,[\\s&$>]*26,[\\s&$>]*26,[\\s&$>]*25,[\\s&$>]*27,[\\s&$>]*16,[\\s&$>]*23,[\\s&$>]*[\\s&$>]*!20[\\s&$>]*26,[\\s&$>]*26,[\\s&$>]*26,[\\s&$>]*17,[\\s&$>]*26,[\\s&$>]*15,[\\s&$>]*27,[\\s&$>]*21,[\\s&$>]*26,[\\s&$>]*26,[\\s&$>]*[\\s&$>]*!30[\\s&$>]*26,[\\s&$>]*26,[\\s&$>]*26,[\\s&$>]*19,[\\s&$>]*26,[\\s&$>]*26,[\\s&$>]*25,[\\s&$>]*25,[\\s&$>]*25,[\\s&$>]*25,[\\s&$>]*[\\s&$>]*!40[\\s&$>]*24,[\\s&$>]*25,[\\s&$>]*18,[\\s&$>]*26,[\\s&$>]*26,[\\s&$>]*26,[\\s&$>]*22,[\\s&$>]*25,[\\s&$>]*26,[\\s&$>]*27,[\\s&$>]*[\\s&$>]*!50[\\s&$>]*27,[\\s&$>]*27,[\\s&$>]*22,[\\s&$>]*26,[\\s&$>]*27,[\\s&$>]*27,[\\s&$>]*27,[\\s&$>]*26,[\\s&$>]*26,[\\s&$>]*26,[\\s&$>]*[\\s&$>]*!60[\\s&$>]*26,[\\s&$>]*26,[\\s&$>]*26,[\\s&$>]*25,[\\s&$>]*25,[\\s&$>]*25,[\\s&$>]*26,[\\s&$>]*26,[\\s&$>]*[\\s&$>]*6,[\\s&$>]*[\\s&$>]*2,[\\s&$>]*[\\s&$>]*!70[\\s&$>]*8,[\\s&$>]*10[\\s&$>]*/[\\s\\S]{0,121}?DATA[\\s&$>]*B00[\\s&$>]*/[\\s&$>]*\\-1\\.9993,[\\s&$>]*\\-1\\.3753,[\\s&$>]*\\-2\\.0527,[\\s&$>]*\\-1\\.3663,[\\s&$>]*\\-1\\.4402,[\\s&$>]*\\-1\\.4816,[\\s&$>]*\\-1\\.5004,[\\s&$>]*\\-1\\.3797,[\\s&$>]*\\-1\\.8352,[\\s&$>]*\\-1\\.6827,[\\s&$>]*\\-2\\.7735,[\\s&$>]*\\-2\\.1128,[\\s&$>]*\\-2\\.7253,[\\s&$>]*\\-2\\.4774,[\\s&$>]*\\-2\\.9713,[\\s&$>]*\\-1\\.289,[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*\\-1\\.1884,[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*\\-3\\.7302,[\\s&$>]*\\-6\\.1703,[\\s&$>]*\\-3\\.4377,[\\s&$>]*\\-2\\.1056,[\\s&$>]*\\-2\\.1276,[\\s&$>]*\\-0\\.7405,[\\s&$>]*\\-2\\.9186,[\\s&$>]*\\-2\\.5740[\\s&$>]*/[\\s\\S]{0,437}?DATA[\\s&$>]*B02[\\s&$>]*/[\\s&$>]*\\-0\\.1190,[\\s&$>]*\\-0\\.1190,[\\s&$>]*\\-0\\.1793,[\\s&$>]*\\-0\\.1793,[\\s&$>]*\\-0\\.1252,[\\s&$>]*\\-0\\.1252,[\\s&$>]*\\-0\\.1630,[\\s&$>]*\\-0\\.1630,[\\s&$>]*\\-0\\.1920,[\\s&$>]*\\-0\\.1920,[\\s&$>]*\\-0\\.1382,[\\s&$>]*\\-0\\.1941,[\\s&$>]*\\-0\\.6667,[\\s&$>]*\\-0\\.1098,[\\s&$>]*\\-0\\.0982,[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*\\-0\\.0581,[\\s&$>]*\\-0\\.1922,[\\s&$>]*\\-0\\.0720,[\\s&$>]*\\-0\\.0720,[\\s&$>]*\\-0\\.4647,[\\s&$>]*\\-0\\.9504,[\\s&$>]*\\-0\\.5959,[\\s&$>]*\\-0\\.1106,[\\s&$>]*\\-0\\.1240,[\\s&$>]*\\-0\\.1839,[\\s&$>]*\\-0\\.0901,[\\s&$>]*\\-0\\.1927[\\s&$>]*/[\\s\\S]{0,121}?DATA[\\s&$>]*BBAL[\\s&$>]*/[\\s&$>]*\\-0\\.0106,[\\s&$>]*\\-0\\.0106,[\\s&$>]*\\-0\\.0101,[\\s&$>]*\\-0\\.0101,[\\s&$>]*\\-0\\.0346,[\\s&$>]*\\-0\\.0346,[\\s&$>]*\\-0\\.0604,[\\s&$>]*\\-0\\.0604,[\\s&$>]*\\-0\\.0303,[\\s&$>]*\\-0\\.0303,[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*\\-0\\.0142,[\\s&$>]*\\-0\\.0140,[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*\\-0\\.0655,[\\s&$>]*\\-0\\.0324,[\\s&$>]*\\-0\\.0994,[\\s&$>]*\\-0\\.0227,[\\s&$>]*\\-0\\.1127,[\\s&$>]*\\-0\\.1127,[\\s&$>]*\\-0\\.0717,[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*\\-0\\.0526,[\\s&$>]*\\-0\\.0722,[\\s&$>]*\\-0\\.0474,[\\s&$>]*\\-0\\.0633,[\\s&$>]*\\-0\\.0742[\\s&$>]*/[\\s\\S]{0,121}?DATA[\\s&$>]*BSI[\\s&$>]*/[\\s&$>]*0\\.0033,[\\s&$>]*[\\s&$>]*0\\.0033,[\\s&$>]*[\\s&$>]*0\\.0212,[\\s&$>]*[\\s&$>]*0\\.0212,[\\s&$>]*[\\s&$>]*0\\.0379,[\\s&$>]*0\\.0379,[\\s&$>]*[\\s&$>]*0\\.0164,[\\s&$>]*[\\s&$>]*0\\.0164,[\\s&$>]*[\\s&$>]*0\\.0372,[\\s&$>]*[\\s&$>]*0\\.0372,[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0495,[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0152,[\\s&$>]*[\\s&$>]*0\\.0148,[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0463,[\\s&$>]*[\\s&$>]*0\\.0916[\\s&$>]*/[\\s\\S]{0,121}?DATA[\\s&$>]*B95[\\s&$>]*/[\\s&$>]*0\\.5200,[\\s&$>]*[\\s&$>]*0\\.5200,[\\s&$>]*[\\s&$>]*0\\.7315,[\\s&$>]*[\\s&$>]*0\\.7315,[\\s&$>]*[\\s&$>]*0\\.5725,[\\s&$>]*0\\.5725,[\\s&$>]*[\\s&$>]*0\\.5100,[\\s&$>]*[\\s&$>]*0\\.5100,[\\s&$>]*[\\s&$>]*0\\.3340,[\\s&$>]*[\\s&$>]*0\\.3340,[\\s&$>]*0\\.1800,[\\s&$>]*[\\s&$>]*0\\.4886,[\\s&$>]*[\\s&$>]*0\\.3189,[\\s&$>]*[\\s&$>]*0\\.5500,[\\s&$>]*[\\s&$>]*0\\.5300,[\\s&$>]*0\\.5080,[\\s&$>]*[\\s&$>]*0\\.6000,[\\s&$>]*[\\s&$>]*0\\.5320,[\\s&$>]*[\\s&$>]*0\\.4260,[\\s&$>]*[\\s&$>]*0\\.4260,[\\s&$>]*0\\.4600,[\\s&$>]*[\\s&$>]*0\\.6620,[\\s&$>]*[\\s&$>]*0\\.8300,[\\s&$>]*[\\s&$>]*0\\.6860,[\\s&$>]*[\\s&$>]*0\\.6860,[\\s&$>]*0\\.6000,[\\s&$>]*[\\s&$>]*0\\.5300,[\\s&$>]*[\\s&$>]*0\\.3340[\\s&$>]*/"
+ },
+ {
+  "id": "smht-ak-htcalc-111-134",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ak/htcalc.f:111-134",
+  "file": "ak/htcalc.f",
+  "regex": "XSITE=SITEAR\\(ISPC\\)[\\s\\S]{0,151}?B1[\\s&$>]*=[\\s&$>]*1\\.5469[\\s\\S]{0,245}?C2[\\s&$>]*=[\\s&$>]*HEGYI2\\(ISPC\\)[\\s\\S]{0,120}?C3[\\s&$>]*=[\\s&$>]*HEGYI3\\(ISPC\\)[\\s\\S]{0,219}?CASE[\\s&$>]*DEFAULT[\\s\\S]{0,120}?HTMAX[\\s&$>]*=[\\s&$>]*\\(C1\\*XSITE\\)"
+ },
+ {
+  "id": "smht-ak-htcalc-149-165",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ak/htcalc.f:149-165",
+  "file": "ak/htcalc.f",
+  "regex": "IF\\(N[\\s&$>]*\\.EQ\\.[\\s&$>]*0\\)[\\s&$>]*THEN[\\s\\S]{0,145}?SELECT[\\s&$>]*CASE\\(ISPC\\)[\\s\\S]{0,120}?CASE\\(8,11,12\\)[\\s\\S]{0,120}?AGET[\\s&$>]*=[\\s&$>]*1\\./B3\\*\\(ALOG\\(1\\-\\(\\(H\\)/B1/XSITE\\*\\*B2\\)\\*\\*\\(1\\./B4/XSITE\\*\\*B5\\)\\)\\)[\\s\\S]{0,302}?CASE[\\s&$>]*DEFAULT[\\s\\S]{0,120}?AGET[\\s&$>]*=[\\s&$>]*1/C2\\*LOG\\(1\\-\\(\\(H\\)/C1/XSITE\\)\\*\\*\\(1/C3\\)\\)"
+ },
+ {
+  "id": "smht-ak-htcalc-197-224",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ak/htcalc.f:197-224",
+  "file": "ak/htcalc.f",
+  "regex": "SELECT[\\s&$>]*CASE\\(ISPC\\)[\\s\\S]{0,120}?CASE\\(8,11,12\\)[\\s\\S]{0,255}?HTG[\\s&$>]*=[\\s&$>]*H2[\\s&$>]*\\-[\\s&$>]*H1[\\s\\S]{0,339}?CASE[\\s&$>]*DEFAULT[\\s\\S]{0,167}?H2[\\s&$>]*=[\\s&$>]*C1\\*XSITE\\*\\(1\\-EXP\\(C2\\*\\(AGET[\\s&$>]*\\+[\\s&$>]*10\\.0\\)\\)\\)\\*\\*C3[\\s\\S]{0,120}?HTG[\\s&$>]*=[\\s&$>]*H2[\\s&$>]*\\-[\\s&$>]*H1"
+ },
+ {
+  "id": "smht-ak-htcalc-142-142",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ak/htcalc.f:142",
+  "file": "ak/htcalc.f",
+  "regex": "IF\\(HTMAX\\-H\\.LE\\.1\\.\\)[\\s&$>]*GOTO[\\s&$>]*900"
+ },
+ {
+  "id": "smht-ak-regent-199-199",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ak/regent.f:199",
+  "file": "ak/regent.f",
+  "regex": "SCALE1=FNT/REGYR"
+ },
+ {
+  "id": "smht-ak-regent-265-293",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ak/regent.f:265-293",
+  "file": "ak/regent.f",
+  "regex": "MODE0=[\\s&$>]*0[\\s\\S]{0,120}?AGET=[\\s&$>]*0\\.0[\\s\\S]{0,486}?HTGR[\\s&$>]*=[\\s&$>]*0\\.10[\\s\\S]{0,148}?MODE2=[\\s&$>]*2[\\s\\S]{0,279}?IF\\(\\(ZZRAN[\\s&$>]*\\.GT\\.[\\s&$>]*0\\.5\\)[\\s&$>]*\\.OR\\.[\\s&$>]*\\(ZZRAN[\\s&$>]*\\.LT\\.[\\s&$>]*\\-2\\.0\\)\\)[\\s&$>]*GOTO[\\s&$>]*4[\\s\\S]{0,229}?HTGR[\\s&$>]*=[\\s&$>]*\\(HTGR[\\s&$>]*\\+ZZRAN\\*0\\.1\\)\\*XRHGRO[\\s&$>]*\\*[\\s&$>]*SCALE1[\\s&$>]*\\*[\\s&$>]*CON"
+ },
+ {
+  "id": "smht-ak-regent-143-153",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ak/regent.f:143-153",
+  "file": "ak/regent.f",
+  "regex": "DATA[\\s&$>]*XMIN[\\s&$>]*/[\\s&$>]*1\\.0,[\\s&$>]*1\\.0,[\\s&$>]*1\\.0,[\\s&$>]*1\\.0,[\\s&$>]*1\\.0,[\\s&$>]*1\\.0,[\\s&$>]*1\\.0,[\\s&$>]*1\\.0,[\\s&$>]*1\\.0,[\\s&$>]*1\\.0,[\\s&$>]*1\\.0,[\\s&$>]*1\\.0,[\\s&$>]*1\\.0,[\\s&$>]*1\\.0,[\\s&$>]*1\\.0,[\\s&$>]*1\\.0,[\\s&$>]*1\\.0,[\\s&$>]*1\\.0,[\\s&$>]*1\\.0,[\\s&$>]*1\\.0,[\\s&$>]*1\\.0,[\\s&$>]*1\\.0,[\\s&$>]*1\\.0/[\\s\\S]{0,121}?DATA[\\s&$>]*XMAX[\\s&$>]*/[\\s&$>]*5\\.0,[\\s&$>]*5\\.0,[\\s&$>]*8\\.0,[\\s&$>]*3\\.0,[\\s&$>]*3\\.0,[\\s&$>]*3\\.0,[\\s&$>]*3\\.0,[\\s&$>]*5\\.0,[\\s&$>]*8\\.0,[\\s&$>]*8\\.0,[\\s&$>]*7\\.0,[\\s&$>]*8\\.0,[\\s&$>]*3\\.0,[\\s&$>]*3\\.0,[\\s&$>]*3\\.0,[\\s&$>]*3\\.0,[\\s&$>]*3\\.0,[\\s&$>]*3\\.0,[\\s&$>]*3\\.0,[\\s&$>]*3\\.0,[\\s&$>]*3\\.0,[\\s&$>]*3\\.0,[\\s&$>]*3\\.0/"
+ },
+ {
+  "id": "smht-ak-regent-300-305",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ak/regent.f:300-305",
+  "file": "ak/regent.f",
+  "regex": "XWT=\\(D\\-XMN\\)/\\(XMX\\-XMN\\)[\\s\\S]{0,120}?XDWT=\\(D\\-XMN\\)/\\(DGMAX\\(ISPC\\)\\-XMN\\)[\\s\\S]{0,120}?IF\\(D\\.LE\\.XMN\\.OR\\.LESTB\\)[\\s&$>]*THEN[\\s\\S]{0,120}?XWT[\\s&$>]*=[\\s&$>]*0\\.0[\\s\\S]{0,120}?XDWT[\\s&$>]*=[\\s&$>]*0\\.0"
+ },
+ {
+  "id": "smht-ak-regent-330-334",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ak/regent.f:330-334",
+  "file": "ak/regent.f",
+  "regex": "IF\\(\\(H\\+HTG\\(K\\)\\)\\.GT\\.SIZCAP\\(ISPC,4\\)\\)THEN[\\s\\S]{0,120}?HTG\\(K\\)=SIZCAP\\(ISPC,4\\)\\-H[\\s\\S]{0,120}?IF\\(HTG\\(K\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HTG\\(K\\)=0\\.1"
+ },
+ {
+  "id": "smht-nc-regent-95-97",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite nc/regent.f:95-97",
+  "file": "nc/regent.f",
+  "regex": "DATA[\\s&$>]*XMAX/[\\s&$>]*11\\*5\\.0,[\\s&$>]*10\\.0[\\s&$>]*/,[\\s&$>]*[\\s&$>]*XMIN/[\\s&$>]*12\\*2\\.0[\\s&$>]*/[\\s\\S]{0,120}?DATA[\\s&$>]*DGMIN/11\\*3\\.0,[\\s&$>]*7\\.0/[\\s\\S]{0,120}?DATA[\\s&$>]*REGYR/5\\.0/"
+ },
+ {
+  "id": "smht-nc-htgr5-38-73",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite nc/htgr5.f:38-73",
+  "file": "nc/htgr5.f",
+  "regex": "IF\\(IMETH\\(ISP\\)[\\s&$>]*\\.EQ\\.[\\s&$>]*2\\)[\\s&$>]*THEN[\\s\\S]{0,120}?IF\\(BAA[\\s&$>]*\\.LE\\.[\\s&$>]*5\\.0\\)BAA=5\\.0[\\s\\S]{0,480}?HTGR[\\s&$>]*=[\\s&$>]*0\\.0[\\s\\S]{0,181}?AGE1[\\s&$>]*=[\\s&$>]*1/\\-0\\.010742\\*[\\s&$>]*LOG\\(1\\-\\(\\(H\\)/2\\.242202/SSITE\\)\\*\\*\\(1/0\\.919076\\)\\)[\\s\\S]{0,386}?HTGR[\\s&$>]*=[\\s&$>]*H2[\\s&$>]*\\-[\\s&$>]*H1[\\s\\S]{0,348}?IF\\(HTGR[\\s&$>]*\\.LE\\.[\\s&$>]*0\\.0\\)HTGR[\\s&$>]*=[\\s&$>]*0\\.01"
+ },
+ {
+  "id": "smht-nc-htgr5-23-35",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite nc/htgr5.f:23-35",
+  "file": "nc/htgr5.f",
+  "regex": "REAL[\\s&$>]*HRELHT\\(12\\),HCRSQ\\(12\\),HHT\\(12\\),HBA\\(12\\),HSITE\\(12\\),HCON\\(12\\)[\\s\\S]{0,120}?REAL[\\s&$>]*H,CR,RELHT,YHTG,BAA,SSITE,HTGR[\\s\\S]{0,209}?DATA[\\s&$>]*HCRSQ/12\\*0\\.0566/[\\s\\S]{0,120}?DATA[\\s&$>]*HHT/12\\*0\\.1699/[\\s\\S]{0,258}?DATA[\\s&$>]*IMETH/1,1,1,1,2,1,2,2,1,1,2,3/[\\s\\S]{0,120}?DATA[\\s&$>]*HCON/4\\*\\-2\\.193,3\\.560,\\-2\\.193,3\\.817,3\\.385,2\\*\\-2\\.193,[\\s&$>]*3\\.385,[\\s&$>]*\\-2\\.193/"
+ },
+ {
+  "id": "smht-nc-regent-185-197",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite nc/regent.f:185-197",
+  "file": "nc/regent.f",
+  "regex": "XBA=BA[\\s\\S]{0,120}?IF\\(XBA[\\s&$>]*\\.LE\\.[\\s&$>]*0\\.0\\)[\\s&$>]*XBA=0\\.1[\\s\\S]{0,202}?IF\\(H\\.GT\\.0\\.[\\s&$>]*\\.AND\\.[\\s&$>]*AVH\\.GT\\.0\\.\\)RELHT=H/AVH[\\s\\S]{0,120}?TPCCF=PCCF\\(ITRE\\(I\\)\\)[\\s\\S]{0,179}?IF\\(RELHT[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.5\\)[\\s&$>]*RELHT=1\\.5[\\s\\S]{0,162}?CALL[\\s&$>]*HTGR5\\(ISPC,XSITE,XBA,HTGR,RELHT,CR,H,DEBUG\\)"
+ },
+ {
+  "id": "smht-nc-regent-157-159",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite nc/regent.f:157-159",
+  "file": "nc/regent.f",
+  "regex": "XRHGRO=XRHMLT\\(ISPC\\)\\*SCALE[\\s\\S]{0,120}?XRDGRO=XRDMLT\\(ISPC\\)[\\s\\S]{0,120}?CON=RHCON\\(ISPC\\)\\*EXP\\(HCOR\\(ISPC\\)\\)"
+ },
+ {
+  "id": "smht-nc-regent-203-203",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite nc/regent.f:203",
+  "file": "nc/regent.f",
+  "regex": "HTGR[\\s&$>]*=[\\s&$>]*HTGR\\*CON\\*XRHGRO"
+ },
+ {
+  "id": "smht-nc-regent-210-213",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite nc/regent.f:210-213",
+  "file": "nc/regent.f",
+  "regex": "XWT=0\\.0[\\s\\S]{0,120}?IF\\(D\\.LE\\.XMN\\.OR\\.LESTB\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*19[\\s\\S]{0,120}?XWT=\\(D\\-XMN\\)/\\(XMX\\-XMN\\)"
+ },
+ {
+  "id": "smht-nc-regent-231-234",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite nc/regent.f:231-234",
+  "file": "nc/regent.f",
+  "regex": "IF\\(\\(H\\+HTG\\(K\\)\\)\\.GT\\.SIZCAP\\(ISPC,4\\)\\)THEN[\\s\\S]{0,120}?HTG\\(K\\)=SIZCAP\\(ISPC,4\\)\\-H[\\s\\S]{0,120}?IF\\(HTG\\(K\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HTG\\(K\\)=0\\.1"
+ },
+ {
+  "id": "smht-bm-regent-304-304",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite bm/regent.f:304",
+  "file": "bm/regent.f",
+  "regex": "CALL[\\s&$>]*SMHTGF\\(ISPC,POTHTG,H,1,TEMT,ICYC,JOSTND,DEBUG\\)"
+ },
+ {
+  "id": "smht-ec-regent-318-320",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ec/regent.f:318-320",
+  "file": "ec/regent.f",
+  "regex": "TEMT=10\\.[\\s\\S]{0,120}?MODE1=[\\s&$>]*1[\\s\\S]{0,120}?CALL[\\s&$>]*SMHTGF\\(MODE1,ICYC,ISPC,H,TEMT,POTHTG,JOSTND,DEBUG\\)"
+ },
+ {
+  "id": "smht-so-regent-358-361",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite so/regent.f:358-361",
+  "file": "so/regent.f",
+  "regex": "TEMT=10\\.[\\s\\S]{0,120}?MODE1=1[\\s\\S]{0,120}?CALL[\\s&$>]*SMHTGF\\(MODE1,ICYC,ISPC,H,REAL\\(ICR\\(I\\)\\),[\\s&$>]*TEMT,POTHTG,JOSTND,DEBUG\\)"
+ },
+ {
+  "id": "smht-bm-smhtgf-87-103",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite bm/smhtgf.f:87-103",
+  "file": "bm/smhtgf.f",
+  "regex": "CASE\\(1\\)[\\s\\S]{0,120}?C1=[\\s&$>]*0\\.375045[\\s\\S]{0,213}?EFFAGE=[\\s&$>]*0\\.[\\s\\S]{0,120}?AGEPDT=[\\s&$>]*EFFAGE[\\s&$>]*\\+[\\s&$>]*DTIME[\\s\\S]{0,315}?HHT2[\\s&$>]*=[\\s&$>]*\\(SI/C1\\)\\*\\(1\\.0\\-C2\\*EXP\\(C3\\*AGEPDT\\)\\)\\*\\*C4[\\s\\S]{0,120}?HHT=[\\s&$>]*HHT2[\\s&$>]*\\-[\\s&$>]*HHT1"
+ },
+ {
+  "id": "smht-ec-smhtgf-111-131",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ec/smhtgf.f:111-131",
+  "file": "ec/smhtgf.f",
+  "regex": "CASE\\(1\\)[\\s\\S]{0,248}?C1=[\\s&$>]*0\\.375045[\\s\\S]{0,213}?EFFAGE=[\\s&$>]*0\\.[\\s\\S]{0,120}?AGEPDT=[\\s&$>]*EFFAGE[\\s&$>]*\\+[\\s&$>]*DTIME[\\s\\S]{0,315}?HHT2[\\s&$>]*=[\\s&$>]*\\(SI/C1\\)\\*\\(1\\.0\\-C2\\*EXP\\(C3\\*AGEPDT\\)\\)\\*\\*C4[\\s\\S]{0,120}?HHT=[\\s&$>]*HHT2[\\s&$>]*\\-[\\s&$>]*HHT1"
+ },
+ {
+  "id": "smht-ec-smhtgf-150-170",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ec/smhtgf.f:150-170",
+  "file": "ec/smhtgf.f",
+  "regex": "CASE\\(5\\)[\\s\\S]{0,120}?C1=[\\s&$>]*0\\.752842[\\s\\S]{0,291}?EFFAGE=[\\s&$>]*\\(1\\.0[\\s&$>]*\\-[\\s&$>]*\\(C1/SI[\\s&$>]*\\*[\\s&$>]*H\\)\\*\\*\\(1/C4\\)\\)/C2[\\s\\S]{0,120}?IF[\\s&$>]*\\(EFFAGE\\.GT\\.0\\)[\\s&$>]*THEN[\\s\\S]{0,316}?HHT2[\\s&$>]*=[\\s&$>]*\\(SI/C1\\)\\*\\(1\\.0\\-C2\\*EXP\\(C3\\*AGEPDT\\)\\)\\*\\*C4[\\s\\S]{0,120}?HHT=[\\s&$>]*HHT2[\\s&$>]*\\-[\\s&$>]*HHT1"
+ },
+ {
+  "id": "smht-so-smhtgf-58-78",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite so/smhtgf.f:58-78",
+  "file": "so/smhtgf.f",
+  "regex": "CASE\\(1\\)[\\s\\S]{0,238}?C1=[\\s&$>]*0\\.375045[\\s\\S]{0,205}?EFFAGE=[\\s&$>]*0\\.[\\s\\S]{0,120}?AGEPDT=[\\s&$>]*EFFAGE[\\s&$>]*\\+[\\s&$>]*DTIME[\\s\\S]{0,305}?HHT2[\\s&$>]*=[\\s&$>]*\\(SI/C1\\)\\*\\(1\\.0\\-C2\\*EXP\\(C3\\*AGEPDT\\)\\)\\*\\*C4[\\s\\S]{0,120}?HHT=[\\s&$>]*HHT2[\\s&$>]*\\-[\\s&$>]*HHT1"
+ },
+ {
+  "id": "smht-so-smhtgf-197-212",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite so/smhtgf.f:197-212",
+  "file": "so/smhtgf.f",
+  "regex": "CASE\\(18\\)[\\s\\S]{0,120}?C1=[\\s&$>]*0\\.752842[\\s\\S]{0,196}?EFFAGE=[\\s&$>]*0\\.[\\s\\S]{0,120}?AGEPDT=[\\s&$>]*EFFAGE[\\s&$>]*\\+[\\s&$>]*DTIME[\\s\\S]{0,305}?HHT2[\\s&$>]*=[\\s&$>]*\\(SI/C1\\)\\*\\(1\\.0\\-C2\\*EXP\\(C3\\*AGEPDT\\)\\)\\*\\*C4[\\s\\S]{0,120}?HHT=[\\s&$>]*HHT2[\\s&$>]*\\-[\\s&$>]*HHT1"
+ },
+ {
+  "id": "smht-ec-smhtgf-159-164",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ec/smhtgf.f:159-164",
+  "file": "ec/smhtgf.f",
+  "regex": "EFFAGE=[\\s&$>]*\\(1\\.0[\\s&$>]*\\-[\\s&$>]*\\(C1/SI[\\s&$>]*\\*[\\s&$>]*H\\)\\*\\*\\(1/C4\\)\\)/C2[\\s\\S]{0,120}?IF[\\s&$>]*\\(EFFAGE\\.GT\\.0\\)[\\s&$>]*THEN[\\s\\S]{0,120}?EFFAGE=[\\s&$>]*ALOG\\([\\s&$>]*EFFAGE[\\s&$>]*\\)[\\s&$>]*/[\\s&$>]*C3[\\s\\S]{0,135}?EFFAGE=[\\s&$>]*100\\."
+ },
+ {
+  "id": "smht-bm-smhtgf-107-189",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite bm/smhtgf.f:107-189",
+  "file": "bm/smhtgf.f",
+  "regex": "CASE\\(2\\)[\\s\\S]{0,120}?HHT[\\s&$>]*=[\\s&$>]*\\(\\(\\-3\\.9725[\\s&$>]*\\+[\\s&$>]*0\\.50995\\*SI\\)/\\(28\\.1168[\\s&$>]*\\-[\\s&$>]*0\\.05661\\*SI\\)\\)\\*DTIME[\\s\\S]{0,1104}?CASE\\(8\\)[\\s\\S]{0,120}?HHT[\\s&$>]*=[\\s&$>]*\\(\\(0\\.09211[\\s&$>]*\\+[\\s&$>]*0\\.208517\\*SI\\)/\\(43\\.358[\\s&$>]*\\-[\\s&$>]*0\\.168166\\*SI\\)\\)\\*DTIME[\\s\\S]{0,1258}?CASE\\(16\\)[\\s\\S]{0,120}?HHT[\\s&$>]*=[\\s&$>]*\\(\\(1\\.47043[\\s&$>]*\\+[\\s&$>]*0\\.23317\\*SI\\)/\\(31\\.56252[\\s&$>]*\\-[\\s&$>]*0\\.05586\\*SI\\)\\)\\*DTIME"
+ },
+ {
+  "id": "smht-bm-regent-296-346",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite bm/regent.f:296-346",
+  "file": "bm/regent.f",
+  "regex": "CASE\\(1:11,13:14,16:18\\)[\\s\\S]{0,120}?TEMT=10\\.[\\s\\S]{0,793}?AGMAX[\\s&$>]*=[\\s&$>]*0\\.0[\\s\\S]{0,120}?HTMAX[\\s&$>]*=[\\s&$>]*0\\.0[\\s\\S]{0,566}?HTGR[\\s&$>]*=[\\s&$>]*HTGR[\\s&$>]*\\*[\\s&$>]*\\.75[\\s\\S]{0,120}?GO[\\s&$>]*TO[\\s&$>]*3"
+ },
+ {
+  "id": "smht-ec-smhtgf-135-243",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ec/smhtgf.f:135-243",
+  "file": "ec/smhtgf.f",
+  "regex": "CASE\\(2,17\\)[\\s\\S]{0,120}?HHT[\\s&$>]*=[\\s&$>]*\\(\\(\\-3\\.97245[\\s&$>]*\\+[\\s&$>]*0\\.50995\\*SI\\)/\\(28\\.11668\\-0\\.05661\\*SI\\)\\)\\*DTIME[\\s\\S]{0,1167}?CASE\\(6,16\\)[\\s\\S]{0,120}?HHT[\\s&$>]*=[\\s&$>]*\\(\\(\\-1\\.0470[\\s&$>]*\\+[\\s&$>]*0\\.4220\\*SI\\)/\\(28\\.7739[\\s&$>]*\\-[\\s&$>]*0\\.0597\\*SI\\)\\)\\*DTIME[\\s\\S]{0,2412}?CASE\\(28\\)[\\s\\S]{0,120}?HHT[\\s&$>]*=[\\s&$>]*\\(\\(\\(\\-37\\.60812\\*ALOG\\(1\\.0\\-\\(SI/114\\.24569\\)\\*\\*0\\.44444\\)\\)\\*0\\.01\\)\\-0\\.1\\)[\\s&$>]*\\*DTIME"
+ },
+ {
+  "id": "smht-so-smhtgf-82-239",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite so/smhtgf.f:82-239",
+  "file": "so/smhtgf.f",
+  "regex": "CASE\\(2\\)[\\s\\S]{0,122}?HHT[\\s&$>]*=[\\s&$>]*\\(\\(\\-1\\.0[\\s&$>]*\\+[\\s&$>]*0\\.32857\\*SI\\)/\\(28\\.0[\\s&$>]*\\-[\\s&$>]*0\\.042857\\*SI\\)\\)\\*DTIME[\\s\\S]{0,2320}?SI=SITEAR\\(I\\)[\\s\\S]{0,120}?IF\\(SI[\\s&$>]*\\.GT\\.[\\s&$>]*SHI\\)[\\s&$>]*SI=SHI[\\s\\S]{0,2163}?IF\\(TEMBAL[\\s&$>]*\\.LT\\.[\\s&$>]*5\\.0\\)[\\s&$>]*TEMBAL=5\\.0[\\s\\S]{0,120}?HHT[\\s&$>]*=[\\s&$>]*EXP\\(3\\.817[\\s&$>]*\\-[\\s&$>]*0\\.7829\\*ALOG\\(TEMBAL\\)\\)[\\s&$>]*\\*[\\s&$>]*FACTOR"
+ },
+ {
+  "id": "smht-so-regent-318-351",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite so/regent.f:318-351",
+  "file": "so/regent.f",
+  "regex": "SELECT[\\s&$>]*CASE\\(ISPC\\)[\\s\\S]{0,120}?CASE\\(24\\)[\\s\\S]{0,450}?D2[\\s&$>]*=[\\s&$>]*0\\.0[\\s\\S]{0,120}?CALL[\\s&$>]*FINDAG\\(I,ISPC,D,D2,H,SITAGE,SITHT,AGMAX,HTMAX,HTMAX2,[\\s&$>]*DEBUG\\)[\\s\\S]{0,571}?HTGR[\\s&$>]*=[\\s&$>]*HTGR[\\s&$>]*\\*[\\s&$>]*\\.75[\\s\\S]{0,120}?GO[\\s&$>]*TO[\\s&$>]*4"
+ },
+ {
+  "id": "smht-so-smhtgf-139-157",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite so/smhtgf.f:139-157",
+  "file": "so/smhtgf.f",
+  "regex": "CASE\\(9\\)[\\s\\S]{0,120}?IF\\(AVH[\\s&$>]*\\.LE\\.[\\s&$>]*0\\.0\\)[\\s&$>]*THEN[\\s\\S]{0,223}?DOMHTGR=[\\s&$>]*5\\*\\(2\\.2227[\\s&$>]*\\+[\\s&$>]*0\\.4314\\*SI\\)/\\(29\\.0[\\s&$>]*\\-[\\s&$>]*0\\.05\\*SI\\)[\\s\\S]{0,120}?CR=[\\s&$>]*CR1/100\\.[\\s\\S]{0,204}?SMHMOD=[\\s&$>]*1\\.016605\\*CRMOD\\*RHMOD[\\s\\S]{0,120}?HHT=[\\s&$>]*DOMHTGR\\*SMHMOD"
+ },
+ {
+  "id": "smht-ca-smhtgf-149-158",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ca/smhtgf.f:149-158",
+  "file": "ca/smhtgf.f",
+  "regex": "DOMHTGR=[\\s&$>]*5\\*\\(2\\.2227[\\s&$>]*\\+[\\s&$>]*0\\.4314\\*SI\\)/\\(29\\.0[\\s&$>]*\\-[\\s&$>]*0\\.05\\*SI\\)[\\s\\S]{0,120}?CR=[\\s&$>]*CR/10\\.[\\s\\S]{0,155}?RHMOD=\\(EXP\\(2\\.54119\\*\\(RELHT\\*\\*0\\.250537\\-1\\.0\\)\\)\\)[\\s\\S]{0,120}?SMHMOD=[\\s&$>]*1\\.016605\\*CRMOD\\*RHMOD[\\s\\S]{0,120}?HTGR=[\\s&$>]*DOMHTGR\\*SMHMOD[\\s\\S]{0,249}?GO[\\s&$>]*TO[\\s&$>]*600"
+ },
+ {
+  "id": "smht-ca-regent-178-187",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ca/regent.f:178-187",
+  "file": "ca/regent.f",
+  "regex": "CR=FLOAT\\(ICR\\(I\\)\\)/10\\.[\\s\\S]{0,120}?BAL=\\(\\(100\\.0\\-PCT\\(I\\)\\)/100\\.0\\)\\*BA[\\s\\S]{0,136}?IF\\(AVH[\\s&$>]*\\.LE\\.[\\s&$>]*0\\.0\\)[\\s&$>]*THEN[\\s\\S]{0,120}?RELHT=[\\s&$>]*1\\.0[\\s\\S]{0,131}?RELHT=H/AVH[\\s\\S]{0,132}?IF[\\s&$>]*\\(RELHT[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.05\\)[\\s&$>]*RELHT=[\\s&$>]*1\\.05"
+ },
+ {
+  "id": "smht-ca-smhtgf-203-204",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ca/smhtgf.f:203-204",
+  "file": "ca/smhtgf.f",
+  "regex": "IF\\(HTGR[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HTGR[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "smht-ca-smhtgf-92-97",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ca/smhtgf.f:92-97",
+  "file": "ca/smhtgf.f",
+  "regex": "DATA[\\s&$>]*SPADJF[\\s&$>]*/[\\s&$>]*1\\.0,[\\s&$>]*1\\.0,[\\s&$>]*0\\.9,[\\s&$>]*1\\.1,[\\s&$>]*1\\.1,[\\s&$>]*1\\.1,[\\s&$>]*1\\.1,[\\s&$>]*0\\.8,[\\s&$>]*0\\.9,[\\s&$>]*0\\.9,[\\s&$>]*1\\.0,[\\s&$>]*1\\.0,[\\s&$>]*1\\.0,[\\s&$>]*1\\.0,[\\s&$>]*1\\.0,[\\s&$>]*1\\.1,[\\s&$>]*1\\.1,[\\s&$>]*1\\.0,[\\s&$>]*1\\.1,[\\s&$>]*0\\.9,[\\s&$>]*1\\.0,[\\s&$>]*0\\.9,[\\s&$>]*1\\.0,[\\s&$>]*0\\.8,[\\s&$>]*1\\.0,[\\s&$>]*1\\.1,[\\s&$>]*0\\.9,[\\s&$>]*1\\.1,[\\s&$>]*1\\.1,[\\s&$>]*1\\.0,[\\s&$>]*1\\.1,[\\s&$>]*1\\.0,[\\s&$>]*1\\.1,[\\s&$>]*1\\.0,[\\s&$>]*1\\.0,[\\s&$>]*1\\.0,[\\s&$>]*1\\.0,[\\s&$>]*1\\.0,[\\s&$>]*1\\.0,[\\s&$>]*1\\.0,[\\s&$>]*1\\.1,[\\s&$>]*1\\.0,[\\s&$>]*1\\.1,[\\s&$>]*1\\.2,[\\s&$>]*1\\.2,[\\s&$>]*1\\.1,[\\s&$>]*0\\.8,[\\s&$>]*1\\.0,[\\s&$>]*1\\.0,[\\s&$>]*1\\.0[\\s&$>]*/"
+ },
+ {
+  "id": "smht-ca-smhtgf-113-113",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ca/smhtgf.f:113",
+  "file": "ca/smhtgf.f",
+  "regex": "FACTOR[\\s&$>]*=[\\s&$>]*SPADJF\\(NSPC\\)[\\s&$>]*\\*[\\s&$>]*\\(\\.80\\+0\\.004\\*\\(SI\\-50\\.\\)\\)"
+ },
+ {
+  "id": "smht-ca-smhtgf-163-173",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ca/smhtgf.f:163-173",
+  "file": "ca/smhtgf.f",
+  "regex": "HTGR[\\s&$>]*=[\\s&$>]*EXP\\(3\\.817[\\s&$>]*\\-[\\s&$>]*0\\.7829\\*ALOG\\(TEMBAL\\)\\)[\\s&$>]*\\*[\\s&$>]*FACTOR[\\s\\S]{0,120}?GO[\\s&$>]*TO[\\s&$>]*600[\\s\\S]{0,170}?HTGR[\\s&$>]*=[\\s&$>]*EXP\\(3\\.385[\\s&$>]*\\-[\\s&$>]*0\\.5898\\*ALOG\\(TEMBAL\\)\\)[\\s&$>]*\\*[\\s&$>]*FACTOR[\\s\\S]{0,120}?GO[\\s&$>]*TO[\\s&$>]*600"
+ },
+ {
+  "id": "smht-so-smhtgf-233-238",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite so/smhtgf.f:233-238",
+  "file": "so/smhtgf.f",
+  "regex": "CASE\\(27\\)[\\s\\S]{0,120}?BAL=\\(\\(100\\.0\\-PCT\\(I\\)\\)/100\\.0\\)\\*BA[\\s\\S]{0,120}?FACTOR[\\s&$>]*=[\\s&$>]*1\\.\\*\\(\\.80\\+0\\.004\\*\\(SI\\-50\\.\\)\\)[\\s\\S]{0,120}?TEMBAL=BAL[\\s\\S]{0,120}?IF\\(TEMBAL[\\s&$>]*\\.LT\\.[\\s&$>]*5\\.0\\)[\\s&$>]*TEMBAL=5\\.0[\\s\\S]{0,120}?HHT[\\s&$>]*=[\\s&$>]*EXP\\(3\\.817[\\s&$>]*\\-[\\s&$>]*0\\.7829\\*ALOG\\(TEMBAL\\)\\)[\\s&$>]*\\*[\\s&$>]*FACTOR"
+ },
+ {
+  "id": "smht-ws-smhtgf-92-93",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ws/smhtgf.f:92-93",
+  "file": "ws/smhtgf.f",
+  "regex": "TEMBAL=BAL[\\s\\S]{0,120}?IF\\(TEMBAL[\\s&$>]*\\.LT\\.[\\s&$>]*5\\.0\\)[\\s&$>]*TEMBAL=5\\.0"
+ },
+ {
+  "id": "smht-ws-smhtgf-134-143",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ws/smhtgf.f:134-143",
+  "file": "ws/smhtgf.f",
+  "regex": "CASE\\(28:33,40,43\\)[\\s\\S]{0,120}?HTGR[\\s&$>]*=[\\s&$>]*EXP\\(3\\.817[\\s&$>]*\\-[\\s&$>]*0\\.7829\\*ALOG\\(TEMBAL\\)\\)[\\s\\S]{0,226}?CASE\\(34:39\\)[\\s\\S]{0,120}?HTGR[\\s&$>]*=[\\s&$>]*EXP\\(3\\.385[\\s&$>]*\\-[\\s&$>]*0\\.5898\\*ALOG\\(TEMBAL\\)\\)"
+ },
+ {
+  "id": "smht-so-smhtgf-234-234",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite so/smhtgf.f:234",
+  "file": "so/smhtgf.f",
+  "regex": "BAL=\\(\\(100\\.0\\-PCT\\(I\\)\\)/100\\.0\\)\\*BA"
+ },
+ {
+  "id": "smht-ca-smhtgf-99-104",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ca/smhtgf.f:99-104",
+  "file": "ca/smhtgf.f",
+  "regex": "DATA[\\s&$>]*MAPSP[\\s&$>]*/[\\s&$>]*2,[\\s&$>]*2,[\\s&$>]*2,[\\s&$>]*2,[\\s&$>]*2,[\\s&$>]*2,[\\s&$>]*2,[\\s&$>]*2,[\\s&$>]*2,[\\s&$>]*1,[\\s&$>]*1,[\\s&$>]*1,[\\s&$>]*1,[\\s&$>]*1,[\\s&$>]*1,[\\s&$>]*1,[\\s&$>]*1,[\\s&$>]*1,[\\s&$>]*1,[\\s&$>]*1,[\\s&$>]*1,[\\s&$>]*2,[\\s&$>]*5,[\\s&$>]*2,[\\s&$>]*1,[\\s&$>]*3,[\\s&$>]*3,[\\s&$>]*3,[\\s&$>]*3,[\\s&$>]*3,[\\s&$>]*3,[\\s&$>]*3,[\\s&$>]*3,[\\s&$>]*4,[\\s&$>]*3,[\\s&$>]*3,[\\s&$>]*4,[\\s&$>]*3,[\\s&$>]*4,[\\s&$>]*3,[\\s&$>]*3,[\\s&$>]*4,[\\s&$>]*3,[\\s&$>]*3,[\\s&$>]*3,[\\s&$>]*3,[\\s&$>]*2,[\\s&$>]*4,[\\s&$>]*3,[\\s&$>]*5[\\s&$>]*/"
+ },
+ {
+  "id": "smht-ws-smhtgf-105-114",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ws/smhtgf.f:105-114",
+  "file": "ws/smhtgf.f",
+  "regex": "CASE\\(1,5,6,8,11,18,24,42\\)[\\s\\S]{0,120}?HTGR[\\s&$>]*=[\\s&$>]*0\\.7452[\\s&$>]*\\-[\\s&$>]*0\\.003271\\*BAL[\\s&$>]*\\-[\\s&$>]*0\\.1632\\*CR[\\s&$>]*\\+[\\s&$>]*0\\.0217\\*CR\\*CR[\\s&$>]*\\+[\\s&$>]*0\\.00536\\*SI[\\s\\S]{0,120}?HTGR[\\s&$>]*=[\\s&$>]*EXP\\(HTGR\\)[\\s\\S]{0,120}?IF\\(NSPC\\.EQ\\.5[\\s&$>]*\\.OR\\.[\\s&$>]*NSPC\\.EQ\\.1[\\s&$>]*\\.OR\\.[\\s&$>]*NSPC\\.EQ\\.11[\\s&$>]*\\.OR\\.[\\s&$>]*NSPC\\.EQ\\.24\\)[\\s&$>]*THEN[\\s\\S]{0,120}?HTGR[\\s&$>]*=[\\s&$>]*HTGR\\*1\\.75\\*\\(\\.80\\+0\\.004\\*\\(SI\\-50\\.\\)\\)[\\s\\S]{0,133}?HTGR[\\s&$>]*=[\\s&$>]*HTGR\\*1\\.50\\*\\(\\.80\\+0\\.004\\*\\(SI\\-50\\.\\)\\)"
+ },
+ {
+  "id": "smht-ws-smhtgf-146-158",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ws/smhtgf.f:146-158",
+  "file": "ws/smhtgf.f",
+  "regex": "CASE\\(9,10\\)[\\s\\S]{0,120}?FACTOR[\\s&$>]*=[\\s&$>]*0\\.80\\+0\\.004\\*\\(SI\\-50\\.\\)[\\s\\S]{0,120}?HTGR[\\s&$>]*=[\\s&$>]*EXP\\(0\\.7452[\\s&$>]*\\-[\\s&$>]*0\\.003271\\*BAL[\\s&$>]*\\-[\\s&$>]*0\\.1632\\*CR[\\s&$>]*\\+[\\s&$>]*0\\.0217\\*CR\\*CR[\\s&$>]*\\+[\\s&$>]*0\\.00536\\*SI\\)[\\s&$>]*\\*[\\s&$>]*FACTOR[\\s&$>]*\\*[\\s&$>]*1\\.75[\\s\\S]{0,261}?CASE\\(12,14:17,19:20,25:27\\)[\\s\\S]{0,120}?FACTOR[\\s&$>]*=[\\s&$>]*0\\.80\\+0\\.004\\*\\(SI\\-50\\.\\)[\\s\\S]{0,120}?HTGR[\\s&$>]*=[\\s&$>]*EXP\\(0\\.7452[\\s&$>]*\\-[\\s&$>]*0\\.003271\\*BAL[\\s&$>]*\\-[\\s&$>]*0\\.1632\\*CR[\\s&$>]*\\+[\\s&$>]*0\\.0217\\*CR\\*CR[\\s&$>]*\\+[\\s&$>]*0\\.00536\\*SI\\)[\\s&$>]*\\*[\\s&$>]*FACTOR[\\s&$>]*\\*[\\s&$>]*1\\.75"
+ },
+ {
+  "id": "smht-ws-smhtgf-121-129",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ws/smhtgf.f:121-129",
+  "file": "ws/smhtgf.f",
+  "regex": "CASE\\(2,3,7,13,22\\)[\\s\\S]{0,120}?HTGR[\\s&$>]*=[\\s&$>]*\\-0\\.2495[\\s&$>]*\\-[\\s&$>]*0\\.00111\\*BAL[\\s&$>]*\\+[\\s&$>]*0\\.0100\\*CR\\*CR[\\s\\S]{0,120}?HTGR[\\s&$>]*=[\\s&$>]*EXP\\(HTGR\\)[\\s\\S]{0,120}?IF\\(NSPC\\.EQ\\.2[\\s&$>]*\\.OR\\.[\\s&$>]*NSPC\\.EQ\\.22[\\s&$>]*\\.OR\\.[\\s&$>]*NSPC\\.EQ\\.4[\\s&$>]*\\.OR\\.[\\s&$>]*NSPC\\.EQ\\.23\\)THEN[\\s\\S]{0,120}?HTGR[\\s&$>]*=[\\s&$>]*\\(HTGR\\+1\\.\\)\\*2\\.5\\*\\(\\.80\\+0\\.004\\*\\(SI\\-50\\.\\)\\)[\\s\\S]{0,133}?HTGR[\\s&$>]*=[\\s&$>]*\\(HTGR\\+0\\.75\\)\\*2\\.0\\*\\(\\.80\\+0\\.004\\*\\(SI\\-50\\.\\)\\)"
+ },
+ {
+  "id": "smht-ws-smhtgf-161-178",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ws/smhtgf.f:161-178",
+  "file": "ws/smhtgf.f",
+  "regex": "CASE\\(4,23\\)[\\s\\S]{0,120}?HTMAX=\\(2\\.242202\\*SI\\)[\\s\\S]{0,233}?AGE1[\\s&$>]*=[\\s&$>]*1/\\-0\\.010742\\*[\\s&$>]*LOG\\(1\\-\\(\\(H\\)/2\\.242202/SI\\)\\*\\*\\(1/0\\.919076\\)\\)[\\s\\S]{0,120}?AGE2[\\s&$>]*=[\\s&$>]*AGE1[\\s&$>]*\\+[\\s&$>]*5[\\s\\S]{0,231}?H2[\\s&$>]*=[\\s&$>]*2\\.242202\\*SI\\*\\(1\\-EXP\\(\\-0\\.010742\\*AGE2\\)\\)\\*\\*0\\.919076[\\s\\S]{0,182}?HTGR[\\s&$>]*=[\\s&$>]*H2[\\s&$>]*\\-[\\s&$>]*H1"
+ },
+ {
+  "id": "smht-ca-smhtgf-176-198",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ca/smhtgf.f:176-198",
+  "file": "ca/smhtgf.f",
+  "regex": "HTMAX=\\(2\\.242202\\*SI\\)[\\s\\S]{0,120}?IF\\(HTMAX\\-H\\.LE\\.1\\.\\)[\\s&$>]*THEN[\\s\\S]{0,280}?AGE2[\\s&$>]*=[\\s&$>]*AGE1[\\s&$>]*\\+[\\s&$>]*5[\\s\\S]{0,170}?H1[\\s&$>]*=[\\s&$>]*2\\.242202\\*SI\\*\\(1\\-EXP\\(\\-0\\.010742\\*AGE1\\)\\)\\*\\*0\\.919076[\\s\\S]{0,120}?H2[\\s&$>]*=[\\s&$>]*2\\.242202\\*SI\\*\\(1\\-EXP\\(\\-0\\.010742\\*AGE2\\)\\)\\*\\*0\\.919076[\\s\\S]{0,182}?HTGR[\\s&$>]*=[\\s&$>]*H2[\\s&$>]*\\-[\\s&$>]*H1"
+ },
+ {
+  "id": "smht-ws-smhtgf-186-186",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ws/smhtgf.f:186",
+  "file": "ws/smhtgf.f",
+  "regex": "IF\\(HTGR[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HTGR[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "smht-bm-regent-350-350",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite bm/regent.f:350",
+  "file": "bm/regent.f",
+  "regex": "HTGR=POTHTG\\*PCTRED\\*VIGOR\\*CON"
+ },
+ {
+  "id": "smht-ec-regent-322-322",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ec/regent.f:322",
+  "file": "ec/regent.f",
+  "regex": "HTGR=POTHTG\\*PCTRED\\*VIGOR\\*CON"
+ },
+ {
+  "id": "smht-so-regent-371-375",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite so/regent.f:371-375",
+  "file": "so/regent.f",
+  "regex": "IF\\(ISPC\\.EQ\\.9\\.OR\\.ISPC\\.EQ\\.27\\)THEN[\\s\\S]{0,120}?HTGR=POTHTG\\*CON[\\s\\S]{0,131}?HTGR=POTHTG\\*PCTRED\\*VIGOR\\*CON"
+ },
+ {
+  "id": "smht-cr-regent-304-304",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite cr/regent.f:304",
+  "file": "cr/regent.f",
+  "regex": "HTGR=POTHTG\\*PCTRED\\*VIGOR\\*CON"
+ },
+ {
+  "id": "smht-ut-regent-331-336",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ut/regent.f:331-336",
+  "file": "ut/regent.f",
+  "regex": "SELECT[\\s&$>]*CASE[\\s&$>]*\\(ISPC\\)[\\s\\S]{0,120}?CASE[\\s&$>]*\\(6\\)[\\s\\S]{0,120}?HTGR[\\s&$>]*=[\\s&$>]*POTHTG[\\s\\S]{0,120}?CASE[\\s&$>]*DEFAULT[\\s\\S]{0,120}?HTGR=POTHTG\\*PCTRED\\*VIGOR\\*CON"
+ },
+ {
+  "id": "smht-ws-regent-315-347",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ws/regent.f:315-347",
+  "file": "ws/regent.f",
+  "regex": "CASE\\(41\\)[\\s\\S]{0,120}?X=REAL\\(ICR\\(I\\)\\)/100\\.[\\s\\S]{0,580}?VIGOR[\\s&$>]*=[\\s&$>]*\\(150\\.0[\\s&$>]*\\*[\\s&$>]*\\(X\\*\\*3\\.0\\)\\*EXP\\(\\-6\\.0\\*X\\)\\)\\+0\\.3[\\s\\S]{0,120}?IF\\(VIGOR[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.0\\)VIGOR=1\\.0[\\s\\S]{0,374}?CALL[\\s&$>]*SMHTGF\\(ISPC,D,CR,BA,BAL,SI,H,JOSTND,DEBUG,HTGRR\\)[\\s\\S]{0,335}?HTGR=HTGRR[\\s&$>]*\\*[\\s&$>]*CON"
+ },
+ {
+  "id": "smht-so-regent-369-372",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite so/regent.f:369-372",
+  "file": "so/regent.f",
+  "regex": "IF\\(ISPC\\.EQ\\.9\\.OR\\.ISPC\\.EQ\\.27\\)THEN[\\s\\S]{0,120}?HTGR=POTHTG\\*CON"
+ },
+ {
+  "id": "smht-bm-regent-337-346",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite bm/regent.f:337-346",
+  "file": "bm/regent.f",
+  "regex": "HITE1[\\s&$>]*=[\\s&$>]*26\\.9825[\\s&$>]*\\*[\\s&$>]*SITAGE\\*\\*1\\.1752[\\s\\S]{0,120}?AG2[\\s&$>]*=[\\s&$>]*SITAGE\\+10\\.0[\\s\\S]{0,158}?HTGR[\\s&$>]*=[\\s&$>]*\\(HITE2\\-HITE1\\)/\\(2\\.54\\*12\\.0\\)[\\s&$>]*\\*[\\s&$>]*RSIMOD[\\s&$>]*\\*[\\s&$>]*CON[\\s\\S]{0,120}?HTGR=HTGR\\*2\\.40[\\s\\S]{0,208}?HTGR[\\s&$>]*=[\\s&$>]*HTGR[\\s&$>]*\\*[\\s&$>]*\\.75[\\s\\S]{0,120}?GO[\\s&$>]*TO[\\s&$>]*3"
+ },
+ {
+  "id": "smht-cr-regent-279-293",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite cr/regent.f:279-293",
+  "file": "cr/regent.f",
+  "regex": "IF\\(ISPC\\.EQ\\.20[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC\\.EQ\\.28\\)[\\s&$>]*THEN[\\s\\S]{0,120}?AG1=ABIRTH\\(I\\)[\\s\\S]{0,186}?AG2[\\s&$>]*=[\\s&$>]*AG1\\+10\\.0[\\s\\S]{0,120}?HITE2[\\s&$>]*=[\\s&$>]*26\\.9825[\\s&$>]*\\*[\\s&$>]*AG2\\*\\*1\\.1752[\\s\\S]{0,264}?HTGR[\\s&$>]*=[\\s&$>]*HTGR[\\s&$>]*\\*[\\s&$>]*\\.75[\\s\\S]{0,120}?GO[\\s&$>]*TO[\\s&$>]*3"
+ },
+ {
+  "id": "smht-so-regent-319-351",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite so/regent.f:319-351",
+  "file": "so/regent.f",
+  "regex": "CASE\\(24\\)[\\s\\S]{0,120}?IF\\(LESTB\\)THEN[\\s\\S]{0,447}?CALL[\\s&$>]*FINDAG\\(I,ISPC,D,D2,H,SITAGE,SITHT,AGMAX,HTMAX,HTMAX2,[\\s&$>]*DEBUG\\)[\\s\\S]{0,134}?RELSI=\\(SI\\-SLO\\)/\\(SHI\\-SLO\\)[\\s\\S]{0,524}?HTGR[\\s&$>]*=[\\s&$>]*HTGR[\\s&$>]*\\*[\\s&$>]*\\.75[\\s\\S]{0,120}?GO[\\s&$>]*TO[\\s&$>]*4"
+ },
+ {
+  "id": "smht-ut-regent-272-295",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ut/regent.f:272-295",
+  "file": "ut/regent.f",
+  "regex": "CASE\\(6\\)[\\s\\S]{0,120}?SITAGE[\\s&$>]*=[\\s&$>]*0\\.0[\\s\\S]{0,304}?CALL[\\s&$>]*FINDAG\\(I,ISPC,D1F,D2F,H,SITAGE,SITHT,AGMAX,HTMAX,HTMAX2,[\\s&$>]*DEBUG\\)[\\s\\S]{0,122}?IF\\(LESTB\\)THEN[\\s\\S]{0,414}?POTHTG[\\s&$>]*=[\\s&$>]*POTHTG[\\s&$>]*\\*[\\s&$>]*\\.75[\\s\\S]{0,120}?GO[\\s&$>]*TO[\\s&$>]*2"
+ },
+ {
+  "id": "smht-ws-regent-315-335",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ws/regent.f:315-335",
+  "file": "ws/regent.f",
+  "regex": "CASE\\(41\\)[\\s\\S]{0,120}?X=REAL\\(ICR\\(I\\)\\)/100\\.[\\s\\S]{0,537}?CASE\\(21\\)[\\s\\S]{0,120}?X=REAL\\(ICR\\(I\\)\\)/100\\.[\\s\\S]{0,240}?POTHTG[\\s&$>]*=[\\s&$>]*\\(\\(SI/5\\.0\\)\\*\\(SI\\*1\\.5\\-H\\)/\\(SI\\*1\\.5\\)\\)\\*[\\s&$>]*0\\.83[\\s\\S]{0,120}?HTGRR[\\s&$>]*=[\\s&$>]*POTHTG\\*PCTRED\\*VIGOR"
+ },
+ {
+  "id": "smht-bm-regent-202-207",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite bm/regent.f:202-207",
+  "file": "bm/regent.f",
+  "regex": "X=AVHT\\*\\(CCF/100\\.0\\)[\\s\\S]{0,120}?IF\\(X[\\s&$>]*\\.GT\\.[\\s&$>]*300\\.0\\)[\\s&$>]*X=300\\.0[\\s\\S]{0,120}?PCTRED=AB\\(1\\)[\\s&$>]*\\+[\\s&$>]*X\\*\\(AB\\(2\\)[\\s&$>]*\\+[\\s&$>]*X\\*\\(AB\\(3\\)[\\s&$>]*\\+[\\s&$>]*X\\*\\(AB\\(4\\)[\\s&$>]*\\+[\\s&$>]*X\\*\\(AB\\(5\\)\\+[\\s&$>]*X\\*AB\\(6\\)\\)\\)\\)\\)[\\s\\S]{0,120}?IF\\(PCTRED[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.0\\)[\\s&$>]*PCTRED[\\s&$>]*=[\\s&$>]*1\\.0[\\s\\S]{0,120}?IF\\(PCTRED[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.01\\)[\\s&$>]*PCTRED[\\s&$>]*=[\\s&$>]*0\\.01"
+ },
+ {
+  "id": "smht-cr-regent-185-190",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite cr/regent.f:185-190",
+  "file": "cr/regent.f",
+  "regex": "X=AVHT\\*\\(CCF/100\\.0\\)[\\s\\S]{0,120}?IF\\(X[\\s&$>]*\\.GT\\.[\\s&$>]*300\\.0\\)[\\s&$>]*X=300\\.0[\\s\\S]{0,120}?PCTRED=AB\\(1\\)[\\s&$>]*\\+[\\s&$>]*X\\*\\(AB\\(2\\)[\\s&$>]*\\+[\\s&$>]*X\\*\\(AB\\(3\\)[\\s&$>]*\\+[\\s&$>]*X\\*\\(AB\\(4\\)[\\s&$>]*\\+[\\s&$>]*X\\*\\(AB\\(5\\)\\+[\\s&$>]*X\\*AB\\(6\\)\\)\\)\\)\\)[\\s\\S]{0,120}?IF\\(PCTRED[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.0\\)[\\s&$>]*PCTRED[\\s&$>]*=[\\s&$>]*1\\.0[\\s\\S]{0,120}?IF\\(PCTRED[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.01\\)[\\s&$>]*PCTRED[\\s&$>]*=[\\s&$>]*0\\.01"
+ },
+ {
+  "id": "smht-ec-regent-241-244",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ec/regent.f:241-244",
+  "file": "ec/regent.f",
+  "regex": "PCTRED=AB\\(1\\)[\\s&$>]*\\+[\\s&$>]*X\\*\\(AB\\(2\\)[\\s&$>]*\\+[\\s&$>]*X\\*\\(AB\\(3\\)[\\s&$>]*\\+[\\s&$>]*X\\*\\(AB\\(4\\)[\\s&$>]*\\+[\\s&$>]*X\\*\\(AB\\(5\\)\\+[\\s&$>]*X\\*AB\\(6\\)\\)\\)\\)\\)[\\s\\S]{0,120}?IF\\(PCTRED[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.0\\)[\\s&$>]*PCTRED[\\s&$>]*=[\\s&$>]*1\\.0[\\s\\S]{0,120}?IF\\(PCTRED[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.01\\)[\\s&$>]*PCTRED[\\s&$>]*=[\\s&$>]*0\\.01"
+ },
+ {
+  "id": "smht-so-regent-222-225",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite so/regent.f:222-225",
+  "file": "so/regent.f",
+  "regex": "PCTRED=AB\\(1\\)[\\s&$>]*\\+[\\s&$>]*X\\*\\(AB\\(2\\)[\\s&$>]*\\+[\\s&$>]*X\\*\\(AB\\(3\\)[\\s&$>]*\\+[\\s&$>]*X\\*\\(AB\\(4\\)[\\s&$>]*\\+[\\s&$>]*X\\*\\(AB\\(5\\)\\+[\\s&$>]*X\\*AB\\(6\\)\\)\\)\\)\\)[\\s\\S]{0,120}?IF\\(PCTRED[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.0\\)[\\s&$>]*PCTRED[\\s&$>]*=[\\s&$>]*1\\.0[\\s\\S]{0,120}?IF\\(PCTRED[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.01\\)[\\s&$>]*PCTRED[\\s&$>]*=[\\s&$>]*0\\.01"
+ },
+ {
+  "id": "smht-cr-regent-176-181",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite cr/regent.f:176-181",
+  "file": "cr/regent.f",
+  "regex": "CCF=RELDEN[\\s\\S]{0,120}?AVHT=AVH[\\s\\S]{0,120}?IF\\(LESTB\\.AND\\.FNT\\.GT\\.0\\.0\\)[\\s&$>]*THEN[\\s\\S]{0,120}?CCF=\\(5\\.0/FINT\\)\\*RELDEN[\\s&$>]*\\+\\(\\(FINT\\-5\\.0\\)/FINT\\)\\*ATCCF[\\s\\S]{0,120}?AVHT=\\(5\\.0/FINT\\)\\*AVH[\\s&$>]*\\+\\(\\(FINT\\-5\\.0\\)/FINT\\)\\*ATAVH"
+ },
+ {
+  "id": "smht-bm-regent-284-284",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite bm/regent.f:284",
+  "file": "bm/regent.f",
+  "regex": "IF\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*6\\)VIGOR=1\\.\\-\\(\\(1\\.\\-VIGOR\\)/3\\.\\)"
+ },
+ {
+  "id": "smht-cr-regent-228-235",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite cr/regent.f:228-235",
+  "file": "cr/regent.f",
+  "regex": "SELECT[\\s&$>]*CASE\\(ISPC\\)[\\s\\S]{0,120}?CASE\\(9,12,16,23:27,29:35\\)[\\s\\S]{0,120}?IVFLAG=1[\\s\\S]{0,120}?CASE[\\s&$>]*DEFAULT[\\s\\S]{0,120}?IVFLAG=0"
+ },
+ {
+  "id": "smht-cr-regent-302-302",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite cr/regent.f:302",
+  "file": "cr/regent.f",
+  "regex": "IF\\(IVFLAG[\\s&$>]*\\.EQ\\.[\\s&$>]*1\\)[\\s&$>]*VIGOR=1\\.\\-\\(\\(1\\.\\-VIGOR\\)/3\\.\\)"
+ },
+ {
+  "id": "smht-so-regent-307-310",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite so/regent.f:307-310",
+  "file": "so/regent.f",
+  "regex": "IF\\(ISPC\\.EQ\\.11\\)VIGOR=1\\.\\-\\(\\(1\\.\\-VIGOR\\)/3\\.\\)"
+ },
+ {
+  "id": "smht-ut-regent-318-325",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ut/regent.f:318-325",
+  "file": "ut/regent.f",
+  "regex": "SELECT[\\s&$>]*CASE[\\s&$>]*\\(ISPC\\)[\\s\\S]{0,120}?CASE\\(11:17,24\\)[\\s\\S]{0,120}?VIGOR=1\\.\\-\\(\\(1\\.\\-VIGOR\\)/3\\.\\)"
+ },
+ {
+  "id": "smht-ws-regent-326-330",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ws/regent.f:326-330",
+  "file": "ws/regent.f",
+  "regex": "CASE\\(21\\)[\\s\\S]{0,120}?X=REAL\\(ICR\\(I\\)\\)/100\\.[\\s\\S]{0,120}?VIGOR[\\s&$>]*=[\\s&$>]*\\(150\\.0[\\s&$>]*\\*[\\s&$>]*\\(X\\*\\*3\\.0\\)\\*EXP\\(\\-6\\.0\\*X\\)\\)\\+0\\.3[\\s\\S]{0,120}?IF\\(VIGOR[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.0\\)VIGOR=1\\.0[\\s\\S]{0,120}?VIGOR=1\\.\\-\\(\\(1\\.\\-VIGOR\\)/3\\.\\)"
+ },
+ {
+  "id": "smht-cr-regent-204-217",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite cr/regent.f:204-217",
+  "file": "cr/regent.f",
+  "regex": "CON=RHCON\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*EXP\\(HCOR\\(ISPC\\)\\)[\\s\\S]{0,120}?XMX=XMAX\\(ISPC\\)[\\s\\S]{0,210}?IF\\(SI[\\s&$>]*\\.LE\\.[\\s&$>]*SITELO\\(ISPC\\)\\)[\\s&$>]*SI=SITELO\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*0\\.5[\\s\\S]{0,201}?RELSI=\\(SI\\-SITELO\\(ISPC\\)\\)/\\(SITEHI\\(ISPC\\)\\-SITELO\\(ISPC\\)\\)[\\s\\S]{0,175}?J=MPCC\\(ISPC\\)[\\s\\S]{0,120}?POTHTG[\\s&$>]*=[\\s&$>]*SITEAR\\(ISPC\\)/\\(15\\.0[\\s&$>]*\\-[\\s&$>]*4\\.0\\*RELSI\\)[\\s&$>]*\\*[\\s&$>]*HTADJ\\(ISPC\\)"
+ },
+ {
+  "id": "smht-cr-regent-134-170",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite cr/regent.f:134-170",
+  "file": "cr/regent.f",
+  "regex": "DATA[\\s&$>]*HTADJ/[\\s&$>]*1\\.00,[\\s&$>]*1\\.00,[\\s&$>]*1\\.00,[\\s&$>]*1\\.00,[\\s&$>]*1\\.00,[\\s&$>]*1\\.00,[\\s&$>]*1\\.10,[\\s&$>]*1\\.10,[\\s&$>]*1\\.00,[\\s&$>]*1\\.00,[\\s&$>]*1\\.00,[\\s&$>]*1\\.00,[\\s&$>]*1\\.00,[\\s&$>]*1\\.00,[\\s&$>]*1\\.00,[\\s&$>]*1\\.00,[\\s&$>]*1\\.00,[\\s&$>]*1\\.00,[\\s&$>]*1\\.00,[\\s&$>]*1\\.00,[\\s&$>]*1\\.00,[\\s&$>]*1\\.00,[\\s&$>]*1\\.00,[\\s&$>]*1\\.00,[\\s&$>]*1\\.00,[\\s&$>]*1\\.00,[\\s&$>]*1\\.00,[\\s&$>]*1\\.00,[\\s&$>]*1\\.00,[\\s&$>]*1\\.00,[\\s&$>]*1\\.00,[\\s&$>]*1\\.00,[\\s&$>]*1\\.00,[\\s&$>]*1\\.00,[\\s&$>]*1\\.00,[\\s&$>]*1\\.00,[\\s&$>]*1\\.00,[\\s&$>]*1\\.00/[\\s\\S]{0,166}?LSKIPH=\\.FALSE\\.[\\s\\S]{0,466}?IF[\\s&$>]*\\(ITRN\\.LE\\.0\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*91[\\s\\S]{0,536}?FNT=FINT[\\s\\S]{0,207}?FNT=FNT\\-5\\.0[\\s\\S]{0,146}?SCALE=FNT/REGYR"
+ },
+ {
+  "id": "smht-cr-regent-214-214",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite cr/regent.f:214",
+  "file": "cr/regent.f",
+  "regex": "RSIMOD[\\s&$>]*=[\\s&$>]*0\\.5[\\s&$>]*\\*[\\s&$>]*\\(1\\.0[\\s&$>]*\\+[\\s&$>]*RELSI\\)"
+ },
+ {
+  "id": "smht-ut-regent-209-209",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ut/regent.f:209",
+  "file": "ut/regent.f",
+  "regex": "SJ=SITEAR\\(ISPC\\)"
+ },
+ {
+  "id": "smht-ut-regent-258-313",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ut/regent.f:258-313",
+  "file": "ut/regent.f",
+  "regex": "SELECT[\\s&$>]*CASE[\\s&$>]*\\(ISPC\\)[\\s\\S]{0,122}?CASE\\(1:5,7:10,23\\)[\\s\\S]{0,632}?IF\\(LESTB\\)THEN[\\s\\S]{0,120}?SITAGE[\\s&$>]*=[\\s&$>]*ABIRTH\\(I\\)[\\s\\S]{0,853}?CASE\\(20,21\\)[\\s\\S]{0,191}?POTHTG[\\s&$>]*=[\\s&$>]*\\(\\(SJ/5\\.0\\)\\*\\(SJ\\*1\\.5\\-H\\)/\\(SJ\\*1\\.5\\)\\)\\*[\\s&$>]*0\\.83"
+ },
+ {
+  "id": "smht-ws-regent-326-335",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ws/regent.f:326-335",
+  "file": "ws/regent.f",
+  "regex": "CASE\\(21\\)[\\s\\S]{0,120}?X=REAL\\(ICR\\(I\\)\\)/100\\.[\\s\\S]{0,171}?IF\\(VIGOR[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.0\\)VIGOR=1\\.0[\\s\\S]{0,120}?VIGOR=1\\.\\-\\(\\(1\\.\\-VIGOR\\)/3\\.\\)[\\s\\S]{0,120}?POTHTG[\\s&$>]*=[\\s&$>]*\\(\\(SI/5\\.0\\)\\*\\(SI\\*1\\.5\\-H\\)/\\(SI\\*1\\.5\\)\\)\\*[\\s&$>]*0\\.83[\\s\\S]{0,120}?HTGRR[\\s&$>]*=[\\s&$>]*POTHTG\\*PCTRED\\*VIGOR"
+ },
+ {
+  "id": "smht-cr-regent-282-292",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite cr/regent.f:282-292",
+  "file": "cr/regent.f",
+  "regex": "IF\\(ISPC\\.EQ\\.20[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC\\.EQ\\.28\\)[\\s&$>]*THEN[\\s\\S]{0,120}?AG1=ABIRTH\\(I\\)[\\s\\S]{0,186}?AG2[\\s&$>]*=[\\s&$>]*AG1\\+10\\.0[\\s\\S]{0,120}?HITE2[\\s&$>]*=[\\s&$>]*26\\.9825[\\s&$>]*\\*[\\s&$>]*AG2\\*\\*1\\.1752[\\s\\S]{0,120}?HTGR[\\s&$>]*=[\\s&$>]*\\(HITE2\\-HITE1\\)/\\(2\\.54\\*12\\.0\\)[\\s&$>]*\\*[\\s&$>]*RSIMOD[\\s&$>]*\\*[\\s&$>]*CON[\\s\\S]{0,208}?HTGR[\\s&$>]*=[\\s&$>]*HTGR[\\s&$>]*\\*[\\s&$>]*\\.75"
+ },
+ {
+  "id": "smht-so-regent-319-350",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite so/regent.f:319-350",
+  "file": "so/regent.f",
+  "regex": "CASE\\(24\\)[\\s\\S]{0,120}?IF\\(LESTB\\)THEN[\\s\\S]{0,428}?D2[\\s&$>]*=[\\s&$>]*0\\.0[\\s\\S]{0,120}?CALL[\\s&$>]*FINDAG\\(I,ISPC,D,D2,H,SITAGE,SITHT,AGMAX,HTMAX,HTMAX2,[\\s&$>]*DEBUG\\)[\\s\\S]{0,460}?HTGR=HTGR\\*2\\.40[\\s\\S]{0,208}?HTGR[\\s&$>]*=[\\s&$>]*HTGR[\\s&$>]*\\*[\\s&$>]*\\.75"
+ },
+ {
+  "id": "smht-bm-regent-312-346",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite bm/regent.f:312-346",
+  "file": "bm/regent.f",
+  "regex": "CASE\\(15\\)[\\s\\S]{0,120}?RELSI=\\(SI\\-SLO\\)/\\(SHI\\-SLO\\)[\\s\\S]{0,491}?H[\\s&$>]*=[\\s&$>]*HT\\(I\\)[\\s\\S]{0,120}?D2[\\s&$>]*=[\\s&$>]*0\\.0[\\s\\S]{0,504}?HTGR[\\s&$>]*=[\\s&$>]*HTGR[\\s&$>]*\\*[\\s&$>]*\\.75[\\s\\S]{0,120}?GO[\\s&$>]*TO[\\s&$>]*3"
+ },
+ {
+  "id": "smht-bm-regent-218-232",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite bm/regent.f:218-232",
+  "file": "bm/regent.f",
+  "regex": "SLO[\\s&$>]*=[\\s&$>]*0\\.[\\s\\S]{0,120}?SHI[\\s&$>]*=[\\s&$>]*999\\.[\\s\\S]{0,259}?XRDGRO=XRDMLT\\(ISPC\\)[\\s\\S]{0,120}?CON=RHCON\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*EXP\\(HCOR\\(ISPC\\)\\)[\\s\\S]{0,184}?IF\\(SI[\\s&$>]*\\.GT\\.[\\s&$>]*SHI\\)[\\s&$>]*SI=SHI[\\s\\S]{0,120}?IF\\(SI[\\s&$>]*\\.LE\\.[\\s&$>]*SLO\\)[\\s&$>]*SI=SLO[\\s&$>]*\\+[\\s&$>]*0\\.5"
+ },
+ {
+  "id": "smht-ut-regent-187-207",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ut/regent.f:187-207",
+  "file": "ut/regent.f",
+  "regex": "SLO[\\s&$>]*=[\\s&$>]*0\\.[\\s\\S]{0,120}?SHI[\\s&$>]*=[\\s&$>]*999\\.[\\s\\S]{0,282}?XRDGRO=XRDMLT\\(ISPC\\)[\\s\\S]{0,120}?CON=RHCON\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*EXP\\(HCOR\\(ISPC\\)\\)[\\s\\S]{0,329}?RELSI=\\(SI\\-SLO\\)/\\(SHI\\-SLO\\)[\\s\\S]{0,120}?RSIMOD[\\s&$>]*=[\\s&$>]*0\\.5[\\s&$>]*\\*[\\s&$>]*\\(1\\.0[\\s&$>]*\\+[\\s&$>]*RELSI\\)"
+ },
+ {
+  "id": "smht-wc-regent-234-251",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite wc/regent.f:234-251",
+  "file": "wc/regent.f",
+  "regex": "MODE=1[\\s\\S]{0,120}?HG5=0\\.[\\s\\S]{0,226}?HK=H\\+HTGR[\\s\\S]{0,120}?DK=D\\+DGR[\\s\\S]{0,401}?HK=H\\+HTGR[\\s\\S]{0,120}?DK=D\\+DGR"
+ },
+ {
+  "id": "smht-hi-regent-238-249",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite hi/regent.f:238-249",
+  "file": "hi/regent.f",
+  "regex": "CALL[\\s&$>]*SMHGDG\\(I,ISPC,H,D,HG5,DGR5,ICYC,JOSTND,DEBUG,MODE\\)[\\s\\S]{0,120}?HTGR=HG5[\\s\\S]{0,135}?HK=H\\+HTGR[\\s\\S]{0,120}?DK=D\\+DGR[\\s\\S]{0,298}?CALL[\\s&$>]*SMHGDG\\(I,ISPC,HK,DK,HG5,DGR5,ICYC,JOSTND,DEBUG,MODE\\)[\\s\\S]{0,120}?HTGR=HTGR\\+HG5"
+ },
+ {
+  "id": "smht-op-regent-255-255",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite op/regent.f:255",
+  "file": "op/regent.f",
+  "regex": "CALL[\\s&$>]*SMHGDG\\(I,ISPC,H,D,HG5,DGR5,ICYC,JOSTND,DEBUG,MODE\\)"
+ },
+ {
+  "id": "smht-wc-regent-257-267",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite wc/regent.f:257-267",
+  "file": "wc/regent.f",
+  "regex": "ZZRAN[\\s&$>]*=[\\s&$>]*0\\.0[\\s\\S]{0,120}?IF\\(DGSD\\.GE\\.1\\.0\\)[\\s&$>]*ZZRAN=BACHLO\\(0\\.0,1\\.0,RANN\\)[\\s\\S]{0,120}?IF\\(\\(ZZRAN[\\s&$>]*\\.GT\\.[\\s&$>]*0\\.5\\)[\\s&$>]*\\.OR\\.[\\s&$>]*\\(ZZRAN[\\s&$>]*\\.LT\\.[\\s&$>]*\\-2\\.0\\)\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*3[\\s\\S]{0,293}?HTGR[\\s&$>]*=\\(HTGR\\+ZZRAN\\*0\\.1\\)\\*XRHGRO\\*SCALE\\*CON\\*WK4\\(I\\)[\\s\\S]{0,120}?IF\\(HTGR[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HTGR[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "smht-hi-regent-267-267",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite hi/regent.f:267",
+  "file": "hi/regent.f",
+  "regex": "HTGR[\\s&$>]*=\\(HTGR\\+ZZRAN\\*0\\.1\\)\\*XRHGRO\\*SCALE\\*CON\\*WK4\\(I\\)"
+ },
+ {
+  "id": "smht-op-regent-275-275",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite op/regent.f:275",
+  "file": "op/regent.f",
+  "regex": "HTGR[\\s&$>]*=\\(HTGR\\+ZZRAN\\*0\\.1\\)\\*XRHGRO\\*SCALE\\*CON\\*WK4\\(I\\)"
+ },
+ {
+  "id": "smht-wc-regent-234-237",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite wc/regent.f:234-237",
+  "file": "wc/regent.f",
+  "regex": "MODE=1[\\s\\S]{0,120}?HG5=0\\.[\\s\\S]{0,120}?DGR5=0\\.[\\s\\S]{0,120}?CALL[\\s&$>]*SMHGDG\\(I,ISPC,H,D,HG5,DGR5,ICYC,JOSTND,DEBUG,MODE\\)"
+ },
+ {
+  "id": "smht-wc-regent-273-274",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite wc/regent.f:273-274",
+  "file": "wc/regent.f",
+  "regex": "XWT=\\(D\\-XMN\\)/\\(XMX\\-XMN\\)[\\s\\S]{0,120}?IF\\(D\\.LE\\.XMN[\\s&$>]*\\.OR\\.[\\s&$>]*LESTB\\)[\\s&$>]*XWT[\\s&$>]*=[\\s&$>]*0\\.0"
+ },
+ {
+  "id": "smht-hi-regent-279-291",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite hi/regent.f:279-291",
+  "file": "hi/regent.f",
+  "regex": "IF\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*17\\)[\\s&$>]*THEN[\\s\\S]{0,120}?LTHG[\\s&$>]*=[\\s&$>]*HTG\\(K\\)[\\s&$>]*![\\s&$>]*LTHG[\\s&$>]*USED[\\s&$>]*TO[\\s&$>]*TRACK[\\s&$>]*VALUE[\\s&$>]*PRE[\\s&$>]*MODIFICATION[\\s\\S]{0,120}?IF\\(\\.NOT\\.[\\s&$>]*LESTB\\)[\\s&$>]*HTGR=\\(HTGR\\+HTG\\(K\\)\\)/2\\.0[\\s\\S]{0,121}?HTG\\(K\\)=HTGR\\*\\(1\\.0\\-XWT\\)[\\s&$>]*\\+[\\s&$>]*XWT\\*HTG\\(K\\)[\\s\\S]{0,301}?HTG\\(K\\)=HTGR\\*\\(1\\.0\\-XWT\\)[\\s&$>]*\\+[\\s&$>]*XWT\\*HTG\\(K\\)"
+ },
+ {
+  "id": "smht-op-regent-291-304",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite op/regent.f:291-304",
+  "file": "op/regent.f",
+  "regex": "IF\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*17\\)[\\s&$>]*THEN[\\s\\S]{0,120}?LTHG[\\s&$>]*=[\\s&$>]*HTG\\(K\\)[\\s&$>]*![\\s&$>]*LTHG[\\s&$>]*USED[\\s&$>]*TO[\\s&$>]*TRACK[\\s&$>]*VALUE[\\s&$>]*PRE[\\s&$>]*MODIFICATION[\\s\\S]{0,120}?IF\\(\\.NOT\\.[\\s&$>]*LESTB\\)[\\s&$>]*HTGR=\\(HTGR\\+HTG\\(K\\)\\)/2\\.0[\\s\\S]{0,121}?HTG\\(K\\)=HTGR\\*\\(1\\.0\\-XWT\\)[\\s&$>]*\\+[\\s&$>]*XWT\\*HTG\\(K\\)[\\s\\S]{0,302}?HTG\\(K\\)=HTGR\\*\\(1\\.0\\-XWT\\)[\\s&$>]*\\+[\\s&$>]*XWT\\*HTG\\(K\\)[\\s\\S]{0,120}?IF\\(HTG\\(K\\)[\\s&$>]*\\.LT\\.[\\s&$>]*\\.1\\)[\\s&$>]*HTG\\(K\\)[\\s&$>]*=[\\s&$>]*\\.1"
+ },
+ {
+  "id": "smht-kt-regent-410-410",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite kt/regent.f:410",
+  "file": "kt/regent.f",
+  "regex": "WK3\\(I\\)=H2"
+ },
+ {
+  "id": "smht-ie-regent-602-602",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ie/regent.f:602",
+  "file": "ie/regent.f",
+  "regex": "WK3\\(I\\)=H2"
+ },
+ {
+  "id": "smht-em-regent-562-562",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite em/regent.f:562",
+  "file": "em/regent.f",
+  "regex": "WK3\\(I\\)=H2"
+ },
+ {
+  "id": "smht-ci-regent-717-717",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ci/regent.f:717",
+  "file": "ci/regent.f",
+  "regex": "WK3\\(I\\)=H2"
+ },
+ {
+  "id": "smht-tt-regent-558-558",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite tt/regent.f:558",
+  "file": "tt/regent.f",
+  "regex": "WK3\\(I\\)=H2"
+ },
+ {
+  "id": "smht-kt-regent-185-202",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite kt/regent.f:185-202",
+  "file": "kt/regent.f",
+  "regex": "NTYR=INT\\(FINT\\)[\\s\\S]{0,120}?IF\\(LSTART\\)[\\s&$>]*NTYR=IFINTH[\\s\\S]{0,336}?ITOT=NTYR[\\s\\S]{0,120}?N=NPER[\\s\\S]{0,210}?N=N\\-1[\\s\\S]{0,150}?IF\\(NPER\\.GT\\.0\\)[\\s&$>]*KPER\\(NPER\\)=ITOT"
+ },
+ {
+  "id": "smht-ie-regent-198-214",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ie/regent.f:198-214",
+  "file": "ie/regent.f",
+  "regex": "NTYR=INT\\(FINT\\)[\\s\\S]{0,120}?IF\\(LSTART\\)[\\s&$>]*NTYR=IFINTH[\\s\\S]{0,274}?ITOT=NTYR[\\s\\S]{0,120}?N=NPER[\\s\\S]{0,210}?N=N\\-1[\\s\\S]{0,150}?IF\\(NPER\\.GT\\.0\\)KPER\\(NPER\\)=ITOT"
+ },
+ {
+  "id": "smht-kt-regent-188-188",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite kt/regent.f:188",
+  "file": "kt/regent.f",
+  "regex": "IF\\(LESTB\\.AND\\.NTYR\\.LE\\.0\\)[\\s&$>]*LSKIPH=\\.TRUE\\."
+ },
+ {
+  "id": "smht-ie-regent-403-403",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ie/regent.f:403",
+  "file": "ie/regent.f",
+  "regex": "IF\\(\\(TTVAR\\.OR\\.CRVAR\\)\\.AND\\.LSKIPH\\)GOTO[\\s&$>]*16"
+ },
+ {
+  "id": "smht-ci-regent-346-381",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ci/regent.f:346-381",
+  "file": "ci/regent.f",
+  "regex": "IF\\(LESTB\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*8[\\s\\S]{0,120}?DO[\\s&$>]*4[\\s&$>]*J=1,NPER[\\s\\S]{0,405}?B1=BACON\\*D1\\*D1[\\s\\S]{0,120}?B2=BACON\\*D2\\*D2[\\s\\S]{0,346}?RDNEXT\\(J\\)=RDNEXT\\(J\\)\\+K\\*CI/P\\*PN[\\s\\S]{0,120}?BANEXT\\(J\\)=BANEXT\\(J\\)\\+K\\*BI\\*PN"
+ },
+ {
+  "id": "smht-kt-regent-274-282",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite kt/regent.f:274-282",
+  "file": "kt/regent.f",
+  "regex": "CCFYR=\\(RELDEN\\-TEMCCF\\)/ITOT[\\s\\S]{0,135}?NYR=5[\\s\\S]{0,120}?DO[\\s&$>]*10[\\s&$>]*J=1,NPER[\\s\\S]{0,120}?RDNEXT\\(J\\)=TEMCCF\\+NYR\\*CCFYR[\\s\\S]{0,120}?BANEXT\\(J\\)=TEMBA\\+NYR\\*BAYR[\\s\\S]{0,120}?NYR=NYR\\+KPER\\(J\\)"
+ },
+ {
+  "id": "smht-canada-bc-regent-1174-1184",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite canada/bc/regent.f:1174-1184",
+  "file": "canada/bc/regent.f",
+  "regex": "CALL[\\s&$>]*CCFCAL\\(IS,D2,HT\\(I\\),ICR\\(I\\),P,\\.FALSE\\.,C2,CW,1\\)[\\s\\S]{0,120}?BI=\\(B2\\-B1\\)/10\\.0[\\s\\S]{0,156}?DO[\\s&$>]*5[\\s&$>]*J=2,NPER[\\s\\S]{0,120}?K=K\\+KPER\\(J\\-1\\)[\\s\\S]{0,144}?RDNEXT\\(J\\)=RDNEXT\\(J\\)\\+K\\*CI/P\\*PN[\\s\\S]{0,120}?BANEXT\\(J\\)=BANEXT\\(J\\)\\+K\\*BI\\*PN"
+ },
+ {
+  "id": "smht-ci-regent-773-776",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ci/regent.f:773-776",
+  "file": "ci/regent.f",
+  "regex": "CALL[\\s&$>]*CCFCAL\\(ISPC,D1,H1,ICR\\(I\\),P,\\.FALSE\\.,C1,CW,1\\)[\\s\\S]{0,120}?CALL[\\s&$>]*CCFCAL\\(ISPC,D2,H2,ICR\\(I\\),P,\\.FALSE\\.,C2,CW,1\\)[\\s\\S]{0,120}?RDNEXT\\(J\\+1\\)=RDNEXT\\(J\\+1\\)\\+KY\\*\\(C2\\-C1\\)/10\\.\\*0\\.985\\*\\*KY[\\s\\S]{0,120}?BANEXT\\(J\\+1\\)=BANEXT\\(J\\+1\\)\\+\\(BACON\\*\\(D2\\*D2\\-D1\\*D1\\)\\)\\*P\\*0\\.985\\*\\*KY"
+ },
+ {
+  "id": "smht-canada-bc-regent-1455-1458",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite canada/bc/regent.f:1455-1458",
+  "file": "canada/bc/regent.f",
+  "regex": "CALL[\\s&$>]*CCFCAL\\(ISPC,D1,H1,ICR\\(I\\),P,\\.FALSE\\.,C1,CW,1\\)[\\s\\S]{0,120}?CALL[\\s&$>]*CCFCAL\\(ISPC,D2,H2,ICR\\(I\\),P,\\.FALSE\\.,C2,CW,1\\)[\\s\\S]{0,120}?RDNEXT\\(J\\+1\\)=RDNEXT\\(J\\+1\\)\\+KY\\*\\(C2\\-C1\\)/10\\.\\*0\\.985\\*\\*KY[\\s\\S]{0,120}?BANEXT\\(J\\+1\\)=BANEXT\\(J\\+1\\)\\+\\(BACON\\*D2\\*D2\\-B1\\)\\*P\\*0\\.985\\*\\*KY"
+ },
+ {
+  "id": "smht-kt-regent-322-326",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite kt/regent.f:322-326",
+  "file": "kt/regent.f",
+  "regex": "KY=KY\\+KPER\\(J\\)[\\s\\S]{0,120}?BAJ=BANEXT\\(J\\)[\\s\\S]{0,120}?RDJ=RDNEXT\\(J\\)[\\s\\S]{0,120}?ALBA=0\\.0[\\s\\S]{0,120}?IF\\(BAJ\\.GT\\.[\\s&$>]*0\\.0\\)[\\s&$>]*ALBA=ALOG\\(BAJ\\)"
+ },
+ {
+  "id": "smht-kt-regent-372-380",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite kt/regent.f:372-380",
+  "file": "kt/regent.f",
+  "regex": "IPCCF=ITRE\\(I\\)[\\s\\S]{0,120}?PCCF1=PCCF\\(IPCCF\\)[\\s\\S]{0,169}?IF\\(LESTB[\\s&$>]*\\.AND\\.[\\s&$>]*I\\.LT\\.ITRNIN\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*15[\\s\\S]{0,120}?P=PROB\\(I\\)[\\s\\S]{0,136}?BAL=BAJ\\*\\(100\\.0\\-PCT\\(I\\)\\)\\*0\\.01[\\s\\S]{0,120}?BALMH=BAJ\\*\\(100\\.0\\-PCT\\(I\\)\\)\\*0\\.0001"
+ },
+ {
+  "id": "smht-kt-regent-337-353",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite kt/regent.f:337-353",
+  "file": "kt/regent.f",
+  "regex": "CON=1\\.0[\\s\\S]{0,120}?IF[\\s&$>]*\\(LRCOR2[\\s&$>]*\\.AND\\.[\\s&$>]*RCOR2\\(ISPC\\)[\\s&$>]*\\.GT\\.[\\s&$>]*0\\.0\\)[\\s&$>]*CON=RCOR2\\(ISPC\\)[\\s\\S]{0,254}?BBA=RHBA\\(ISPC\\)[\\s\\S]{0,120}?BCCF=RHCCF\\(ISPC\\)[\\s\\S]{0,215}?BBAL=0\\.0[\\s\\S]{0,131}?BBALMH=0\\.0"
+ },
+ {
+  "id": "smht-kt-regent-398-407",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite kt/regent.f:398-407",
+  "file": "kt/regent.f",
+  "regex": "IF\\(ISPC[\\s&$>]*\\.NE\\.[\\s&$>]*11\\)[\\s&$>]*THEN[\\s\\S]{0,120}?HTGRL=RHCONS\\+BH\\*H1\\+HTHS2\\*H1\\*H1\\+BBAL\\*BAL\\+BBA\\*ALBA\\+HTPC1\\*PCCF1[\\s&$>]*\\+[\\s&$>]*[\\s&$>]*\\(HTCRS[\\s&$>]*\\+[\\s&$>]*HTCRS2\\*CR\\)\\*CR[\\s\\S]{0,155}?H2=H1\\+HTGRL\\*\\(FLOAT\\(KPER\\(J\\)\\)/REGYR\\)\\*XRHGRO\\*CON[\\s\\S]{0,131}?HTGRL=EXP\\(RHCONS\\+BH\\*ALOG\\(H1\\)\\+BCCF\\*RDJ\\+BBALMH\\*BALMH[\\s&$>]*\\+[\\s&$>]*HCOR\\(ISPC\\)\\)[\\s\\S]{0,120}?IF\\(HTGRL[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.0\\)[\\s&$>]*HTGRL=0\\.0[\\s\\S]{0,120}?H2=H1\\+HTGRL\\*\\(FLOAT\\(KPER\\(J\\)\\)/REGYR\\)\\*XRHGRO"
+ },
+ {
+  "id": "smht-kt-regent-168-168",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite kt/regent.f:168",
+  "file": "kt/regent.f",
+  "regex": "DATA[\\s&$>]*REGYR/5\\.0/,HSIGMA/0\\.59/,BACON/0\\.005454154/"
+ },
+ {
+  "id": "smht-ie-regent-409-422",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ie/regent.f:409-422",
+  "file": "ie/regent.f",
+  "regex": "XRHGRO=XRHMLT\\(ISPC\\)[\\s\\S]{0,120}?XRDGRO=XRDMLT\\(ISPC\\)[\\s\\S]{0,259}?BCCF=RHCCF\\(ISPC\\)[\\s\\S]{0,120}?BBAL=RHBAL\\(ISPC\\)[\\s\\S]{0,162}?AX=HHT1\\(ISPC\\)[\\s\\S]{0,120}?BX=HHT2\\(ISPC\\)"
+ },
+ {
+  "id": "smht-ie-regent-440-442",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ie/regent.f:440-442",
+  "file": "ie/regent.f",
+  "regex": "H1=WK3\\(I\\)[\\s\\S]{0,120}?D1=WK5\\(I\\)[\\s\\S]{0,120}?BAL=BAJ\\*\\(100\\.0\\-PCT\\(I\\)\\)\\*0\\.0001"
+ },
+ {
+  "id": "smht-ie-regent-488-503",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ie/regent.f:488-503",
+  "file": "ie/regent.f",
+  "regex": "IF\\(NIVAR\\)THEN[\\s\\S]{0,120}?IF[\\s&$>]*\\(ABS\\(AH\\-4\\.5\\)\\.LT\\.[\\s&$>]*0\\.01[\\s&$>]*\\)[\\s&$>]*THEN[\\s\\S]{0,199}?IF\\(RELH\\.GT\\.1\\.0\\)[\\s&$>]*RELH=1\\.0[\\s\\S]{0,120}?IF\\(RELH\\.LT\\.0\\.0\\)[\\s&$>]*RELH=0\\.0[\\s\\S]{0,120}?DADJ=DELMAX\\*RELH\\*RELH[\\s&$>]*\\-[\\s&$>]*2\\.0\\*DELMAX\\*RELH[\\s&$>]*\\+[\\s&$>]*0\\.65[\\s\\S]{0,203}?HTGRL=\\(CON\\+BH\\*ALOG\\(H1\\)\\+BCCF\\*RDJ\\+BBAL\\*BAL\\)"
+ },
+ {
+  "id": "smht-ie-regent-595-596",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ie/regent.f:595-596",
+  "file": "ie/regent.f",
+  "regex": "IF\\(NIVAR\\)THEN[\\s\\S]{0,120}?H2=H1\\+EXP\\(HTGRL\\)\\*SCALE\\*XRHGRO\\*WK4\\(I\\)"
+ },
+ {
+  "id": "smht-em-regent-384-397",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite em/regent.f:384-397",
+  "file": "em/regent.f",
+  "regex": "XRHGRO=XRHMLT\\(ISPC\\)[\\s\\S]{0,120}?XRDGRO=XRDMLT\\(ISPC\\)[\\s\\S]{0,187}?CON=RHCON\\(ISPC\\)\\*EXP\\(HCOR\\(ISPC\\)\\)[\\s\\S]{0,252}?BH[\\s&$>]*=[\\s&$>]*0\\.3740[\\s\\S]{0,120}?BCCF[\\s&$>]*=[\\s&$>]*\\-\\.00391[\\s\\S]{0,120}?BBAL[\\s&$>]*=[\\s&$>]*\\-0\\.22957"
+ },
+ {
+  "id": "smht-em-regent-553-554",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite em/regent.f:553-554",
+  "file": "em/regent.f",
+  "regex": "IF\\(NIVAR\\)THEN[\\s\\S]{0,120}?H2=H1\\+EXP\\(HTGRL\\)\\*\\(FLOAT\\(KPER\\(J\\)\\)/REGYR\\)\\*XRHGRO"
+ },
+ {
+  "id": "smht-canada-bc-regent-1301-1304",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite canada/bc/regent.f:1301-1304",
+  "file": "canada/bc/regent.f",
+  "regex": "CON=RHCON\\(ISPC\\)\\+HCOR\\(ISPC\\)[\\s\\S]{0,120}?BH=RHLH\\(ISPC\\)[\\s\\S]{0,120}?BCCF=RHCCF\\(ISPC\\)[\\s\\S]{0,120}?BBAL=RHBAL\\(ISPC\\)"
+ },
+ {
+  "id": "smht-canada-bc-regent-1349-1349",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite canada/bc/regent.f:1349",
+  "file": "canada/bc/regent.f",
+  "regex": "BAL[\\s&$>]*=[\\s&$>]*\\(1\\.0[\\s&$>]*\\-[\\s&$>]*\\(PCT\\(I\\)/100\\.\\)\\)[\\s&$>]*\\*[\\s&$>]*BAJ"
+ },
+ {
+  "id": "smht-canada-bc-regent-1383-1383",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite canada/bc/regent.f:1383",
+  "file": "canada/bc/regent.f",
+  "regex": "HTGRL=\\(CON\\+BH\\*ALOG\\(H1\\)\\+BCCF\\*RDJ\\+BBAL\\*BAL\\)"
+ },
+ {
+  "id": "smht-canada-bc-regent-1420-1422",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite canada/bc/regent.f:1420-1422",
+  "file": "canada/bc/regent.f",
+  "regex": "H2=H1\\+[\\s&$>]*EXP\\(MAX\\(\\-40\\.0,HTGRL\\)\\)\\*\\(FLOAT\\(KPER\\(J\\)\\)/REGYR\\)\\*XRHGRO"
+ },
+ {
+  "id": "smht-canada-bc-becset-1660-1662",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite canada/bc/becset.f:1660-1662",
+  "file": "canada/bc/becset.f",
+  "regex": "ENTRY[\\s&$>]*SEISTHG[\\s&$>]*\\(ISP1,X01,X11,X21,X31,X41,X51,X61,LOK1\\)[\\s\\S]{0,120}?LOK1[\\s&$>]*=[\\s&$>]*\\.FALSE\\."
+ },
+ {
+  "id": "smht-canada-bc-regent-1374-1382",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite canada/bc/regent.f:1374-1382",
+  "file": "canada/bc/regent.f",
+  "regex": "CALL[\\s&$>]*SEISTHG[\\s&$>]*\\(ISPC,STHG_CON,B1X,B2X,B3X,B4X,B5X,B6X,[\\s&$>]*LSPPOK\\)[\\s\\S]{0,120}?IF[\\s&$>]*\\(LSPPOK\\)[\\s&$>]*THEN[\\s\\S]{0,188}?B1X[\\s&$>]*=[\\s&$>]*[\\s&$>]*0\\.518176[\\s&$>]*\\*[\\s&$>]*ALOG\\(H1[\\s&$>]*\\*[\\s&$>]*FTtoM\\)[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*![\\s&$>]*LN\\(HT\\)m\\)[\\s\\S]{0,120}?B3X[\\s&$>]*=[\\s&$>]*\\-0\\.003254[\\s&$>]*\\*[\\s&$>]*RDJ[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*![\\s&$>]*CCF[\\s\\S]{0,120}?RAN[\\s&$>]*=[\\s&$>]*BACHLO\\(0\\.0,0\\.62921,RANN\\)[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*![\\s&$>]*Error[\\s\\S]{0,120}?HTGRL[\\s&$>]*=[\\s&$>]*STHG_CON[\\s&$>]*\\+[\\s&$>]*B1X[\\s&$>]*\\+[\\s&$>]*B3X[\\s&$>]*\\+[\\s&$>]*RAN"
+ },
+ {
+  "id": "smht-ie-regent-480-538",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ie/regent.f:480-538",
+  "file": "ie/regent.f",
+  "regex": "TPCCF=PCCF\\(IPCCF\\)\\*PPCCF[\\s\\S]{0,120}?IF\\(TPCCF\\.GT\\.300\\.0\\)[\\s&$>]*TPCCF=300\\.0[\\s\\S]{0,1155}?ZRAND\\(I\\)=BACHLO\\(0\\.0,1\\.0,RANN\\)[\\s\\S]{0,120}?IF\\(ZRAND\\(I\\)\\.LT\\.\\-2\\.0[\\s&$>]*\\.OR\\.[\\s&$>]*ZRAND\\(I\\)\\.GT\\.2\\.0\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*910[\\s\\S]{0,778}?HTGRL[\\s&$>]*=[\\s&$>]*0\\.1[\\s\\S]{0,120}?ZRAND\\(I\\)=\\-999\\."
+ },
+ {
+  "id": "smht-em-regent-481-506",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite em/regent.f:481-506",
+  "file": "em/regent.f",
+  "regex": "IF\\(ZRAND\\(I\\)\\.NE\\.\\-999\\.\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*920[\\s\\S]{0,137}?ZRAND\\(I\\)=BACHLO\\(0\\.0,1\\.0,RANN\\)[\\s\\S]{0,295}?BETA1=EXP\\(1\\.17527[\\s&$>]*\\-[\\s&$>]*0\\.42124\\*ALOG\\(TPCCF\\)\\)[\\s\\S]{0,120}?BETA2=EXP\\(\\-2\\.56002[\\s&$>]*\\-[\\s&$>]*0\\.58642\\*ALOG\\(TPCCF\\)\\)[\\s\\S]{0,564}?HTGRL[\\s&$>]*=[\\s&$>]*0\\.1[\\s\\S]{0,120}?ZRAND\\(I\\)=\\-999\\."
+ },
+ {
+  "id": "smht-tt-regent-520-520",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite tt/regent.f:520",
+  "file": "tt/regent.f",
+  "regex": "CALL[\\s&$>]*SMHTGF\\(ISPC,I,HTGRL,CR,TPCCF,LESTB,DEBUG\\)"
+ },
+ {
+  "id": "smht-em-smhtgf-71-83",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite em/smhtgf.f:71-83",
+  "file": "em/smhtgf.f",
+  "regex": "BETA1=EXP\\(B0ACCF\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*B1ACCF\\(ISPC\\)\\*ALOG\\(TPCCF\\)\\)[\\s\\S]{0,120}?BETA2=EXP\\(B0BCCF\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*B1BCCF\\(ISPC\\)\\*ALOG\\(TPCCF\\)\\)[\\s\\S]{0,199}?HTGRTH=HTG1[\\s&$>]*\\+[\\s&$>]*ZRAND\\(I\\)\\*STDDEV[\\s\\S]{0,257}?IF\\(HTGRTH[\\s&$>]*\\.GT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*RETURN[\\s\\S]{0,120}?HTGRTH[\\s&$>]*=[\\s&$>]*0\\.1[\\s\\S]{0,120}?ZRAND\\(I\\)=\\-999\\."
+ },
+ {
+  "id": "smht-tt-regent-519-527",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite tt/regent.f:519-527",
+  "file": "tt/regent.f",
+  "regex": "CALL[\\s&$>]*SMHTGF\\(ISPC,I,HTGRL,CR,TPCCF,LESTB,DEBUG\\)[\\s\\S]{0,120}?IF\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*6\\)[\\s&$>]*THEN[\\s\\S]{0,158}?IF\\(RELSI[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.0\\)[\\s&$>]*RELSI=1\\.0[\\s\\S]{0,120}?IF\\(RELSI[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.0\\)[\\s&$>]*RELSI=0\\.0[\\s\\S]{0,120}?RSIMOD=0\\.5\\*\\(1\\.0\\+RELSI\\)[\\s\\S]{0,120}?HTGRL[\\s&$>]*=[\\s&$>]*HTGRL\\*RSIMOD"
+ },
+ {
+  "id": "smht-em-regent-541-547",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite em/regent.f:541-547",
+  "file": "em/regent.f",
+  "regex": "CALL[\\s&$>]*SMHTGF\\(ISPC,I,HTGRR,CR,TPCCF\\)[\\s\\S]{0,120}?H2=H1\\+HTGRR\\*\\(FLOAT\\(KPER\\(J\\)\\)/REGYR\\)\\*XRHGRO\\*CON"
+ },
+ {
+  "id": "smht-ie-regent-447-475",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ie/regent.f:447-475",
+  "file": "ie/regent.f",
+  "regex": "IF\\(CRVAR\\.OR\\.UTVAR\\)THEN[\\s\\S]{0,120}?SI=SITEAR\\(ISPC\\)[\\s\\S]{0,488}?X=RELSI\\*100\\.0[\\s\\S]{0,120}?SJ=SITEAR\\(ISPC\\)[\\s\\S]{0,437}?POTHTG[\\s&$>]*=[\\s&$>]*\\(\\(SJ/5\\.0\\)\\*\\(SJ\\*1\\.5\\-H\\)/\\(SJ\\*1\\.5\\)\\)\\*[\\s&$>]*0\\.83[\\s\\S]{0,210}?POTHTG[\\s&$>]*=[\\s&$>]*0\\."
+ },
+ {
+  "id": "smht-em-regent-424-440",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite em/regent.f:424-440",
+  "file": "em/regent.f",
+  "regex": "IF\\(CRVAR\\.OR\\.UTVAR\\)THEN[\\s\\S]{0,120}?SI=SITEAR\\(ISPC\\)[\\s\\S]{0,344}?RSIMOD[\\s&$>]*=[\\s&$>]*0\\.5[\\s&$>]*\\*[\\s&$>]*\\(1\\.0[\\s&$>]*\\+[\\s&$>]*RELSI\\)[\\s\\S]{0,120}?X=RELSI\\*100\\.0[\\s\\S]{0,229}?POTHTG[\\s&$>]*=[\\s&$>]*\\(SI/10\\.0\\)\\*\\(SI\\*1\\.5\\-H1\\)/\\(SI\\*1\\.5\\)[\\s\\S]{0,133}?POTHTG[\\s&$>]*=[\\s&$>]*0\\."
+ },
+ {
+  "id": "smht-ci-regent-601-605",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ci/regent.f:601-605",
+  "file": "ci/regent.f",
+  "regex": "IF\\(UTVAR\\)THEN[\\s\\S]{0,120}?POTHTG[\\s&$>]*=[\\s&$>]*\\(\\(SJ/5\\.0\\)\\*\\(SJ\\*1\\.5\\-H\\)/\\(SJ\\*1\\.5\\)\\)\\*[\\s&$>]*0\\.83"
+ },
+ {
+  "id": "smht-tt-regent-463-492",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite tt/regent.f:463-492",
+  "file": "tt/regent.f",
+  "regex": "IF\\(UTVAR\\)THEN[\\s\\S]{0,120}?IF\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*14\\)THEN[\\s\\S]{0,255}?D2F[\\s&$>]*=[\\s&$>]*0\\.0[\\s\\S]{0,186}?CALL[\\s&$>]*FINDAG\\(I,ISPC,D1F,D2F,H,SITAGE,SITHT,AGMAX,HTMAX,HTMAX2,[\\s&$>]*DEBUG\\)[\\s\\S]{0,418}?HTGRL[\\s&$>]*=[\\s&$>]*HTGRL[\\s&$>]*\\*[\\s&$>]*\\.75[\\s\\S]{0,274}?POTHTG[\\s&$>]*=[\\s&$>]*\\(\\(SJ/5\\.0\\)\\*\\(SJ\\*1\\.5\\-H\\)/\\(SJ\\*1\\.5\\)\\)\\*[\\s&$>]*0\\.83"
+ },
+ {
+  "id": "smht-ie-regent-544-552",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ie/regent.f:544-552",
+  "file": "ie/regent.f",
+  "regex": "IF\\(CRVAR\\.OR\\.UTVAR\\)THEN[\\s\\S]{0,120}?X=CR/100\\.[\\s\\S]{0,120}?VIGOR[\\s&$>]*=[\\s&$>]*\\(150\\.0[\\s&$>]*\\*[\\s&$>]*\\(X\\*\\*3\\.0\\)\\*EXP\\(\\-6\\.0\\*X\\)\\)\\+0\\.3[\\s\\S]{0,120}?IF\\(VIGOR[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.0\\)VIGOR=1\\.0[\\s\\S]{0,228}?IF\\(ISPC\\.EQ\\.15[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC\\.EQ\\.16\\)VIGOR=1\\.\\-\\(\\(1\\.\\-VIGOR\\)/3\\.\\)"
+ },
+ {
+  "id": "smht-em-regent-511-519",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite em/regent.f:511-519",
+  "file": "em/regent.f",
+  "regex": "X=CR/100\\.[\\s\\S]{0,120}?VIGOR[\\s&$>]*=[\\s&$>]*\\(150\\.0[\\s&$>]*\\*[\\s&$>]*\\(X\\*\\*3\\.0\\)\\*EXP\\(\\-6\\.0\\*X\\)\\)\\+0\\.3[\\s\\S]{0,120}?IF\\(VIGOR[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.0\\)VIGOR=1\\.0[\\s\\S]{0,213}?IF\\(ISPC\\.EQ\\.6\\)VIGOR=1\\.\\-\\(\\(1\\.\\-VIGOR\\)/3\\.\\)"
+ },
+ {
+  "id": "smht-ci-regent-686-698",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ci/regent.f:686-698",
+  "file": "ci/regent.f",
+  "regex": "X=CRI/100\\.[\\s\\S]{0,120}?VIGOR[\\s&$>]*=[\\s&$>]*\\(150\\.0[\\s&$>]*\\*[\\s&$>]*\\(X\\*\\*3\\.0\\)\\*EXP\\(\\-6\\.0\\*X\\)\\)\\+0\\.3[\\s\\S]{0,284}?CASE\\(14\\)[\\s\\S]{0,120}?VIGOR=1\\.\\-\\(\\(1\\.\\-VIGOR\\)/3\\.\\)[\\s\\S]{0,120}?CASE[\\s&$>]*DEFAULT[\\s\\S]{0,143}?HTGRL=POTHTG\\*PCTRED\\*VIGOR\\*CON"
+ },
+ {
+  "id": "smht-tt-regent-531-545",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite tt/regent.f:531-545",
+  "file": "tt/regent.f",
+  "regex": "X=CR/100\\.[\\s\\S]{0,120}?VIGOR[\\s&$>]*=[\\s&$>]*\\(150\\.0[\\s&$>]*\\*[\\s&$>]*\\(X\\*\\*3\\.0\\)\\*EXP\\(\\-6\\.0\\*X\\)\\)\\+0\\.3[\\s\\S]{0,255}?SELECT[\\s&$>]*CASE[\\s&$>]*\\(ISPC\\)[\\s\\S]{0,120}?CASE\\(4,11,12\\)[\\s\\S]{0,120}?VIGOR=1\\.\\-\\(\\(1\\.\\-VIGOR\\)/3\\.\\)[\\s\\S]{0,143}?IF\\(ISPC[\\s&$>]*\\.NE\\.[\\s&$>]*14\\)[\\s&$>]*HTGRL=POTHTG\\*PCTRED\\*VIGOR\\*CON"
+ },
+ {
+  "id": "smht-tt-regent-387-395",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite tt/regent.f:387-395",
+  "file": "tt/regent.f",
+  "regex": "SELECT[\\s&$>]*CASE[\\s&$>]*\\(ISPC\\)[\\s\\S]{0,120}?CASE\\(1:3,5:9,17\\)[\\s\\S]{0,178}?IF\\(\\.NOT\\.LSKIPH\\)SCALE2[\\s&$>]*=[\\s&$>]*YR/FLOAT\\(NTYR\\)[\\s\\S]{0,120}?CASE\\(10\\)[\\s\\S]{0,143}?SCALE[\\s&$>]*=[\\s&$>]*FLOAT\\(NTYR\\)/REGYR[\\s\\S]{0,120}?IF\\(\\.NOT\\.LSKIPH\\)SCALE2[\\s&$>]*=[\\s&$>]*YR/FLOAT\\(NTYR\\)"
+ },
+ {
+  "id": "smht-tt-regent-407-407",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite tt/regent.f:407",
+  "file": "tt/regent.f",
+  "regex": "IF\\(\\(ISPC\\.EQ\\.6[\\s&$>]*\\.OR\\.[\\s&$>]*UTVAR[\\s&$>]*\\.OR\\.[\\s&$>]*CIVAR\\)[\\s&$>]*\\.AND\\.[\\s&$>]*J\\.GT\\.1\\)GO[\\s&$>]*TO[\\s&$>]*16"
+ },
+ {
+  "id": "smht-ie-regent-393-407",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ie/regent.f:393-407",
+  "file": "ie/regent.f",
+  "regex": "SCALE=FLOAT\\(NTYR\\)/YR[\\s\\S]{0,120}?IF\\(\\.NOT\\.LSKIPH\\)SCALE2=YR/FLOAT\\(NTYR\\)[\\s\\S]{0,162}?SCALE[\\s&$>]*=[\\s&$>]*FLOAT\\(NTYR\\)/YR[\\s\\S]{0,120}?IF\\(\\.NOT\\.LSKIPH\\)SCALE2[\\s&$>]*=[\\s&$>]*YR/FLOAT\\(NTYR\\)[\\s\\S]{0,278}?IF\\(\\(TTVAR\\.OR\\.CRVAR\\)\\.AND\\.LSKIPH\\)GOTO[\\s&$>]*16[\\s\\S]{0,216}?IF\\(\\(CRVAR[\\s&$>]*\\.OR\\.[\\s&$>]*UTVAR\\)[\\s&$>]*\\.AND\\.[\\s&$>]*J\\.GT\\.1\\)GO[\\s&$>]*TO[\\s&$>]*16"
+ },
+ {
+  "id": "smht-ie-regent-595-600",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ie/regent.f:595-600",
+  "file": "ie/regent.f",
+  "regex": "IF\\(NIVAR\\)THEN[\\s\\S]{0,120}?H2=H1\\+EXP\\(HTGRL\\)\\*SCALE\\*XRHGRO\\*WK4\\(I\\)[\\s\\S]{0,144}?H2=H1\\+HTGRL\\*SCALE\\*XRHGRO\\*CON\\*WK4\\(I\\)[\\s\\S]{0,131}?H2=H1\\+HTGRL\\*SCALE"
+ },
+ {
+  "id": "smht-em-regent-382-382",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite em/regent.f:382",
+  "file": "em/regent.f",
+  "regex": "IF\\(\\(CRVAR[\\s&$>]*\\.OR\\.[\\s&$>]*UTVAR\\)[\\s&$>]*\\.AND\\.[\\s&$>]*J\\.GT\\.1\\)GO[\\s&$>]*TO[\\s&$>]*16"
+ },
+ {
+  "id": "smht-em-regent-557-558",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite em/regent.f:557-558",
+  "file": "em/regent.f",
+  "regex": "H2=H1\\+HTGRL\\*FINT/10\\."
+ },
+ {
+  "id": "smht-ci-regent-706-715",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ci/regent.f:706-715",
+  "file": "ci/regent.f",
+  "regex": "IF\\(CIVAR\\)THEN[\\s\\S]{0,120}?H2[\\s&$>]*=[\\s&$>]*H1[\\s&$>]*\\+[\\s&$>]*HTGRL\\*SCALE\\*XRHGRO\\*CON[\\s\\S]{0,144}?H2[\\s&$>]*=[\\s&$>]*H1[\\s&$>]*\\+[\\s&$>]*HTGRL\\*SCALE\\*XRHGRO\\*CON\\*WK4\\(I\\)[\\s\\S]{0,144}?H2[\\s&$>]*=[\\s&$>]*H1[\\s&$>]*\\+[\\s&$>]*HTGRL\\*SCALE\\*XRHGRO[\\s\\S]{0,221}?H2[\\s&$>]*=[\\s&$>]*H1[\\s&$>]*\\+[\\s&$>]*HTGRL\\*SCALE"
+ },
+ {
+  "id": "smht-tt-regent-552-556",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite tt/regent.f:552-556",
+  "file": "tt/regent.f",
+  "regex": "H2=H1\\+HTGRL\\*SCALE\\*XRHGRO\\*CON[\\s\\S]{0,144}?H2=H1\\+HTGRL\\*SCALE\\*XRHGRO\\*CON[\\s\\S]{0,131}?H2=H1\\+HTGRL\\*SCALE"
+ },
+ {
+  "id": "smht-ci-regent-618-641",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ci/regent.f:618-641",
+  "file": "ci/regent.f",
+  "regex": "IF\\(CIVAR\\)THEN[\\s\\S]{0,120}?IF\\(LESTB\\)[\\s&$>]*THEN[\\s\\S]{0,340}?RELHT=HT\\(I\\)/AVH[\\s\\S]{0,133}?RELHT=1\\.5[\\s\\S]{0,269}?RCR=FLOAT\\(IICR\\)[\\s\\S]{0,203}?HTGRL[\\s&$>]*=[\\s&$>]*SCNST[\\s&$>]*\\+[\\s&$>]*SHTBA\\*RELHT\\*PTBAA\\(IP\\)[\\s&$>]*\\+[\\s&$>]*SPBAL\\*PTBALI[\\s&$>]*\\+[\\s&$>]*SBA\\*BA[\\s&$>]*\\+[\\s&$>]*SRLHT\\*RELHT[\\s&$>]*\\+[\\s&$>]*SCRSQ\\*RCR\\*RCR[\\s&$>]*\\+[\\s&$>]*SCR\\*RCR[\\s&$>]*\\+[\\s&$>]*SBAL\\*TBAL[\\s&$>]*\\+[\\s&$>]*SHDM1\\*RHDM1[\\s&$>]*\\+[\\s&$>]*SHDM2\\*RHDM2[\\s&$>]*\\+[\\s&$>]*SPTBA\\*PTBAA\\(IP\\)"
+ },
+ {
+  "id": "smht-tt-regent-505-515",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite tt/regent.f:505-515",
+  "file": "tt/regent.f",
+  "regex": "IF\\(CIVAR\\)THEN[\\s\\S]{0,120}?IICR=\\(\\(ICR\\(I\\)\\-1\\)/10\\)\\+1[\\s\\S]{0,120}?IF\\(IICR\\.GT\\.9\\)[\\s&$>]*IICR=9[\\s\\S]{0,120}?RCR=FLOAT\\(IICR\\)[\\s\\S]{0,203}?HTGRL[\\s&$>]*=[\\s&$>]*2\\.764559[\\s&$>]*\\-[\\s&$>]*0\\.009643\\*BA[\\s&$>]*\\+[\\s&$>]*0\\.025303\\*RCR\\*RCR"
+ },
+ {
+  "id": "smht-ci-regent-192-259",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ci/regent.f:192-259",
+  "file": "ci/regent.f",
+  "regex": "DATA[\\s&$>]*PTBA/[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*\\.041624,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*0\\.,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.,[\\s&$>]*0\\.,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\./[\\s\\S]{0,122}?DATA[\\s&$>]*HDM1/[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*\\-\\.148242,[\\s&$>]*[\\s&$>]*\\-\\.148242,[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*1\\.344571,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*0\\.,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.,[\\s&$>]*0\\.,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.,[\\s&$>]*[\\s&$>]*1\\.344571,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\./[\\s\\S]{0,1143}?DATA[\\s&$>]*RLHT/[\\s&$>]*1\\.360483,[\\s&$>]*[\\s&$>]*1\\.360483,[\\s&$>]*[\\s&$>]*1\\.360483,[\\s&$>]*[\\s&$>]*[\\s&$>]*\\.625564,[\\s&$>]*[\\s&$>]*[\\s&$>]*\\.625564,[\\s&$>]*1\\.360483,[\\s&$>]*[\\s&$>]*2\\.559428,[\\s&$>]*[\\s&$>]*1\\.564875,[\\s&$>]*[\\s&$>]*1\\.919543,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*\\.0,[\\s&$>]*0\\.,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.,[\\s&$>]*0\\.,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.,[\\s&$>]*[\\s&$>]*2\\.559428,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\./[\\s\\S]{0,122}?DATA[\\s&$>]*STBA/[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*\\-\\.001581,[\\s&$>]*[\\s&$>]*\\-\\.001581,[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*\\-\\.057022,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*\\-\\.009643,[\\s&$>]*0\\.,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.,[\\s&$>]*0\\.,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.,[\\s&$>]*[\\s&$>]*\\-\\.057022,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\./[\\s\\S]{0,634}?DATA[\\s&$>]*CNST/[\\s&$>]*1\\.598975,[\\s&$>]*[\\s&$>]*1\\.598975,[\\s&$>]*[\\s&$>]*1\\.598975,[\\s&$>]*[\\s&$>]*1\\.222128,[\\s&$>]*[\\s&$>]*1\\.222128,[\\s&$>]*1\\.598975,[\\s&$>]*[\\s&$>]*2\\.133995,[\\s&$>]*[\\s&$>]*1\\.768804,[\\s&$>]*[\\s&$>]*1\\.253349,[\\s&$>]*[\\s&$>]*2\\.764559,[\\s&$>]*0\\.,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.,[\\s&$>]*0\\.,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.,[\\s&$>]*[\\s&$>]*2\\.133995,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\./[\\s\\S]{0,122}?DATA[\\s&$>]*DHCN/[\\s&$>]*\\-1\\.10700,[\\s&$>]*[\\s&$>]*\\-2\\.47253,[\\s&$>]*[\\s&$>]*\\-2\\.91444,[\\s&$>]*[\\s&$>]*\\-2\\.44705,[\\s&$>]*[\\s&$>]*\\-2\\.23082,"
+ },
+ {
+  "id": "smht-ci-regent-518-518",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ci/regent.f:518",
+  "file": "ci/regent.f",
+  "regex": "SCALE[\\s&$>]*=[\\s&$>]*FLOAT\\(NTYR\\)/REGYR"
+ },
+ {
+  "id": "smht-ci-regent-706-707",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ci/regent.f:706-707",
+  "file": "ci/regent.f",
+  "regex": "IF\\(CIVAR\\)THEN[\\s\\S]{0,120}?H2[\\s&$>]*=[\\s&$>]*H1[\\s&$>]*\\+[\\s&$>]*HTGRL\\*SCALE\\*XRHGRO\\*CON"
+ },
+ {
+  "id": "smht-canada-bc-regent-1386-1401",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite canada/bc/regent.f:1386-1401",
+  "file": "canada/bc/regent.f",
+  "regex": "IF[\\s&$>]*\\(INDEX\\(BEC%Zone,'SBS'\\)[\\s&$>]*\\.GT\\.[\\s&$>]*0\\)[\\s&$>]*THEN[\\s\\S]{0,120}?HTGRL[\\s&$>]*=[\\s&$>]*\\(STG%CON\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*\\(STG%HT\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*\\(H1[\\s&$>]*\\*[\\s&$>]*FTtoM\\)\\)\\)[\\s&$>]*/[\\s&$>]*\\(1\\.0[\\s&$>]*\\+[\\s&$>]*\\(STG%EXPMLT\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*EXP\\(\\(STG%HCCFL\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*H1[\\s&$>]*\\*[\\s&$>]*FTtoM[\\s&$>]*/[\\s&$>]*MAX\\(CCFL,36\\.\\)\\)[\\s&$>]*\\+[\\s&$>]*\\(STG%CCFSL\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*CCFS/MAX\\(CCFL,36\\.\\)\\)\\)\\)\\)[\\s\\S]{0,120}?HTGRL[\\s&$>]*=[\\s&$>]*HTGRL[\\s&$>]*\\*[\\s&$>]*CMtoFT[\\s&$>]*\\*[\\s&$>]*EXP\\(RHCON\\(ISPC\\)\\)[\\s\\S]{0,199}?HTGRL[\\s&$>]*=[\\s&$>]*STG%CON\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*RHCON\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*\\(STG%LNHT\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*ALOG\\(MAX\\(2\\.0,H1[\\s&$>]*\\*[\\s&$>]*FTtoM\\)\\)\\)[\\s&$>]*\\+[\\s&$>]*\\(STG%HT\\(ISPC\\)[\\s&$>]*[\\s&$>]*[\\s&$>]*\\*[\\s&$>]*MAX\\(2\\.0,H1[\\s&$>]*\\*[\\s&$>]*FTtoM\\)\\)[\\s&$>]*\\+[\\s&$>]*\\(STG%BAL\\(ISPC\\)[\\s&$>]*[\\s&$>]*\\*[\\s&$>]*BAL[\\s&$>]*\\*[\\s&$>]*FT2pACRtoM2pHA[\\s&$>]*\\*[\\s&$>]*0\\.01\\)[\\s&$>]*\\+[\\s&$>]*\\(STG%CCF\\(ISPC\\)[\\s&$>]*[\\s&$>]*\\*[\\s&$>]*RDJ\\)[\\s\\S]{0,120}?HTGRL[\\s&$>]*=[\\s&$>]*EXP\\(MAX\\(\\-88\\.0,HTGRL\\)\\)[\\s&$>]*\\*[\\s&$>]*MtoFT"
+ },
+ {
+  "id": "smht-canada-bc-regent-1424-1424",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite canada/bc/regent.f:1424",
+  "file": "canada/bc/regent.f",
+  "regex": "H2=H1\\+HTGRL\\*\\(FLOAT\\(KPER\\(J\\)\\)/REGYR\\)\\*XRHGRO"
+ },
+ {
+  "id": "smht-canada-bc-regent-1292-1292",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite canada/bc/regent.f:1292",
+  "file": "canada/bc/regent.f",
+  "regex": "IF\\(\\.NOT\\.[\\s&$>]*LV2ATV[\\s&$>]*\\.AND\\.[\\s&$>]*\\.NOT\\.[\\s&$>]*STG%FIT\\(ISPC\\)\\)[\\s&$>]*GOTO[\\s&$>]*16"
+ },
+ {
+  "id": "smht-canada-bc-regent-1300-1311",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite canada/bc/regent.f:1300-1311",
+  "file": "canada/bc/regent.f",
+  "regex": "IF[\\s&$>]*\\(LV2ATV\\)[\\s&$>]*THEN[\\s\\S]{0,120}?CON=RHCON\\(ISPC\\)\\+HCOR\\(ISPC\\)[\\s\\S]{0,204}?XMX=XMAXV2\\(ISPC\\)[\\s\\S]{0,120}?XMN=XMINV2\\(ISPC\\)[\\s\\S]{0,164}?XMN=XMINV3\\(ISPC\\)[\\s\\S]{0,120}?BBAL=RHBAL\\(ISPC\\)"
+ },
+ {
+  "id": "smht-canada-bc-regent-1386-1386",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite canada/bc/regent.f:1386",
+  "file": "canada/bc/regent.f",
+  "regex": "IF[\\s&$>]*\\(INDEX\\(BEC%Zone,'SBS'\\)[\\s&$>]*\\.GT\\.[\\s&$>]*0\\)[\\s&$>]*THEN"
+ },
+ {
+  "id": "smht-kt-regent-507-512",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite kt/regent.f:507-512",
+  "file": "kt/regent.f",
+  "regex": "ZZRAN=0\\.0[\\s\\S]{0,120}?IF[\\s&$>]*\\(DGSD\\.GE\\.1\\.0\\)[\\s&$>]*ZZRAN[\\s&$>]*=[\\s&$>]*BACHLO\\(0\\.0,1\\.0,RANN\\)[\\s\\S]{0,120}?IF\\(\\(ZZRAN[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.0\\)[\\s&$>]*\\.OR\\.[\\s&$>]*\\(ZZRAN[\\s&$>]*\\.LT\\.[\\s&$>]*\\-1\\.5\\)\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*18[\\s\\S]{0,120}?HTGR[\\s&$>]*=[\\s&$>]*HTGR1\\+\\(ZZRAN\\*HSIGMA\\)[\\s\\S]{0,120}?IF\\(HTGR[\\s&$>]*\\.LT\\.[\\s&$>]*\\.15\\)HTGR=\\.15"
+ },
+ {
+  "id": "smht-ie-regent-788-830",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ie/regent.f:788-830",
+  "file": "ie/regent.f",
+  "regex": "IF\\(NIVAR\\)THEN[\\s\\S]{0,120}?HTGR1=HK\\-H[\\s\\S]{0,670}?IF\\(\\(ZZRAN[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.0\\)[\\s&$>]*\\.OR\\.[\\s&$>]*\\(ZZRAN[\\s&$>]*\\.LT\\.[\\s&$>]*\\-1\\.5\\)\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*18[\\s\\S]{0,120}?HTGR[\\s&$>]*=[\\s&$>]*HTGR1\\*EXP\\(ZZRAN\\*HSIGMA\\)[\\s\\S]{0,773}?IF\\(HTGR[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)THEN[\\s\\S]{0,120}?HTGR[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "smht-em-regent-779-826",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite em/regent.f:779-826",
+  "file": "em/regent.f",
+  "regex": "IF\\(NIVAR\\)THEN[\\s\\S]{0,120}?HTGR1=HK\\-H[\\s\\S]{0,764}?IF[\\s&$>]*\\(DGSD\\.GE\\.1\\.0\\)[\\s&$>]*ZZRAN[\\s&$>]*=[\\s&$>]*BACHLO\\(0\\.0,1\\.0,RANN\\)[\\s\\S]{0,120}?IF\\(\\(ZZRAN[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.0\\)[\\s&$>]*\\.OR\\.[\\s&$>]*\\(ZZRAN[\\s&$>]*\\.LT\\.[\\s&$>]*\\-1\\.5\\)\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*18[\\s\\S]{0,812}?IF\\(HTGR[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)THEN[\\s\\S]{0,120}?HTGR[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "smht-ci-regent-906-964",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ci/regent.f:906-964",
+  "file": "ci/regent.f",
+  "regex": "IF\\(CIVAR\\)THEN[\\s\\S]{0,120}?HTGR1=HK\\-H[\\s\\S]{0,1070}?IF\\(\\(ZZRAN[\\s&$>]*\\.GT\\.[\\s&$>]*0\\.5\\)[\\s&$>]*\\.OR\\.[\\s&$>]*\\(ZZRAN\\.LT\\.\\-2\\.0\\)\\)[\\s&$>]*GOTO[\\s&$>]*919[\\s\\S]{0,240}?SELECT[\\s&$>]*CASE[\\s&$>]*\\(ISPC\\)[\\s\\S]{0,866}?IF\\(HTGR[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)THEN[\\s\\S]{0,120}?HTGR[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "smht-tt-regent-734-787",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite tt/regent.f:734-787",
+  "file": "tt/regent.f",
+  "regex": "IF\\(CIVAR\\)THEN[\\s\\S]{0,120}?HTGR1=HK\\-H[\\s\\S]{0,990}?IF[\\s&$>]*\\(DGSD\\.GE\\.1\\.0\\)[\\s&$>]*ZZRAN[\\s&$>]*=[\\s&$>]*BACHLO\\(0\\.0,1\\.0,RANN\\)[\\s\\S]{0,120}?IF\\(\\(ZZRAN[\\s&$>]*\\.GT\\.[\\s&$>]*0\\.5\\)[\\s&$>]*\\.OR\\.[\\s&$>]*\\(ZZRAN\\.LT\\.\\-2\\.0\\)\\)[\\s&$>]*GOTO[\\s&$>]*919[\\s\\S]{0,796}?IF\\(HTGR[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)THEN[\\s\\S]{0,120}?HTGR[\\s&$>]*=[\\s&$>]*0\\.1"
+ },
+ {
+  "id": "smht-canada-bc-regent-1525-1548",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite canada/bc/regent.f:1525-1548",
+  "file": "canada/bc/regent.f",
+  "regex": "HTGR1=HK\\-H[\\s\\S]{0,120}?IF[\\s&$>]*\\(HTGR1\\.LT\\.0\\.0\\)[\\s&$>]*HTGR1=0\\.0[\\s\\S]{0,611}?IF[\\s&$>]*\\(DGSD\\.GE\\.1\\.0\\)[\\s&$>]*ZZRAN[\\s&$>]*=[\\s&$>]*BACHLO\\(0\\.0,1\\.0,RANN\\)[\\s\\S]{0,120}?IF\\(\\(ZZRAN[\\s&$>]*\\.GT\\.[\\s&$>]*1\\.0\\)[\\s&$>]*\\.OR\\.[\\s&$>]*\\(ZZRAN[\\s&$>]*\\.LT\\.[\\s&$>]*\\-1\\.5\\)\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*18[\\s\\S]{0,148}?HTGR[\\s&$>]*=[\\s&$>]*HTGR1\\*EXP\\(ZZRAN\\*HSIGMA\\)[\\s\\S]{0,135}?HTGR[\\s&$>]*=[\\s&$>]*MAX\\(0\\.0,[\\s&$>]*HTGR1[\\s&$>]*\\+[\\s&$>]*ZZRAN\\*STG%SD\\(ISPC\\)\\)"
+ },
+ {
+  "id": "smht-tt-regent-745-753",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite tt/regent.f:745-753",
+  "file": "tt/regent.f",
+  "regex": "ICRK=ICR\\(I\\)[\\s\\S]{0,135}?IF\\(\\.NOT\\.TTVAR\\)THEN[\\s\\S]{0,161}?ZZRAN=0\\.0[\\s\\S]{0,120}?IF[\\s&$>]*\\(DGSD\\.GE\\.1\\.0\\)[\\s&$>]*ZZRAN[\\s&$>]*=[\\s&$>]*BACHLO\\(0\\.0,1\\.0,RANN\\)[\\s\\S]{0,120}?IF\\(\\(ZZRAN[\\s&$>]*\\.GT\\.[\\s&$>]*0\\.5\\)[\\s&$>]*\\.OR\\.[\\s&$>]*\\(ZZRAN[\\s&$>]*\\.LT\\.[\\s&$>]*\\-2\\.0\\)\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*920[\\s\\S]{0,120}?HTGR[\\s&$>]*=[\\s&$>]*\\(HTGR[\\s&$>]*\\+ZZRAN\\*0\\.1\\*SCALE\\)\\*XRHGRO[\\s&$>]*\\*[\\s&$>]*CON"
+ },
+ {
+  "id": "smht-tt-regent-552-552",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite tt/regent.f:552",
+  "file": "tt/regent.f",
+  "regex": "H2=H1\\+HTGRL\\*SCALE\\*XRHGRO\\*CON"
+ },
+ {
+  "id": "smht-tt-regent-753-753",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite tt/regent.f:753",
+  "file": "tt/regent.f",
+  "regex": "HTGR[\\s&$>]*=[\\s&$>]*\\(HTGR[\\s&$>]*\\+ZZRAN\\*0\\.1\\*SCALE\\)\\*XRHGRO[\\s&$>]*\\*[\\s&$>]*CON"
+ },
+ {
+  "id": "smht-tt-regent-409-422",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite tt/regent.f:409-422",
+  "file": "tt/regent.f",
+  "regex": "XRHGRO=XRHMLT\\(ISPC\\)[\\s\\S]{0,120}?XRDGRO=XRDMLT\\(ISPC\\)[\\s\\S]{0,180}?IF\\(FINT\\.LE\\.5\\.0\\)[\\s&$>]*THEN[\\s\\S]{0,120}?LSKIPH=\\.TRUE\\.[\\s\\S]{0,189}?CON[\\s&$>]*=[\\s&$>]*RHCON\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*EXP\\(HCOR\\(ISPC\\)\\)[\\s\\S]{0,131}?CON=RHCON\\(ISPC\\)\\*EXP\\(HCOR\\(ISPC\\)\\)"
+ },
+ {
+  "id": "smht-tt-regent-660-684",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite tt/regent.f:660-684",
+  "file": "tt/regent.f",
+  "regex": "CIVAR[\\s&$>]*=[\\s&$>]*\\.FALSE\\.[\\s\\S]{0,120}?TTVAR[\\s&$>]*=[\\s&$>]*\\.FALSE\\.[\\s\\S]{0,320}?SCALE[\\s&$>]*=[\\s&$>]*FLOAT\\(NTYR\\)/REGYR[\\s\\S]{0,120}?IF\\(\\.NOT\\.LSKIPH\\)SCALE2[\\s&$>]*=[\\s&$>]*YR/FLOAT\\(NTYR\\)[\\s\\S]{0,329}?DGMX=DGMAX\\(ISPC\\)[\\s\\S]{0,120}?IF\\(TTVAR\\)DGMX=FINT\\*DGMAX\\(ISPC\\)"
+ },
+ {
+  "id": "smht-tt-regent-768-772",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite tt/regent.f:768-772",
+  "file": "tt/regent.f",
+  "regex": "HTGR[\\s&$>]*=[\\s&$>]*\\(HTGR[\\s&$>]*\\+ZZRAN\\*0\\.1\\*\\(FLOAT\\(NTYR\\)/10\\.\\)\\)\\*XRHGRO[\\s\\S]{0,120}?CASE\\(15,18\\)[\\s\\S]{0,120}?HTGR[\\s&$>]*=[\\s&$>]*\\(HTGR[\\s&$>]*\\+ZZRAN\\*0\\.2\\*\\(FLOAT\\(NTYR\\)/10\\.\\)\\)\\*XRHGRO\\*WK4\\(I\\)[\\s\\S]{0,120}?CASE\\(13,16\\)[\\s\\S]{0,120}?HTGR[\\s&$>]*=[\\s&$>]*\\(HTGR[\\s&$>]*\\+ZZRAN\\*0\\.1\\*\\(FLOAT\\(NTYR\\)/10\\.\\)\\)\\*XRHGRO"
+ },
+ {
+  "id": "smht-kt-regent-518-522",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite kt/regent.f:518-522",
+  "file": "kt/regent.f",
+  "regex": "XWT=0\\.0[\\s\\S]{0,120}?IF\\(D\\.LE\\.XMN\\.OR\\.LESTB\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*19[\\s\\S]{0,120}?XWT=\\(D\\-XMN\\)/\\(XMX\\-XMN\\)[\\s\\S]{0,135}?HTG\\(K\\)=HTGR\\*\\(1\\.0\\-XWT\\)[\\s&$>]*\\+[\\s&$>]*XWT\\*HTG\\(K\\)"
+ },
+ {
+  "id": "smht-ie-regent-836-843",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ie/regent.f:836-843",
+  "file": "ie/regent.f",
+  "regex": "XWT=0\\.0[\\s\\S]{0,120}?IF\\(D\\.LE\\.XMN\\.OR\\.LESTB\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*19[\\s\\S]{0,120}?XWT=\\(D\\-XMN\\)/\\(XMX\\-XMN\\)[\\s\\S]{0,220}?HTG\\(K\\)=HTGR\\*\\(1\\.0\\-XWT\\)[\\s&$>]*\\+[\\s&$>]*XWT\\*HTG\\(K\\)[\\s\\S]{0,120}?IF\\(CRVAR\\.AND\\.HTG\\(K\\)[\\s&$>]*\\.LT\\.[\\s&$>]*\\.1\\)HTG\\(K\\)=\\.1"
+ },
+ {
+  "id": "smht-canada-bc-regent-208-212",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite canada/bc/regent.f:208-212",
+  "file": "canada/bc/regent.f",
+  "regex": "DATA[\\s&$>]*HSIGMA/0\\.59/[\\s\\S]{0,120}?DATA[\\s&$>]*XMAXv2/6\\*10\\.0,5\\.0,8\\*10\\.0/[\\s\\S]{0,120}?DATA[\\s&$>]*XMINv2/6\\*2\\.0,1\\.0,8\\*2\\.0/[\\s\\S]{0,120}?DATA[\\s&$>]*XMAXv3/MAXSP\\*4\\.0/[\\s\\S]{0,120}?DATA[\\s&$>]*XMINv3/MAXSP\\*2\\.0/"
+ },
+ {
+  "id": "smht-canada-bc-regent-1498-1503",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite canada/bc/regent.f:1498-1503",
+  "file": "canada/bc/regent.f",
+  "regex": "IF[\\s&$>]*\\(LV2ATV\\)[\\s&$>]*THEN[\\s\\S]{0,120}?XMX=XMAXV2\\(ISPC\\)[\\s\\S]{0,120}?XMN=XMINV2\\(ISPC\\)[\\s\\S]{0,133}?XMX=XMAXV3\\(ISPC\\)[\\s\\S]{0,120}?XMN=XMINV3\\(ISPC\\)"
+ },
+ {
+  "id": "smht-canada-bc-regent-1554-1560",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite canada/bc/regent.f:1554-1560",
+  "file": "canada/bc/regent.f",
+  "regex": "XWT=0\\.0[\\s\\S]{0,120}?IF\\(D\\.LE\\.XMN\\.OR\\.LESTB\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*19[\\s\\S]{0,120}?XWT=\\(D\\-XMN\\)/\\(XMX\\-XMN\\)[\\s\\S]{0,232}?HTG\\(K\\)=HTGR\\*\\(1\\.0\\-XWT\\)[\\s&$>]*\\+[\\s&$>]*XWT\\*HTG\\(K\\)"
+ },
+ {
+  "id": "smht-kt-regent-528-531",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite kt/regent.f:528-531",
+  "file": "kt/regent.f",
+  "regex": "IF\\(\\(H\\+HTG\\(K\\)\\)\\.GT\\.SIZCAP\\(ISPC,4\\)\\)THEN[\\s\\S]{0,120}?HTG\\(K\\)=SIZCAP\\(ISPC,4\\)\\-H[\\s\\S]{0,120}?IF\\(HTG\\(K\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HTG\\(K\\)=0\\.1"
+ },
+ {
+  "id": "smht-ie-regent-847-850",
+  "type": "regex_in_file",
+  "doc": "Small-tree height increment (4.2.1.2.4): cite ie/regent.f:847-850",
+  "file": "ie/regent.f",
+  "regex": "IF\\(\\(H\\+HTG\\(K\\)\\)\\.GT\\.SIZCAP\\(ISPC,4\\)\\)THEN[\\s\\S]{0,120}?HTG\\(K\\)=SIZCAP\\(ISPC,4\\)\\-H[\\s\\S]{0,120}?IF\\(HTG\\(K\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*HTG\\(K\\)=0\\.1"
  }
 ]

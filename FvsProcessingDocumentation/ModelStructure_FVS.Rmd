@@ -9708,7 +9708,7 @@ Subroutine REGENT is another one of those subroutines containing two sections; t
 
 For most variants, a single pair of nested species and trees-within-species DO loops control subroutine execution. In these variants, height growth is estimated for the period length for which the small tree equations were fit (REGYR: 10 years in the AK, BM, CR, CS, EC, HI, LS, NE, ON, PN, UT and WC variants; 5 years in the CA, NC, OC, OP and SN variants; in SO, 5 years for species SH and WO and 10 years for the others; in WS, 10 years for species GB and MC and 5 years for the others), scaled to the cycle length, and then weighted with height growth estimates previously calculated using the large tree equations. Diameter growth is then estimated for the cycle length and converted to the YR basis used by subroutine DGDRIV on the scale of the change in squared diameter (equation {4.2.1.2.3.1}); the equations of the increment are in section [Small-tree diameter increment](#sec-small-dg). Diameter growth is scaled back to the cycle length in subroutine GRADD, not in subroutine UPDATE (see [Diameter increment through the projection cycle](#sec-diameter-increment-through-the-projection-cycle)).
 
-Some variants use a slightly different logic because the small tree height growth equations were fit to 5-year data. To avoid bias associated with projection cycles longer than the period to which the equation was fit, the projection cycle is first divided into periods that are no longer than 5-years in length (the CI, EM, IE, KT, TT and BC variants). The cycle is divided as evenly as possible: the number of periods is the number of whole 5-year periods in the cycle, plus 1 when a remainder exists, the length of each period is the integer quotient of the years that remain and the periods that remain, and the last period receives the remainder (a 10-year cycle has 2 periods of 5 years, a 7-year cycle has periods of 3 and 4 years, and a 13-year cycle has periods of 4, 4 and 5 years). A triple-nested DO loop structure is used to estimate end of cycle tree height for each tree record which gets stored in work array WK3(j), where j is the tree index. The outside loop is over periods, the middle loop is over species, and the inner loop is over tree records within species. Stand density statistics and tree attributes are updated each period. The height estimate for the last period is scaled to the length of the last period. Double nested species and trees-within-species DO loops are then entered. Height growth for the projection cycle is obtained by subtracting the start-of-cycle tree height from the end-of-cycle tree height. This estimate gets weighted with height growth estimates previously calculated using the large tree equations as discussed above. Diameter growth is estimated and then scaled to a 10-year basis for rescaling in subroutine UPDATE.
+Some variants use a slightly different logic because the small tree height growth equations were fit to 5-year data. To avoid bias associated with projection cycles longer than the period to which the equation was fit, the projection cycle is first divided into periods that are no longer than 5-years in length (the CI, EM, IE, KT, TT and BC variants). The cycle is divided as evenly as possible: the number of periods is the number of whole 5-year periods in the cycle, plus 1 when a remainder exists, the length of each period is the integer quotient of the years that remain and the periods that remain, and the last period receives the remainder (a 10-year cycle has 2 periods of 5 years, a 7-year cycle has periods of 3 and 4 years, and a 13-year cycle has periods of 4, 4 and 5 years). A triple-nested DO loop structure is used to estimate end of cycle tree height for each tree record which gets stored in work array WK3(j), where j is the tree index. The outside loop is over periods, the middle loop is over species, and the inner loop is over tree records within species. Stand density statistics and tree attributes are updated each period. The height estimate for the last period is scaled to the length of the last period. Double nested species and trees-within-species DO loops are then entered. Height growth for the projection cycle is obtained by subtracting the start-of-cycle tree height from the end-of-cycle tree height. This estimate gets weighted with height growth estimates previously calculated using the large tree equations as discussed above. Diameter growth is estimated and then scaled to a 10-year basis for rescaling in subroutine UPDATE. The equations of the periods are in section [The variants with 5-year sub-cycles](#sec-sth-subcycle).
 
 ###### A closer look at the logic
 
@@ -9736,223 +9736,11 @@ For a FIXDG activity, a tree record is included when its species matches the spe
 
 FVS is now done with basic growth estimates. However, growth estimates may be modified later in the projection cycle to account for fertilization or insect and disease effects on growth.
 
-###### Small-tree height equations
-
-**Equations of the small-tree height increment.** The equation of the species and variant is evaluated by subroutine REGENT for trees smaller than XMAX. The following variants use the equations listed. HI, OP, PN and WC use subroutine SMHGDG, which returns the 5-year height and diameter increments; its equations {4.2.1.2.3.21} to {4.2.1.2.3.24} are in section [The SMHGDG equations of HI, OP, PN and WC](#sec-sdg-smhgdg).
-In WC, PN and HI subroutine SMHGDG is evaluated twice in each cycle to build a 10-year increment, because REGYR is 10 years in those variants; in OP it is evaluated once, with REGYR of 5 years. REGENT then forms HTGR = (HTGR + ZZRAN x 0.1) x XRHGRO x SCALE x CON x WK4(i), where ZZRAN is a normal draw redrawn when it is above 0.5 or below -2.0, XRHGRO is the user-supplied small-tree height growth multiplier (REGHMULT), CON is the calibration multiplier of the species, and WK4(i) is the climate multiplier. HTGR has a lower bound of 0.1 foot.
-
-*Small-tree height increment of the CR variant.* REGYR is 10 years. For species other than AS and PB, the 10-year increment is the product of the potential growth, a density modifier and a vigor modifier, as shown in equations {4.2.1.2.3} to {4.2.1.2.5}.
-
-$$
-HTGR = POTHTG \cdot PCTRED \cdot VIGOR \cdot CON, \qquad POTHTG = \frac{SITEAR}{15 - 4 \cdot RELSI} \cdot HTADJ
-\tag{4.2.1.2.3}
-$$
-
-Where:
-
-- HTGR: Height increment before the weighting with the large-tree estimate (feet)
-- PCTRED: Density modifier from equation {4.2.1.2.4}, between 0.01 and 1.0
-- VIGOR: Vigor modifier from equation {4.2.1.2.5}; for species BC, PI, UJ, GO, AW, EM, BK, SO, AJ, RM, OJ, ER, PM, PD and AZ, it is replaced by 1 - (1 - VIGOR) / 3
-- CON: RHCON x exp(HCOR), the calibrated multiplier of the species
-- SITEAR: Site index of the species (feet)
-- RELSI: (SI - SITELO) / (SITEHI - SITELO), where SI is bounded by the arrays SITELO and SITEHI of the species
-- HTADJ: Adjustment of the species (array in subroutine REGENT; 1.10 for species RC and WL, and 1.00 for the others)
-
-$$
-PCTRED = AB_1 + X\left(AB_2 + X\left(AB_3 + X\left(AB_4 + X\left(AB_5 + X \cdot AB_6\right)\right)\right)\right), \qquad X = \min\left[300, \; AVHT \cdot \frac{CCF}{100}\right]
-\tag{4.2.1.2.4}
-$$
-
-Where:
-
-- PCTRED: Density modifier, between 0.01 and 1.0
-- AB_1 to AB_6: 1.11436, -0.011493, 0.43012E-4, -0.72221E-7, 0.5607E-10 and -0.1641E-13
-- AVHT: Average height of the 40 largest trees per acre (feet); in the establishment call, interpolated: (5 / FINT) x AVH + ((FINT - 5) / FINT) x ATAVH, and likewise for CCF
-- CCF: Stand crown competition factor (percent)
-
-$$
-VIGOR = \min\left[1.0, \; 150\, CR^{3} \exp(-6\, CR) + 0.3\right]
-\tag{4.2.1.2.5}
-$$
-
-Where:
-
-- VIGOR: Vigor modifier
-- CR: Crown ratio (proportion)
-
-For species AS and PB, HTGR = [26.9825 x (AGE + 10)^1.1752 - 26.9825 x AGE^1.1752] / (2.54 x 12) x RSIMOD x CON x 0.75, with RSIMOD = 0.5 x (1 + RELSI) and AGE the age of the tree (minimum 5 years). Then HTGR = (HTGR + ZZRAN x 0.2) x XRHGRO x SCALE x WK4(i), where ZZRAN is a normal draw redrawn when it is above 0.5 or below -2.0 (zero when DGSD is below 1.0), and the weighting of the next paragraph is applied. For trees that are not established by the establishment model, SCALE is FNT / REGYR, where FNT is FINT, or FINT - 5 in the establishment call.
-
-*Small-tree height increment of the KT variant.* In the period sub-cycles, the height at the end of the period of a tree of species other than species 11 is H2 = H1 + HTGRL x (KPER / REGYR) x XRHGRO x CON, where HTGRL = RHCONS + BH x H1 + HTHS2 x H1^2 + BBAL x BAL + BBA x ln(BA) + HTPC1 x PCCF1 + (HTCRS + HTCRS2 x CR) x CR, with a lower bound of 0. For species OT (species 11), HTGRL = exp(RHCONS + BH x ln(H1) + BCCF x RDJ + BBALMH x BALMH + HCOR) and H2 = H1 + HTGRL x (KPER / REGYR) x XRHGRO. H1 is the height at the start of the period, KPER is the length of the period, and the coefficients are arrays of the species and habitat group in subroutine REGENT (see `kt/regent.f`).
-
-*Weighting with the large-tree estimate.* The weight, XWT, is shown in equation {4.2.1.2.1}, with XWT = 0 when the call comes from the regeneration establishment model. For species RW in WC, PN and OP, the code averages the small-tree and large-tree estimates when the call is not from the regeneration establishment model, and then applies the weights of equation {4.2.1.2.2} twice.
-
-**Small-tree height growth in the variants with a 5-year sub-cycle.** The CI, EM, IE, KT, TT and BC variants divide the cycle into periods that are no longer than 5 years. The number of periods is the number of whole 5-year periods in the cycle, plus 1 when a remainder exists. The cycle is divided as evenly as possible; the length of each period is the integer quotient of the years that remain and the periods that remain, and the last period receives the remainder. A 7-year cycle has periods of 3 and 4 years, a 10-year cycle has two periods of 5 years, a 12-year cycle has three periods of 4 years, and a 13-year cycle has periods of 4, 4 and 5 years. The height at the end of each period is calculated with the stand density at the beginning of the period. For the trees that are 3.0 inches or larger, the contribution to the basal area and to the crown competition factor at the beginning of the next period is the annualized 10-year increment multiplied by the years of the period, with the number of trees per acre multiplied by 0.985^K, where K is the number of years since the start of the cycle (a mortality rate of 1.5 percent per year).
-
-**Other equations of the small-tree height increment.** The next paragraphs give each form once. In the variants with 5-year sub-cycles (CI, EM, IE, KT, TT and BC), the equations are evaluated for each period of the cycle; the height at the end of the period is H2 and the height at the start is H1.
-
-*SMHTGF of BM, EC and SO.* Subroutine SMHTGF returns the height growth over DTIME years, HHT, as a function of the site index. The Chapman-Richards form is shown in equation {4.2.1.2.6}; the other forms are in the table that follows.
-
-$$
-\begin{aligned}
-EFFAGE &= 0 \;\; (MODE = 0), \qquad EFFAGE = \frac{\ln\left[\left(1 - \left(\frac{C_1 H}{SI}\right)^{1/C_4}\right) / C_2\right]}{C_3} \;\; (MODE = 1) \\
-HHT &= \frac{SI}{C_1}\left[1 - C_2 \exp\left(C_3 \,(EFFAGE + DTIME)\right)\right]^{C_4} - \frac{SI}{C_1}\left[1 - C_2 \exp\left(C_3 \cdot EFFAGE\right)\right]^{C_4}
-\end{aligned}
-\tag{4.2.1.2.6}
-$$
-
-Where:
-
-- HHT: Height growth over DTIME years (feet)
-- SI: Site index of the species (feet)
-- H: Height of the tree (feet)
-- DTIME: Length of the period (years)
-- C1 to C4: Constants given in the table
-- MODE: Argument of the subroutine, 0 or 1 (EFFAGE is 0 when MODE is 0, and is calculated from H when MODE is 1)
-
-In EC species RC, EFFAGE is 100 when the argument of the logarithm is zero or less.
-
-SO species AF uses equation {4.2.1.2.7}.
-
-$$
-DOMHTGR = \frac{5\,(2.2227 + 0.4314 \cdot SI)}{29.0 - 0.05 \cdot SI}, \qquad HHT = DOMHTGR \cdot 1.016605\,\left[1 - \exp(-4.26558\, CR)\right]\exp\left[2.54119\left(RELHT^{0.250537} - 1\right)\right]
-\tag{4.2.1.2.7}
-$$
-
-Where:
-
-- CR: Crown ratio as a proportion (the percent divided by 100 in SO; the percent divided by 10 in CA and OC, as coded)
-- RELHT: HT / AVH
-- HHT: Height growth (feet)
-- SI: Site index of the species (feet)
-
-```{r smhtgf-forms, echo=FALSE}
-smhtgf_forms <- tibble::tribble(
-  ~Variant, ~Species, ~Equation, ~Source,
-  "BM", "WP", "Chapman-Richards form with C1 = 0.375045, C2 = 0.92503, C3 = -0.020796 and C4 = 2.48811 (equation {4.2.1.2.6})", "bm/smhtgf.f",
-  "BM", "WL", "HHT = ((-3.9725 + 0.50995 x SI) / (28.1168 - 0.05661 x SI)) x DTIME", "bm/smhtgf.f",
-  "BM", "DF", "HHT = ((2.0 + 0.420 x SI) / (28.5 - 0.05 x SI)) x DTIME", "bm/smhtgf.f",
-  "BM", "GF", "HHT = ((4.2435 + 0.1510 x SI) / (19.0184 - 0.0570 x SI)) x DTIME", "bm/smhtgf.f",
-  "BM", "MH", "HHT = ((0.965758 + 0.082969 x SI) / (55.249612 - 1.288852 x SI)) x DTIME x 3.280833", "bm/smhtgf.f",
-  "BM", "WJ", "HHT = (SI / 5.0) x (1.5 x SI - H) / (1.5 x SI), with SI limited to 5 to 75 (no DTIME factor)", "bm/smhtgf.f",
-  "BM", "LP", "HHT = 0.02008805 x SI x DTIME", "bm/smhtgf.f",
-  "BM", "ES", "HHT = ((0.09211 + 0.208517 x SI) / (43.358 - 0.168166 x SI)) x DTIME", "bm/smhtgf.f",
-  "BM", "AF", "HHT = ((6.0 + 0.14 x SI) / (33.882 - 0.06588 x SI)) x DTIME", "bm/smhtgf.f",
-  "BM", "PP, OS", "HHT = ((-1.0 + 0.32857 x SI) / (28.0 - 0.042857 x SI)) x DTIME", "bm/smhtgf.f",
-  "BM", "WB", "HHT = 0.02008805 x SI x DTIME x 1.6", "bm/smhtgf.f",
-  "BM", "LM", "HHT = 0.5", "bm/smhtgf.f",
-  "BM", "PY, YC, CW, OH", "HHT = ((1.47043 + 0.23317 x SI) / (31.56252 - 0.05586 x SI)) x DTIME", "bm/smhtgf.f",
-  "BM", "AS", "HHT = 5.0", "bm/smhtgf.f",
-  "EC", "WP", "Chapman-Richards form with C1 = 0.375045, C2 = 0.92503, C3 = -0.020796 and C4 = 2.48811 (equation {4.2.1.2.6})", "ec/smhtgf.f",
-  "EC", "WL, LL", "HHT = ((-3.97245 + 0.50995 x SI) / (28.11668 - 0.05661 x SI)) x DTIME", "ec/smhtgf.f",
-  "EC", "DF", "HHT = ((2.0 + 0.420 x SI) / (28.5 - 0.05 x SI)) x DTIME", "ec/smhtgf.f",
-  "EC", "SF", "HHT = ((-0.6667 + 0.4333 x SI) / (28.5 - 0.05 x SI)) x DTIME", "ec/smhtgf.f",
-  "EC", "RC", "Chapman-Richards form with C1 = 0.752842, C2 = 1.0, C3 = -0.0174 and C4 = 1.4711 (equation {4.2.1.2.6})", "ec/smhtgf.f",
-  "EC", "GF, WF", "HHT = ((-1.0470 + 0.4220 x SI) / (28.7739 - 0.0597 x SI)) x DTIME", "ec/smhtgf.f",
-  "EC", "LP", "HHT = (0.3277 + 0.01296 x SI) x DTIME", "ec/smhtgf.f",
-  "EC", "ES", "HHT = ((-8.0 + 0.35 x SI) / (53.72545 - 0.274509 x SI)) x DTIME", "ec/smhtgf.f",
-  "EC", "AF", "HHT = ((6.0 + 0.14 x SI) / (33.882 - 0.06588 x SI)) x DTIME", "ec/smhtgf.f",
-  "EC", "PP", "HHT = ((-1.0 + 0.32857 x SI) / (28.0 - 0.042857 x SI)) x DTIME", "ec/smhtgf.f",
-  "EC", "WH", "HHT = ((-5.74874 + 0.54576 x SI) / (26.15767 - 0.03596 x SI)) x DTIME", "ec/smhtgf.f",
-  "EC", "MH, OS", "HHT = ((0.965758 + 0.082969 x SI) / (55.249612 - 1.288852 x SI)) x DTIME x 3.280833", "ec/smhtgf.f",
-  "EC", "PY, WB, YC, WJ, BM, VN, PB, GC, DG, AS, CW, PL, WI, OH", "HHT = ((1.47043 + 0.23317 x SI) / (31.56252 - 0.05586 x SI)) x DTIME", "ec/smhtgf.f",
-  "EC", "NF", "HHT = ((11.26677 + 0.12027 x SI) / (27.93806 - 0.02873 x SI)) x DTIME", "ec/smhtgf.f",
-  "EC", "RA", "HHT = (-0.007025 + 0.056794 x SI) x DTIME", "ec/smhtgf.f",
-  "EC", "WO", "HHT = (-37.60812 x ln(1 - (SI / 114.24569)^0.44444) x 0.01 - 0.1) x DTIME", "ec/smhtgf.f",
-  "SO", "WP", "Chapman-Richards form with C1 = 0.375045, C2 = 0.92503, C3 = -0.020796 and C4 = 2.48811 (equation {4.2.1.2.6})", "so/smhtgf.f",
-  "SO", "SP", "HHT = ((-1.0 + 0.32857 x SI) / (28.0 - 0.042857 x SI)) x DTIME", "so/smhtgf.f",
-  "SO", "DF, OS", "HHT = ((2.0 + 0.420 x SI) / (28.5 - 0.05 x SI)) x DTIME x 1.1", "so/smhtgf.f",
-  "SO", "WF, GF", "HHT = ((4.2435 + 0.1510 x SI) / (19.0184 - 0.0570 x SI)) x DTIME x 1.2", "so/smhtgf.f",
-  "SO", "MH", "HHT = ((0.965758 + 0.082969 x SI) / (55.249612 - 1.288852 x SI)) x DTIME x 3.280833 x 1.60", "so/smhtgf.f",
-  "SO", "IC", "HHT = ((4.2435 + 0.1510 x SI) / (19.0184 - 0.0570 x SI)) x DTIME x 1.3", "so/smhtgf.f",
-  "SO", "LP", "HHT = 0.02008805 x SI x DTIME", "so/smhtgf.f",
-  "SO", "WB", "HHT = 0.02008805 x SI x DTIME x 1.6", "so/smhtgf.f",
-  "SO", "ES", "HHT = ((0.09211 + 0.208517 x SI) / (43.358 - 0.168166 x SI)) x DTIME x 1.35", "so/smhtgf.f",
-  "SO", "SH", "HHT = DOMHTGR x SMHMOD (equation {4.2.1.2.7}), with RELHT limited to 1.05", "so/smhtgf.f",
-  "SO", "PP", "HHT = ((-1.0 + 0.32857 x SI) / (28.0 - 0.042857 x SI)) x DTIME", "so/smhtgf.f",
-  "SO", "WJ", "HHT = (SI / 5.0) x (1.5 x SI - H) / (1.5 x SI), with SI limited to 5 to 75 (no DTIME factor)", "so/smhtgf.f",
-  "SO", "AF", "HHT = ((6.0 + 0.14 x SI) / (33.882 - 0.06588 x SI)) x DTIME", "so/smhtgf.f",
-  "SO", "SF", "HHT = ((-0.6667 + 0.4333 x SI) / (28.5 - 0.05 x SI)) x DTIME", "so/smhtgf.f",
-  "SO", "NF", "HHT = ((11.26677 + 0.12027 x SI) / (27.93806 - 0.02873 x SI)) x DTIME", "so/smhtgf.f",
-  "SO", "WL", "HHT = ((-3.9725 + 0.50995 x SI) / (28.1168 - 0.05661 x SI)) x DTIME", "so/smhtgf.f",
-  "SO", "RC", "Chapman-Richards form with C1 = 0.752842, C2 = 1.0, C3 = -0.0174 and C4 = 1.4711 (equation {4.2.1.2.6})", "so/smhtgf.f",
-  "SO", "WH", "HHT = ((-5.74874 + 0.54576 x SI) / (26.15767 - 0.03596 x SI)) x DTIME", "so/smhtgf.f",
-  "SO", "PY, WA, BM, CW, CH, WI, GC, MC, MB, OH", "HHT = ((1.47043 + 0.23317 x SI) / (31.56252 - 0.05586 x SI)) x DTIME", "so/smhtgf.f",
-  "SO", "RA", "HHT = (-0.007025 + 0.056794 x SI) x DTIME x 1.20", "so/smhtgf.f",
-  "SO", "WO", "HHT = exp(3.817 - 0.7829 x ln(BALT)) x FACTOR, with FACTOR = 0.80 + 0.004 x (SI - 50) (BALT is BAL with a minimum of 5.0)", "so/smhtgf.f"
-)
-
-kable(smhtgf_forms,
-      col.names = c("Variant", "Species", "Equation of subroutine SMHTGF", "Source"),
-      caption = "Small-tree height growth, subroutine SMHTGF of BM, EC and SO",
-      booktabs = TRUE) %>%
-  kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
-  column_spec(1, bold = TRUE, width = "4em") %>%
-  column_spec(3, width = "32em")
-```
-
-*SMHTGF of CA, OC and WS.* The subroutine returns the height growth over 5 years of each species group. FACTOR = SPADJF x (0.80 + 0.004 x (SI - 50)) in CA and OC (SPADJF is an array of the species, `ca/smhtgf.f`), BALT is BAL with a minimum of 5.0, and HTGR has a minimum of 0.1 foot. The equations are listed in the next table.
-
-```{r smhtgf-ca-ws, echo=FALSE}
-smhtgf_ca_ws <- tibble::tribble(
-  ~Variant, ~Species, ~Equation,
-  "CA and OC", "WB, KP, LP, CP, LM, JP, SP, WP, PP, MP, GP, WJ, OS", "HTGR = exp(0.7452 - 0.003271 x BAL - 0.1632 x CR + 0.0217 x CR^2 + 0.00536 x SI) x FACTOR x 1.75",
-  "CA and OC", "PC, IC, RC, WF, RF, SH, DF, WH, MH, BR, PY, CN", "Equation {4.2.1.2.7}",
-  "CA and OC", "LO, CY, BL, EO, WO, BO, VO, IO, BU, RA, GC, FL, WN, SY, AS, CW, WI, OH", "HTGR = exp(3.817 - 0.7829 x ln(BALT)) x FACTOR",
-  "CA and OC", "BM, MA, DG, TO, CL", "HTGR = exp(3.385 - 0.5898 x ln(BALT)) x FACTOR",
-  "CA and OC", "GS, RW", "HTMAX = 2.242202 x SI; HTGR = 0 when HTMAX - H is 1.0 or less; otherwise AGE1 = (1 / -0.010742) x ln(1 - (H / 2.242202 / SI)^(1 / 0.919076)), AGE2 = AGE1 + 5, H1 and H2 = 2.242202 x SI x (1 - exp(-0.010742 x AGE))^0.919076 at AGE1 and AGE2, and HTGR = H2 - H1",
-  "WS", "SP, IC, JP, PP, WP, MP, MH, OS", "HTGR = exp(0.7452 - 0.003271 x BAL - 0.1632 x CR + 0.0217 x CR^2 + 0.00536 x SI) x (0.80 + 0.004 x (SI - 50)) x 1.75 for IC, SP, WP, MH, and x 1.50 for the others",
-  "WS", "DF, WF, RF, SF, BD", "HTGR = [exp(-0.2495 - 0.00111 x BAL + 0.0100 x CR^2) + 1.0] x 2.5 x (0.80 + 0.004 x (SI - 50)) for DF, BD, and [exp(...) + 0.75] x 2.0 x (0.80 + 0.004 x (SI - 50)) for the others",
-  "WS", "LO, CY, BL, BO, VO, IO, BM, OH", "HTGR = exp(3.817 - 0.7829 x ln(BALT))",
-  "WS", "TO, GC, AS, CL, MA, DG", "HTGR = exp(3.385 - 0.5898 x ln(BALT))",
-  "WS", "LP, WB, PM, KP, FP, CP, LM, GP, WE, WJ, UJ, CJ", "HTGR = exp(0.7452 - 0.003271 x BAL - 0.1632 x CR + 0.0217 x CR^2 + 0.00536 x SI) x (0.80 + 0.004 x (SI - 50)) x 1.75",
-  "WS", "GS, RW", "The equation of the redwood row of CA and OC"
-)
-
-kable(smhtgf_ca_ws,
-      col.names = c("Variant", "Species", "Equation"),
-      caption = "Small-tree height growth, subroutine SMHTGF of CA, OC and WS",
-      booktabs = TRUE) %>%
-  kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
-  column_spec(1, bold = TRUE, width = "5em") %>%
-  column_spec(3, width = "36em")
-```
-
-*Forms of REGENT in the variants with 5-year sub-cycles.* IE, EM, CI and TT assemble the small-tree equations from the variants where the equations of each species originated. The form is selected by species.
-
-1. **NI form (IE species WP, WL, DF, GF, WH, RC, LP, ES, AF, PP, MH, WB, LL and OS; EM species LL).** ln(HTGRL) = CON + BH x ln(H1) + BCCF x RDJ + BBAL x BAL, and H2 = H1 + exp(HTGRL) x (KPER / REGYR) x XRHGRO (x WK4(i) in IE), where KPER is the length of the period, RDJ is the crown competition factor at the start of the period, BH is RHLH, BCCF is RHCCF and BBAL is RHBAL (arrays of the species), and CON is RHCON + HCOR in this form (RHCON x exp(HCOR) in the other forms; `ie/regent.f` lines 410 to 418). The diameter range of the weighting is XMIN to XMAX of the species (`ie/regent.f` lines 170 to 173).
-2. **TT form (IE species LM and PY; EM species LM; CI species WB, PY and LM; TT species WB, LM, DF, BS, AS, LP, ES, AF and OS).** BETA1 = exp(B0A + B1A x ln(TPCCF)), BETA2 = exp(B0B + B1B x ln(TPCCF)), HTG1 = BETA1 + BETA2 x CR, STDDEV = HTG1 x (S0 + S1 x CR), and HTGRL = HTG1 + ZRAND x STDDEV, with a lower bound of 0.1 foot, where CR is the crown ratio as a percent, TPCCF is the point CCF for the period (between 25 and 300), and ZRAND is a normal draw between -2.0 and 2.0 that is redrawn when the previous growth was 0.1 foot or less. In IE and CI the constants are B0A = 1.17527, B1A = -0.42124, B0B = -2.56002, B1B = -0.58642, S0 = 1.08720 and S1 = -0.00230; in EM and TT the constants are the arrays B0ACCF, B1ACCF, B0BCCF, B1BCCF, B0ASTD and B1BSTD (subroutine SMHTGF). H2 = H1 + HTGRL x (KPER / REGYR) x XRHGRO x CON (x WK4(i) in IE, CI and TT as coded).
-3. **CR and UT form (IE species PM, RM, AS, MM, PB, CO and OH; EM species RM, AS, PB, GA, CW, BA, PW, NC and OH; CI species AS, WJ, MC, CW and OH; TT species PM, UJ, RM, BI, MM, NC, MC and OH).** HTGRL = POTHTG x PCTRED x VIGOR x CON, with PCTRED and VIGOR as in equations {4.2.1.2.4} and {4.2.1.2.5}, and with POTHTG of the species: in IE, POTHTG = (SJ/5) x (1.5 x SJ - H) / (1.5 x SJ) x 0.83 for the species of the CR and UT form (SJ is the site index of the species); in EM, POTHTG = SI / (15 - 4 x RELSI) for species GA, CW, BA, PW, NC and OH, and (SI/10) x (1.5 x SI - H1) / (1.5 x SI) for species RM; in TT, POTHTG = (SJ/5) x (1.5 x SJ - H) / (1.5 x SJ) x 0.83 for the species other than MM. For the aspen species (IE species AS, MM and PB; EM species AS and PB; CI species AS; TT species MM), HTGRL = [26.9825 x (SITAGE + 10)^1.1752 - 26.9825 x SITAGE^1.1752] / (2.54 x 12) x RSIMOD x CON x 0.75, where SITAGE is the age from FINDAG (the age of the tree record, ABIRTH, in the establishment call) in IE, CI and TT, the age of the tree record, ABIRTH, in EM, and RSIMOD = 0.5 x (1 + RELSI). VIGOR is replaced by 1 - (1 - VIGOR) / 3 for species PM and RM in IE, species RM in EM, species WJ in CI, and species PM, UJ and RM in TT. H2 = H1 + HTGRL x SCALE in IE and in CR-type species, with SCALE = NTYR / YR (a 10-year estimate); in EM, H2 = H1 + HTGRL x FINT / 10.
-4. **CI form (CI species WP, WL, DF, GF, WH, RC, LP, ES, AF, PP and OS).** HTGRL = SCNST + SHTBA x RELHT x PTBAA + SPBAL x PTBALI + SBAL x TBAL + SHDM1 x RHDM1 + SHDM2 x RHDM2 + SPTBA x PTBAA, and H2 = H1 + HTGRL x SCALE x XRHGRO x CON, where PTBAA is the basal area of the point, PTBALI is the basal area in larger trees on the point, TBAL = (1 - PCT/100) x BA, RELHT is the relative height (maximum 1.5), and SCNST (the array CNST), SHTBA (HTBA), SPBAL (PBAL), SBAL (BAL), SHDM1 (HDM1), SHDM2 (HDM2) and SPTBA (PTBA) are arrays of the species in `ci/regent.f` lines 192 to 259; CON = RHCON x exp(HCOR); XMIN and XMAX are at lines 177 to 182. The potential growth of the CI-origin species of CI that use the CR and UT form is POTHTG = (SJ/5) x (1.5 x SJ - H) / (1.5 x SJ) x 0.83 (`ci/regent.f` line 602).
-5. **CI form in TT (TT species PP).** HTGRL = 2.764559 - 0.009643 x BA + 0.025303 x RCR^2, where RCR is the crown ratio class of the tree, ((ICR - 1) / 10) + 1, with a maximum of 9, and H2 = H1 + HTGRL x SCALE x XRHGRO x CON, with SCALE = NTYR / REGYR. In TT the TT form of item 2 uses SCALE = KPER / REGYR, and species AS has HTGRL multiplied by RSIMOD = 0.5 x (1 + RELSI), with RELSI = (SITEAR(AS) - 30) / 70 between 0 and 1.
-
-*Small-tree height increment of the UT variant.* REGYR is 10 years. POTHTG = SJ / 5 for species WB, LM, DF, WF, BS, LP, ES, AF, PP and OS; POTHTG = (SJ/5) x (1.5 x SJ - H) / (1.5 x SJ) x 0.83 for species PI, WJ, GO, PM, RM, UJ, OH, GB, NC, FC, BE, MC and BI; for species AS, HTGR = [26.9825 x (SITAGE + 10)^1.1752 - 26.9825 x SITAGE^1.1752] / (2.54 x 12) x RSIMOD x CON x 0.75. For the other species HTGR = POTHTG x PCTRED x VIGOR x CON, with VIGOR replaced by 1 - (1 - VIGOR) / 3 for species PI, WJ, GO, PM, RM, UJ, GB and OH. PCTRED is calculated as in equation {4.2.1.2.4}. The coefficients AB(1) to AB(6) are 1.11436, -0.011493, 0.43012E-4, -0.72221E-7, 0.5607E-10 and -0.1641E-13 in the CR, UT, BM, EC, SO, TT and WS variants (the DATA statement AB of each `regent.f`); the WC, PN, HI and OP variants have 0.43015E-4 for AB(3).
-
-**Small-tree height increment of CA and OC.** REGYR is 5 years. XMAX is 4.0 inches (10.0 for species GS and RW), XMIN is 2.0 inches, and the diameter threshold of the diameter increment, DGMIN, is 3.0 inches (7.0 for GS and RW). For each tree, CR = ICR/10, BAL = (1 - PCT/100) x BA, and RELHT = HT/AVH with a maximum of 1.05. Subroutine SMHTGF returns HTGRR (see the table above), and HTGR = (HTGRR x CON + ZZRAN x 0.1) x XRHGRO x SCALE, where CON = RHCON x exp(HCOR), ZZRAN is a normal draw redrawn when above 0.5 or below -2.0, and SCALE is FNT/REGYR. The weighting of equation {4.2.1.2.2} is applied once for all species; for species GS and RW, HTGR is first averaged with the large-tree increment, (HTGR + HTG)/2, unless the call is from the regeneration establishment model, and then weighted (`ca/regent.f` and `oc/regent.f`).
-
-**Small-tree height increment of BC.** REGYR is 5 years. XMAX and XMIN are 4.0 and 2.0 inches for all species when LV2ATV is false, and, when LV2ATV is true, XMAX is 10.0 inches (5.0 for species PL) and XMIN is 2.0 inches (1.0 for species PL) (`canada/bc/regent.f` lines 209 to 212). The height at the end of each period is as follows.
-
-- LV2ATV true, species flagged by subroutine SEISTHG (LSPPOK): HTGRL = STHG_CON + B1X + B3X + RAN, where STHG_CON = -0.00101 x ELEV (m), B1X = 0.518176 x ln(H1 in meters), B3X = -0.003254 x RDJ, and RAN is a draw from a normal distribution with a mean of 0 and a standard deviation of 0.62921; H2 = H1 + exp(max(-40, HTGRL)) x (KPER / REGYR) x XRHGRO x 3.28084.
-- LV2ATV true, other species: the NI form (item 1 above), H2 = H1 + exp(max(-40, HTGRL)) x (KPER / REGYR) x XRHGRO.
-- LV2ATV false, zone SBS: HTGRL = (STG%CON + STG%HT x H1m) / [1 + STG%EXPMLT x exp(STG%HCCFL x H1m / max(CCFL, 36) + STG%CCFSL x CCFS / max(CCFL, 36))] x 0.0328084 x exp(RHCON), where H1m is H1 in meters; H2 = H1 + HTGRL x (KPER / REGYR) x XRHGRO.
-- LV2ATV false, other zones: HTGRL = exp(max(-88, STG%CON + RHCON + STG%LNHT x ln(max(2, H1m)) + STG%HT x max(2, H1m) + STG%BAL x BAL x 0.2295643 x 0.01 + STG%CCF x RDJ)) x 3.28084; H2 = H1 + HTGRL x (KPER / REGYR) x XRHGRO.
-
-The random increment is drawn with ZZRAN between -1.5 and 1.0: HTGR = HTGR1 x exp(ZZRAN x HSIGMA) when LV2ATV is true, and HTGR = max(0, HTGR1 + ZZRAN x STG%SD) otherwise.
-
-**Small-tree height increment of WS.** REGYR is 10 years for species GB and MC and 5 years for the other species. XMAX and XMIN are arrays of the species (`ws/regent.f` lines 166 to 178; XMAX is 3.5 inches for most species, 4.0 or 10.0 for others, and XMIN is 2.0 inches for most species and 1.0 inch for several), and SMTMAP (line 180) assigns the species to the groups of subroutine SMHTGF. CR = ICR/10, BAL = (1 - PCT/100) x BA, and CON = RHCON x exp(HCOR). The species use the following equations.
-
-- Species MC (from the SO variant): VIGOR = min[1.0, 150 x X^3 x exp(-6 X) + 0.3], with X = ICR/100; POTHTG = ((1.47043 + 0.23317 x SI) / (31.56252 - 0.05586 x SI)) x 10; HTGRR = POTHTG x PCTRED x VIGOR, with PCTRED from equation {4.2.1.2.4}.
-- Species GB (from the CR variant, through UT): the same VIGOR, replaced by 1 - (1 - VIGOR) / 3, and POTHTG = ((SI / 5) x (1.5 x SI - H) / (1.5 x SI)) x 0.83; HTGRR = POTHTG x PCTRED x VIGOR.
-- All other species: HTGRR is returned by subroutine SMHTGF (see the table above).
-
-Then HTGR = HTGRR x CON, and HTGR = (HTGR + ZZRAN x 0.2) x XRHGRO x SCALE x WK4(i) for species GB and (HTGR + ZZRAN x 0.1) x XRHGRO x SCALE for the others, where ZZRAN is a normal draw redrawn when above 0.5 or below -2.0 and SCALE is FNT/REGYR. The weighting of equation {4.2.1.2.2} is applied once; for species GS and RW the small-tree value is first averaged with the large-tree value, (HTGR + HTG)/2, unless the call is from the regeneration establishment model.
-
-**Coefficients of BC.** In the BC variant the coefficients STG%CON, STG%LNHT, STG%HT, STG%CCF, STG%BAL, STG%EXPMLT, STG%HCCFL, STG%CCFSL and STG%SD are copied from the array ST_COEF for the species and the biogeoclimatic zone (`canada/bc/regent.f` lines 2050 to 2100), with STG%CON = ST_COEF%CON + (ST_COEF%SLP + ST_COEF%CASP x cos(ASP) + ST_COEF%SASP x sin(ASP)) x SLOPE; the coefficients LTH of the large-tree equation V3HTG are copied in the same way from the arrays LTSP and LTHG (`canada/bc/htgf.f` lines 1765 to 1790). The large-tree equation V3HTG, in meters, is HTGM = (CN + CNSI + DG1 x DGM + DG2 x DGM^2) x HTM^(DBH1 + DBH2 x D) x exp(HT2 x HTM^2) for species with the new V3 model (BC species PL, SE, EP, AT, AC and OH), and HTGM = (A1 + SI) x HTM^(B1 + B2 x D + B3 x DGM) x exp(C x HTM^2) for the other species, with D in centimeters, HTM the height in meters and DGM the diameter increment in centimeters; V3HTG = HTGM x 3.28084 x MLT, and V3HTG is 0 for species that were not fit.
+The equations of the small-tree height increment, by variant and species, are in section [Small-tree height increment](#sec-small-ht).
 
 ##### Small-tree diameter increment {#sec-small-dg}
 
-Subroutine REGENT replaces, or averages, the diameter increment DG(i) of the large-tree equation (section [Large-tree diameter increment](#large-tree-diameter-increment)) for the tree records that are smaller than a threshold diameter. In every variant except HI, OP, PN and WC (and the species 17 of those four), the small-tree diameter increment is not a regression of the diameter: it is the difference of two diameters that a height-diameter relation gives at the height before and at the height after the height increment HTG(i) of the same cycle (the height increment is described in section [Small-tree height equations](#sec-growing-the-small-trees)). The steps are the same in all the files:
+Subroutine REGENT replaces, or averages, the diameter increment DG(i) of the large-tree equation (section [Large-tree diameter increment](#large-tree-diameter-increment)) for the tree records that are smaller than a threshold diameter. In every variant except HI, OP, PN and WC (and the species 17 of those four), the small-tree diameter increment is not a regression of the diameter: it is the difference of two diameters that a height-diameter relation gives at the height before and at the height after the height increment HTG(i) of the same cycle (the height increment is described in section [Small-tree height increment](#sec-small-ht)). The steps are the same in all the files:
 
 1. The height increment HTG(i), final after the weighting with the large-tree estimate, gives the height after the increment, $HK = H + HTG$. When $HK$ is not above 4.5 feet (below 4.5 feet in some files) the diameter increment is 0 and DBH(i) is raised by $0.001\,HK$.
 2. The diameters $D_0$ at the height $H$ and $D_1$ at the height $HK$ come from a height-diameter relation of the species (section [Height-diameter relations of the small-tree model](#sec-sdg-hd)); their difference is multiplied by the bark ratio BARK = BRATIO(species, DBH(i), HT(i)) and by the user multiplier XRDGRO of keyword REGDMULT. When one of the two diameters is negative, the increment is 0.2 x HTG x BARK x XRDGRO instead in most files.
@@ -10506,11 +10294,11 @@ $$
 Where:
 
 - $XDWT = (D - XMN)/(7.0 - XMN)$, and 0 when $D \le XMN$, form A of equation {4.2.1.2.3.10}; the increment is not limited to DGMX and the equation {4.2.1.2.3.25} is not applied (`wc/regent.f:403-416`)
-- The large-tree weight of the species 17 in the height increment is applied twice in WC, PN and OP (section [Small-tree height equations](#sec-growing-the-small-trees)); the diameter statements apply the weight once
+- The large-tree weight of the species 17 in the height increment is applied twice in WC, PN and OP (section [Small-tree height increment](#sec-small-ht)); the diameter statements apply the weight once
 
 ###### The variants with 5-year sub-cycles {#sec-sdg-subcycle}
 
-KT, IE, EM, CI, TT and BC calculate the height increment in periods of at most 5 years (section [Small-tree height equations](#sec-growing-the-small-trees)). IE, EM, CI and TT assemble the small-tree diameter equations from the variants where the equations of each species originated, and select the form by the species (the flags NIVAR, TTVAR, CRVAR, UTVAR, CIVAR and EMVAR of the file); KT and BC have one form. The diameter has two uses. The diameter at the end of each period updates the basal area and the crown competition factor of the next period (section [The diameter at the end of each period](#sec-sdg-period)). The increment of the cycle follows from the heights at the end of the cycle, WK3(I), and from the diameter WK5(I) of the last period, with the equations of this section. In these files the height used by the increment is $HK = H + HTG$, except for the species of EM that have no flag, which use WK3(I) of the loop of the periods, before the weighting with the large-tree height increment (`em/regent.f:878-880`).
+KT, IE, EM, CI, TT and BC calculate the height increment in periods of at most 5 years (section [Small-tree height increment](#sec-small-ht)). IE, EM, CI and TT assemble the small-tree diameter equations from the variants where the equations of each species originated, and select the form by the species (the flags NIVAR, TTVAR, CRVAR, UTVAR, CIVAR and EMVAR of the file); KT and BC have one form. The diameter has two uses. The diameter at the end of each period updates the basal area and the crown competition factor of the next period (section [The diameter at the end of each period](#sec-sdg-period)). The increment of the cycle follows from the heights at the end of the cycle, WK3(I), and from the diameter WK5(I) of the last period, with the equations of this section. In these files the height used by the increment is $HK = H + HTG$, except for the species of EM that have no flag, which use WK3(I) of the loop of the periods, before the weighting with the large-tree height increment (`em/regent.f:878-880`).
 
 The NI form of IE (species 1 to 12, 14 and 23), EM (species 5) and BC, and the form of KT, give the diameter from the height and a density adjustment DADJ of the height-diameter relation.
 
@@ -10622,6 +10410,668 @@ Where:
 
 - The first line is in IE, EM, KT and BC (`ie/regent.f:613-625`, `em/regent.f:576-587`, `kt/regent.f:418-436`, `canada/bc/regent.f:1437-1450`); the TT form is in `ie/regent.f:626-635`, `em/regent.f:590-597`, `ci/regent.f:731-743` and `tt/regent.f:571-580`
 - The other lines are in `ie/regent.f:637-654`, `em/regent.f:598-630`, `ci/regent.f:744-766` and `tt/regent.f:603-616`; the basal area and the crown competition factor of the next period use $D_{2}$ (`ie/regent.f:658-667`)
+
+##### Small-tree height increment {#sec-small-ht}
+
+Subroutine REGENT estimates the height increment HTG(i) of the tree records that are smaller than the threshold diameter XMAX(i) of their species, and weights it with the large-tree increment HTG(i) of subroutine HTGF (section [Large-tree height increment](#large-tree-height-increment)). The equation depends on the variant and on the species. The next subsections are organized by the form of the equation: the first gives the form of each variant and species, the second the steps that all the forms share, and the other subsections give the equations of each form. The diameter increment of the small trees follows from this height increment (section [Small-tree diameter increment](#sec-small-dg)), except in HI, OP, PN and WC, where subroutine SMHGDG gives both.
+
+###### Forms of the equation and where each is used {#sec-sth-form-map}
+
+The next table gives the form of each species group of the variants and the equations that describe it. The numbers of the species are those of the variant.
+
+```{r sth-form-map, echo=FALSE}
+sth_form_map <- tibble::tribble(
+  ~Variant, ~`Species (numbers)`, ~`Form`, ~`Equations`,
+  "AK", "All species", "Site index curve (HTCALC), averaged with the large-tree increment", "{4.2.1.2.4.8}, {4.2.1.2.4.9}",
+  "BC", "All species", "Periods of 5 years; NI form in the V2 zones, V3 form in the other zones", "{4.2.1.2.4.29}, {4.2.1.2.4.33}, {4.2.1.2.4.37}, {4.2.1.2.4.38}",
+  "BM", "1 to 11, 13, 14, 16 to 18", "SMHTGF x density x vigor", "{4.2.1.2.4.13}, {4.2.1.2.4.12}, {4.2.1.2.4.20}",
+  "BM", "12 (LM)", "SI/5 x density x vigor", "{4.2.1.2.4.20}",
+  "BM", "15 (AS)", "Aspen age form", "{4.2.1.2.4.26}",
+  "CA, OC", "10 to 21, 25", "SMHTGF exponential form (group 1)", "{4.2.1.2.4.18}, {4.2.1.2.4.4}",
+  "CA, OC", "1 to 9, 22, 24, 47", "SMHTGF dominant tree form (group 2)", "{4.2.1.2.4.16}, {4.2.1.2.4.4}",
+  "CA, OC", "26 to 33, 35, 36, 38, 40, 41, 43 to 46, 49; 34, 37, 39, 42, 48", "SMHTGF form of the basal area in larger trees (groups 3 and 4)", "{4.2.1.2.4.17}, {4.2.1.2.4.4}",
+  "CA, OC", "23, 50 (GS, RW)", "Redwood curve, averaged with the large-tree increment", "{4.2.1.2.4.10} (method 3), {4.2.1.2.4.4}",
+  "CI", "1 to 10, 18", "CI form", "{4.2.1.2.4.36}",
+  "CI", "11, 12, 16", "TT form", "{4.2.1.2.4.34}",
+  "CI", "13 to 15, 17, 19", "UT form; aspen for the species 13", "{4.2.1.2.4.35}, {4.2.1.2.4.26}",
+  "CR", "All species except 20 and 28", "POTHTG x density x vigor", "{4.2.1.2.4.23}, {4.2.1.2.4.20}",
+  "CR", "20, 28 (AS, PB)", "Aspen age form", "{4.2.1.2.4.26}",
+  "CS, LS, NE, ON", "All species", "Site index curve (HTCALC) x BALMOD", "{4.2.1.2.4.5}, {4.2.1.2.4.6}",
+  "EC", "1 to 32", "SMHTGF x density x vigor", "{4.2.1.2.4.14}, {4.2.1.2.4.12}, {4.2.1.2.4.20}",
+  "EM", "5 (LL)", "NI form", "{4.2.1.2.4.33}",
+  "EM", "4 (LM)", "TT form", "{4.2.1.2.4.34}",
+  "EM", "11, 13 to 16, 19", "CR form", "{4.2.1.2.4.35}",
+  "EM", "6, 12, 17", "UT form; aspen for the species 12 and 17", "{4.2.1.2.4.35}, {4.2.1.2.4.26}",
+  "EM", "1 to 3, 7 to 10, 18", "EM form (SMHTGF of EM)", "{4.2.1.2.4.34}",
+  "HI, PN, WC", "All species", "SMHGDG, two evaluations", "{4.2.1.2.4.27}, {4.2.1.2.4.28}",
+  "IE", "1 to 12, 14, 23", "NI form", "{4.2.1.2.4.33}",
+  "IE", "13, 17", "TT form", "{4.2.1.2.4.34}",
+  "IE", "19, 22", "CR form", "{4.2.1.2.4.35}",
+  "IE", "15, 16, 18, 20, 21", "UT form; aspen for the species 18, 20 and 21", "{4.2.1.2.4.35}, {4.2.1.2.4.26}",
+  "KT", "All species", "Regression of the height, the crown ratio and the density", "{4.2.1.2.4.32}",
+  "NC", "All species", "HTGR5, three methods", "{4.2.1.2.4.10}, {4.2.1.2.4.11}",
+  "OP", "All species", "SMHGDG, one evaluation", "{4.2.1.2.4.27}, {4.2.1.2.4.28}",
+  "SN", "All species", "Site index curve (HTCALC), 5 years", "{4.2.1.2.4.5}, {4.2.1.2.4.6}",
+  "SO", "1 to 8, 10 to 23, 25, 26, 28 to 33", "SMHTGF x density x vigor (the species 11 with the reduced vigor)", "{4.2.1.2.4.15}, {4.2.1.2.4.12}, {4.2.1.2.4.20}",
+  "SO", "9 (SH), 27 (WO)", "SMHTGF without density and vigor", "{4.2.1.2.4.16}, {4.2.1.2.4.17}, {4.2.1.2.4.20}",
+  "SO", "24 (AS)", "Aspen age form", "{4.2.1.2.4.26}",
+  "TT", "1 to 3, 5 to 9, 17", "TT form", "{4.2.1.2.4.34}",
+  "TT", "10 (PP)", "CI form", "{4.2.1.2.4.36}",
+  "TT", "4, 11 to 16, 18", "UT form; aspen for the species 14", "{4.2.1.2.4.35}, {4.2.1.2.4.26}",
+  "UT", "All species except 6", "POTHTG x density x vigor", "{4.2.1.2.4.24}, {4.2.1.2.4.20}",
+  "UT", "6 (AS)", "Aspen age form", "{4.2.1.2.4.26}",
+  "WS", "21 (GB), 41 (MC)", "POTHTG x density x vigor", "{4.2.1.2.4.25}, {4.2.1.2.4.20}",
+  "WS", "Other species", "SMHTGF", "{4.2.1.2.4.18}, {4.2.1.2.4.19}, {4.2.1.2.4.17}, {4.2.1.2.4.4}"
+)
+
+kable(sth_form_map,
+      col.names = c("Variant", "Species (numbers)", "Form", "Equations"),
+      caption = "Forms of the small-tree height increment, by variant and species group",
+      booktabs = TRUE) %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
+                full_width = FALSE, font_size = 9) %>%
+  column_spec(1, bold = TRUE, width = "6em") %>%
+  column_spec(2, width = "16em") %>%
+  column_spec(3, width = "20em")
+```
+
+PN compiles the file `wc/regent.f` of WC (`bin/FVSpn_sourceList.txt`), and OC compiles `ca/smhtgf.f` of CA. The species 11 of SO and the species 6 of BM take the vigor modifier that the section [The potential growth, density and vigor equations](#sec-sth-pot) gives.
+
+###### The common steps {#sec-sth-common}
+
+Every file of REGENT processes the species in turn, and the tree records of each species with a diameter below XMAX. It sets the multipliers XRHGRO (the keyword REGHMULT) and XRDGRO, the calibration multiplier CON, and the scale of the cycle, and, for the call of the regeneration establishment model (the first argument true), it assigns the crown ratio of the new records.
+
+$$
+SCALE = \frac{FNT}{REGYR}, \qquad FNT = \begin{cases} IFINTH & \text{first call (calibration)}\\ FINT - 5 & \text{establishment model, } FINT > 5\\ FINT & \text{otherwise} \end{cases}
+\tag{4.2.1.2.4.1}
+$$
+
+Where:
+
+- $REGYR$: Length of the period of the fit of the equations: 10 years in AK, BM, CR, CS, EC, HI, LS, NE, ON, PN, UT and WC; 5 years in CA, NC, OC, OP and SN; 5 years for the species 9 and 27 of SO and 10 years for the others; 10 years for the species 21 and 41 of WS and 5 years for the others; and 5 years for the periods of the variants of the next subsection (`ak/regent.f:141`, `cs/regent.f:99`, `ca/regent.f:104-110`, `nc/regent.f:97`, `sn/regent.f:99`, `so/regent.f:253-257`, `ws/regent.f:266-271`)
+- When the call is from the establishment model and $FINT \le 5$, the height increment of the new records is 0 (LSKIPH), because the establishment model grows them to the end of the cycle (`cs/regent.f:116-124`, `181-184`); the records that were in the inventory are skipped in that call (`cs/regent.f:164-165`)
+
+$$
+CR = \min\left[0.90,\; \max\left(0.20,\; 0.89722 - 0.0000461\,PCCF + 0.07985\;RAN\right)\right], \qquad ICR = \text{INT}\left(100\,CR + 0.5\right)
+\tag{4.2.1.2.4.2}
+$$
+
+Where:
+
+- $PCCF$: Crown competition factor of the point of the record, PCCF(ITRE(I)); $RAN$: Draw of a normal variable limited to -1.0 to 1.0; the statement applies only to the new records of the call of the establishment model (`cs/regent.f:164-177`, `ca/regent.f:161-175`, `ec/regent.f:283-293`)
+
+The statements after the equation of the form multiply the increment by the multipliers and add the random term; the values of the factors differ by variant and by species.
+
+$$
+HTGR = \max\left[HTGR_{min},\; \left(HTGR_{0} + a\;ZZRAN\right)XRHGRO\;SCALE\;m\right]
+\tag{4.2.1.2.4.3}
+$$
+
+Where:
+
+- $HTGR_{0}$: Increment of the form of the species ($POTHTG\,PCTRED\,VIGOR\,CON$ of equation {4.2.1.2.4.20}, or $HTGRR\,CON$ in CA, OC and WS, or the sum of the two evaluations of SMHGDG); $ZZRAN$: Draw of a normal variable redrawn when above 0.5 or below -2.0, and 0 when DGSD is below 1.0
+- $(a,\; m,\; HTGR_{min})$ is $(0.1,\; 1,\; -)$ in BM, SO, CA, OC and WS (except GB), and in UT for the species 1 to 16, 20, 21, 23 and 24; $(0.1,\; 1,\; 0)$ for the species 1 to 10, 12, 16 and 31 of EC and $(0.1,\; WK4,\; 0.1)$ for its other species; $(0.2,\; WK4,\; -)$ in CR, for the species 21 (GB) of WS, and for the species 17 to 19 and 22 of UT; $(0.1,\; CON\,WK4,\; 0.1)$ in HI, OP, PN and WC (`bm/regent.f:359`, `ec/regent.f:334-341`, `so/regent.f:387`, `cr/regent.f:313`, `ut/regent.f:345-352`, `ws/regent.f:357-362`, `wc/regent.f:266-267`)
+- $WK4$: Climate multiplier of the record, calculated by subroutine CLGMULT; $CON$ is applied before the equation in BM, EC, SO, CR, UT, CA, OC and WS (inside $HTGR_{0}$), and in the same statement in HI, OP, PN and WC (`ec/regent.f:338-339`)
+
+The increment is then weighted with the large-tree increment of the record, with the weight of equation {4.2.1.2.1} and the combination of equation {4.2.1.2.2}, and limited by the size cap of the species.
+
+$$
+HTG = \max\left\{0.1,\; HTGR_{a}\,(1 - XWT) + XWT\;HTG_{L}\right\}, \qquad HTG \leftarrow \max\left[0.1,\; \min\left(HTG,\; SIZCAP_{4} - H\right)\right]
+\tag{4.2.1.2.4.4}
+$$
+
+Where:
+
+- $XWT$: Weight of equation {4.2.1.2.1}, 0 when $D \le XMN$ or the call is from the establishment model; $HTG_{L}$: Increment of the large-tree equation, HTG(K); $SIZCAP_{4}$: Fourth value of the size cap array of the species
+- $XMX$ and $XMN$: XMAX and XMIN of the species; in CA and OC XMAX is 4.0 inches (10.0 for the species 23 and 50) and XMIN is 2.0 inches; in WS XMAX is 10.0 inches for the species 4 and 23, 199 for the species 21, 4.0 for the species 9, 10, 12, 14 to 17, 19, 20, 25 to 27 and 41, and 3.5 for the others, and XMIN is 99 for the species 21, 1.0 for the species 28 to 33, 40 and 43, and 2.0 for the others (`ca/regent.f:94`, `oc/regent.f:102`, `ws/regent.f:166-178`)
+- $HTGR_{a}$ is $HTGR$ of equation {4.2.1.2.4.3}, except for the species that average the two increments before the weighting, $HTGR_{a} = (HTGR + HTG_{L})/2$ (and $HTGR$ in the establishment model): the species 23 (GS) and 50 (RW) of CA and OC, 4 (GS) and 23 (RW) of WS, 17 (RW) of HI, OP, PN and WC, 12 of NC, and all the species of AK (`ca/regent.f:229-241`, `ws/regent.f:376-388`, `wc/regent.f:278-291`, `nc/regent.f:214-227`, `ak/regent.f:309-326`)
+- The weighting statements are `bm/regent.f:365-373`, `ec/regent.f:347-355`, `so/regent.f:393-401`, `cr/regent.f:319-325`, `ut/regent.f:358-366`, `ca/regent.f:222-243`; the size cap is `bm/regent.f:377-380`, `ca/regent.f:247-250`, `wc/regent.f:298-301`
+
+###### The CS, LS, NE, ON and SN equations {#sec-sth-cs}
+
+CS, LS, NE, ON and SN derive the small-tree height increment from the potential height growth of the site index curve of the species, the same subroutine HTCALC that the large-tree equation uses (section [Large-tree height increment](#large-tree-height-increment)). The statements of the five files have the same sequence. HTCALC is called with the mode 0 to find the effective age of the tree and to test the height against the maximum height of the curve, and with the mode 9 to return the potential growth HTG1 of the next YRS years (YRS is 10 years in CS, LS, NE and ON, and 5 years in SN). REGYR is 10 years in CS, LS, NE and ON, and 5 years in SN (`cs/regent.f:99`, `ls/regent.f:99`, `ne/regent.f:99`, `canada/on/regent.f:79`, `sn/regent.f:99`).
+
+$$
+\begin{aligned}
+HTGR_{1} &= \begin{cases}
+0.10 & HTMAX - H \le 1\\
+HTG1\;CON\;SCALE\;HGADJ\;XRHGRO & \text{otherwise}
+\end{cases}\\
+HTGR_{2} &= \max\left[0.1,\; HTGR_{1}\,GMOD'\right] \;\;\text{(CS, LS, NE, ON)}, \qquad HTGR_{2} = HTGR_{1} \;\;\text{(SN)}\\
+GMOD' &= 1 - (1 - GMOD)(1 - RELHTA), \qquad RELHTA = \min\left(\frac{H}{AVH},\; 1\right)\;\;(0 \text{ when } AVH \le 0)
+\end{aligned}
+\tag{4.2.1.2.4.5}
+$$
+
+Where:
+
+- $HTG1$: Potential height growth of the site index curve, equation {4.2.1.1.2.68} with $YRS = 10$ in CS, LS and NE, equation {4.2.1.2.4.7} in ON, and equation {4.2.1.1.2.67} (5 years) in SN; $H$ is the height of the record and $HTMAX$ the maximum height of the curve at the site index (`cs/regent.f:196-218`, `ls/regent.f:195-217`, `ne/regent.f:195-216`, `canada/on/regent.f:176-218`, `sn/regent.f:206-224`)
+- $CON$: RHCON x exp(HCOR) of the species; $SCALE$: FNT/REGYR, with FNT = FINT, or FINT - 5 in the call of the establishment model, and a height increment of 0 when FINT is 5 or less in that call; $HGADJ$: Array of the species, 1.0 for all of them; $XRHGRO$: Multiplier of the keyword REGHMULT of the species (`cs/regent.f:116-124`, `134`, `225`; `sn/regent.f:134`, `233`)
+- $GMOD$: Value returned by subroutine BALMOD, equation {4.2.1.1.2.70} in LS, {4.2.1.1.2.71} in CS, {4.2.1.1.2.72} in NE, and 1 in ON; the modifier of the small trees has no factor 0.8 as in equation {4.2.1.1.2.69} (`cs/regent.f:233-239`, `ls/regent.f:233-240`, `ne/regent.f:232-238`, `canada/on/regent.f:234-241`)
+- The test of $HTMAX - H \le 1$ in ON uses the Chapman-Richards curve of the sets of LS (array MAPLS of `canada/on/htcalc.f`), whereas the increment itself is equation {4.2.1.2.4.7} (`canada/on/htcalc.f:346-362`, `391-393`)
+
+$$
+\begin{aligned}
+HTGR_{3} &= \max\left[0.1,\; HTGR_{2}\,(1 - XWT) + XWT\;HTG_{L}\right], \qquad XWT = \frac{D - XMN}{XMX - XMN} \;\;(0 \text{ when } D \le XMN \text{ or the call is from the establishment model})\\
+HTG &= \max\left[0.1,\; HTGR_{3}\,(1 + 0.1\,RAN)\right], \qquad HTG \leftarrow \max\left[0.1,\; \min(HTG,\; SIZCAP_{4} - H)\right]
+\end{aligned}
+\tag{4.2.1.2.4.6}
+$$
+
+Where:
+
+- $HTG_{L}$: Height increment of the large-tree equation of the record, HTG(K), computed by subroutine HTGF; $XMN$ and $XMX$: XMIN and XMAX of the species (3.0 and 5.0 inches in CS and LS, 1.5 and 5.0 inches in NE, 1.0 and 3.0 inches in SN, 3.15 and 4.72 inches in ON) (`cs/regent.f:98`, `ne/regent.f:98`, `sn/regent.f:98`, `canada/on/regent.f:78`)
+- $RAN$: Draw of a normal variable limited to -1.0 to 1.0, and 0 when DGSD is below 1.0; the random term multiplies the increment by up to 10 percent (`cs/regent.f:261-267`, `sn/regent.f:254-260`)
+- $SIZCAP_{4}$: Fourth value of the size cap array of the species, the maximum height; the statements are `cs/regent.f:248-282`, `ls/regent.f:249-281`, `ne/regent.f:247-279`, `canada/on/regent.f:250-282`, `sn/regent.f:241-275`
+- For the trees that have a diameter of at least XMX the small-tree model is not used and the increment of the large-tree equation is kept (`cs/regent.f:159`)
+
+$$
+HTG1 = YRS \cdot \min\left[\max\left(\exp\left\{\min\left[\max(Z,\; -5),\; 5\right]\right\},\; 0.0001\right),\; B95_{k}\right] \cdot 3.28084, \qquad Z = B00_{k} + B01_{k}\ln HM + B02_{k}\,HM + BSI_{k}\,SIM + BBAL_{k}\,BALM
+\tag{4.2.1.2.4.7}
+$$
+
+Where:
+
+- $HM$: Height of the tree in meters, $\max(0.05,\; 0.3048\,H)$; $SIM$: Site index in meters, $0.3048\,SI$; $BALM$: Basal area in larger trees in square meters per hectare, calculated from $BAL = BA\,(100 - PCT)/100$ with the factor of the conversion of FT2pACRtoM2pHA (`canada/on/onsthg.f:102-125`, `canada/on/htcalc.f:391-393`)
+- $k$: Equation set of the species, OSPMAP(ISPC), 28 sets; $B00$, $B01$, $B02$, $BSI$, $BBAL$ and $B95$ are arrays of the sets (`canada/on/onsthg.f:44-100`); $B95$ is the 95th percentile of the annual growth in meters, and the conversion of the meters to feet is the constant MtoFT
+
+###### The AK equations {#sec-sth-ak}
+
+AK calls HTCALC with the mode 0 to find the effective age and with the mode 2 to calculate the height increment of 10 years from the effective age. The curve of the species 8, 11 and 12 has the form of the Chapman-Richards curve with the constants of the file, and the curve of the other species has the form of the Hegyi curve with the arrays HEGYI1, HEGYI2 and HEGYI3 of the species.
+
+$$
+\begin{aligned}
+HTMAX &= \begin{cases} B_{1}\,SI^{B_{2}} & \text{species 8, 11, 12}\\ C_{1}\,SI & \text{other species} \end{cases}\\
+AGET &= \begin{cases} \dfrac{1}{B_{3}}\ln\left[1 - \left(\dfrac{H}{B_{1}\,SI^{B_{2}}}\right)^{1/(B_{4}\,SI^{B_{5}})}\right] & \text{species 8, 11, 12}\\[2ex] \dfrac{1}{C_{2}}\ln\left[1 - \left(\dfrac{H}{C_{1}\,SI}\right)^{1/C_{3}}\right] & \text{other species} \end{cases}\\
+HTG1 &= f(AGET + 10) - f(AGET), \qquad f(a) = \begin{cases} B_{1}\,SI^{B_{2}}\left(1 - e^{B_{3}\,a}\right)^{B_{4}\,SI^{B_{5}}} & \text{species 8, 11, 12}\\ C_{1}\,SI\left(1 - e^{C_{2}\,a}\right)^{C_{3}} & \text{other species} \end{cases}
+\end{aligned}
+\tag{4.2.1.2.4.8}
+$$
+
+Where:
+
+- $B_{1}$ to $B_{5}$: 1.5469, 1.0018, -0.0114, 1.0883 and 0.0072; $C_{1}$, $C_{2}$ and $C_{3}$: Arrays HEGYI1, HEGYI2 and HEGYI3 of the species; $SI$ is SITEAR of the species (`ak/htcalc.f:111-134`, `149-165`, `197-224`)
+- HTCALC returns without a value when $HTMAX - H \le 1$ (`ak/htcalc.f:142`)
+
+$$
+\begin{aligned}
+HTGR_{1} &= \left(HTG1 + 0.1\;ZZRAN\right)XRHGRO\;SCALE_{1}\;CON \qquad (HTG1 = 0.10 \text{ when } HTMAX - H \le 1)\\
+HTG &= \max\left\{0.1,\; HTGR_{2}\,(1 - XWT) + XWT\;HTG_{L}\right\}, \qquad HTGR_{2} = \begin{cases} HTGR_{1} & \text{establishment model}\\ \left(HTGR_{1} + HTG_{L}\right)/2 & \text{otherwise} \end{cases}
+\end{aligned}
+\tag{4.2.1.2.4.9}
+$$
+
+Where:
+
+- $ZZRAN$: Draw of a normal variable redrawn when above 0.5 or below -2.0, and 0 when DGSD is below 1.0; the random term is added to the increment before the multipliers, and not multiplied by it as in the other files; $SCALE_{1}$: FNT/REGYR with REGYR of 10 years (`ak/regent.f:141`, `199`, `265-293`)
+- $XWT$: $(D - XMN)/(XMX - XMN)$, and 0 when $D \le XMN$ or the call is from the establishment model; XMN and XMX are the arrays XMIN and XMAX of the species (`ak/regent.f:143-153`, `300-305`)
+- The species of AK average the small-tree increment with the large-tree increment before the weighting, as the species 12 of NC, 23 and 50 of CA and OC, 4 and 23 of WS, and 17 of WC, PN and OP do; the statements are `ak/regent.f:309-326`, with the size cap at `ak/regent.f:330-334`
+
+###### The NC equations {#sec-sth-nc}
+
+NC calls subroutine HTGR5, which returns the height increment of 5 years from one of three methods, selected by the species with the array IMETH. REGYR is 5 years, XMIN is 2.0 inches for all the species and XMAX is 5.0 inches (10.0 inches for the species 12) (`nc/regent.f:95-97`).
+
+$$
+HTGR_{5} = \begin{cases}
+HCON + HRELHT\;RELHT + HCRSQ\;CR^{2} + HHT\;H + HBA\;BAA + HSITE\;SITE & IMETH = 1\\[1ex]
+\exp\left[HCON + HBA\,\ln(\max(BAA,\; 5))\right] & IMETH = 2\\[1ex]
+f(AGE_{1} + 5) - f(AGE_{1}), \quad f(a) = 2.242202\,SITE\left(1 - e^{-0.010742\,a}\right)^{0.919076} & IMETH = 3
+\end{cases}
+\tag{4.2.1.2.4.10}
+$$
+
+Where:
+
+- $AGE_{1}$: $\dfrac{1}{-0.010742}\ln\left[1 - \left(\dfrac{H}{2.242202\,SITE}\right)^{1/0.919076}\right]$; the method 3 gives 0 when $2.242202\,SITE - H \le 1$, and HTGR5 sets the result to 0.01 when it is 0 or less (`nc/htgr5.f:38-73`)
+- $IMETH$: 1 for the species 1 to 4, 6, 9 and 10, 2 for the species 5, 7, 8 and 11, and 3 for the species 12; $HCON$, $HRELHT$ (4.292), $HCRSQ$ (0.0566), $HHT$ (0.1699), $HBA$ and $HSITE$ (0.00768) are arrays of the species (`nc/htgr5.f:23-35`)
+- $RELHT$: $H/AVH$, 1 when $H$ or $AVH$ is not above 0; for a point crown competition factor of 75 or less, $RELHT$ is replaced with $1 - (RELHT - 1)\,TPCCF/75$; it is limited to 1.5; $CR$: ICR/10; $BAA$: Basal area of the stand, 0.1 when it is 0 or less; $SITE$: SITEAR of the species (`nc/regent.f:185-197`)
+
+$$
+\begin{aligned}
+HTGR_{1} &= HTGR_{5}\;CON\;XRHGRO\\
+HTG &= \begin{cases}
+\max\left[0.1,\; HTGR_{2}\,(1 - XWT) + XWT\;HTG_{L}\right] & \text{species 12, } HTGR_{2} = \left(HTGR_{1} + HTG_{L}\right)/2 \text{ (}HTGR_{1}\text{ in the establishment model)}\\
+\max\left[0.1,\; HTGR_{1}\,(1 - XWT) + XWT\;HTG_{L}\right] & \text{other species}
+\end{cases}
+\end{aligned}
+\tag{4.2.1.2.4.11}
+$$
+
+Where:
+
+- $XRHGRO$: The multiplier REGHMULT of the species times SCALE, FNT/REGYR; $CON$: RHCON x exp(HCOR); the equation has no random term (`nc/regent.f:157-159`, `203`)
+- $XWT$: $(D - XMN)/(XMX - XMN)$, and 0 when $D \le XMN$ or the call is from the establishment model (`nc/regent.f:210-213`)
+- The statements are `nc/regent.f:214-227`; the size cap of the fourth value of SIZCAP follows (`nc/regent.f:231-234`)
+
+###### The SMHTGF equations of BM, EC, SO, CA, OC and WS {#sec-sth-smhtgf}
+
+Subroutine SMHTGF of the files `bm/smhtgf.f`, `ec/smhtgf.f` and `so/smhtgf.f` returns the height growth HHT of DTIME years as a function of the site index of the species. REGENT calls it with DTIME of 10 years (TEMT) and uses HHT as the potential growth POTHTG of equation {4.2.1.2.4.20} (`bm/regent.f:304`, `ec/regent.f:318-320`, `so/regent.f:358-361`). The file `ca/smhtgf.f` (CA and OC) and the file `ws/smhtgf.f` (WS) return the height growth of 5 years, with the diameter, the crown ratio and the basal area as variables, and REGENT uses it as $HTGRR$ in $HTGR_{0} = HTGRR\;CON$ of equation {4.2.1.2.4.3}. The species numbers are those of the variant.
+
+The species WP of BM, EC and SO, and the species RC of EC and SO, use a Chapman-Richards curve of the height on the effective age.
+
+$$
+\begin{aligned}
+EFFAGE &= \begin{cases} 0 & MODE = 0\\ \dfrac{1}{C_{3}}\ln\left[\dfrac{1 - \left(C_{1}\,H/SI\right)^{1/C_{4}}}{C_{2}}\right] & MODE = 1 \end{cases}\\
+HHT &= \frac{SI}{C_{1}}\left[1 - C_{2}\,e^{C_{3}\,(EFFAGE + DTIME)}\right]^{C_{4}} - \frac{SI}{C_{1}}\left[1 - C_{2}\,e^{C_{3}\,EFFAGE}\right]^{C_{4}}
+\end{aligned}
+\tag{4.2.1.2.4.12}
+$$
+
+Where:
+
+- $(C_{1}, C_{2}, C_{3}, C_{4})$: $(0.375045,\; 0.92503,\; -0.020796,\; 2.48811)$ for the species WP (species 1 of BM, EC and SO) and $(0.752842,\; 1.0,\; -0.0174,\; 1.4711)$ for the species RC (species 5 of EC and 18 of SO); REGENT calls with MODE 1 (`bm/smhtgf.f:87-103`, `ec/smhtgf.f:111-131`, `150-170`, `so/smhtgf.f:58-78`, `197-212`)
+- In EC, the effective age of the species RC is 100 when the argument of the logarithm is 0 or less; the other three statements have no such test, so that the logarithm of a value of 0 or less stops the run when floating point exceptions are trapped (`ec/smhtgf.f:159-164`)
+
+The species of BM, EC and SO that have no Chapman-Richards curve have a rational function of the site index, multiplied by DTIME and by a factor of the species. Equation {4.2.1.2.4.13} gives the species of BM.
+
+$$
+HHT_{BM} = \begin{cases}
+\dfrac{-3.9725 + 0.50995\,SI}{28.1168 - 0.05661\,SI}\,DTIME & \text{species 2}\\[2ex]
+\dfrac{2.0 + 0.420\,SI}{28.5 - 0.05\,SI}\,DTIME & \text{species 3}\\[2ex]
+\dfrac{4.2435 + 0.1510\,SI}{19.0184 - 0.0570\,SI}\,DTIME & \text{species 4}\\[2ex]
+\dfrac{0.965758 + 0.082969\,SI}{55.249612 - 1.288852\,SI}\,DTIME\;(3.280833) & \text{species 5}\\[2ex]
+\dfrac{SI'}{5}\,\dfrac{1.5\,SI' - H}{1.5\,SI'} & \text{species 6}\\[2ex]
+0.02008805\,SI\;DTIME & \text{species 7}\\[1ex]
+\dfrac{0.09211 + 0.208517\,SI}{43.358 - 0.168166\,SI}\,DTIME & \text{species 8}\\[2ex]
+\dfrac{6.0 + 0.14\,SI}{33.882 - 0.06588\,SI}\,DTIME & \text{species 9}\\[2ex]
+\dfrac{-1.0 + 0.32857\,SI}{28.0 - 0.042857\,SI}\,DTIME & \text{species 10, 17}\\[2ex]
+1.6\,\left(0.02008805\,SI\;DTIME\right) & \text{species 11}\\[1ex]
+0.5 & \text{species 12}\\[1ex]
+\dfrac{1.47043 + 0.23317\,SI}{31.56252 - 0.05586\,SI}\,DTIME & \text{species 13, 14, 16, 18}\\[2ex]
+5.0 & \text{species 15}
+\end{cases}
+\tag{4.2.1.2.4.13}
+$$
+
+Where:
+
+- $SI'$: SITEAR of the species limited to 75 feet, and replaced with 5.5 when it is 5 or less; the species 6 has no factor DTIME; the species 5 is multiplied by 3.280833 (`bm/smhtgf.f:107-189`)
+- The values for the species 12 and 15 are not used by REGENT, which calculates the potential growth of the species 12 as $SI/5$ and that of the species 15 with equation {4.2.1.2.4.26} (`bm/regent.f:296-346`)
+
+$$
+HHT_{EC} = \begin{cases}
+\dfrac{-3.97245 + 0.50995\,SI}{28.11668 - 0.05661\,SI}\,DTIME & \text{species 2, 17}\\[2ex]
+\dfrac{2.0 + 0.420\,SI}{28.5 - 0.05\,SI}\,DTIME & \text{species 3}\\[2ex]
+\dfrac{-0.6667 + 0.4333\,SI}{28.5 - 0.05\,SI}\,DTIME & \text{species 4}\\[2ex]
+\dfrac{-1.0470 + 0.4220\,SI}{28.7739 - 0.0597\,SI}\,DTIME & \text{species 6, 16}\\[2ex]
+\left(0.3277 + 0.01296\,SI\right)DTIME & \text{species 7}\\[1ex]
+\dfrac{-8.0 + 0.35\,SI}{53.72545 - 0.274509\,SI}\,DTIME & \text{species 8}\\[2ex]
+\dfrac{6.0 + 0.14\,SI}{33.882 - 0.06588\,SI}\,DTIME & \text{species 9}\\[2ex]
+\dfrac{-1.0 + 0.32857\,SI}{28.0 - 0.042857\,SI}\,DTIME & \text{species 10}\\[2ex]
+\dfrac{-5.74874 + 0.54576\,SI}{26.15767 - 0.03596\,SI}\,DTIME & \text{species 11}\\[2ex]
+\dfrac{0.965758 + 0.082969\,SI}{55.249612 - 1.288852\,SI}\,DTIME\;(3.280833) & \text{species 12, 31}\\[2ex]
+\dfrac{1.47043 + 0.23317\,SI}{31.56252 - 0.05586\,SI}\,DTIME & \text{species 13, 14, 18 to 21, 23 to 27, 29, 30, 32}\\[2ex]
+\dfrac{11.26677 + 0.12027\,SI}{27.93806 - 0.02873\,SI}\,DTIME & \text{species 15}\\[2ex]
+\left(-0.007025 + 0.056794\,SI\right)DTIME & \text{species 22}\\[1ex]
+\left[-37.60812\,\ln\left(1 - \left(\dfrac{SI}{114.24569}\right)^{0.44444}\right)(0.01) - 0.1\right]DTIME & \text{species 28}
+\end{cases}
+\tag{4.2.1.2.4.14}
+$$
+
+Where:
+
+- The species 12 and 31 are multiplied by 3.280833; the species 5 (RC) and 1 (WP) have equation {4.2.1.2.4.12}; the statements are `ec/smhtgf.f:135-243`
+
+$$
+HHT_{SO} = \begin{cases}
+\dfrac{-1.0 + 0.32857\,SI}{28.0 - 0.042857\,SI}\,DTIME & \text{species 2, 10}\\[2ex]
+1.1\,\dfrac{2.0 + 0.420\,SI}{28.5 - 0.05\,SI}\,DTIME & \text{species 3, 32}\\[2ex]
+1.2\,\dfrac{4.2435 + 0.1510\,SI}{19.0184 - 0.0570\,SI}\,DTIME & \text{species 4, 12}\\[2ex]
+1.60\,\dfrac{0.965758 + 0.082969\,SI}{55.249612 - 1.288852\,SI}\,DTIME\;(3.280833) & \text{species 5}\\[2ex]
+1.3\,\dfrac{4.2435 + 0.1510\,SI}{19.0184 - 0.0570\,SI}\,DTIME & \text{species 6}\\[2ex]
+0.02008805\,SI\;DTIME & \text{species 7}\\[1ex]
+1.6\,\left(0.02008805\,SI\;DTIME\right) & \text{species 16}\\[1ex]
+1.35\,\dfrac{0.09211 + 0.208517\,SI}{43.358 - 0.168166\,SI}\,DTIME & \text{species 8}\\[2ex]
+\dfrac{SI'}{5}\,\dfrac{1.5\,SI' - H}{1.5\,SI'} & \text{species 11}\\[2ex]
+\dfrac{6.0 + 0.14\,SI}{33.882 - 0.06588\,SI}\,DTIME & \text{species 13}\\[2ex]
+\dfrac{-0.6667 + 0.4333\,SI}{28.5 - 0.05\,SI}\,DTIME & \text{species 14}\\[2ex]
+\dfrac{11.26677 + 0.12027\,SI}{27.93806 - 0.02873\,SI}\,DTIME & \text{species 15}\\[2ex]
+\dfrac{-3.9725 + 0.50995\,SI}{28.1168 - 0.05661\,SI}\,DTIME & \text{species 17}\\[2ex]
+\dfrac{-5.74874 + 0.54576\,SI}{26.15767 - 0.03596\,SI}\,DTIME & \text{species 19}\\[2ex]
+\dfrac{1.47043 + 0.23317\,SI}{31.56252 - 0.05586\,SI}\,DTIME & \text{species 20, 21, 23, 25, 26, 28 to 31, 33}\\[2ex]
+1.20\left(-0.007025 + 0.056794\,SI\right)DTIME & \text{species 22}
+\end{cases}
+\tag{4.2.1.2.4.15}
+$$
+
+Where:
+
+- $SI'$: As in equation {4.2.1.2.4.13}; the species 5 is multiplied by 3.280833; the species 1 and 18 have equation {4.2.1.2.4.12}, the species 9 has equation {4.2.1.2.4.16}, the species 27 has equation {4.2.1.2.4.17}, and the species 24 has none, because REGENT calculates it with equation {4.2.1.2.4.26} (`so/smhtgf.f:82-239`, `so/regent.f:318-351`)
+
+The species SH (9) of SO and the species of the group 2 of CA and OC (PC, IC, RC, WF, RF, SH, DF, WH, MH, BR, PY and CN) use the potential growth of a dominant tree, reduced by the crown ratio and the relative height of the tree.
+
+$$
+\begin{aligned}
+DOMHTGR &= \frac{5\,\left(2.2227 + 0.4314\,SI\right)}{29.0 - 0.05\,SI}\\
+HHT &= DOMHTGR \cdot 1.016605\,\left[1 - \exp\left(-4.26558\,CR\right)\right]\exp\left[2.54119\left(RELHT^{0.250537} - 1\right)\right]
+\end{aligned}
+\tag{4.2.1.2.4.16}
+$$
+
+Where:
+
+- $CR$: Crown ratio as a proportion, ICR/100: SO passes the percent and divides it by 100, and CA and OC pass ICR/10 and divide it by 10 again; $RELHT$: $H/AVH$ with a maximum of 1.05, and 1 when AVH is 0 or less; the equation is for the species 9 (SH) of SO and the group 2 of CA and OC (`so/smhtgf.f:139-157`, `ca/smhtgf.f:149-158`, `ca/regent.f:178-187`)
+- The result is $HHT$ in the file of SO and $HTGR$ in the file of CA and OC; SMHTGF of CA and OC sets $HTGR$ to 0.1 when it is below 0.1 (`ca/smhtgf.f:203-204`)
+
+The oaks and other hardwoods of SO, CA, OC and WS have an equation of the basal area in the larger trees.
+
+$$
+HHT = \begin{cases}
+\exp\left(3.817 - 0.7829\,\ln BALT\right)\;FACTOR & \text{species 27 of SO; group 3 of CA and OC}\\[1ex]
+\exp\left(3.385 - 0.5898\,\ln BALT\right)\;FACTOR & \text{group 4 of CA and OC}\\[1ex]
+\exp\left(3.817 - 0.7829\,\ln BALT\right) & \text{species 28 to 33, 40, 43 of WS}\\[1ex]
+\exp\left(3.385 - 0.5898\,\ln BALT\right) & \text{species 34 to 39 of WS}
+\end{cases}
+\tag{4.2.1.2.4.17}
+$$
+
+Where:
+
+- $BALT$: $\max(BAL,\; 5)$ with $BAL = (100 - PCT)\,BA/100$; $FACTOR$: $SPADJF\,(0.80 + 0.004\,(SI - 50))$ in CA and OC with the array SPADJF of the species (values 0.8 to 1.2), and $1.0\,(0.80 + 0.004\,(SI - 50))$ for the species 27 of SO (`ca/smhtgf.f:92-97`, `113`, `163-173`; `so/smhtgf.f:233-238`; `ws/smhtgf.f:92-93`, `134-143`)
+- The file of SO computes BAL as $(100 - PCT(I))\,BA/100$ with the index I of the species in place of the index of a tree record, so that the PCT of the record whose number is the species number is used (`so/smhtgf.f:234`)
+- The groups of CA and OC are the values of the array MAPSP: group 1 is the species 10 to 21 and 25, group 2 the species 1 to 9, 22, 24 and 47, group 3 the species 26 to 33, 35, 36, 38, 40, 41, 43 to 46 and 49, group 4 the species 34, 37, 39, 42 and 48, and group 5 the species 23 and 50 (`ca/smhtgf.f:99-104`)
+
+The pines and other conifers of the groups 1 of CA and OC and the species of WS have an exponential function of the basal area in larger trees, the crown ratio and the site index.
+
+$$
+\begin{aligned}
+HTGR &= E\;FACTOR\;m \quad\text{with}\quad E = \exp\left(0.7452 - 0.003271\,BAL - 0.1632\,CR + 0.0217\,CR^{2} + 0.00536\,SI\right)\\
+m &= \begin{cases} 1.50 & \text{species 6, 8, 18, 42 of WS}\\ 1.75 & \text{group 1 of CA and OC; the other species of WS of this equation (1, 5, 9 to 12, 14 to 17, 19, 20, 24 to 27)} \end{cases}
+\end{aligned}
+\tag{4.2.1.2.4.18}
+$$
+
+Where:
+
+- $CR$: ICR/10; $FACTOR$: $SPADJF\,(0.80 + 0.004\,(SI - 50))$ in CA and OC, and $0.80 + 0.004\,(SI - 50)$ in WS; the groups of WS are the cases of `ws/smhtgf.f:105-114`, `146-158`
+- The species 2, 3, 7, 13 and 22 of WS have the next equation, and the species 4 and 23 (GS, RW) of WS and the species 23 and 50 of CA and OC have equation {4.2.1.2.4.10}, method 3, with SITE = SI (`ws/smhtgf.f:121-129`, `161-178`, `ca/smhtgf.f:176-198`)
+
+$$
+HTGR = \left(E_{2} + a\right)b\left[0.80 + 0.004\,(SI - 50)\right], \qquad E_{2} = \exp\left(-0.2495 - 0.00111\,BAL + 0.0100\,CR^{2}\right), \quad (a, b) = \begin{cases} (1.0,\; 2.5) & \text{species 2, 22}\\ (0.75,\; 2.0) & \text{species 3, 7, 13} \end{cases}
+\tag{4.2.1.2.4.19}
+$$
+
+Where:
+
+- The equation is for the species of WS (DF, BD, WF, RF, SF); the statement tests also the species 4 and 23 for the pair (1.0, 2.5), which are not cases of this branch (`ws/smhtgf.f:121-129`); SMHTGF of WS sets $HTGR$ to 0.1 when it is below 0.1 (`ws/smhtgf.f:186`)
+
+###### The potential growth, density and vigor equations {#sec-sth-pot}
+
+BM, CR, EC, SO and UT, the species MC and GB of WS, and the CR form of IE, EM, CI and TT (section [The variants with 5-year sub-cycles](#sec-sth-subcycle)) form the small-tree height increment of 10 years as the product of a potential growth POTHTG, a density modifier PCTRED and a vigor modifier VIGOR.
+
+$$
+HTGR = POTHTG\;PCTRED\;VIGOR\;CON
+\tag{4.2.1.2.4.20}
+$$
+
+Where:
+
+- $POTHTG$: Potential growth of 10 years (feet): the result of subroutine SMHTGF (equations {4.2.1.2.4.13}, {4.2.1.2.4.14} and {4.2.1.2.4.15}) with DTIME of 10 years in BM, EC and SO, equation {4.2.1.2.4.23} in CR, equation {4.2.1.2.4.24} in UT, and equation {4.2.1.2.4.25} for the species 41 (MC) and 21 (GB) of WS (`bm/regent.f:350`, `ec/regent.f:322`, `so/regent.f:371-375`, `cr/regent.f:304`, `ut/regent.f:331-336`, `ws/regent.f:315-347`)
+- $CON$: RHCON x exp(HCOR) of the species; $PCTRED$: Equation {4.2.1.2.4.21}; $VIGOR$: Equation {4.2.1.2.4.22}
+- The species 9 (SH) and 27 (WO) of SO have $HTGR = POTHTG\;CON$ without the two modifiers (`so/regent.f:369-372`); the aspen of BM (15), CR (20 and 28), SO (24) and UT (6) have the age equation {4.2.1.2.4.26} and no modifiers; the species 11 of WS has no vigor reduction, and the species 21 has it (`bm/regent.f:337-346`, `cr/regent.f:279-293`, `so/regent.f:319-351`, `ut/regent.f:272-295`, `ws/regent.f:315-335`)
+- $HTGR$ is then multiplied by the random term, $XRHGRO$ and $SCALE$ as shown in section [The common steps](#sec-sth-common)
+
+$$
+PCTRED = \min\left\{1,\; \max\left[0.01,\; AB_{1} + X\left(AB_{2} + X\left(AB_{3} + X\left(AB_{4} + X\left(AB_{5} + X\,AB_{6}\right)\right)\right)\right)\right]\right\}, \qquad X = \min\left(300,\; AVHT\,\frac{CCF}{100}\right)
+\tag{4.2.1.2.4.21}
+$$
+
+Where:
+
+- $AB_{1}$ to $AB_{6}$: 1.11436, -0.011493, 0.43012E-4, -0.72221E-7, 0.5607E-10 and -0.1641E-13 in BM, CR, EC, SO, UT, TT and WS; the files of WC, PN, HI and OP have 0.43015E-4 for $AB_{3}$ (the DATA statement AB of each file; `bm/regent.f:202-207`, `cr/regent.f:185-190`, `ec/regent.f:241-244`, `so/regent.f:222-225`)
+- $AVHT$: AVH, the average height of the 40 largest trees per acre (feet); $CCF$: RELDEN, the crown competition factor of the stand; in the call of the establishment model they are $(5/FINT)$ times the value at the time of the call plus $((FINT - 5)/FINT)$ times ATAVH and ATCCF, the values after thinning at the start of the cycle (`cr/regent.f:176-181`)
+
+$$
+VIGOR = \min\left[1,\; 150\,X^{3}\,e^{-6X} + 0.3\right], \qquad X = \frac{ICR}{100}, \qquad VIGOR \leftarrow 1 - \frac{1 - VIGOR}{3} \;\;\text{for the species of the reduction}
+\tag{4.2.1.2.4.22}
+$$
+
+Where:
+
+- The reduction of the vigor modifier by two thirds applies to the species 6 of BM, the species of CR with IVFLAG of 1 (9, 12, 16, 23 to 27 and 29 to 35), the species 11 of SO, the species 11 to 17 and 24 of UT, and the species 21 (GB) of WS (`bm/regent.f:284`, `cr/regent.f:228-235`, `302`, `so/regent.f:307-310`, `ut/regent.f:318-325`, `ws/regent.f:326-330`)
+
+$$
+POTHTG = \frac{SITEAR}{15 - 4\,RELSI}\;HTADJ, \qquad RELSI = \frac{SI - SITELO}{SITEHI - SITELO}
+\tag{4.2.1.2.4.23}
+$$
+
+Where:
+
+- $SI$: SITEAR of the species limited to SITEHI, and replaced with $SITELO + 0.5$ when it is not above SITELO; the numerator of the first fraction is SITEAR before the limits; $SITELO$ and $SITEHI$: Arrays of the species; $HTADJ$: Array of the species, 1.10 for the species RC and WL and 1.00 for the others (`cr/regent.f:204-217`, `cr/regent.f:134-170`)
+- $RSIMOD = 0.5\,(1 + RELSI)$ is the modifier of the aspen equation {4.2.1.2.4.26} (`cr/regent.f:214`)
+
+$$
+POTHTG = \begin{cases}
+\dfrac{SJ}{5} & \text{species 1 to 5, 7 to 10, 23}\\[2ex]
+0.83\,\dfrac{SJ}{5}\,\dfrac{1.5\,SJ - H}{1.5\,SJ} & \text{species 11 to 22, 24}
+\end{cases}
+\tag{4.2.1.2.4.24}
+$$
+
+Where:
+
+- $SJ$: SITEAR of the species before the limits of the site index; the species 6 has equation {4.2.1.2.4.26}; the factor 0.83 lets the open-grown trees of the species reach the site height over the range of the site indices (`ut/regent.f:209`, `258-313`)
+- The same two forms are used by the species of the CR form of IE, TT, CI and EM (section [The variants with 5-year sub-cycles](#sec-sth-subcycle)) and by the species 21 (GB) of WS (`ws/regent.f:326-335`)
+
+$$
+POTHTG = \begin{cases}
+10\,\dfrac{1.47043 + 0.23317\,SI}{31.56252 - 0.05586\,SI} & \text{species 41 (MC) of WS}\\[2ex]
+0.83\,\dfrac{SI}{5}\,\dfrac{1.5\,SI - H}{1.5\,SI} & \text{species 21 (GB) of WS}
+\end{cases}
+\tag{4.2.1.2.4.25}
+$$
+
+Where:
+
+- $SI$: SITEAR of the species; the equation of the species 41 is the equation of the species 13, 14, 16 and 18 of BM and EC (equation {4.2.1.2.4.13}) with DTIME of 10 years, and the VIGOR of the species 41 has no reduction (`ws/regent.f:315-347`)
+
+$$
+HTGR = \frac{26.9825\left[(SITAGE + 10)^{1.1752} - SITAGE^{1.1752}\right]}{2.54 \cdot 12}\;RSIMOD\;CON\;f, \qquad f = \begin{cases} 0.75 & \text{CR, UT}\\ 2.40 \cdot 0.75 & \text{BM, SO} \end{cases}
+\tag{4.2.1.2.4.26}
+$$
+
+Where:
+
+- $SITAGE$: Effective age of the tree (years) from subroutine FINDAG, and ABIRTH of the record in the call of the establishment model; in CR it is ABIRTH of the record with a minimum of 5 years (`cr/regent.f:282-292`, `ut/regent.f:272-295`, `so/regent.f:319-350`, `bm/regent.f:312-346`)
+- $RSIMOD = 0.5\,(1 + RELSI)$, with $RELSI = (SI - SLO)/(SHI - SLO)$ and the limits SLO and SHI of subroutine SITERANGE; the aspen of CR has equation {4.2.1.2.4.23} for RELSI; the species of the aspen are the species 15 of BM, 20 and 28 of CR, 6 of UT and 24 of SO (`bm/regent.f:218-232`, `ut/regent.f:187-207`)
+- UT assigns the result to POTHTG, and $HTGR = POTHTG$ follows; the other files assign it to HTGR (`ut/regent.f:331-336`)
+
+###### The SMHGDG height statements of HI, OP, PN and WC {#sec-sth-smhgdg}
+
+HI, OP, PN and WC take the small-tree height increment of 5 years from subroutine SMHGDG, which returns the height increment HG5 and the diameter increment DGR5 of the same call; its equations are in section [The SMHGDG equations of HI, OP, PN and WC](#sec-sdg-smhgdg) (equations {4.2.1.2.3.21} to {4.2.1.2.3.24}). REGENT calls SMHGDG with the mode 1 once in OP (REGYR of 5 years) and twice in HI, PN and WC (REGYR of 10 years). The second call is made at the height and the diameter after the first increment, and the two increments are added.
+
+$$
+\begin{aligned}
+HTGR_{1} &= HG5(H, D) + HG5\left(H + HG5_{1},\; D + DGR5_{1}\right) \;\;\text{(HI, PN, WC)}, \qquad HTGR_{1} = HG5(H, D) \;\;\text{(OP)}\\
+HTGR_{2} &= \max\left[0.1,\; \left(HTGR_{1} + 0.1\,ZZRAN\right)XRHGRO\;SCALE\;CON\;WK4\right]
+\end{aligned}
+\tag{4.2.1.2.4.27}
+$$
+
+Where:
+
+- $HG5(H, D)$: Height increment of 5 years of SMHGDG for the height $H$ and the diameter $D$; $HG5_{1}$ and $DGR5_{1}$ are the increments of the first call (`wc/regent.f:234-251`, `hi/regent.f:238-249`, `op/regent.f:255`)
+- $ZZRAN$: Draw of a normal variable redrawn when above 0.5 or below -2.0, and 0 when DGSD is below 1.0; $SCALE$: FNT/REGYR; $CON$: RHCON x exp(HCOR); $WK4$: Climate multiplier of the tree record (`wc/regent.f:257-267`, `hi/regent.f:267`, `op/regent.f:275`)
+- The call is made with the record I and not with the record K of a tripled tree, because SMHGDG uses point statistics that are not calculated for the tripled records (`wc/regent.f:234-237`)
+
+$$
+HTG = \begin{cases}
+\max\left\{0.1,\; HTGR_{2}\,(1 - XWT) + XWT\;HTG_{L}\right\} & \text{species other than 17}\\[1ex]
+\max\left\{0.1,\; HTGR_{3}\,(1 - XWT)\,(1 + XWT) + XWT^{2}\,HTG_{L}\right\} & \text{species 17 (RW)}
+\end{cases}, \qquad HTGR_{3} = \begin{cases} HTGR_{2} & \text{establishment model}\\ \left(HTGR_{2} + HTG_{L}\right)/2 & \text{otherwise} \end{cases}
+\tag{4.2.1.2.4.28}
+$$
+
+Where:
+
+- $XWT$: $(D - XMN)/(XMX - XMN)$, and 0 when $D \le XMN$ or the call is from the establishment model; $HTG_{L}$: Height increment of the large-tree equation, HTG(K) (`wc/regent.f:273-274`)
+- For the species 17 the statements first assign $HTGR_{3}(1 - XWT) + XWT\;HTG_{L}$ to HTG(K), and the next statement, which all the species share, weights again with the changed HTG(K), so that the large-tree increment has the weight $XWT^{2}$ (`wc/regent.f:278-291`, `hi/regent.f:279-291`, `op/regent.f:291-304`)
+- The statements are followed by the size cap of the fourth value of SIZCAP (`wc/regent.f:298-301`)
+
+###### The variants with 5-year sub-cycles {#sec-sth-subcycle}
+
+The small-tree height equations of KT, IE, EM, CI, TT and BC were fit to 5-year data (REGYR of 5 years). To avoid the bias of a projection cycle that is longer than the period of the fit, these variants divide the cycle into periods of at most 5 years and grow the height from the start of the cycle to its end in the periods, with the stand density at the start of each period. The height at the end of the period is H2 of the equations that follow, and WK3 stores it for the next period (`kt/regent.f:410`, `ie/regent.f:602`, `em/regent.f:562`, `ci/regent.f:717`, `tt/regent.f:558`). The paragraph [Growth estimation and calibration](#sec-growing-the-small-trees) describes the same division in words.
+
+$$
+\begin{aligned}
+NTYR &= \begin{cases} FINT - 5 & \text{establishment model}\\ FINT & \text{otherwise} \end{cases}, \qquad NPER = \left\lfloor \frac{NTYR}{5} \right\rfloor + \begin{cases} 1 & NTYR \bmod 5 \ne 0\\ 0 & \text{otherwise} \end{cases}\\
+KPER_{j} &= \left\lfloor \frac{NTYR - \sum_{i<j} KPER_{i}}{NPER - j + 1} \right\rfloor \;\;(j < NPER), \qquad KPER_{NPER} = NTYR - \sum_{i<NPER} KPER_{i}
+\end{aligned}
+\tag{4.2.1.2.4.29}
+$$
+
+Where:
+
+- $NTYR$: IFINTH of the first call (calibration) in place of FINT; $NPER$: Number of periods; $KPER_{j}$: Length of the period $j$ (years); a 7-year cycle has the periods 3 and 4, a 10-year cycle has two periods of 5, a 12-year cycle has three periods of 4, and a 13-year cycle has the periods 4, 4 and 5 (`kt/regent.f:185-202`, `ie/regent.f:198-214`)
+- The call of the establishment model with a cycle of 5 years or less skips the height increment, and the height increment is 0 (`kt/regent.f:188`, `ie/regent.f:403`)
+
+The density of the stand at the start of the period $j$ is the density at the start of the cycle plus the contribution of the trees of 3.0 inches or larger, from their predicted diameter increment, and the contribution of the smaller trees that the previous periods have grown.
+
+$$
+BANEXT_{j} = BA + \sum_{D \ge 3}K_{j}\,BI\;P\,0.985^{K_{j}}, \qquad RDNEXT_{j} = RELDEN + \sum_{D \ge 3}K_{j}\,\frac{CI}{P}\,P\,0.985^{K_{j}}, \qquad K_{j} = \sum_{i<j}KPER_{i}
+\tag{4.2.1.2.4.30}
+$$
+
+Where:
+
+- $BI$: $(B_{2} - B_{1})/10$ with $B = 0.005454154\,D^{2}$ at the diameter $D_{1}$ of the record and at $D_{2} = D_{1} + DG/BARK$; $CI$: $(C_{2} - C_{1})/10$ with the crown competition factor of the record at $D_{1}$ and at $D_{2}$ from subroutine CCFCAL; $P$: PROB of the record; the number of trees is multiplied by $0.985^{K_{j}}$ for an annual mortality of 1.5 percent (`ci/regent.f:346-381`, `kt/regent.f:274-282`, `canada/bc/regent.f:1174-1184`)
+- The sums are over the tree records, and are calculated only when $NPER$ is more than 1; the contribution of the trees that are smaller than 3.0 inches is added at the end of each period from the diameters of the period, equation {4.2.1.2.4.31} (`ci/regent.f:773-776`, `canada/bc/regent.f:1455-1458`)
+
+$$
+\begin{aligned}
+BANEXT_{j+1} &\leftarrow BANEXT_{j+1} + P\;0.005454154\,\left(D_{2}^{2} - D_{1}^{2}\right)\;0.985^{KY}\\
+RDNEXT_{j+1} &\leftarrow RDNEXT_{j+1} + KY\;\frac{C_{2} - C_{1}}{10}\;0.985^{KY}
+\end{aligned}
+\tag{4.2.1.2.4.31}
+$$
+
+Where:
+
+- $KY$: Years of the cycle that the periods up to $j$ have; $D_{1}$ and $D_{2}$: Diameters at the start and the end of the period $j$ of the section [The diameter at the end of each period](#sec-sdg-period); the form of the first equation is `P*(BACON*(D2*D2-D1*D1))` in CI and `(BACON*D2*D2-B1)*P` with B1 of the tree record in BC (`ci/regent.f:773-776`, `canada/bc/regent.f:1455-1458`)
+
+KT has one form of the small-tree height increment, a regression of the height, the crown ratio and the density, and a form of the species 11 (OT) that is an exponential function.
+
+$$
+\begin{aligned}
+HTGRL &= \begin{cases}
+\max\left[0,\; RHCONS + BH\,H_{1} + HTHS2\,H_{1}^{2} + BBAL\,BAL + BBA\,\ln BAJ + HTPC1\,PCCF1 + \left(HTCRS + HTCRS2\,CR\right)CR\right] & \text{species other than 11}\\[1ex]
+\max\left[0,\; \exp\left(RHCONS + BH\,\ln H_{1} + BCCF\,RDJ + BBALMH\,BALMH + HCOR\right)\right] & \text{species 11}
+\end{cases}\\
+H_{2} &= H_{1} + HTGRL\,\frac{KPER_{j}}{REGYR}\,XRHGRO\,\begin{cases} CON & \text{species other than 11}\\ 1 & \text{species 11} \end{cases}
+\end{aligned}
+\tag{4.2.1.2.4.32}
+$$
+
+Where:
+
+- $H_{1}$: Height at the start of the period, WK3(I); $CR$: ICR/100; $BAL$: $BAJ\,(100 - PCT)/100$ and $BALMH$: $BAJ\,(100 - PCT)/10000$, with $BAJ$ = BANEXT(j) of equation {4.2.1.2.4.30}; $RDJ$ = RDNEXT(j); $PCCF1$: PCCF of the point (`kt/regent.f:322-326`, `372-380`)
+- $HTHS2$: $HTH2\,HT2MOD$ of the species; $HTPC1$: $HTPCC1$ of the species times 1 for a managed stand (MANAGD of 1) and 0 otherwise; $BBAL$ is 0 for the species 11, which has $BBALMH$ in its place; the other coefficients ($RHCONS$, $BH$, $BBA$, $BCCF$, $HTCRS$, $HTCRS2$) are arrays of the species; $CON = RCOR2\;e^{HCOR}$ with RCOR2 of the species when the logical LRCOR2 is true and RCOR2 is above 0, and $e^{HCOR}$ otherwise (`kt/regent.f:337-353`, `398-407`)
+- $REGYR$: 5 years; the density terms use the density at the start of the period (`kt/regent.f:168`)
+
+The NI form is used by the species 1 to 12, 14 and 23 of IE, the species 5 (LL) of EM, and the species of BC in the V2 zones.
+
+$$
+\begin{aligned}
+HTGRL &= CON + BH\,\ln H_{1} + BCCF\,RDJ + BBAL\,BAL\\
+H_{2} &= H_{1} + e^{HTGRL}\;\frac{KPER_{j}}{REGYR}\;XRHGRO\;\begin{cases} WK4 & \text{IE}\\ 1 & \text{EM, BC} \end{cases}
+\end{aligned}
+\tag{4.2.1.2.4.33}
+$$
+
+Where:
+
+- $CON$: $RHCON + HCOR$ in IE and EM (the species of the form are the species that have an additive constant); $BH$, $BCCF$ and $BBAL$: RHLH, RHCCF and RHBAL of the species in IE, and the constants 0.3740, -0.00391 and -0.22957 of the subalpine fir for the species 5 of EM; $BAL = BAJ\,(100 - PCT)/10000$; $RDJ$ = RDNEXT(j) (`ie/regent.f:409-422`, `440-442`, `488-503`, `595-596`, `em/regent.f:384-397`, `553-554`)
+- In BC the form has $BAL = BAJ\,(1 - PCT/100)$, $CON = RHCON + HCOR$ and $H_{2} = H_{1} + e^{\max(-40, HTGRL)}\,(KPER_{j}/REGYR)\,XRHGRO$ (`canada/bc/regent.f:1301-1304`, `1349`, `1383`, `1420-1422`); the code has a branch for the species that entry SEISTHG flags, with the logarithm of the height in meters, the elevation and the density of the period, but SEISTHG sets its flag to false, and the branch is not executed (`canada/bc/becset.f:1660-1662`, `canada/bc/regent.f:1374-1382`)
+
+The TT form is used by the species 13 and 17 of IE, 4 of EM, 11, 12 and 16 of CI and 1 to 3, 5 to 9 and 17 of TT. It is a function of the crown ratio and the crown competition factor of the point, with a random term that the record keeps from period to period.
+
+$$
+\begin{aligned}
+HTG1 &= \exp\left(B0A + B1A\,\ln TPCCF\right) + \exp\left(B0B + B1B\,\ln TPCCF\right)CR, \qquad STDDEV = HTG1\,\left(S0 + S1\,CR\right)\\
+HTGRL &= \max\left[0.1,\; HTG1 + ZRAND\;STDDEV\right], \qquad H_{2} = H_{1} + HTGRL\,\frac{KPER_{j}}{REGYR}\,XRHGRO\;CON\;\begin{cases} WK4 & \text{IE, CI}\\ 1 & \text{EM, TT} \end{cases}
+\end{aligned}
+\tag{4.2.1.2.4.34}
+$$
+
+Where:
+
+- $CR$: ICR in percent; $TPCCF$: PCCF of the point of the record, limited to 25 and 300; $ZRAND$: Draw of a normal variable between -2.0 and 2.0 that the record keeps (the array ZRAND), redrawn when it is -999, and set to -999 when $HTG1 + ZRAND\,STDDEV$ is 0.1 or less; $HTGRL = 0$ for a diameter of 0 or less (`ie/regent.f:480-538`, `em/regent.f:481-506`, `tt/regent.f:520`)
+- $(B0A, B1A, B0B, B1B, S0, S1)$: $(1.17527,\; -0.42124,\; -2.56002,\; -0.58642,\; 1.08720,\; -0.00230)$ in IE and EM; in CI and TT (subroutine SMHTGF) and in the species of EM that have no flag (the EM form, `em/smhtgf.f:71-83`) they are the arrays of the species B0ACCF, B1ACCF, B0BCCF, B1BCCF, B0ASTD and B1BSTD; the species 6 (AS) of TT multiplies $HTGRL$ by $0.5\,(1 + RELSI)$ with $RELSI = (SITEAR(6) - 30)/70$ limited to 0 and 1 (`tt/regent.f:519-527`)
+- $CON$: RHCON x exp(HCOR); the species of EM that have no flag have $H_{2} = H_{1} + HTGRR\,(KPER_{j}/REGYR)\,XRHGRO\;CON$ with $HTGRR$ of SMHTGF of EM (`em/regent.f:541-547`)
+
+The species of the CR and UT forms use the potential growth of equation {4.2.1.2.4.20}, with the potential growth at the height of the start of the cycle.
+
+$$
+\begin{aligned}
+HTGRL &= POTHTG\;PCTRED\;VIGOR\;CON \qquad \left(\text{the aspen: equation {4.2.1.2.4.26}}\right)\\
+H_{2} &= H_{1} + HTGRL \cdot \begin{cases} NTYR/YR & \text{IE (}SCALE\text{), TT (UT form)}\\ FINT/10 & \text{EM}\\ NTYR/YR \cdot XRHGRO & \text{CI} \end{cases}
+\end{aligned}
+\tag{4.2.1.2.4.35}
+$$
+
+Where:
+
+- $POTHTG$: $SITEAR/(15 - 4\,RELSI)$ for the CR form of EM (species 11, 13 to 16 and 19) and $(SI/10)(1.5\,SI - H_{1})/(1.5\,SI)$ for the species 6 of EM; $0.83\,(SJ/5)(1.5\,SJ - H)/(1.5\,SJ)$ for the CR form of IE (species 19 and 22), the species 15 and 16 of IE, the UT form of CI (species 13 to 15, 17 and 19, with the aspen 13), and the species 4, 11 to 16 and 18 of TT (with the aspen 14); 0 for the other species of the UT form of IE (the aspen 18, 20 and 21) (`ie/regent.f:447-475`, `em/regent.f:424-440`, `ci/regent.f:601-605`, `tt/regent.f:463-492`)
+- $VIGOR$: Equation {4.2.1.2.4.22}, reduced by two thirds for the species 15 and 16 of IE, 6 of EM, 14 of CI, and 4, 11 and 12 of TT; $PCTRED$ is equation {4.2.1.2.4.21} at the start of the period (`ie/regent.f:544-552`, `em/regent.f:511-519`, `ci/regent.f:686-698`, `tt/regent.f:531-545`)
+- The species of the CR and UT forms have a 10-year estimate: they are processed only in the first period (J of 1), and $H_{2}$ is the height at the end of the cycle, with SCALE = NTYR/YR in IE, TT and CI and FINT/10 in EM; in TT the species 10 (CI form) is also processed only in the first period, with $SCALE = NTYR/REGYR$, and the species 6, which has the TT form, is processed only in the first period too, with $SCALE = KPER_{1}/REGYR$, so that its height at the end of the cycle is the height at the end of the first period (`tt/regent.f:387-395`, `407`); the multiplier XRHGRO enters $H_{2}$ in CI, and in IE, EM and TT it is applied by the end of cycle statement of equation {4.2.1.2.4.38} (`ie/regent.f:393-407`, `595-600`, `em/regent.f:382`, `557-558`, `ci/regent.f:706-715`, `tt/regent.f:552-556`)
+
+The CI form is a regression of the relative height, the basal area of the point and the crown ratio class, used by the species 1 to 10 and 18 of CI and, with other coefficients, by the species 10 (PP) of TT.
+
+$$
+\begin{aligned}
+HTGRL_{CI} &= SCNST + SHTBA\,RELHT\;PTBAA + SPBAL\;PTBALI + SBA\;BA + SRLHT\;RELHT + SCRSQ\;RCR^{2} + SCR\;RCR + SBAL\;TBAL + SHDM1\;RHDM1 + SHDM2\;RHDM2 + SPTBA\;PTBAA\\
+HTGRL_{TT} &= 2.764559 - 0.009643\,BA + 0.025303\,RCR^{2}, \qquad H_{2} = H_{1} + HTGRL\,\frac{NTYR}{REGYR}\,XRHGRO\;CON
+\end{aligned}
+\tag{4.2.1.2.4.36}
+$$
+
+Where:
+
+- $RCR$: Crown ratio class $\min\left[9,\; \text{INT}((ICR - 1)/10) + 1\right]$; $RELHT$: $HT/ATAVH$ ($HT/AVH$ when ATAVH is not above 0, and 1.5 when neither is above 0), limited to 1.5; $TBAL$: $(1 - PCT/100)\,BA$; $PTBAA$ and $PTBALI$: Basal area of the point, and its basal area in larger trees $PTBAA\,(1 - PCT/100)$ ($BA$ in place of $PTBAA$ in the call of the establishment model) (`ci/regent.f:618-641`, `tt/regent.f:505-515`)
+- $SCNST$, $SHTBA$, $SPBAL$, $SBA$, $SRLHT$, $SCRSQ$, $SCR$, $SBAL$, $SHDM1$, $SHDM2$, $SPTBA$: Arrays of the species (CNST, HTBA, PBAL, BA, RLHT, CRSQ, CR, BAL, HDM1, HDM2 and PTBA); $RHDM1$ and $RHDM2$: Dummy variables of the habitat type; $H_{2} = H_{1} + HTGRL\,SCALE\,XRHGRO\,CON$ with $SCALE = NTYR/REGYR$ in CI (`ci/regent.f:192-259`, `518`, `706-707`)
+
+The V3 zones of BC have the form of the equation that follows, a function of the height in meters, the density and the basal area in larger trees, with one equation for the zone SBS and one for the other zones.
+
+$$
+HTGRL = \begin{cases}
+\dfrac{STG\%CON + STG\%HT\;H_{1m}}{1 + STG\%EXPMLT\,\exp\left(\dfrac{STG\%HCCFL\;H_{1m} + STG\%CCFSL\;CCFS}{\max(CCFL,\; 36)}\right)}\;CMtoFT\;e^{RHCON} & \text{zone SBS}\\[3ex]
+\exp\left[\max\left(-88,\; STG\%CON + RHCON + STG\%LNHT\,\ln\max(2, H_{1m}) + STG\%HT\,\max(2, H_{1m}) + STG\%BAL\;BALM + STG\%CCF\;RDJ\right)\right]MtoFT & \text{other V3 zones}
+\end{cases}
+\tag{4.2.1.2.4.37}
+$$
+
+Where:
+
+- $H_{1m}$: $0.3048\,H_{1}$; $MtoFT$ (3.28084) and $CMtoFT$ (0.0328084): Conversions of meters and of centimeters to feet; the height is $H_{2} = H_{1} + HTGRL\,(KPER_{j}/REGYR)\,XRHGRO$ (`canada/bc/regent.f:1386-1401`, `1424`)
+- $STG\%CON$, $STG\%HT$, $STG\%EXPMLT$, $STG\%HCCFL$, $STG\%CCFSL$, $STG\%LNHT$, $STG\%BAL$, $STG\%CCF$ and $STG\%SD$: Coefficients of the species and the zone (array ST_COEF); $BALM = 0.2295643\cdot 0.01\,BAL$; $CCFL$ and $CCFS$: Crown competition factors of the larger and the smaller trees; V3 skips the species that have no fit (`canada/bc/regent.f:1292`); $BAL = BAJ\,(1 - PCT/100)$
+- The V2 zones are those with LV2ATV true and the V3 zones the others; the SBS equation applies when the zone name contains SBS (`canada/bc/regent.f:1300-1311`, `1386`)
+
+After the periods, the height increment of the cycle starts from the difference of the end height and the start height, $HTGR_{1} = WK3 - H$ (limited below by 0 in the NI form, the CI form of CI and BC), and the statements of each form add a random term and weight it with the large-tree increment.
+
+$$
+HTGR = \begin{cases}
+\max\left[0.15,\; HTGR_{1} + HSIGMA\;ZZRAN\right] & \text{KT}\\[1ex]
+HTGR_{1}\,\exp\left(HSIGMA\;ZZRAN\right) & \text{NI form of IE and EM; V2 zones of BC}\\[1ex]
+\max\left(0,\; HTGR_{1} + STG\%SD\;ZZRAN\right) & \text{V3 zones of BC}\\[1ex]
+HTGR_{1} & \text{TT form of IE, EM and TT; EM form}\\[1ex]
+\max\left[0.1,\; HTGR_{1}\right] & \text{TT form of CI}\\[1ex]
+\max\left[0.1,\; \left(HTGR_{1} + 0.2\,ZZRAN\right)XRHGRO\right] & \text{CR form of IE and EM}\\[1ex]
+\max\left[0.1,\; \left(HTGR_{1} + 0.1\,ZZRAN\right)XRHGRO\right] & \text{UT form of IE and EM}\\[1ex]
+\max\left[0.1,\; HTGR_{1} + 0.1\,ZZRAN\;SCALE\right] & \text{CI form of CI}\\[1ex]
+\max\left[0.1,\; HTGR_{1} + 0.1\,ZZRAN\;\dfrac{NTYR}{10}\right] & \text{species 13 to 15 of CI}\\[2ex]
+\max\left[0.1,\; \left(HTGR_{1} + 0.2\,ZZRAN\;\dfrac{NTYR}{10}\right)WK4\right] & \text{species 17, 19 of CI}\\[2ex]
+\max\left[0.1,\; \left(HTGR_{1} + 0.1\,ZZRAN\;SCALE\right)XRHGRO\;CON\right] & \text{CI form of TT (species 10)}\\[1ex]
+\max\left[0.1,\; \left(HTGR_{1} + a\,ZZRAN\;\dfrac{NTYR}{10}\right)XRHGRO\;b\right] & \text{UT form of TT: } (a, b) = (0.1, 1) \text{ species 4, 11 to 14, 16; } (0.2, WK4) \text{ species 15, 18}
+\end{cases}
+\tag{4.2.1.2.4.38}
+$$
+
+Where:
+
+- $ZZRAN$: Draw of a normal variable limited to -1.5 to 1.0 for KT, the NI form and BC, and to -2.0 to 0.5 for the other forms; $HSIGMA$ is 0.59; DGSD below 1.0 gives 0; the TT form takes its random term from ZRAND in equation {4.2.1.2.4.34} (`kt/regent.f:507-512`, `ie/regent.f:788-830`, `em/regent.f:779-826`, `ci/regent.f:906-964`, `tt/regent.f:734-787`, `canada/bc/regent.f:1525-1548`)
+- The comment of the code says that the height growth multiplier is not applied at the end of the cycle because it was used in the periods (`tt/regent.f:745-753`); the CR and UT forms of IE, EM and TT have no multiplier in the periods and apply $XRHGRO$ in the statements above, and the statement of the CI form of TT (species 10) applies $XRHGRO\;CON$ to the increment that the period statement $H_{2} = H_{1} + HTGRL\,SCALE\,XRHGRO\;CON$ has already multiplied (`tt/regent.f:552`, `753`)
+- The end of cycle loop of TT does not assign $XRHGRO$ and $CON$; the statements of the CI form (species 10) and of the UT form use the values that the last species processed in the loop of the periods left in the variables, and not the values of the species of the record (`tt/regent.f:409-422`, `660-684`, `753`, `768-772`)
+- $HTG = HTGR\,(1 - XWT) + XWT\;HTG_{L}$ with $XWT = (D - XMN)/(XMX - XMN)$, and 0 when $D \le XMN$ or the call is from the establishment model; the CR form has $HTG \ge 0.1$; XMX and XMN are the arrays of the species, and XMAXV2 and XMINV2 in the V2 zones of BC (10 and 2 inches; 5 and 1 inch for the species 7) and XMAXV3 and XMINV3 in the V3 zones (4 and 2 inches) (`kt/regent.f:518-522`, `ie/regent.f:836-843`, `canada/bc/regent.f:208-212`, `1498-1503`, `1554-1560`); the size cap of the fourth value of SIZCAP follows (`kt/regent.f:528-531`, `ie/regent.f:847-850`)
 
 #### Diameter increment through the projection cycle {#sec-diameter-increment-through-the-projection-cycle}
 
@@ -24476,7 +24926,7 @@ d_growth_mortality <- tibble::tribble(
   "CRNMULT", "CRowN change MULTiplier", "All except CI, KT, and NI", "Alters the change in crown ratio by a specified proportion. In the case of crown dubbing (generating values for missing crown ratio data), the dubbed crown ratio is adjusted by the specified proportion.", "[Bounds, adjustments and keyword CRNMULT](#bounds-adjustments-and-keyword-crnmult); [Crown ratio change](#crown-ratio-change)",
   "HTGMULT", "HeighT Growth MULTiplier", "All", "Multiplier to change the large tree height increment prediction. This modifies the height growth rate of trees in the large tree model.", "[Randomization and multipliers](#randomization-and-multipliers); [Large-tree height increment](#large-tree-height-increment)",
   "NOHTDREG", "NO HeighT-Diameter REGression", "All", "Suppresses the calibration of coefficients for height-diameter equations based on input tree data. Height-diameter equations are used in dubbing the heights of trees that have missing recorded heights.", "[Height-diameter equation and calibration](#height-diameter-equation-and-calibration)",
-  "REGHMULT", "REGeneration Height growth MULTiplier", "All", "Specifies a growth multiplier for the small-tree height growth model.", "[Randomization and multipliers](#randomization-and-multipliers); [Small-tree height equations](#small-tree-height-equations)",
+  "REGHMULT", "REGeneration Height growth MULTiplier", "All", "Specifies a growth multiplier for the small-tree height growth model.", "[Randomization and multipliers](#randomization-and-multipliers); [Small-tree height increment](#sec-small-ht)",
   "SERLCORR", "SERiaL CORRelation", "All", "Replaces parameters for the serial correlation function of the autoregressive moving-average model, ARMA(1,1), which produces serial correlation between errors for successive diameter increment predictions.", "[Large-tree diameter increment](#large-tree-diameter-increment)",
   "CWEQN", "Crown Width EQuatioN", "All", "Sets species specific parameters for the crown width equations used for the specified species.", "[Crown width](#crown-width)",
   "HTGSTOP", "HeighT Growth STOP", "All", "Stops or reduces height growth for randomly selected tree records that fall within the user- specified parameters for species and height.", "[Disturbance effects subroutines](#disturbance-effects-subroutines)",
