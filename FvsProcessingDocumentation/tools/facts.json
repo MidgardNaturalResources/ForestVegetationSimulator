@@ -37689,5 +37689,2294 @@
   "doc": "OP YR",
   "file": "op/blkdat.f",
   "regex": "DATA[\\s&$>]*YR[\\s&$>]*/[\\s&$>]*5\\.0[\\s&$>]*/"
+ },
+ {
+  "id": "smdg-ca-regent-124-133",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ca/regent.f:124-133",
+  "file": "ca/regent.f",
+  "regex": "FNT=FINT[\\s\\S]{0,120}?IF\\(LESTB\\)[\\s&$>]*THEN[\\s\\S]{0,149}?LSKIPH=\\.TRUE\\.[\\s\\S]{0,133}?FNT=FNT\\-5\\.0[\\s\\S]{0,146}?SCALE=FNT/REGYR[\\s\\S]{0,120}?SCALE2=YR/FNT"
+ },
+ {
+  "id": "smdg-cs-regent-116-135",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite cs/regent.f:116-135",
+  "file": "cs/regent.f",
+  "regex": "FNT=FINT[\\s\\S]{0,120}?IF\\(LSTART\\)[\\s&$>]*FNT=IFINTH[\\s\\S]{0,368}?IF\\(LSTART\\)[\\s&$>]*GOTO[\\s&$>]*40[\\s\\S]{0,120}?CALL[\\s&$>]*MULTS[\\s&$>]*\\(3,IY\\(ICYC\\),XRHMLT\\)[\\s\\S]{0,188}?SCALE=[\\s&$>]*FNT/REGYR[\\s\\S]{0,120}?SCALE2=YR/FNT"
+ },
+ {
+  "id": "smdg-sn-regent-116-135",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite sn/regent.f:116-135",
+  "file": "sn/regent.f",
+  "regex": "FNT=FINT[\\s\\S]{0,120}?IF\\(LSTART\\)[\\s&$>]*FNT=IFINTH[\\s\\S]{0,368}?IF\\(LSTART\\)[\\s&$>]*GOTO[\\s&$>]*40[\\s\\S]{0,120}?CALL[\\s&$>]*MULTS[\\s&$>]*\\(3,IY\\(ICYC\\),XRHMLT\\)[\\s\\S]{0,188}?SCALE=[\\s&$>]*FNT/REGYR[\\s\\S]{0,120}?SCALE2=YR/FNT"
+ },
+ {
+  "id": "smdg-ie-regent-711-723",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ie/regent.f:711-723",
+  "file": "ie/regent.f",
+  "regex": "SCALE[\\s&$>]*=[\\s&$>]*FLOAT\\(NTYR\\)/YR[\\s\\S]{0,120}?IF\\(\\.NOT\\.LSKIPH\\)SCALE2[\\s&$>]*=[\\s&$>]*YR/FLOAT\\(NTYR\\)[\\s\\S]{0,239}?CASE\\(19,22\\)[\\s\\S]{0,120}?CRVAR[\\s&$>]*=[\\s&$>]*\\.TRUE\\.[\\s\\S]{0,217}?UTVAR[\\s&$>]*=[\\s&$>]*\\.TRUE\\.[\\s\\S]{0,120}?SCALE[\\s&$>]*=[\\s&$>]*FLOAT\\(NTYR\\)/YR"
+ },
+ {
+  "id": "smdg-ci-regent-831-839",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ci/regent.f:831-839",
+  "file": "ci/regent.f",
+  "regex": "SCALE=YR/FINT[\\s\\S]{0,120}?IF\\(\\.NOT\\.LSKIPH\\)SCALE2[\\s&$>]*=[\\s&$>]*YR/FLOAT\\(NTYR\\)[\\s\\S]{0,170}?SCALE=FLOAT\\(NTYR\\)/YR[\\s\\S]{0,120}?IF\\(\\.NOT\\.LSKIPH\\)SCALE2[\\s&$>]*=[\\s&$>]*YR/FLOAT\\(NTYR\\)[\\s\\S]{0,139}?CIVAR[\\s&$>]*=[\\s&$>]*\\.TRUE\\.[\\s\\S]{0,120}?SCALE[\\s&$>]*=[\\s&$>]*FLOAT\\(NTYR\\)/REGYR"
+ },
+ {
+  "id": "smdg-kt-regent-220-220",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite kt/regent.f:220",
+  "file": "kt/regent.f",
+  "regex": "SCALE=YR/FINT"
+ },
+ {
+  "id": "smdg-kt-regent-600-600",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite kt/regent.f:600",
+  "file": "kt/regent.f",
+  "regex": "DDS[\\s&$>]*=[\\s&$>]*DG\\(K\\)\\*\\(2\\.0\\*BARK\\*D\\+DG\\(K\\)\\)\\*SCALE"
+ },
+ {
+  "id": "smdg-em-regent-218-218",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite em/regent.f:218",
+  "file": "em/regent.f",
+  "regex": "SCALE=YR/FINT"
+ },
+ {
+  "id": "smdg-canada-bc-regent-1142-1142",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite canada/bc/regent.f:1142",
+  "file": "canada/bc/regent.f",
+  "regex": "SCALE=YR/FINT"
+ },
+ {
+  "id": "smdg-canada-bc-regent-1624-1624",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite canada/bc/regent.f:1624",
+  "file": "canada/bc/regent.f",
+  "regex": "DDS[\\s&$>]*=[\\s&$>]*DG\\(K\\)\\*\\(2\\.0\\*BARK\\*D\\+DG\\(K\\)\\)\\*SCALE"
+ },
+ {
+  "id": "smdg-bm-regent-129-130",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite bm/regent.f:129-130",
+  "file": "bm/regent.f",
+  "regex": "DATA[\\s&$>]*XMAX/[\\s&$>]*[\\s&$>]*3\\.0,[\\s&$>]*2\\.0,[\\s&$>]*4\\.0,[\\s&$>]*4\\.0,[\\s&$>]*2\\.0,[\\s&$>]*99\\.,[\\s&$>]*4\\.0,[\\s&$>]*4\\.0,[\\s&$>]*4\\.0,[\\s&$>]*5\\.0,[\\s&$>]*3\\.0,[\\s&$>]*4\\.0,[\\s&$>]*4\\.0,[\\s&$>]*4\\.0,[\\s&$>]*4\\.0,[\\s&$>]*4\\.0,[\\s&$>]*5\\.0,[\\s&$>]*4\\.0/"
+ },
+ {
+  "id": "smdg-so-regent-109-114",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite so/regent.f:109-114",
+  "file": "so/regent.f",
+  "regex": "DATA[\\s&$>]*XMAX[\\s&$>]*/[\\s&$>]*3\\.0,[\\s&$>]*5\\.0,[\\s&$>]*4\\.0,[\\s&$>]*4\\.0,[\\s&$>]*2\\.0,[\\s&$>]*4\\.0,[\\s&$>]*4\\.0,[\\s&$>]*4\\.0,[\\s&$>]*4\\.0,[\\s&$>]*5\\.0,[\\s&$>]*99\\.,[\\s&$>]*4\\.0,[\\s&$>]*4\\.0,[\\s&$>]*4\\.0,[\\s&$>]*4\\.0,[\\s&$>]*3\\.0,[\\s&$>]*4\\.0,[\\s&$>]*10\\.,[\\s&$>]*4\\.0,[\\s&$>]*4\\.0,[\\s&$>]*4\\.0,[\\s&$>]*4\\.0,[\\s&$>]*4\\.0,[\\s&$>]*4\\.0,[\\s&$>]*4\\.0,[\\s&$>]*4\\.0,[\\s&$>]*4\\.0,[\\s&$>]*4\\.0,[\\s&$>]*4\\.0,[\\s&$>]*4\\.0,[\\s&$>]*4\\.0,[\\s&$>]*4\\.0,[\\s&$>]*4\\.0/"
+ },
+ {
+  "id": "smdg-ca-regent-270-275",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ca/regent.f:270-275",
+  "file": "ca/regent.f",
+  "regex": "DK=\\(BX/\\(ALOG\\(HK\\-4\\.5\\)\\-AX\\)\\)\\-1\\.0[\\s\\S]{0,120}?IF\\(H[\\s&$>]*\\.LE\\.[\\s&$>]*4\\.5\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DKK=D[\\s\\S]{0,133}?DKK=\\(BX/\\(ALOG\\(H\\-4\\.5\\)\\-AX\\)\\)\\-1\\.0"
+ },
+ {
+  "id": "smdg-cs-regent-307-312",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite cs/regent.f:307-312",
+  "file": "cs/regent.f",
+  "regex": "DKK=\\(BX/\\(ALOG\\(HK\\-4\\.5\\)\\-AX\\)\\)\\-1\\.0[\\s\\S]{0,120}?IF\\(H[\\s&$>]*\\.LE\\.[\\s&$>]*4\\.5\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DK=D[\\s\\S]{0,133}?DK=\\(BX/\\(ALOG\\(H\\-4\\.5\\)\\-AX\\)\\)\\-1\\.0"
+ },
+ {
+  "id": "smdg-sn-regent-300-305",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite sn/regent.f:300-305",
+  "file": "sn/regent.f",
+  "regex": "DKK=\\(BX/\\(ALOG\\(HK\\-4\\.5\\)\\-AX\\)\\)\\-1\\.0[\\s\\S]{0,120}?IF\\(H[\\s&$>]*\\.LE\\.[\\s&$>]*4\\.5\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DK=D[\\s\\S]{0,133}?DK=\\(BX/\\(ALOG\\(H\\-4\\.5\\)\\-AX\\)\\)\\-1\\.0"
+ },
+ {
+  "id": "smdg-nc-regent-249-254",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite nc/regent.f:249-254",
+  "file": "nc/regent.f",
+  "regex": "DK=BX/\\(ALOG\\(HK\\-4\\.5\\)\\-AX\\)\\-1\\.0[\\s\\S]{0,120}?IF\\(H[\\s&$>]*\\.LE\\.[\\s&$>]*4\\.5\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DKK[\\s&$>]*=[\\s&$>]*D[\\s\\S]{0,133}?DKK=BX/\\(ALOG\\(H\\-4\\.5\\)\\-AX\\)\\-1\\.0"
+ },
+ {
+  "id": "smdg-ak-regent-391-395",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ak/regent.f:391-395",
+  "file": "ak/regent.f",
+  "regex": "DK=BX/\\(ALOG\\(HK\\-4\\.5\\)\\-AX\\)\\-1\\.0[\\s\\S]{0,120}?IF\\(H[\\s&$>]*\\.LE\\.[\\s&$>]*4\\.5\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DKK=D[\\s\\S]{0,135}?DKK=BX/\\(ALOG\\(H\\-4\\.5\\)\\-AX\\)\\-1\\.0"
+ },
+ {
+  "id": "smdg-bm-regent-426-431",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite bm/regent.f:426-431",
+  "file": "bm/regent.f",
+  "regex": "DK=\\(BX/\\(ALOG\\(HK\\-4\\.5\\)\\-AX\\)\\)\\-1\\.0[\\s\\S]{0,120}?IF\\(H[\\s&$>]*\\.LE\\.[\\s&$>]*4\\.5\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DKK=D[\\s\\S]{0,135}?DKK=\\(BX/\\(ALOG\\(H\\-4\\.5\\)\\-AX\\)\\)\\-1\\.0"
+ },
+ {
+  "id": "smdg-canada-on-regent-309-314",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite canada/on/regent.f:309-314",
+  "file": "canada/on/regent.f",
+  "regex": "DKK=\\(BX/\\(ALOG\\(HK\\-4\\.5\\)\\-AX\\)\\)\\-1\\.0[\\s\\S]{0,120}?IF\\(H[\\s&$>]*\\.LE\\.[\\s&$>]*4\\.5\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DK=D[\\s\\S]{0,133}?DK=\\(BX/\\(ALOG\\(H\\-4\\.5\\)\\-AX\\)\\)\\-1\\.0"
+ },
+ {
+  "id": "smdg-cr-regent-377-383",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite cr/regent.f:377-383",
+  "file": "cr/regent.f",
+  "regex": "DK=\\(BX/\\(ALOG\\(HK\\-4\\.5\\)\\-AX\\)\\)\\-1\\.0[\\s\\S]{0,120}?IF\\(DK[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*DK=0\\.1[\\s\\S]{0,120}?IF\\(H[\\s&$>]*\\.LE\\.[\\s&$>]*4\\.5\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DKK=D[\\s\\S]{0,135}?DKK=\\(BX/\\(ALOG\\(H\\-4\\.5\\)\\-AX\\)\\)\\-1\\.0"
+ },
+ {
+  "id": "smdg-ec-regent-437-442",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ec/regent.f:437-442",
+  "file": "ec/regent.f",
+  "regex": "DK=\\(BX/\\(ALOG\\(HK\\-4\\.5\\)\\-AX\\)\\)\\-1\\.0[\\s\\S]{0,120}?IF\\(H[\\s&$>]*\\.LE\\.[\\s&$>]*4\\.5\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DKK=D[\\s\\S]{0,135}?DKK=\\(BX/\\(ALOG\\(H\\-4\\.5\\)\\-AX\\)\\)\\-1\\.0"
+ },
+ {
+  "id": "smdg-hi-regent-334-339",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite hi/regent.f:334-339",
+  "file": "hi/regent.f",
+  "regex": "DK=\\(BX/\\(ALOG\\(HK\\-4\\.5\\)\\-AX\\)\\)\\-1\\.0[\\s\\S]{0,121}?IF\\(H[\\s&$>]*\\.LE\\.[\\s&$>]*4\\.5\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DKK=D[\\s\\S]{0,135}?DKK=\\(BX/\\(ALOG\\(H\\-4\\.5\\)\\-AX\\)\\)\\-1\\.0"
+ },
+ {
+  "id": "smdg-ls-regent-308-308",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ls/regent.f:308",
+  "file": "ls/regent.f",
+  "regex": "DKK=\\(BX/\\(ALOG\\(HK\\-4\\.5\\)\\-AX\\)\\)\\-1\\.0"
+ },
+ {
+  "id": "smdg-ne-regent-306-306",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ne/regent.f:306",
+  "file": "ne/regent.f",
+  "regex": "DKK=\\(BX/\\(ALOG\\(HK\\-4\\.5\\)\\-AX\\)\\)\\-1\\.0"
+ },
+ {
+  "id": "smdg-oc-regent-296-296",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite oc/regent.f:296",
+  "file": "oc/regent.f",
+  "regex": "DK=\\(BX/\\(ALOG\\(HK\\-4\\.5\\)\\-AX\\)\\)\\-1\\.0"
+ },
+ {
+  "id": "smdg-op-regent-351-356",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite op/regent.f:351-356",
+  "file": "op/regent.f",
+  "regex": "DK=\\(BX/\\(ALOG\\(HK\\-4\\.5\\)\\-AX\\)\\)\\-1\\.0[\\s\\S]{0,127}?IF\\(H[\\s&$>]*\\.LE\\.[\\s&$>]*4\\.5\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DKK=D[\\s\\S]{0,135}?DKK=\\(BX/\\(ALOG\\(H\\-4\\.5\\)\\-AX\\)\\)\\-1\\.0"
+ },
+ {
+  "id": "smdg-so-regent-461-466",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite so/regent.f:461-466",
+  "file": "so/regent.f",
+  "regex": "DK=\\(BX/\\(ALOG\\(HK\\-4\\.5\\)\\-AX\\)\\)\\-1\\.0[\\s\\S]{0,120}?IF\\(H[\\s&$>]*\\.LE\\.[\\s&$>]*4\\.5\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DKK=D[\\s\\S]{0,137}?DKK=\\(BX/\\(ALOG\\(H\\-4\\.5\\)\\-AX\\)\\)\\-1\\.0"
+ },
+ {
+  "id": "smdg-ut-regent-467-472",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ut/regent.f:467-472",
+  "file": "ut/regent.f",
+  "regex": "DK=\\(BX/\\(ALOG\\(HK\\-4\\.5\\)\\-AX\\)\\)\\-1\\.0[\\s\\S]{0,120}?IF\\(DK[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*DK=0\\.1[\\s\\S]{0,120}?IF\\(H[\\s&$>]*\\.LE\\.[\\s&$>]*4\\.5\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DKK=D[\\s\\S]{0,137}?DKK=\\(BX/\\(ALOG\\(H\\-4\\.5\\)\\-AX\\)\\)\\-1\\.0"
+ },
+ {
+  "id": "smdg-wc-regent-333-333",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite wc/regent.f:333",
+  "file": "wc/regent.f",
+  "regex": "DK=\\(BX/\\(ALOG\\(HK\\-4\\.5\\)\\-AX\\)\\)\\-1\\.0"
+ },
+ {
+  "id": "smdg-ws-regent-430-435",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ws/regent.f:430-435",
+  "file": "ws/regent.f",
+  "regex": "DK=\\(BX/\\(ALOG\\(HK\\-4\\.5\\)\\-AX\\)\\)\\-1\\.0[\\s\\S]{0,120}?IF\\(H[\\s&$>]*\\.LE\\.[\\s&$>]*4\\.5\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DKK=D[\\s\\S]{0,135}?DKK=\\(BX/\\(ALOG\\(H\\-4\\.5\\)\\-AX\\)\\)\\-1\\.0"
+ },
+ {
+  "id": "smdg-wc-htdbh-301-319",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite wc/htdbh.f:301-319",
+  "file": "wc/htdbh.f",
+  "regex": "IF\\(MODE[\\s&$>]*\\.EQ\\.[\\s&$>]*0\\)[\\s&$>]*H=0\\.[\\s\\S]{0,120}?IF\\(MODE[\\s&$>]*\\.EQ\\.[\\s&$>]*1\\)[\\s&$>]*D=0\\.[\\s\\S]{0,283}?H[\\s&$>]*=[\\s&$>]*\\(\\(4\\.5\\+P2\\*EXP\\(\\-1\\.\\*P3\\*\\(3\\.\\*\\*P4\\)\\)\\-4\\.51\\)\\*\\(D\\-0\\.3\\)/2\\.7\\)\\+4\\.51[\\s\\S]{0,145}?HAT3[\\s&$>]*=[\\s&$>]*4\\.5[\\s&$>]*\\+[\\s&$>]*P2[\\s&$>]*\\*[\\s&$>]*EXP\\(\\-1\\.\\*P3\\*3\\.0\\*\\*P4\\)[\\s\\S]{0,149}?D[\\s&$>]*=[\\s&$>]*EXP\\([\\s&$>]*ALOG\\(\\(ALOG\\(H\\-4\\.5\\)\\-ALOG\\(P2\\)\\)/\\(\\-1\\.\\*P3\\)\\)[\\s&$>]*\\*[\\s&$>]*1\\./P4\\)[\\s\\S]{0,133}?D[\\s&$>]*=[\\s&$>]*\\(\\(\\(H\\-4\\.51\\)\\*2\\.7\\)/\\(4\\.5\\+P2\\*EXP\\(\\-1\\.\\*P3\\*\\(3\\.\\*\\*P4\\)\\)\\-4\\.51\\)\\)\\+0\\.3"
+ },
+ {
+  "id": "smdg-ca-htdbh-157-175",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ca/htdbh.f:157-175",
+  "file": "ca/htdbh.f",
+  "regex": "Z[\\s&$>]*=[\\s&$>]*SPLINE\\(ISPC\\)[\\s\\S]{0,120}?IF\\(MODE[\\s&$>]*\\.EQ\\.[\\s&$>]*0\\)[\\s&$>]*H=0\\.[\\s\\S]{0,253}?H[\\s&$>]*=[\\s&$>]*4\\.5[\\s&$>]*\\+[\\s&$>]*P2[\\s&$>]*\\*[\\s&$>]*EXP\\(\\-1\\.\\*P3\\*D\\*\\*P4\\)[\\s\\S]{0,133}?H[\\s&$>]*=[\\s&$>]*\\(\\(4\\.5\\+P2\\*EXP\\(\\-1\\.\\*P3\\*\\(Z\\*\\*P4\\)\\)\\-4\\.51\\)\\*\\(D\\-0\\.3\\)/\\(Z\\-0\\.3\\)\\)\\+4\\.51[\\s\\S]{0,218}?D[\\s&$>]*=[\\s&$>]*EXP\\([\\s&$>]*ALOG\\(\\(ALOG\\(H\\-4\\.5\\)\\-ALOG\\(P2\\)\\)/\\(\\-1\\.\\*P3\\)\\)[\\s&$>]*\\*[\\s&$>]*1\\./P4\\)[\\s\\S]{0,133}?D=\\(\\(\\(H\\-4\\.51\\)\\*\\(Z\\-0\\.3\\)\\)/\\(4\\.5\\+P2\\*EXP\\(\\-1\\.\\*P3\\*\\(Z\\*\\*P4\\)\\)\\-4\\.51\\)\\)\\+0\\.3"
+ },
+ {
+  "id": "smdg-sn-htdbh-284-305",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite sn/htdbh.f:284-305",
+  "file": "sn/htdbh.f",
+  "regex": "IF\\(MODE[\\s&$>]*\\.EQ\\.[\\s&$>]*0\\)[\\s&$>]*H=0\\.[\\s\\S]{0,120}?IF\\(MODE[\\s&$>]*\\.EQ\\.[\\s&$>]*1\\)[\\s&$>]*D=0\\.[\\s\\S]{0,284}?H[\\s&$>]*=[\\s&$>]*\\(\\(4\\.5\\+P2\\*EXP\\(\\-1\\.\\*P3\\*\\(3\\.\\*\\*P4\\)\\)\\-4\\.51\\)\\*\\(D\\-DB\\)/\\(3\\.\\-DB\\)\\)\\+4\\.51[\\s\\S]{0,145}?HAT3[\\s&$>]*=[\\s&$>]*4\\.5[\\s&$>]*\\+[\\s&$>]*P2[\\s&$>]*\\*[\\s&$>]*EXP\\(\\-1\\.\\*P3\\*3\\.0\\*\\*P4\\)[\\s\\S]{0,219}?D[\\s&$>]*=[\\s&$>]*EXP\\([\\s&$>]*ALOG\\(\\(ALOG\\(H\\-4\\.5\\)\\-ALOG\\(P2\\)\\)/\\(\\-1\\.\\*P3\\)\\)[\\s&$>]*\\*[\\s&$>]*1\\./P4\\)[\\s\\S]{0,133}?D[\\s&$>]*=[\\s&$>]*\\(\\(\\(H\\-4\\.51\\)\\*\\(3\\.\\-DB\\)\\)/\\(4\\.5\\+P2\\*EXP\\(\\-1\\.\\*P3\\*\\(3\\.\\*\\*P4\\)\\)\\-4\\.51\\)\\)\\+DB"
+ },
+ {
+  "id": "smdg-cs-htdbh-404-436",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite cs/htdbh.f:404-436",
+  "file": "cs/htdbh.f",
+  "regex": "DB[\\s&$>]*=[\\s&$>]*SNDBAL\\(ISPC\\)[\\s\\S]{0,122}?IF\\(MODE[\\s&$>]*\\.EQ\\.[\\s&$>]*0\\)[\\s&$>]*H=0\\.[\\s\\S]{0,491}?H=\\(\\(4\\.5\\+P2\\*EXP\\(\\-1\\.\\*P3\\*\\(3\\.\\*\\*P4\\)\\)\\-4\\.51\\)\\*\\(D\\-DB\\)/\\(3\\.\\-DB\\)\\)\\+4\\.51[\\s\\S]{0,161}?IF\\(IWYKCA\\(ISPC\\)[\\s&$>]*\\.EQ\\.[\\s&$>]*0\\)[\\s&$>]*THEN[\\s\\S]{0,416}?D=\\(\\(\\(H\\-4\\.51\\)\\*\\(3\\.\\-DB\\)\\)/\\(4\\.5\\+P2\\*EXP\\(\\-1\\.\\*P3\\*\\(3\\.\\*\\*P4\\)\\)\\-4\\.51\\)\\)\\+DB[\\s\\S]{0,164}?IF\\(MODE\\.NE\\.0[\\s&$>]*\\.AND\\.[\\s&$>]*D\\.LT\\.DB\\)D=DB"
+ },
+ {
+  "id": "smdg-pn-htdbh-228-229",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite pn/htdbh.f:228-229",
+  "file": "pn/htdbh.f",
+  "regex": "IF\\(\\(IFOR\\.EQ\\.2[\\s&$>]*\\.OR\\.[\\s&$>]*IFOR\\.EQ\\.4[\\s&$>]*\\.OR\\.[\\s&$>]*IFOR\\.EQ\\.6\\)[\\s&$>]*\\.AND\\.[\\s&$>]*ISPC\\.EQ\\.16\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*100"
+ },
+ {
+  "id": "smdg-pn-htdbh-252-266",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite pn/htdbh.f:252-266",
+  "file": "pn/htdbh.f",
+  "regex": "IF\\(MODE[\\s&$>]*\\.EQ\\.[\\s&$>]*0\\)[\\s&$>]*THEN[\\s\\S]{0,120}?IF\\(D[\\s&$>]*\\.GE\\.[\\s&$>]*5\\.\\)[\\s&$>]*THEN[\\s\\S]{0,269}?HAT5[\\s&$>]*=[\\s&$>]*4\\.5[\\s&$>]*\\+[\\s&$>]*P2[\\s&$>]*\\*[\\s&$>]*EXP\\(\\-1\\.\\*P3\\*5\\.0\\*\\*P4\\)[\\s\\S]{0,120}?IF\\(H[\\s&$>]*\\.GE\\.[\\s&$>]*HAT5\\)[\\s&$>]*THEN[\\s\\S]{0,120}?D[\\s&$>]*=[\\s&$>]*EXP\\([\\s&$>]*ALOG\\(\\(ALOG\\(H\\-4\\.5\\)\\-ALOG\\(P2\\)\\)/\\(\\-1\\.\\*P3\\)\\)[\\s&$>]*\\*[\\s&$>]*1\\./P4\\)[\\s\\S]{0,133}?D[\\s&$>]*=[\\s&$>]*\\(\\(\\(H\\-4\\.51\\)\\*4\\.7\\)/\\(4\\.5\\+P2\\*EXP\\(\\-1\\.\\*P3\\*\\(5\\.\\*\\*P4\\)\\)\\-4\\.51\\)\\)\\+0\\.3"
+ },
+ {
+  "id": "smdg-pn-htdbh-242-243",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite pn/htdbh.f:242-243",
+  "file": "pn/htdbh.f",
+  "regex": "IF\\(H\\.GE\\.273\\.and\\.ISPC\\.EQ\\.6\\.and\\.\\(IFOR\\.EQ\\.1[\\s&$>]*\\.OR\\.[\\s&$>]*IFOR\\.EQ\\.3\\)\\)[\\s&$>]*D=\\(H\\-248\\)/\\.25"
+ },
+ {
+  "id": "smdg-cs-htdbh-423-424",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite cs/htdbh.f:423-424",
+  "file": "cs/htdbh.f",
+  "regex": "IF\\(IWYKCA\\(ISPC\\)[\\s&$>]*\\.EQ\\.[\\s&$>]*0\\)[\\s&$>]*THEN[\\s\\S]{0,120}?D=\\(HT2\\(ISPC\\)/\\(ALOG\\(H\\-4\\.5\\)\\-HT1\\(ISPC\\)\\)\\)\\-1\\.0"
+ },
+ {
+  "id": "smdg-ls-htdbh-330-331",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ls/htdbh.f:330-331",
+  "file": "ls/htdbh.f",
+  "regex": "IF\\(IWYKCA\\(ISPC\\)[\\s&$>]*\\.EQ\\.[\\s&$>]*0\\)[\\s&$>]*THEN[\\s\\S]{0,120}?D=\\(HT2\\(ISPC\\)/\\(ALOG\\(H\\-4\\.5\\)\\-HT1\\(ISPC\\)\\)\\)\\-1\\.0"
+ },
+ {
+  "id": "smdg-ne-htdbh-462-463",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ne/htdbh.f:462-463",
+  "file": "ne/htdbh.f",
+  "regex": "IF\\(IWYKCA\\(ISPC\\)[\\s&$>]*\\.EQ\\.[\\s&$>]*0\\)[\\s&$>]*THEN[\\s\\S]{0,120}?D=\\(HT2\\(ISPC\\)/\\(ALOG\\(H\\-4\\.5\\)\\-HT1\\(ISPC\\)\\)\\)\\-1\\.0"
+ },
+ {
+  "id": "smdg-canada-on-htdbh-343-344",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite canada/on/htdbh.f:343-344",
+  "file": "canada/on/htdbh.f",
+  "regex": "IF\\(IWYKCA\\(ISPC\\)[\\s&$>]*\\.EQ\\.[\\s&$>]*0\\)[\\s&$>]*THEN[\\s\\S]{0,120}?D=\\(HT2\\(ISPC\\)/\\(ALOG\\(H\\-4\\.5\\)\\-HT1\\(ISPC\\)\\)\\)\\-1\\.0"
+ },
+ {
+  "id": "smdg-ca-regent-286-293",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ca/regent.f:286-293",
+  "file": "ca/regent.f",
+  "regex": "IF\\(\\.NOT\\.LHTDRG\\(ISPC\\)[\\s&$>]*\\.OR\\.[\\s&$>]*\\(LHTDRG\\(ISPC\\)[\\s&$>]*\\.AND\\.[\\s&$>]*IABFLG\\(ISPC\\)\\.EQ\\.1\\)\\)THEN[\\s\\S]{0,120}?CALL[\\s&$>]*HTDBH[\\s&$>]*\\(IFOR,ISPC,DK,HK,1\\)[\\s\\S]{0,120}?IF\\(H[\\s&$>]*\\.LE\\.[\\s&$>]*4\\.5\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DKK=D[\\s\\S]{0,135}?CALL[\\s&$>]*HTDBH[\\s&$>]*\\(IFOR,ISPC,DKK,H,1\\)"
+ },
+ {
+  "id": "smdg-cs-regent-322-329",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite cs/regent.f:322-329",
+  "file": "cs/regent.f",
+  "regex": "IF\\(\\.NOT\\.LHTDRG\\(ISPC\\)[\\s&$>]*\\.OR\\.[\\s&$>]*\\(LHTDRG\\(ISPC\\)[\\s&$>]*\\.AND\\.[\\s&$>]*IABFLG\\(ISPC\\)\\.EQ\\.1\\)\\)THEN[\\s\\S]{0,120}?CALL[\\s&$>]*HTDBH[\\s&$>]*\\(IFOR,ISPC,DKK,HK,1\\)[\\s\\S]{0,120}?IF\\(H[\\s&$>]*\\.LE\\.[\\s&$>]*4\\.5\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DK=D[\\s\\S]{0,135}?CALL[\\s&$>]*HTDBH[\\s&$>]*\\(IFOR,ISPC,DK,H,1\\)"
+ },
+ {
+  "id": "smdg-sn-regent-315-322",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite sn/regent.f:315-322",
+  "file": "sn/regent.f",
+  "regex": "IF\\(\\.NOT\\.LHTDRG\\(ISPC\\)[\\s&$>]*\\.OR\\.[\\s&$>]*\\(LHTDRG\\(ISPC\\)[\\s&$>]*\\.AND\\.[\\s&$>]*IABFLG\\(ISPC\\)\\.EQ\\.1\\)\\)THEN[\\s\\S]{0,120}?CALL[\\s&$>]*HTDBH[\\s&$>]*\\(IFOR,ISPC,DKK,HK,1\\)[\\s\\S]{0,120}?IF\\(H[\\s&$>]*\\.LE\\.[\\s&$>]*4\\.5\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DK=D[\\s\\S]{0,135}?CALL[\\s&$>]*HTDBH[\\s&$>]*\\(IFOR,ISPC,DK,H,1\\)"
+ },
+ {
+  "id": "smdg-nc-regent-261-268",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite nc/regent.f:261-268",
+  "file": "nc/regent.f",
+  "regex": "IF\\(\\.NOT\\.LHTDRG\\(ISPC\\)[\\s&$>]*\\.OR\\.[\\s&$>]*\\(LHTDRG\\(ISPC\\)[\\s&$>]*\\.AND\\.[\\s&$>]*IABFLG\\(ISPC\\)\\.EQ\\.1\\)\\)THEN[\\s\\S]{0,120}?CALL[\\s&$>]*HTDBH[\\s&$>]*\\(IFOR,ISPC,DK,HK,1\\)[\\s\\S]{0,120}?IF\\(H[\\s&$>]*\\.LE\\.[\\s&$>]*4\\.5\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DKK=D[\\s\\S]{0,133}?CALL[\\s&$>]*HTDBH[\\s&$>]*\\(IFOR,ISPC,DKK,H,1\\)"
+ },
+ {
+  "id": "smdg-ak-regent-360-399",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ak/regent.f:360-399",
+  "file": "ak/regent.f",
+  "regex": "IF\\(\\.NOT\\.LHTDRG\\(ISPC\\)[\\s&$>]*\\.OR\\.[\\s&$>]*\\(LHTDRG\\(ISPC\\)[\\s&$>]*\\.AND\\.[\\s&$>]*IABFLG\\(ISPC\\)\\.EQ\\.1\\)\\)THEN[\\s\\S]{0,243}?DK[\\s&$>]*=[\\s&$>]*1/HTT12\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*LOG\\(1\\-\\(\\(HK\\-4\\.5\\)/HTT11\\(ISPC\\)\\)\\*\\*[\\s&$>]*\\(1/HTT13\\(ISPC\\)\\)\\)[\\s\\S]{0,656}?IF\\(IABFLG\\(ISPC\\)\\.EQ\\.1\\)[\\s&$>]*THEN[\\s\\S]{0,120}?AX=HT1\\(ISPC\\)[\\s\\S]{0,253}?DKK=D[\\s\\S]{0,135}?DKK=BX/\\(ALOG\\(H\\-4\\.5\\)\\-AX\\)\\-1\\.0"
+ },
+ {
+  "id": "smdg-ak-regent-367-374",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ak/regent.f:367-374",
+  "file": "ak/regent.f",
+  "regex": "DK[\\s&$>]*=[\\s&$>]*1/HTT12\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*LOG\\(1\\-\\(\\(HK\\-4\\.5\\)/HTT11\\(ISPC\\)\\)\\*\\*[\\s&$>]*\\(1/HTT13\\(ISPC\\)\\)\\)[\\s\\S]{0,120}?IF\\(H[\\s&$>]*\\.LE\\.[\\s&$>]*4\\.5\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DKK=D[\\s\\S]{0,135}?DKK[\\s&$>]*=[\\s&$>]*1/HTT12\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*LOG\\(1\\-\\(\\(H\\-4\\.5\\)/HTT11\\(ISPC\\)\\)\\*\\*[\\s&$>]*\\(1/HTT13\\(ISPC\\)\\)\\)"
+ },
+ {
+  "id": "smdg-bm-regent-404-407",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite bm/regent.f:404-407",
+  "file": "bm/regent.f",
+  "regex": "CASE\\(10,17\\)[\\s\\S]{0,120}?DK=\\(HK\\-8\\.31485\\+\\.59200\\*7\\.\\)/3\\.03659[\\s\\S]{0,120}?DKK=\\(H\\-8\\.31485\\+\\.59200\\*7\\.\\)/3\\.03659[\\s\\S]{0,120}?IF\\(H[\\s&$>]*\\.LT\\.[\\s&$>]*4\\.5\\)[\\s&$>]*DKK[\\s&$>]*=[\\s&$>]*D"
+ },
+ {
+  "id": "smdg-ec-regent-423-426",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ec/regent.f:423-426",
+  "file": "ec/regent.f",
+  "regex": "CASE\\(10\\)[\\s\\S]{0,120}?DK=\\(HK\\-8\\.31485\\+\\.59200\\*7\\.\\)/3\\.03659[\\s\\S]{0,120}?DKK=\\(H\\-8\\.31485\\+\\.59200\\*7\\.\\)/3\\.03659[\\s\\S]{0,120}?IF\\(H[\\s&$>]*\\.LT\\.[\\s&$>]*4\\.5\\)[\\s&$>]*DKK=D"
+ },
+ {
+  "id": "smdg-ut-regent-388-391",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ut/regent.f:388-391",
+  "file": "ut/regent.f",
+  "regex": "CASE\\(10\\)[\\s\\S]{0,120}?DK=\\(HK\\-8\\.31485\\+\\.59200\\*7\\.\\)/3\\.03659[\\s\\S]{0,120}?DKK=\\(H\\-8\\.31485\\+\\.59200\\*7\\.\\)/3\\.03659[\\s\\S]{0,120}?IF\\(H[\\s&$>]*\\.LT\\.[\\s&$>]*4\\.5\\)[\\s&$>]*DKK=D"
+ },
+ {
+  "id": "smdg-so-regent-457-459",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite so/regent.f:457-459",
+  "file": "so/regent.f",
+  "regex": "IF\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*10\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DK=\\(HK\\-8\\.31485\\+\\.59200\\*7\\.\\)/3\\.03659[\\s\\S]{0,120}?DKK=\\(H\\-8\\.31485\\+\\.59200\\*7\\.\\)/3\\.03659"
+ },
+ {
+  "id": "smdg-cr-regent-351-356",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite cr/regent.f:351-356",
+  "file": "cr/regent.f",
+  "regex": "IF\\(ISPC\\.EQ\\.13[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC\\.EQ\\.36\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DK=\\(HK\\-8\\.31485\\+\\.59200\\*7\\.\\)/3\\.03659[\\s\\S]{0,120}?IF\\(DK[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*DK=0\\.1[\\s\\S]{0,120}?DKK=\\(H\\-8\\.31485\\+\\.59200\\*7\\.\\)/3\\.03659[\\s\\S]{0,120}?IF\\(DKK[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*DKK=0\\.1[\\s\\S]{0,120}?IF\\(H[\\s&$>]*\\.LT\\.[\\s&$>]*4\\.5\\)[\\s&$>]*DKK=D"
+ },
+ {
+  "id": "smdg-cr-regent-353-353",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite cr/regent.f:353",
+  "file": "cr/regent.f",
+  "regex": "IF\\(DK[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*DK=0\\.1"
+ },
+ {
+  "id": "smdg-cr-regent-355-355",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite cr/regent.f:355",
+  "file": "cr/regent.f",
+  "regex": "IF\\(DKK[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*DKK=0\\.1"
+ },
+ {
+  "id": "smdg-bm-regent-439-444",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite bm/regent.f:439-444",
+  "file": "bm/regent.f",
+  "regex": "CASE\\(6\\)[\\s\\S]{0,120}?DK=\\(HK\\-4\\.5\\)\\*10\\./\\(SITEAR\\(ISPC\\)\\-4\\.5\\)[\\s\\S]{0,120}?IF\\(DK[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*DK=0\\.1[\\s\\S]{0,120}?DKK=\\(H\\-4\\.5\\)\\*10\\./\\(SITEAR\\(ISPC\\)\\-4\\.5\\)[\\s\\S]{0,120}?IF\\(DKK[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*DKK=0\\.1[\\s\\S]{0,120}?IF\\(H[\\s&$>]*\\.LT\\.[\\s&$>]*4\\.5\\)[\\s&$>]*DKK=D"
+ },
+ {
+  "id": "smdg-so-regent-476-481",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite so/regent.f:476-481",
+  "file": "so/regent.f",
+  "regex": "CASE\\(11\\)[\\s\\S]{0,120}?DK=\\(HK\\-4\\.5\\)\\*10\\./\\(SITEAR\\(ISPC\\)\\-4\\.5\\)[\\s\\S]{0,120}?IF\\(DK[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*DK=0\\.1[\\s\\S]{0,120}?DKK=\\(H\\-4\\.5\\)\\*10\\./\\(SITEAR\\(ISPC\\)\\-4\\.5\\)[\\s\\S]{0,120}?IF\\(DKK[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*DKK=0\\.1[\\s\\S]{0,120}?IF\\(H[\\s&$>]*\\.LT\\.[\\s&$>]*4\\.5\\)[\\s&$>]*DKK=D"
+ },
+ {
+  "id": "smdg-ws-regent-458-463",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ws/regent.f:458-463",
+  "file": "ws/regent.f",
+  "regex": "CASE\\(21\\)[\\s\\S]{0,120}?DK=\\(HK\\-4\\.5\\)\\*10\\./\\(SITEAR\\(ISPC\\)\\-4\\.5\\)[\\s\\S]{0,120}?IF\\(DK[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*DK=0\\.1[\\s\\S]{0,120}?DKK=\\(H\\-4\\.5\\)\\*10\\./\\(SITEAR\\(ISPC\\)\\-4\\.5\\)[\\s\\S]{0,120}?IF\\(DKK[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*DKK=0\\.1[\\s\\S]{0,120}?IF\\(H[\\s&$>]*\\.LT\\.[\\s&$>]*4\\.5\\)[\\s&$>]*DKK=D"
+ },
+ {
+  "id": "smdg-ut-regent-392-397",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ut/regent.f:392-397",
+  "file": "ut/regent.f",
+  "regex": "CASE\\(11:17,24\\)[\\s\\S]{0,120}?DK=\\(HK\\-4\\.5\\)\\*10\\./\\(SITEAR\\(ISPC\\)\\-4\\.5\\)[\\s\\S]{0,120}?IF\\(DK[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*DK=0\\.1[\\s\\S]{0,120}?DKK=\\(H\\-4\\.5\\)\\*10\\./\\(SITEAR\\(ISPC\\)\\-4\\.5\\)[\\s\\S]{0,120}?IF\\(DKK[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*DKK=0\\.1[\\s\\S]{0,120}?IF\\(H[\\s&$>]*\\.LT\\.[\\s&$>]*4\\.5\\)[\\s&$>]*DKK=D"
+ },
+ {
+  "id": "smdg-cr-regent-361-366",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite cr/regent.f:361-366",
+  "file": "cr/regent.f",
+  "regex": "DK=\\(HK\\-4\\.5\\)\\*10\\./\\(SITEAR\\(ISPC\\)\\-4\\.5\\)[\\s\\S]{0,120}?IF\\(DK[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*DK=0\\.1[\\s\\S]{0,120}?DKK=\\(H\\-4\\.5\\)\\*10\\./\\(SITEAR\\(ISPC\\)\\-4\\.5\\)[\\s\\S]{0,120}?IF\\(DKK[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*DKK=0\\.1[\\s\\S]{0,120}?IF\\(H[\\s&$>]*\\.LT\\.[\\s&$>]*4\\.5\\)[\\s&$>]*DKK=D"
+ },
+ {
+  "id": "smdg-bm-regent-397-403",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite bm/regent.f:397-403",
+  "file": "bm/regent.f",
+  "regex": "CASE\\(7\\)[\\s\\S]{0,120}?DK[\\s&$>]*=[\\s&$>]*\\(\\-9\\.8752/\\(ALOG\\(HK\\-4\\.5\\)\\-4\\.8656\\)\\)\\-1\\.0[\\s\\S]{0,120}?IF[\\s&$>]*\\(H[\\s&$>]*\\.LE\\.[\\s&$>]*4\\.5\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DKK[\\s&$>]*=[\\s&$>]*D[\\s\\S]{0,135}?DKK=[\\s&$>]*\\(\\-9\\.8752/\\(ALOG\\(H[\\s&$>]*\\-4\\.5\\)\\-4\\.8656\\)\\)\\-1\\.0"
+ },
+ {
+  "id": "smdg-ec-regent-390-413",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ec/regent.f:390-413",
+  "file": "ec/regent.f",
+  "regex": "CASE\\(11,13:15,17:30,32\\)[\\s\\S]{0,122}?SELECT[\\s&$>]*CASE[\\s&$>]*\\(ISPC\\)[\\s\\S]{0,381}?DK[\\s&$>]*=[\\s&$>]*\\-2\\.089[\\s&$>]*\\+[\\s&$>]*1\\.980\\*ALOG\\(HK\\)[\\s\\S]{0,122}?CASE\\(18,19\\)[\\s\\S]{0,312}?DKK[\\s&$>]*=[\\s&$>]*3\\.102[\\s&$>]*\\+[\\s&$>]*0\\.021\\*H[\\s\\S]{0,120}?DK[\\s&$>]*=[\\s&$>]*3\\.102[\\s&$>]*\\+[\\s&$>]*0\\.021\\*HK"
+ },
+ {
+  "id": "smdg-ec-regent-416-417",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ec/regent.f:416-417",
+  "file": "ec/regent.f",
+  "regex": "IF\\(DKK[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.0\\)[\\s&$>]*DK=D[\\s\\S]{0,120}?IF\\(DK[\\s&$>]*\\.LT\\.[\\s&$>]*DK\\)[\\s&$>]*DKK=DK\\+\\.01"
+ },
+ {
+  "id": "smdg-ut-regent-415-422",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ut/regent.f:415-422",
+  "file": "ut/regent.f",
+  "regex": "CRCODE[\\s&$>]*=[\\s&$>]*FLOAT\\(ICR\\(K\\)\\)/10\\.0[\\s\\S]{0,120}?DAT45[\\s&$>]*=[\\s&$>]*3\\.1020[\\s&$>]*\\+[\\s&$>]*0\\.0210\\*4\\.5[\\s\\S]{0,122}?DKK[\\s&$>]*=[\\s&$>]*3\\.1020[\\s&$>]*\\+[\\s&$>]*0\\.0210\\*H[\\s\\S]{0,120}?IF\\(DKK[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.0\\)[\\s&$>]*DKK=D[\\s\\S]{0,122}?DK[\\s&$>]*=[\\s&$>]*3\\.1020[\\s&$>]*\\+[\\s&$>]*0\\.0210\\*HK[\\s\\S]{0,120}?IF\\(DK[\\s&$>]*\\.LT\\.[\\s&$>]*DKK\\)[\\s&$>]*DK=DKK\\+\\.01"
+ },
+ {
+  "id": "smdg-ci-regent-1038-1042",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ci/regent.f:1038-1042",
+  "file": "ci/regent.f",
+  "regex": "DKK[\\s&$>]*=[\\s&$>]*3\\.1020[\\s&$>]*\\+[\\s&$>]*0\\.0210\\*H[\\s\\S]{0,120}?IF\\(DKK[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.0\\)[\\s&$>]*DKK=D[\\s\\S]{0,122}?DK[\\s&$>]*=[\\s&$>]*3\\.1020[\\s&$>]*\\+[\\s&$>]*0\\.0210\\*HK"
+ },
+ {
+  "id": "smdg-ws-regent-446-452",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ws/regent.f:446-452",
+  "file": "ws/regent.f",
+  "regex": "DAT45[\\s&$>]*=[\\s&$>]*3\\.1020[\\s&$>]*\\+[\\s&$>]*0\\.0210\\*4\\.5[\\s\\S]{0,122}?DKK[\\s&$>]*=[\\s&$>]*3\\.1020[\\s&$>]*\\+[\\s&$>]*0\\.0210\\*H[\\s\\S]{0,120}?IF\\(DKK[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.0\\)[\\s&$>]*DKK=D[\\s\\S]{0,122}?DK[\\s&$>]*=[\\s&$>]*3\\.1020[\\s&$>]*\\+[\\s&$>]*0\\.0210\\*HK[\\s\\S]{0,120}?IF\\(DK[\\s&$>]*\\.LT\\.[\\s&$>]*DKK\\)[\\s&$>]*DK=DKK\\+\\.01"
+ },
+ {
+  "id": "smdg-ut-regent-431-465",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ut/regent.f:431-465",
+  "file": "ut/regent.f",
+  "regex": "IF\\(\\.NOT\\.LHTDRG\\(ISPC\\)[\\s&$>]*\\.OR\\.[\\s&$>]*\\(LHTDRG\\(ISPC\\)[\\s&$>]*\\.AND\\.[\\s&$>]*IABFLG\\(ISPC\\)\\.EQ\\.1\\)\\)THEN[\\s\\S]{0,120}?IF\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*20\\)THEN[\\s\\S]{0,333}?HAT3[\\s&$>]*=[\\s&$>]*4\\.5[\\s&$>]*\\+[\\s&$>]*P2[\\s&$>]*\\*[\\s&$>]*EXP\\(\\-1\\.\\*P3\\*3\\.0\\*\\*P4\\)[\\s\\S]{0,120}?IF\\(HK[\\s&$>]*\\.GE\\.[\\s&$>]*HAT3\\)[\\s&$>]*THEN[\\s\\S]{0,466}?DKK[\\s&$>]*=[\\s&$>]*EXP\\([\\s&$>]*ALOG\\(\\(ALOG\\(H\\-4\\.5\\)\\-ALOG\\(P2\\)\\)/\\(\\-1\\.\\*P3\\)\\)[\\s&$>]*\\*[\\s&$>]*1\\./P4\\)[\\s\\S]{0,141}?DKK[\\s&$>]*=[\\s&$>]*\\(\\(\\(H\\-4\\.51\\)\\*2\\.7\\)/\\(4\\.5\\+P2\\*EXP\\(\\-1\\.\\*P3\\*\\(3\\.\\*\\*P4\\)\\)[\\s&$>]*\\-4\\.51\\)\\)\\+0\\.3"
+ },
+ {
+  "id": "smdg-ci-regent-1043-1081",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ci/regent.f:1043-1081",
+  "file": "ci/regent.f",
+  "regex": "IF\\(DK[\\s&$>]*\\.LT\\.[\\s&$>]*DKK\\)[\\s&$>]*DK=DKK\\+\\.01[\\s\\S]{0,493}?IF\\(\\.NOT\\.LHTDRG\\(ISPC\\)[\\s&$>]*\\.OR\\.[\\s&$>]*\\(LHTDRG\\(ISPC\\)[\\s&$>]*\\.AND\\.[\\s&$>]*IABFLG\\(ISPC\\)\\.EQ\\.1\\)\\)THEN[\\s\\S]{0,300}?DK[\\s&$>]*=[\\s&$>]*EXP\\([\\s&$>]*ALOG\\(\\(ALOG\\(HK\\-4\\.5\\)\\-ALOG\\(P2\\)\\)/\\(\\-1\\.\\*P3\\)\\)[\\s&$>]*\\*[\\s&$>]*1\\./P4\\)[\\s\\S]{0,141}?DK[\\s&$>]*=[\\s&$>]*\\(\\(\\(HK\\-4\\.51\\)\\*2\\.7\\)/\\(4\\.5\\+P2\\*EXP\\(\\-1\\.\\*P3\\*\\(3\\.\\*\\*P4\\)\\)[\\s&$>]*\\-4\\.51\\)\\)\\+0\\.3[\\s\\S]{0,262}?DKK[\\s&$>]*=[\\s&$>]*EXP\\([\\s&$>]*ALOG\\(\\(ALOG\\(H\\-4\\.5\\)\\-ALOG\\(P2\\)\\)/\\(\\-1\\.\\*P3\\)\\)[\\s&$>]*\\*[\\s&$>]*1\\./P4\\)[\\s\\S]{0,143}?DKK[\\s&$>]*=[\\s&$>]*\\(\\(\\(H\\-4\\.51\\)\\*2\\.7\\)/\\(4\\.5\\+P2\\*EXP\\(\\-1\\.\\*P3\\*\\(3\\.\\*\\*P4\\)\\)[\\s&$>]*\\-4\\.51\\)\\)\\+0\\.3"
+ },
+ {
+  "id": "smdg-tt-regent-869-905",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite tt/regent.f:869-905",
+  "file": "tt/regent.f",
+  "regex": "IF\\(\\.NOT\\.LHTDRG\\(ISPC\\)[\\s&$>]*\\.OR\\.[\\s&$>]*\\(LHTDRG\\(ISPC\\)[\\s&$>]*\\.AND\\.[\\s&$>]*IABFLG\\(ISPC\\)\\.EQ\\.1\\)\\)THEN[\\s\\S]{0,120}?IF\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*16\\)THEN[\\s\\S]{0,349}?HAT3[\\s&$>]*=[\\s&$>]*4\\.5[\\s&$>]*\\+[\\s&$>]*P2[\\s&$>]*\\*[\\s&$>]*EXP\\(\\-1\\.\\*P3\\*3\\.0\\*\\*P4\\)[\\s\\S]{0,120}?IF\\(HK[\\s&$>]*\\.GE\\.[\\s&$>]*HAT3\\)[\\s&$>]*THEN[\\s\\S]{0,486}?DKK[\\s&$>]*=[\\s&$>]*EXP\\([\\s&$>]*ALOG\\(\\(ALOG\\(H\\-4\\.5\\)\\-ALOG\\(P2\\)\\)/\\(\\-1\\.\\*P3\\)\\)[\\s&$>]*\\*[\\s&$>]*1\\./P4\\)[\\s\\S]{0,143}?DKK[\\s&$>]*=[\\s&$>]*\\(\\(\\(H\\-4\\.51\\)\\*2\\.7\\)/\\(4\\.5\\+P2\\*EXP\\(\\-1\\.\\*P3\\*\\(3\\.\\*\\*P4\\)\\)[\\s&$>]*\\-4\\.51\\)\\)\\+0\\.3"
+ },
+ {
+  "id": "smdg-bm-regent-455-475",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite bm/regent.f:455-475",
+  "file": "bm/regent.f",
+  "regex": "PPCCF=1\\.[\\s\\S]{0,120}?TPCCF=PCCF\\(IPCCF\\)\\*PPCCF[\\s\\S]{0,230}?HLESS4[\\s&$>]*=[\\s&$>]*H[\\s&$>]*\\-[\\s&$>]*4\\.5[\\s\\S]{0,120}?DLESS3[\\s&$>]*=[\\s&$>]*0\\.000231\\*HLESS4\\*CR[\\s&$>]*\\-[\\s&$>]*0\\.00005[\\s&$>]*\\*[\\s&$>]*HLESS4[\\s&$>]*\\*[\\s&$>]*TPCCF[\\s&$>]*\\+[\\s&$>]*0\\.001711[\\s&$>]*\\*[\\s&$>]*CR[\\s&$>]*\\+[\\s&$>]*0\\.17023[\\s&$>]*\\*[\\s&$>]*HLESS4[\\s\\S]{0,437}?DLESS3[\\s&$>]*=[\\s&$>]*0\\.000231\\*HLESS4\\*CR[\\s&$>]*\\-[\\s&$>]*0\\.00005[\\s&$>]*\\*[\\s&$>]*HLESS4[\\s&$>]*\\*[\\s&$>]*TPCCF[\\s&$>]*\\+[\\s&$>]*0\\.001711[\\s&$>]*\\*[\\s&$>]*CR[\\s&$>]*\\+[\\s&$>]*0\\.17023[\\s&$>]*\\*[\\s&$>]*HLESS4[\\s\\S]{0,120}?DK[\\s&$>]*=[\\s&$>]*DLESS3[\\s&$>]*\\+[\\s&$>]*0\\.3"
+ },
+ {
+  "id": "smdg-so-regent-488-515",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite so/regent.f:488-515",
+  "file": "so/regent.f",
+  "regex": "PPCCF=1\\.[\\s\\S]{0,120}?TPCCF=PCCF\\(IPCCF\\)\\*PPCCF[\\s\\S]{0,294}?DLESS3[\\s&$>]*=[\\s&$>]*0\\.000231[\\s&$>]*\\*[\\s&$>]*HLESS4\\*REAL\\(ICR\\(K\\)\\)[\\s&$>]*\\-[\\s&$>]*0\\.00005[\\s&$>]*\\*[\\s&$>]*HLESS4[\\s&$>]*\\*[\\s&$>]*TPCCF[\\s&$>]*\\+[\\s&$>]*0\\.001711[\\s&$>]*\\*[\\s&$>]*REAL\\(ICR\\(K\\)\\)[\\s&$>]*\\+[\\s&$>]*0\\.17023[\\s&$>]*\\*[\\s&$>]*HLESS4[\\s\\S]{0,120}?DKK[\\s&$>]*=[\\s&$>]*DLESS3[\\s&$>]*\\+[\\s&$>]*0\\.3[\\s\\S]{0,457}?DLESS3[\\s&$>]*=[\\s&$>]*0\\.000231[\\s&$>]*\\*[\\s&$>]*HLESS4\\*REAL\\(ICR\\(K\\)\\)[\\s&$>]*\\-[\\s&$>]*0\\.00005[\\s&$>]*\\*[\\s&$>]*HLESS4[\\s&$>]*\\*[\\s&$>]*TPCCF[\\s&$>]*\\+[\\s&$>]*0\\.001711[\\s&$>]*\\*[\\s&$>]*REAL\\(ICR\\(K\\)\\)[\\s&$>]*\\+[\\s&$>]*0\\.17023[\\s&$>]*\\*[\\s&$>]*HLESS4[\\s\\S]{0,120}?DK[\\s&$>]*=[\\s&$>]*DLESS3[\\s&$>]*\\+[\\s&$>]*0\\.3"
+ },
+ {
+  "id": "smdg-em-smdgf-38-81",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite em/smdgf.f:38-81",
+  "file": "em/smdgf.f",
+  "regex": "DATA[\\s&$>]*SDHTCR[\\s&$>]*/[\\s&$>]*0\\.000231,[\\s&$>]*[\\s&$>]*0\\.000231,[\\s&$>]*\\-0\\.28654,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*\\-0\\.41227,[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.04125,[\\s&$>]*\\-0\\.15906,[\\s&$>]*[\\s&$>]*0\\.000335,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*0\\.000231,[\\s&$>]*0\\.0/[\\s\\S]{0,120}?DATA[\\s&$>]*SDHPCF[\\s&$>]*/[\\s&$>]*\\-0\\.00005,[\\s&$>]*[\\s&$>]*\\-0\\.00005,[\\s&$>]*[\\s&$>]*0\\.13469,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*0\\.16944,[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.17486,[\\s&$>]*[\\s&$>]*0\\.15323,[\\s&$>]*[\\s&$>]*\\-0\\.00020,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*[\\s&$>]*0\\.0,[\\s&$>]*\\-0\\.00005,[\\s&$>]*0\\.0/[\\s\\S]{0,992}?IF\\(ISPC\\.EQ\\.3[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC\\.EQ\\.7[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC\\.EQ\\.8[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC\\.EQ\\.9\\)THEN[\\s\\S]{0,120}?SDIAM[\\s&$>]*=[\\s&$>]*SDHTCR\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*SDHPCF\\(ISPC\\)\\*H[\\s&$>]*\\+[\\s&$>]*SDCR\\(ISPC\\)\\*CR[\\s&$>]*\\+[\\s&$>]*SDHL4\\(ISPC\\)\\*RD[\\s\\S]{0,156}?DLESS3[\\s&$>]*=[\\s&$>]*SDHTCR\\(ISPC\\)\\*HLESS4\\*CR[\\s&$>]*\\+[\\s&$>]*SDHPCF\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*HLESS4[\\s&$>]*\\*[\\s&$>]*RD[\\s&$>]*\\+[\\s&$>]*SDCR\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*CR[\\s&$>]*\\+[\\s&$>]*SDHL4\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*HLESS4[\\s\\S]{0,120}?SDIAM[\\s&$>]*=[\\s&$>]*DLESS3[\\s&$>]*\\+[\\s&$>]*0\\.3"
+ },
+ {
+  "id": "smdg-bm-regent-483-512",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite bm/regent.f:483-512",
+  "file": "bm/regent.f",
+  "regex": "CASE\\(13,14,16,18\\)[\\s\\S]{0,120}?DDUM[\\s&$>]*=[\\s&$>]*0\\.0[\\s\\S]{0,555}?CASE\\(14\\)[\\s\\S]{0,120}?INDX=2[\\s\\S]{0,457}?DK[\\s&$>]*=[\\s&$>]*RDCON\\(INDX\\)[\\s&$>]*\\+[\\s&$>]*RDCR\\(INDX\\)[\\s&$>]*\\*[\\s&$>]*CRCODE[\\s&$>]*\\+[\\s&$>]*RDLHT\\(INDX\\)\\*ALHK[\\s&$>]*\\+[\\s&$>]*RDHT\\(INDX\\)\\*HK[\\s&$>]*\\+[\\s&$>]*RDDUM\\(INDX\\)\\*DDUM[\\s\\S]{0,120}?IF\\(DK[\\s&$>]*\\.LT\\.[\\s&$>]*DKK\\)[\\s&$>]*DK=DKK\\+\\.01"
+ },
+ {
+  "id": "smdg-so-regent-520-545",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite so/regent.f:520-545",
+  "file": "so/regent.f",
+  "regex": "CASE\\(15,19:23,25,26,28:31,33\\)[\\s\\S]{0,214}?DDUM[\\s&$>]*=[\\s&$>]*0\\.0[\\s\\S]{0,462}?ALHK[\\s&$>]*=[\\s&$>]*ALOG\\(HK\\)[\\s\\S]{0,120}?DAT45[\\s&$>]*=[\\s&$>]*RDCON\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*RDCR\\(ISPC\\)\\*CRCODE[\\s&$>]*\\+[\\s&$>]*RDLHT\\(ISPC\\)\\*ALOG\\(4\\.5\\)[\\s&$>]*\\+[\\s&$>]*RDHT\\(ISPC\\)\\*4\\.5[\\s&$>]*\\+[\\s&$>]*RDDUM\\(ISPC\\)\\*DDUM[\\s\\S]{0,275}?DK[\\s&$>]*=[\\s&$>]*RDCON\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*RDCR\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*CRCODE[\\s&$>]*\\+[\\s&$>]*RDLHT\\(ISPC\\)\\*ALHK[\\s&$>]*\\+[\\s&$>]*RDHT\\(ISPC\\)\\*HK[\\s&$>]*\\+[\\s&$>]*RDDUM\\(ISPC\\)\\*DDUM[\\s\\S]{0,120}?IF\\(DK[\\s&$>]*\\.LT\\.[\\s&$>]*DKK\\)[\\s&$>]*DK=DKK\\+\\.01"
+ },
+ {
+  "id": "smdg-bm-regent-508-508",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite bm/regent.f:508",
+  "file": "bm/regent.f",
+  "regex": "IF\\(DKK[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.0\\)[\\s&$>]*DKK=D"
+ },
+ {
+  "id": "smdg-bm-regent-512-512",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite bm/regent.f:512",
+  "file": "bm/regent.f",
+  "regex": "IF\\(DK[\\s&$>]*\\.LT\\.[\\s&$>]*DKK\\)[\\s&$>]*DK=DKK\\+\\.01"
+ },
+ {
+  "id": "smdg-so-regent-541-541",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite so/regent.f:541",
+  "file": "so/regent.f",
+  "regex": "IF\\(DKK[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.0\\)[\\s&$>]*DKK=D"
+ },
+ {
+  "id": "smdg-so-regent-545-545",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite so/regent.f:545",
+  "file": "so/regent.f",
+  "regex": "IF\\(DK[\\s&$>]*\\.LT\\.[\\s&$>]*DKK\\)[\\s&$>]*DK=DKK\\+\\.01"
+ },
+ {
+  "id": "smdg-ak-regent-301-305",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ak/regent.f:301-305",
+  "file": "ak/regent.f",
+  "regex": "XDWT=\\(D\\-XMN\\)/\\(DGMAX\\(ISPC\\)\\-XMN\\)[\\s\\S]{0,120}?IF\\(D\\.LE\\.XMN\\.OR\\.LESTB\\)[\\s&$>]*THEN[\\s\\S]{0,120}?XWT[\\s&$>]*=[\\s&$>]*0\\.0[\\s\\S]{0,120}?XDWT[\\s&$>]*=[\\s&$>]*0\\.0"
+ },
+ {
+  "id": "smdg-ca-regent-321-323",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ca/regent.f:321-323",
+  "file": "ca/regent.f",
+  "regex": "IF\\(ISPC\\.EQ\\.23[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC\\.EQ\\.50\\)[\\s&$>]*THEN[\\s\\S]{0,120}?XDWT=\\(D\\-XMN\\)/\\(DGMIN\\(ISPC\\)\\-XMN\\)[\\s\\S]{0,120}?IF\\(D\\.LE\\.XMN\\)[\\s&$>]*XDWT=0\\.0"
+ },
+ {
+  "id": "smdg-nc-regent-306-310",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite nc/regent.f:306-310",
+  "file": "nc/regent.f",
+  "regex": "IF\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*12\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DGSM[\\s&$>]*=[\\s&$>]*SQRT\\(\\(D\\*BARK\\)\\*\\*2\\.0\\+DDS\\)\\-BARK\\*D[\\s\\S]{0,120}?XDWT[\\s&$>]*=[\\s&$>]*\\(D\\-XMN\\)/\\(DGMIN\\(ISPC\\)\\-XMN\\)[\\s\\S]{0,120}?IF\\(D[\\s&$>]*\\.LE\\.[\\s&$>]*XMN\\)[\\s&$>]*XDWT[\\s&$>]*=[\\s&$>]*0\\.0[\\s\\S]{0,120}?DGLT[\\s&$>]*=[\\s&$>]*DG\\(K\\)"
+ },
+ {
+  "id": "smdg-ws-regent-637-640",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ws/regent.f:637-640",
+  "file": "ws/regent.f",
+  "regex": "IF\\(ISPC\\.EQ\\.4[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC\\.EQ\\.23\\)[\\s&$>]*THEN[\\s\\S]{0,120}?XDWT=\\(D\\-XMN\\)/\\(BKPT\\-XMN\\)[\\s\\S]{0,120}?IF\\(D\\.LE\\.XMN\\)[\\s&$>]*XDWT=0\\.0"
+ },
+ {
+  "id": "smdg-wc-regent-403-406",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite wc/regent.f:403-406",
+  "file": "wc/regent.f",
+  "regex": "XDWT=\\(D\\-XMN\\)/\\(7\\.0\\-XMN\\)[\\s\\S]{0,120}?IF\\(D\\.LE\\.XMN\\)[\\s&$>]*XDWT=0\\.0[\\s\\S]{0,120}?DGSM=\\(DK\\-DKK\\)\\*BARK\\*XRDGRO[\\s\\S]{0,120}?IF\\(DGSM[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.0\\)[\\s&$>]*DGSM=0\\.0"
+ },
+ {
+  "id": "smdg-ca-regent-324-327",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ca/regent.f:324-327",
+  "file": "ca/regent.f",
+  "regex": "XDWT=\\(D\\-1\\.5\\)/1\\.5[\\s\\S]{0,120}?IF\\(D\\.LE\\.1\\.5\\)[\\s&$>]*XDWT=0\\.0[\\s\\S]{0,120}?IF\\(D\\.GE\\.3\\.0\\)[\\s&$>]*XDWT=1\\.0"
+ },
+ {
+  "id": "smdg-so-regent-647-649",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite so/regent.f:647-649",
+  "file": "so/regent.f",
+  "regex": "XDWT=\\(D\\-1\\.5\\)/1\\.5[\\s\\S]{0,120}?IF\\(D\\.LE\\.1\\.5\\)[\\s&$>]*XDWT=0\\.0[\\s\\S]{0,120}?IF\\(D\\.GE\\.3\\.0\\)[\\s&$>]*XDWT=1\\.0"
+ },
+ {
+  "id": "smdg-ws-regent-640-644",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ws/regent.f:640-644",
+  "file": "ws/regent.f",
+  "regex": "XDWT=\\(D\\-1\\.5\\)/1\\.5[\\s\\S]{0,120}?IF\\(D\\.LE\\.1\\.5\\)[\\s&$>]*XDWT=0\\.0[\\s\\S]{0,120}?IF\\(D\\.GE\\.3\\.0\\)[\\s&$>]*XDWT=1\\.0"
+ },
+ {
+  "id": "smdg-cs-regent-248-249",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite cs/regent.f:248-249",
+  "file": "cs/regent.f",
+  "regex": "XWT=\\(D\\-XMN\\)/\\(XMX\\-XMN\\)[\\s\\S]{0,120}?IF\\(D\\.LE\\.XMN[\\s&$>]*\\.OR\\.[\\s&$>]*LESTB\\)[\\s&$>]*XWT[\\s&$>]*=[\\s&$>]*0\\.0"
+ },
+ {
+  "id": "smdg-cs-regent-374-376",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite cs/regent.f:374-376",
+  "file": "cs/regent.f",
+  "regex": "DGGR=DGSM\\*\\(1\\.0\\-XWT\\)[\\s&$>]*\\+[\\s&$>]*XWT\\*DG\\(K\\)[\\s\\S]{0,120}?IF\\(DGGR[\\s&$>]*\\.LT\\.[\\s&$>]*\\.1\\)[\\s&$>]*DGGR[\\s&$>]*=[\\s&$>]*\\.1[\\s\\S]{0,120}?DG\\(K\\)=DGGR"
+ },
+ {
+  "id": "smdg-canada-on-regent-250-251",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite canada/on/regent.f:250-251",
+  "file": "canada/on/regent.f",
+  "regex": "XWT=\\(D\\-XMN\\)/\\(XMX\\-XMN\\)[\\s\\S]{0,120}?IF\\(D\\.LE\\.XMN[\\s&$>]*\\.OR\\.[\\s&$>]*LESTB\\)[\\s&$>]*XWT[\\s&$>]*=[\\s&$>]*0\\.0"
+ },
+ {
+  "id": "smdg-canada-on-regent-376-378",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite canada/on/regent.f:376-378",
+  "file": "canada/on/regent.f",
+  "regex": "DGGR=DGSM\\*\\(1\\.0\\-XWT\\)[\\s&$>]*\\+[\\s&$>]*XWT\\*DG\\(K\\)[\\s\\S]{0,120}?IF\\(DGGR[\\s&$>]*\\.LT\\.[\\s&$>]*\\.1\\)[\\s&$>]*DGGR[\\s&$>]*=[\\s&$>]*\\.1[\\s\\S]{0,120}?DG\\(K\\)=DGGR"
+ },
+ {
+  "id": "smdg-oc-regent-359-359",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite oc/regent.f:359",
+  "file": "oc/regent.f",
+  "regex": "IF\\(LORGANON[\\s&$>]*\\.AND\\.[\\s&$>]*\\(IORG\\(K\\)[\\s&$>]*\\.EQ\\.[\\s&$>]*1\\)\\)[\\s&$>]*XDWT[\\s&$>]*=[\\s&$>]*1\\.0"
+ },
+ {
+  "id": "smdg-cs-regent-98-98",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite cs/regent.f:98",
+  "file": "cs/regent.f",
+  "regex": "DATA[\\s&$>]*XMIN[\\s&$>]*/[\\s&$>]*MAXSP\\*3\\.0[\\s&$>]*/,[\\s&$>]*XMAX/[\\s&$>]*MAXSP\\*5\\.0[\\s&$>]*/"
+ },
+ {
+  "id": "smdg-ne-regent-98-98",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ne/regent.f:98",
+  "file": "ne/regent.f",
+  "regex": "DATA[\\s&$>]*XMIN[\\s&$>]*/[\\s&$>]*MAXSP\\*1\\.5[\\s&$>]*/,[\\s&$>]*XMAX/[\\s&$>]*MAXSP\\*5\\.0[\\s&$>]*/"
+ },
+ {
+  "id": "smdg-canada-on-regent-78-78",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite canada/on/regent.f:78",
+  "file": "canada/on/regent.f",
+  "regex": "DATA[\\s&$>]*XMIN[\\s&$>]*/[\\s&$>]*MAXSP\\*3\\.15[\\s&$>]*/,[\\s&$>]*XMAX/[\\s&$>]*MAXSP\\*4\\.72[\\s&$>]*/"
+ },
+ {
+  "id": "smdg-cs-regent-301-329",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite cs/regent.f:301-329",
+  "file": "cs/regent.f",
+  "regex": "BX=HT2\\(ISPC\\)[\\s\\S]{0,120}?IF\\(IABFLG\\(ISPC\\)\\.EQ\\.1\\)[\\s&$>]*THEN[\\s\\S]{0,259}?DK=D[\\s\\S]{0,133}?DK=\\(BX/\\(ALOG\\(H\\-4\\.5\\)\\-AX\\)\\)\\-1\\.0[\\s\\S]{0,640}?DK=D[\\s\\S]{0,135}?CALL[\\s&$>]*HTDBH[\\s&$>]*\\(IFOR,ISPC,DK,H,1\\)"
+ },
+ {
+  "id": "smdg-cs-regent-357-357",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite cs/regent.f:357",
+  "file": "cs/regent.f",
+  "regex": "BARK=BRATIO\\(ISPC,D,H\\)"
+ },
+ {
+  "id": "smdg-cs-regent-363-363",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite cs/regent.f:363",
+  "file": "cs/regent.f",
+  "regex": "DGSM=\\(DKK\\-DK\\)\\*BARK\\*XRDGRO"
+ },
+ {
+  "id": "smdg-cs-regent-134-135",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite cs/regent.f:134-135",
+  "file": "cs/regent.f",
+  "regex": "SCALE=[\\s&$>]*FNT/REGYR[\\s\\S]{0,120}?SCALE2=YR/FNT"
+ },
+ {
+  "id": "smdg-cs-regent-359-361",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite cs/regent.f:359-361",
+  "file": "cs/regent.f",
+  "regex": "IF\\(DK\\.LT\\.0\\.0[\\s&$>]*\\.OR\\.[\\s&$>]*DKK\\.LT\\.0\\.0\\)THEN[\\s\\S]{0,120}?DG\\(K\\)=HTG\\(K\\)\\*0\\.2\\*BARK\\*XRDGRO[\\s\\S]{0,120}?DKK=D\\+DG\\(K\\)"
+ },
+ {
+  "id": "smdg-cs-regent-375-375",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite cs/regent.f:375",
+  "file": "cs/regent.f",
+  "regex": "IF\\(DGGR[\\s&$>]*\\.LT\\.[\\s&$>]*\\.1\\)[\\s&$>]*DGGR[\\s&$>]*=[\\s&$>]*\\.1"
+ },
+ {
+  "id": "smdg-cs-regent-380-380",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite cs/regent.f:380",
+  "file": "cs/regent.f",
+  "regex": "IF\\(DG\\(K\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.0\\)[\\s&$>]*DG\\(K\\)=0\\.1"
+ },
+ {
+  "id": "smdg-cs-regent-384-386",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite cs/regent.f:384-386",
+  "file": "cs/regent.f",
+  "regex": "IF\\(\\(DBH\\(K\\)\\+DG\\(K\\)\\)\\.LT\\.DIAM\\(ISPC\\)\\)THEN[\\s\\S]{0,120}?DG\\(K\\)=DIAM\\(ISPC\\)\\-DBH\\(K\\)"
+ },
+ {
+  "id": "smdg-cs-regent-391-391",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite cs/regent.f:391",
+  "file": "cs/regent.f",
+  "regex": "CALL[\\s&$>]*DGBND\\(ISPC,DBH\\(K\\),DG\\(K\\)\\)"
+ },
+ {
+  "id": "smdg-ls-regent-291-392",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ls/regent.f:291-392",
+  "file": "ls/regent.f",
+  "regex": "IF\\(D\\.GE\\.XMX\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*23[\\s\\S]{0,120}?HK=H[\\s&$>]*\\+[\\s&$>]*HTG\\(K\\)[\\s\\S]{0,1581}?IF\\(DBH\\(K\\)\\.LT\\.DIAM\\(ISPC\\)[\\s&$>]*\\.OR\\.[\\s&$>]*HK\\.LT\\.4\\.5\\)[\\s&$>]*DBH\\(K\\)=DIAM\\(ISPC\\)[\\s\\S]{0,120}?DBH\\(K\\)=DBH\\(K\\)\\+0\\.001\\*HK[\\s\\S]{0,1810}?DG\\(K\\)=DIAM\\(ISPC\\)\\-DBH\\(K\\)[\\s\\S]{0,208}?CALL[\\s&$>]*DGBND\\(ISPC,DBH\\(K\\),DG\\(K\\)\\)"
+ },
+ {
+  "id": "smdg-ne-regent-289-390",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ne/regent.f:289-390",
+  "file": "ne/regent.f",
+  "regex": "IF\\(D\\.GE\\.XMX\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*23[\\s\\S]{0,120}?HK=H[\\s&$>]*\\+[\\s&$>]*HTG\\(K\\)[\\s\\S]{0,1581}?IF\\(DBH\\(K\\)\\.LT\\.DIAM\\(ISPC\\)[\\s&$>]*\\.OR\\.[\\s&$>]*HK\\.LT\\.4\\.5\\)[\\s&$>]*DBH\\(K\\)=DIAM\\(ISPC\\)[\\s\\S]{0,120}?DBH\\(K\\)=DBH\\(K\\)\\+0\\.001\\*HK[\\s\\S]{0,1811}?DG\\(K\\)=DIAM\\(ISPC\\)\\-DBH\\(K\\)[\\s\\S]{0,208}?CALL[\\s&$>]*DGBND\\(ISPC,DBH\\(K\\),DG\\(K\\)\\)"
+ },
+ {
+  "id": "smdg-canada-on-regent-292-393",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite canada/on/regent.f:292-393",
+  "file": "canada/on/regent.f",
+  "regex": "IF\\(D\\.GE\\.XMX\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*23[\\s\\S]{0,120}?HK=H[\\s&$>]*\\+[\\s&$>]*HTG\\(K\\)[\\s\\S]{0,1583}?IF\\(DBH\\(K\\)\\.LT\\.DIAM\\(ISPC\\)[\\s&$>]*\\.OR\\.[\\s&$>]*HK\\.LT\\.4\\.5\\)[\\s&$>]*DBH\\(K\\)=DIAM\\(ISPC\\)[\\s\\S]{0,120}?DBH\\(K\\)=DBH\\(K\\)\\+0\\.001\\*HK[\\s\\S]{0,1813}?DG\\(K\\)=DIAM\\(ISPC\\)\\-DBH\\(K\\)[\\s\\S]{0,208}?CALL[\\s&$>]*DGBND\\(ISPC,DBH\\(K\\),DG\\(K\\)\\)"
+ },
+ {
+  "id": "smdg-cs-regent-292-294",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite cs/regent.f:292-294",
+  "file": "cs/regent.f",
+  "regex": "IF\\(HK[\\s&$>]*\\.LE\\.[\\s&$>]*4\\.5\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DG\\(K\\)=0\\.0[\\s\\S]{0,120}?DBH\\(K\\)=D\\+0\\.001\\*HK"
+ },
+ {
+  "id": "smdg-ca-regent-94-95",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ca/regent.f:94-95",
+  "file": "ca/regent.f",
+  "regex": "DATA[\\s&$>]*XMAX/[\\s&$>]*22\\*4\\.0,[\\s&$>]*10\\.0,[\\s&$>]*26\\*4\\.0,[\\s&$>]*10\\.0/,XMIN/MAXSP\\*2\\.0/[\\s\\S]{0,120}?DATA[\\s&$>]*DGMIN/22\\*3\\.0,[\\s&$>]*7\\.0,[\\s&$>]*26\\*3\\.0,[\\s&$>]*7\\.0/"
+ },
+ {
+  "id": "smdg-ca-regent-264-293",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ca/regent.f:264-293",
+  "file": "ca/regent.f",
+  "regex": "BX=HT2\\(ISPC\\)[\\s\\S]{0,120}?IF\\(IABFLG\\(ISPC\\)\\.EQ\\.1\\)[\\s&$>]*THEN[\\s\\S]{0,258}?DKK=D[\\s\\S]{0,133}?DKK=\\(BX/\\(ALOG\\(H\\-4\\.5\\)\\-AX\\)\\)\\-1\\.0[\\s\\S]{0,779}?DKK=D[\\s\\S]{0,135}?CALL[\\s&$>]*HTDBH[\\s&$>]*\\(IFOR,ISPC,DKK,H,1\\)"
+ },
+ {
+  "id": "smdg-ca-regent-321-328",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ca/regent.f:321-328",
+  "file": "ca/regent.f",
+  "regex": "IF\\(ISPC\\.EQ\\.23[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC\\.EQ\\.50\\)[\\s&$>]*THEN[\\s\\S]{0,120}?XDWT=\\(D\\-XMN\\)/\\(DGMIN\\(ISPC\\)\\-XMN\\)[\\s\\S]{0,120}?IF\\(D\\.LE\\.XMN\\)[\\s&$>]*XDWT=0\\.0[\\s\\S]{0,135}?XDWT=\\(D\\-1\\.5\\)/1\\.5[\\s\\S]{0,120}?IF\\(D\\.LE\\.1\\.5\\)[\\s&$>]*XDWT=0\\.0[\\s\\S]{0,120}?IF\\(D\\.GE\\.3\\.0\\)[\\s&$>]*XDWT=1\\.0"
+ },
+ {
+  "id": "smdg-oc-regent-284-379",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite oc/regent.f:284-379",
+  "file": "oc/regent.f",
+  "regex": "IF\\(D\\.GE\\.DGMIN\\(ISPC\\)\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*23[\\s\\S]{0,120}?HK=H[\\s&$>]*\\+[\\s&$>]*HTG\\(K\\)[\\s\\S]{0,1559}?IF\\(DBH\\(K\\)\\.LT\\.DIAM\\(ISPC\\)\\)[\\s&$>]*DBH\\(K\\)=DIAM\\(ISPC\\)[\\s\\S]{0,120}?DBH\\(K\\)=DBH\\(K\\)\\+0\\.001\\*HK[\\s\\S]{0,1794}?DG\\(K\\)=DIAM\\(ISPC\\)\\-DBH\\(K\\)[\\s\\S]{0,208}?CALL[\\s&$>]*DGBND\\(ISPC,DBH\\(K\\),DG\\(K\\)\\)"
+ },
+ {
+  "id": "smdg-ca-regent-340-347",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ca/regent.f:340-347",
+  "file": "ca/regent.f",
+  "regex": "IF\\(\\(DBH\\(K\\)\\+DG\\(K\\)\\)\\.LT\\.DIAM\\(ISPC\\)\\)THEN[\\s\\S]{0,120}?DG\\(K\\)=DIAM\\(ISPC\\)\\-DBH\\(K\\)[\\s\\S]{0,208}?CALL[\\s&$>]*DGBND\\(ISPC,DBH\\(K\\),DG\\(K\\)\\)"
+ },
+ {
+  "id": "smdg-nc-regent-249-268",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite nc/regent.f:249-268",
+  "file": "nc/regent.f",
+  "regex": "DK=BX/\\(ALOG\\(HK\\-4\\.5\\)\\-AX\\)\\-1\\.0[\\s\\S]{0,120}?IF\\(H[\\s&$>]*\\.LE\\.[\\s&$>]*4\\.5\\)[\\s&$>]*THEN[\\s\\S]{0,453}?IF\\(\\.NOT\\.LHTDRG\\(ISPC\\)[\\s&$>]*\\.OR\\.[\\s&$>]*\\(LHTDRG\\(ISPC\\)[\\s&$>]*\\.AND\\.[\\s&$>]*IABFLG\\(ISPC\\)\\.EQ\\.1\\)\\)THEN[\\s\\S]{0,120}?CALL[\\s&$>]*HTDBH[\\s&$>]*\\(IFOR,ISPC,DK,HK,1\\)[\\s\\S]{0,148}?DKK=D[\\s\\S]{0,133}?CALL[\\s&$>]*HTDBH[\\s&$>]*\\(IFOR,ISPC,DKK,H,1\\)"
+ },
+ {
+  "id": "smdg-nc-regent-290-297",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite nc/regent.f:290-297",
+  "file": "nc/regent.f",
+  "regex": "IF\\(DK\\.LT\\.0\\.[\\s&$>]*\\.OR\\.[\\s&$>]*DKK\\.LT\\.0\\.\\)THEN[\\s\\S]{0,120}?DG\\(K\\)=HTG\\(K\\)\\*0\\.2\\*BARK\\*XRDGRO[\\s\\S]{0,120}?DK=D\\+DG\\(K\\)[\\s\\S]{0,135}?DGSM=\\(DK\\-DKK\\)\\*BARK\\*XRDGRO[\\s\\S]{0,136}?IF\\(DG\\(K\\)\\.LT\\.0\\.\\)[\\s&$>]*DG\\(K\\)=0\\.[\\s\\S]{0,120}?IF\\(DGSM\\.LT\\.0\\.\\)[\\s&$>]*DGSM=0\\."
+ },
+ {
+  "id": "smdg-nc-regent-305-317",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite nc/regent.f:305-317",
+  "file": "nc/regent.f",
+  "regex": "DDS[\\s&$>]*=[\\s&$>]*DGSM\\*\\(2\\.0\\*BARK\\*D\\+DGSM\\)\\*SCALE2[\\s\\S]{0,120}?IF\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*12\\)[\\s&$>]*THEN[\\s\\S]{0,215}?IF\\(D[\\s&$>]*\\.LE\\.[\\s&$>]*XMN\\)[\\s&$>]*XDWT[\\s&$>]*=[\\s&$>]*0\\.0[\\s\\S]{0,120}?DGLT[\\s&$>]*=[\\s&$>]*DG\\(K\\)[\\s\\S]{0,120}?DG\\(K\\)[\\s&$>]*=[\\s&$>]*DGSM\\*\\(1\\.0\\-XDWT\\)\\+DGLT\\*XDWT[\\s\\S]{0,371}?DG\\(K\\)=SQRT\\(\\(D\\*BARK\\)\\*\\*2\\.0\\+DDS\\)\\-BARK\\*D"
+ },
+ {
+  "id": "smdg-nc-regent-306-311",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite nc/regent.f:306-311",
+  "file": "nc/regent.f",
+  "regex": "IF\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*12\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DGSM[\\s&$>]*=[\\s&$>]*SQRT\\(\\(D\\*BARK\\)\\*\\*2\\.0\\+DDS\\)\\-BARK\\*D[\\s\\S]{0,120}?XDWT[\\s&$>]*=[\\s&$>]*\\(D\\-XMN\\)/\\(DGMIN\\(ISPC\\)\\-XMN\\)[\\s\\S]{0,120}?IF\\(D[\\s&$>]*\\.LE\\.[\\s&$>]*XMN\\)[\\s&$>]*XDWT[\\s&$>]*=[\\s&$>]*0\\.0[\\s\\S]{0,120}?DGLT[\\s&$>]*=[\\s&$>]*DG\\(K\\)[\\s\\S]{0,120}?DG\\(K\\)[\\s&$>]*=[\\s&$>]*DGSM\\*\\(1\\.0\\-XDWT\\)\\+DGLT\\*XDWT"
+ },
+ {
+  "id": "smdg-nc-regent-320-327",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite nc/regent.f:320-327",
+  "file": "nc/regent.f",
+  "regex": "IF\\(\\(DBH\\(K\\)\\+DG\\(K\\)\\)\\.LT\\.DIAM\\(ISPC\\)\\)THEN[\\s\\S]{0,120}?DG\\(K\\)=DIAM\\(ISPC\\)\\-DBH\\(K\\)[\\s\\S]{0,208}?CALL[\\s&$>]*DGBND\\(ISPC,DBH\\(K\\),DG\\(K\\)\\)"
+ },
+ {
+  "id": "smdg-sn-regent-283-322",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite sn/regent.f:283-322",
+  "file": "sn/regent.f",
+  "regex": "IF\\(D\\.GE\\.3\\.0\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*23[\\s\\S]{0,120}?HK=H[\\s&$>]*\\+[\\s&$>]*HTG\\(K\\)[\\s\\S]{0,493}?DKK=\\(BX/\\(ALOG\\(HK\\-4\\.5\\)\\-AX\\)\\)\\-1\\.0[\\s\\S]{0,120}?IF\\(H[\\s&$>]*\\.LE\\.[\\s&$>]*4\\.5\\)[\\s&$>]*THEN[\\s\\S]{0,717}?DK=D[\\s\\S]{0,135}?CALL[\\s&$>]*HTDBH[\\s&$>]*\\(IFOR,ISPC,DK,H,1\\)"
+ },
+ {
+  "id": "smdg-sn-regent-300-322",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite sn/regent.f:300-322",
+  "file": "sn/regent.f",
+  "regex": "DKK=\\(BX/\\(ALOG\\(HK\\-4\\.5\\)\\-AX\\)\\)\\-1\\.0[\\s\\S]{0,120}?IF\\(H[\\s&$>]*\\.LE\\.[\\s&$>]*4\\.5\\)[\\s&$>]*THEN[\\s\\S]{0,555}?IF\\(\\.NOT\\.LHTDRG\\(ISPC\\)[\\s&$>]*\\.OR\\.[\\s&$>]*\\(LHTDRG\\(ISPC\\)[\\s&$>]*\\.AND\\.[\\s&$>]*IABFLG\\(ISPC\\)\\.EQ\\.1\\)\\)THEN[\\s\\S]{0,120}?CALL[\\s&$>]*HTDBH[\\s&$>]*\\(IFOR,ISPC,DKK,HK,1\\)[\\s\\S]{0,150}?DK=D[\\s\\S]{0,135}?CALL[\\s&$>]*HTDBH[\\s&$>]*\\(IFOR,ISPC,DK,H,1\\)"
+ },
+ {
+  "id": "smdg-sn-regent-97-97",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite sn/regent.f:97",
+  "file": "sn/regent.f",
+  "regex": "DATA[\\s&$>]*DGMAX/[\\s&$>]*MAXSP\\*5\\.0[\\s&$>]*/"
+ },
+ {
+  "id": "smdg-sn-regent-99-99",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite sn/regent.f:99",
+  "file": "sn/regent.f",
+  "regex": "DATA[\\s&$>]*REGYR/5\\.0/"
+ },
+ {
+  "id": "smdg-sn-regent-134-134",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite sn/regent.f:134",
+  "file": "sn/regent.f",
+  "regex": "SCALE=[\\s&$>]*FNT/REGYR"
+ },
+ {
+  "id": "smdg-sn-regent-154-154",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite sn/regent.f:154",
+  "file": "sn/regent.f",
+  "regex": "DGMX[\\s&$>]*=[\\s&$>]*DGMAX\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*SCALE"
+ },
+ {
+  "id": "smdg-sn-regent-344-360",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite sn/regent.f:344-360",
+  "file": "sn/regent.f",
+  "regex": "IF\\(DK\\.LT\\.0\\.0[\\s&$>]*\\.OR\\.[\\s&$>]*DKK\\.LT\\.0\\.0\\)THEN[\\s\\S]{0,120}?DG\\(K\\)=HTG\\(K\\)\\*0\\.2\\*BARK\\*XRDGRO[\\s\\S]{0,281}?IF\\(DG\\(K\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.0\\)[\\s&$>]*DG\\(K\\)=0\\.1[\\s\\S]{0,120}?IF[\\s&$>]*\\(DG\\(K\\)[\\s&$>]*\\.GT\\.[\\s&$>]*DGMX\\)[\\s&$>]*DG\\(K\\)=DGMX[\\s\\S]{0,308}?DDS=DG\\(K\\)\\*\\(2\\.0\\*BARK\\*D\\+DG\\(K\\)\\)\\*SCALE2[\\s\\S]{0,120}?DG\\(K\\)=SQRT\\(\\(D\\*BARK\\)\\*\\*2\\.0\\+DDS\\)\\-BARK\\*D"
+ },
+ {
+  "id": "smdg-sn-regent-363-370",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite sn/regent.f:363-370",
+  "file": "sn/regent.f",
+  "regex": "IF\\(\\(DBH\\(K\\)\\+DG\\(K\\)\\)\\.LT\\.DIAM\\(ISPC\\)\\)THEN[\\s\\S]{0,120}?DG\\(K\\)=DIAM\\(ISPC\\)\\-DBH\\(K\\)[\\s\\S]{0,208}?CALL[\\s&$>]*DGBND\\(ISPC,DBH\\(K\\),DG\\(K\\)\\)"
+ },
+ {
+  "id": "smdg-ak-regent-155-160",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ak/regent.f:155-160",
+  "file": "ak/regent.f",
+  "regex": "DATA[\\s&$>]*DGMAX[\\s&$>]*/5\\.0,[\\s&$>]*5\\.0,[\\s&$>]*5\\.0,[\\s&$>]*3\\.0,[\\s&$>]*3\\.0,[\\s&$>]*3\\.0,[\\s&$>]*3\\.0,[\\s&$>]*5\\.0,[\\s&$>]*5\\.0,[\\s&$>]*5\\.0,[\\s&$>]*5\\.0,[\\s&$>]*5\\.0,[\\s&$>]*3\\.0,[\\s&$>]*3\\.0,[\\s&$>]*3\\.0,[\\s&$>]*3\\.0,[\\s&$>]*3\\.0,[\\s&$>]*3\\.0,[\\s&$>]*3\\.0,[\\s&$>]*3\\.0,[\\s&$>]*3\\.0,[\\s&$>]*3\\.0,[\\s&$>]*3\\.0/"
+ },
+ {
+  "id": "smdg-ak-regent-342-342",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ak/regent.f:342",
+  "file": "ak/regent.f",
+  "regex": "IF\\(D\\.GE\\.DGMAX\\(ISPC\\)\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*23"
+ },
+ {
+  "id": "smdg-ak-regent-420-420",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ak/regent.f:420",
+  "file": "ak/regent.f",
+  "regex": "IF\\(DGSM[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.0\\)[\\s&$>]*DGSM=0\\.0"
+ },
+ {
+  "id": "smdg-ak-regent-414-432",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ak/regent.f:414-432",
+  "file": "ak/regent.f",
+  "regex": "IF\\(DK\\.LT\\.0\\.0[\\s&$>]*\\.OR\\.[\\s&$>]*DKK\\.LT\\.0\\.0\\)THEN[\\s\\S]{0,120}?DG\\(K\\)=HTG\\(K\\)\\*0\\.2\\*BARK\\*XRDGRO[\\s\\S]{0,214}?IF\\(DGSM[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.0\\)[\\s&$>]*DGSM=0\\.0[\\s\\S]{0,410}?DDS=\\(DGSM\\*\\(2\\.0\\*BARK\\*D\\+DGSM\\)\\)[\\s&$>]*\\*[\\s&$>]*SCALE2[\\s\\S]{0,166}?DGLT[\\s&$>]*=[\\s&$>]*DG\\(K\\)[\\s\\S]{0,120}?DG\\(K\\)[\\s&$>]*=[\\s&$>]*DGSM\\*\\(1\\.0\\-XDWT\\)[\\s&$>]*\\+[\\s&$>]*XDWT\\*DGLT"
+ },
+ {
+  "id": "smdg-ak-regent-437-444",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ak/regent.f:437-444",
+  "file": "ak/regent.f",
+  "regex": "IF\\(\\(DBH\\(K\\)\\+DG\\(K\\)\\)\\.LT\\.DIAM\\(ISPC\\)\\)THEN[\\s\\S]{0,120}?DG\\(K\\)=DIAM\\(ISPC\\)\\-DBH\\(K\\)[\\s\\S]{0,208}?CALL[\\s&$>]*DGBND\\(ISPC,DBH\\(K\\),DG\\(K\\)\\)"
+ },
+ {
+  "id": "smdg-bm-regent-388-390",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite bm/regent.f:388-390",
+  "file": "bm/regent.f",
+  "regex": "BKPT[\\s&$>]*=[\\s&$>]*3\\.[\\s\\S]{0,120}?IF\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*6\\)BKPT=99\\.[\\s\\S]{0,120}?IF\\(D\\.GE\\.BKPT\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*23"
+ },
+ {
+  "id": "smdg-bm-regent-396-536",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite bm/regent.f:396-536",
+  "file": "bm/regent.f",
+  "regex": "SELECT[\\s&$>]*CASE\\(ISPC\\)[\\s\\S]{0,120}?CASE\\(7\\)[\\s\\S]{0,1903}?IF\\(TPCCF\\.LT\\.25\\.0\\)[\\s&$>]*TPCCF=25\\.0[\\s\\S]{0,122}?CR[\\s&$>]*=[\\s&$>]*REAL\\(ICR\\(K\\)\\)[\\s\\S]{0,2601}?DKK=D[\\s\\S]{0,135}?CALL[\\s&$>]*HTDBH[\\s&$>]*\\(IFOR,ISPC,DKK,H,1\\)"
+ },
+ {
+  "id": "smdg-bm-regent-126-128",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite bm/regent.f:126-128",
+  "file": "bm/regent.f",
+  "regex": "DATA[\\s&$>]*DGMAX/[\\s&$>]*2\\.8,[\\s&$>]*2\\.8,[\\s&$>]*2\\.4,[\\s&$>]*3\\.6,[\\s&$>]*2\\.5,[\\s&$>]*2\\.0,[\\s&$>]*3\\.5,[\\s&$>]*3\\.6,[\\s&$>]*3\\.6,[\\s&$>]*2\\.8,[\\s&$>]*2\\.8,[\\s&$>]*2\\.8,[\\s&$>]*5\\.0,[\\s&$>]*5\\.0,[\\s&$>]*2\\.5,[\\s&$>]*5\\.0,[\\s&$>]*2\\.8,[\\s&$>]*5\\.0/"
+ },
+ {
+  "id": "smdg-bm-regent-142-142",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite bm/regent.f:142",
+  "file": "bm/regent.f",
+  "regex": "DATA[\\s&$>]*REGYR/10\\.0/"
+ },
+ {
+  "id": "smdg-bm-regent-187-187",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite bm/regent.f:187",
+  "file": "bm/regent.f",
+  "regex": "SCALE=FNT/REGYR"
+ },
+ {
+  "id": "smdg-bm-regent-238-239",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite bm/regent.f:238-239",
+  "file": "bm/regent.f",
+  "regex": "DGMX[\\s&$>]*=[\\s&$>]*DGMAX\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*SCALE[\\s\\S]{0,120}?IF\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*11\\)DGMX=FINT\\*0\\.2"
+ },
+ {
+  "id": "smdg-bm-regent-610-612",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite bm/regent.f:610-612",
+  "file": "bm/regent.f",
+  "regex": "IF\\(ISPC\\.EQ\\.11[\\s&$>]*\\.AND\\.[\\s&$>]*\\(DBH\\(K\\)\\+DG\\(K\\)\\)\\.LT\\.DIAM\\(ISPC\\)\\)THEN[\\s\\S]{0,120}?DG\\(K\\)=DIAM\\(ISPC\\)\\-DBH\\(K\\)"
+ },
+ {
+  "id": "smdg-bm-regent-565-616",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite bm/regent.f:565-616",
+  "file": "bm/regent.f",
+  "regex": "IF\\(H[\\s&$>]*\\.LT\\.[\\s&$>]*4\\.5[\\s&$>]*\\)DKK[\\s&$>]*=[\\s&$>]*D[\\s\\S]{0,120}?BARK=BRATIO\\(ISPC,D,H\\)[\\s\\S]{0,1053}?CASE[\\s&$>]*DEFAULT[\\s\\S]{0,120}?IF\\(DK\\.LT\\.0\\.0[\\s&$>]*\\.OR\\.[\\s&$>]*DKK\\.LT\\.0\\.0\\)THEN[\\s\\S]{0,691}?DDS[\\s&$>]*=[\\s&$>]*DG\\(K\\)\\*\\(2\\.0\\*BARK\\*D\\+DG\\(K\\)\\)\\*SCALE2[\\s\\S]{0,120}?DG\\(K\\)[\\s&$>]*=[\\s&$>]*SQRT\\(\\(D\\*BARK\\)\\*\\*2\\.0[\\s&$>]*\\+[\\s&$>]*DDS\\)\\-BARK\\*D"
+ },
+ {
+  "id": "smdg-bm-regent-617-624",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite bm/regent.f:617-624",
+  "file": "bm/regent.f",
+  "regex": "IF\\(\\(DBH\\(K\\)\\+DG\\(K\\)\\)\\.LT\\.DIAM\\(ISPC\\)\\)THEN[\\s\\S]{0,120}?DG\\(K\\)=DIAM\\(ISPC\\)\\-DBH\\(K\\)[\\s\\S]{0,208}?CALL[\\s&$>]*DGBND\\(ISPC,DBH\\(K\\),DG\\(K\\)\\)"
+ },
+ {
+  "id": "smdg-ec-regent-386-467",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ec/regent.f:386-467",
+  "file": "ec/regent.f",
+  "regex": "SELECT[\\s&$>]*CASE[\\s&$>]*\\(ISPC\\)[\\s\\S]{0,150}?CASE\\(11,13:15,17:30,32\\)[\\s\\S]{0,762}?IF\\(DKK[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.0\\)[\\s&$>]*DK=D[\\s\\S]{0,120}?IF\\(DK[\\s&$>]*\\.LT\\.[\\s&$>]*DK\\)[\\s&$>]*DKK=DK\\+\\.01[\\s\\S]{0,1427}?DKK=D[\\s\\S]{0,133}?CALL[\\s&$>]*HTDBH\\(IFOR,ISPC,DKK,H,1\\)"
+ },
+ {
+  "id": "smdg-ec-regent-153-158",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ec/regent.f:153-158",
+  "file": "ec/regent.f",
+  "regex": "DATA[\\s&$>]*DGMAX/[\\s&$>]*2\\.8,[\\s&$>]*2\\.8,[\\s&$>]*2\\.4,[\\s&$>]*3\\.6,[\\s&$>]*2\\.5,[\\s&$>]*2\\.5,[\\s&$>]*3\\.5,[\\s&$>]*3\\.6,[\\s&$>]*3\\.6,[\\s&$>]*2\\.8,[\\s&$>]*5\\.0,[\\s&$>]*2\\.8,[\\s&$>]*5\\.0,[\\s&$>]*5\\.0,[\\s&$>]*5\\.0,[\\s&$>]*2\\.5,[\\s&$>]*5\\.0,[\\s&$>]*5\\.0,[\\s&$>]*5\\.0,[\\s&$>]*5\\.0,[\\s&$>]*5\\.0,[\\s&$>]*5\\.0,[\\s&$>]*5\\.0,[\\s&$>]*5\\.0,[\\s&$>]*5\\.0,[\\s&$>]*5\\.0,[\\s&$>]*5\\.0,[\\s&$>]*5\\.0,[\\s&$>]*5\\.0,[\\s&$>]*5\\.0,[\\s&$>]*2\\.8,[\\s&$>]*5\\.0/"
+ },
+ {
+  "id": "smdg-ec-regent-267-267",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ec/regent.f:267",
+  "file": "ec/regent.f",
+  "regex": "DGMX[\\s&$>]*=[\\s&$>]*DGMAX\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*SCALE"
+ },
+ {
+  "id": "smdg-ec-regent-491-518",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ec/regent.f:491-518",
+  "file": "ec/regent.f",
+  "regex": "IF\\(DK\\.LT\\.0\\.0[\\s&$>]*\\.OR\\.[\\s&$>]*DKK\\.LT\\.0\\.0\\)THEN[\\s\\S]{0,120}?DG\\(K\\)=HTG\\(K\\)\\*0\\.2\\*BARK\\*XRDGRO[\\s\\S]{0,434}?CASE\\(20:30,32\\)[\\s\\S]{0,120}?IF\\(LHTDRG\\(ISPC\\)[\\s&$>]*\\.AND\\.[\\s&$>]*IABFLG\\(ISPC\\)\\.EQ\\.0\\)[\\s&$>]*DG\\(K\\)=0\\.1\\*HTG\\(K\\)\\*XRDGRO[\\s\\S]{0,499}?DDS=DG\\(K\\)\\*\\(2\\.0\\*BARK\\*D\\+DG\\(K\\)\\)\\*SCALE2[\\s\\S]{0,120}?DG\\(K\\)=SQRT\\(\\(D\\*BARK\\)\\*\\*2\\.0\\+DDS\\)\\-BARK\\*D"
+ },
+ {
+  "id": "smdg-ec-regent-520-534",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ec/regent.f:520-534",
+  "file": "ec/regent.f",
+  "regex": "IF\\(\\(DBH\\(K\\)\\+DG\\(K\\)\\)\\.LT\\.DIAM\\(ISPC\\)\\)THEN[\\s\\S]{0,120}?DG\\(K\\)=DIAM\\(ISPC\\)\\-DBH\\(K\\)[\\s\\S]{0,166}?HTNEW=HT\\(I\\)\\+HTG\\(I\\)[\\s\\S]{0,425}?CALL[\\s&$>]*DGBND\\(ISPC,DBH\\(K\\),DG\\(K\\)\\)"
+ },
+ {
+  "id": "smdg-cr-regent-201-201",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite cr/regent.f:201",
+  "file": "cr/regent.f",
+  "regex": "BKPT=BREAK\\(ISPC\\)"
+ },
+ {
+  "id": "smdg-cr-regent-342-342",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite cr/regent.f:342",
+  "file": "cr/regent.f",
+  "regex": "IF\\(D\\.GE\\.BKPT\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*23"
+ },
+ {
+  "id": "smdg-ut-regent-194-194",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ut/regent.f:194",
+  "file": "ut/regent.f",
+  "regex": "BKPT=BREAK\\(ISPC\\)"
+ },
+ {
+  "id": "smdg-ut-regent-381-381",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ut/regent.f:381",
+  "file": "ut/regent.f",
+  "regex": "IF\\(D\\.GE\\.BKPT\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*23"
+ },
+ {
+  "id": "smdg-cr-regent-351-388",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite cr/regent.f:351-388",
+  "file": "cr/regent.f",
+  "regex": "IF\\(ISPC\\.EQ\\.13[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC\\.EQ\\.36\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DK=\\(HK\\-8\\.31485\\+\\.59200\\*7\\.\\)/3\\.03659[\\s\\S]{0,551}?IF\\(H[\\s&$>]*\\.LT\\.[\\s&$>]*4\\.5\\)[\\s&$>]*DKK=D[\\s\\S]{0,158}?BX=HT2\\(ISPC\\)[\\s\\S]{0,340}?DKK=D[\\s\\S]{0,135}?DKK=\\(BX/\\(ALOG\\(H\\-4\\.5\\)\\-AX\\)\\)\\-1\\.0"
+ },
+ {
+  "id": "smdg-ut-regent-387-479",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ut/regent.f:387-479",
+  "file": "ut/regent.f",
+  "regex": "SELECT[\\s&$>]*CASE\\(ISPC\\)[\\s\\S]{0,120}?CASE\\(10\\)[\\s\\S]{0,1153}?IF\\(DK[\\s&$>]*\\.LT\\.[\\s&$>]*DKK\\)[\\s&$>]*DK=DKK\\+\\.01[\\s\\S]{0,489}?IF\\(\\.NOT\\.LHTDRG\\(ISPC\\)[\\s&$>]*\\.OR\\.[\\s&$>]*\\(LHTDRG\\(ISPC\\)[\\s&$>]*\\.AND\\.[\\s&$>]*IABFLG\\(ISPC\\)\\.EQ\\.1\\)\\)THEN[\\s\\S]{0,1427}?DKK=D[\\s\\S]{0,137}?DKK=\\(BX/\\(ALOG\\(H\\-4\\.5\\)\\-AX\\)\\)\\-1\\.0"
+ },
+ {
+  "id": "smdg-cr-regent-107-110",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite cr/regent.f:107-110",
+  "file": "cr/regent.f",
+  "regex": "DATA[\\s&$>]*DGMAX/[\\s&$>]*3\\.6,[\\s&$>]*3\\.6,[\\s&$>]*2\\.4,[\\s&$>]*3\\.6,[\\s&$>]*3\\.6,[\\s&$>]*3\\.0,[\\s&$>]*3\\.0,[\\s&$>]*3\\.0,[\\s&$>]*2\\.0,[\\s&$>]*2\\.8,[\\s&$>]*3\\.5,[\\s&$>]*2\\.0,[\\s&$>]*2\\.8,[\\s&$>]*2\\.8,[\\s&$>]*3\\.5,[\\s&$>]*2\\.0,[\\s&$>]*3\\.6,[\\s&$>]*3\\.6,[\\s&$>]*3\\.6,[\\s&$>]*2\\.5,[\\s&$>]*2\\.5,[\\s&$>]*2\\.5,[\\s&$>]*2\\.0,[\\s&$>]*2\\.0,[\\s&$>]*2\\.0,[\\s&$>]*2\\.0,[\\s&$>]*2\\.0,[\\s&$>]*2\\.5,[\\s&$>]*2\\.0,[\\s&$>]*2\\.0,"
+ },
+ {
+  "id": "smdg-cr-regent-170-170",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite cr/regent.f:170",
+  "file": "cr/regent.f",
+  "regex": "SCALE=FNT/REGYR"
+ },
+ {
+  "id": "smdg-cr-regent-226-226",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite cr/regent.f:226",
+  "file": "cr/regent.f",
+  "regex": "DGMX[\\s&$>]*=[\\s&$>]*DGMAX\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*SCALE"
+ },
+ {
+  "id": "smdg-ut-regent-100-104",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ut/regent.f:100-104",
+  "file": "ut/regent.f",
+  "regex": "DATA[\\s&$>]*DGMAX/[\\s&$>]*2\\.8,[\\s&$>]*[\\s&$>]*2\\.8,[\\s&$>]*[\\s&$>]*2\\.4,[\\s&$>]*[\\s&$>]*3\\.6,[\\s&$>]*[\\s&$>]*3\\.6,[\\s&$>]*[\\s&$>]*2\\.5,[\\s&$>]*[\\s&$>]*3\\.5,[\\s&$>]*[\\s&$>]*3\\.6,[\\s&$>]*[\\s&$>]*3\\.6,[\\s&$>]*[\\s&$>]*2\\.8,[\\s&$>]*2\\.0,[\\s&$>]*[\\s&$>]*2\\.0,[\\s&$>]*[\\s&$>]*2\\.0,[\\s&$>]*[\\s&$>]*2\\.0,[\\s&$>]*[\\s&$>]*2\\.0,[\\s&$>]*[\\s&$>]*2\\.0,[\\s&$>]*[\\s&$>]*2\\.0,[\\s&$>]*[\\s&$>]*2\\.5,[\\s&$>]*[\\s&$>]*2\\.5,[\\s&$>]*[\\s&$>]*2\\.0,[\\s&$>]*2\\.0,[\\s&$>]*[\\s&$>]*2\\.5,[\\s&$>]*[\\s&$>]*2\\.8,[\\s&$>]*[\\s&$>]*2\\.0/"
+ },
+ {
+  "id": "smdg-ut-regent-156-156",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ut/regent.f:156",
+  "file": "ut/regent.f",
+  "regex": "SCALE=FNT/REGYR"
+ },
+ {
+  "id": "smdg-ut-regent-218-218",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ut/regent.f:218",
+  "file": "ut/regent.f",
+  "regex": "DGMX[\\s&$>]*=[\\s&$>]*DGMAX\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*SCALE"
+ },
+ {
+  "id": "smdg-cr-regent-403-417",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite cr/regent.f:403-417",
+  "file": "cr/regent.f",
+  "regex": "IF\\(DK\\.LT\\.0\\.0[\\s&$>]*\\.OR\\.[\\s&$>]*DKK\\.LT\\.0\\.0\\)THEN[\\s\\S]{0,120}?DG\\(K\\)=HTG\\(K\\)\\*0\\.2\\*BARK\\*XRDGRO[\\s\\S]{0,213}?IF\\(DG\\(K\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.0\\)[\\s&$>]*DG\\(K\\)=0\\.0[\\s\\S]{0,120}?IF[\\s&$>]*\\(DG\\(K\\)[\\s&$>]*\\.GT\\.[\\s&$>]*DGMX\\)[\\s&$>]*DG\\(K\\)=DGMX[\\s\\S]{0,309}?DDS[\\s&$>]*=[\\s&$>]*DG\\(K\\)\\*\\(2\\.0\\*BARK\\*D[\\s&$>]*\\+[\\s&$>]*DG\\(K\\)\\)\\*SCALE2[\\s\\S]{0,120}?DG\\(K\\)[\\s&$>]*=[\\s&$>]*SQRT\\(\\(D\\*BARK\\)\\*\\*2\\.0[\\s&$>]*\\+[\\s&$>]*DDS\\)[\\s&$>]*\\-[\\s&$>]*BARK\\*D"
+ },
+ {
+  "id": "smdg-ut-regent-520-552",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ut/regent.f:520-552",
+  "file": "ut/regent.f",
+  "regex": "IF\\(DK\\.LT\\.0\\.0[\\s&$>]*\\.OR\\.[\\s&$>]*DKK\\.LT\\.0\\.0\\)THEN[\\s\\S]{0,120}?DG\\(K\\)=HTG\\(K\\)\\*0\\.2\\*BARK\\*XRDGRO[\\s\\S]{0,659}?IF\\(DK\\.LT\\.0\\.0[\\s&$>]*\\.OR\\.[\\s&$>]*DKK\\.LT\\.0\\.0\\)THEN[\\s\\S]{0,120}?DG\\(K\\)=HTG\\(K\\)\\*0\\.2\\*BARK\\*XRDGRO[\\s\\S]{0,579}?DDS[\\s&$>]*=[\\s&$>]*DG\\(K\\)\\*\\(2\\.0\\*BARK\\*D[\\s&$>]*\\+[\\s&$>]*DG\\(K\\)\\)\\*SCALE2[\\s\\S]{0,120}?DG\\(K\\)[\\s&$>]*=[\\s&$>]*SQRT\\(\\(D\\*BARK\\)\\*\\*2\\.0[\\s&$>]*\\+[\\s&$>]*DDS\\)[\\s&$>]*\\-[\\s&$>]*BARK\\*D"
+ },
+ {
+  "id": "smdg-ut-regent-516-531",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ut/regent.f:516-531",
+  "file": "ut/regent.f",
+  "regex": "CASE\\(20,21\\)[\\s\\S]{0,120}?IF\\(H[\\s&$>]*\\.LT\\.[\\s&$>]*4\\.5[\\s&$>]*\\)DKK[\\s&$>]*=[\\s&$>]*D[\\s\\S]{0,307}?DK=D\\+DG\\(K\\)[\\s\\S]{0,137}?DG\\(K\\)=\\(DK\\-DKK\\)\\*BARK\\*XRDGRO[\\s\\S]{0,335}?IF\\(DG\\(K\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.0\\)[\\s&$>]*DG\\(K\\)=0\\.1[\\s\\S]{0,120}?IF[\\s&$>]*\\(DG\\(K\\)[\\s&$>]*\\.GT\\.[\\s&$>]*DGMX\\)[\\s&$>]*DG\\(K\\)=DGMX"
+ },
+ {
+  "id": "smdg-cr-regent-419-426",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite cr/regent.f:419-426",
+  "file": "cr/regent.f",
+  "regex": "IF\\(\\(DBH\\(K\\)\\+DG\\(K\\)\\)\\.LT\\.DIAM\\(ISPC\\)\\)THEN[\\s\\S]{0,120}?DG\\(K\\)=DIAM\\(ISPC\\)\\-DBH\\(K\\)[\\s\\S]{0,208}?CALL[\\s&$>]*DGBND\\(ISPC,DBH\\(K\\),DG\\(K\\)\\)"
+ },
+ {
+  "id": "smdg-ut-regent-554-560",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ut/regent.f:554-560",
+  "file": "ut/regent.f",
+  "regex": "IF\\(\\(DBH\\(K\\)\\+DG\\(K\\)\\)\\.LT\\.DIAM\\(ISPC\\)\\)THEN[\\s\\S]{0,120}?DG\\(K\\)=DIAM\\(ISPC\\)\\-DBH\\(K\\)"
+ },
+ {
+  "id": "smdg-so-regent-416-418",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite so/regent.f:416-418",
+  "file": "so/regent.f",
+  "regex": "BKPT[\\s&$>]*=[\\s&$>]*3\\.[\\s\\S]{0,120}?IF\\(ISPC\\.EQ\\.11\\)BKPT=99\\.[\\s\\S]{0,120}?IF\\(D\\.GE\\.BKPT\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*23"
+ },
+ {
+  "id": "smdg-so-regent-635-663",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite so/regent.f:635-663",
+  "file": "so/regent.f",
+  "regex": "CASE\\(9,27\\)[\\s\\S]{0,635}?XDWT=\\(D\\-1\\.5\\)/1\\.5[\\s\\S]{0,265}?DDS=DGSM\\*\\(2\\.0\\*BARK\\*D\\+DGSM\\)\\*SCALE2[\\s\\S]{0,120}?DGSM=SQRT\\(\\(D\\*BARK\\)\\*\\*2\\.0\\+DDS\\)\\-BARK\\*D[\\s\\S]{0,385}?DG\\(K\\)=DIAM\\(ISPC\\)\\-DBH\\(K\\)[\\s\\S]{0,275}?GO[\\s&$>]*TO[\\s&$>]*23"
+ },
+ {
+  "id": "smdg-so-regent-296-296",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite so/regent.f:296",
+  "file": "so/regent.f",
+  "regex": "JCR=INT\\(REAL\\(ICR\\(I\\)\\)/10\\.\\)"
+ },
+ {
+  "id": "smdg-so-regent-424-549",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite so/regent.f:424-549",
+  "file": "so/regent.f",
+  "regex": "SELECT[\\s&$>]*CASE\\(ISPC\\)[\\s\\S]{0,235}?CASE\\(1:8,10,12,13,32\\)[\\s\\S]{0,1468}?DKK=\\(H\\-4\\.5\\)\\*10\\./\\(SITEAR\\(ISPC\\)\\-4\\.5\\)[\\s\\S]{0,120}?IF\\(DKK[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*DKK=0\\.1[\\s\\S]{0,2240}?DK[\\s&$>]*=[\\s&$>]*RDCON\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*RDCR\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*CRCODE[\\s&$>]*\\+[\\s&$>]*RDLHT\\(ISPC\\)\\*ALHK[\\s&$>]*\\+[\\s&$>]*RDHT\\(ISPC\\)\\*HK[\\s&$>]*\\+[\\s&$>]*RDDUM\\(ISPC\\)\\*DDUM[\\s\\S]{0,120}?IF\\(DK[\\s&$>]*\\.LT\\.[\\s&$>]*DKK\\)[\\s&$>]*DK=DKK\\+\\.01"
+ },
+ {
+  "id": "smdg-so-regent-550-569",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite so/regent.f:550-569",
+  "file": "so/regent.f",
+  "regex": "IF\\(ISPC\\.EQ\\.11\\.OR\\.ISPC\\.EQ\\.16\\.OR\\.ISPC\\.EQ\\.24\\)GOTO[\\s&$>]*300[\\s\\S]{0,369}?IF\\(\\.NOT\\.LHTDRG\\(ISPC\\)[\\s&$>]*\\.OR\\.[\\s&$>]*\\(LHTDRG\\(ISPC\\)[\\s&$>]*\\.AND\\.[\\s&$>]*IABFLG\\(ISPC\\)\\.EQ\\.1\\)\\)THEN[\\s\\S]{0,120}?CALL[\\s&$>]*HTDBH[\\s&$>]*\\(IFOR,ISPC,DK,HK,1\\)[\\s\\S]{0,120}?IF\\(H[\\s&$>]*\\.LE\\.[\\s&$>]*4\\.5\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DKK=D[\\s\\S]{0,135}?CALL[\\s&$>]*HTDBH[\\s&$>]*\\(IFOR,ISPC,DKK,H,1\\)"
+ },
+ {
+  "id": "smdg-so-regent-630-631",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite so/regent.f:630-631",
+  "file": "so/regent.f",
+  "regex": "DDS=DG\\(K\\)\\*\\(2\\.0\\*BARK\\*D\\+DG\\(K\\)\\)\\*SCALE2[\\s\\S]{0,120}?DG\\(K\\)=SQRT\\(\\(D\\*BARK\\)\\*\\*2\\.0\\+DDS\\)\\-BARK\\*D"
+ },
+ {
+  "id": "smdg-so-regent-687-688",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite so/regent.f:687-688",
+  "file": "so/regent.f",
+  "regex": "DDS=\\(DG\\(K\\)\\*\\(2\\.0\\*BARK\\*D\\+DG\\(K\\)\\)\\)[\\s&$>]*\\*[\\s&$>]*SCALE2[\\s\\S]{0,120}?DG\\(K\\)=SQRT\\(\\(D\\*BARK\\)\\*\\*2\\.0\\+DDS\\)\\-BARK\\*D"
+ },
+ {
+  "id": "smdg-so-regent-103-108",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite so/regent.f:103-108",
+  "file": "so/regent.f",
+  "regex": "DATA[\\s&$>]*DGMAX[\\s&$>]*/[\\s&$>]*2\\.8,[\\s&$>]*2\\.8,[\\s&$>]*2\\.4,[\\s&$>]*3\\.6,[\\s&$>]*2\\.5,[\\s&$>]*2\\.5,[\\s&$>]*3\\.5,[\\s&$>]*3\\.6,[\\s&$>]*3\\.6,[\\s&$>]*2\\.8,[\\s&$>]*2\\.0,[\\s&$>]*3\\.6,[\\s&$>]*3\\.6,[\\s&$>]*3\\.6,[\\s&$>]*5\\.0,[\\s&$>]*2\\.8,[\\s&$>]*2\\.8,[\\s&$>]*2\\.5,[\\s&$>]*5\\.0,[\\s&$>]*5\\.0,[\\s&$>]*5\\.0,[\\s&$>]*5\\.0,[\\s&$>]*5\\.0,[\\s&$>]*2\\.5,[\\s&$>]*5\\.0,[\\s&$>]*5\\.0,[\\s&$>]*2\\.8,[\\s&$>]*5\\.0,[\\s&$>]*5\\.0,[\\s&$>]*5\\.0,[\\s&$>]*5\\.0,[\\s&$>]*2\\.4,[\\s&$>]*5\\.0/"
+ },
+ {
+  "id": "smdg-so-regent-253-263",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite so/regent.f:253-263",
+  "file": "so/regent.f",
+  "regex": "REGYR=5\\.[\\s\\S]{0,131}?REGYR=10\\.[\\s\\S]{0,132}?SCALE=FNT/REGYR[\\s\\S]{0,120}?SCALE2=YR/FNT[\\s\\S]{0,235}?DGMX[\\s&$>]*=[\\s&$>]*DGMAX\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*SCALE"
+ },
+ {
+  "id": "smdg-so-regent-264-264",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite so/regent.f:264",
+  "file": "so/regent.f",
+  "regex": "IF\\(ISPC\\.EQ\\.16\\)DGMX=FINT\\*0\\.2"
+ },
+ {
+  "id": "smdg-so-regent-683-685",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite so/regent.f:683-685",
+  "file": "so/regent.f",
+  "regex": "IF\\(ISPC\\.EQ\\.16\\.AND\\.\\(DBH\\(K\\)\\+DG\\(K\\)\\)\\.LT\\.DIAM\\(ISPC\\)\\)THEN[\\s\\S]{0,120}?DG\\(K\\)=DIAM\\(ISPC\\)\\-DBH\\(K\\)"
+ },
+ {
+  "id": "smdg-so-regent-605-689",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite so/regent.f:605-689",
+  "file": "so/regent.f",
+  "regex": "IF\\(H[\\s&$>]*\\.LT\\.[\\s&$>]*4\\.5[\\s&$>]*\\)DKK[\\s&$>]*=[\\s&$>]*D[\\s\\S]{0,120}?BARK=BRATIO\\(ISPC,D,H\\)[\\s\\S]{0,1831}?IF\\(DGSM[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.0\\)[\\s&$>]*DGSM=0\\.0[\\s\\S]{0,120}?DDS=DGSM\\*\\(2\\.0\\*BARK\\*D\\+DGSM\\)\\*SCALE2[\\s\\S]{0,1340}?DDS=\\(DG\\(K\\)\\*\\(2\\.0\\*BARK\\*D\\+DG\\(K\\)\\)\\)[\\s&$>]*\\*[\\s&$>]*SCALE2[\\s\\S]{0,120}?DG\\(K\\)=SQRT\\(\\(D\\*BARK\\)\\*\\*2\\.0\\+DDS\\)\\-BARK\\*D"
+ },
+ {
+  "id": "smdg-so-regent-690-697",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite so/regent.f:690-697",
+  "file": "so/regent.f",
+  "regex": "IF\\(\\(DBH\\(K\\)\\+DG\\(K\\)\\)\\.LT\\.DIAM\\(ISPC\\)\\)THEN[\\s\\S]{0,120}?DG\\(K\\)=DIAM\\(ISPC\\)\\-DBH\\(K\\)[\\s\\S]{0,208}?CALL[\\s&$>]*DGBND\\(ISPC,DBH\\(K\\),DG\\(K\\)\\)"
+ },
+ {
+  "id": "smdg-ws-regent-405-412",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ws/regent.f:405-412",
+  "file": "ws/regent.f",
+  "regex": "IF\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*21\\)THEN[\\s\\S]{0,120}?BKPT[\\s&$>]*=[\\s&$>]*99\\.0[\\s\\S]{0,120}?ELSE[\\s&$>]*IF\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*4[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*23\\)[\\s&$>]*THEN[\\s\\S]{0,120}?BKPT[\\s&$>]*=[\\s&$>]*7\\.0[\\s\\S]{0,131}?BKPT[\\s&$>]*=[\\s&$>]*3\\.0[\\s\\S]{0,132}?IF\\(D[\\s&$>]*\\.GE\\.[\\s&$>]*BKPT\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*23"
+ },
+ {
+  "id": "smdg-ws-regent-419-511",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ws/regent.f:419-511",
+  "file": "ws/regent.f",
+  "regex": "SELECT[\\s&$>]*CASE[\\s&$>]*\\(ISPC\\)[\\s\\S]{0,191}?CASE\\(4,9:10,12,14:17,19:20,23,25:27\\)[\\s\\S]{0,1102}?DKK=\\(H\\-4\\.5\\)\\*10\\./\\(SITEAR\\(ISPC\\)\\-4\\.5\\)[\\s\\S]{0,120}?IF\\(DKK[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*DKK=0\\.1[\\s\\S]{0,1023}?DKK=AX[\\s&$>]*\\+[\\s&$>]*BX\\*H[\\s\\S]{0,137}?DKK=BX/\\(ALOG\\(H\\-4\\.5\\)\\-AX\\)\\-1\\.0"
+ },
+ {
+  "id": "smdg-ws-regent-519-542",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ws/regent.f:519-542",
+  "file": "ws/regent.f",
+  "regex": "SELECT[\\s&$>]*CASE[\\s&$>]*\\(ISPC\\)[\\s\\S]{0,424}?CASE\\(4,9:10,12,14:17,19:20,23,25:27,41\\)[\\s\\S]{0,214}?CALL[\\s&$>]*HTDBH[\\s&$>]*\\(IFOR,ISPC,DK,HK,1\\)[\\s\\S]{0,120}?IF\\(H[\\s&$>]*\\.LE\\.[\\s&$>]*4\\.5\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DKK=D[\\s\\S]{0,137}?CALL[\\s&$>]*HTDBH[\\s&$>]*\\(IFOR,ISPC,DKK,H,1\\)"
+ },
+ {
+  "id": "smdg-ws-regent-601-621",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ws/regent.f:601-621",
+  "file": "ws/regent.f",
+  "regex": "CASE\\(41\\)[\\s\\S]{0,120}?IF\\(H[\\s&$>]*\\.LT\\.[\\s&$>]*4\\.5[\\s&$>]*\\)DKK[\\s&$>]*=[\\s&$>]*D[\\s\\S]{0,321}?DG\\(K\\)=HTG\\(K\\)\\*0\\.2\\*BARK\\*XRDGRO[\\s\\S]{0,120}?DK=D\\+DG\\(K\\)[\\s\\S]{0,394}?IF\\(DG\\(K\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.0\\)[\\s&$>]*DG\\(K\\)=0\\.1[\\s\\S]{0,120}?IF[\\s&$>]*\\(DG\\(K\\)[\\s&$>]*\\.GT\\.[\\s&$>]*DGMX\\)[\\s&$>]*DG\\(K\\)=DGMX"
+ },
+ {
+  "id": "smdg-ws-regent-265-272",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ws/regent.f:265-272",
+  "file": "ws/regent.f",
+  "regex": "MSP=SMTMAP\\(ISPC\\)[\\s\\S]{0,120}?IF\\(ISPC\\.EQ\\.21[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC\\.EQ\\.41\\)THEN[\\s\\S]{0,120}?REGYR=10\\.[\\s\\S]{0,131}?REGYR=5\\.[\\s\\S]{0,132}?SCALE=FNT/REGYR[\\s\\S]{0,120}?SCALE2=YR/FNT"
+ },
+ {
+  "id": "smdg-ws-regent-571-656",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ws/regent.f:571-656",
+  "file": "ws/regent.f",
+  "regex": "SELECT[\\s&$>]*CASE[\\s&$>]*\\(ISPC\\)[\\s\\S]{0,176}?CASE\\(21\\)[\\s\\S]{0,1435}?DG\\(K\\)=\\(DK\\-DKK\\)\\*BARK\\*XRDGRO[\\s\\S]{0,243}?IF\\(LHTDRG\\(ISPC\\)[\\s&$>]*\\.AND\\.[\\s&$>]*IABFLG\\(ISPC\\)\\.EQ\\.0\\)[\\s&$>]*DG\\(K\\)=0\\.1\\*HTG\\(K\\)\\*XRDGRO[\\s\\S]{0,1561}?DGLT=DG\\(K\\)[\\s\\S]{0,120}?DG\\(K\\)=DGSM\\*\\(1\\.0\\-XDWT\\)\\+DGLT\\*XDWT"
+ },
+ {
+  "id": "smdg-ws-regent-657-664",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ws/regent.f:657-664",
+  "file": "ws/regent.f",
+  "regex": "IF\\(\\(DBH\\(K\\)\\+DG\\(K\\)\\)\\.LT\\.DIAM\\(ISPC\\)\\)THEN[\\s\\S]{0,120}?DG\\(K\\)=DIAM\\(ISPC\\)\\-DBH\\(K\\)[\\s\\S]{0,208}?CALL[\\s&$>]*DGBND\\(ISPC,DBH\\(K\\),DG\\(K\\)\\)"
+ },
+ {
+  "id": "smdg-wc-regent-118-118",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite wc/regent.f:118",
+  "file": "wc/regent.f",
+  "regex": "DATA[\\s&$>]*DGMIN/[\\s&$>]*16\\*3\\.0,[\\s&$>]*7\\.0,[\\s&$>]*22\\*3\\.0[\\s&$>]*/"
+ },
+ {
+  "id": "smdg-wc-regent-309-309",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite wc/regent.f:309",
+  "file": "wc/regent.f",
+  "regex": "IF\\(D\\.GE\\.DGMIN\\(ISPC\\)\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*23"
+ },
+ {
+  "id": "smdg-op-regent-122-122",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite op/regent.f:122",
+  "file": "op/regent.f",
+  "regex": "DATA[\\s&$>]*DGMIN/[\\s&$>]*16\\*3\\.0,[\\s&$>]*7\\.0,[\\s&$>]*22\\*3\\.0[\\s&$>]*/"
+ },
+ {
+  "id": "smdg-op-regent-327-327",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite op/regent.f:327",
+  "file": "op/regent.f",
+  "regex": "IF\\(D\\.GE\\.DGMIN\\(ISPC\\)\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*23"
+ },
+ {
+  "id": "smdg-hi-regent-119-119",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite hi/regent.f:119",
+  "file": "hi/regent.f",
+  "regex": "DATA[\\s&$>]*DGMIN/[\\s&$>]*16\\*3\\.0,[\\s&$>]*7\\.0,[\\s&$>]*28\\*3\\.0[\\s&$>]*/"
+ },
+ {
+  "id": "smdg-hi-regent-310-310",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite hi/regent.f:310",
+  "file": "hi/regent.f",
+  "regex": "IF\\(D\\.GE\\.DGMIN\\(ISPC\\)\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*23"
+ },
+ {
+  "id": "smdg-vwc-smhgdg-275-278",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite vwc/smhgdg.f:275-278",
+  "file": "vwc/smhgdg.f",
+  "regex": "DGS=DMAX\\(ISPC\\)/\\(1\\.\\+EXP\\(ALPHA\\(0,ISPC\\)\\+ALPHA\\(1,ISPC\\)\\*PTBA[\\s&$>]*\\+ALPHA\\(2,ISPC\\)\\*PTBA2\\+ALPHA\\(3,ISPC\\)\\*PTBAL\\+ALPHA\\(4,ISPC\\)\\*PTBAL2[\\s&$>]*\\+ALPHA\\(5,ISPC\\)\\*BOOST\\+ALPHA\\(6,ISPC\\)\\*CR[\\s&$>]*\\+[\\s&$>]*ALPHA\\(7,ISPC\\)\\*RELHT[\\s&$>]*\\+ALPHA\\(8,ISPC\\)\\*RELHT2[\\s&$>]*\\+ALPHA\\(9,ISPC\\)\\*SI\\)\\)"
+ },
+ {
+  "id": "smdg-vwc-smhgdg-244-252",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite vwc/smhgdg.f:244-252",
+  "file": "vwc/smhgdg.f",
+  "regex": "CR=ICR\\(IT\\)\\*0\\.01[\\s\\S]{0,120}?PTBAL[\\s&$>]*=[\\s&$>]*PTBALT\\(IT\\)[\\s\\S]{0,176}?RELHT[\\s&$>]*=[\\s&$>]*0\\.0[\\s\\S]{0,120}?AVHT=AVH[\\s\\S]{0,186}?IF\\(AVHT\\.GT\\.0\\.0\\)[\\s&$>]*RELHT=H/AVHT[\\s\\S]{0,120}?IF\\(RELHT\\.GT\\.1\\.5\\)RELHT=1\\.5"
+ },
+ {
+  "id": "smdg-vwc-smhgdg-234-252",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite vwc/smhgdg.f:234-252",
+  "file": "vwc/smhgdg.f",
+  "regex": "IF\\(\\(MODE\\.EQ\\.0\\)\\.OR\\.\\(IT\\.LE\\.0\\)\\)THEN[\\s\\S]{0,120}?CR=0\\.5[\\s\\S]{0,324}?CR=ICR\\(IT\\)\\*0\\.01[\\s\\S]{0,120}?PTBAL[\\s&$>]*=[\\s&$>]*PTBALT\\(IT\\)[\\s\\S]{0,279}?IF\\(AVHT\\.GT\\.0\\.0\\)[\\s&$>]*RELHT=H/AVHT[\\s\\S]{0,120}?IF\\(RELHT\\.GT\\.1\\.5\\)RELHT=1\\.5"
+ },
+ {
+  "id": "smdg-vwc-smhgdg-205-205",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite vwc/smhgdg.f:205",
+  "file": "vwc/smhgdg.f",
+  "regex": "SI=[\\s&$>]*SITEAR\\(ISPC\\)"
+ },
+ {
+  "id": "smdg-vwc-smhgdg-259-261",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite vwc/smhgdg.f:259-261",
+  "file": "vwc/smhgdg.f",
+  "regex": "IF[\\s&$>]*\\(\\(ISPC\\.EQ\\.16\\)\\.AND\\.\\(VARACD\\.EQ\\.'WC'\\)\\)[\\s&$>]*THEN[\\s\\S]{0,120}?SI=5\\.21486\\+0\\.66486\\*SI"
+ },
+ {
+  "id": "smdg-vwc-smhgdg-266-270",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite vwc/smhgdg.f:266-270",
+  "file": "vwc/smhgdg.f",
+  "regex": "IF\\(PTBA[\\s&$>]*\\.LT\\.[\\s&$>]*100\\.\\)[\\s&$>]*THEN[\\s\\S]{0,120}?BOOST[\\s&$>]*=[\\s&$>]*1/\\(1\\+EXP\\(\\-3\\.1[\\s&$>]*\\+[\\s&$>]*0\\.18\\*PTBA\\)\\)[\\s\\S]{0,131}?BOOST[\\s&$>]*=[\\s&$>]*0\\."
+ },
+ {
+  "id": "smdg-vwc-smhgdg-279-288",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite vwc/smhgdg.f:279-288",
+  "file": "vwc/smhgdg.f",
+  "regex": "HG5=DGS/BETA\\(ISPC\\)[\\s\\S]{0,120}?IF\\(H\\.LT\\.4\\.5\\)THEN[\\s\\S]{0,120}?IF\\(\\(H\\+HG5\\)\\.GE\\.4\\.5\\)THEN[\\s\\S]{0,120}?DG5=BETA\\(ISPC\\)\\*\\(H\\+HG5\\-4\\.5\\)[\\s\\S]{0,133}?DG5=0\\.[\\s\\S]{0,145}?DG5=DGS"
+ },
+ {
+  "id": "smdg-vwc-smhgdg-207-231",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite vwc/smhgdg.f:207-231",
+  "file": "vwc/smhgdg.f",
+  "regex": "IF[\\s&$>]*\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*17\\)[\\s&$>]*THEN[\\s\\S]{0,120}?HTMAX=\\(2\\.242202\\*SI\\)[\\s\\S]{0,256}?AGE1[\\s&$>]*=[\\s&$>]*1/\\-0\\.010742\\*[\\s&$>]*LOG\\(1\\-\\(\\(H\\)/2\\.242202/SI\\)\\*\\*\\(1/0\\.919076\\)\\)[\\s\\S]{0,120}?AGE2[\\s&$>]*=[\\s&$>]*AGE1[\\s&$>]*\\+[\\s&$>]*5[\\s\\S]{0,366}?HG5[\\s&$>]*=[\\s&$>]*H2[\\s&$>]*\\-[\\s&$>]*H1[\\s\\S]{0,298}?GO[\\s&$>]*TO[\\s&$>]*100"
+ },
+ {
+  "id": "smdg-wc-regent-323-358",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite wc/regent.f:323-358",
+  "file": "wc/regent.f",
+  "regex": "IF\\(ISPC\\.EQ\\.17\\)[\\s&$>]*THEN[\\s\\S]{0,144}?BX=HT2\\(ISPC\\)[\\s\\S]{0,311}?DKK=D[\\s\\S]{0,135}?DKK=\\(BX/\\(ALOG\\(H\\-4\\.5\\)\\-AX\\)\\)\\-1\\.0[\\s\\S]{0,648}?DKK=D[\\s\\S]{0,137}?CALL[\\s&$>]*HTDBH[\\s&$>]*\\(IFOR,ISPC,DKK,H,1\\)"
+ },
+ {
+  "id": "smdg-wc-regent-225-250",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite wc/regent.f:225-250",
+  "file": "wc/regent.f",
+  "regex": "MODE=1[\\s\\S]{0,120}?HG5=0\\.[\\s\\S]{0,226}?HK=H\\+HTGR[\\s\\S]{0,120}?DK=D\\+DGR[\\s\\S]{0,382}?DGR=DGR\\+DGR5[\\s\\S]{0,120}?HK=H\\+HTGR"
+ },
+ {
+  "id": "smdg-op-regent-242-259",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite op/regent.f:242-259",
+  "file": "op/regent.f",
+  "regex": "MODE=1[\\s\\S]{0,120}?HG5=0\\.[\\s\\S]{0,196}?HTGR=HG5[\\s\\S]{0,120}?DGR=DGR5[\\s\\S]{0,120}?HK=H\\+HTGR[\\s\\S]{0,120}?DK=D\\+DGR"
+ },
+ {
+  "id": "smdg-hi-regent-224-252",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite hi/regent.f:224-252",
+  "file": "hi/regent.f",
+  "regex": "MODE=1[\\s\\S]{0,120}?HG5=0\\.[\\s\\S]{0,226}?HK=H\\+HTGR[\\s\\S]{0,120}?DK=D\\+DGR[\\s\\S]{0,401}?HK=H\\+HTGR[\\s\\S]{0,120}?DK=D\\+DGR"
+ },
+ {
+  "id": "smdg-wc-regent-112-112",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite wc/regent.f:112",
+  "file": "wc/regent.f",
+  "regex": "DATA[\\s&$>]*DGMAX/[\\s&$>]*39\\*5\\.0[\\s&$>]*/"
+ },
+ {
+  "id": "smdg-wc-regent-150-151",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite wc/regent.f:150-151",
+  "file": "wc/regent.f",
+  "regex": "SCALE=FNT/REGYR[\\s\\S]{0,120}?SCALE2=YR/FNT"
+ },
+ {
+  "id": "smdg-wc-regent-179-179",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite wc/regent.f:179",
+  "file": "wc/regent.f",
+  "regex": "DGMX[\\s&$>]*=[\\s&$>]*DGMAX\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*SCALE"
+ },
+ {
+  "id": "smdg-wc-regent-420-430",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite wc/regent.f:420-430",
+  "file": "wc/regent.f",
+  "regex": "IF\\(DG\\(K\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.0\\)[\\s&$>]*DG\\(K\\)=0\\.1[\\s\\S]{0,120}?IF\\(DG\\(K\\)[\\s&$>]*\\.GT\\.[\\s&$>]*DGMX\\)[\\s&$>]*DG\\(K\\)=DGMX[\\s\\S]{0,309}?DDS=DG\\(K\\)\\*\\(2\\.0\\*BARK\\*D\\+DG\\(K\\)\\)\\*SCALE2"
+ },
+ {
+  "id": "smdg-wc-regent-371-371",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite wc/regent.f:371",
+  "file": "wc/regent.f",
+  "regex": "DG\\(K\\)=DGR\\*SCALE\\*WK4\\(I\\)"
+ },
+ {
+  "id": "smdg-wc-regent-399-432",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite wc/regent.f:399-432",
+  "file": "wc/regent.f",
+  "regex": "DG\\(K\\)=HTG\\(K\\)\\*0\\.2\\*BARK\\*XRDGRO[\\s\\S]{0,120}?DBH\\(K\\)=D\\+DG\\(K\\)[\\s\\S]{0,369}?DGSM=SQRT\\(\\(D\\*BARK\\)\\*\\*2\\.0\\+DDS\\)\\-BARK\\*D[\\s\\S]{0,308}?DG\\(K\\)=DGSM\\*\\(1\\.0\\-XDWT\\)\\+DG\\(K\\)\\*XDWT[\\s\\S]{0,694}?DDS=DG\\(K\\)\\*\\(2\\.0\\*BARK\\*D\\+DG\\(K\\)\\)\\*SCALE2[\\s\\S]{0,120}?DG\\(K\\)=SQRT\\(\\(D\\*BARK\\)\\*\\*2\\.0\\+DDS\\)\\-BARK\\*D"
+ },
+ {
+  "id": "smdg-op-regent-389-389",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite op/regent.f:389",
+  "file": "op/regent.f",
+  "regex": "DG\\(K\\)=DGR\\*SCALE\\*WK4\\(I\\)"
+ },
+ {
+  "id": "smdg-op-regent-416-449",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite op/regent.f:416-449",
+  "file": "op/regent.f",
+  "regex": "IF\\(\\(D\\.LT\\.0\\.\\)\\.OR\\.\\(DG\\(K\\)\\.LT\\.0\\.\\)\\)THEN[\\s\\S]{0,120}?DG\\(K\\)=HTG\\(K\\)\\*0\\.2\\*BARK\\*XRDGRO[\\s\\S]{0,348}?DDS=DGSM\\*\\(2\\.0\\*BARK\\*D\\+DGSM\\)\\*SCALE2[\\s\\S]{0,120}?DGSM=SQRT\\(\\(D\\*BARK\\)\\*\\*2\\.0\\+DDS\\)\\-BARK\\*D[\\s\\S]{0,933}?DDS=DG\\(K\\)\\*\\(2\\.0\\*BARK\\*D\\+DG\\(K\\)\\)\\*SCALE2[\\s\\S]{0,120}?DG\\(K\\)=SQRT\\(\\(D\\*BARK\\)\\*\\*2\\.0\\+DDS\\)\\-BARK\\*D"
+ },
+ {
+  "id": "smdg-hi-regent-372-372",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite hi/regent.f:372",
+  "file": "hi/regent.f",
+  "regex": "DG\\(K\\)=DGR\\*SCALE\\*WK4\\(I\\)"
+ },
+ {
+  "id": "smdg-hi-regent-399-432",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite hi/regent.f:399-432",
+  "file": "hi/regent.f",
+  "regex": "IF\\(\\(D\\.LT\\.0\\.\\)\\.OR\\.\\(DG\\(K\\)\\.LT\\.0\\.\\)\\)THEN[\\s\\S]{0,120}?DG\\(K\\)=HTG\\(K\\)\\*0\\.2\\*BARK\\*XRDGRO[\\s\\S]{0,348}?DDS=DGSM\\*\\(2\\.0\\*BARK\\*D\\+DGSM\\)\\*SCALE2[\\s\\S]{0,120}?DGSM=SQRT\\(\\(D\\*BARK\\)\\*\\*2\\.0\\+DDS\\)\\-BARK\\*D[\\s\\S]{0,930}?DDS=DG\\(K\\)\\*\\(2\\.0\\*BARK\\*D\\+DG\\(K\\)\\)\\*SCALE2[\\s\\S]{0,120}?DG\\(K\\)=SQRT\\(\\(D\\*BARK\\)\\*\\*2\\.0\\+DDS\\)\\-BARK\\*D"
+ },
+ {
+  "id": "smdg-wc-regent-434-457",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite wc/regent.f:434-457",
+  "file": "wc/regent.f",
+  "regex": "IF\\(\\(DBH\\(K\\)\\+DG\\(K\\)\\)\\.LT\\.DIAM\\(ISPC\\)\\)THEN[\\s\\S]{0,120}?DG\\(K\\)=DIAM\\(ISPC\\)\\-DBH\\(K\\)[\\s\\S]{0,306}?HTNEW=HT\\(K\\)\\+HTG\\(K\\)[\\s\\S]{0,457}?CALL[\\s&$>]*DGBND\\(ISPC,DBH\\(K\\),DG\\(K\\)\\)"
+ },
+ {
+  "id": "smdg-op-regent-325-325",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite op/regent.f:325",
+  "file": "op/regent.f",
+  "regex": "IF\\(LORGANON[\\s&$>]*\\.AND\\.[\\s&$>]*\\(IORG\\(K\\)[\\s&$>]*\\.EQ\\.[\\s&$>]*1\\)\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*23"
+ },
+ {
+  "id": "smdg-wc-regent-403-416",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite wc/regent.f:403-416",
+  "file": "wc/regent.f",
+  "regex": "XDWT=\\(D\\-XMN\\)/\\(7\\.0\\-XMN\\)[\\s\\S]{0,120}?IF\\(D\\.LE\\.XMN\\)[\\s&$>]*XDWT=0\\.0[\\s\\S]{0,201}?DDS=DGSM\\*\\(2\\.0\\*BARK\\*D\\+DGSM\\)\\*SCALE2[\\s\\S]{0,120}?DGSM=SQRT\\(\\(D\\*BARK\\)\\*\\*2\\.0\\+DDS\\)\\-BARK\\*D[\\s\\S]{0,308}?DG\\(K\\)=DGSM\\*\\(1\\.0\\-XDWT\\)\\+DG\\(K\\)\\*XDWT[\\s\\S]{0,223}?GO[\\s&$>]*TO[\\s&$>]*200"
+ },
+ {
+  "id": "smdg-em-regent-878-880",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite em/regent.f:878-880",
+  "file": "em/regent.f",
+  "regex": "HKK=HK[\\s\\S]{0,120}?HK=H\\+HTG\\(K\\)[\\s\\S]{0,120}?IF\\(EMVAR\\)HK=HKK"
+ },
+ {
+  "id": "smdg-ie-regent-324-334",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ie/regent.f:324-334",
+  "file": "ie/regent.f",
+  "regex": "IF\\(LESTB\\)[\\s&$>]*THEN[\\s\\S]{0,120}?R=TEMCCF[\\s\\S]{0,149}?R=RELDEN[\\s\\S]{0,120}?AH=AVH[\\s\\S]{0,132}?DELMAX=\\(AH/36\\.0\\)\\*\\(0\\.01232\\*R\\-1\\.75\\)[\\s\\S]{0,120}?IF\\(DELMAX\\.GT\\.0\\.0\\)[\\s&$>]*DELMAX=0\\.0"
+ },
+ {
+  "id": "smdg-ie-regent-866-876",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ie/regent.f:866-876",
+  "file": "ie/regent.f",
+  "regex": "IF\\(NIVAR\\)THEN[\\s\\S]{0,120}?IF\\(ABS\\(AH\\-4\\.5\\)\\.LT\\.[\\s&$>]*0\\.01\\)[\\s&$>]*THEN[\\s\\S]{0,198}?IF\\(RELH\\.GT\\.1\\.0\\)[\\s&$>]*RELH=1\\.0[\\s\\S]{0,120}?IF\\(RELH\\.LT\\.0\\.0\\)[\\s&$>]*RELH=0\\.0[\\s\\S]{0,175}?D1=DIAM\\(ISPC\\)\\+DADJ[\\s\\S]{0,120}?IF\\(H\\.GT\\.4\\.5\\)[\\s&$>]*D1=AX\\*\\(H\\-4\\.5\\)\\*\\*BX\\+DADJ"
+ },
+ {
+  "id": "smdg-kt-regent-304-314",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite kt/regent.f:304-314",
+  "file": "kt/regent.f",
+  "regex": "IF\\(LESTB\\)[\\s&$>]*THEN[\\s\\S]{0,120}?R=TEMCCF[\\s\\S]{0,149}?R=RELDEN[\\s\\S]{0,120}?AH=AVH[\\s\\S]{0,132}?DELMAX=\\(AH/36\\.0\\)\\*\\(0\\.01232\\*R\\-1\\.75\\)[\\s\\S]{0,120}?IF\\(DELMAX\\.GT\\.0\\.0\\)[\\s&$>]*DELMAX=0\\.0"
+ },
+ {
+  "id": "smdg-kt-regent-544-548",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite kt/regent.f:544-548",
+  "file": "kt/regent.f",
+  "regex": "RELH=\\(H\\-4\\.5\\)/\\(AH\\-4\\.5\\)[\\s\\S]{0,120}?IF\\(RELH\\.GT\\.1\\.0\\)[\\s&$>]*RELH=1\\.0[\\s\\S]{0,120}?IF\\(RELH\\.LT\\.0\\.0\\)[\\s&$>]*RELH=0\\.0[\\s\\S]{0,120}?DADJ=DELMAX\\*RELH\\*RELH[\\s&$>]*\\-[\\s&$>]*2\\.0\\*DELMAX\\*RELH[\\s&$>]*\\+[\\s&$>]*0\\.65[\\s\\S]{0,120}?D1=DIAM\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*DADJ"
+ },
+ {
+  "id": "smdg-canada-bc-regent-1237-1243",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite canada/bc/regent.f:1237-1243",
+  "file": "canada/bc/regent.f",
+  "regex": "AH=TEMAHT[\\s\\S]{0,131}?R=RELDEN[\\s\\S]{0,120}?AH=AVH[\\s\\S]{0,132}?DELMAX=\\(AH/36\\.0\\)\\*\\(0\\.01232\\*R\\-1\\.75\\)[\\s\\S]{0,120}?IF\\(DELMAX\\.GT\\.0\\.0\\)[\\s&$>]*DELMAX=0\\.0"
+ },
+ {
+  "id": "smdg-canada-bc-regent-1580-1587",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite canada/bc/regent.f:1580-1587",
+  "file": "canada/bc/regent.f",
+  "regex": "IF[\\s&$>]*\\(ABS\\(AH\\-4\\.5\\)\\.LT\\.[\\s&$>]*0\\.01[\\s&$>]*\\)[\\s&$>]*THEN[\\s\\S]{0,120}?RELH=0\\.0[\\s\\S]{0,135}?RELH=\\(H\\-4\\.5\\)/\\(AH\\-4\\.5\\)[\\s\\S]{0,136}?IF\\(RELH\\.GT\\.1\\.0\\)[\\s&$>]*RELH=1\\.0[\\s\\S]{0,120}?IF\\(RELH\\.LT\\.0\\.0\\)[\\s&$>]*RELH=0\\.0[\\s\\S]{0,120}?DADJ=DELMAX\\*RELH\\*RELH[\\s&$>]*\\-[\\s&$>]*2\\.0\\*DELMAX\\*RELH[\\s&$>]*\\+[\\s&$>]*0\\.65"
+ },
+ {
+  "id": "smdg-canada-bc-regent-1505-1506",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite canada/bc/regent.f:1505-1506",
+  "file": "canada/bc/regent.f",
+  "regex": "AA=HHT1\\(ISPC\\)[\\s\\S]{0,120}?BB=HHT2\\(ISPC\\)"
+ },
+ {
+  "id": "smdg-ie-regent-421-422",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ie/regent.f:421-422",
+  "file": "ie/regent.f",
+  "regex": "AX=HHT1\\(ISPC\\)[\\s\\S]{0,120}?BX=HHT2\\(ISPC\\)"
+ },
+ {
+  "id": "smdg-ie-regent-734-735",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ie/regent.f:734-735",
+  "file": "ie/regent.f",
+  "regex": "AX=HHT1\\(ISPC\\)[\\s\\S]{0,120}?BX=HHT2\\(ISPC\\)"
+ },
+ {
+  "id": "smdg-em-regent-739-740",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite em/regent.f:739-740",
+  "file": "em/regent.f",
+  "regex": "AX=0\\.0658[\\s\\S]{0,120}?BX=1\\.3817"
+ },
+ {
+  "id": "smdg-em-regent-863-874",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite em/regent.f:863-874",
+  "file": "em/regent.f",
+  "regex": "AX=0\\.0658[\\s\\S]{0,120}?BX=1\\.3817[\\s\\S]{0,237}?IF\\(RELH\\.GT\\.1\\.0\\)[\\s&$>]*RELH=1\\.0[\\s\\S]{0,120}?IF\\(RELH\\.LT\\.0\\.0\\)[\\s&$>]*RELH=0\\.0[\\s\\S]{0,175}?D1=DIAM\\(ISPC\\)\\+DADJ[\\s\\S]{0,120}?IF\\(H\\.GT\\.4\\.5\\)[\\s&$>]*D1=AX\\*\\(H\\-4\\.5\\)\\*\\*BX\\+DADJ"
+ },
+ {
+  "id": "smdg-kt-regent-137-142",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite kt/regent.f:137-142",
+  "file": "kt/regent.f",
+  "regex": "DATA[\\s&$>]*DCON/[\\s&$>]*\\-\\.145707,\\-\\.111929,\\-\\.127690,\\-\\.125198,\\-\\.178162,\\-\\.233566,[\\s&$>]*\\-\\.010818,\\-\\.186874,\\-\\.158870,\\-\\.185011,0\\.0/[\\s\\S]{0,120}?DATA[\\s&$>]*HCON/[\\s&$>]*\\.125404,\\.098451,\\.115066,\\.128790,\\.129191,\\.143211,\\.090927,[\\s&$>]*\\.131209,\\.128174,\\.141907,0\\.0/"
+ },
+ {
+  "id": "smdg-kt-regent-554-558",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite kt/regent.f:554-558",
+  "file": "kt/regent.f",
+  "regex": "IF[\\s&$>]*\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*11\\)[\\s&$>]*THEN[\\s\\S]{0,120}?IF[\\s&$>]*\\(H[\\s&$>]*\\.GT\\.[\\s&$>]*4\\.5\\)[\\s&$>]*D1=\\.0729\\*\\(H\\-4\\.5\\)\\*\\*1\\.1988[\\s&$>]*\\+[\\s&$>]*DADJ[\\s\\S]{0,131}?IF\\(H[\\s&$>]*\\.GT\\.[\\s&$>]*4\\.5\\)[\\s&$>]*D1=HCON\\(ISPC\\)\\*H\\+DCON\\(ISPC\\)\\+DADJ"
+ },
+ {
+  "id": "smdg-kt-regent-569-573",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite kt/regent.f:569-573",
+  "file": "kt/regent.f",
+  "regex": "IF[\\s&$>]*\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*11\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DK=\\.0729\\*\\(HK\\-4\\.5\\)\\*\\*1\\.1988\\+DADJ[\\s\\S]{0,133}?DK=HCON\\(ISPC\\)\\*HK\\+DCON\\(ISPC\\)\\+DADJ"
+ },
+ {
+  "id": "smdg-ie-regent-875-876",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ie/regent.f:875-876",
+  "file": "ie/regent.f",
+  "regex": "D1=DIAM\\(ISPC\\)\\+DADJ[\\s\\S]{0,120}?IF\\(H\\.GT\\.4\\.5\\)[\\s&$>]*D1=AX\\*\\(H\\-4\\.5\\)\\*\\*BX\\+DADJ"
+ },
+ {
+  "id": "smdg-kt-regent-548-548",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite kt/regent.f:548",
+  "file": "kt/regent.f",
+  "regex": "D1=DIAM\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*DADJ"
+ },
+ {
+  "id": "smdg-ie-regent-886-891",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ie/regent.f:886-891",
+  "file": "ie/regent.f",
+  "regex": "IF\\(NIVAR\\)THEN[\\s\\S]{0,120}?DK=AX\\*\\(HK\\-4\\.5\\)\\*\\*BX\\+DADJ[\\s\\S]{0,217}?IF\\(DK\\.LT\\.DIAM\\(ISPC\\)\\)[\\s&$>]*DK=DIAM\\(ISPC\\)[\\s\\S]{0,120}?DK=DK\\+HK\\*0\\.001"
+ },
+ {
+  "id": "smdg-ie-regent-953-956",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ie/regent.f:953-956",
+  "file": "ie/regent.f",
+  "regex": "IF\\(\\.NOT\\.TTVAR\\)THEN[\\s\\S]{0,120}?IF\\(NIVAR\\)THEN[\\s\\S]{0,120}?DGK=\\(DK\\-D1\\)\\*XRDGRO"
+ },
+ {
+  "id": "smdg-kt-regent-569-601",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite kt/regent.f:569-601",
+  "file": "kt/regent.f",
+  "regex": "IF[\\s&$>]*\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*11\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DK=\\.0729\\*\\(HK\\-4\\.5\\)\\*\\*1\\.1988\\+DADJ[\\s\\S]{0,480}?DG\\(K\\)=DK[\\s\\S]{0,312}?DGK=\\(DK\\-D1\\)\\*XRDGRO[\\s\\S]{0,414}?DDS[\\s&$>]*=[\\s&$>]*DG\\(K\\)\\*\\(2\\.0\\*BARK\\*D\\+DG\\(K\\)\\)\\*SCALE[\\s\\S]{0,120}?DG\\(K\\)=SQRT\\(\\(D\\*BARK\\)\\*\\*2\\.0\\+DDS\\)\\-BARK\\*D"
+ },
+ {
+  "id": "smdg-canada-bc-regent-1597-1625",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite canada/bc/regent.f:1597-1625",
+  "file": "canada/bc/regent.f",
+  "regex": "DK=AA\\*\\(HK\\-4\\.5\\)\\*\\*BB\\+DADJ[\\s\\S]{0,222}?IF\\(DK\\.LT\\.DIAM\\(ISPC\\)\\)[\\s&$>]*DK=DIAM\\(ISPC\\)[\\s\\S]{0,543}?DGK=\\(DK\\-D1\\)\\*XRDGRO[\\s\\S]{0,120}?IF\\(DGK\\.LT\\.0\\.0\\)[\\s&$>]*DGK=0\\.0[\\s\\S]{0,389}?DDS[\\s&$>]*=[\\s&$>]*DG\\(K\\)\\*\\(2\\.0\\*BARK\\*D\\+DG\\(K\\)\\)\\*SCALE[\\s\\S]{0,120}?DG\\(K\\)=SQRT\\(\\(D\\*BARK\\)\\*\\*2\\.0\\+DDS\\)\\-BARK\\*D"
+ },
+ {
+  "id": "smdg-ie-regent-981-982",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ie/regent.f:981-982",
+  "file": "ie/regent.f",
+  "regex": "DDS[\\s&$>]*=[\\s&$>]*DG\\(K\\)\\*\\(2\\.0\\*BARK\\*D\\+DG\\(K\\)\\)\\*SCALE2[\\s\\S]{0,120}?DG\\(K\\)=SQRT\\(\\(D\\*BARK\\)\\*\\*2\\.0\\+DDS\\)\\-BARK\\*D"
+ },
+ {
+  "id": "smdg-ie-regent-881-884",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ie/regent.f:881-884",
+  "file": "ie/regent.f",
+  "regex": "IF\\(\\.NOT\\.TTVAR[\\s&$>]*\\.AND\\.[\\s&$>]*HK\\.LT\\.4\\.5\\)[\\s&$>]*THEN[\\s\\S]{0,120}?IF\\(NIVAR\\)[\\s&$>]*DBH\\(K\\)=0\\.1[\\s&$>]*\\+[\\s&$>]*DIAM\\(ISPC\\)\\*\\.01[\\s&$>]*\\+[\\s&$>]*HK\\*0\\.001[\\s\\S]{0,120}?IF\\(CRVAR\\)[\\s&$>]*DBH\\(K\\)=D\\+\\.001\\*HK[\\s\\S]{0,120}?DG\\(K\\)=0\\.0"
+ },
+ {
+  "id": "smdg-kt-regent-561-563",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite kt/regent.f:561-563",
+  "file": "kt/regent.f",
+  "regex": "IF\\(HK[\\s&$>]*\\.LT\\.[\\s&$>]*4\\.5\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DBH\\(K\\)=0\\.1[\\s&$>]*\\+[\\s&$>]*DIAM\\(ISPC\\)\\*\\.01[\\s&$>]*\\+[\\s&$>]*HK\\*0\\.001[\\s\\S]{0,120}?DG\\(K\\)=0\\.0"
+ },
+ {
+  "id": "smdg-canada-bc-regent-1593-1595",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite canada/bc/regent.f:1593-1595",
+  "file": "canada/bc/regent.f",
+  "regex": "IF\\(HK[\\s&$>]*\\.LT\\.[\\s&$>]*4\\.5\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DBH\\(K\\)=0\\.1[\\s&$>]*\\+[\\s&$>]*DIAM\\(ISPC\\)\\*\\.01[\\s&$>]*\\+[\\s&$>]*HK\\*0\\.001[\\s\\S]{0,120}?DG\\(K\\)=0\\.0"
+ },
+ {
+  "id": "smdg-kt-regent-603-610",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite kt/regent.f:603-610",
+  "file": "kt/regent.f",
+  "regex": "IF\\(\\(DBH\\(K\\)\\+DG\\(K\\)\\)\\.LT\\.DIAM\\(ISPC\\)\\)THEN[\\s\\S]{0,120}?DG\\(K\\)=DIAM\\(ISPC\\)\\-DBH\\(K\\)[\\s\\S]{0,208}?CALL[\\s&$>]*DGBND\\(ISPC,DBH\\(K\\),DG\\(K\\)\\)"
+ },
+ {
+  "id": "smdg-canada-bc-regent-1627-1634",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite canada/bc/regent.f:1627-1634",
+  "file": "canada/bc/regent.f",
+  "regex": "IF\\(\\(DBH\\(K\\)\\+DG\\(K\\)\\)\\.LT\\.DIAM\\(ISPC\\)\\)THEN[\\s\\S]{0,120}?DG\\(K\\)=DIAM\\(ISPC\\)\\-DBH\\(K\\)[\\s\\S]{0,216}?CALL[\\s&$>]*DGBND\\(ISPC,DBH\\(K\\),DG\\(K\\)\\)"
+ },
+ {
+  "id": "smdg-ie-regent-984-991",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ie/regent.f:984-991",
+  "file": "ie/regent.f",
+  "regex": "IF\\(\\(DBH\\(K\\)\\+DG\\(K\\)\\)\\.LT\\.DIAM\\(ISPC\\)\\)THEN[\\s\\S]{0,120}?DG\\(K\\)=DIAM\\(ISPC\\)\\-DBH\\(K\\)[\\s\\S]{0,208}?CALL[\\s&$>]*DGBND\\(ISPC,DBH\\(K\\),DG\\(K\\)\\)"
+ },
+ {
+  "id": "smdg-ie-regent-759-759",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ie/regent.f:759",
+  "file": "ie/regent.f",
+  "regex": "IF\\(TTVAR\\.AND\\.D\\.LT\\.D1\\)D=D1"
+ },
+ {
+  "id": "smdg-em-regent-745-745",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite em/regent.f:745",
+  "file": "em/regent.f",
+  "regex": "IF\\(\\(EMVAR\\.OR\\.TTVAR\\)\\.AND\\.D\\.LT\\.D1\\)D=D1"
+ },
+ {
+  "id": "smdg-ci-regent-875-875",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ci/regent.f:875",
+  "file": "ci/regent.f",
+  "regex": "IF\\(TTVAR[\\s&$>]*\\.AND\\.[\\s&$>]*D\\.LT\\.D1\\)D=D1"
+ },
+ {
+  "id": "smdg-tt-regent-703-703",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite tt/regent.f:703",
+  "file": "tt/regent.f",
+  "regex": "IF\\(TTVAR\\.AND\\.D\\.LT\\.D1\\)D=D1"
+ },
+ {
+  "id": "smdg-ie-regent-918-933",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ie/regent.f:918-933",
+  "file": "ie/regent.f",
+  "regex": "IF\\(HK[\\s&$>]*\\.GE\\.[\\s&$>]*4\\.5\\)[\\s&$>]*THEN[\\s\\S]{0,120}?HLESS4=HT\\(K\\)\\-4\\.5[\\s\\S]{0,259}?IF\\(DKK\\.LT\\.DIAM\\(ISPC\\)\\)DKK=DIAM\\(ISPC\\)[\\s\\S]{0,120}?DG\\(K\\)=\\(DK\\-DKK\\)\\*XRDGRO[\\s\\S]{0,135}?DG\\(K\\)=0\\.0[\\s\\S]{0,136}?DGK=DG\\(K\\)"
+ },
+ {
+  "id": "smdg-em-regent-940-960",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite em/regent.f:940-960",
+  "file": "em/regent.f",
+  "regex": "IF\\(HK[\\s&$>]*\\.GE\\.[\\s&$>]*4\\.5\\)[\\s&$>]*THEN[\\s\\S]{0,120}?HLESS4=HT\\(K\\)\\-4\\.5[\\s\\S]{0,307}?BARK[\\s&$>]*=[\\s&$>]*BRATIO\\(ISPC,D,H\\)[\\s\\S]{0,120}?DG\\(K\\)=\\(DK\\-DKK\\)\\*BARK[\\s\\S]{0,268}?DG\\(K\\)=SQRT\\(\\(D\\*BARK\\)\\*\\*2\\.0\\+DDS\\)\\-BARK\\*D[\\s\\S]{0,135}?DG\\(K\\)=0\\.0"
+ },
+ {
+  "id": "smdg-ci-regent-1098-1147",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ci/regent.f:1098-1147",
+  "file": "ci/regent.f",
+  "regex": "IF\\(HK[\\s&$>]*\\.GE\\.[\\s&$>]*4\\.5\\)[\\s&$>]*THEN[\\s\\S]{0,120}?RD[\\s&$>]*=[\\s&$>]*PCCF\\(ITRE\\(I\\)\\)[\\s\\S]{0,637}?DK=\\(BX/\\(ALOG\\(HK\\-4\\.5\\)\\-AX\\)\\)\\-1\\.0[\\s\\S]{0,120}?IF\\(DK[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*DK=0\\.1[\\s\\S]{0,926}?DG\\(K\\)=SQRT\\(\\(D\\*BARK\\)\\*\\*2\\.0\\+DDS\\)\\-BARK\\*D[\\s\\S]{0,135}?DG\\(K\\)=0\\.0"
+ },
+ {
+  "id": "smdg-tt-regent-923-943",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite tt/regent.f:923-943",
+  "file": "tt/regent.f",
+  "regex": "IF\\(HK[\\s&$>]*\\.GE\\.[\\s&$>]*4\\.5\\)[\\s&$>]*THEN[\\s\\S]{0,120}?CALL[\\s&$>]*SMDGF\\(ISPC,HT\\(I\\),CR,PCCF\\(ITRE\\(I\\)\\),DKK\\)[\\s\\S]{0,314}?DG\\(K\\)=\\(DK\\-DKK\\)\\*BARK[\\s\\S]{0,120}?DDS[\\s&$>]*=[\\s&$>]*DG\\(K\\)\\*\\(2\\.0\\*BARK\\*D\\+DG\\(K\\)\\)\\*SCALE2[\\s\\S]{0,225}?DG\\(K\\)=SQRT\\(\\(D\\*BARK\\)\\*\\*2\\.0\\+DDS\\)\\-BARK\\*D[\\s\\S]{0,135}?DG\\(K\\)=0\\.0"
+ },
+ {
+  "id": "smdg-ci-regent-1138-1143",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ci/regent.f:1138-1143",
+  "file": "ci/regent.f",
+  "regex": "BARK[\\s&$>]*=[\\s&$>]*BRATIO\\(ISPC,D,H\\)[\\s\\S]{0,120}?DG\\(K\\)=\\(DK\\-DKK\\)\\*BARK[\\s\\S]{0,120}?DDS[\\s&$>]*=[\\s&$>]*DG\\(K\\)\\*\\(2\\.0\\*BARK\\*D\\+DG\\(K\\)\\)\\*SCALE2[\\s\\S]{0,225}?DG\\(K\\)=SQRT\\(\\(D\\*BARK\\)\\*\\*2\\.0\\+DDS\\)\\-BARK\\*D"
+ },
+ {
+  "id": "smdg-ci-regent-1242-1254",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ci/regent.f:1242-1254",
+  "file": "ci/regent.f",
+  "regex": "BARK=BRATIO\\(ISPC,DBH\\(K\\),HT\\(K\\)\\)[\\s\\S]{0,120}?IF\\(CIVAR\\)THEN[\\s\\S]{0,223}?IF[\\s&$>]*\\(DG\\(K\\)[\\s&$>]*\\.GT\\.[\\s&$>]*DGMX\\)[\\s&$>]*DG\\(K\\)=DGMX[\\s\\S]{0,136}?IF\\(CIVAR[\\s&$>]*\\.OR\\.[\\s&$>]*UTVAR\\)THEN[\\s\\S]{0,187}?DDS[\\s&$>]*=[\\s&$>]*DG\\(K\\)\\*\\(2\\.0\\*BARK\\*D\\+DG\\(K\\)\\)\\*SCALE2[\\s\\S]{0,136}?DG\\(K\\)=SQRT\\(\\(D\\*BARK\\)\\*\\*2\\.0\\+DDS\\)\\-BARK\\*D"
+ },
+ {
+  "id": "smdg-tt-regent-934-939",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite tt/regent.f:934-939",
+  "file": "tt/regent.f",
+  "regex": "BARK[\\s&$>]*=[\\s&$>]*BRATIO\\(ISPC,D,HT\\(K\\)\\)[\\s\\S]{0,120}?DG\\(K\\)=\\(DK\\-DKK\\)\\*BARK[\\s\\S]{0,120}?DDS[\\s&$>]*=[\\s&$>]*DG\\(K\\)\\*\\(2\\.0\\*BARK\\*D\\+DG\\(K\\)\\)\\*SCALE2[\\s\\S]{0,225}?DG\\(K\\)=SQRT\\(\\(D\\*BARK\\)\\*\\*2\\.0\\+DDS\\)\\-BARK\\*D"
+ },
+ {
+  "id": "smdg-tt-regent-1035-1046",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite tt/regent.f:1035-1046",
+  "file": "tt/regent.f",
+  "regex": "BARK=BRATIO\\(ISPC,DBH\\(K\\),HT\\(K\\)\\)[\\s\\S]{0,120}?IF\\(CIVAR\\)THEN[\\s\\S]{0,247}?IF\\(CIVAR[\\s&$>]*\\.OR\\.[\\s&$>]*UTVAR\\)THEN[\\s\\S]{0,120}?DDS=\\(DG\\(K\\)\\*\\(2\\.0\\*BARK\\*D\\+DG\\(K\\)\\)\\)[\\s&$>]*\\*[\\s&$>]*SCALE2[\\s\\S]{0,135}?DDS[\\s&$>]*=[\\s&$>]*DG\\(K\\)\\*\\(2\\.0\\*BARK\\*D\\+DG\\(K\\)\\)\\*SCALE2[\\s\\S]{0,136}?DG\\(K\\)=SQRT\\(\\(D\\*BARK\\)\\*\\*2\\.0\\+DDS\\)\\-BARK\\*D"
+ },
+ {
+  "id": "smdg-ie-regent-976-982",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ie/regent.f:976-982",
+  "file": "ie/regent.f",
+  "regex": "IF\\(NIVAR[\\s&$>]*\\.OR\\.[\\s&$>]*TTVAR\\)THEN[\\s\\S]{0,120}?DG\\(K\\)=DGK\\*BARK[\\s\\S]{0,157}?DG\\(K\\)[\\s&$>]*=[\\s&$>]*DGK[\\s\\S]{0,136}?DDS[\\s&$>]*=[\\s&$>]*DG\\(K\\)\\*\\(2\\.0\\*BARK\\*D\\+DG\\(K\\)\\)\\*SCALE2[\\s\\S]{0,120}?DG\\(K\\)=SQRT\\(\\(D\\*BARK\\)\\*\\*2\\.0\\+DDS\\)\\-BARK\\*D"
+ },
+ {
+  "id": "smdg-em-regent-1001-1008",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite em/regent.f:1001-1008",
+  "file": "em/regent.f",
+  "regex": "BARK=BRATIO\\(ISPC,DBH\\(K\\),HT\\(K\\)\\)[\\s\\S]{0,120}?IF\\(NIVAR\\)THEN[\\s\\S]{0,120}?DG\\(K\\)=DGK\\*BARK[\\s\\S]{0,157}?DG\\(K\\)[\\s&$>]*=[\\s&$>]*DGK[\\s\\S]{0,136}?DDS[\\s&$>]*=[\\s&$>]*DG\\(K\\)\\*\\(2\\.0\\*BARK\\*D\\+DG\\(K\\)\\)\\*SCALE[\\s\\S]{0,120}?DG\\(K\\)=SQRT\\(\\(D\\*BARK\\)\\*\\*2\\.0\\+DDS\\)\\-BARK\\*D"
+ },
+ {
+  "id": "smdg-ie-regent-630-630",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ie/regent.f:630",
+  "file": "ie/regent.f",
+  "regex": "D2=\\(DLESS3\\+0\\.3\\)\\*XRDGRO"
+ },
+ {
+  "id": "smdg-em-regent-953-957",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite em/regent.f:953-957",
+  "file": "em/regent.f",
+  "regex": "DG\\(K\\)=\\(DK\\-DKK\\)\\*BARK[\\s\\S]{0,120}?DDS[\\s&$>]*=[\\s&$>]*DG\\(K\\)\\*\\(2\\.0\\*BARK\\*D\\+DG\\(K\\)\\)[\\s\\S]{0,225}?DG\\(K\\)=SQRT\\(\\(D\\*BARK\\)\\*\\*2\\.0\\+DDS\\)\\-BARK\\*D"
+ },
+ {
+  "id": "smdg-em-smdgf-70-81",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite em/smdgf.f:70-81",
+  "file": "em/smdgf.f",
+  "regex": "IF\\(ISPC\\.EQ\\.3[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC\\.EQ\\.7[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC\\.EQ\\.8[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC\\.EQ\\.9\\)THEN[\\s\\S]{0,120}?SDIAM[\\s&$>]*=[\\s&$>]*SDHTCR\\(ISPC\\)[\\s&$>]*\\+[\\s&$>]*SDHPCF\\(ISPC\\)\\*H[\\s&$>]*\\+[\\s&$>]*SDCR\\(ISPC\\)\\*CR[\\s&$>]*\\+[\\s&$>]*SDHL4\\(ISPC\\)\\*RD[\\s\\S]{0,131}?HLESS4[\\s&$>]*=[\\s&$>]*H[\\s&$>]*\\-[\\s&$>]*4\\.5[\\s\\S]{0,120}?DLESS3[\\s&$>]*=[\\s&$>]*SDHTCR\\(ISPC\\)\\*HLESS4\\*CR[\\s&$>]*\\+[\\s&$>]*SDHPCF\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*HLESS4[\\s&$>]*\\*[\\s&$>]*RD[\\s&$>]*\\+[\\s&$>]*SDCR\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*CR[\\s&$>]*\\+[\\s&$>]*SDHL4\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*HLESS4[\\s\\S]{0,120}?SDIAM[\\s&$>]*=[\\s&$>]*DLESS3[\\s&$>]*\\+[\\s&$>]*0\\.3"
+ },
+ {
+  "id": "smdg-em-regent-886-907",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite em/regent.f:886-907",
+  "file": "em/regent.f",
+  "regex": "IF\\(EMVAR\\)THEN[\\s\\S]{0,120}?CALL[\\s&$>]*SMDGF\\(ISPC,HT\\(K\\),CR,PCCF\\(ITRE\\(I\\)\\),DKK\\)[\\s\\S]{0,483}?IF\\(LESTB\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DBH\\(K\\)=DK[\\s\\S]{0,330}?DG\\(K\\)=DIAM\\(ISPC\\)\\-DBH\\(K\\)[\\s\\S]{0,136}?GOTO[\\s&$>]*22"
+ },
+ {
+  "id": "smdg-em-regent-904-907",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite em/regent.f:904-907",
+  "file": "em/regent.f",
+  "regex": "IF\\(\\(DBH\\(K\\)\\+DG\\(K\\)\\)\\.LT\\.DIAM\\(ISPC\\)[\\s&$>]*\\.AND\\.[\\s&$>]*HK\\.GE\\.4\\.5\\)THEN[\\s\\S]{0,120}?DG\\(K\\)=DIAM\\(ISPC\\)\\-DBH\\(K\\)[\\s\\S]{0,136}?GOTO[\\s&$>]*22"
+ },
+ {
+  "id": "smdg-ci-regent-859-862",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ci/regent.f:859-862",
+  "file": "ci/regent.f",
+  "regex": "CRI[\\s&$>]*=[\\s&$>]*FLOAT\\(ICR\\(I\\)\\)[\\s\\S]{0,120}?IICR=\\(\\(ICR\\(I\\)\\-1\\)/10\\)\\+1[\\s\\S]{0,120}?IF\\(IICR\\.GT\\.9\\)[\\s&$>]*IICR=9[\\s\\S]{0,120}?RCR=FLOAT\\(IICR\\)"
+ },
+ {
+  "id": "smdg-ci-regent-999-1007",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ci/regent.f:999-1007",
+  "file": "ci/regent.f",
+  "regex": "SDHCN=DHCN\\(ISPC\\)[\\s\\S]{0,120}?SDHHT=DHHT\\(ISPC\\)[\\s\\S]{0,147}?DK[\\s&$>]*=EXP\\([\\s&$>]*[\\s&$>]*SDHCN[\\s&$>]*\\+[\\s&$>]*SDHHT\\*ALOG\\(HK\\)[\\s&$>]*\\+[\\s&$>]*SDHCR\\*ALOG\\(RCR\\)[\\s&$>]*\\)[\\s\\S]{0,120}?IF\\(H[\\s&$>]*\\.LT\\.[\\s&$>]*4\\.5\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DKK=D[\\s\\S]{0,135}?DKK[\\s&$>]*=EXP\\([\\s&$>]*SDHCN[\\s&$>]*\\+[\\s&$>]*SDHHT\\*ALOG\\(H\\)[\\s&$>]*\\+[\\s&$>]*SDHCR\\*ALOG\\(RCR\\)[\\s&$>]*\\)"
+ },
+ {
+  "id": "smdg-tt-regent-821-829",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite tt/regent.f:821-829",
+  "file": "tt/regent.f",
+  "regex": "IF\\(CIVAR\\)THEN[\\s\\S]{0,120}?DK[\\s&$>]*=EXP\\([\\s&$>]*\\-1\\.10700[\\s&$>]*\\+[\\s&$>]*0\\.830144\\*ALOG\\(HK\\)[\\s&$>]*\\)[\\s\\S]{0,120}?IF\\(H[\\s&$>]*\\.LE\\.[\\s&$>]*4\\.5\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DKK=D[\\s\\S]{0,135}?DKK[\\s&$>]*=EXP\\([\\s&$>]*\\-1\\.10700[\\s&$>]*\\+[\\s&$>]*0\\.830144\\*ALOG\\(H\\)[\\s&$>]*\\)"
+ },
+ {
+  "id": "smdg-ci-regent-1178-1190",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ci/regent.f:1178-1190",
+  "file": "ci/regent.f",
+  "regex": "IF\\(\\.NOT\\.TTVAR\\)THEN[\\s\\S]{0,120}?IF\\(CIVAR\\)THEN[\\s\\S]{0,205}?DG\\(K\\)=HTG\\(K\\)\\*0\\.2\\*BARK\\*XRDGRO[\\s\\S]{0,120}?DK=D\\+DG\\(K\\)[\\s\\S]{0,202}?IF\\(DG\\(K\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.0\\)[\\s&$>]*DG\\(K\\)=0\\.0[\\s\\S]{0,152}?SELECT[\\s&$>]*CASE[\\s&$>]*\\(ISPC\\)"
+ },
+ {
+  "id": "smdg-ci-regent-1243-1245",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ci/regent.f:1243-1245",
+  "file": "ci/regent.f",
+  "regex": "IF\\(CIVAR\\)THEN[\\s\\S]{0,120}?DG\\(K\\)=\\(DK\\-DKK\\)\\*BARK\\*XRDGRO[\\s\\S]{0,120}?IF\\(DG\\(K\\)\\.LT\\.0\\.\\)DG\\(K\\)=0\\."
+ },
+ {
+  "id": "smdg-tt-regent-974-983",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite tt/regent.f:974-983",
+  "file": "tt/regent.f",
+  "regex": "IF\\(\\.NOT\\.TTVAR\\)THEN[\\s\\S]{0,120}?IF\\(CIVAR\\)THEN[\\s\\S]{0,205}?DG\\(K\\)=HTG\\(K\\)\\*0\\.2\\*BARK\\*XRDGRO[\\s\\S]{0,120}?DK=D\\+DG\\(K\\)[\\s\\S]{0,139}?DG\\(K\\)=\\(DK\\-DKK\\)\\*BARK\\*XRDGRO[\\s\\S]{0,140}?IF\\(DG\\(K\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.0\\)[\\s&$>]*DG\\(K\\)=0\\.0"
+ },
+ {
+  "id": "smdg-tt-regent-1036-1038",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite tt/regent.f:1036-1038",
+  "file": "tt/regent.f",
+  "regex": "IF\\(CIVAR\\)THEN[\\s\\S]{0,120}?DG\\(K\\)=\\(DK\\-DKK\\)\\*BARK\\*XRDGRO"
+ },
+ {
+  "id": "smdg-ie-regent-736-738",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ie/regent.f:736-738",
+  "file": "ie/regent.f",
+  "regex": "DGMX=DGMAX\\(ISPC\\)[\\s\\S]{0,120}?IF\\(TTVAR\\)DGMX=FINT\\*DGMAX\\(ISPC\\)[\\s\\S]{0,120}?IF\\(CRVAR\\)DGMX=DGMAX\\(ISPC\\)\\*FINT/10\\."
+ },
+ {
+  "id": "smdg-em-regent-713-721",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite em/regent.f:713-721",
+  "file": "em/regent.f",
+  "regex": "IF\\(EMVAR\\)THEN[\\s\\S]{0,120}?DGMX=FINT\\*0\\.2[\\s\\S]{0,144}?DGMX=FINT\\*DGMAX\\(ISPC\\)[\\s\\S]{0,144}?DGMX=DGMAX\\(ISPC\\)\\*FINT/10\\.[\\s\\S]{0,131}?DGMX=DGMAX\\(ISPC\\)"
+ },
+ {
+  "id": "smdg-ci-regent-835-848",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ci/regent.f:835-848",
+  "file": "ci/regent.f",
+  "regex": "SCALE=FLOAT\\(NTYR\\)/YR[\\s\\S]{0,120}?IF\\(\\.NOT\\.LSKIPH\\)SCALE2[\\s&$>]*=[\\s&$>]*YR/FLOAT\\(NTYR\\)[\\s\\S]{0,262}?XRHGRO=XRHMLT\\(ISPC\\)[\\s\\S]{0,120}?XRDGRO=XRDMLT\\(ISPC\\)[\\s\\S]{0,162}?DGMX=DGMAX\\(ISPC\\)[\\s&$>]*\\*[\\s&$>]*SCALE[\\s\\S]{0,120}?IF\\(TTVAR\\)DGMX=FINT\\*DGMAX\\(ISPC\\)"
+ },
+ {
+  "id": "smdg-tt-regent-683-683",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite tt/regent.f:683",
+  "file": "tt/regent.f",
+  "regex": "DGMX=DGMAX\\(ISPC\\)"
+ },
+ {
+  "id": "smdg-ci-regent-1201-1216",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ci/regent.f:1201-1216",
+  "file": "ci/regent.f",
+  "regex": "CASE\\(15\\)[\\s\\S]{0,120}?IF\\(H[\\s&$>]*\\.LT\\.[\\s&$>]*4\\.5[\\s&$>]*\\)DKK[\\s&$>]*=[\\s&$>]*D[\\s\\S]{0,323}?DK=D\\+DG\\(K\\)[\\s\\S]{0,141}?DG\\(K\\)=\\(DK\\-DKK\\)\\*BARK\\*XRDGRO[\\s\\S]{0,353}?IF\\(DG\\(K\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.0\\)[\\s&$>]*DG\\(K\\)=0\\.1[\\s\\S]{0,120}?IF[\\s&$>]*\\(DG\\(K\\)[\\s&$>]*\\.GT\\.[\\s&$>]*DGMX\\)[\\s&$>]*DG\\(K\\)=DGMX"
+ },
+ {
+  "id": "smdg-tt-regent-997-1012",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite tt/regent.f:997-1012",
+  "file": "tt/regent.f",
+  "regex": "CASE\\(13,16\\)[\\s\\S]{0,120}?IF\\(H[\\s&$>]*\\.LT\\.[\\s&$>]*4\\.5[\\s&$>]*\\)DKK[\\s&$>]*=[\\s&$>]*D[\\s\\S]{0,323}?DK=D\\+DG\\(K\\)[\\s\\S]{0,141}?DG\\(K\\)=\\(DK\\-DKK\\)\\*BARK\\*XRDGRO[\\s\\S]{0,353}?IF\\(DG\\(K\\)[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.0\\)[\\s&$>]*DG\\(K\\)=0\\.1[\\s\\S]{0,120}?IF[\\s&$>]*\\(DG\\(K\\)[\\s&$>]*\\.GT\\.[\\s&$>]*DGMX\\)[\\s&$>]*DG\\(K\\)=DGMX"
+ },
+ {
+  "id": "smdg-ie-regent-445-445",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ie/regent.f:445",
+  "file": "ie/regent.f",
+  "regex": "BARK=BRATIO\\(ISPC,D,H\\)"
+ },
+ {
+  "id": "smdg-ie-regent-961-961",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ie/regent.f:961",
+  "file": "ie/regent.f",
+  "regex": "DGK=\\(DK\\-DKK\\)\\*BARK\\*XRDGRO"
+ },
+ {
+  "id": "smdg-ie-regent-975-975",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ie/regent.f:975",
+  "file": "ie/regent.f",
+  "regex": "BARK=BRATIO\\(ISPC,DBH\\(K\\),HT\\(K\\)\\)"
+ },
+ {
+  "id": "smdg-ie-regent-1001-1001",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ie/regent.f:1001",
+  "file": "ie/regent.f",
+  "regex": "BARK=BRATIO\\(ISPC,D,HT\\(K\\)\\)"
+ },
+ {
+  "id": "smdg-em-regent-422-422",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite em/regent.f:422",
+  "file": "em/regent.f",
+  "regex": "BARK=BRATIO\\(ISPC,D,H\\)"
+ },
+ {
+  "id": "smdg-em-regent-990-990",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite em/regent.f:990",
+  "file": "em/regent.f",
+  "regex": "DGK=\\(DK\\-DKK\\)\\*BARK\\*XRDGRO"
+ },
+ {
+  "id": "smdg-em-regent-1001-1001",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite em/regent.f:1001",
+  "file": "em/regent.f",
+  "regex": "BARK=BRATIO\\(ISPC,DBH\\(K\\),HT\\(K\\)\\)"
+ },
+ {
+  "id": "smdg-em-regent-1030-1030",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite em/regent.f:1030",
+  "file": "em/regent.f",
+  "regex": "BARK=BRATIO\\(ISPC,D,HT\\(K\\)\\)"
+ },
+ {
+  "id": "smdg-tt-regent-461-461",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite tt/regent.f:461",
+  "file": "tt/regent.f",
+  "regex": "BARK=BRATIO\\(ISPC,D,H\\)"
+ },
+ {
+  "id": "smdg-tt-regent-1022-1022",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite tt/regent.f:1022",
+  "file": "tt/regent.f",
+  "regex": "DG\\(K\\)=\\(DK\\-DKK\\)\\*BARK\\*XRDGRO"
+ },
+ {
+  "id": "smdg-tt-regent-1035-1035",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite tt/regent.f:1035",
+  "file": "tt/regent.f",
+  "regex": "BARK=BRATIO\\(ISPC,DBH\\(K\\),HT\\(K\\)\\)"
+ },
+ {
+  "id": "smdg-ie-regent-613-625",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ie/regent.f:613-625",
+  "file": "ie/regent.f",
+  "regex": "IF\\(NIVAR\\)THEN[\\s\\S]{0,120}?D2=D[\\s\\S]{0,221}?IF\\(H1\\.GT\\.4\\.5\\)[\\s&$>]*D1=AX\\*\\(H1\\-4\\.5\\)\\*\\*BX[\\s&$>]*\\+[\\s&$>]*DADJ[\\s\\S]{0,120}?D2=AX\\*\\(H2\\-4\\.5\\)\\*\\*BX[\\s&$>]*\\+[\\s&$>]*DADJ[\\s\\S]{0,284}?IF\\(DGJ\\.LT\\.0\\.0\\)[\\s&$>]*DGJ=0\\.0[\\s\\S]{0,120}?D2=D\\+DGJ"
+ },
+ {
+  "id": "smdg-em-regent-576-587",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite em/regent.f:576-587",
+  "file": "em/regent.f",
+  "regex": "D2=D[\\s\\S]{0,120}?IF\\(J\\.GE\\.NPER\\.OR\\.D\\.GE\\.3\\.0\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*14[\\s\\S]{0,178}?IF\\(H1\\.GT\\.4\\.5\\)[\\s&$>]*D1=AX\\*\\(H1\\-4\\.5\\)\\*\\*BX[\\s&$>]*\\+[\\s&$>]*DADJ[\\s\\S]{0,120}?D2=AX\\*\\(H2\\-4\\.5\\)\\*\\*BX[\\s&$>]*\\+[\\s&$>]*DADJ[\\s\\S]{0,284}?IF\\(DGJ\\.LT\\.0\\.0\\)[\\s&$>]*DGJ=0\\.0[\\s\\S]{0,120}?D2=D\\+DGJ"
+ },
+ {
+  "id": "smdg-kt-regent-418-436",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite kt/regent.f:418-436",
+  "file": "kt/regent.f",
+  "regex": "D2=D[\\s\\S]{0,120}?IF\\(J\\.EQ\\.NPER\\.OR\\.D\\.GE\\.3\\.0\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*14[\\s\\S]{0,408}?D2=\\.0729\\*\\(H2\\-4\\.5\\)\\*\\*1\\.1988[\\s&$>]*\\+[\\s&$>]*DADJ[\\s\\S]{0,131}?IF\\(H1\\.GT\\.4\\.5\\)[\\s&$>]*D1=HCON\\(ISPC\\)\\*H1\\+DCON\\(ISPC\\)\\+DADJ[\\s\\S]{0,198}?IF\\(DGJ\\.LT\\.0\\.0\\)[\\s&$>]*DGJ=0\\.0[\\s\\S]{0,120}?D2=D\\+DGJ"
+ },
+ {
+  "id": "smdg-canada-bc-regent-1437-1450",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite canada/bc/regent.f:1437-1450",
+  "file": "canada/bc/regent.f",
+  "regex": "D2=D[\\s\\S]{0,226}?IF\\(J\\.GE\\.NPER\\.OR\\.D\\.GE\\.3\\.0\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*14[\\s\\S]{0,186}?IF\\(H1\\.GT\\.4\\.5\\)[\\s&$>]*D1=AA\\*\\(H1\\-4\\.5\\)\\*\\*BB[\\s&$>]*\\+[\\s&$>]*DADJ[\\s\\S]{0,120}?D2=AA\\*\\(H2\\-4\\.5\\)\\*\\*BB[\\s&$>]*\\+[\\s&$>]*DADJ[\\s\\S]{0,290}?IF\\(DGJ\\.LT\\.0\\.0\\)[\\s&$>]*DGJ=0\\.0[\\s\\S]{0,120}?D2=D\\+DGJ"
+ },
+ {
+  "id": "smdg-ie-regent-626-635",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ie/regent.f:626-635",
+  "file": "ie/regent.f",
+  "regex": "HLESS4=H2\\-4\\.5[\\s\\S]{0,120}?DLESS3=0\\.000231\\*HLESS4\\*CR[\\s&$>]*\\-[\\s&$>]*0\\.00005\\*HLESS4\\*PCCF\\(ITRE\\(I\\)\\)[\\s&$>]*\\+[\\s&$>]*0\\.001711\\*CR[\\s&$>]*\\+[\\s&$>]*0\\.17023\\*HLESS4[\\s\\S]{0,120}?D2=\\(DLESS3\\+0\\.3\\)\\*XRDGRO[\\s\\S]{0,120}?IF\\(D2\\.LT\\.DIAM\\(ISPC\\)\\)[\\s&$>]*D2=DIAM\\(ISPC\\)[\\s\\S]{0,245}?WK3\\(I\\)=H2[\\s\\S]{0,120}?WK5\\(I\\)=D2"
+ },
+ {
+  "id": "smdg-em-regent-590-597",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite em/regent.f:590-597",
+  "file": "em/regent.f",
+  "regex": "DLESS3=0\\.000231\\*HLESS4\\*CR[\\s&$>]*\\-[\\s&$>]*0\\.00005\\*HLESS4\\*PCCF\\(ITRE\\(I\\)\\)[\\s&$>]*\\+[\\s&$>]*0\\.001711\\*CR[\\s&$>]*\\+[\\s&$>]*0\\.17023\\*HLESS4[\\s\\S]{0,120}?D2=\\(DLESS3\\+0\\.3\\)\\*XRDGRO[\\s\\S]{0,120}?IF\\(D2\\.LT\\.DIAM\\(ISPC\\)\\)[\\s&$>]*D2=DIAM\\(ISPC\\)[\\s\\S]{0,245}?WK3\\(I\\)=H2[\\s\\S]{0,120}?WK5\\(I\\)=D2"
+ },
+ {
+  "id": "smdg-ci-regent-731-743",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ci/regent.f:731-743",
+  "file": "ci/regent.f",
+  "regex": "D2=D[\\s\\S]{0,120}?WK5\\(I\\)=D2[\\s\\S]{0,197}?D2[\\s&$>]*=[\\s&$>]*0\\.000231\\*HLESS4\\*CRI[\\s&$>]*\\-[\\s&$>]*0\\.00005\\*HLESS4\\*RD[\\s&$>]*\\+[\\s&$>]*0\\.001711\\*CRI[\\s&$>]*\\+[\\s&$>]*0\\.17023\\*HLESS4[\\s&$>]*\\+[\\s&$>]*0\\.3[\\s\\S]{0,120}?D2=D2\\*XRDGRO[\\s\\S]{0,290}?WK3\\(I\\)=H2[\\s\\S]{0,120}?WK5\\(I\\)=D2"
+ },
+ {
+  "id": "smdg-tt-regent-571-580",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite tt/regent.f:571-580",
+  "file": "tt/regent.f",
+  "regex": "D2=D[\\s\\S]{0,120}?GO[\\s&$>]*TO[\\s&$>]*15[\\s\\S]{0,192}?D2=D2\\*XRDGRO[\\s\\S]{0,120}?IF\\(D2\\.LT\\.DIAM\\(ISPC\\)\\)[\\s&$>]*D2=DIAM\\(ISPC\\)[\\s\\S]{0,245}?WK3\\(I\\)=H2[\\s\\S]{0,120}?WK5\\(I\\)=D2"
+ },
+ {
+  "id": "smdg-ie-regent-637-654",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ie/regent.f:637-654",
+  "file": "ie/regent.f",
+  "regex": "D2=D[\\s\\S]{0,120}?IF\\(D\\.GE\\.1\\.0\\)GO[\\s&$>]*TO[\\s&$>]*15[\\s\\S]{0,250}?IF\\(ISPC\\.EQ\\.18[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC\\.EQ\\.20[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC\\.EQ\\.21[\\s&$>]*\\.AND\\.[\\s&$>]*D\\.GE\\.3\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*15[\\s\\S]{0,120}?IF\\(H2\\.LE\\.4\\.5\\)[\\s&$>]*THEN[\\s\\S]{0,192}?D2=\\(H2\\-4\\.5\\)\\*10\\./\\(SITEAR\\(ISPC\\)\\-4\\.5\\)[\\s\\S]{0,120}?IF\\(D2[\\s&$>]*\\.LT\\.[\\s&$>]*0\\.1\\)[\\s&$>]*D2=0\\.1"
+ },
+ {
+  "id": "smdg-em-regent-598-630",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite em/regent.f:598-630",
+  "file": "em/regent.f",
+  "regex": "IF\\(J\\.GE\\.NPER[\\s&$>]*\\.OR\\.[\\s&$>]*D\\.GE\\.3\\.0[\\s&$>]*\\.OR\\.[\\s&$>]*H2\\.LE\\.4\\.5\\)GO[\\s&$>]*TO[\\s&$>]*14[\\s\\S]{0,144}?D2=D[\\s\\S]{0,392}?D2=D\\+0\\.001\\*H2[\\s\\S]{0,168}?D2=\\(H2\\-4\\.5\\)\\*10\\./\\(SITEAR\\(ISPC\\)\\-4\\.5\\)[\\s\\S]{0,530}?IF\\(D2\\.LT\\.DIAM\\(ISPC\\)\\)[\\s&$>]*D2=DIAM\\(ISPC\\)[\\s\\S]{0,278}?WK5\\(I\\)=D2"
+ },
+ {
+  "id": "smdg-ci-regent-744-766",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ci/regent.f:744-766",
+  "file": "ci/regent.f",
+  "regex": "IF\\(J\\.GE\\.NPER[\\s&$>]*\\.OR\\.[\\s&$>]*D\\.GE\\.3\\.0[\\s&$>]*\\.OR\\.[\\s&$>]*H2\\.LE\\.4\\.5\\)GO[\\s&$>]*TO[\\s&$>]*14[\\s\\S]{0,179}?SELECT[\\s&$>]*CASE[\\s&$>]*\\(ISPC\\)[\\s\\S]{0,326}?WK3\\(I\\)=H2[\\s\\S]{0,120}?D2=D[\\s\\S]{0,247}?D2=D\\+0\\.001\\*H2[\\s\\S]{0,120}?WK5\\(I\\)=D2"
+ },
+ {
+  "id": "smdg-tt-regent-603-616",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite tt/regent.f:603-616",
+  "file": "tt/regent.f",
+  "regex": "D2=D[\\s\\S]{0,120}?IF\\(\\(ISPC\\.EQ\\.13[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC\\.EQ\\.15[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC\\.EQ\\.18\\)[\\s&$>]*\\.AND\\.[\\s&$>]*D\\.GE\\.BKPT\\)[\\s&$>]*GO[\\s&$>]*TO[\\s&$>]*15[\\s\\S]{0,120}?IF\\(H2\\.LE\\.4\\.5\\)[\\s&$>]*THEN[\\s\\S]{0,120}?D2=D\\+0\\.001\\*H2[\\s\\S]{0,120}?WK5\\(I\\)=D2[\\s\\S]{0,288}?WK5\\(I\\)=D2"
+ },
+ {
+  "id": "smdg-ie-regent-658-667",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ie/regent.f:658-667",
+  "file": "ie/regent.f",
+  "regex": "WK5\\(I\\)=D2[\\s\\S]{0,120}?IF\\(TTVAR\\.AND\\.H2\\.LT\\.4\\.5\\)[\\s&$>]*GOTO[\\s&$>]*8897[\\s\\S]{0,260}?CALL[\\s&$>]*CCFCAL\\(ISPC,D2,H2,ICR\\(I\\),P,\\.FALSE\\.,C2,CW,1\\)[\\s\\S]{0,120}?RDNEXT\\(J\\+1\\)=RDNEXT\\(J\\+1\\)\\+KY\\*\\(C2\\-C1\\)/10\\.\\*0\\.985\\*\\*KY[\\s\\S]{0,120}?BANEXT\\(J\\+1\\)=BANEXT\\(J\\+1\\)\\+\\(BACON\\*D2\\*D2\\-B1\\)\\*P\\*0\\.985\\*\\*KY"
+ },
+ {
+  "id": "smdg-cs-regent-338-342",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite cs/regent.f:338-342",
+  "file": "cs/regent.f",
+  "regex": "IF\\(LESTB\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DBH\\(K\\)=DKK[\\s\\S]{0,120}?IF\\(DBH\\(K\\)\\.LT\\.DIAM\\(ISPC\\)[\\s&$>]*\\.OR\\.[\\s&$>]*HK\\.LT\\.4\\.5\\)[\\s&$>]*DBH\\(K\\)=DIAM\\(ISPC\\)[\\s\\S]{0,120}?DBH\\(K\\)=DBH\\(K\\)\\+0\\.001\\*HK[\\s\\S]{0,120}?DG\\(K\\)=DBH\\(K\\)"
+ },
+ {
+  "id": "smdg-ls-regent-339-343",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ls/regent.f:339-343",
+  "file": "ls/regent.f",
+  "regex": "IF\\(LESTB\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DBH\\(K\\)=DKK[\\s\\S]{0,120}?IF\\(DBH\\(K\\)\\.LT\\.DIAM\\(ISPC\\)[\\s&$>]*\\.OR\\.[\\s&$>]*HK\\.LT\\.4\\.5\\)[\\s&$>]*DBH\\(K\\)=DIAM\\(ISPC\\)[\\s\\S]{0,120}?DBH\\(K\\)=DBH\\(K\\)\\+0\\.001\\*HK[\\s\\S]{0,120}?DG\\(K\\)=DBH\\(K\\)"
+ },
+ {
+  "id": "smdg-ne-regent-337-341",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ne/regent.f:337-341",
+  "file": "ne/regent.f",
+  "regex": "IF\\(LESTB\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DBH\\(K\\)=DKK[\\s\\S]{0,120}?IF\\(DBH\\(K\\)\\.LT\\.DIAM\\(ISPC\\)[\\s&$>]*\\.OR\\.[\\s&$>]*HK\\.LT\\.4\\.5\\)[\\s&$>]*DBH\\(K\\)=DIAM\\(ISPC\\)[\\s\\S]{0,120}?DBH\\(K\\)=DBH\\(K\\)\\+0\\.001\\*HK[\\s\\S]{0,120}?DG\\(K\\)=DBH\\(K\\)"
+ },
+ {
+  "id": "smdg-canada-on-regent-340-344",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite canada/on/regent.f:340-344",
+  "file": "canada/on/regent.f",
+  "regex": "IF\\(LESTB\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DBH\\(K\\)=DKK[\\s\\S]{0,120}?IF\\(DBH\\(K\\)\\.LT\\.DIAM\\(ISPC\\)[\\s&$>]*\\.OR\\.[\\s&$>]*HK\\.LT\\.4\\.5\\)[\\s&$>]*DBH\\(K\\)=DIAM\\(ISPC\\)[\\s\\S]{0,120}?DBH\\(K\\)=DBH\\(K\\)\\+0\\.001\\*HK[\\s\\S]{0,120}?DG\\(K\\)=DBH\\(K\\)"
+ },
+ {
+  "id": "smdg-sn-regent-331-335",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite sn/regent.f:331-335",
+  "file": "sn/regent.f",
+  "regex": "IF\\(LESTB\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DBH\\(K\\)=DKK[\\s\\S]{0,120}?IF\\(DBH\\(K\\)\\.LT\\.DIAM\\(ISPC\\)[\\s&$>]*\\.OR\\.[\\s&$>]*HK\\.LT\\.4\\.5\\)[\\s&$>]*DBH\\(K\\)=DIAM\\(ISPC\\)[\\s\\S]{0,120}?DBH\\(K\\)=DBH\\(K\\)\\+0\\.001\\*HK[\\s\\S]{0,120}?DG\\(K\\)=DBH\\(K\\)"
+ },
+ {
+  "id": "smdg-ca-regent-302-306",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ca/regent.f:302-306",
+  "file": "ca/regent.f",
+  "regex": "IF\\(LESTB\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DBH\\(K\\)=DK[\\s\\S]{0,120}?IF\\(DBH\\(K\\)\\.LT\\.DIAM\\(ISPC\\)\\)[\\s&$>]*DBH\\(K\\)=DIAM\\(ISPC\\)[\\s\\S]{0,120}?DBH\\(K\\)=DBH\\(K\\)\\+0\\.001\\*HK[\\s\\S]{0,120}?DG\\(K\\)=DBH\\(K\\)"
+ },
+ {
+  "id": "smdg-oc-regent-328-332",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite oc/regent.f:328-332",
+  "file": "oc/regent.f",
+  "regex": "IF\\(LESTB\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DBH\\(K\\)=DK[\\s\\S]{0,120}?IF\\(DBH\\(K\\)\\.LT\\.DIAM\\(ISPC\\)\\)[\\s&$>]*DBH\\(K\\)=DIAM\\(ISPC\\)[\\s\\S]{0,120}?DBH\\(K\\)=DBH\\(K\\)\\+0\\.001\\*HK[\\s\\S]{0,120}?DG\\(K\\)=DBH\\(K\\)"
+ },
+ {
+  "id": "smdg-cr-regent-392-396",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite cr/regent.f:392-396",
+  "file": "cr/regent.f",
+  "regex": "IF\\(LESTB\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DBH\\(K\\)=DK[\\s\\S]{0,120}?IF\\(DBH\\(K\\)\\.LT\\.DIAM\\(ISPC\\)\\)[\\s&$>]*DBH\\(K\\)=DIAM\\(ISPC\\)[\\s\\S]{0,120}?DBH\\(K\\)=DBH\\(K\\)\\+0\\.001\\*HK[\\s\\S]{0,120}?DG\\(K\\)=DBH\\(K\\)"
+ },
+ {
+  "id": "smdg-nc-regent-278-282",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite nc/regent.f:278-282",
+  "file": "nc/regent.f",
+  "regex": "IF\\(LESTB\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DBH\\(K\\)=DK[\\s\\S]{0,120}?IF\\(DBH\\(K\\)[\\s&$>]*\\.LT\\.[\\s&$>]*DIAM\\(ISPC\\)\\)[\\s&$>]*DBH\\(K\\)=DIAM\\(ISPC\\)[\\s\\S]{0,120}?DBH\\(K\\)=DBH\\(K\\)[\\s&$>]*\\+[\\s&$>]*0\\.001\\*HK[\\s\\S]{0,120}?DG\\(K\\)=DBH\\(K\\)"
+ },
+ {
+  "id": "smdg-cs-regent-340-340",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite cs/regent.f:340",
+  "file": "cs/regent.f",
+  "regex": "IF\\(DBH\\(K\\)\\.LT\\.DIAM\\(ISPC\\)[\\s&$>]*\\.OR\\.[\\s&$>]*HK\\.LT\\.4\\.5\\)[\\s&$>]*DBH\\(K\\)=DIAM\\(ISPC\\)"
+ },
+ {
+  "id": "smdg-bm-regent-554-554",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite bm/regent.f:554",
+  "file": "bm/regent.f",
+  "regex": "IF\\(DBH\\(K\\)\\.LT\\.DIAM\\(ISPC\\)[\\s&$>]*\\.OR\\.[\\s&$>]*HK\\.LT\\.4\\.5\\)[\\s&$>]*DBH\\(K\\)=DIAM\\(ISPC\\)"
+ },
+ {
+  "id": "smdg-ec-regent-481-481",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ec/regent.f:481",
+  "file": "ec/regent.f",
+  "regex": "IF\\(DBH\\(K\\)\\.LT\\.DIAM\\(ISPC\\)[\\s&$>]*\\.OR\\.[\\s&$>]*HK\\.LT\\.4\\.5\\)[\\s&$>]*DBH\\(K\\)=DIAM\\(ISPC\\)"
+ },
+ {
+  "id": "smdg-so-regent-594-594",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite so/regent.f:594",
+  "file": "so/regent.f",
+  "regex": "IF\\(DBH\\(K\\)\\.LT\\.DIAM\\(ISPC\\)\\.OR\\.HK\\.LT\\.4\\.5\\)[\\s&$>]*DBH\\(K\\)=DIAM\\(ISPC\\)"
+ },
+ {
+  "id": "smdg-ak-regent-403-407",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ak/regent.f:403-407",
+  "file": "ak/regent.f",
+  "regex": "IF\\(LESTB\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DBH\\(K\\)=DK[\\s\\S]{0,120}?IF\\(DBH\\(K\\)\\.LT\\.0\\.1\\)[\\s&$>]*DBH\\(K\\)=0\\.1[\\s\\S]{0,120}?DBH\\(K\\)=DBH\\(K\\)\\+0\\.001\\*HK[\\s\\S]{0,120}?DG\\(K\\)=DBH\\(K\\)"
+ },
+ {
+  "id": "smdg-bm-regent-542-552",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite bm/regent.f:542-552",
+  "file": "bm/regent.f",
+  "regex": "IF\\(LESTB\\)[\\s&$>]*THEN[\\s\\S]{0,120}?IF\\(ISPC\\.EQ\\.13[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC\\.EQ\\.14[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC\\.EQ\\.16[\\s&$>]*\\.OR\\.[\\s&$>]*ISPC\\.EQ\\.18\\)[\\s&$>]*THEN[\\s\\S]{0,120}?IF\\(DAT45\\.GT\\.0\\.0[\\s&$>]*\\.AND\\.[\\s&$>]*HK\\.GE\\.4\\.5[\\s&$>]*\\.AND\\.[\\s&$>]*LHTDRG\\(ISPC\\)[\\s&$>]*\\.AND\\.[\\s&$>]*IABFLG\\(ISPC\\)\\.EQ\\.0\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DBH\\(K\\)=DK[\\s&$>]*\\-[\\s&$>]*DAT45[\\s&$>]*\\+[\\s&$>]*DIAM\\(ISPC\\)[\\s\\S]{0,137}?DBH\\(K\\)=DK[\\s\\S]{0,153}?DBH\\(K\\)=DK"
+ },
+ {
+  "id": "smdg-ec-regent-471-480",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ec/regent.f:471-480",
+  "file": "ec/regent.f",
+  "regex": "IF\\(LESTB\\)[\\s&$>]*THEN[\\s\\S]{0,211}?IF\\(DAT45\\.GT\\.0\\.0[\\s&$>]*\\.AND\\.[\\s&$>]*HK\\.GE\\.4\\.5[\\s&$>]*\\.AND\\.[\\s&$>]*LHTDRG\\(ISPC\\)[\\s&$>]*\\.AND\\.[\\s&$>]*IABFLG\\(ISPC\\)\\.EQ\\.0\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DBH\\(K\\)=DK[\\s&$>]*\\-[\\s&$>]*DAT45[\\s&$>]*\\+[\\s&$>]*DIAM\\(ISPC\\)[\\s\\S]{0,135}?DBH\\(K\\)=DK"
+ },
+ {
+  "id": "smdg-so-regent-574-593",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite so/regent.f:574-593",
+  "file": "so/regent.f",
+  "regex": "IF\\(LESTB\\)[\\s&$>]*THEN[\\s\\S]{0,120}?SELECT[\\s&$>]*CASE\\(ISPC\\)[\\s\\S]{0,458}?DBH\\(K\\)=DK[\\s&$>]*\\-[\\s&$>]*DAT45[\\s&$>]*\\+[\\s&$>]*DIAM\\(ISPC\\)[\\s\\S]{0,137}?DBH\\(K\\)=DK[\\s\\S]{0,138}?CASE[\\s&$>]*DEFAULT[\\s\\S]{0,120}?DBH\\(K\\)=DK"
+ },
+ {
+  "id": "smdg-ut-regent-483-494",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ut/regent.f:483-494",
+  "file": "ut/regent.f",
+  "regex": "IF\\(LESTB\\)[\\s&$>]*THEN[\\s\\S]{0,120}?SELECT[\\s&$>]*CASE[\\s&$>]*\\(ISPC\\)[\\s\\S]{0,250}?DBH\\(K\\)=DK[\\s&$>]*\\-[\\s&$>]*DAT45[\\s&$>]*\\+[\\s&$>]*DIAM\\(ISPC\\)[\\s\\S]{0,137}?DBH\\(K\\)=DK[\\s\\S]{0,138}?CASE[\\s&$>]*DEFAULT[\\s\\S]{0,120}?DBH\\(K\\)=DK"
+ },
+ {
+  "id": "smdg-ws-regent-546-565",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ws/regent.f:546-565",
+  "file": "ws/regent.f",
+  "regex": "IF\\(LESTB\\)[\\s&$>]*THEN[\\s\\S]{0,120}?SELECT[\\s&$>]*CASE\\(ISPC\\)[\\s\\S]{0,457}?DBH\\(K\\)=DK[\\s&$>]*\\-[\\s&$>]*DAT45[\\s&$>]*\\+[\\s&$>]*DIAM\\(ISPC\\)[\\s\\S]{0,137}?DBH\\(K\\)=DK[\\s\\S]{0,138}?CASE[\\s&$>]*DEFAULT[\\s\\S]{0,120}?DBH\\(K\\)=DK"
+ },
+ {
+  "id": "smdg-ci-regent-1152-1164",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ci/regent.f:1152-1164",
+  "file": "ci/regent.f",
+  "regex": "IF\\(LESTB\\)[\\s&$>]*THEN[\\s\\S]{0,122}?SELECT[\\s&$>]*CASE[\\s&$>]*\\(ISPC\\)[\\s\\S]{0,247}?DBH\\(K\\)=DK[\\s&$>]*\\-[\\s&$>]*DAT45[\\s&$>]*\\+[\\s&$>]*DIAM\\(ISPC\\)[\\s\\S]{0,137}?DBH\\(K\\)=DK[\\s\\S]{0,138}?CASE[\\s&$>]*DEFAULT[\\s\\S]{0,120}?DBH\\(K\\)=DK"
+ },
+ {
+  "id": "smdg-tt-regent-948-959",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite tt/regent.f:948-959",
+  "file": "tt/regent.f",
+  "regex": "IF\\(LESTB\\)[\\s&$>]*THEN[\\s\\S]{0,122}?SELECT[\\s&$>]*CASE[\\s&$>]*\\(ISPC\\)[\\s\\S]{0,250}?DBH\\(K\\)=DK[\\s&$>]*\\-[\\s&$>]*DAT45[\\s&$>]*\\+[\\s&$>]*DIAM\\(ISPC\\)[\\s\\S]{0,137}?DBH\\(K\\)=DK[\\s\\S]{0,138}?CASE[\\s&$>]*DEFAULT[\\s\\S]{0,120}?DBH\\(K\\)=DK"
+ },
+ {
+  "id": "smdg-wc-regent-378-387",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite wc/regent.f:378-387",
+  "file": "wc/regent.f",
+  "regex": "IF\\(LESTB\\)[\\s&$>]*THEN[\\s\\S]{0,120}?IF\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*17\\)[\\s&$>]*THEN[\\s\\S]{0,197}?DBH\\(K\\)=DBH\\(K\\)\\+0\\.001\\*HK[\\s\\S]{0,120}?DG\\(K\\)=DBH\\(K\\)[\\s\\S]{0,135}?DBH\\(K\\)=DG\\(K\\)[\\s\\S]{0,120}?IF\\(DBH\\(K\\)\\.LT\\.DIAM\\(ISPC\\)[\\s&$>]*\\.OR\\.[\\s&$>]*HK\\.LT\\.4\\.5\\)[\\s&$>]*DBH\\(K\\)=DIAM\\(ISPC\\)"
+ },
+ {
+  "id": "smdg-op-regent-396-405",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite op/regent.f:396-405",
+  "file": "op/regent.f",
+  "regex": "IF\\(LESTB\\)[\\s&$>]*THEN[\\s\\S]{0,120}?IF\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*17\\)[\\s&$>]*THEN[\\s\\S]{0,197}?DBH\\(K\\)=DBH\\(K\\)\\+0\\.001\\*HK[\\s\\S]{0,120}?DG\\(K\\)=DBH\\(K\\)[\\s\\S]{0,135}?DBH\\(K\\)=DG\\(K\\)[\\s\\S]{0,120}?IF\\(DBH\\(K\\)\\.LT\\.DIAM\\(ISPC\\)[\\s&$>]*\\.OR\\.[\\s&$>]*HK\\.LT\\.4\\.5\\)[\\s&$>]*DBH\\(K\\)=DIAM\\(ISPC\\)"
+ },
+ {
+  "id": "smdg-hi-regent-379-388",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite hi/regent.f:379-388",
+  "file": "hi/regent.f",
+  "regex": "IF\\(LESTB\\)[\\s&$>]*THEN[\\s\\S]{0,120}?IF\\(ISPC[\\s&$>]*\\.EQ\\.[\\s&$>]*17\\)[\\s&$>]*THEN[\\s\\S]{0,197}?DBH\\(K\\)=DBH\\(K\\)\\+0\\.001\\*HK[\\s\\S]{0,120}?DG\\(K\\)=DBH\\(K\\)[\\s\\S]{0,135}?DBH\\(K\\)=DG\\(K\\)[\\s\\S]{0,120}?IF\\(DBH\\(K\\)\\.LT\\.DIAM\\(ISPC\\)[\\s&$>]*\\.OR\\.[\\s&$>]*HK\\.LT\\.4\\.5\\)[\\s&$>]*DBH\\(K\\)=DIAM\\(ISPC\\)"
+ },
+ {
+  "id": "smdg-kt-regent-582-584",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite kt/regent.f:582-584",
+  "file": "kt/regent.f",
+  "regex": "IF\\(LESTB\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DBH\\(K\\)=DK[\\s\\S]{0,120}?DG\\(K\\)=DK"
+ },
+ {
+  "id": "smdg-canada-bc-regent-1606-1608",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite canada/bc/regent.f:1606-1608",
+  "file": "canada/bc/regent.f",
+  "regex": "IF\\(LESTB\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DBH\\(K\\)=DK[\\s\\S]{0,120}?DG\\(K\\)=DK"
+ },
+ {
+  "id": "smdg-ie-regent-938-946",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite ie/regent.f:938-946",
+  "file": "ie/regent.f",
+  "regex": "IF\\(LESTB\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DBH\\(K\\)=DK[\\s\\S]{0,205}?IF\\(CRVAR[\\s&$>]*\\.OR\\.[\\s&$>]*UTVAR\\)THEN[\\s\\S]{0,120}?IF\\(DBH\\(K\\)\\.LT\\.DIAM\\(ISPC\\)\\)[\\s&$>]*DBH\\(K\\)=DIAM\\(ISPC\\)[\\s\\S]{0,120}?DBH\\(K\\)=DBH\\(K\\)\\+0\\.001\\*HK[\\s\\S]{0,120}?DG\\(K\\)=DBH\\(K\\)"
+ },
+ {
+  "id": "smdg-em-regent-966-974",
+  "type": "regex_in_file",
+  "doc": "Small-tree diameter increment (4.2.1.2.3): cite em/regent.f:966-974",
+  "file": "em/regent.f",
+  "regex": "IF\\(LESTB\\)[\\s&$>]*THEN[\\s\\S]{0,120}?DBH\\(K\\)=DK[\\s\\S]{0,205}?IF\\(CRVAR[\\s&$>]*\\.OR\\.[\\s&$>]*UTVAR\\)THEN[\\s\\S]{0,120}?IF\\(DBH\\(K\\)\\.LT\\.DIAM\\(ISPC\\)\\)[\\s&$>]*DBH\\(K\\)=DIAM\\(ISPC\\)[\\s\\S]{0,120}?DBH\\(K\\)=DBH\\(K\\)\\+0\\.001\\*HK[\\s\\S]{0,120}?DG\\(K\\)=DBH\\(K\\)"
+ },
+ {
+  "id": "smdg-yr5-nc",
+  "type": "regex_in_file",
+  "doc": "YR is 5 years in nc",
+  "file": "nc/blkdat.f",
+  "regex": "DATA[\\s&$>]*YR[\\s&$>]*/[\\s&$>]*5\\.0[\\s&$>]*/"
+ },
+ {
+  "id": "smdg-yr5-oc",
+  "type": "regex_in_file",
+  "doc": "YR is 5 years in oc",
+  "file": "oc/blkdat.f",
+  "regex": "DATA[\\s&$>]*YR[\\s&$>]*/[\\s&$>]*5\\.0[\\s&$>]*/"
+ },
+ {
+  "id": "smdg-yr5-op",
+  "type": "regex_in_file",
+  "doc": "YR is 5 years in op",
+  "file": "op/blkdat.f",
+  "regex": "DATA[\\s&$>]*YR[\\s&$>]*/[\\s&$>]*5\\.0[\\s&$>]*/"
+ },
+ {
+  "id": "smdg-yr5-sn",
+  "type": "regex_in_file",
+  "doc": "YR is 5 years in sn",
+  "file": "sn/blkdat.f",
+  "regex": "DATA[\\s&$>]*YR[\\s&$>]*/[\\s&$>]*5\\.0[\\s&$>]*/"
  }
 ]
