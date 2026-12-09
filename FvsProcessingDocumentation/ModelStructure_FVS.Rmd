@@ -137,7 +137,7 @@ kable(main_control,
       caption = "Main Control Flow Functions",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -172,7 +172,7 @@ kable(growth_mort,
       caption = "Growth and Mortality Processing Functions",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -207,7 +207,7 @@ kable(density_stats,
       caption = "Stand Density and Statistics Functions",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -227,7 +227,7 @@ kable(thinning,
       caption = "Thinning and Management Functions",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -262,7 +262,7 @@ kable(utilities,
       caption = "Distribution and Utility Functions",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -350,7 +350,7 @@ kable(fvs_arrays,
       caption = "FVS Main Driver - Key Variables",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 10) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "10em") %>%
   column_spec(2, width = "10em") %>%
   column_spec(3, width = "12em") %>%
@@ -445,7 +445,7 @@ kable(initre_arrays,
       caption = "INITRE - Initialization Arrays",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 10) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "10em") %>%
   column_spec(2, width = "10em") %>%
   column_spec(3, width = "12em") %>%
@@ -542,7 +542,7 @@ kable(grincr_arrays,
       caption = "GRINCR - Growth Increment Arrays",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 10) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "10em") %>%
   column_spec(2, width = "10em") %>%
   column_spec(3, width = "12em") %>%
@@ -642,7 +642,7 @@ kable(update_arrays,
       caption = "UPDATE - Tree List Update Arrays",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 10) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "10em") %>%
   column_spec(2, width = "10em") %>%
   column_spec(3, width = "12em") %>%
@@ -749,7 +749,7 @@ kable(dense_arrays,
       caption = "DENSE - Stand Density Calculation Arrays",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 10) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "10em") %>%
   column_spec(2, width = "10em") %>%
   column_spec(3, width = "12em") %>%
@@ -839,7 +839,7 @@ kable(setup_arrays,
       caption = "SETUP - Index and Sort Arrays",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 10) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "10em") %>%
   column_spec(2, width = "10em") %>%
   column_spec(3, width = "12em") %>%
@@ -946,7 +946,7 @@ kable(cuts_arrays,
       caption = "CUTS - Thinning and Removal Arrays",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 10) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "10em") %>%
   column_spec(2, width = "10em") %>%
   column_spec(3, width = "12em") %>%
@@ -1187,8 +1187,7 @@ kable(file_arrays,
       caption = "File Opening and I/O Management Arrays",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE,
-                font_size = 10) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "3cm") %>%
   column_spec(5, width = "7cm")
 ```
@@ -1285,8 +1284,7 @@ kable(init_arrays,
       caption = "Parameter Initialization Arrays",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE,
-                font_size = 10) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "3cm") %>%
   column_spec(5, width = "7cm")
 ```
@@ -1353,8 +1351,7 @@ kable(keyword_arrays,
       caption = "Keyword and Option Processing Arrays",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE,
-                font_size = 10) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "3cm") %>%
   column_spec(5, width = "7cm")
 ```
@@ -1451,8 +1448,7 @@ kable(tree_data_arrays,
       caption = "Tree Data Input and Storage Arrays",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE,
-                font_size = 10) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "3cm") %>%
   column_spec(5, width = "7cm")
 ```
@@ -1544,8 +1540,7 @@ kable(calibration_arrays,
       caption = "Model Calibration Arrays",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE,
-                font_size = 10) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "3cm") %>%
   column_spec(5, width = "7cm")
 ```
@@ -1612,8 +1607,7 @@ kable(final_init_arrays,
       caption = "Final Initialization Arrays",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE,
-                font_size = 10) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "3cm") %>%
   column_spec(5, width = "7cm")
 ```
@@ -1960,7 +1954,7 @@ kable(df,
       caption = "Table 3-1: Unit numbers and associated variable names used in FVS.",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE)
+                full_width = TRUE)
 ```
 
 
@@ -1998,7 +1992,7 @@ kable(df,
       caption = "Table 3-2: Default file name suffices used for selected automatically created files.",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE)
+                full_width = TRUE)
 ```
 
 
@@ -2165,7 +2159,7 @@ kable(stdinfo_fields,
       caption = "Fields of the STDINFO keyword record",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE) %>%
   column_spec(3, width = "30em")
 ```
@@ -2206,7 +2200,7 @@ kable(stdinfo_defaults,
       caption = "Defaults of the stand variables in the GRINIT subroutine of each variant (grinit.f)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -2268,7 +2262,7 @@ kable(growth_fields,
       caption = "Fields of the GROWTH keyword record (the examples of the last column are from the NE variant)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE) %>%
   column_spec(3, width = "22em") %>%
   column_spec(5, width = "22em")
@@ -2517,7 +2511,7 @@ kable(htdbh_variables,
       caption = "Variables used in the height-diameter calibration and the dubbing of heights",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -2561,7 +2555,7 @@ kable(htdbh_min_dbh,
       caption = "Minimum diameter of the trees used to calibrate the height-diameter equation, where it is not 3.0 inches",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -2662,7 +2656,7 @@ kable(htdbh_calib_default,
       caption = "Default setting of the height-diameter calibration (LHTDRG)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -2697,7 +2691,7 @@ kable(htdbh_forms,
       caption = "Equation forms in subroutine HTDBH",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -2772,7 +2766,7 @@ kable(organon_valid_species,
       caption = "ORGANON model type, species groups and valid species of OC and OP (sources: oc/cratet.f:166-205, op/cratet.f:155-194, organon/prepare.f:243-252, vorganon/orin.f)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "4em") %>%
   column_spec(5, width = "16em")
 ```
@@ -2793,7 +2787,7 @@ kable(organon_model_types,
       caption = "ORGANON model types (sources: organon/orgvol.f:325-333, op/sitset.f:58-70, vorganon/orin.f:132-149, oc/grinit.f:250)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(3, bold = TRUE)
 ```
 
@@ -2898,7 +2892,7 @@ kable(organon_species_groups,
       caption = "FIA code and ORGANON species group of the valid species of OC and OP (sources: oc/orgspc.f:55-65, op/orgspc.f:47-55, organon/execute2.f:917-961, group names from the LABEL arrays of oc/cratet.f and op/cratet.f)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "4em")
 ```
 
@@ -2955,7 +2949,7 @@ kable(organon_ptrht_selection,
       caption = "Selection of the PTRHT equation in HDCALIB and PRDHT (source: organon/start2.f:84-150,189-220)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "6em")
 ```
 
@@ -3100,7 +3094,7 @@ kable(crown_variables,
       caption = "Variables used in the dubbing of crown ratios",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -3158,7 +3152,7 @@ kable(organon_ccfl_lookup,
       caption = "Entry of the array of the crown competition factor of the larger trees that is read for a tree (sources: organon/start2.f:1021-1035, organon/crngrow.f:1334-1348)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "10em") %>%
   column_spec(4, width = "24em")
 ```
@@ -3300,7 +3294,7 @@ kable(organon_edit_errors,
       caption = "Errors of ORGANON subroutine EDIT that stop PREPARE (source: organon/prepare.f)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "6em") %>%
   column_spec(2, width = "30em")
 ```
@@ -3324,7 +3318,7 @@ kable(organon_edit_si,
       caption = "Completion of a missing site index in subroutine EDIT (source: organon/prepare.f:356-368)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "6em")
 ```
 
@@ -3364,7 +3358,7 @@ kable(organon_edit_warnings,
       caption = "Stand warnings of ORGANON subroutine EDIT that do not stop PREPARE (source: organon/prepare.f)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "6em") %>%
   column_spec(2, width = "30em")
 ```
@@ -3714,7 +3708,7 @@ kable(organon_hdpar,
       align = c("l", "r", "l", "r", "r", "r"),
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 8) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -3738,7 +3732,7 @@ kable(organon_hd40par,
       align = c("l", "r", "l", "r", "r", "r"),
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 8) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -3813,7 +3807,7 @@ kable(organon_hcbpar,
       align = c("l", "r", "l", "r", "r", "r", "r", "r", "r", "r"),
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 8) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -3870,7 +3864,7 @@ kable(organon_mcwpar,
       align = c("l", "r", "l", "r", "r", "r", "r"),
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 8) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -3927,7 +3921,7 @@ kable(organon_dibpar,
       align = c("l", "r", "l", "r", "r"),
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 8) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -3984,7 +3978,7 @@ kable(organon_dgpar,
       align = c("l", "r", "l", "r", "r", "r", "r", "r", "r", "r", "r", "r", "r", "r", "r"),
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 7) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -4015,7 +4009,7 @@ kable(organon_hgpar,
       align = c("l", "r", "l", "r", "r", "r", "r", "r", "r", "r", "r"),
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 8) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -4072,7 +4066,7 @@ kable(organon_lcwpar,
       align = c("l", "r", "l", "r", "r", "r"),
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 8) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -4129,7 +4123,7 @@ kable(organon_dacbpar,
       align = c("l", "r", "l", "r"),
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 8) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -4186,7 +4180,7 @@ kable(organon_cwapar,
       align = c("l", "r", "l", "r", "r", "r"),
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 8) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -4243,7 +4237,7 @@ kable(organon_maxpar,
       align = c("l", "r", "l", "r", "r", "r", "r", "r"),
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 8) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -4278,7 +4272,7 @@ kable(organon_mpar_swo,
       align = c("l", "r", "l", "r", "r", "r", "r", "r", "r", "r", "r", "r"),
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 8) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -4315,7 +4309,7 @@ kable(organon_mpar_nwo,
       align = c("l", "r", "l", "r", "r", "r", "r", "r", "r", "r"),
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 8) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -4346,7 +4340,7 @@ kable(organon_rap_hcbpar,
       align = c("l", "r", "l", "r", "r", "r", "r", "r", "r", "r", "r"),
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 8) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -4368,7 +4362,7 @@ kable(organon_rap_mcwpar,
       align = c("l", "r", "l", "r", "r", "r", "r", "r"),
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 8) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -4390,7 +4384,7 @@ kable(organon_rap_lcwpar,
       align = c("l", "r", "l", "r", "r", "r", "r"),
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 8) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -4412,7 +4406,7 @@ kable(organon_rap_dacbpar,
       align = c("l", "r", "l", "r", "r"),
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 8) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -4434,7 +4428,7 @@ kable(organon_rap_cwapar,
       align = c("l", "r", "l", "r", "r", "r"),
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 8) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -4456,7 +4450,7 @@ kable(organon_rap_maxpar,
       align = c("l", "r", "l", "r", "r", "r", "r", "r"),
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 8) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -4478,7 +4472,7 @@ kable(organon_rap_dgpar,
       align = c("l", "r", "l", "r", "r", "r", "r", "r", "r", "r", "r", "r", "r", "r"),
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 7) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -4500,7 +4494,7 @@ kable(organon_rap_mpar,
       align = c("l", "r", "l", "r", "r", "r", "r", "r", "r", "r"),
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 8) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -4529,7 +4523,7 @@ kable(organon_rap_hdpar,
       align = c("l", "r", "l", "r", "r", "r"),
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 8) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -4547,7 +4541,7 @@ kable(organon_rap_hd40par,
       align = c("l", "r", "l", "r", "r", "r"),
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 8) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -4576,7 +4570,7 @@ kable(organon_rap_dibpar,
       align = c("l", "r", "l", "r", "r"),
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 8) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -4598,7 +4592,7 @@ kable(organon_rap_dgres,
       align = c("l", "r", "l", "r", "r"),
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 8) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -4616,7 +4610,7 @@ kable(organon_rap_hgres,
       align = c("l", "r", "l", "r", "r", "r", "r", "r", "r"),
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 8) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -4662,7 +4656,7 @@ kable(organon_vol_btpar,
       align = c("l", "r", "l", "r", "r", "r"),
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 8) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -4684,7 +4678,7 @@ kable(organon_vol_btpar_rap,
       align = c("l", "r", "l", "r", "r"),
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 8) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -4735,7 +4729,7 @@ kable(organon_vol_sdpar,
       align = c("l", "r", "l", "r", "r", "r", "r", "r"),
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 8) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -4766,7 +4760,7 @@ kable(organon_vol_ccvpar,
       align = c("l", "r", "l", "r", "r", "r", "r", "r", "r", "r", "r"),
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 8) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -4797,7 +4791,7 @@ kable(organon_vol_cmvpar,
       align = c("l", "r", "l", "r", "r", "r", "r", "r", "r"),
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 8) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -4831,7 +4825,7 @@ kable(organon_vol_hcvpar,
       align = c("l", "r", "l", "r", "r"),
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 8) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -4865,7 +4859,7 @@ kable(organon_vol_hmvpar,
       align = c("l", "r", "l", "r", "r", "r"),
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 8) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -4896,7 +4890,7 @@ kable(organon_vol_tpar,
       align = c("l", "r", "l", "r", "r", "r", "r", "r"),
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 8) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -4946,7 +4940,7 @@ kable(crown_models,
       caption = "Crown ratio models used to dub missing crown ratios",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -5042,7 +5036,7 @@ kable(crown_weibull,
       caption = "Density scalar and minimum of the Weibull parameter B",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -5084,7 +5078,7 @@ kable(crown_cl_species,
       caption = "Species that use a crown length equation to dub the crown ratio",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -5215,7 +5209,7 @@ kable(calib_variables,
       caption = "Variables used in the calibration of the growth equations",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -5278,7 +5272,7 @@ kable(calib_dg_breakpoint,
       caption = "Minimum diameter of the trees used to calibrate the diameter growth model",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -5430,7 +5424,7 @@ kable(calib_keywords,
       caption = "Keywords that control the calibration of the growth equations",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -5476,7 +5470,7 @@ kable(calib_multipliers,
       caption = "Types of multipliers in relation to the calibration",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -5598,7 +5592,7 @@ kable(volume_keywords,
       caption = "Volume keywords, the activity codes, the fields and the arrays that they set (vbase/initre.f:1447-2290, 4187-4506, 5094-5613; base/volkey.f; base/sdefet.f; base/sdefln.f)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 8) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE) %>%
   column_spec(3, width = "26em") %>%
   column_spec(4, width = "18em")
@@ -5753,8 +5747,7 @@ kable(evmon_harvest_arrays,
       caption = "Event Monitor and Harvest Arrays",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE,
-                font_size = 10) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "3cm") %>%
   column_spec(5, width = "7cm")
 ```
@@ -5841,8 +5834,7 @@ kable(growth_mort_arrays,
       caption = "Growth and Mortality Arrays",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE,
-                font_size = 10) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "3cm") %>%
   column_spec(5, width = "7cm")
 ```
@@ -5904,8 +5896,7 @@ kable(tripling_arrays,
       caption = "Record Tripling Arrays",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE,
-                font_size = 10) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "3cm") %>%
   column_spec(5, width = "7cm")
 ```
@@ -5977,8 +5968,7 @@ kable(update_arrays,
       caption = "Tree Update Arrays",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE,
-                font_size = 10) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "3cm") %>%
   column_spec(5, width = "7cm")
 ```
@@ -6040,8 +6030,7 @@ kable(regen_arrays,
       caption = "Regeneration Establishment Arrays",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE,
-                font_size = 10) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "3cm") %>%
   column_spec(5, width = "7cm")
 ```
@@ -6093,8 +6082,7 @@ kable(crown_arrays,
       caption = "Crown Ratio and Width Arrays",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE,
-                font_size = 10) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "3cm") %>%
   column_spec(5, width = "7cm")
 ```
@@ -6249,7 +6237,7 @@ kable(thin_keywords,
       caption = "Thinning keywords, their activity codes and their fields (vbase/initre.f; vbase/cuts.f)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 8) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE) %>%
   column_spec(3, width = "26em") %>%
   column_spec(4, width = "20em")
@@ -6341,7 +6329,7 @@ kable(prune_methods,
       caption = "Methods of the PRUNE keyword (vbase/cuts.f:1941-2013)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE) %>%
   column_spec(2, width = "26em")
 ```
@@ -6483,7 +6471,7 @@ kable(growth_variables,
       caption = "Variables used in the large-tree diameter increment equations",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "6em") %>%
   column_spec(2, width = "34em")
 ```
@@ -6566,7 +6554,7 @@ kable(dgf_form_map,
       caption = "Equations of the large-tree diameter increment, by variant and species group",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "6em") %>%
   column_spec(2, width = "30em")
 ```
@@ -6618,7 +6606,7 @@ kable(dgf_dgcon_map,
       caption = "Equations for the constant DGCON, by variant",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "8em")
 ```
 
@@ -6884,7 +6872,7 @@ kable(dgf_sn_eunit,
       caption = "Indicators of the ecological unit in DGCONS of SN",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, width = "26em")
 ```
 
@@ -7354,7 +7342,7 @@ kable(dgf_df_map,
       caption = "Species that use the equations for the future diameter and the aspen equation",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, width = "18em") %>%
   column_spec(2, bold = TRUE, width = "4em")
 ```
@@ -7547,7 +7535,7 @@ kable(dgf_sn_ft,
       caption = "Forest type groups of the SN diameter increment equation",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "10em")
 ```
 
@@ -7685,7 +7673,7 @@ kable(dgf_cs_limits,
       caption = "Limits on the quadratic mean diameter and on the crown ratio in the CS and LS equation",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "4em")
 ```
 
@@ -7749,7 +7737,7 @@ kable(dgf_on_quality,
       caption = "Species of ON with a second set of coefficients for quality trees",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "10em")
 ```
 
@@ -8052,7 +8040,7 @@ kable(dgf_conversions,
       caption = "Conversions of the length of the period in the large-tree diameter increment equations",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "4em")
 ```
 
@@ -8074,7 +8062,7 @@ kable(dgf_bound,
       caption = "Lower bound of ln(DDS) in the variants",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "14em")
 ```
 
@@ -8216,7 +8204,7 @@ kable(htgf_form_map,
       caption = "Equations of the large-tree height increment, by variant and species group",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "6em") %>%
   column_spec(2, width = "30em")
 ```
@@ -8317,7 +8305,7 @@ kable(htgf_htcon_map,
       caption = "Constant HTCON and its use in the large-tree height increment equations",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "10em") %>%
   column_spec(3, width = "28em")
 ```
@@ -8365,7 +8353,7 @@ kable(htgf_pothtg_rules,
       caption = "Age limit of the site index curve and potential height growth at the limit",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "6em")
 ```
 
@@ -8440,7 +8428,7 @@ kable(htgf_findag_limits,
       caption = "Maximum age and maximum height used by FINDAG",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "6em")
 ```
 
@@ -8849,7 +8837,7 @@ kable(htgf_sic_map,
       caption = "Site index curve of each species group of the HTCALC routines",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "6em") %>%
   column_spec(2, width = "28em")
 ```
@@ -9138,7 +9126,7 @@ kable(htgf_jsb_use,
       caption = "Species of the Johnson SB form, coefficient arrays and corrections",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "4em")
 ```
 
@@ -9833,7 +9821,7 @@ kable(regent_dg,
       caption = "Small-tree diameter increment in REGENT by variant",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "4em") %>%
   column_spec(4, width = "18em") %>%
   column_spec(5, width = "18em")
@@ -10457,7 +10445,7 @@ kable(sth_form_map,
       caption = "Forms of the small-tree height increment, by variant and species group",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "6em") %>%
   column_spec(2, width = "16em") %>%
   column_spec(3, width = "20em")
@@ -11086,7 +11074,7 @@ kable(dg_sequence,
       caption = "The diameter increment DG(i) through one projection cycle",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "3em") %>%
   column_spec(3, width = "30em")
 ```
@@ -11136,7 +11124,7 @@ kable(mort_variables,
       caption = "Variables used in the mortality models",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -11178,7 +11166,7 @@ kable(mort_models,
       caption = "Mortality models by variant",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -11379,7 +11367,7 @@ kable(mort_species_mult,
       caption = "Species multiplier of the Prognosis-type mortality rate",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -11427,7 +11415,7 @@ kable(mort_bc_class,
       caption = "Species classes of the BC rate table outside the V2 zones",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -11867,7 +11855,7 @@ kable(mort_surv_map,
       caption = "Form of the individual tree survival equation by species in WC, PN and OP",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -11906,7 +11894,7 @@ kable(mortmsb_fields,
       caption = "Fields of the MORTMSB keyword (vbase/initre.f:5792-5861; defaults in the GRINIT subroutines, for example ca/grinit.f:253-259)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE) %>%
   column_spec(3, width = "28em")
 ```
@@ -12123,7 +12111,7 @@ kable(tripling_growth,
       caption = "How the three records of a tripled tree are assigned",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "8em") %>%
   column_spec(2, width = "14em") %>%
   column_spec(3, width = "22em")
@@ -12173,7 +12161,7 @@ kable(tripling_copied,
       caption = "Arrays assigned by subroutine TRIPLE",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "8em") %>%
   column_spec(2, width = "22em")
 ```
@@ -12216,7 +12204,7 @@ kable(tripling_hooks,
       caption = "Subroutines called for record tripling and fertilizer, by variant (Yes: the routine of the extension is in the source list; Stub: the stub is used)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "4em")
 ```
 
@@ -12365,7 +12353,7 @@ kable(ffert_species,
       caption = "Species tested by the species composition warning of subroutine FFERT",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "4em")
 ```
 
@@ -12603,7 +12591,7 @@ kable(nsvb_decay,
       caption = "Proportions used by NSVB for dead trees",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -12636,7 +12624,7 @@ kable(nsvb_elements,
       caption = "Elements of the DRYBIO and GRNBIO arrays returned by NVBC",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "4em")
 ```
 
@@ -12693,7 +12681,7 @@ kable(crown_change_variables,
       caption = "Variables used in the crown ratio change equations",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "6em") %>%
   column_spec(2, width = "34em")
 ```
@@ -12919,7 +12907,7 @@ kable(crown_by_variant,
       caption = "Crown ratio change model by variant and species",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "5em") %>%
   column_spec(3, width = "26em")
 ```
@@ -12958,7 +12946,7 @@ kable(crown_gemcr,
       caption = "Crown length and crown ratio equations of the CR variant",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "7em") %>%
   column_spec(3, width = "34em")
 ```
@@ -13014,7 +13002,7 @@ kable(cwcalc_files,
       caption = "Source files of subroutine CWCALC",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9)
+                full_width = TRUE)
 ```
 
 In every file the crown width is bounded to at least 0.5 feet and at most 99.9 feet, and the equations carry a species-specific upper bound (examples are 16, 29, 33, 40 and 50 feet). For diameters below a minimum diameter the equations are scaled linearly: CW(D) = CW(D_min) x (D / D_min), where D_min is MIND (5.0 inches) for the Bechtold equations and OMIND for the others (1.0 inch in the western file and 3.0 inches in the eastern file). The equation of a species is identified by a five-character code: the three-digit FIA species code, and the two-digit equation number. The western file maps the species sequence number of the variant to this code (a DATA array for each variant); the eastern file maps the first two characters of the alpha species code to the code, and chooses the equation for open-grown crown width (IWHO = 1) where one exists. The equation numbers have different meanings in the two files.
@@ -13156,7 +13144,7 @@ kable(cwcalc_west,
       caption = "Crown width equation of the species, western CWCALC",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "4em") %>%
   column_spec(3, width = "36em")
 ```
@@ -13214,7 +13202,7 @@ kable(cwcalc_east,
       caption = "Crown width equation of the species, eastern CWCALC",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "4em") %>%
   column_spec(4, width = "34em")
 ```
@@ -13303,7 +13291,7 @@ kable(density_variables,
       caption = "Variables used to compute stand density",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "9em") %>%
   column_spec(2, width = "28em")
 ```
@@ -13332,7 +13320,7 @@ kable(density_calls,
       caption = "Calls of the density routines",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "8em") %>%
   column_spec(2, width = "18em")
 ```
@@ -13664,7 +13652,7 @@ kable(ccf_by_variant,
       caption = "Crown competition factor form by variant and species (species by the two-character FVS code)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 8) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "5em") %>%
   column_spec(2, width = "16em") %>%
   column_spec(3, width = "16em")
@@ -13762,7 +13750,7 @@ kable(lzeide_defaults,
       caption = "Default SDI method by variant",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "14em")
 ```
 
@@ -13806,7 +13794,7 @@ kable(sdi_defaults,
       caption = "Source of the maximum SDI and BAMAX by variant (K is the site species ISISP, or JSISP when SDIDEF(ISISP) is not set)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 8) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "7em") %>%
   column_spec(2, width = "14em") %>%
   column_spec(3, width = "12em") %>%
@@ -13920,7 +13908,7 @@ kable(sdi_mortality_limit,
       caption = "Minimum diameter in the SDI based mortality sums",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "16em")
 ```
 
@@ -14042,8 +14030,7 @@ kable(output_arrays,
       caption = "Output Generation Arrays",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE,
-                font_size = 10) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "3cm") %>%
   column_spec(5, width = "7cm")
 ```
@@ -14100,8 +14087,7 @@ kable(multistand_arrays,
       caption = "Multi-Stand Processing Arrays",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE,
-                font_size = 10) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "3cm") %>%
   column_spec(5, width = "7cm")
 ```
@@ -14366,8 +14352,7 @@ kable(evmon_control_arrays,
       caption = "Event Monitor Control Arrays",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE,
-                font_size = 10) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "3cm") %>%
   column_spec(5, width = "7cm")
 ```
@@ -14429,8 +14414,7 @@ kable(expr_eval_arrays,
       caption = "Expression Evaluation Arrays",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE,
-                font_size = 10) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "3cm") %>%
   column_spec(5, width = "7cm")
 ```
@@ -14452,8 +14436,7 @@ kable(evmon_groups,
       caption = "Event Monitor Variable Groups and Examples",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE,
-                font_size = 10) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "2cm") %>%
   column_spec(5, width = "6cm")
 ```
@@ -14494,7 +14477,7 @@ kable(df,
       caption = "Table 7-1: Example showing how the expression BTOPHT GT 80 is converted to a sequence of 4 integers in FVS.",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE)
+                full_width = TRUE)
 ```
 
 
@@ -14536,7 +14519,7 @@ kable(df,
       caption = "Table 7-2: Example showing how the expression MIN (10,BBA,ABA,1) is converted to operations code in FVS.",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE)
+                full_width = TRUE)
 ```
 
 
@@ -14709,8 +14692,7 @@ kable(stoprest_control_arrays,
       caption = "Stop/Restart Control Arrays",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE,
-                font_size = 10) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "3cm") %>%
   column_spec(5, width = "7cm")
 ```
@@ -14758,8 +14740,7 @@ kable(stop_points,
       caption = "FVS Stop Point Codes and Locations",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE,
-                font_size = 10) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "2cm") %>%
   column_spec(4, width = "5cm")
 ```
@@ -14807,8 +14788,7 @@ kable(persistence_arrays,
       caption = "Data Persistence Arrays",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE,
-                font_size = 10) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "3cm") %>%
   column_spec(5, width = "7cm")
 ```
@@ -15485,7 +15465,7 @@ kable(organon_inp_line1,
       caption = "Fields of the first line of the ORGANON .INP file (source: vorganon/org_intree.f)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "10em") %>%
   column_spec(3, width = "26em")
 ```
@@ -15518,7 +15498,7 @@ kable(organon_inp_trees,
       caption = "Fields of the tree records of the ORGANON .INP file (source: vorganon/org_intree.f)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "12em")
 ```
 
@@ -15575,7 +15555,7 @@ kable(organon_cycle_sequence,
       caption = "Use of the ORGANON results in a projection cycle of OC and OP",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "3em") %>%
   column_spec(4, width = "30em")
 ```
@@ -15604,7 +15584,7 @@ kable(organon_dgdriv_load,
       caption = "Tree values that DGDRIV loads for EXECUTE (source: oc/dgdriv.f:243-285, op/dgdriv.f:237-279)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "10em")
 ```
 
@@ -15624,7 +15604,7 @@ kable(organon_exec_return,
       caption = "Results of EXECUTE that FVS uses (OC and OP have the same statements)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "8em") %>%
   column_spec(2, width = "18em")
 ```
@@ -15743,7 +15723,7 @@ kable(organon_editrun_serror,
       caption = "Stand errors of subroutine EDIT_RUN (source: organon/execute2.f)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "8em") %>%
   column_spec(2, width = "22em") %>%
   column_spec(4, width = "16em")
@@ -15772,7 +15752,7 @@ kable(organon_editrun_swarning,
       caption = "Stand warnings of subroutine EDIT_RUN (source: organon/execute2.f)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "8em") %>%
   column_spec(2, width = "30em")
 ```
@@ -15843,7 +15823,7 @@ kable(organon_ckage,
       caption = "Site index and subroutine of the growth effective age in CKAGE (source: organon/execute2.f:1019-1072)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -15888,7 +15868,7 @@ kable(organon_hg_potential,
       caption = "Dominant height subroutine, site index, growth period and growth effective age limit of the old trees in HTGRO1 (source: organon/htgrowth.f:81-174)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -15952,7 +15932,7 @@ kable(organon_hg_adjust,
       caption = "Coefficients of the thinning and fertilizer adjustments of the height growth (source: organon/htgrowth.f:910-1005)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -15993,7 +15973,7 @@ kable(organon_hg_limit,
       align = c("l", "r", "r", "r"),
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -16420,7 +16400,7 @@ kable(organon_mort_cases,
       caption = "Initialization of the size-density limit in MORTAL_RUN (source: organon/mortality.f:77-84, 150-207)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -16517,7 +16497,7 @@ kable(organon_rap_routines,
       caption = "Routines of the RAP model type and their counterparts of SWO, NWO and SMC",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 8) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "10em") %>%
   column_spec(4, width = "22em")
 ```
@@ -16651,7 +16631,7 @@ kable(organon_rap_constants,
       caption = "Values of the RAP model type in the routines that are described in the preceding sections",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 8) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "9em") %>%
   column_spec(2, width = "26em")
 ```
@@ -16680,7 +16660,7 @@ kable(organon_vol_keywords,
       caption = "Volume specifications of the keywords OSUCFVOL and OSUBFVOL (sources: vorganon/orin.f:330-435, oc/grinit.f:413-420, organon/orgvol.f:20-31)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "9em") %>%
   column_spec(2, width = "18em")
 ```
@@ -16710,7 +16690,7 @@ kable(organon_vol_edit,
       caption = "Error and warning flags of subroutine EDIT_VOL",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "10em") %>%
   column_spec(2, width = "26em")
 ```
@@ -16886,7 +16866,7 @@ kable(organon_vol_svtbl,
       caption = "Scribner board foot volume per foot of log length, array SVTBL(d) of subroutine LOGVOL, for the diameter d = INT(DI) of the small end of the log, with d the value of the first column plus the value of the column head (voleqns.f:964-975)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 7) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -16902,7 +16882,7 @@ kable(organon_vol_svtbl_note,
       caption = "Arrays SVTBL16 and SVTBL32 of subroutine LOGVOL (source: organon/voleqns.f:976-977)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "10em")
 ```
 
@@ -16957,7 +16937,7 @@ kable(organon_keywords,
       caption = "Keywords of the ORGANON keyword block of OC and OP (the OC lines of GRINIT are given; OP has the same statements at op/grinit.f:354-362 for INDS, 341 for LORGVOLS and 411-418 for the volume variables)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "6em") %>%
   column_spec(3, width = "14em") %>%
   column_spec(5, width = "20em")
@@ -16986,7 +16966,7 @@ kable(organon_orgoff,
       caption = "Statements of OC and OP that test LORGANON (sources: the files and lines of the table)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "9em") %>%
   column_spec(4, width = "22em")
 ```
@@ -17011,7 +16991,7 @@ kable(organon_orgtab,
       caption = "Blocks of the table of parameter settings that subroutine ORGTAB writes (source: vorganon/orgtab.f)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "9em") %>%
   column_spec(2, width = "30em")
 ```
@@ -17041,7 +17021,7 @@ kable(organon_varput,
       caption = "Values that VARPUT stores and VARGET restores (source: organon/varput.f:45-172, organon/varget.f:37-172, common/ORGANON.F77)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "12em") %>%
   column_spec(2, width = "28em")
 ```
@@ -17069,7 +17049,7 @@ kable(organon_notused,
       caption = "Routines and files of the ORGANON directories that do not run (sources: the files of the table, bin/FVSoc_sourceList.txt, bin/FVSop_sourceList.txt)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "10em") %>%
   column_spec(3, width = "26em")
 ```
@@ -17099,7 +17079,7 @@ kable(organon_woodq,
       caption = "Wood quality routines of OC and OP (sources: organon/woodqual.f, organon/woodq2.f)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "8em") %>%
   column_spec(4, width = "28em")
 ```
@@ -17136,7 +17116,7 @@ kable(organon_grinit_defaults,
       caption = "Initial values of the ORGANON variables set by subroutine GRINIT",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "10em") %>%
   column_spec(3, width = "22em")
 ```
@@ -17157,7 +17137,7 @@ kable(organon_cyclg_uses,
       caption = "Differences of the ORGANON calculations between the first cycle and the later cycles (source: organon/execute2.f)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "14em") %>%
   column_spec(3, width = "18em")
 ```
@@ -17206,7 +17186,7 @@ kable(regen_variants,
       caption = "Source files of the regeneration establishment extension by variant",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE) %>%
   column_spec(3, width = "20em") %>%
   column_spec(4, width = "25em")
@@ -17250,7 +17230,7 @@ kable(regen_routines,
       caption = "Routines of the regeneration establishment extension",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "9em") %>%
   column_spec(2, width = "14em") %>%
   column_spec(4, width = "28em")
@@ -17286,7 +17266,7 @@ kable(regen_calls,
       caption = "Calls of the regeneration establishment extension from the base",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, width = "18em") %>%
   column_spec(2, bold = TRUE)
 ```
@@ -17371,7 +17351,7 @@ kable(regen_defaults,
       caption = "Defaults of ESINIT",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "11em") %>%
   column_spec(4, width = "28em")
 ```
@@ -17417,7 +17397,7 @@ kable(regen_keywords,
       caption = "Keywords read by ESIN",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "9em") %>%
   column_spec(2, width = "32em") %>%
   column_spec(3, width = "16em")
@@ -17453,7 +17433,7 @@ kable(regen_nspspe,
       caption = "Number of sprouting species, NSPSPE, of the variants (ESPARM.F77)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -17556,7 +17536,7 @@ kable(regen_choice,
       caption = "Calls of ESTAB decided by ESNUTR (full model)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "10em") %>%
   column_spec(2, width = "26em")
 ```
@@ -17618,7 +17598,7 @@ kable(regen_aspen,
       caption = "Quaking aspen of the variants for the sprouts (ESASID)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "14em")
 ```
 
@@ -17716,7 +17696,7 @@ kable(regen_sprout_forms,
       caption = "Forms of the factor F of the trees per acre of the sprouts of ESSPRT",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "10em") %>%
   column_spec(3, width = "18em")
 ```
@@ -17797,7 +17777,7 @@ kable(regen_plotvars,
       caption = "Plot variables of the regeneration establishment model (ESHAP.F77)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "6em")
 ```
 
@@ -17828,7 +17808,7 @@ kable(regen_ipinfo,
       caption = "Values of IPINFO after the plot data are read (ESPLT1, ESPLT2)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "5em")
 ```
 
@@ -17977,7 +17957,7 @@ kable(regen_time,
       caption = "Definitions of TIME in ESTAB (full model)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "6em")
 ```
 
@@ -18047,7 +18027,7 @@ kable(regen_estime_readers,
       caption = "Variables of ESTIME and the routines of the full model that read them",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "6em")
 ```
 
@@ -18119,7 +18099,7 @@ kable(regen_esdlay_params,
       caption = "Parameters of the Weibull function of ESDLAY (`esdlay.f:139-174`)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "7em")
 ```
 
@@ -18140,7 +18120,7 @@ kable(regen_esdlay_variants,
       caption = "Copies of ESDLAY of the full model",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "4em")
 ```
 
@@ -18295,7 +18275,7 @@ kable(regen_stoadj,
       caption = "Effects of the stocking adjustment STOADJ in ESTAB",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "9em")
 ```
 
@@ -18463,7 +18443,7 @@ kable(regen_species_terms,
       caption = "Terms of the linear predictor of the probabilities of the species of the full model (estb copy, used by KT; the species 1 to 10 of IE and CI have the same equations)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 8) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "5em")
 ```
 
@@ -18524,7 +18504,7 @@ kable(regen_height_terms,
       caption = "Terms of the linear predictor PN of the height of the best tree (estb copy)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 8) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "5em")
 ```
 
@@ -18687,7 +18667,7 @@ kable(regen_species_variants,
       caption = "Copies of the species and height routines of the full model",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "4em")
 ```
 
@@ -18911,7 +18891,7 @@ kable(regen_record_kinds,
       caption = "Attributes of the regeneration tree records (source: estb/estab.f:1196-1446)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "9em")
 ```
 
@@ -18936,7 +18916,7 @@ kable(regen_limits,
       caption = "Limits and constants of the regeneration record allocation",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "14em")
 ```
 
@@ -19002,7 +18982,7 @@ kable(regen_dbs,
       caption = "Database tables of the regeneration report and the calls that fill them",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "10em")
 ```
 
@@ -19038,7 +19018,7 @@ kable(regen_ak_ft,
       caption = "Forest type groups of the AK establishment model (ak/estab.f:297-342, 397-402)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "4em")
 ```
 
@@ -19204,7 +19184,7 @@ kable(regen_partial_essubh,
       caption = "Height of the trees of a PLANT or NATURAL request in the partial model (ESSUBH)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "6em")
 ```
 
@@ -19238,7 +19218,7 @@ kable(regen_concepts,
       caption = "Concepts of the description of Ferguson and Carlson and their sections",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "16em")
 ```
 
@@ -19265,7 +19245,7 @@ kable(regen_steps,
       caption = "The 13 steps of ESTAB of Ferguson and Carlson and their sections",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "3em")
 ```
 
@@ -19436,7 +19416,7 @@ kable(db_all_tables,
       caption = "Complete List of FVS Database Output Tables",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "14em") %>%
   column_spec(3, width = "14em") %>%
   column_spec(7, width = "22em")
@@ -19586,7 +19566,7 @@ kable(db_type_conversion,
       caption = "Conversion of stored values to FVS variables",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -19783,7 +19763,7 @@ kable(db_cases_columns,
       caption = "Source of the values in the FVS_Cases table",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -19815,7 +19795,7 @@ kable(db_tokens,
       caption = "Substitutions made in SQLIN, SQLOUT, STANDSQL and TREESQL statements",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -19886,7 +19866,7 @@ kable(db_relationships,
       caption = "Columns that relate the input and output tables",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -20223,7 +20203,7 @@ kable(ffe_routines,
       caption = "Subroutines of the Fire and Fuels Extension",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE) %>%
   column_spec(3, width = "34em")
 ```
@@ -20262,7 +20242,7 @@ kable(ffe_calls,
       caption = "Calls of the Fire and Fuels Extension in the projection",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE) %>%
   column_spec(2, width = "24em") %>%
   column_spec(3, width = "26em")
@@ -20337,7 +20317,7 @@ kable(ffe_fmvinit_species,
       caption = "Species variables that FMVINIT assigns",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE) %>%
   column_spec(3, width = "34em")
 ```
@@ -20420,7 +20400,7 @@ kable(ffe_activities,
       caption = "Keywords of the Fire and Fuels Extension that post an activity",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE) %>%
   column_spec(3, width = "30em")
 ```
@@ -20471,7 +20451,7 @@ kable(ffe_keyword_variables,
       caption = "Keywords of the Fire and Fuels Extension that set variables",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE) %>%
   column_spec(2, width = "26em")
 ```
@@ -20499,7 +20479,7 @@ kable(ffe_includes,
       caption = "Include files of the Fire and Fuels Extension",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE) %>%
   column_spec(2, width = "40em")
 ```
@@ -20528,7 +20508,7 @@ kable(ffe_classes,
       caption = "Size classes of the fuels and of the crown components",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9)
+                full_width = TRUE)
 ```
 
 The next table has the main arrays of the two blocks. The dimensions are those of the declarations; MAXTRE is the maximum number of tree records, MAXSP the number of species.
@@ -20572,7 +20552,7 @@ kable(ffe_variables,
       caption = "Main arrays of the common blocks FMCOM and FMFCOM",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE) %>%
   column_spec(3, width = "34em")
 ```
@@ -20963,7 +20943,7 @@ kable(ffe_decay_keywords,
       caption = "Keywords that change the decay of the dead fuels",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE) %>%
   column_spec(2, width = "34em")
 ```
@@ -21161,7 +21141,7 @@ kable(ffe_snag_variants,
       caption = "Differences of the snag routines among the variants",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE) %>%
   column_spec(2, width = "44em")
 ```
@@ -21336,7 +21316,7 @@ kable(ffe_dpmult,
       caption = "Default multiplier of the depth of the fuelbed, DPMULT, by harvest type",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -21394,7 +21374,7 @@ kable(ffe_burn_kw,
       caption = "Keywords of the fire behavior",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -21443,7 +21423,7 @@ kable(ffe_mois,
       caption = "Preset moisture of the file fire/ie/fmmois.f (percent of the dry weight)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -21532,7 +21512,7 @@ kable(ffe_fmcfmd,
       caption = "Low-load rules of the variant routine FMCFMD",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -21893,7 +21873,7 @@ kable(ffe_firetype,
       caption = "Type of the fire from the torching index TI and the crowning index CI",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -22384,7 +22364,7 @@ kable(ffe_reports,
       caption = "Reports of the Fire and Fuels Extension",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -22418,7 +22398,7 @@ kable(ffe_evvars,
       caption = "Variables of the Event Monitor set by the Fire and Fuels Extension",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -22447,7 +22427,7 @@ kable(ffe_evfuncs,
       caption = "Functions of the Event Monitor that read the state of the Fire and Fuels Extension",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -22480,7 +22460,7 @@ kable(econ_routines,
       caption = "Subroutines of the Economics Extension",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE) %>%
   column_spec(3, width = "34em")
 ```
@@ -22514,7 +22494,7 @@ kable(econ_calls,
       caption = "Calls of the Economics Extension in the projection",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE) %>%
   column_spec(2, width = "22em") %>%
   column_spec(3, width = "30em")
@@ -22544,7 +22524,7 @@ kable(econ_keyword_groups,
       caption = "Keywords of the Economics Extension and the variables that hold their values",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, width = "14em") %>%
   column_spec(2, width = "22em") %>%
   column_spec(3, width = "26em")
@@ -22575,7 +22555,7 @@ kable(econ_units,
       caption = "Units of measure of the Economics Extension",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -22929,7 +22909,7 @@ kable(econ_variables,
       caption = "Event Monitor variables that the Economics Extension sets",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE) %>%
   column_spec(3, width = "28em")
 ```
@@ -23007,7 +22987,7 @@ kable(df,
       caption = "Directories containing files that are used in all executables (paths relative to the FVS source code root)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE)
+                full_width = TRUE)
 ```
 
 ## Directories containing variant-specific files {-}
@@ -23146,7 +23126,7 @@ kable(df,
       caption = "Directories containing variant-specific files (paths relative to the FVS source code root)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE)
+                full_width = TRUE)
 ```
 
 ## Directories for extensions {-}
@@ -23273,7 +23253,7 @@ kable(df,
       caption = "Directories for extensions (paths relative to the FVS source code root)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE)
+                full_width = TRUE)
 ```
 
 # Appendix B: Stand Visualization (SV) {-}
@@ -23369,7 +23349,7 @@ kable(df,
       caption = "Table B-1: SV calls from base FVS code",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE)
+                full_width = TRUE)
 ```
 
 Table B-1 lists the principal calls. Subroutine TREDEL also calls SVCMP1, SVCMP2, and SVCMP3; SVSTART also calls SVESTB and SVOUT; SVCUTS calls SVRMOV and SVOUT; FMEFF calls SVMORT; and FMSALV calls SVSALV.
@@ -23383,7 +23363,7 @@ appx_c_show <- function(x, caption) {
   kable(x, col.names = c("Column", "Type", "Description"),
         caption = caption, booktabs = TRUE) %>%
     kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                  full_width = FALSE, font_size = 10) %>%
+                  full_width = TRUE) %>%
     column_spec(1, bold = TRUE, width = "14em") %>%
     column_spec(2, width = "5em") %>%
     column_spec(3, width = "40em")
@@ -24797,7 +24777,7 @@ appx_d_show <- function(x, caption) {
   }
   tb %>%
     kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                  full_width = FALSE, font_size = 9) %>%
+                  full_width = TRUE) %>%
     column_spec(1, bold = TRUE, width = "7em") %>%
     column_spec(2, width = "9em") %>%
     column_spec(3, width = "6em") %>%
@@ -24809,7 +24789,7 @@ appx_d_src <- function(x, caption) {
   kable(x, col.names = c("Keyword", "Option", "Source", "Name in the guide", "Text of the source", "Usage"),
         caption = caption, booktabs = TRUE) %>%
     kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                  full_width = FALSE, font_size = 9) %>%
+                  full_width = TRUE) %>%
     column_spec(1, bold = TRUE, width = "7em") %>%
     column_spec(2, width = "4em") %>%
     column_spec(3, width = "9em") %>%
@@ -25227,7 +25207,7 @@ d_other_nc <- tibble::tribble(
 kable(d_other_nc, col.names = c("Extension", "Start keyword", "Table of keywords", "Number", "Keywords", "Usage"),
       caption = "Table D-12: Keywords of extension tables that are in no source list", booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "10em") %>%
   column_spec(2, width = "6em") %>%
   column_spec(3, width = "10em") %>%
@@ -25510,7 +25490,7 @@ kable(cover_routines,
       caption = "Subroutines of the Cover Extension",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE) %>%
   column_spec(3, width = "34em")
 ```
@@ -25863,7 +25843,7 @@ kable(cover_shrub_species,
       caption = "Species of the shrub models (source: vcovr/cvbrow.f:180-224)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(2, bold = TRUE)
 ```
 
@@ -25917,7 +25897,7 @@ kable(cover_habitat_groups,
       caption = "Habitat type codes of the SHRUBS option and the group indices of the shrub equations (source: vcovr/cvbrow.f:277-296; abbreviations from Moeur 1985, table 2)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE)
 ```
 
@@ -26080,7 +26060,7 @@ kable(cover_shrub_height,
       caption = "Terms of the height equation of each species (source: vcovr/cvbrow.f:605-661; the line is the first line of the statement)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(2, bold = TRUE) %>%
   column_spec(4, width = "30em")
 ```
@@ -26178,7 +26158,7 @@ kable(cover_shrub_cover,
       caption = "Terms of the cover equation of each species (source: vcovr/cvbrow.f:699-788; the line is the first line of the statement)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(2, bold = TRUE) %>%
   column_spec(4, width = "30em")
 ```
@@ -26366,7 +26346,7 @@ kable(cover_shrub_const,
       caption = "Terms of the constants of the height and cover equations of each species (source: covr/cvscon.f:557-605 and 622-668)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(2, bold = TRUE) %>%
   column_spec(3, width = "26em") %>%
   column_spec(4, width = "26em")
@@ -26469,7 +26449,7 @@ kable(cover_shrub_calib_species,
       caption = "Calibration factors by species (source: covr/cvbcal.f:265-293; vcovr/cvbrow.f:859-869; SH and PBCV are the uncalibrated values)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9)
+                full_width = TRUE)
 ```
 
 The comment of CVBCAL says that the probability of occurrence is set to 1.0 when the observed cover is above 0 (`covr/cvbcal.f:245-262`). The code does not change PB there; the cover of the species is the observed cover through the cover factor, and PB stays as predicted, so that the display of the probability shows the predicted value (see the open points). The case with an observed height of 0 and no cover entry, which the comment of CVBCAL lists with an unchanged probability, sets PB to 0 in CVBROW, as the other cases with a 0 do.
@@ -26516,7 +26496,7 @@ kable(cover_stage_shrub,
       caption = "Tests of the shrub-dominated successional stages 1 to 6 (source: covr/cvclas.f:105-166)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE) %>%
   column_spec(2, width = "26em")
 ```
@@ -26541,7 +26521,7 @@ kable(cover_stage_structure,
       caption = "Stand structure and diameter DIAM of the tree-dominated successional stages 7 to 10 (source: covr/cvclas.f:172-330)",
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
-                full_width = FALSE, font_size = 9) %>%
+                full_width = TRUE) %>%
   column_spec(1, bold = TRUE) %>%
   column_spec(2, width = "30em")
 ```
