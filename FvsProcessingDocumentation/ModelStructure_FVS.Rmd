@@ -28,6 +28,12 @@ library(knitr)
 library(kableExtra)
 ```
 
+```{css, echo=FALSE}
+/* Tables in a horizontal scroll box (kableExtra scroll_box): keep the caption within the visible width while the table scrolls */
+div[style*="overflow-x: scroll"] { container-type: inline-size; }
+div[style*="overflow-x: scroll"] > table > caption { position: sticky; left: 0; max-width: 100cqi; }
+```
+
 
 Dixon, Gary E.; Crookston, Nicholas L. 2016. Model Structure of the Forest Vegetation Simulator. Internal Rep. Fort Collins, CO: U. S. Department of Agriculture, Forest Service, Forest Management Service Center. 128p. (Revised: June 29, 2016)
 
@@ -3808,7 +3814,8 @@ kable(organon_hcbpar,
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
                 full_width = TRUE) %>%
-  column_spec(1, bold = TRUE)
+  column_spec(1, bold = TRUE) %>%
+  scroll_box(width = "100%", box_css = "border: 0px; padding: 0px; ")
 ```
 
 **Maximum crown width, MCWPAR.** The array holds the coefficients B_0, B_1 and B_2 of equation {3.6.2.3.17}, and the diameter PKDBH above which the crown width no longer increases in column 4 (B_3 in the table). MCW_NWO and MCW_SMC differ in 2 of the 11 groups.
@@ -3979,7 +3986,8 @@ kable(organon_dgpar,
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
                 full_width = TRUE) %>%
-  column_spec(1, bold = TRUE)
+  column_spec(1, bold = TRUE) %>%
+  scroll_box(width = "100%", box_css = "border: 0px; padding: 0px; ")
 ```
 
 **Height growth modifier, HGPAR.** The array holds the coefficients P_1 to P_8 of equation {3.6.2.3.50}. The rows are the species groups of the subroutine: the groups 1 to 5 of SWO (Douglas-fir, white/grand fir, ponderosa pine, sugar pine and incense-cedar), the groups 1 to 3 of NWO and SMC (Douglas-fir, grand fir and western hemlock), and, for RAP, red alder, Douglas-fir and western hemlock. HG_NWO and HG_SMC hold the same values.
@@ -4010,7 +4018,8 @@ kable(organon_hgpar,
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
                 full_width = TRUE) %>%
-  column_spec(1, bold = TRUE)
+  column_spec(1, bold = TRUE) %>%
+  scroll_box(width = "100%", box_css = "border: 0px; padding: 0px; ")
 ```
 
 **Largest crown width, LCWPAR.** The array holds the coefficients B_1 to B_3 of equation {3.6.2.3.62}. LCW_NWO and LCW_SMC differ in the group western hemlock only.
@@ -4273,7 +4282,8 @@ kable(organon_mpar_swo,
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
                 full_width = TRUE) %>%
-  column_spec(1, bold = TRUE)
+  column_spec(1, bold = TRUE) %>%
+  scroll_box(width = "100%", box_css = "border: 0px; padding: 0px; ")
 ```
 
 ```{r organon-mpar-nwo, echo=FALSE}
@@ -4341,7 +4351,8 @@ kable(organon_rap_hcbpar,
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
                 full_width = TRUE) %>%
-  column_spec(1, bold = TRUE)
+  column_spec(1, bold = TRUE) %>%
+  scroll_box(width = "100%", box_css = "border: 0px; padding: 0px; ")
 ```
 
 ```{r organon-rap-mcwpar, echo=FALSE}
@@ -4473,7 +4484,8 @@ kable(organon_rap_dgpar,
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
                 full_width = TRUE) %>%
-  column_spec(1, bold = TRUE)
+  column_spec(1, bold = TRUE) %>%
+  scroll_box(width = "100%", box_css = "border: 0px; padding: 0px; ")
 ```
 
 ```{r organon-rap-mpar, echo=FALSE}
@@ -4611,7 +4623,8 @@ kable(organon_rap_hgres,
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
                 full_width = TRUE) %>%
-  column_spec(1, bold = TRUE)
+  column_spec(1, bold = TRUE) %>%
+  scroll_box(width = "100%", box_css = "border: 0px; padding: 0px; ")
 ```
 
 **OSU volume arrays.** The next tables list the arrays of the OSU volume subroutines of `organon/voleqns.f`, which VOLCAL uses when the keyword ORGVOLS is active, as described under "OSU volume equations (OC and OP)". The rows are the species groups of the model type: SWO has 18 groups (the groups 1 to 8 are conifers and 9 to 18 are hardwoods), NWO and SMC have 11 groups (1 to 5 conifers and 6 to 11 hardwoods), and RAP has 7 groups. The rows of the hardwood arrays HCVPAR and HMVPAR are numbered with the group of the model type; the rows of CCVPAR, CMVPAR and TPAR of RAP are the groups 2 to 4 (Douglas-fir, western hemlock and western redcedar).
@@ -4761,7 +4774,8 @@ kable(organon_vol_ccvpar,
       booktabs = TRUE) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
                 full_width = TRUE) %>%
-  column_spec(1, bold = TRUE)
+  column_spec(1, bold = TRUE) %>%
+  scroll_box(width = "100%", box_css = "border: 0px; padding: 0px; ")
 ```
 
 ```{r organon-vol-cmvpar, echo=FALSE}
@@ -19419,7 +19433,8 @@ kable(db_all_tables,
                 full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "14em") %>%
   column_spec(3, width = "14em") %>%
-  column_spec(7, width = "22em")
+  column_spec(7, width = "22em") %>%
+  scroll_box(width = "100%", box_css = "border: 0px; padding: 0px; ")
 ```
 
 The columns of each table are listed in [Appendix C: Database Output Table Reference](#sec-appendix-c-database-output-table-reference).
