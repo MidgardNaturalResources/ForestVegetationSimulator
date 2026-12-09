@@ -75,7 +75,15 @@
 .fvs-seq .panel[hidden] { display: none; }
 .fvs-seq .panel p { margin: 0 0 .5em; }
 .fvs-seq .panel .subs { display: flex; flex-wrap: wrap; gap: .3em; margin: .4em 0; }
-.fvs-seq .panel .subs code { background: var(--fs-chip); border: 1px solid var(--fs-box-line); border-radius: 4px; padding: 0 .4em; font-size: .88em; }
+.fvs-seq .panel .subs code, .fvs-seq .panel .io-items code { background: var(--fs-chip); border: 1px solid var(--fs-box-line); border-radius: 4px; padding: 0 .4em; font-size: .88em; }
+
+/* program flow figure (Figure 2-2): caller tag on the box, and the routine, file, calls, reads and writes in the panel */
+.fvs-seq .box .via { margin-left: .7em; padding: 0 .5em; font: .72em ui-monospace, SFMono-Regular, Menlo, monospace; color: #555; background: #fff; border: 1px solid var(--fs-box-line); border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+.fvs-seq li.kind-start > .box .via, .fvs-seq li.kind-end > .box .via { color: #ddd; background: transparent; border-color: #888; }
+.fvs-seq .panel .io { display: grid; gap: .35em; margin: .5em 0 .3em; }
+.fvs-seq .panel .io-row { display: flex; gap: .6em; align-items: baseline; }
+.fvs-seq .panel .io-label { flex: none; width: 6.2em; font-size: .85em; font-weight: 600; color: #444; }
+.fvs-seq .panel .io-items { display: flex; flex-wrap: wrap; gap: .3em; }
 .fvs-seq .panel .sec a { color: var(--fs-link); }
 .fvs-seq .panel .nested { margin: .9em 0 .2em var(--fs-gap); padding-left: 0; }
 .fvs-seq .panel .nested > .flow > li.kind-step > .box { background: #f5f4f4; }

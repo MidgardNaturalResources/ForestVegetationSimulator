@@ -87,7 +87,21 @@
     p.id = boxId + '-panel';
     p.hidden = true;
     [].concat(n.desc || []).forEach(function (d) { p.appendChild(el('p', null, d)); });
-    if (n.subs && n.subs.length) {
+    if (n.routines) {
+      /* program flow figure: the routine, who calls it, its file, what it calls, reads and writes */
+      var io = el('div', 'io');
+      [['Routine', n.routines], ['Called from', n.via], ['File', n.file], ['Calls', n.subs], ['Reads', n.reads], ['Writes', n.writes]].forEach(function (r) {
+        var items = [].concat(r[1] || []);
+        if (!items.length) return;
+        var row = el('div', 'io-row');
+        row.appendChild(el('span', 'io-label', r[0]));
+        var body = el('span', 'io-items');
+        items.forEach(function (s) { body.appendChild(el('code', null, s)); });
+        row.appendChild(body);
+        io.appendChild(row);
+      });
+      p.appendChild(io);
+    } else if (n.subs && n.subs.length) {
       var subs = el('div', 'subs');
       n.subs.forEach(function (s) { subs.appendChild(el('code', null, s)); });
       p.appendChild(subs);
@@ -127,6 +141,7 @@
         var id = 'fs' + (++uid);
         var can = isExpandable(n);
         var box = el(can ? 'button' : 'div', 'box' + (can ? ' can-open' : ''), n.label);
+        if (n.via) box.appendChild(el('span', 'via', n.via));   /* program flow figure: the calling routine */
         if (can) {
           box.type = 'button';
           box.setAttribute('aria-expanded', 'false');

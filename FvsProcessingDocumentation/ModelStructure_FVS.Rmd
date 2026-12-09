@@ -65,7 +65,7 @@ The Forest Vegetation Simulator (FVS) is a model used for predicting forest stan
 
 # General Flow Overview {#sec-general-flow-overview}
 
-The general processing sequence for FVS is shown in figure 2-1 and discussed in section 3.4 of the EFVS guide. Each of the major task groupings shown in this processing sequence will be further broken down in following sections.
+The general processing sequence for FVS is shown in figure 2-1 and discussed in section 3.4 of the EFVS guide. Each of the major task groupings shown in this processing sequence will be further broken down in following sections. Figure 2-2 shows the program flow of the IE variant through the routines that FVS calls.
 
 FVS can process a single stand in one model run or many stands in one model run. When running FVS there are two processing modes, serial or parallel. A serial run occurs when each stand is processed to completion before the next stand starts. A parallel run occurs when all the stands are processed up to a common stopping year, typically before the end of the projection, and then the program is stopped. Other processes can then be run that can include the creation of information FVS can use when a simulation is resumed. Once the simulation resumes, all the stands are processed up to the next common stopping point or the end of the projection.
 
@@ -89,6 +89,18 @@ if (knitr::is_html_output()) {
 ```
 
 **Figure 2-1. Overview of the general FVS Processing Sequence for a single stand serial model run. Select a box to show the steps involved.**
+
+Figure 2-1 describes the processing sequence by task. Figure 2-2 describes the same run as a program flow: each box is a routine of the IE variant, or a group of routines that the same caller calls one after another, in the order that FVS runs them, with the file it is in, the routines it calls, and the main arrays and files it reads and writes. The IE variant is used because its build has one pathway for each task: the insect and pathogen models other than root disease, and ORGANON, are stubs. The routines of the projection cycle are shown at the top level in the order they run, although GRINCR and GRADD call them.
+
+```{r fvs-ie-flow, echo=FALSE, results='asis'}
+if (knitr::is_html_output()) {
+  htmltools::tags$div(`data-fvs-seq` = "ieflow")
+} else {
+  cat("The interactive figure is available in the HTML version of this document.")
+}
+```
+
+**Figure 2-2. Program flow of the IE variant: the routines that FVS runs, in order, and what they read and write. Select a box to show the routine.**
 
 
 ## Subroutine summary tables and arrays {-}
