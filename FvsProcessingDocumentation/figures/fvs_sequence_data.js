@@ -299,62 +299,62 @@
     ]
   };
   var mortality = {
-    label: "Compute mortality", subs: ["MORTS"], sec: "4.2.1.4",
+    label: "Compute mortality", subs: ["MORTS"], sec: "4.3.1",
     desc: "MORTS estimates mortality that is not caused by insects, disease or fire. It reduces PROB(j) on each record. The Prognosis-type or SDI-based model is used, except in the ORGANON variants, which use ORGANON mortality for valid ORGANON trees.",
     steps: [
-      { label: "Set maximum density and end-of-cycle QMD", subs: ["MULTS", "SDICAL"], sec: "4.2.1.4.2",
+      { label: "Set maximum density and end-of-cycle QMD", subs: ["MULTS", "SDICAL"], sec: "4.3.1.2",
         desc: "Mortality multipliers (MORTMULT) are retrieved. If no maximum basal area was entered (BAMAX), SDICAL assigns one that matches the maximum SDI, which the climate extension needs. MORTS then estimates the quadratic mean diameter at the end of the cycle." },
-      { label: "Prognosis-type model", sec: "4.2.1.4.3",
+      { label: "Prognosis-type model", sec: "4.3.1.3",
         desc: "Basal area increment is recalculated assuming a share of it is lost to mortality, equal to stand basal area divided by the basal area maximum. This gives the annual approach-to-maximum rate Rb. An individual rate Ra comes from habitat type, species, diameter, increment and relative diameter. The two are combined as described in the Essential FVS guide." },
-      { label: "SDI-based model", subs: ["MSBMRT"], sec: "4.2.1.4.4",
+      { label: "SDI-based model", subs: ["MSBMRT"], sec: "4.3.1.4",
         desc: "The number of trees to kill is estimated from the change in QMD and SDI relationships, using background mortality plus density-related mortality, which starts when stand SDI passes a threshold (default 55% of the maximum). Mortality is distributed to records and QMD is recomputed, iterating until QMD changes by 0.1 inch or less (at most 10 times). MSBMRT adds over-mature stand breakup mortality (MORTMSB)." },
-      { label: "Adjustments for all models", subs: ["CLMORTS", "OPFIND", "OPGET", "OPDONE"], sec: "4.2.1.4.6",
+      { label: "Adjustments for all models", subs: ["CLMORTS", "OPFIND", "OPGET", "OPDONE"], sec: "4.3.1.6",
         desc: "Background rates RI (with MORTMULT) or density rates RN are applied per record. Variant routines (VARMRT, SEAMRT, BMTMRT, NWCMRT, SCOMRT, TTMRT, UTMRT) distribute SDI-based mortality. A diameter limit (TREESZCP) adds senescence mortality, SDI-based runs keep basal area within 1 square foot of the maximum, CLMORTS applies climate effects, and FIXMORT requests are processed." }
     ]
   };
   var tripling = {
-    label: "Triple records, apply fertilizer effects", subs: ["TRIPLE", "REASS", "FFERT"], sec: "4.3.1",
+    label: "Triple records, apply fertilizer effects", subs: ["TRIPLE", "REASS", "FFERT"], sec: "4.4.1",
     desc: "Final tasks in GRINCR, which then returns to TREGRO.",
     steps: [
-      { label: "Triple tree records (if requested)", subs: ["TRIPLE", "MISGET", "MISPUT", "FMTRIP", "SVTRIP"], sec: "4.3.1",
+      { label: "Triple tree records (if requested)", subs: ["TRIPLE", "MISGET", "MISPUT", "FMTRIP", "SVTRIP"], sec: "4.4.1",
         desc: "TRIPLE splits each record into three, appended in order (record 1 becomes records 31 and 32 if there are 30 live records). Growth was already tripled in DGDRIV and REGENT, and the extensions' records, such as mistletoe ratings and snags, are tripled too." },
-      { label: "Realign pointers", subs: ["REASS"], sec: "4.3.1", desc: "REASS resets IND(k), IND1(k) and ISCT(k1,k2) after tripling." },
-      { label: "Fertilizer effects on growth", subs: ["FFERT"], sec: "4.3.1",
+      { label: "Realign pointers", subs: ["REASS"], sec: "4.4.1", desc: "REASS resets IND(k), IND1(k) and ISCT(k1,k2) after tripling." },
+      { label: "Fertilizer effects on growth", subs: ["FFERT"], sec: "4.4.1",
         desc: "FFERT adjusts diameter and height growth for FERTILIZ treatments. Because it is called after MORTS, fertilizer does not change mortality through competition." }
     ]
   };
   var disturb = {
-    label: "Adjust growth and mortality for fire, insect and pathogen impacts", subs: ["GRADD"], sec: "4.4.1", stop: 5,
+    label: "Adjust growth and mortality for fire, insect and pathogen impacts", subs: ["GRADD"], sec: "4.5.1", stop: 5,
     desc: "TREGRO calls GRADD. The active extensions may modify or replace the growth and mortality estimates made so far. Disturbances can also be modeled outside FVS and applied through the API after a stop (section 8.0).",
     steps: [
-      { label: "Mountain pine beetle and Douglas-fir beetle", subs: ["MPBCUP", "DFBWIN", "DFBDRV"], sec: "4.4.1",
+      { label: "Mountain pine beetle and Douglas-fir beetle", subs: ["MPBCUP", "DFBWIN", "DFBDRV"], sec: "4.5.1",
         desc: "If an outbreak occurs this cycle, MPBCUP applies mountain pine beetle effects and DFBDRV applies Douglas-fir beetle effects (DFBWIN checks for a Douglas-fir beetle outbreak window). DG is still on the YR basis when these are called; the source comment states this is required for the mountain pine beetle model." },
-      { label: "Dwarf mistletoe", subs: ["MISTOE"], sec: "4.4.1", desc: "GRADD scales DG to the cycle length (only when FINT is not equal to YR): DDS = DG x (2 x BARK x D + DG) x FINT/YR, then DG = sqrt((D x BARK)^2 + DDS) - BARK x D. MISTOE then applies dwarf mistletoe effects." },
-      { label: "Tussock moth and budworm", subs: ["TMCOUP", "BWECUP"], sec: "4.4.1",
+      { label: "Dwarf mistletoe", subs: ["MISTOE"], sec: "4.5.1", desc: "GRADD scales DG to the cycle length (only when FINT is not equal to YR): DDS = DG x (2 x BARK x D + DG) x FINT/YR, then DG = sqrt((D x BARK)^2 + DDS) - BARK x D. MISTOE then applies dwarf mistletoe effects." },
+      { label: "Tussock moth and budworm", subs: ["TMCOUP", "BWECUP"], sec: "4.5.1",
         desc: "TMCOUP applies Douglas-fir tussock moth effects if an outbreak occurs this cycle, and BWECUP is the interface to the western spruce budworm (BUDLITE) model." },
-      { label: "Fire, blister rust and root disease", subs: ["FMMAIN", "FMKILL", "BRTREG", "RDTREG", "OPSTUS"], sec: "4.4.1",
+      { label: "Fire, blister rust and root disease", subs: ["FMMAIN", "FMKILL", "BRTREG", "RDTREG", "OPSTUS"], sec: "4.5.1",
         desc: "The fire model runs (FMMAIN, with FMKILL before and after the rust and root disease calls), blister rust (BRTREG) and western root disease (RDTREG) run, and OPSTUS checks whether a SIMFIRE was scheduled this cycle." },
-      { label: "Height growth stops", subs: ["HTGSTP"], sec: "4.4.1",
+      { label: "Height growth stops", subs: ["HTGSTP"], sec: "4.5.1",
         desc: "HTGSTP processes HTGSTOP and FIXHTG records, which can modify or stop height growth and can stand in for an insect extension such as tussock moth or budworm." },
-      { label: "Update mortality visualization", subs: ["SVMORT", "SVRMOV"], sec: "4.5.1",
+      { label: "Update mortality visualization", subs: ["SVMORT", "SVRMOV"], sec: "4.6.1",
         desc: "SVMORT updates the stand visualization file for this cycle's mortality, treating mortality trees as standing snags. Stop point 5 follows." }
     ]
   };
   var update = {
-    label: "Update tree records", subs: ["UPDATE", "RDPSRT", "DENSE"], sec: "4.5.1", stop: 6,
+    label: "Update tree records", subs: ["UPDATE", "RDPSRT", "DENSE"], sec: "4.6.1", stop: 6,
     desc: "FVS is finished estimating growth and mortality. GRADD now applies the estimates to the tree descriptions and recalculates the stand statistics.",
     steps: [
-      { label: "Apply growth and mortality", subs: ["UPDATE", "VOLS", "PCTILE", "DIST", "COMP"], sec: "4.5.1",
+      { label: "Apply growth and mortality", subs: ["UPDATE", "VOLS", "PCTILE", "DIST", "COMP"], sec: "4.6.1",
         desc: "UPDATE adds the height increment to HT and NORMHT, and deducts mortality from PROB (WK2 limited to PROB). VOLS then computes volumes for the end-of-cycle diameter DBH + DG/BARK, and DBH is updated last: DBH = DBH + DG/BRATIO, with HT already updated. DG is an inside bark increment already scaled to the cycle length by GRADD, and UPDATE does not change it. UPDATE also computes the mortality volume array SPCMO(sp,vc), its percentile points and composition." },
-      { label: "Re-sort and recompute density", subs: ["RDPSRT", "DENSE"], sec: "4.5.1", desc: "RDPSRT re-sorts the records by updated diameter and DENSE recomputes the density statistics." },
-      { label: "Cover model, tree ages", subs: ["CVGO", "CVBROW"], sec: "4.5.1", desc: "If the cover extension is active, CVBROW computes shrub density and browse statistics. The tree age array ABIRTH(j) is advanced by the cycle length. Stop point 6 follows." }
+      { label: "Re-sort and recompute density", subs: ["RDPSRT", "DENSE"], sec: "4.6.1", desc: "RDPSRT re-sorts the records by updated diameter and DENSE recomputes the density statistics." },
+      { label: "Cover model, tree ages", subs: ["CVGO", "CVBROW"], sec: "4.6.1", desc: "If the cover extension is active, CVBROW computes shrub density and browse statistics. The tree age array ABIRTH(j) is advanced by the cycle length. Stop point 6 follows." }
     ]
   };
   var regen = {
-    label: "Add regeneration", subs: ["CLAUESTB", "ESNUTR", "ESTAB"], sec: "4.7",
+    label: "Add regeneration", subs: ["CLAUESTB", "ESNUTR", "ESTAB"], sec: "4.8",
     desc: "The establishment extension is part of every variant. Regeneration is added near the end of the cycle, and section 10.0 describes the model in more detail.",
     steps: [
-      { label: "Climate-driven regeneration", subs: ["CLAUESTB"], sec: "4.7", desc: "If the climate extension is active, CLAUESTB adds PLANT activities for regeneration caused by climate change, which ESNUTR then processes." },
+      { label: "Climate-driven regeneration", subs: ["CLAUESTB"], sec: "4.8", desc: "If the climate extension is active, CLAUESTB adds PLANT activities for regeneration caused by climate change, which ESNUTR then processes." },
       { label: "Stump and root sprouts", subs: ["ESCPRS", "COMPRS", "ESUCKR", "ESSPRT"], sec: "10.6",
         desc: "If needed, ESCPRS compresses the tree list to about half of MAXTRE. ESUCKR then creates sprout records for harvested sprouting species, using ESSPRT, SPRTHT and CWCALC, and the sorts are reset." },
       { label: "Regeneration tallies", subs: ["ESNUTR", "OPDONE"], sec: "10.5", desc: "ESNUTR checks for tallies, which are automatic in the full establishment model or requested with TALLY, TALLYONE, TALLYTWO or ESTAB. ADDTREES records add trees from an external source (ESADDT)." },
@@ -366,29 +366,29 @@
     ]
   };
   var crown = {
-    label: "Compute crown ratio change", subs: ["CROWN", "CWIDTH", "CWCALC"], sec: "4.8.1",
+    label: "Compute crown ratio change", subs: ["CROWN", "CWIDTH", "CWCALC"], sec: "4.9.1",
     desc: "Crown ratio and crown width are the last tree attributes estimated in a cycle. Crown ratio increase is bounded to 1% per year of the cycle, or the amount possible if all height growth goes to crown, whichever is less.",
     steps: [
-      { label: "Change in crown ratio", subs: ["CROWN", "BGCFVS"], sec: "4.8.1", desc: "CROWN loops over species and records, and the model type depends on the variant. If the BGC extension is used, BGCFVS replaces the crown widths." },
-      { label: "Update crown width", subs: ["CWIDTH", "CWCALC"], sec: "4.8.2", desc: "CWIDTH loops over all records, using user coefficients (CWEQN) or calling CWCALC, which holds the numbered equations. There are two versions of CWCALC, western (NI directory) and eastern (LS directory)." },
-      { label: "Cover and distribution updates", subs: ["CVCNOP", "PCTILE", "DIST", "COMP"], sec: "4.8", desc: "If the cover extension is active, CVCNOP computes crown area and foliage biomass. GRADD then updates the distributions and percentile points of the attributes that changed, and returns to TREGRO and FVS." }
+      { label: "Change in crown ratio", subs: ["CROWN", "BGCFVS"], sec: "4.9.1", desc: "CROWN loops over species and records, and the model type depends on the variant. If the BGC extension is used, BGCFVS replaces the crown widths." },
+      { label: "Update crown width", subs: ["CWIDTH", "CWCALC"], sec: "4.9.2", desc: "CWIDTH loops over all records, using user coefficients (CWEQN) or calling CWCALC, which holds the numbered equations. There are two versions of CWCALC, western (NI directory) and eastern (LS directory)." },
+      { label: "Cover and distribution updates", subs: ["CVCNOP", "PCTILE", "DIST", "COMP"], sec: "4.9", desc: "If the cover extension is active, CVCNOP computes crown area and foliage biomass. GRADD then updates the distributions and percentile points of the attributes that changed, and returns to TREGRO and FVS." }
     ]
   };
   var endCycle = {
-    label: "Update stand characteristics", subs: ["EXTREE", "DISPLY", "RESAGE"], sec: "4.10.1",
+    label: "Update stand characteristics", subs: ["EXTREE", "DISPLY", "RESAGE"], sec: "4.11.1",
     desc: "FVS completes the end-of-cycle updating of output tables and files.",
     steps: [
-      { label: "Select example trees", subs: ["EXTREE"], sec: "4.10.1", desc: "EXTREE loads the output arrays for the example trees. The subscripts are held in INS(i), loaded by DIST." },
-      { label: "Write stand and tree statistics", subs: ["DISPLY", "FORTYP", "SDICAL"], sec: "4.10.1", desc: "DISPLY writes the stand composition, sample tree and summary statistics tables. It checks ICL6 to know whether the projection is complete (ICL6 < 0)." },
-      { label: "Reset stand age", subs: ["RESAGE"], sec: "4.10.1", desc: "RESAGE resets the stand age if RESETAGE keyword records were used." },
-      { label: "Extension output", subs: ["MISPRT", "RDPR", "BRPR"], sec: "4.10.1", desc: "MISPRT, RDPR and BRPR write the end-of-cycle values for dwarf mistletoe, root disease and blister rust." },
-      { label: "Write tree lists and files", subs: ["PRTRLS", "FVSSTD", "NATCRZ"], sec: "4.10.1", desc: "The tree list (TREELIST), the FVSStand file (FVSSTAND) and the National Cruise Program file (CRUZFILE) are written if requested." },
-      { label: "Run system calls", sec: "4.10.1", desc: "Commands entered with the SYSTEM keyword record are found and run for the cycle." }
+      { label: "Select example trees", subs: ["EXTREE"], sec: "4.11.1", desc: "EXTREE loads the output arrays for the example trees. The subscripts are held in INS(i), loaded by DIST." },
+      { label: "Write stand and tree statistics", subs: ["DISPLY", "FORTYP", "SDICAL"], sec: "4.11.1", desc: "DISPLY writes the stand composition, sample tree and summary statistics tables. It checks ICL6 to know whether the projection is complete (ICL6 < 0)." },
+      { label: "Reset stand age", subs: ["RESAGE"], sec: "4.11.1", desc: "RESAGE resets the stand age if RESETAGE keyword records were used." },
+      { label: "Extension output", subs: ["MISPRT", "RDPR", "BRPR"], sec: "4.11.1", desc: "MISPRT, RDPR and BRPR write the end-of-cycle values for dwarf mistletoe, root disease and blister rust." },
+      { label: "Write tree lists and files", subs: ["PRTRLS", "FVSSTD", "NATCRZ"], sec: "4.11.1", desc: "The tree list (TREELIST), the FVSStand file (FVSSTAND) and the National Cruise Program file (CRUZFILE) are written if requested." },
+      { label: "Run system calls", sec: "4.11.1", desc: "Commands entered with the SYSTEM keyword record are found and run for the cycle." }
     ]
   };
   var cycle = { kind: "loop", label: "Repeat for each projection cycle", exit: "No", steps: [
     cycleSetup, emPre, thinning, emPost, prepGrowth, growLarge, growSmall, mortality, tripling, disturb, update, regen, crown, endCycle,
-    { kind: "decision", label: "More cycles?", loopBack: true, yes: "Yes", sec: "4.10.1", desc: "FVS checks whether this was the last cycle (ICYC = NCYC). If not, ICYC is incremented and the cycle starts over. NCYC defaults to 1 and can be set from 2 to 40 with NUMCYCLE." }
+    { kind: "decision", label: "More cycles?", loopBack: true, yes: "Yes", sec: "4.11.1", desc: "FVS checks whether this was the last cycle (ICYC = NCYC). If not, ICYC is incremented and the cycle starts over. NCYC defaults to 1 and can be set from 2 to 40 with NUMCYCLE." }
   ] };
 
   /* Nest the stand-alone sequences into the main chart boxes (the same steps are also drawn as
@@ -569,47 +569,47 @@
         { label: "FIXDG and FIXHTG requests", via: "GRINCR", routines: ["OPFIND", "OPGET", "OPDONE"], file: ["base/opfind.f"], sec: "4.2.1.2.2.1",
           desc: "GRINCR applies the FIXDG and FIXHTG multipliers to the increments of the records in the species and diameter range of the request, after DGDRIV and REGENT, and marks the activities done.",
           reads: ["activity schedule", "DG", "HTG"], writes: ["DG", "HTG"] },
-        { label: "MORTS: mortality", via: "GRINCR", routines: ["MORTS"], file: ["ie/morts.f"], sec: "4.2.1.4",
+        { label: "MORTS: mortality", via: "GRINCR", routines: ["MORTS"], file: ["ie/morts.f"], sec: "4.3.1",
           desc: "MORTS (ie/morts.f) estimates the trees that die of causes other than the insect, disease and fire models, from the density, the species, the diameter and the increment, and processes the mortality activity requests.",
           subs: ["OPFIND", "OPGET", "OPDONE", "SDICAL", "CLMORTS"], reads: ["DBH", "DG", "HT", "PROB", "BA", "SDIMAX"], writes: ["WK2 (trees per acre dying)"] },
-        { label: "TRIPLE, REASS and FFERT", via: "GRINCR", routines: ["TRIPLE", "REASS", "FFERT"], file: ["base/triple.f", "base/reass.f", "base/ffert.f"], sec: "4.3.1",
+        { label: "TRIPLE, REASS and FFERT", via: "GRINCR", routines: ["TRIPLE", "REASS", "FFERT"], file: ["base/triple.f", "base/reass.f", "base/ffert.f"], sec: "4.4.1",
           desc: "If requested, TRIPLE splits each record into three and REASS resets the pointers. FFERT adjusts the diameter and height growth for fertilizer treatments. GRINCR then returns to TREGRO, which calls GRADD.",
           reads: ["tree arrays", "DG", "HTG"], writes: ["tree arrays (records tripled)", "IND1", "ISCT", "DG", "HTG"] },
-        { label: "Extension hook: disturbance effects", via: "GRADD", routines: ["MISTOE", "FMMAIN", "FMKILL", "RDTREG"], file: ["mistoe/mistoe.f", "fire/base/fmmain.f", "fire/base/fmkill.f", "rd/rdtreg.f"], sec: "4.4.1",
+        { label: "Extension hook: disturbance effects", via: "GRADD", routines: ["MISTOE", "FMMAIN", "FMKILL", "RDTREG"], file: ["mistoe/mistoe.f", "fire/base/fmmain.f", "fire/base/fmkill.f", "rd/rdtreg.f"], sec: "4.5.1",
           desc: "The extensions that are linked adjust the growth and mortality estimates: dwarf mistletoe (MISTOE, after DG is scaled to the cycle length), fire and fuels (FMMAIN, FMKILL) and root disease (RDTREG). The insect models are stubs in IE.",
           reads: ["DBH", "HT", "ICR", "PROB", "ISP", "WK2"], writes: ["WK2 (trees per acre dying)", "ICR"] },
-        { label: "HTGSTP: height growth requests", via: "GRADD", routines: ["HTGSTP", "SVMORT"], file: ["base/htgstp.f", "base/svmort.f"], sec: "4.4.1",
+        { label: "HTGSTP: height growth requests", via: "GRADD", routines: ["HTGSTP", "SVMORT"], file: ["base/htgstp.f", "base/svmort.f"], sec: "4.5.1",
           desc: "HTGSTP processes the HTGSTOP and FIXHTG records that can modify or stop height growth. SVMORT updates the visualization file for the mortality of the cycle. Stop point 5 follows.",
           reads: ["HTG", "WK2"], writes: ["HTG"] },
-        { label: "UPDATE: apply growth and mortality", via: "GRADD", routines: ["UPDATE"], file: ["base/update.f"], sec: "4.5.1",
+        { label: "UPDATE: apply growth and mortality", via: "GRADD", routines: ["UPDATE"], file: ["base/update.f"], sec: "4.6.1",
           desc: "UPDATE adds the height increment to HT, deducts the mortality from PROB, and, with VOLS, computes the volumes at the end-of-cycle diameter; DBH is then incremented by DG divided by the bark ratio.",
           subs: ["VOLS", "PCTILE", "DIST", "COMP"], reads: ["DG", "HTG", "WK2", "DBH", "HT", "PROB"], writes: ["DBH", "HT", "PROB", "CFV", "BFV", "MCFV"] },
-        { label: "RDPSRT and DENSE: density after growth", via: "GRADD", routines: ["RDPSRT", "DENSE", "CVGO", "CVBROW"], file: ["base/rdpsrt.f", "base/dense.f", "covr/cvgo.f", "vcovr/cvbrow.f"], sec: "4.5.1",
+        { label: "RDPSRT and DENSE: density after growth", via: "GRADD", routines: ["RDPSRT", "DENSE", "CVGO", "CVBROW"], file: ["base/rdpsrt.f", "base/dense.f", "covr/cvgo.f", "vcovr/cvbrow.f"], sec: "4.6.1",
           desc: "The records are re-sorted by the updated diameter, and DENSE recomputes the density statistics. The cover routines recompute the shrub statistics. Stop point 6 follows.",
           reads: ["DBH", "HT", "ICR", "PROB"], writes: ["sort order of the records", "BA", "RELDEN", "AVH", "percentile of basal area (PCT)"] },
-        { label: "Regeneration establishment", via: "GRADD", routines: ["CLAUESTB", "ESNUTR", "SVESTB"], file: ["clim/base/clauestb.f", "estb/esnutr.f", "base/svestb.f"], sec: "4.7",
+        { label: "Regeneration establishment", via: "GRADD", routines: ["CLAUESTB", "ESNUTR", "SVESTB"], file: ["clim/base/clauestb.f", "estb/esnutr.f", "base/svestb.f"], sec: "4.8",
           desc: "CLAUESTB adds the planting requests of the climate extension. ESNUTR (the full establishment model) processes the tallies, the stump and root sprouts (ESUCKR), natural regeneration and planting (ESTAB), and adds the new tree records to the tree list.",
           subs: ["OPFIND", "OPGET", "OPDONE", "ESUCKR", "ESTAB", "ESCPRS", "ESADDT"], reads: ["activity schedule", "stand statistics", "DBH"], writes: ["new tree records", "PROB", "HT", "DBH"] },
-        { label: "Extension hook: economics", via: "GRADD", routines: ["ECCALC"], file: ["econ/eccalc.f"], sec: "4.7",
+        { label: "Extension hook: economics", via: "GRADD", routines: ["ECCALC"], file: ["econ/eccalc.f"], sec: "4.8",
           desc: "The economics extension calculates the costs and revenues of the cycle.",
           reads: ["activities of the cycle", "tree list"], writes: ["economics tables"] },
-        { label: "DENSE: density after regeneration", via: "GRADD", routines: ["DENSE"], file: ["base/dense.f"], sec: "4.9",
+        { label: "DENSE: density after regeneration", via: "GRADD", routines: ["DENSE"], file: ["base/dense.f"], sec: "4.10",
           desc: "DENSE recomputes the density statistics with the new records.",
           reads: ["DBH", "HT", "ICR", "PROB"], writes: ["BA", "RELDEN", "AVH", "percentile of basal area (PCT)"] },
-        { label: "CROWN: crown ratio change", via: "GRADD", routines: ["CROWN"], file: ["ie/crown.f"], sec: "4.8.1",
+        { label: "CROWN: crown ratio change", via: "GRADD", routines: ["CROWN"], file: ["ie/crown.f"], sec: "4.9.1",
           desc: "CROWN (ie/crown.f) changes the crown ratio of the records, bounded to 1 percent a year of the cycle or the amount possible if all height growth goes to crown, and dubs the crown ratio of the records that cross the threshold diameter (DUBSCR).",
           subs: ["OPFIND", "OPGET", "OPDONE", "RANN", "DUBSCR"], reads: ["DBH", "HT", "HTG", "ICR", "BA", "RELDEN"], writes: ["ICR"] },
-        { label: "CWIDTH: crown width", via: "GRADD", routines: ["CWIDTH", "CVCNOP"], file: ["base/cwidth.f", "covr/cvcnop.f"], sec: "4.8.2",
+        { label: "CWIDTH: crown width", via: "GRADD", routines: ["CWIDTH", "CVCNOP"], file: ["base/cwidth.f", "covr/cvcnop.f"], sec: "4.9.2",
           desc: "CWIDTH computes the crown width of every record, with the user coefficients (CWEQN) or with CWCALC. The cover routine computes the canopy cover.",
           subs: ["CWCALC"], reads: ["DBH", "HT", "ICR", "ISP"], writes: ["CRWDTH"] },
-        { label: "Distributions at the end of the cycle", via: "GRADD", routines: ["PCTILE", "DIST", "COMP"], file: ["base/pctile.f", "base/dist.f", "base/comp.f"], sec: "4.9",
+        { label: "Distributions at the end of the cycle", via: "GRADD", routines: ["PCTILE", "DIST", "COMP"], file: ["base/pctile.f", "base/dist.f", "base/comp.f"], sec: "4.10",
           desc: "The percentile points and distributions of the attributes that changed, and the species composition, are updated. GRADD then returns to TREGRO and FVS.",
           reads: ["tree arrays"], writes: ["distribution tables", "species composition"] },
         { label: "End-of-cycle output", via: "FVS", routines: ["EXTREE", "DISPLY", "RESAGE", "MISPRT", "RDPR", "PRTRLS", "FVSSTD", "ClearRestartCode"],
-          file: ["base/extree.f", "vbase/disply.f", "base/resage.f", "mistoe/misprt.f", "rd/rdpr.f", "vbase/prtrls.f", "vbase/fvsstd.f", "base/cmdline.f"], sec: "4.10.1",
+          file: ["base/extree.f", "vbase/disply.f", "base/resage.f", "mistoe/misprt.f", "rd/rdpr.f", "vbase/prtrls.f", "vbase/fvsstd.f", "base/cmdline.f"], sec: "4.11.1",
           desc: "FVS selects the example trees, writes the stand and tree tables for the cycle, resets the stand age if requested, writes the mistletoe and root disease output and the tree list files, and clears the restart code.",
           reads: ["tree arrays", "stand statistics"], writes: ["main output file", "tree list file", "database tables"] },
-        { kind: "decision", label: "More cycles?", loopBack: true, yes: "Yes", sec: "4.10.1", desc: "FVS checks whether this was the last cycle (ICYC = NCYC). If not, ICYC is incremented and the cycle starts over." }
+        { kind: "decision", label: "More cycles?", loopBack: true, yes: "Yes", sec: "4.11.1", desc: "FVS checks whether this was the last cycle (ICYC = NCYC). If not, ICYC is incremented and the cycle starts over." }
       ] },
       { kind: "end", label: "Final output and return to MAIN", via: "FVS", routines: ["SDICLS", "DISPLY", "SSTAGE", "SVOUT", "ESOUT", "CVOUT", "GENPRT"],
         file: ["vbase/sdical.f", "vbase/disply.f", "base/sstage.f", "vbase/svout.f", "estb/esout.f", "covr/cvout.f", "base/genrpt.f"], sec: "5.1.1",
