@@ -14330,7 +14330,8 @@ evmon_control_arrays <- data.frame(
     "IPHASE",
     "LOPEVN",
     "LTRIP",
-    "ICYC"
+    "ICYC",
+    "IY()"
   ),
   Common_Block = c(
     "OPCOM",
@@ -14339,6 +14340,7 @@ evmon_control_arrays <- data.frame(
     "OPCOM",
     "OPCOM",
     "OPCOM",
+    "CONTRL",
     "CONTRL",
     "CONTRL"
   ),
@@ -14350,7 +14352,8 @@ evmon_control_arrays <- data.frame(
     "INTEGER",
     "LOGICAL",
     "LOGICAL",
-    "INTEGER"
+    "INTEGER",
+    "INTEGER(MAXCY1)"
   ),
   Direction = c(
     "INPUT/OUTPUT",
@@ -14359,6 +14362,7 @@ evmon_control_arrays <- data.frame(
     "INPUT",
     "INPUT",
     "INPUT/OUTPUT",
+    "INPUT",
     "INPUT",
     "INPUT"
   ),
@@ -14370,7 +14374,8 @@ evmon_control_arrays <- data.frame(
     "Event monitor phase (1=before-thin, 2=after-thin)",
     ".TRUE. if event monitor sequence is open",
     ".TRUE. if record tripling active",
-    "Current cycle number"
+    "Current cycle number",
+    "Cycle boundary years: IY(1) is the inventory year, and cycle c covers the years IY(c) to IY(c+1) − 1"
   ),
   stringsAsFactors = FALSE
 )
@@ -14558,6 +14563,73 @@ Subroutine EVTSTV loads state variables into vectors used for evaluation and dea
 Key rules in the evaluation process include the concept of a variable being defined or not defined. If an expression includes a variable that is not defined, the expression is also not defined. A logical expression that is not defined is not true. In the example, MIN (10,BBA,ABA,1), the variable ABA is not defined during phase 1, so the result is not defined in phase 1. It is tried again in phase 2 where ABA is defined and so the expression is defined.
 
 **Timing of events and activities.** Crookston (1990, figure 1) describes what the two evaluations of each cycle make possible. A condition that uses a before-thinning variable can trigger a thinning in the same cycle. A condition that uses an after-thinning variable cannot schedule a thinning in the same cycle, but it can schedule one in a later cycle with a waiting time longer than the current cycle length. A thinning cannot be scheduled in response to a thinning in the same cycle, because the event is itself a thinning; with a waiting time of 10 years in field 1 of the thinning, the thinning is simulated in the following cycle when the cycle length is no more than the waiting time. The Regeneration Establishment Model is called near the end of the cycle, so a before-thinning or after-thinning density can trigger it.
+
+**When the cycle number and year change.** Subroutine FVS adds 1 to ICYC, the current cycle number, at the top of the cycle loop, before it calls TREGRO (`base/fvs.f:363-376`). ICYC is therefore c for the whole of cycle c: the two event monitor calls, the harvest, growth, mortality, regeneration, and the end-of-cycle output (EXTREE, DISPLY, PRTRLS and FVSSTD). Cycle c covers the years IY(c) to IY(c+1) − 1, where IY is the array of cycle boundary years and IY(1) is the inventory year (see [Initialization tasks](#sec-initialization-tasks)). GRINCR sets FINT, the cycle length in years, to IY(c+1) − IY(c) when it starts (`base/grincr.f:65-66`). A restart from stop points 1 to 6 enters the loop after the increment (label 41, `base/fvs.f:87`, `369`), so the restart does not change ICYC. ICYC is 1 at stop point 7 (`base/fvs.f:176`) and is set back to 0 after ESFLTR (`base/fvs.f:203`). After the last cycle, ICYC is set to NCYC + 1, where NCYC is the number of cycles, for the final output (`base/fvs.f:431`).
+
+The event monitor variables do not follow ICYC directly. Subroutine EVTSTV stores the event monitor variables YEAR = IY(ICYC), CYCLE = ICYC and CENDYEAR = IY(ICYC+1) − 1, the first year, the number and the last year of the cycle, with the other before-thinning variables, only in the phase 1 call of EVMON (`vbase/evtstv.f:261`, `284`, `311`). The event monitor variable EVPHASE holds IPHASE, the event monitor phase: the phase 1 call stores 1 (`vbase/evtstv.f:312`), and the phase 2 call stores 2 with the after-thinning variables (`vbase/evtstv.f:493-573`). The call EVTSTV(-1), made once after calibration (`base/fvs.f:359`), stores the cycle 0 values YEAR = IY(1), CYCLE = 0 and EVPHASE = 1. Subroutine fvsEvmonAttr, through which the API reads event monitor variables, returns the stored values and does not compute them again (`base/apisubs.f:793-802`). At a stop point, the API therefore returns the values of Table 7-3.
+
+```{r tbl-7-3, echo=FALSE}
+df <- data.frame(
+  c1 = c(
+    "7",
+    "1",
+    "2",
+    "3",
+    "4, 5, 6",
+    "100"
+  ),
+  c2 = c(
+    "1",
+    "c",
+    "c",
+    "c",
+    "c",
+    "NCYC + 1"
+  ),
+  c3 = c(
+    "Not yet stored for the stand",
+    "Cycle c − 1; in cycle 1, YEAR = IY(1) and CYCLE = 0",
+    "Cycle c",
+    "Cycle c",
+    "Cycle c",
+    "Cycle NCYC"
+  ),
+  c4 = c(
+    "Not yet stored for the stand",
+    "2; in cycle 1, 1",
+    "1",
+    "1",
+    "2",
+    "2"
+  ),
+  c5 = c(
+    "Not yet stored for the stand",
+    "Cycle c − 1; in cycle 1, the cycle 0 values",
+    "Cycle c",
+    "Cycle c",
+    "Cycle c",
+    "Cycle NCYC"
+  ),
+  c6 = c(
+    "Not yet stored for the stand",
+    "Cycle c − 1; in cycle 1, not yet stored for the stand",
+    "Cycle c − 1",
+    "Cycle c − 1, although the trees are already thinned",
+    "Cycle c",
+    "Cycle NCYC"
+  ),
+  stringsAsFactors = FALSE
+)
+
+kable(df,
+      col.names = c("Stop point", "ICYC", "YEAR, CYCLE and CENDYEAR", "EVPHASE", "Before-thinning variables", "After-thinning variables"),
+      caption = "Table 7-3: Values of ICYC and of the event monitor variables that the API returns at each stop point (c is the current cycle).",
+      booktabs = TRUE) %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
+                full_width = TRUE)
+```
+
+Values that are not yet stored for the stand are 0 in the first stand of a run and the last values of the previous stand in later stands. A stop requested for year Y is taken in the cycle c for which IY(c) ≤ Y < IY(c+1) (`base/cmdline.f:431-433`, `467-469`). The YEAR returned at stop points 2 to 6 is therefore IY(c), not Y. For example, with cycle boundaries 2000 and 2005, a stop at stop point 2 for 2003 returns YEAR = 2000. The values of Table 7-3 were confirmed with the IE variant by stopping at every stop point of a run of two stands.
 
 A frequent programming task is to add new functions to FVS (see [Steps in adding a new event monitor function to FVS](#sec-steps-in-adding-a-new-event-monitor-function-to-fvs)). The name and operations code is added to subroutine ALGKEY (see the comments in that code and follow the establish patterns). They are evaluated in subroutine ALGEVL; read that code to see how the evaluation logic is programmed.
 
