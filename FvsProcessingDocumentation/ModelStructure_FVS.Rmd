@@ -336,9 +336,9 @@ fvs_arrays <- data.frame(
   ),
   Description = c(
     "Return code: 0 = OK, 1 = error, 2 = run ended",
-    "Current cycle number (0 to NCYC)",
+    "Current cycle number: 0 at inventory time (cycle 0), 1 to NCYC in the projection cycles, and NCYC + 1 for the final output",
     "Total number of projection cycles",
-    "Calendar year for each cycle",
+    "Cycle boundary years: IY(1) is the inventory year, and cycle c covers the years IY(c) to IY(c+1) − 1",
     "Stand/plot identifier",
     "Management identifier",
     "Total number of tree records in model",
@@ -1269,7 +1269,7 @@ init_arrays <- data.frame(
   Description = c(
     "Initialization phase flag (.TRUE. during init)",
     "Control flag for initialization",
-    "Current cycle number (0 during initialization)",
+    "Current cycle number: 0 when initialization starts, 1 from the setting of the cycle 1 options (OPCSET) through calibration and ESFLTR, then 0 again",
     "Total number of cycles in simulation",
     "Array of cycle boundary years",
     "Site index by species (variant-specific)",
