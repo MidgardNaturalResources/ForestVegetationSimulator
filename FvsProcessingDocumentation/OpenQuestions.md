@@ -19,6 +19,7 @@ The items are grouped by model component, in the order of the chapters of `Model
 ### Upstream sync of October 2026 (merge f05b028): code concerns and open items
 Documentation updated for this sync: MAXTRE for OC and OP (3000), FVS_Summary2 columns, event monitor variables BGMD, AGMD and LOCCODE, REVISE, MAIN and the `--version` / `--build-info` options, `fvsGetVersion` and `fvsGetBuildInfo`, the `bin/` description, and the INTREE decay code rule.
 > verification.md records two statements of the Rmd that still give other MAXTRE values: section "3.7.1 Final initialization subroutines", row 9 (X, "2000 in the ORGANON-FVS variants"), and the array table "Regeneration Establishment", row 2 (X, "3000 in all variants"). MAXTRE is 4000 in BC and 6000 in ON and HI (`canada/bc/PRGPRM.F77:9`, `canada/on/PRGPRM.F77:10`, `hi/common/PRGPRM.F77:9`).
+  - Resolved for section 3.7.1: the text now gives MAXTRE as 3000 in most variants, 4000 in BC and 6000 in ON, and MAXTP1 as MAXTRE+1 (`ie/common/PRGPRM.F77:9`, `canada/bc/PRGPRM.F77:9`, `canada/on/PRGPRM.F77:10`, `base/fvs.f:342`). The array table "Regeneration Establishment" (Chapter 4) is still open.
 Correction to the sync report: the five new columns (`ZeideSDI`, `ReinekeSDI`, `SDIMax`, `RDSDI`, `GMD`) were added to FVS_Summary2 (DBSSUMRY2), not FVS_Summary.
 
 Code concerns (for the code maintainers; not changed here):
@@ -41,25 +42,37 @@ Documentation items not yet done:
 
 #### Batch C: variant dependence
 - [M] CRATET call order is variant specific. In IE, FINDAG is called only for species 18, 20, 21, before DGDRIV. The text places FINDAG after DGDRIV for all trees.
+  - Resolved: the text already placed FINDAG by variant (before DGDRIV in BC, CI, CR, EM, IE, TT and UT; after it in KT, where FINDAG is a dummy; not called in AK). The FINDAG paragraph now says that FINDAG estimates an age only for records with no age, and only for species 18, 20 and 21 in IE and 11, 12, 13 and 15 in BC (`ie/cratet.f:544-565`, `canada/bc/cratet.f:569`, `cr/cratet.f:541`, `kt/findag.f`).
 - [M] Check RCON entry points (DGCONS, HTCONS, REGCON, MORCON, CRCONS), the MBACAL skip for bare ground, and the SDICHK call in another variant (e.g. sn, ec, oc).
+  - Resolved: DGCONS, HTCONS, REGCON, MORCON and CRCONS are entries of `dgf.f`, `htgf.f`, `regent.f`, `morts.f` and `crown.f` in every variant (text unchanged). Corrected: in a bare ground run CRATET does not call MBACAL, but DENSE, which CRATET calls, does (`sn/cratet.f:97-106`, `base/dense.f:63`); CRATET calls SDICHK in every variant when the stand has tree records (`sn/cratet.f:606-624`).
 
 #### Batch D: needs verification
 - [L] GENRPT: "over 200 reports converts the scratch file to a permanent file" (no `200` found in `base/genrpt.f`).
+  - Resolved: the sentence now says that entry GENPRT copies the reports to the main output file and closes the file with status 'delete' (`base/genrpt.f:67-98`). JONEWF (unit 92), which is not in the code, was removed from the file table of section 2 and from Table 3-1.
   - verification.md, section "3.1.1 Input and output file subroutines", row 3: X (contradicted). GENRPT closes the scratch file with `status='delete'` whatever the number of reports (`base/genrpt.f:96`; verification.md cites line 94).
 - [M] Table 3-1 unit numbers vs BLKDAT and extension DATA statements (scripted comparison). Spot checks agree. BGC rows may be obsolete.
+  - Partly resolved: JOMPDK (unit 9) and JONEWF (unit 92), which are not in the code, were removed, and the common block of JOSCRT was corrected to GENRCM (declared in `base/genrpt.f`). Still open: whether to keep the rows of the retired BGC extension (`vbase/initre.f:4050-4057`), the CRUZFILE row (keyword removed, `vbase/initre.f:4513`) and the rows of extensions that no `bin/FVS*_sourceList.txt` compiles (budworm, blister rust, western pine beetle, mountain pine beetle, tussock moth, Douglas-fir beetle).
 - [M] Table 3-2 default suffixes vs FILOPN.
+  - Resolved, no change: the suffixes agree with `base/filopn.f:188`, `204`, `217`, `230` and `base/intree.f:174`.
 - [M] Section 3.4 event monitor flow (EVIF, EVCOMP, EVTHEN/EVEND in EVTACT): names exist, flow not read line by line.
+  - Resolved, no change: the flow agrees with `base/evif.f` (EVEND when an IF is still open; message FVS10 and EVCOMP when IEVT exceeds MAXEVT, 150 in `common/OPCOM.F77:10`) and `base/evtact.f` (EVTHEN at line 78, EVEND at lines 246-266).
 - [M] Section 3.5 flow: DBSIN, DBSSTANDIN/DBSTREESIN, INTREE; PROCESS keyword behavior (INTREE "at least once" logic, `initre.f` ~l.269).
+  - Resolved: the INTREE "at least once" logic agrees with `vbase/initre.f:263-276` (text unchanged). The SQL failure sentence was corrected: RCDSET raises ICCODE to 2 and FVS goes on processing the stand; the code becomes exit status 20 (`dbsqlite/dbsin.f:327`, `base/rcdset.f`, `base/main.f90:39-47`).
 - [M] BGCIN appears only as a stub (`base/exbgc.f`). Decide whether to remove it from the keyword-routine list (~65% it should go).
+  - Resolved: BGCIN was removed from the list of extension keyword processors (`vbase/initre.f:4050-4057`).
   - verification.md, section "3.3.1.2 Keyword records that transfer control to another part of FVS for processing", row 2: P. INITRE calls the other 13 keyword processors; BGCIN is retired (`vbase/initre.f:4055-4056`, "BGC EXTENSION HAS BEEN RETIRED").
 - [M] Section 3.7 says FVS calls NATCRZ for cycle 0 output. No such call in `fvs.f` or base routines (only `canada/on/cuts.f`). About 85% likely wrong.
+  - Resolved: the NATCRZ clause was removed; the text now says that FVS does not call NATCRZ and that the CRUZFILE keyword was removed (`vbase/initre.f:4513`).
   - verification.md, section "3.7.1 Final initialization subroutines", row 7: X (contradicted). There is no CALL NATCRZ in `base/fvs.f`; the only call is `canada/on/cuts.f:1369`, and ON compiles `vbase/cuts.f` (`bin/FVSon_sourceList.txt:107`).
 - [M] DFBINV: the code comment says "dead DFB/acre". The wording "Douglas-fir beetle: dead trees per acre" is about 70% likely correct.
+  - Resolved: the text now says trees per acre of Douglas-fir recorded as killed by the beetle in the damage codes of the inventory (`dfb/dfbinv.f:6`, `28-37`).
 - [M] `DBSCASE(2)` (updates sampling weight and groups in the cases table) is not described yet.
+  - Resolved, no change: Chapter 11 already describes DBSCASE(2), and the description agrees with `dbsqlite/dbscase.f:108-131` and `vbase/initre.f:342`.
 
 #### SQLite-first rewrite
 Done: Sections 3.1, 3.2, 3.5, the Main FVS Routine list entry, and the Chapter 11 input workflow and examples now describe DSNIN/STANDSQL/TREESQL/%StandID% and the FVS_StandInit/FVS_TreeInit convention.
 - [M] `STDIDENT` usage in the revised landscape example was not checked against a test keyword file.
+  - Resolved, no change: the STDIDENT records of the landscape example agree with `tests/FVSie/iet01.key:4-5` and `vbase/initre.f:975-1007`.
 
 ### Height-diameter calibration and height dubbing (CRATET)
 
@@ -67,7 +80,9 @@ Text revised: "Calibrate height-diameter equation and dub missing heights". The 
 
 Existing text corrected:
 - "Only equations of the form {3.6.2.3.1} can be calibrated" is not true for KT (square-root regression), BC (metric form) and ON (the intercept is calculated, but dubbing uses HTONT).
+  - Resolved: verified in the code; the Rmd text gives these exceptions.
 - "At least 3 measured heights" applies to trees meeting the height, top and minimum diameter conditions; the minimum diameter is 5.0 inches in AK, HI, OP, WC and PN and for some species in other variants.
+  - Resolved: verified in the code; the minimum diameter table of the Rmd agrees for the variants it covers (HI is not documented in the Rmd since commit 84117e67).
 
 Not verified (the text states only what was read, or says "some species"):
 - The small-tree equations for trees below 5.0 inches in BM, EC, HI, OP, PN, SO, WC and WS were not written out; the species-to-HTT1 mapping for HI and OP was not checked.
@@ -78,6 +93,7 @@ Not verified (the text states only what was read, or says "some species"):
 - CA and OC: the BLKDAT comment says HT1 and HT2 apply to trees of 5.0 inches and larger; CRATET uses 3.0 inches.
 - ON: AX and BX are calculated in CRATET and not used in an equation there.
 - OC and OP: the internal behavior of ORGANON subroutine PREPARE on heights was not read.
+  - Resolved: the height handling of PREPARE is described in the section on OC and OP heights (`organon/start2.f:225-226`, `organon/prepare.f:119-141`).
 - The Curtis-Arney coefficients (P2, P3, P4) and the join diameters by species were not tabulated.
 
 ### Crown ratio dubbing (CROWN, DUBSCR, CRATET)
@@ -86,8 +102,11 @@ Text revised: "Dub missing crown ratios", the DUBSCR paragraph in the REGENT aux
 
 Existing text corrected:
 - "CROWN calls DUBSCR for some small sized trees and dead trees" is not true for CR, CS, LS, NE and ON (DUBSCR is never called; CR compiles an unused `cr/dubscr.f`) or for the live trees of SN (DUBSCR is called for dead trees only).
+  - Resolved: verified in the code (no CALL DUBSCR in the `crown.f` of CR, CS, LS, NE and ON); the Rmd text gives these exceptions.
 - DUBSCR is called by REGENT only in IE, KT, EM and BC, not "in some variants" in general.
+  - Resolved: verified in the code; the Rmd text says so.
 - The 1 percent per year bound on the crown ratio increase does not hold for AK (3 percent per year, `ak/crown.f`).
+  - Resolved: verified (`ak/crown.f:322`); the Rmd text says so.
 
 Code observations (not changed):
 - `em/regent.f` line 1039 calls DUBSCR with 8 arguments, and `em/dubscr.f` declares 6. `ie/regent.f` and `ie/dubscr.f` match.
@@ -112,11 +131,17 @@ Text revised: "Calibrate growth equations". Facts in `facts.json` have ids begin
 
 Existing text and manual statements that differ from the code:
 - The Rmd and Dixon (2002) section 7.2 describe the scale factor as a weighted average between the median ratio of observed to predicted values and 1.0. The code uses no median. The diameter factor is a PROB-weighted regression and ratio estimator of the mean ln residual blended by DIST, shrunk with an empirical Bayes weight; the small-tree height factor is a ratio of PROB-weighted means with no weight.
+  - Resolved: the Rmd text no longer mentions a median.
 - Dixon (2002) section 6.4.1 gives the attenuation goal as half the difference between the factor and one. The code attenuates the ln term toward half its initial value, so the factor goal is its square root (2.0 gives 1.41, not 1.5).
+  - Resolved: the Rmd text gives the square root goal (2.0 gives 1.41).
 - Dixon (2002) section 4.2.1 gives a diameter threshold of 3.0 inches for all variants. The code uses 5.0 in CS and LS, species values in CR and UT, and 1.0 for some species in CI, EM and IE.
+  - Resolved: the Rmd text gives the thresholds by variant.
 - Dixon (2002) section 6.4.2 describes a Marsaglia-Bray generator with three seeds. `base/rann.f` is a one-seed multiplicative congruential generator.
+  - Resolved: the Rmd text describes the one-seed generator of `base/rann.f`.
 - Dixon (2002) section 6.5.2.2 lists READCORH as applied before calibration; in the code it changes only the large-tree height constant, which is not calibrated.
+  - Resolved: the Rmd text says that READCORH adds to the constant of the large-tree height growth model.
 - The old Rmd text on the order of FINDAG and AVHT40 in CRATET held only for some variants.
+  - Resolved: the Rmd text gives the order by variant (see Batch C above).
 
 Code observations (not changed):
 - The height calibration term HCOR attenuates toward half of the diameter calibration term; when the species has no diameter calibration the goal is 0. HCOR is attenuated only when LDGCAL is true.
@@ -129,6 +154,7 @@ Not documented (the text states only what was read):
 - The DGSCOR error computation and its taper at large predicted DDS were not described in the text.
 - The Climate-FVS multiplier WK4 and the mistletoe factor on diameter growth; FIXDG and FIXHTG were taken from the manual.
 - How ORGANON calibrates diameter growth in OC and OP.
+  - Resolved: the section "ORGANON diameter growth calibration (OC and OP)" describes it, and the two statements of the CRATET section that said it was not described now point to it.
 - The PSIGSQ and SIGMAR arrays and the equations of the small-tree height models by variant.
 - How a RANNSEED seed carries across several stands in one run.
 - The meaning of the IDG and IHTG codes beyond the conversion in CRATET.
@@ -147,7 +173,7 @@ Open:
 ### Diameter increment sequence (Growth, Update and Stop point 5 sections)
 Existing statements corrected (they disagreed with the code):
 - The Growth chapter said DG is scaled back to the cycle length in `UPDATE`; the scaling is in `GRADD` (`gradd.f`, before stop point 5). `UPDATE` does not change DG. The cross-reference to Regeneration establishment in that sentence was also wrong.
-  - verification.md, section "4.2.1.2.2 Growth estimation and calibration", row 5: X. One statement still says that diameter growth is scaled to a 10-year basis "for rescaling in subroutine UPDATE" (Rmd line 9699).
+  - verification.md, section "4.2.1.2.2 Growth estimation and calibration", row 5: X. One statement still says that diameter growth is scaled to a 10-year basis "for rescaling in subroutine UPDATE" (Rmd line 9690).
 - Several places said DG after `DGDRIV` is on a "10-year basis". It is on the `YR` basis: 10 years in every variant except NC, OC, OP and SN (5 years).
 - The `UPDATE` arrays table said FINT scales DG. In `UPDATE`, FINT divides the mortality volume (`WK6 = WKI*CFV/FINT`).
 - The Figure 2-1 update box said `UPDATE` rescales growth to the cycle length; the box for dwarf mistletoe now carries the `GRADD` scaling.

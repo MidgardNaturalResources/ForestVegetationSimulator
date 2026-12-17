@@ -1169,10 +1169,10 @@ The following tables document the major arrays used in each phase of projection 
 
 ```{r section3-1-arrays, echo=FALSE}
 file_arrays <- data.frame(
-  Array_Name = c("IREAD", "JOSTND", "ISTDAT", "JOLIST", "JOSUM", "JOSUME", "JOSCRT", "JONEWF", "KOLIST", "JOCALB"),
-  Common_Block = c("CONTRL", "CONTRL", "CONTRL", "CONTRL", "CONTRL", "ECON", "local", "local", "FVSSTDCM/local", "CONTRL"),
-  Type = c("INTEGER", "INTEGER", "INTEGER", "INTEGER", "INTEGER", "INTEGER", "INTEGER", "INTEGER", "INTEGER", "INTEGER"),
-  Direction = c("OUTPUT", "OUTPUT", "OUTPUT", "OUTPUT", "OUTPUT", "OUTPUT", "OUTPUT", "OUTPUT", "OUTPUT", "OUTPUT"),
+  Array_Name = c("IREAD", "JOSTND", "ISTDAT", "JOLIST", "JOSUM", "JOSUME", "JOSCRT", "KOLIST", "JOCALB"),
+  Common_Block = c("CONTRL", "CONTRL", "CONTRL", "CONTRL", "CONTRL", "ECON", "local", "FVSSTDCM/local", "CONTRL"),
+  Type = c("INTEGER", "INTEGER", "INTEGER", "INTEGER", "INTEGER", "INTEGER", "INTEGER", "INTEGER", "INTEGER"),
+  Direction = c("OUTPUT", "OUTPUT", "OUTPUT", "OUTPUT", "OUTPUT", "OUTPUT", "OUTPUT", "OUTPUT", "OUTPUT"),
   Description = c(
     "Unit 15: Keyword record file",
     "Unit 16: Main FVS output file",
@@ -1181,7 +1181,6 @@ file_arrays <- data.frame(
     "Unit 4: Summary statistics file (ECHOSUM)",
     "Unit 13: CHEAPO II / calibration stats file",
     "Unit 93: GENRPT scratch file for reports",
-    "Unit 92: Permanent copy of GENRPT file",
     "Unit 30: FVSSTAND/National Cruise file",
     "Unit 13: Calibration statistics output (CALBSTAT)"
   ),
@@ -1632,7 +1631,7 @@ The next four prompts are for output file names. The third prompt is for the mai
 
 ### Input and output file subroutines
 
-Subroutine FVS calls subroutine fvsSetCmdLine (source code contained in subroutine CMDLINE) which then calls subroutine GENRPT to initialize the multiple report file. The multiple report file is a scratch file that FVS uses to temporarily store information that will eventually end up in the main output file. Information for several output reports is written to this file as the output is computed along with a report number identifying which output report the information will eventually go to. At the end of a simulation of each stand, all the reports will be written to the FVS output files in proper projection sequence. If there are over 200 different reports saved in the file, then the file is converted to a permanent file and saved for post-projection processing.
+Subroutine FVS calls subroutine fvsSetCmdLine (source code contained in subroutine CMDLINE) which then calls subroutine GENRPT to initialize the multiple report file. The multiple report file is a scratch file that FVS uses to temporarily store information that will eventually end up in the main output file. Information for several output reports is written to this file as the output is computed along with a report number identifying which output report the information will eventually go to. At the end of a simulation of each stand, all the reports will be written to the FVS output files in proper projection sequence. Entry GENPRT of subroutine GENRPT copies the reports to the main output file in the order of their report numbers and then closes the file with status 'delete', whatever the number of reports (`base/genrpt.f:67-98`).
 
 Subroutine fvsSetCmdLine (source code contained in subroutine CMDLINE) then calls subroutine FILOPN to open the keyword record file and the output file.  The tree data file and other FVS output files are opened when, and if, they are needed. Subroutine FILOPN sets up the file specification parameters and issues OPEN commands or calls subroutine MYOPEN to open files. FILOPN prompts for file names when the name of the keyword record file is not specified on the command line. When the keyword record file is specified on the command line, the names of other needed files are automatically formed using the keyword record file prefix as the common prefix, and suffices as listed in table 3-2.
 
@@ -1652,7 +1651,6 @@ df <- data.frame(
     "JOSCRN",
     "JOMPB",
     "JOTREE",
-    "JOMPDK",
     "JODFTM",
     "JODFEC",
     "JOCALB",
@@ -1717,7 +1715,6 @@ df <- data.frame(
     "",
     "JSVOUT",
     "JSVPIC",
-    "JONEWF",
     "JOSCRT",
     "FNO"
   ),
@@ -1729,7 +1726,6 @@ df <- data.frame(
     "SCREEN",
     "MPBCOM",
     "CONTRL",
-    "",
     "TMCOM1",
     "TMCOM1",
     "CONTRL",
@@ -1794,8 +1790,7 @@ df <- data.frame(
     "",
     "SVDATA",
     "SVDATA",
-    "local in subroutine GENRPT",
-    "local in subroutine GENRPT",
+    "GENRCM (declared in subroutine GENRPT)",
     ""
   ),
   c3 = c(
@@ -1806,7 +1801,6 @@ df <- data.frame(
     "6",
     "7",
     "8",
-    "9",
     "10",
     "11",
     "13",
@@ -1871,7 +1865,6 @@ df <- data.frame(
     "78",
     "90",
     "91",
-    "92",
     "93",
     "101"
   ),
@@ -1883,7 +1876,6 @@ df <- data.frame(
     "Reserved in FORTRAN as the default output unit",
     "Output file for the lodgepole pine mountain pine beetle extension",
     "Scratch file for the Sample Tree output table",
-    "Scratch file storing the MPB plot data before printing (this code is obsolete and should be removed)",
     "Output file for the Douglas-fir tussock moth extension",
     "Used in the Douglas-fir tussock moth extension",
     "Used for outputting the calibration statistics (requested with the CALBSTAT keyword record)",
@@ -1948,7 +1940,6 @@ df <- data.frame(
     "BGC extension: npp_gpp.out file",
     "Used to write the “.svs” files when using the SVS keyword record",
     "Used to write the index file when using the SVS keyword record",
-    "Permanent copy of the GENRPT scratch file for post-processing.",
     "Scratch file used by GENRPT to store various print files which eventually get written to the FVS output in sequence",
     "Used to add regeneration from an external source"
   ),
@@ -2066,7 +2057,7 @@ The Program Control keyword records NUMCYCLE, TIMEINT, CYCLEAT, NOTRIPLE, NUMTRI
 
 A special case of keyword records that can be dealt with once in FVS by subroutine INITRE are those that transfer control to another keyword record processing subroutine within the FVS structure. Examples are the COMPUTE keyword record that transfers control to the event monitor subroutine EVUSRV, and the FMIN keyword record that transfers control to the fire and fuels extension keyword record processing subroutine [FMIN](#sec-ffe-fmin).
 
-Control remains in the location outside of subroutine INITRE until an END keyword record is encountered at which time control returns to subroutine INITRE. Any keyword records encountered between these special signal keyword records are processed by the designated components of FVS. Some of these between keyword records will be handled directly by the receiving subroutine as discussed above, and some will be scheduled as discussed below. In either case, keyword records are handled in the same way as discussed for subroutine INITRE base model keyword record processing, with one exception. Processing of event monitor instructions is quite different and will be discussed in [Processing event monitor instructions](#sec-processing-event-monitor-instructions). Subroutines that process extension specific keyword records include: BGCIN, BMPPIN, BRIN, BWEIN, CVIN, CLIN, DBSIN, DFBIN, DFTMIN, ESIN, FMIN, MISIN, MPBIN, ORIN, and RDIN.
+Control remains in the location outside of subroutine INITRE until an END keyword record is encountered at which time control returns to subroutine INITRE. Any keyword records encountered between these special signal keyword records are processed by the designated components of FVS. Some of these between keyword records will be handled directly by the receiving subroutine as discussed above, and some will be scheduled as discussed below. In either case, keyword records are handled in the same way as discussed for subroutine INITRE base model keyword record processing, with one exception. Processing of event monitor instructions is quite different and will be discussed in [Processing event monitor instructions](#sec-processing-event-monitor-instructions). Subroutines that process extension specific keyword records include: BMPPIN, BRIN, BWEIN, CVIN, CLIN, DBSIN, DFBIN, DFTMIN, ESIN, FMIN, MISIN, MPBIN, ORIN, and RDIN.
 
 #### Keyword records that need to be scheduled {#sec-keyword-records-that-need-to-be-scheduled}
 
@@ -2375,7 +2366,7 @@ If there are there are not enough projectable tree records for a simulation, the
 
 ### Stand and tree data input subroutines {#sec-reading-stand-and-tree-record-input-data-subroutines-involved-and-their-function}
 
-When subroutine INITRE encounters a DATABASE keyword record, signaling that the next set of keyword records pertains to the database extension, it calls subroutine DBSIN. Subroutine DBSIN reads and processes the database extension keyword records until an END keyword record is found, and then returns control to INITRE. The DSNIN keyword record causes subroutine DBSOPEN to open the input database immediately. For a STANDSQL keyword record, subroutine DBSPRSSQL replaces the percent sign delimited tokens in the SQL statement and subroutine DBSSTANDIN runs the query and stores the returned columns in the corresponding FVS stand level variables (the same variables that are set by keyword records such as STDINFO and DESIGN). For a TREESQL keyword record, subroutine DBSPRSSQL replaces the tokens, DBSIN prepares the query on the input database (opening the database first if necessary), and calls subroutine INTREE, which obtains each tree record from subroutine DBSTREESIN. If an SQL statement fails or a token cannot be replaced, a message is written to the main output file and the error severity is set so that FVS stops processing the stand.
+When subroutine INITRE encounters a DATABASE keyword record, signaling that the next set of keyword records pertains to the database extension, it calls subroutine DBSIN. Subroutine DBSIN reads and processes the database extension keyword records until an END keyword record is found, and then returns control to INITRE. The DSNIN keyword record causes subroutine DBSOPEN to open the input database immediately. For a STANDSQL keyword record, subroutine DBSPRSSQL replaces the percent sign delimited tokens in the SQL statement and subroutine DBSSTANDIN runs the query and stores the returned columns in the corresponding FVS stand level variables (the same variables that are set by keyword records such as STDINFO and DESIGN). For a TREESQL keyword record, subroutine DBSPRSSQL replaces the tokens, DBSIN prepares the query on the input database (opening the database first if necessary), and calls subroutine INTREE, which obtains each tree record from subroutine DBSTREESIN. If an SQL statement fails or a token cannot be replaced, a message is written to the main output file, the statement is not run, and subroutine RCDSET raises the condition code ICCODE to 2 (`dbsqlite/dbsin.f:327`, `354`, `368`, `vdbsqlite/dbsstandin.f:205`). RCDSET is called with its second argument true, so it does not set a return code and FVS goes on processing the stand (`base/rcdset.f`); the condition code becomes the exit status of the program, 20 (`base/main.f90:39-47`).
 
 Subroutine INTREE processes tree input data and this may occur at different places in the keyword record processing sequence.
 
@@ -2435,7 +2426,7 @@ CYCLEAT requests a cycle boundary at the year in field 1. A year of 0 or less is
 
 Subroutine FVS calls subroutines OPEXPN, OPCYCL, and OPLIST to process and list the activity schedule. Subroutine OPEXPN expands the activity list so activities specified for all cycles are duplicated once for each cycle. Subroutine OPLIST writes the activity schedule to the main output file.
 
-Subroutine FVS next calls subroutine SETUP to set up the index pointers for species sorting (see discussion of array IND1(k) in [Accessing Tree Records](#sec-accessing-tree-records)), and subroutine NOTRE to expand the inventory data to a per-acre basis. This is followed by calls to insect and disease code segments, Code segments will exist as subroutines in the appropriate extension if the extension is part of the variant, or as entry points in the appropriate EX__ subroutine if the extension is not part of the variant. If the model is being run with insect and disease extensions, these calls initialize parameters and compute variables needed by those extensions. The calls made here include RDMN1 (first call, root disease), MPSDLP (mountain pine beetle: dead lodgepole pine per acre) and DFBINV (Douglas-fir beetle: dead trees per acre).
+Subroutine FVS next calls subroutine SETUP to set up the index pointers for species sorting (see discussion of array IND1(k) in [Accessing Tree Records](#sec-accessing-tree-records)), and subroutine NOTRE to expand the inventory data to a per-acre basis. This is followed by calls to insect and disease code segments, Code segments will exist as subroutines in the appropriate extension if the extension is part of the variant, or as entry points in the appropriate EX__ subroutine if the extension is not part of the variant. If the model is being run with insect and disease extensions, these calls initialize parameters and compute variables needed by those extensions. The calls made here include RDMN1 (first call, root disease), MPSDLP (mountain pine beetle: dead lodgepole pine per acre) and DFBINV (Douglas-fir beetle: trees per acre of Douglas-fir recorded as killed by the beetle in the damage codes of the inventory, `dfb/dfbinv.f:6`, `28-37`).
 
 **Total fixed plot area.** Subroutine INITRE deals with the TFIXAREA keyword record once: it stores field 1 in TFPA when the field is not blank and echoes the value (`vbase/initre.f:846-848`). TFPA is the sum of the areas of a set of fixed area plots that are combined and run as a single stand, and GRINIT sets it to 0 (`common/PLOT.F77:182-184`, `oc/grinit.f:232`). Subroutine NOTRE calculates the fixed plot expansion factor FP as FPA divided by pi, except that FP is 1 divided by TFPA when TFPA is above 0 (`base/notre.f:44-45`). FP multiplies the number of trees of each record whose diameter is below the break diameter BRK (`base/notre.f:61-64`).
 
@@ -2457,7 +2448,7 @@ Subroutine CRATET has an extra task in the two ORGANON-FVS variants (OC and OP).
 
 #### Calculate site and stand level variables
 
-Some variants use the stands’ mean annual increment as a growth predictor variable; some variants use the species representing the most basal area, also called the “site species” as a growth predictor variable. Subroutine CRATET calls subroutine MBACAL to identify the site species based on plurality of basal area, and subroutine MAICAL to compute mean annual increment. In a bare ground simulation, the call to MBACAL is skipped.
+Some variants use the stands’ mean annual increment as a growth predictor variable; some variants use the species representing the most basal area, also called the “site species” as a growth predictor variable. Subroutine CRATET calls subroutine MBACAL to identify the site species based on plurality of basal area, and subroutine MAICAL to compute mean annual increment. In a bare ground simulation (no tree records), CRATET does not call MBACAL itself; subroutine DENSE, which CRATET calls before DGDRIV in that case, still calls MBACAL (`sn/cratet.f:97-106`, `base/dense.f:63`, `133`, `162`).
 
 Most growth equations in FVS contain terms for site level variables that have constant values for a stand projection unless climate change modeling is taking place. Examples of these variables include habitat type, site index, slope, aspect, and elevation. In the absence of climate change, these terms only need to be aggregated once with the results stored in vectors that are subscripted by species; these aggregations get used when processing each tree record. Subroutine CRATET calls subroutine RCON to direct the calculation of these terms. In climate change modeling, if any site level variables change, subroutine RCON gets called again from subroutine GRINCR and these aggregations get recomputed. Subroutine GRINCR will be discussed in [Projection Cycling Phase](#sec-projection-cycling-phase).
 
@@ -5290,7 +5281,7 @@ kable(calib_dg_breakpoint,
   column_spec(1, bold = TRUE)
 ```
 
-A minimum diameter of 99.0 inches means that no tree of the species is a large tree in the calibration, and the diameter growth model of the species is not calibrated. The value in CR and UT is set by species in the array BREAK. In OC and OP, the diameter growth of the trees that are valid for ORGANON is calculated by ORGANON, and this section does not describe the calibration of those trees.
+A minimum diameter of 99.0 inches means that no tree of the species is a large tree in the calibration, and the diameter growth model of the species is not calibrated. The value in CR and UT is set by species in the array BREAK. In OC and OP, the diameter growth of the trees that are valid for ORGANON is calculated by ORGANON, and its calibration is described under "ORGANON diameter growth calibration (OC and OP)".
 
 **Steps of the diameter growth calibration.**
 
@@ -5453,7 +5444,7 @@ The calibration of the other variants has the same steps as described above, wit
 - SO limits TEMP in equation {3.6.2.6.4} to 176 instead of 72, does not test for a negative sum of squares, and for the Warm Springs forest (forest code 10) changes PVAR for some species.
 - The prior variance PVAR is set by species in each variant (a data statement in the DGDRIV source file of the variant; 0.0898 or 0.089827273 in most of the variants that have a single value).
 - DBSCALIB, which writes the calibration statistics to the database, is not called in ON.
-- In OC and OP, the diameter growth of the trees that are valid for ORGANON is not calibrated by DGDRIV; this section does not describe how ORGANON calibrates those trees.
+- In OC and OP, the diameter growth of the trees that are valid for ORGANON is not calibrated by DGDRIV; ORGANON calibrates it as described under "ORGANON diameter growth calibration (OC and OP)".
 
 ##### Randomization and multipliers
 
@@ -5490,11 +5481,11 @@ kable(calib_multipliers,
 
 The multipliers that are applied after the calibration are not attenuated, and their values can be changed from cycle to cycle. Subroutine MULTS returns the species multipliers of a cycle for BAIMULT (DGDRIV), HTGMULT (HTGF), REGHMULT and REGDMULT (REGENT), MORTMULT, and the managed-stand flag. The BAIMULT multiplier enters the prediction of ln(dds) as an additional term, ln(XDMULT). Because of the processing sequence (large-tree diameter growth, large-tree height growth, small-tree height growth, small-tree diameter growth, mortality, crown change), REGHMULT affects the height and the diameter growth of small trees, REGDMULT only the diameter growth of small trees, BAIMULT the diameter and the height growth of large trees, and HTGMULT only the height growth of large trees (Dixon 2002, section 6.5.2.4).
 
-The remaining tasks of the calibration in subroutine CRATET are as follows. If top height, which is the average height of the 40 largest diameter trees, is needed in either of the growth relationships, subroutine CRATET calls subroutine AVHT40 to compute it before DGDRIV; AVHT40 is not called in the IE, CI, CR, EM, KT and BC variants. Subroutine FINDAG estimates total tree age for each tree record. This value is used in estimating height growth in some variants and not needed in others; for those variants that do not use tree age in the small-tree height growth logic, subroutine FINDAG is a "dummy" subroutine that returns control to CRATET without computing tree age. In the IE, CI, CR, EM, TT, UT and BC variants FINDAG is called before DGDRIV, in the other variants it is called after DGDRIV and before REGENT, and AK does not call it.
+The remaining tasks of the calibration in subroutine CRATET are as follows. If top height, which is the average height of the 40 largest diameter trees, is needed in either of the growth relationships, subroutine CRATET calls subroutine AVHT40 to compute it before DGDRIV; AVHT40 is not called in the IE, CI, CR, EM, KT and BC variants. Subroutine FINDAG estimates the total age of each tree record that has no age (ABIRTH of 0 or less, and in CR, TT and UT also more than 999), and CRATET stores the age in ABIRTH; in IE this is done only for the species 18, 20 and 21, and in BC only for the species 11, 12, 13 and 15 (`ie/cratet.f:544-565`, `canada/bc/cratet.f:569`, `cr/cratet.f:541`). In EM, FINDAG calls POTHTG, which sets ABIRTH (`em/findag.f:91`, `em/pothtg.f:73`). This value is used in estimating height growth in some variants and not needed in others; in KT, subroutine FINDAG is a "dummy" subroutine that returns control to CRATET without computing tree age (`kt/findag.f`), and in AK it is a stub that CRATET does not call (`ak/findag.f`). In the IE, CI, CR, EM, TT, UT and BC variants FINDAG is called before DGDRIV, in the other variants it is called after DGDRIV and before REGENT, and AK does not call it.
 
 At this point subroutine CRATET is done with the backdated stand, so it calls subroutines PCTILE, DIST, COMP, and DENSE to compute values related to the initial stand inventory which are needed for output. It then counts and prints the number of tree records with dwarf mistletoe.
 
-Stand Density Index (SDI) is used in many variants for estimating mortality and crown ratio change. For variants using SDI, the last task of subroutine CRATET is to call subroutine SDICHK to see if the SDI of the initial stand inventory is above the maximum SDI specified for the site. If it is, then the maximum SDI is reset and a message is printed to the main output file.
+Stand Density Index (SDI) is used in many variants for estimating mortality and crown ratio change. In every variant, when the stand has tree records, subroutine CRATET calls subroutine SDICHK after the last DENSE call to see if the SDI of the initial stand inventory is above the maximum SDI specified for the site (`sn/cratet.f:606-624`); it is the last task of CRATET except in OC and OP, where CRATET then calls subroutine ORGTAB. If it is, then the maximum SDI is reset and a message is printed to the main output file.
 
 This concludes the model calibration portion of the projection initialization phase but there are still a few more things to do before moving on to the projection cycling phase. Subroutine CRATET returns program control to subroutine FVS for further processing.
 
@@ -5540,11 +5531,11 @@ The STATS keyword record also sets the significance level of the confidence limi
 
 Subroutine FVS next calls subroutine DBSREFERENCE, which writes the inventory reference table (FVS_InvReference: species, maximum SDI, site index, and volume specifications) to the output database when database output is active, and subroutine GHEADS to write the heading for the stand composition table.
 
-Subroutine FVS then needs to write inventory information to various output files. Subroutine FVS calls subroutine DISPLY to write the initial stand statistics to the main output file. Subroutine FVS calls MISPRT to write the dwarf mistletoe infection and mortality information if mistletoe was specified as a damage code in the input data. MISPRT will exist as a subroutine if the dwarf mistletoe extension is part of the variant or as an entry point in subroutine EXMIST if the dwarf mistletoe extension is not part of the variant. Subroutine FVS calls subroutine PRTRLS to write the cycle 0 tree list output if it was called for with the TREELIST keyword record, subroutine FVSSTD to write the cycle 0 information needed by the FVSStand post-processing program if it was called for with the FVSSTAND keyword record, and subroutine NATCRZ to write the cycle 0 information needed by the National Cruise Program if called for with the CRUZFILE keyword record.
+Subroutine FVS then needs to write inventory information to various output files. Subroutine FVS calls subroutine DISPLY to write the initial stand statistics to the main output file. Subroutine FVS calls MISPRT to write the dwarf mistletoe infection and mortality information if mistletoe was specified as a damage code in the input data. MISPRT will exist as a subroutine if the dwarf mistletoe extension is part of the variant or as an entry point in subroutine EXMIST if the dwarf mistletoe extension is not part of the variant. Subroutine FVS calls subroutine PRTRLS to write the cycle 0 tree list output if it was called for with the TREELIST keyword record, and subroutine FVSSTD to write the cycle 0 information needed by the FVSStand post-processing program if it was called for with the FVSSTAND keyword record. Subroutine FVS does not call subroutine NATCRZ, and the CRUZFILE keyword record that requested the National Cruise Program file was removed (`vbase/initre.f:4513`).
 
 Subroutine FVS also calls subroutine DBS_FIAVBC_TRLS to write the FIA-VBC tree list table to the output database when it has been requested, and subroutine SVSTART to create the initial stand visualization.
 
-At this point FVS is done with the dead trees that were present in the initial inventory. Dead trees are not physically purged (i.e. resetting all the storage locations in the tree data arrays that hold dead tree information back to zeroes); they are purged by resetting the variable IREC2, which is a pointer to the location in the tree data arrays where information for dead tree records starts. Dead tree information is stored at the bottom of the tree data arrays. The maximum number of tree records FVS allows is currently set at 3000 (2000 in the ORGANON-FVS variants) and stored in variable MAXTRE in the PRGPRM labeled COMMON block. So, storage locations 3000-IREC2 to 3000 (2000-IREC2 to 2000 in the ORGANON-FVS variants) contain dead tree information in the bottom of the tree data arrays. Subroutine FVS resets IREC2 to MAXTP1 (also in the PRGPRM labeled COMMON block) which has a value of 3001, or MAXTRE+1, (2001 in ORGANON-FVS variants). In FVS, looping over dead trees goes from IREC2 to MAXTRE, and is preceded by a simple test that if IREC2 is greater than MAXTRE then skip that section of code. So this reassignment of IREC2 effectively frees up those storage locations for later use in storing live tree information.
+At this point FVS is done with the dead trees that were present in the initial inventory. Dead trees are not physically purged (i.e. resetting all the storage locations in the tree data arrays that hold dead tree information back to zeroes); they are purged by resetting the variable IREC2, which is a pointer to the location in the tree data arrays where information for dead tree records starts. Dead tree information is stored at the bottom of the tree data arrays. The maximum number of tree records FVS allows is stored in variable MAXTRE in the PRGPRM labeled COMMON block; it is 3000 in most variants, 4000 in BC and 6000 in ON (`ie/common/PRGPRM.F77:9`, `canada/bc/PRGPRM.F77:9`, `canada/on/PRGPRM.F77:10`). So, storage locations IREC2 to MAXTRE contain dead tree information in the bottom of the tree data arrays. Subroutine FVS resets IREC2 to MAXTP1 (also in the PRGPRM labeled COMMON block), which is MAXTRE+1 (`base/fvs.f:342`). In FVS, looping over dead trees goes from IREC2 to MAXTRE, and is preceded by a simple test that if IREC2 is greater than MAXTRE then skip that section of code. So this reassignment of IREC2 effectively frees up those storage locations for later use in storing live tree information.
 
 Subroutine FVS next calls RDMN1 and RDPR to initialize the western root disease model. RDMN1 and RDPR will exist as subroutines if the western root disease extension is part of the FVS executable program, or as entry points in subroutine EXRD if the western root disease extension is not part of the executable program.
 
