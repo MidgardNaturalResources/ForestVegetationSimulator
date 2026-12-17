@@ -2511,6 +2511,8 @@ Where:
 - P3: Coefficient by species (and by forest in some variants)
 - P4: Coefficient by species (and by forest in some variants)
 
+The coefficients of the forms of subroutine HTDBH are DATA statements of the subroutine: `bm/htdbh.f:65-124`, `ca/htdbh.f:105-146` (CA and OC), `canada/on/htdbh.f:131-311`, `cs/htdbh.f:155-386`, `ec/htdbh.f:114-300`, `ls/htdbh.f:127-294`, `nc/htdbh.f:48-51`, `ne/htdbh.f:167-426`, `pn/htdbh.f:77-201` (PN and OP), `sn/htdbh.f:136-247`, `so/htdbh.f:51-129`, `wc/htdbh.f:84-272` and `ws/htdbh.f:104-142`.
+
 
 Below the join diameter, the height is interpolated linearly between two points. The upper point is the height from equation {3.6.2.3.4} at the join diameter. The join diameter is 3.0 inches, except in CA and WS, where it is Z, a diameter by species. The lower point is a height of 4.51 feet at a diameter of 0.3 inch, except in SN, CS, LS, NE and ON, where the diameter is DB, a value by species.
 
@@ -2520,7 +2522,7 @@ Subroutine HTDBH in the PN variant has two special cases. For the forest codes, 
 
 The following variants differ from the description above.
 
-- AK does not call subroutine HTDBH. When calibration is off, or the species was not calibrated, the Chapman-Richards equation $HT = 4.5 + A(1 - e^{B \cdot DBH})^{C}$ is used, with the coefficients A, B and C coming from the arrays HTT11, HTT12 and HTT13. The dubbed height is then multiplied by 0.45 for the species AD, WI and OH, and by 0.65 for the species SU.
+- AK does not call subroutine HTDBH. When calibration is off, or the species was not calibrated, the Chapman-Richards equation $HT = 4.5 + A(1 - e^{B \cdot DBH})^{C}$ is used, with the coefficients A, B and C coming from the arrays HTT11, HTT12 and HTT13 (`ak/blkdat.f:275-296`). The dubbed height is then multiplied by 0.45 for the species AD, WI and OH, and by 0.65 for the species SU.
 
   Where:
 
@@ -2544,7 +2546,7 @@ The following variants differ from the description above.
 - ON calculates the calibrated intercept as above, but the dubbed height comes from subroutine HTONT, and subroutine HTDBH replaces it when calibration is off or the species was not calibrated. Dead trees are dubbed with HTONT only.
 - CR, when the model type is 3 (Black Hills) and the species was not calibrated, uses a logistic equation based on the site index to dub the height.
 - CI (species MC), TT (species BI and MC) and UT (species MC and BI) use the Curtis-Arney equation of this section directly, with coefficients written in CRATET, when calibration is off or the species was not calibrated. When the species was calibrated, the height is 0.0994 + 4.9767 x DBH below 5.0 inches and equation {3.6.2.3.1} at 5.0 inches or more.
-- BM, EC, OP, PN, SO, WC and WS use small-tree equations for trees below 5.0 inches in diameter for some species. These equations are in CRATET and are applied before the HTDBH replacement.
+- BM, EC, OP, PN, SO, WC and WS use small-tree equations for trees below 5.0 inches in diameter for some species. These equations are in CRATET (the tests of D below 5.0 inches are at `bm/cratet.f:316`, `383`, `489`; `ec/cratet.f:432`, `544`; `op/cratet.f:606`, `663`, `762`; `so/cratet.f:299`, `382`, `500`; `wc/cratet.f:289`, `346`, `443`, which PN also compiles; and `ws/cratet.f:459`, `582`) and are applied before the HTDBH replacement.
 - WS replaces the dubbed height with a Region 5 equation based on site index for some species when the species was not calibrated.
 
 The details of each of these variants are given in the variant overview documents. The unverified items found while reading the code are listed in OpenQuestions.md.
@@ -4893,7 +4895,7 @@ kable(crown_cl_species,
 
 ###### Subroutine DUBSCR
 
-Subroutine DUBSCR is a species-specific regression that dubs the crown ratio of small live trees and of dead trees. The coefficients, the form of each species, and the standard errors CRSD are in the DUBSCR source file of the variant (the OC variant uses the file of CA, and the OP and PN variants use the file of WC). DUBSCR has two forms, and each returns a crown ratio proportion that is limited to 0.05 to 0.95.
+Subroutine DUBSCR is a species-specific regression that dubs the crown ratio of small live trees and of dead trees. The coefficients, the form of each species, and the standard errors CRSD are in the DUBSCR source file of the variant (the OC variant uses the file of CA, and the OP and PN variants use the file of WC), as DATA statements: `ak/dubscr.f:82-87`, `bm/dubscr.f:68-116`, `ca/dubscr.f:47-59`, `canada/bc/dubscr.f:41-60`, `ci/dubscr.f:76-134`, `ec/dubscr.f:100-188`, `em/dubscr.f:65-113`, `ie/dubscr.f:46-85`, `kt/dubscr.f:27-41`, `nc/dubscr.f:40-87`, `so/dubscr.f:58-146`, `tt/dubscr.f:58-116`, `ut/dubscr.f:59-127`, `wc/dubscr.f:48-57` and `ws/dubscr.f:117-225` (the SN form has its constants in the statements). DUBSCR has two forms, and each returns a crown ratio proportion that is limited to 0.05 to 0.95.
 
 - Crown class form: a crown class code is calculated with a linear function of the height and the stand basal area, as shown in equation {3.6.2.5.6}, and it is converted to a proportion, $CR = ((code - 1) \cdot 10 + 1)/100$. In WC, for example, all species except RW use this form.
 - Logistic form: $CR = 1/(1 + \exp(Z + FCR))$, where Z is a linear function of the diameter, the height and the stand basal area. In some variants the function includes more terms (the point crown competition factor, the average height of the largest trees, and the mean annual increment). KT uses $Z = BCR_0 + BCR_1\,DBH + BCR_2\,HT + BCR_3\,BA$. For the species RW in WC, the form is $Z = -1.021064 + 0.309296\ln(12\,HT/DBH) + 0.869720\,PRD - 0.116274\,(DBH/QMDPLT)$ and the standard deviation of FCR is 0.15.
@@ -4929,7 +4931,7 @@ Where:
 - HN: Height of the tree without the broken or dead top, NORMHT divided by 100 (feet)
 - HD: Length of the broken or dead part, HN minus ITRUNC divided by 100 (feet)
 
-**Keyword CRNMULT.** Keyword CRNMULT multiplies the crown ratios dubbed by CROWN. Field 1 is the date or cycle, field 2 the species, field 3 the multiplier (CRNMLT), field 4 the lower diameter limit (DLOW), field 5 the upper diameter limit (DHI, 99 inches when not given), and field 6 a flag. When DBH is within the limits, the dubbed crown ratio is multiplied by CRNMLT. When field 6 is greater than 0 (ICFLG is 1), the multiplier applies only to the dubbed values and CRNMLT is set to 1.0 after the dubbing.
+**Keyword CRNMULT.** Keyword CRNMULT multiplies the crown ratios dubbed by CROWN. Field 1 is the date or cycle, field 2 the species, field 3 the multiplier (CRNMLT), field 4 the lower diameter limit (DLOW), field 5 the upper diameter limit (DHI, 99 inches when not given), and field 6 a flag. When DBH is within the limits, the dubbed crown ratio is multiplied by CRNMLT. When field 6 is greater than 0 (ICFLG is 1), the multiplier applies only to the dubbed values and CRNMLT is set to 1.0 after the dubbing. A CRNMULT record of cycle 1 is applied at the dubbing: subroutine FVS sets the cycle to 1 and selects its activities with OPCSET before it calls CRATET (`base/fvs.f:176`, `181`, `197`), CRATET calls CROWN when a crown ratio is missing (`MISSCR`, for example `ie/cratet.f:533`), and CROWN finds the record with OPFIND and marks it done with OPDONE (for example `ie/crown.f:216-221`). The call of CROWN in the growth of cycle 1 then does not find it again, because OPMERG skips the activities that are done (`base/opmerg.f:62`), and CRNMLT keeps the value unless field 6 resets it. When no crown ratio is missing, CROWN is not called from CRATET and the record is applied in cycle 1 by the call from GRADD (`base/gradd.f:250`). Every compiled CROWN file has these statements.
 
 ##### Variant differences in crown ratio dubbing
 
@@ -4998,7 +5000,7 @@ calib_variables <- tibble::tribble(
   "COR", "Calibration term of the diameter growth model, added to ln(dds)",
   "CORI", "Calibration term before the empirical Bayes weight is applied",
   "WC", "Weight given to the growth sample in the calibration, from 0 to 1",
-  "PVAR", "Prior variance of the calibration term (PSIGSQ), set by species in subroutine DGF",
+  "PVAR", "Prior variance of the calibration term, the array PSIGSQ, set by species with a DATA statement in the DGDRIV file of the variant (for example `wc/dgdriv.f:94`, `570`)",
   "SVAR", "Variance of the mean residual of the sample",
   "SIGMAR", "Standard error of the diameter growth model on the logarithmic scale, by species",
   "XNOB", "Number of observations in the data used to fit the model, by species (ATTEN)",
@@ -5140,7 +5142,7 @@ Where:
 
 - WC: Weight given to the growth sample, from 0 to 1
 - CORI: Calibration term from equation {3.6.2.6.3}
-- PVAR: Prior variance of the calibration term, set by species in subroutine DGF
+- PVAR: Prior variance of the calibration term, the array PSIGSQ, set by species with a DATA statement in the DGDRIV file of the variant (for example `wc/dgdriv.f:94`, `570`)
 - SVAR: Variance of the mean of the residuals r of the sample, which is the sample variance of r divided by FN
 - COR: Calibration term of the diameter growth model
 
@@ -5177,7 +5179,7 @@ The ratio of the standard deviation of the sample residuals to SIGMAR is reporte
 
 ##### Small-tree height growth calibration
 
-**Small-tree height growth model.** The small-tree model is calibrated with a scale factor that is a ratio of the observed and the predicted height increments. A tree record is used when it has a height increment of at least 0.001 foot, a height at the start of the growth period of at least 0.01 foot, and a diameter below 5.0 inches (3.0 inches in AK). The calibration is done for a species when the sample has NCALHT or more trees (5 by default, changed with keyword CALBSTAT, with a minimum of 3), and LHTCAL is true. The increment predicted for each sample tree is calculated with the small-tree height growth model of the variant, EDH, including the user multiplier RHCON. The scale factor is the ratio of the means of the sample, weighted by PROB, as shown in equation {3.6.2.6.7}, and the calibration term HCOR is its natural logarithm. In subroutine REGENT, the height increment of a small tree is multiplied by RHCON and by the exponential of HCOR. The same range as in equation {3.6.2.6.5} is tested, with the message "SMALL TREE HTG", and the scale factor is set to 1.0 and HCOR to 0.0 when the value is outside the range.
+**Small-tree height growth model.** The small-tree model is calibrated with a scale factor that is a ratio of the observed and the predicted height increments. A tree record is used when it has a height increment of at least 0.001 foot, a height at the start of the growth period of at least 0.01 foot (1.37 meters, about 4.49 feet, in BC), and a diameter below 5.0 inches (3.0 inches in AK) (`ie/regent.f:1156-1157`; `canada/bc/regent.f:1809-1810`; `ak/regent.f:513`, `547`). The calibration is done for a species when the sample has NCALHT or more trees (5 by default, changed with keyword CALBSTAT, with a minimum of 3), and LHTCAL is true. The increment predicted for each sample tree is calculated with the small-tree height growth model of the variant, EDH, including the user multiplier RHCON. The scale factor is the ratio of the means of the sample, weighted by PROB, as shown in equation {3.6.2.6.7}, and the calibration term HCOR is its natural logarithm. In subroutine REGENT, the height increment of a small tree is multiplied by RHCON and by the exponential of HCOR. The same range as in equation {3.6.2.6.5} is tested, with the message "SMALL TREE HTG", and the scale factor is set to 1.0 and HCOR to 0.0 when the value is outside the range.
 
 $$
 SF_h = \frac{\sum_i PROB_i \cdot HTG_i \cdot SCALE3}{\sum_i PROB_i \cdot EDH_i}, \qquad HCOR = \ln\left(SF_h\right)
@@ -5243,11 +5245,11 @@ kable(calib_keywords,
 
 The calibration of the other variants has the same steps as described above, with the following differences.
 
-- NC, ON and BC calculate the variance SIGMA of equation {3.6.2.6.6} even for a species for which calibration is suppressed with NOCALIB. The other variants use SIGMAR for such a species.
-- BC limits the diameter growth calibration term to 1.38629 (a scale factor of 4) in addition to the range of equation {3.6.2.6.5}.
-- SO limits TEMP in equation {3.6.2.6.4} to 176 instead of 72, does not test for a negative sum of squares, and for the Warm Springs forest (forest code 10) changes PVAR for some species.
-- The prior variance PVAR is set by species in each variant (a data statement in the DGDRIV source file of the variant; 0.0898 or 0.089827273 in most of the variants that have a single value).
-- DBSCALIB, which writes the calibration statistics to the database, is not called in ON.
+- NC, ON and BC calculate the variance SIGMA of equation {3.6.2.6.6} even for a species for which calibration is suppressed with NOCALIB (`nc/dgdriv.f:472-477`, `557-559`; `canada/on/dgdriv.f:463-468`, `548-550`; `canada/bc/dgdriv.f:493-498`, `578-580`). The other variants use SIGMAR for such a species (`wc/dgdriv.f:471`).
+- BC limits the diameter growth calibration term to 1.38629 (a scale factor of 4) in addition to the range of equation {3.6.2.6.5} (`canada/bc/dgdriv.f:608-615`).
+- SO limits TEMP in equation {3.6.2.6.4} to 176 instead of 72 (`so/dgdriv.f:594`), does not test for a negative sum of squares (`so/dgdriv.f:500-504`; the test of the other files is at `wc/dgdriv.f:485-491`), and for the Warm Springs Indian Reservation (forest code 799, IFOR 10, `so/forkod.f:39`, `49`) changes PVAR for species 1, 2, 6, 7, 18 and 32 (`so/dgdriv.f:584-591`).
+- The prior variance PVAR is set by species in each variant (the array PSIGSQ, a DATA statement in the DGDRIV source file of the variant, for example `wc/dgdriv.f:94`).
+- DBSCALIB, which writes the calibration statistics to the database, is not called in ON (`wc/dgdriv.f` calls it after the calibration table; `canada/on/dgdriv.f` has no call).
 - In OC and OP, the diameter growth of the trees that are valid for ORGANON is not calibrated by DGDRIV; ORGANON calibrates it as described under "ORGANON diameter growth calibration (OC and OP)".
 
 ##### Randomization and multipliers
@@ -5323,7 +5325,7 @@ Subroutine FVS calls subroutine CWIDTH which calls subroutine CWCALC to estimate
 
 Subroutine FVS calls subroutine VOLS to compute volume estimates for the initial inventory. Tree record percentiles in the various volume distributions are then estimated when subroutine FVS calls subroutines PCTILE and DIST for the various volume attributes.
 
-**Volume at the start of the projection (cycle 0).** The logical variable LSTART is set true at the start of the run (`base/fvs.f:90`). Subroutine FVS calls CRATET before it calls VOLS (`fvs.f:197`, `fvs.f:211`), so the initial volumes use the heights and crown ratios that were dubbed in CRATET, and the diameters and heights of the inventory. VOLS adds no diameter increment while LSTART is true: the statement `IF(.NOT.LSTART) D=D+DG(I)/BARK` is skipped (`ie/vols.f:151`, `organon/vols.f:170`, `canada/bc/vols.f:143`, `canada/on/vols.f:132`). The per-tree volumes, biomass and carbon (CFV, BFV, MCFV, SCFV and the biomass and carbon arrays) are multiplied by PROB to give per-acre values for the percentile calculations (PCTILE and DIST), and then divided by PROB again to give per-tree values (`fvs.f:215-310`). Subroutine FVS then calls EXTREE, DISPLY and PRTRLS (argument 1), so the initial stand statistics and the initial tree list contain the volumes of the inventory trees (`fvs.f:321-328`). It calls FVSSTD with argument 1 to store the cycle 0 volumes (`fvs.f:337`), purges the dead trees of the inventory by setting IREC2 to MAXTP1 (`fvs.f:342`), and sets LSTART false (`fvs.f:355`). The per-tree volumes stored by this call are the volumes that the mortality volume in UPDATE and the removed volume in CUTS use in the first projection cycle. The paths of stop and restart that skip this block were not traced.
+**Volume at the start of the projection (cycle 0).** The logical variable LSTART is set true at the start of the run (`base/fvs.f:90`). Subroutine FVS calls CRATET before it calls VOLS (`fvs.f:197`, `fvs.f:211`), so the initial volumes use the heights and crown ratios that were dubbed in CRATET, and the diameters and heights of the inventory. VOLS adds no diameter increment while LSTART is true: the statement `IF(.NOT.LSTART) D=D+DG(I)/BARK` is skipped (`ie/vols.f:151`, `organon/vols.f:170`, `canada/bc/vols.f:143`, `canada/on/vols.f:132`). The per-tree volumes, biomass and carbon (CFV, BFV, MCFV, SCFV and the biomass and carbon arrays) are multiplied by PROB to give per-acre values for the percentile calculations (PCTILE and DIST), and then divided by PROB again to give per-tree values (`fvs.f:215-310`). Subroutine FVS then calls EXTREE, DISPLY and PRTRLS (argument 1), so the initial stand statistics and the initial tree list contain the volumes of the inventory trees (`fvs.f:321-328`). It calls FVSSTD with argument 1 to store the cycle 0 volumes (`fvs.f:337`), purges the dead trees of the inventory by setting IREC2 to MAXTP1 (`fvs.f:342`), and sets LSTART false (`fvs.f:355`). The per-tree volumes stored by this call are the volumes that the mortality volume in UPDATE and the removed volume in CUTS use in the first projection cycle. A restart from stop point 7 resumes at label 19, before CRATET and VOLS, so this block runs (`fvs.f:86`, `190`, `197`, `211`). A restart from any other stop point resumes at label 41 and skips the block (`fvs.f:87`, `369`); the per-tree volumes, biomass and carbon and the flag LSTART are then read back by GETSTD (`pg/getstd.f:394`, `574`, `610`, `655`, `728`) from what PUTSTD wrote at the stop (`pg/putstd.f:399`, `586`, `622`, `667`, `740`).
 
 Subroutine FVS then calls subroutine EXTREE to assign example trees to the arrays which will be used in the Attributes of Selected Sample Trees table in the main output file.
 
@@ -5439,7 +5441,7 @@ Where:
 - DEF: Defect percent applied, from 0 to 99 (percent)
 - V_net: Volume after the correction (same unit as V)
 
-DLL is not computed when V is 0. When LCVOLS (LBVOLS) is false, DEF is DEF_tree and is not limited to 99 (`ie/vols.f:308`, `327-331`, `415-421`). In CS, LS, NE and SN, the cubic foot defect applies to the pulpwood part of the volume, PULPV, and MCFV is set to PULPV plus SCFV; the board foot defect also multiplies the sawlog cubic volume SCFV by (1 - DEF/100) unless FIAVBC is active (`ie/vols.f:287-292`, `319-332`, `415-421`, `437-440`). VOLS stores the percents that it used in the last four digits of DEFECT(i) and keeps the input percents in the first four digits (`ie/vols.f:454`). The output tables write the labels USER TOTAL, USER MERCH and USER CUBIC SAW for the cubic foot volumes when LCVOLS is true, and USER MERCH for the board foot volume when LBVOLS is true (`vbase/disply.f:76-90`). The VOLS of ON, BC, OC and OP have the same statements for the cubic foot defect (`canada/on/vols.f:186-204`, `canada/bc/vols.f:197-216`, `organon/vols.f:419-437`), and BC has no board foot defect; they were not traced further. With ORGVOLS active the OC and OP VOLS skips the defect (see "OSU volume equations (OC and OP)"). MCFDLN and BFFDLN are processed by SDEFLN, which sets B0 and B1 of the species, the group or all species from the fields 2 and 3, keeps a blank field, and always writes the echo lines (`base/sdefln.f:35-73`).
+DLL is not computed when V is 0. When LCVOLS (LBVOLS) is false, DEF is DEF_tree and is not limited to 99 (`ie/vols.f:308`, `327-331`, `415-421`). In CS, LS, NE and SN, the cubic foot defect applies to the pulpwood part of the volume, PULPV, and MCFV is set to PULPV plus SCFV; the board foot defect also multiplies the sawlog cubic volume SCFV by (1 - DEF/100) unless FIAVBC is active (`ie/vols.f:287-292`, `319-332`, `415-421`, `437-440`). VOLS stores the percents that it used in the last four digits of DEFECT(i) and keeps the input percents in the first four digits (`ie/vols.f:454`). The output tables write the labels USER TOTAL, USER MERCH and USER CUBIC SAW for the cubic foot volumes when LCVOLS is true, and USER MERCH for the board foot volume when LBVOLS is true (`vbase/disply.f:76-90`). The VOLS of ON, BC, OC and OP have the same statements for the cubic foot defect (`canada/on/vols.f:186-204`, `canada/bc/vols.f:197-216`, `organon/vols.f:419-437`), and BC has no board foot defect; they were not traced further. The VOLS of OC and OP does not apply the cubic foot defect below 99 percent to MCFV when FIAVBC is active (`organon/vols.f:444-448`); the VOLS of the other 20 variants that compile `ie/vols.f` has no such test (`ie/vols.f:326-331`). With ORGVOLS active the OC and OP VOLS skips the defect (see "OSU volume equations (OC and OP)"). MCFDLN and BFFDLN are processed by SDEFLN, which sets B0 and B1 of the species, the group or all species from the fields 2 and 3, keeps a blank field, and always writes the echo lines (`base/sdefln.f:35-73`).
 
 **Volume equation numbers (VOLEQNUM).** INITRE finds the region of the equation list, IRDUM, from the forest code KODFOR when it is above 0 and otherwise from the variant, decodes the species, stores the numbers of the fields 2 and 3 in VEQNNC and VEQNNB, and tests each with subroutine VOLEQDEF of NVEL, called with the species 9999 (`vbase/initre.f:5096-5198`, `5199`, `5216-5220`, `5278`). VOLEQDEF sets the species to 8888 when the number is in the list of the region (`volume/NVEL/voleqdef.f:212-218`, `348-354`). INITRE tests the number again with another region for the variants that cross a region boundary (IE, CR, CA, NC, SO and OC, `initre.f:5221-5256`). A number that is not valid is replaced by blanks, with a message (`initre.f:5258-5270`, `5531-5536`), and SITSET sets the default equation of the variant for a blank VEQNNC or VEQNNB when METHC (METHB) is 6 or 9 (`ie/sitset.f:128-145`). For a species group INITRE tests the number of the last species of the group (`initre.f:5216-5220`). When both fields are blank the request is cancelled with a message (`initre.f:5607-5611`). After a FIAVBC record the keyword is ignored with a message and no FVS warning (`initre.f:5097-5103`), and SITSET replaces VEQNNC by the NSVB equation for a species with METHC of 10 (`ie/sitset.f:134-137`).
 
@@ -5977,7 +5979,7 @@ Subroutine CUTS calls several subroutines to produce tree lists for cut tree rec
 
 ##### Volume of the removed trees and after treatment records
 
-Subroutine CUTS does not call VOLS. It uses the per-tree volumes that were stored by the last call to VOLS, which is the call of the previous cycle (UPDATE) or, in the first cycle, the initial call of subroutine FVS. CUTS is called near the start of the cycle, before the growth is estimated (`base/grincr.f:292`), so the DBH and HT of the cut records and the volumes of the removed trees are the values of the start of the cycle. For each tree record that is cut, the removed volumes are the products of the trees per acre removed and the stored volumes, as shown in equation {4.1.1.1} (`vbase/cuts.f:1686-1691`). The biomass and carbon of the removed trees follow the same pattern: the non-product values (above-ground and foliage biomass and carbon) are multiplied by PREM, and the product values (merchantable and sawlog biomass and carbon) are multiplied by PREM2 (`cuts.f:1693-1702`). The totals that CUTS accumulates for the trial thinning, CFCUT, CMCUT, SCCUT and BFCUT, use the same stored volumes, with PREM x (1 - PRLOST) for the merchantable, sawlog and board foot volumes, where PRLOST is the proportion lost with the YARDLOSS keyword record (`cuts.f:1394-1397`). The stored volumes are also passed to the economics extension (`cuts.f:1666-1673`) and are used for the distribution of the removed volume (OCVREM and the other removal arrays, `cuts.f:1777-1778`).
+Subroutine CUTS does not call VOLS; the only calls of VOLS in the compiled files are in subroutines FVS and UPDATE (`base/fvs.f:211`, `base/update.f:108`). CUTS uses the per-tree volumes that were stored by the last call to VOLS, which is the call of the previous cycle (UPDATE) or, in the first cycle, the initial call of subroutine FVS. CUTS is called near the start of the cycle, before the growth is estimated (`base/grincr.f:292`), so the DBH and HT of the cut records and the volumes of the removed trees are the values of the start of the cycle. For each tree record that is cut, the removed volumes are the products of the trees per acre removed and the stored volumes, as shown in equation {4.1.1.1} (`vbase/cuts.f:1686-1691`). The biomass and carbon of the removed trees follow the same pattern: the non-product values (above-ground and foliage biomass and carbon) are multiplied by PREM, and the product values (merchantable and sawlog biomass and carbon) are multiplied by PREM2 (`cuts.f:1693-1702`). The totals that CUTS accumulates for the trial thinning, CFCUT, CMCUT, SCCUT and BFCUT, use the same stored volumes, with PREM x (1 - PRLOST) for the merchantable, sawlog and board foot volumes, where PRLOST is the proportion lost with the YARDLOSS keyword record (`cuts.f:1394-1397`). Each request adds PREM x PRLOST to DSNG and SSNG of the record (`cuts.f:1382-1385`), so PREM2 of the final pass equals the sum of PREM x (1 - PRLOST) over the requests, even when PRLOST differs between requests, and the totals agree with the sums of WK5, WK7 and WK6. The exception is a record whose residual in the final pass is below 0.0005 trees per acre: the whole record is cut (`cuts.f:1631-1638`), and the remainder is in PREM2 and the cut list arrays but not in the totals. The totals are used for the minimum harvest tests of MINHARV (`cuts.f:1566-1567`, `1589-1590`); no thinning keyword has a volume target. BC and ON compile `vbase/cuts.f` (`bin/FVSbc_sourceList.txt:96`, `bin/FVSon_sourceList.txt:107`), but their VOLS store the merchantable volume in WK1 (`canada/bc/vols.f:167`, `canada/on/vols.f:164`) and set neither MCFV nor SCFV, so in BC and ON the totals CMCUT and SCCUT and the arrays WK5 and WK7 are not computed from the volumes of the trees. The stored volumes are also passed to the economics extension (`cuts.f:1666-1673`) and are used for the distribution of the removed volume (OCVREM and the other removal arrays, `cuts.f:1777-1778`).
 
 $$
 \begin{aligned}
@@ -6753,7 +6755,7 @@ Where:
 
 - $ln(DDS)$: Natural logarithm of the change in squared inside bark diameter over YR years (square inches), at least -9.21
 - $CONSPP$: Constant of equation {4.2.1.1.1.19}
-- $DGLD$, $DGBAL$, $DGCR$, $DGCRSQ$, $DGDSQ$, $DGDBAL$: Coefficients of the species (arrays of the same names; DGDSQ is loaded in DGCONS with the forest map)
+- $DGLD$, $DGBAL$, $DGCR$, $DGCRSQ$, $DGDSQ$, $DGDBAL$: Coefficients of the species (arrays of the same names, set by DATA statements in `ie/dgf.f:96-120` and `em/dgf.f:100-124`; DGDSQ is loaded in DGCONS with the forest map, `ie/dgf.f:577`, `em/dgf.f:668`)
 - $DBH$: Diameter at breast height (inches)
 - $CR$: Crown ratio as a proportion, ICR / 100
 - $BAL$: $(1 - PCT/100) \times BA/100$, where PCT is the percentile of the tree in the basal area distribution
@@ -6770,7 +6772,7 @@ $$
 
 Where:
 
-- $DGPCCF$, $DGLCCF$, $DGPCC1$, $DGPCC2$: Coefficients of the species (arrays of the same names)
+- $DGPCCF$, $DGLCCF$, $DGPCC1$, $DGPCC2$: Coefficients of the species (arrays of the same names, set by DATA statements in `em/dgf.f:125-144`)
 - $RELDEN$: Stand crown competition factor, with $\ln(RELDEN)$ taken as 0 when RELDEN is 0
 - $DUM1$, $DUM2$: Indicators of the management of the stand; DUM1 is 1 and DUM2 is 0 when the MANAGED flag is 1, and DUM1 is 0 and DUM2 is 1 otherwise
 - $PCCF$: Crown competition factor of the point of the tree
@@ -6868,7 +6870,7 @@ $$
 Where:
 
 - $CONSPP$: Constant of equation {4.2.1.1.1.19}
-- $DGLD$, $DGBAL$, $DGCR$, $DGCRSQ$, $DGDSQ$: Coefficients of the species (arrays of the same names)
+- $DGLD$, $DGBAL$, $DGCR$, $DGCRSQ$, $DGDSQ$: Coefficients of the species (arrays of the same names, set by DATA statements in `tt/dgf.f:100-122`; DGDSQ is loaded in DGCONS, `tt/dgf.f:727`)
 - $BAL$: $(1 - PCT/100) \times BA/100$
 - $CR$: Crown ratio as a proportion
 - $DBH$: Diameter at breast height (inches)
@@ -6963,7 +6965,7 @@ $$
 Where:
 
 - $CONSPP$: Constant of equation {4.2.1.1.1.19}, which for the species 12 (MH) and 31 (OS) includes $-0.000021\,RMAI\,RELDEN$
-- $DGDUM$, $DGHCCF$, $DGCCFA$: Coefficients of the species (arrays of the same names)
+- $DGDUM$, $DGHCCF$, $DGCCFA$: Coefficients of the species (arrays of the same names, set by DATA statements in `ec/dgf.f:186-202` and `231-238`)
 - $DUMMY$: 1 for the species 4 (SF), 6 (GF) and 16 (WF) and 0 for the others
 - $RELHT$: HT / AVH, with a maximum of 1.5, and 0 when AVH is not above 0
 - $\delta_{i,1}$: 1 for the species 1 (WP) and 0 for the others
@@ -6993,7 +6995,7 @@ Where:
 
 - $j$: Mapped species, j = MAPSPC(i)
 - $CONSPP$: DGCON + COR of the species i (equation {4.2.1.1.1.19})
-- $DGLD_j$, $DGCR_j$, $DGCRSQ_j$, $DGDSQ_j$, $DGDBAL_j$, $DGPCCF_j$, $DGHAH_j$, $DGLBA_j$, $DGBAL_j$, $DGBA_j$: Coefficients of the mapped species j (arrays of the same names)
+- $DGLD_j$, $DGCR_j$, $DGCRSQ_j$, $DGDSQ_j$, $DGDBAL_j$, $DGPCCF_j$, $DGHAH_j$, $DGLBA_j$, $DGBAL_j$, $DGBA_j$: Coefficients of the mapped species j (arrays of the same names, set by DATA statements in `wc/dgf.f:110-154`, `pn/dgf.f` and `op/dgf.f`; DGDSQ is loaded in DGCONS, `wc/dgf.f:510`, `519`)
 - $RELHT$: HT / AVH, with a maximum of 1.5
 - The other symbols are those of equations {4.2.1.1.1.20} and {4.2.1.1.1.22}
 
@@ -7039,12 +7041,12 @@ $$
 
 Where:
 
-- $DGLD2$, $DGDSQ2$, $DGCR2$, $DGDBA2$, $DGBA2$: Coefficients of the three species (arrays of the same names)
+- $DGLD2$, $DGDSQ2$, $DGCR2$, $DGDBA2$, $DGBA2$: Coefficients of the three species (arrays of the same names, set by DATA statements in `nc/dgf.f:116-134`)
 - $ICR$: Crown ratio as a percent
 - $PBAL$: $(1 - PCT/100) \times PBA$, replaced by BAL when it is 0 or less
 - $PBA$: Basal area of the point of the tree, PTBAA, replaced by BA when it is 0 or less
 - $CONSPP$: As in equation {4.2.1.1.1.38}
-- The second line changes the 10-year estimate to a 5-year estimate (`nc/dgf.f:404-418`)
+- The second line changes the 10-year estimate to a 5-year estimate (`nc/dgf.f:414-416`)
 
 **WS.** The equations of WS depend on the species (`ws/dgf.f:641-751`).
 
@@ -7280,7 +7282,7 @@ $$
 Where:
 
 - $SMCONS$: SMCON + COR, with the constant SMCON of equation {4.2.1.1.1.52}
-- $SMLD$, $SMLBA$, $SMCR$, $SMCRSQ$, $SMDS$, $SMDBAL$, $SMPCCF$: Coefficients of the species group (arrays of the same names with the subscript SMMAPS(i))
+- $SMLD$, $SMLBA$, $SMCR$, $SMCRSQ$, $SMDS$, $SMDBAL$, $SMPCCF$: Coefficients of the species group (arrays of the same names with the subscript SMMAPS(i), set by DATA statements in `bm/dgf.f:130-156` and `185-186`)
 - $DDSS_5$: ln of the 5-year change in squared diameter of the small-tree equation (ln square inches)
 - $DDSS$: The small-tree value changed to the length of the period; it is 0 for trees of 10 inches and larger
 - $DDSL$: ln(DDS) of the large-tree equation {4.2.1.1.1.24}
@@ -7315,11 +7317,11 @@ $$
 Where:
 
 - $CONSPP$: DGCON + COR, where DGCON contains the site index, slope, aspect and ecological unit terms of equation {4.2.1.1.1.16}
-- $INTERC$, $LDBH$, $DBH2$, $LCRWN$, $HREL$, $PLTB$, $PNTBL$: Coefficients of the species (arrays of the same names)
+- $INTERC$, $LDBH$, $DBH2$, $LCRWN$, $HREL$, $PLTB$, $PNTBL$: Coefficients of the species (arrays of the same names, set by DATA statements in `sn/dgf.f:399-477` and `559-617`)
 - $ICR$: Crown ratio of the tree as a percent
 - $RELHT$: HT / AVH, with a maximum of 1.5, and 0 when AVH is not above 0
 - $PBAL$: Basal area in larger trees on the point, from the PTBAA of the point
-- $FTLOHD$, $FTNOHD$, $FTOKPN$, $FTSFHP$, $FTUPHD$, $FTUPOK$, $FTYLPN$: Coefficients of the species for the seven forest type groups
+- $FTLOHD$, $FTNOHD$, $FTOKPN$, $FTSFHP$, $FTUPHD$, $FTUPOK$, $FTYLPN$: Coefficients of the species for the seven forest type groups (arrays of the same names, set by DATA statements in `sn/dgf.f:839-977`)
 - $KLOHD$, $KNOHD$, $KOKPN$, $KSFHP$, $KUPHD$, $KUPOK$, $KYLPN$: Indicators, 1 for the group of the stand forest type IFORTP (next table) and 0 for the others
 - $PLANT$, $KPLANT$: Coefficient of the species and the indicator, which is 1 when MANAGD is above 0 (`sn/dgf.f:168-179`, `290-328`)
 
@@ -7380,7 +7382,7 @@ $$
 Where:
 
 - $BASEDG$: Annual outside bark diameter increment (inches per year)
-- $DGCONB1$, $DGDISQ$, $DGLD$, $DGDBAL$, $DGRD$, $DGLNCR$, $DGEL$, $DGSLOP$, $DGSASP$, $DGLNSI$: Coefficients of the species (arrays of the same names)
+- $DGCONB1$, $DGDISQ$, $DGLD$, $DGDBAL$, $DGRD$, $DGLNCR$, $DGEL$, $DGSLOP$, $DGSASP$, $DGLNSI$: Coefficients of the species (arrays of the same names, set by DATA statements in `ak/dgf.f:140-226`)
 - $PBAL$: Basal area in larger trees on the point, PTBALT (square feet per acre)
 - $PRD$: Relative density of the point, the Zeide relative density ZRD of the point divided by its maximum XMAXPT, and 0 when XMAXPT is 0 or less
 - $ELEV_{ft}$, $SLOPE_{\%}$: Elevation in feet (ELEV x 100) and slope in percent (SLOPE x 100)
@@ -7438,7 +7440,7 @@ Where:
 
 - $\ln(DDS_{ob})$: Natural logarithm of the change in squared diameter outside bark, at least -9.21 before the second step
 - $CONSPP$: DGCON + COR (DGCON is 0 or ln(COR2); equation {4.2.1.1.1.1})
-- $INTERC$, $VDBHC$, $DBHC$, $DBH2C$, $RDBHC$, $RDBHSQC$, $CRWNC$, $CRSQC$, $SBAC$, $BALC$, $SITEC$: Coefficients of the species (arrays of the same names)
+- $INTERC$, $VDBHC$, $DBHC$, $DBH2C$, $RDBHC$, $RDBHSQC$, $CRWNC$, $CRSQC$, $SBAC$, $BALC$, $SITEC$: Coefficients of the species (arrays of the same names, set by DATA statements in `cs/dgf.f:142-382` and `ls/dgf.f:136-310`)
 - $CR$: Crown ratio of the tree as a percent, set to 10 when it is 0 or less and limited by species (next table)
 - $RELDBH$: DBH / QMDGE5, and 0 when QMDGE5 is 0 or less
 - $RELDBHSQ$: DBH x DBH / QMDGE5, and 0 when QMDGE5 is 0 or less
@@ -7502,7 +7504,7 @@ $$
 Where:
 
 - $POTBAG$: Potential basal area increment of the tree in a year (square feet)
-- $DGB1$, $DGB2$: Coefficients of the species (arrays B1 and B2)
+- $DGB1$, $DGB2$: Coefficients of the species (arrays B1 and B2, set by DATA statements in `ne/dgf.f:80-93`)
 - $SI$: Site index of the species (feet)
 - $D_k$: Diameter at the start of the step k (inches)
 - $BAGMOD$: Modifier of the basal area increment from equation {4.2.1.1.1.60}
@@ -7560,7 +7562,7 @@ $$
 
 Where:
 
-- $B0$, $B1$, $B2$, $BBAL$, $BHT$, $BSI$, $BBA$, $BDBHQ$, $BAGS$, $B95$: Coefficients of the equation set (arrays of the same names with the subscript of the set)
+- $B0$, $B1$, $B2$, $BBAL$, $BHT$, $BSI$, $BBA$, $BDBHQ$, $BAGS$, $B95$: Coefficients of the equation set (arrays of the same names with the subscript of the set, set by DATA statements in `canada/on/dgf.f:112-200`)
 - $BALM$: $(1 - PCT/100) \times BAM$ (square meters per hectare)
 - $BAM$, $QMDM$: Stand basal area in square meters per hectare and quadratic mean diameter in centimeters
 - $HTM$, $SIM$: Height of the tree and site index of the species in meters
@@ -8044,7 +8046,7 @@ $$
 
 Where:
 
-- $HGHC_{IHT}$, $HGH2_{IHT}$, $HGLDD_{IHT}$: Intercept, coefficient of the squared height and coefficient of the diameter increment for the habitat group IHT (arrays of the same names with 8 elements in IE, KT and EM, and 30 in CI)
+- $HGHC_{IHT}$, $HGH2_{IHT}$, $HGLDD_{IHT}$: Intercept, coefficient of the squared height and coefficient of the diameter increment for the habitat group IHT (arrays of the same names with 8 elements in IE, KT and EM, and 30 in CI, set by DATA statements in `ie/htgf.f:373-381`, `kt/htgf.f:187-195`, `em/htgf.f:449-457` and `ci/htgf.f:537-546`)
 - $HGSC_{i}$: Intercept of the species i (array HGSC)
 - $ITYPE$: Habitat type code of the stand; MAPHAB maps it to the habitat group (IE, KT and EM, `ie/htgf.f:388-391`, `kt/htgf.f:202-205`, `em/htgf.f:461-464`); CI uses ITYPE as the index (`ci/htgf.f:555-557`)
 - The term $HGHC_{IHT} + HGSC_{i}$ is used for the species 1 to 12, 14 and 23 of IE (HTCON is 0 for the others, before the multiplier), for all species of KT, and for the species of CI other than 11 to 17 and 19 (HTCON is 0 for those) (`ie/htgf.f:395-403`, `kt/htgf.f:209-213`, `ci/htgf.f:561-575`)
@@ -8069,7 +8071,7 @@ $$
 
 Where:
 
-- $HGLAT2_{ILAT,i}$, $HGEL2_{i}$, $HGELQ2_{i}$, $HGSL2_{i}$, $HGSI_{i}$: Coefficients of the species (arrays of the same names); ILAT is the class of the latitude TLAT: 1 when NINT(TLAT) is 35 or less, 2 for 36, 3 for 37, 4 for 38 and 5 for 39 or more (`ws/htgf.f:1087-1092`)
+- $HGLAT2_{ILAT,i}$, $HGEL2_{i}$, $HGELQ2_{i}$, $HGSL2_{i}$, $HGSI_{i}$: Coefficients of the species (arrays of the same names, set by DATA statements in `ws/htgf.f:995-1083`); ILAT is the class of the latitude TLAT: 1 when NINT(TLAT) is 35 or less, 2 for 36, 3 for 37, 4 for 38 and 5 for 39 or more (`ws/htgf.f:1087-1092`)
 - $ELEV$, $SLOPE$: Elevation (hundreds of feet) and slope (proportion) of the stand; $SI_{i}$: Site index of the species (feet)
 - HTCON is 0 for the species 21 (GB), 41 (MC), 9, 10, 12, 14 to 17, 19, 20 and 25 to 27, which have other equations (`ws/htgf.f:1094-1119`)
 - The multiplier of READCORH is not part of HTCON, because the default equation is not a regression of the logarithm; HTGF applies it as a factor XHT2 (`ws/htgf.f:312-316`, `1121-1123`)
@@ -8848,7 +8850,7 @@ $$
 Where:
 
 - $D'$: Diameter used in the equation, $\max(DBH, 0.2)$ in IE, CI and EM, and DBH in BM, SO, TT and UT
-- $COF_{1}$ to $COF_{9}$: Coefficients of the species group and the crown ratio class (arrays COFLM and COFAS in IE, CI and EM, COF1 and COF6 in BM and SO, COF1 to COF11 in TT and UT)
+- $COF_{1}$ to $COF_{9}$: Coefficients of the species group and the crown ratio class (arrays COFLM and COFAS in IE, CI and EM, COF1 and COF6 in BM and SO, COF1 to COF11 in TT and UT, set by DATA statements in `ie/htgf.f:87-105`, `ci/htgf.f:119-137`, `em/htgf.f:87-105`, `bm/htgf.f:152-169`, `so/htgf.f:117-134`, `tt/htgf.f:125-221` and `ut/htgf.f:98-192`)
 - The statements are at `ie/htgf.f:211-218`, `ci/htgf.f:235-242`, `em/htgf.f:292-299`, `bm/htgf.f:336-344`, `so/htgf.f:347-355`, `tt/htgf.f:644-649`, `ut/htgf.f:642-650`
 
 BM, SO, TT and UT correct the bias of the equation with the elevation.
@@ -9205,7 +9207,7 @@ $$
 Where:
 
 - $HTG1$: Potential height growth of 5 years (feet), which equation {4.2.1.1.2.39} multiplies; HTG is 0.10 foot before the scaling when $HTMAX - HT \le 1.0$ (`sn/htgf.f:182-195`)
-- $B_{1}$ to $B_{5}$: Coefficients of the species, the array LTBHEC of `sn/htcalc.f`; for the species 45 (YP) when the first character of the ecological unit code PCOM is not 'M' they are 1.1789, 1.0, -0.0339, 0.8117 and -0.0001 (`sn/htcalc.f:140-156`)
+- $B_{1}$ to $B_{5}$: Coefficients of the species, the array LTBHEC of `sn/htcalc.f`, set by DATA statements in `sn/htcalc.f:36-134`; for the species 45 (YP) when the first character of the ecological unit code PCOM is not 'M' they are 1.1789, 1.0, -0.0339, 0.8117 and -0.0001 (`sn/htcalc.f:140-156`)
 - $SI$: Site index of the species (feet); the height at age 0 is 0 (`sn/htcalc.f:161-196`)
 - The modifier of equation {4.2.1.1.2.39} uses the arrays RHR, RHYXS, RHB, RHM, RHK and RHXS of the species (RHM 1.10, RHXS 0.0 and RHK 1.0 for all of them) (`sn/htgf.f:69-138`, `209-259`); the scaling uses SCALE = FINT/YR with YR = 5
 
@@ -9368,7 +9370,7 @@ $$
 Where:
 
 - $HTM = 0.3048\,HT$ (meters), $D = 2.54\,DBH$ and $DGM = 2.54\,DG$ (centimeters); the factor 3.28084 converts the result to feet
-- $CN_{i}$, $CNSI_{i}$, $DG_{i}$, $DG2_{i}$, $DBH1_{i}$, $DBH2_{i}$, $HT2_{i}$: Coefficients of the new V3 model of the species and zone (arrays of the structure LTH); $A1_{i}$, $B1_{i}$, $B2_{i}$, $B3_{i}$, $C_{i}$ and $SI_{i}$: coefficients of the old V3 model (`canada/bc/htgf.f:1768-1790`, `2083-2115`)
+- $CN_{i}$, $CNSI_{i}$, $DG_{i}$, $DG2_{i}$, $DBH1_{i}$, $DBH2_{i}$, $HT2_{i}$: Coefficients of the new V3 model of the species and zone (arrays of the structure LTH, loaded from the array LTHG, set by DATA statements in `canada/bc/htgf.f:134-1566`; A1, B1 and B2 of the old V3 model are loaded from the array LTSP, `canada/bc/htgf.f:111-127`, and the other terms from LTHG, `canada/bc/htgf.f:1775-1789`); $A1_{i}$, $B1_{i}$, $B2_{i}$, $B3_{i}$, $C_{i}$ and $SI_{i}$: coefficients of the old V3 model (`canada/bc/htgf.f:1768-1790`, `2083-2115`)
 - $MLT_{i}$: Multiplier of equation {4.2.1.1.2.5}; V3HTG returns 0 for the species that have no coefficients of the zone (LTH%FIT false) (`canada/bc/htgf.f:2094-2095`, `2113`)
 - The result is multiplied by SCALE, XHT and MISHGF (`canada/bc/htgf.f:1612-1617`, `1635`), and limited by the size cap (`canada/bc/htgf.f:1656-1659`); BC has no lower bound of 0.1 foot before the cap
 
@@ -10824,7 +10826,7 @@ $$
 Where:
 
 - $H_{1m}$: $0.3048\,H_{1}$; $MtoFT$ (3.28084) and $CMtoFT$ (0.0328084): Conversions of meters and of centimeters to feet; the height is $H_{2} = H_{1} + HTGRL\,(KPER_{j}/REGYR)\,XRHGRO$ (`canada/bc/regent.f:1386-1401`, `1424`)
-- $STG\%CON$, $STG\%HT$, $STG\%EXPMLT$, $STG\%HCCFL$, $STG\%CCFSL$, $STG\%LNHT$, $STG\%BAL$, $STG\%CCF$ and $STG\%SD$: Coefficients of the species and the zone (array ST_COEF); $BALM = 0.2295643\cdot 0.01\,BAL$; $CCFL$ and $CCFS$: Crown competition factors of the larger and the smaller trees; V3 skips the species that have no fit (`canada/bc/regent.f:1292`); $BAL = BAJ\,(1 - PCT/100)$
+- $STG\%CON$, $STG\%HT$, $STG\%EXPMLT$, $STG\%HCCFL$, $STG\%CCFSL$, $STG\%LNHT$, $STG\%BAL$, $STG\%CCF$ and $STG\%SD$: Coefficients of the species and the zone (array ST_COEF, set by DATA statements in `canada/bc/regent.f:225-1087`); $BALM = 0.2295643\cdot 0.01\,BAL$; $CCFL$ and $CCFS$: Crown competition factors of the larger and the smaller trees; V3 skips the species that have no fit (`canada/bc/regent.f:1292`); $BAL = BAJ\,(1 - PCT/100)$
 - The V2 zones are those with LV2ATV true and the V3 zones the others; the SBS equation applies when the zone name contains SBS (`canada/bc/regent.f:1300-1311`, `1386`)
 
 After the periods, the height increment of the cycle starts from the difference of the end height and the start height, $HTGR_{1} = WK3 - H$ (limited below by 0 in the NI form, the CI form of CI and BC), and the statements of each form add a random term and weight it with the large-tree increment.
@@ -10858,10 +10860,12 @@ Where:
 
 The diameter increment array DG(i) is an increment of the **inside bark** diameter. The tree diameter array DBH(i) is the diameter **outside bark** at all times. The conversion between them uses the bark ratio function BRATIO(species, DBH(i), HT(i)), which is variant-specific. The table follows DG(i) through one projection cycle in the order the subroutines are called.
 
+Each variant compiles one BRATIO file (the source lists in `bin/`). KT, CS and NE compile `kt/bratio.f` and LS compiles `ls/bratio.f`; these return the constant BKRAT of the species, and LS returns 0.93 when the species is 0 (`kt/bratio.f:29`, `ls/bratio.f:30-34`). OC compiles `ca/bratio.f` and OP compiles `pn/bratio.f`; the other variants compile the file of their own directory. In those files the ratio depends on the species and the diameter, and only ON also uses the height (`canada/on/bratio.f:44`). The forms of the diameter-dependent files are not described in this document.
+
 ```{r dg-sequence, echo=FALSE}
 dg_sequence <- tibble::tribble(
   ~Step, ~Subroutine, ~What_Happens_To_DG, ~Basis_Afterward,
-  "1", "DGDRIV", "Computed for every tree record, large and small, from the large-tree ln(DDS) estimate, the error term, the dwarf mistletoe factor and the size bound", "Inside bark; YR years",
+  "1", "DGDRIV", "Computed for every tree record, large and small, from the large-tree ln(DDS) estimate, the error term, the dwarf mistletoe factor and the size bound; in BC, in the zones where LV2ATV is true, DG is also multiplied, before the size bound, by the factor X0 of entry SEIMORT: 1 minus a mortality proportion interpolated by diameter from the table MORTMOD of the zone, with a minimum of 0.0001 (`canada/bc/dgdriv.f:235-238`; `canada/bc/becset.f:1702-1719`)", "Inside bark; YR years",
   "2", "REGENT", "Replaced by, or averaged with, the small-tree estimate for trees below the threshold diameter, depending on the variant and species; trees at or above the threshold keep the DGDRIV value", "Inside bark; YR years",
   "3", "GRINCR (FIXDG)", "Multiplied by the FIXDG multiplier for records in the species and diameter range", "Inside bark; YR years",
   "4", "FFERT", "Recomputed on the DDS scale for the fertilizer response", "Inside bark; YR years",
@@ -11129,7 +11133,7 @@ $$
 Where:
 
 - $POTEN_{1}$, $POTEN_{2}$: Value of the potential array POT for the habitat type or plant association of the stand, for trees larger than 5.0 inches and for trees of 5.0 inches or less (`ie/morts.f:145-152`, `655-668`)
-- $ITYPE$: Habitat type or plant association code of the stand; $IFOR$: national forest code. IPDG (larger trees) and IPDG2 (smaller trees) are arrays of 30 habitat types by 11 national forests in IE, CI and KT, by 6 in EM and by the 15 species in BC; they are data statements of subroutine MORTS and are not listed here. In CI the national forest is first mapped to one of the IE national forests by the array MAPFOR. In TT the two indexes are the constants 12 and 41 (`tt/morts.f:132-134`, `1187-1197`)
+- $ITYPE$: Habitat type or plant association code of the stand; $IFOR$: national forest code. IPDG (larger trees) and IPDG2 (smaller trees) are arrays of 30 habitat types by 11 national forests in IE, CI and KT, by 6 in EM and by the 15 species in BC; they are data statements of subroutine MORTS and are not listed here (with the array POT: `ie/morts.f:96-149`, `ci/morts.f:136-191`, `kt/morts.f:91-144`, `em/morts.f:145-244`, `canada/bc/morts.f:127-200`). In CI the national forest is first mapped to one of the IE national forests by the array MAPFOR. In TT the two indexes are the constants 12 and 41 (`tt/morts.f:132-134`, `1187-1197`)
 
 In BC, for the zones of the V2 equations, GMULT and REIN are kept by species and use the factor V2SEICOR for the species with a fitted diameter increment (LLTDGOK).
 
@@ -11359,7 +11363,7 @@ $$
 Where:
 
 - RI: Annual background mortality rate of the tree record
-- $B_{0}$, $B_{1}$: Coefficients by species; the arrays PMSC and PMD are indexed by the species in the variants that have a table for each species, by the group IBGMAP(species) in CA and OC, by IMAPCS, IMAPLS or IMAPNE in CS, LS and NE, and by BKG_MAP in ON
+- $B_{0}$, $B_{1}$: Coefficients by species; the arrays PMSC and PMD are indexed by the species in the variants that have a table for each species, by the group IBGMAP(species) in CA and OC, by IMAPCS, IMAPLS or IMAPNE in CS, LS and NE, and by BKG_MAP in ON; the arrays are set by DATA statements in `bm/morts.f:136-144`, `ca/morts.f:102-105`, `canada/on/morts.f:167-168`, `cr/morts.f:111-113`, `ec/morts.f:170-186`, `em/morts.f:126-140` (with PMDSQ), `nc/morts.f:99-104`, `oc/morts.f:118-121`, `sn/morts.f:97-136`, `so/morts.f:104-120`, `tt/morts.f:118-127`, `ut/morts.f:116-127`, `vls/morts.f:99-100` (CS, LS and NE) and `ws/morts.f:171-191`
 - $B_{2}$: Array PMDSQ of EM, used in the SDI-based species of EM; it is 0 in the other variants
 - $f$: 0.5 in all variants except SN, where it is 1.0 (`ca/morts.f:495`, `sn/morts.f`)
 - $\varepsilon$: 0.0001 for the species 23 and 50 (GS and RW) of CA and OC, 12 (RW) of NC and 4 and 23 (GS and RW) of WS, and 0 for the other species and variants (`ca/morts.f:487-489`, `nc/morts.f`, `ws/morts.f`)
@@ -11772,7 +11776,7 @@ $$
 
 Where:
 
-- $DBHEND$: Diameter of the record at the end of the cycle, $D + (DG/BARK)(FINT/10)$ (FINT/5 in NC) (inches)
+- $DBHEND$: Diameter of the record at the end of the cycle, $D + (DG/BARK)(FINT/10)$ (FINT/5 in NC, OC and SN: `nc/morts.f:629`, `oc/morts.f:665`, `sn/morts.f:645`) (inches)
 - $DLOMSB$, $DHIMSB$, $MFLMSB$, $EFFMSB$: Fields 4, 5, 6 and 3 of keyword MORTMSB
 - When TMORE is greater than TPACLS, a warning is written and the additional mortality is cancelled; when $EFFMSB\cdot TPACLS < TMORE$ a warning is also written (`ca/morts.f:632-667`)
 
@@ -12349,7 +12353,7 @@ Subroutines fvsGetRestartCode, getAmStopping, fvsGetRtnCode, and fvsStopPoint (t
 ## National Scale Volume and Biomass (NSVB) estimation {#sec-national-scale-volume-and-biomass}
 
 
-The National Scale Volume and Biomass (NSVB) system estimates tree volume, biomass and carbon with one set of equations for the United States (Westfall and others, 2023). The equations are in the National Volume Estimator Library (NVEL), which FVS includes as the git submodule `volume/NVEL` (FMSC-Measurements/VolumeLibrary). The calculation is in subroutine NVBC of the file `nsvb.f`. NSVB is used in an FVS run only after the **FIAVBC** keyword record has been read. Without it, FVS uses its usual volume methods and does not estimate biomass or carbon.
+The National Scale Volume and Biomass (NSVB) system estimates tree volume, biomass and carbon with one set of equations for the United States (Westfall and others, 2024). The equations are in the National Volume Estimator Library (NVEL), which FVS includes as the git submodule `volume/NVEL` (FMSC-Measurements/VolumeLibrary). The calculation is in subroutine NVBC of the file `nsvb.f`. NSVB is used in an FVS run only after the **FIAVBC** keyword record has been read. Without it, FVS uses its usual volume methods and does not estimate biomass or carbon. BC and ON do not have the FIAVBC keyword: their INITRE files have no FIAVBC option (`canada/bc/initre.f`, `metric/vbase/initre.f`), they do not compile the files of `fiavbc/` (`bin/FVSbc_sourceList.txt`, `bin/FVSon_sourceList.txt`), and their SITSET files do not call NVB_REGION_CHECK or NVBEQDEF.
 
 ### The FIAVBC keyword record
 
@@ -12369,7 +12373,7 @@ The keyword records that change cubic foot volume or defect are recognized but h
 
 ### Selection of the equation
 
-Subroutine SITSET of each variant calls subroutine NVB_REGION_CHECK and, for each species with METHC(i) equal to 10, subroutine NVBEQDEF. NVB_REGION_CHECK sets the last digit of the ecological division code ECOREG to 0 and checks the result against a list of 19 divisions (130, 210, 220, 230, 240, 250, 260, 310, 330, 340 and the mountain divisions M130, M210, M220, M230, M240, M260, M310, M330 and M340). A code that is not on the list is replaced by `0000` and a warning is written.
+Subroutine SITSET of each variant except BC and ON calls subroutine NVB_REGION_CHECK when FIAVBC is active (for example `ie/sitset.f:126`) and, for each species with METHC(i) equal to 10, subroutine NVBEQDEF. NVB_REGION_CHECK sets the last digit of the ecological division code ECOREG to 0, drops the characters after it, and checks the result against a list of 19 divisions (130, 210, 220, 230, 240, 250, 260, 310, 330, 340 and the mountain divisions M130, M210, M220, M230, M240, M260, M310, M330 and M340). A code that is not on the list is replaced by `0000` and a warning is written (`fiavbc/nvb_region_check.f:19-31`). ECOREG is blank at the start of a stand (`ie/grinit.f:71`) and is set from field 8 of the STDINFO keyword record, from field 2 of STDINFO in SN when field 8 is blank (see the STDINFO table), or from the first 4 characters of the ECOREGION column of the stand input table (`vdbsqlite/dbsstandin.f:607-609`). The DBSSTANDIN of BC and ON (`metric/vdbsqlite/dbsstandin.f`) does not set ECOREG. Dixon (2002, section 5.3.1.3, pp. 104-105) asks for an ecological subsection code (conterminous United States) or section code (Alaska); the division is derived from it.
 
 NVBEQDEF builds the equation name, VEQNNC(i), as `NVB`, the four character division code and the three digit FIA species code. The letter `P` is added in position 11 for managed plantations of species 111 and 131 when the division is `0000` or `0230`. Sixteen woodland species (FIA codes 62, 63, 65, 66, 69, 106, 133, 134, 143, 321, 322, 475, 803, 810, 814 and 843) are not given an NSVB equation. NVBEQDEF assigns them regional equations by state (for example `R03CHO0065`, `400DVEW133` and `200DVEW475`), and a warning is written when the state code ISTATE is 0.
 
@@ -12384,8 +12388,8 @@ NVEL does not call NVBC for a tree that has a diameter but no height. Its biomas
 Subroutine NVBC returns three arrays of 15 elements: the volumes VOL, the dry weights DRYBIO and the green weights GRNBIO. The following steps are made for a tree.
 
 1. The species data (species group, specific gravity of the wood, softwood or hardwood indicator SFTHRD, carbon fraction, and green and dry weight factors) are looked up by species code. The merchantability rules for the region are retrieved with subroutine MRULES. When the total height is missing it is estimated from the heights and diameters at the tops of the products or from the broken height and diameter.
-2. When the tree has a broken top, the proportion of the stem that remains (Rrem) is computed from the ratio equation, and the proportion of the branches and foliage that remain (BrchRem) is computed from the crown ratio, or from the average crown ratio of the division when the crown ratio is not given.
-3. The total stem wood volume inside bark, the total stem bark volume and the total stem volume outside bark are computed from equations of the form given in the supplementary tables of Westfall and others (2023). The equation of the species (or of its Jenkins species group, or the default of the national table) is selected from the equation name. The equations are functions of diameter at breast height and total height. Five forms are coded, among them a power function of the form a × D^b × H^c. The soundness adjustments are applied: Rrem for broken tops and the cull percent for rot.
+2. When the tree has a broken top, the proportion of the stem that remains (Rrem) is computed from the ratio equation, and the proportion of the branches and foliage that remain (BrchRem) is computed from the crown ratio, or from the average crown ratio of the division when the crown ratio is not given. FVS always passes a crown ratio (`vvolume/fvsvol.f:74`, `295`), because it dubs one for every tree without a measured crown ratio, so the average crown ratio of the division is not used in FVS (Dixon 2002, section 5.3.1.3, p. 104).
+3. The total stem wood volume inside bark, the total stem bark volume and the total stem volume outside bark are computed from equations of the form given in the supplementary tables of Westfall and others (2024). The equation of the species (or of its Jenkins species group, or the default of the national table) is selected from the equation name. The equations are functions of diameter at breast height and total height. Five forms are coded, among them a power function of the form a × D^b × H^c. The soundness adjustments are applied: Rrem for broken tops and the cull percent for rot.
 4. The volumes of the stump, the sawlog, the topwood and the tip are obtained from a taper ratio equation, R = (1 − (1 − h/H)^a)^b, which gives the proportion of the total stem volume below height h. The diameter at a height is obtained from the same equation. For the FIA cruise type (`I`) the sawlog and topwood volumes are the ratio volumes between the stump, the top of the sawlog product and the top of the topwood product. For the other cruise types the stem is divided into logs, with the trim between logs, and the log volumes are summed and scaled to the merchantable ratio volume. The board foot volumes (Scribner and International 1/4 inch) are computed from the log diameters and lengths. A tree can have at most 20 logs.
 5. The dry weights of the stem wood (volume times specific gravity), the stem bark, the branches and the above ground total are computed from the supplementary tables. The component weights are reduced for broken tops and for dead trees. The above ground total from its own equation is kept, and the difference between it and the sum of the components is shared among the wood, bark and branches in proportion to their weights, so that the components add up to the total. The foliage is computed for live trees only.
 6. The weights of the stump, sawlog, topwood and tip are the volumes times the adjusted wood and bark densities.
@@ -12451,10 +12455,10 @@ kable(nsvb_elements,
 
 ### Use of the results in FVS
 
-Subroutine VOLS stores the total cubic foot volume of the tree in CFV(i), the merchantable cubic foot volume in MCFV(i), and, with FIAVBC, the sawlog cubic foot volume in SCFV(i). The biomass and carbon of each tree are stored in the arrays of per-tree values in ARRAYS.F77:
+Subroutine VOLS stores the total cubic foot volume of the tree in CFV(i), the merchantable cubic foot volume in MCFV(i), and, with FIAVBC, the sawlog cubic foot volume in SCFV(i) (`ie/vols.f:199-201`). The VOLS of OC and OP (`organon/vols.f`) has no statement that stores the sawlog volume of NATCRS in SCFV(i) (`organon/vols.f:335-336`). The biomass and carbon of each tree are stored in pounds in the arrays of per-tree values in ARRAYS.F77; the unit follows from the division by 2000 that gives tons (`base/stats.f:109-110`, `vdbsqlite/dbscarbbiosumry.f:38-45`) and from the column descriptions of the FVS_FIAVBC_TreeList table in Appendix C:
 
 1. ABVGRD_BIO(i) is DRYBIO element 1, and ABVGRD_CARB(i) is element 15.
-2. FOLI_BIO(i) is element 13, and FOLI_CARB(i) is element 13 times 0.5.
+2. FOLI_BIO(i) is element 13, and FOLI_CARB(i) is element 13 times 0.5 (`ie/vols.f:214`), the conversion factor that Dixon (2002, section 5.3.1.3, p. 104) gives for foliage for all species.
 3. MERCH_BIO(i) is the sum of elements 6 and 8 for trees at or above the minimum DBH DBHMIN(i), and CUBSAW_BIO(i) is element 6 for trees at or above the sawlog minimum DBH SCFMIND(i). Both are 0 otherwise.
 4. MERCH_CARB(i) and CUBSAW_CARB(i) are MERCH_BIO(i) and CUBSAW_BIO(i) times the carbon fraction CARB_FRAC(i), which is the species carbon fraction, or the fraction of the decay class for a dead tree.
 5. For the 16 woodland species, the merchantable and sawlog volumes, biomass and carbon are set to 0.
@@ -12474,6 +12478,8 @@ Change in a tree’s crown ratio and a tree’s crown width are the last tree at
 ### Crown ratio change
 
 Subroutine CROWN estimates the crown ratio of each tree at the end of the cycle. Subroutine GRADD calls CROWN after subroutine UPDATE, so DBH(i) and HT(i) are already the end-of-cycle values when CROWN is called, and DG(i) and HTG(i) still hold the increments of the cycle. Crown ratio is carried as the integer percent ICR(i). The steps are the same in every variant, except as noted; the variables are defined in the next table.
+
+Dixon (2002, section 7.4, p. 188) names three types of crown model: the Prognosis crown model, the Weibull-based model and crown models from other modeling systems. The Prognosis model of the guide is the NI-type model (new minus old) of this section, and the two constraints that the guide gives for it, the same BA and CCF at the start and the end of the cycle when CCF is below 100 and the same percentile when the stand was thinned, are in the definition of PCR(start) below. The code has more forms than the three types, which the table of the crown models by variant lists: Weibull, NI-type, TWIGS, crown length regressions, logistic equations and ORGANON.
 
 ```{r crown-change-variables, echo=FALSE}
 crown_change_variables <- tibble::tribble(
@@ -12559,7 +12565,7 @@ $$
 
 Where:
 
-- C0, C1, WEIBA, WEIBB0, WEIBB1, WEIBC0, WEIBC1: Coefficients of the species (arrays of the same names in subroutine CROWN)
+- C0, C1, WEIBA, WEIBB0, WEIBB1, WEIBC0, WEIBC1: Coefficients of the species (arrays of the same names in subroutine CROWN; the lines of the DATA statements of each variant are in the table of the models by variant below; in CA, OC, PN, WC and OP the arrays are indexed by the species group IMAP(i) of the species i, `ca/crown.f:63-67`, `195`; `oc/crown.f:66-71`, `200`; `pn/crown.f:65-66`, `205`; `wc/crown.f:75-76`, `202`; `op/crown.f:70-71`, `199`)
 - SCALE: Density scale, with the forms of equation {4.9.1.4}
 - CRNEW: Crown ratio of the model (percent); the factor 10 converts the Weibull value in tenths to percent
 - RELSDI: Relative density, SDIAC / SDIDEF (1.0 when SDIDEF is not positive), with a maximum of 1.5
@@ -12693,7 +12699,7 @@ crown_by_variant <- tibble::tribble(
   "CI", "CW, OH", "Crown length, CR-type (equation {4.9.1.6})", "ci/crown.f lines 277 to 284",
   "CI", "WJ", "Crown length, PI/JU-type (equation {4.9.1.6})", "ci/crown.f lines 294 to 301",
   "CR", "All species", "Crown length by species and model type (subroutine GEMCR, table below)", "cr/crown.f, cr/gemcr.f",
-  "CS", "All species", "TWIGS (equation {4.9.1.8})", "BCR1 to BCR4; cs/crown.f lines 59 to 84",
+  "CS", "All species", "TWIGS (equation {4.9.1.8})", "BCR1 to BCR4; cs/crown.f lines 59 to 86",
   "EC", "All species", "Weibull (equations {4.9.1.3} and {4.9.1.4}); SCALE form 1; B is at least 3.0", "ec/crown.f lines 411 to 487",
   "EM", "LL", "NI-type, new minus old (equation {4.9.1.9})", "em/crown.f lines 255 to 266 and 382 to 436",
   "EM", "GA, CW, BA, PW, NC, OH", "Crown length, CR-type (equation {4.9.1.6})", "em/crown.f lines 322 to 332",
@@ -12706,7 +12712,7 @@ crown_by_variant <- tibble::tribble(
   "IE", "PM, RM", "Crown length, PI/JU-type (equation {4.9.1.6})", "ie/crown.f lines 390 to 404",
   "IE", "LM, PY, AS, MM, PB", "Weibull (equations {4.9.1.3} and {4.9.1.4}); SCALE form 1; B is at least 1.0", "ie/crown.f lines 717 to 749",
   "KT", "All species", "NI-type, new minus old (equation {4.9.1.9})", "PARM, CRCON; kt/crown.f lines 74 to 124",
-  "LS, NE and ON", "All species", "TWIGS (equation {4.9.1.8})", "BCR1 to BCR4; ls/crown.f lines 61 to 80, ne/crown.f lines 59 to 77, canada/on/crown.f lines 55 to 75",
+  "LS, NE and ON", "All species", "TWIGS (equation {4.9.1.8})", "BCR1 to BCR4; ls/crown.f lines 61 to 80, ne/crown.f lines 59 to 78, canada/on/crown.f lines 61 to 80",
   "NC", "OS, SP, DF, WF, MA, IC, BO, TO, RF, PP, OH", "Weibull (equations {4.9.1.3} and {4.9.1.4}); SCALE form 2; B is at least 3.0", "nc/crown.f lines 471 to 509",
   "NC", "RW", "Logistic (equation {4.9.1.7}), with the coefficients of the redwood equation", "nc/crown.f line 275",
   "OC", "PC, IC, RC, GF, RF, SH, DF, WH, MH, WB, KP, LP, CP, LM, JP, SP, WP, PP, MP, GP, WJ, BR, PY, OS, LO, CY, BL, EO, WO, BO, VO, IO, BM, BU, RA, MA, GC, DG, FL, WN, TO, SY, AS, CW, WI, CN, CL, OH", "Weibull (equations {4.9.1.3} and {4.9.1.4}); SCALE form 2 (equation {4.9.1.4})", "oc/crown.f lines 517 to 556",
@@ -12735,7 +12741,7 @@ kable(crown_by_variant,
 
 In the variants that use a diameter rank (equation {4.9.1.3}), a tree with a diameter of zero would use a random number for X; this branch is not reached for trees with a diameter. The threshold diameter of 1.0 inch in the source applies only when missing crown ratios are dubbed. In the variants other than KT, BC, EM (species LL) and IE (NI-type species) the change is calculated for every tree during the cycles, and in SN, CR, CS, LS, NE and ON there is no threshold diameter in the source at all.
 
-**Crown ratio change in the BC variant when LV2ATV is false.** Subroutine CRNMD evaluates, at the start and at the end of the cycle, YCR = CON + CRHTDBH x (H / D) + CRHT x H + CRDBH2 x D^2 + CRBAL x BAL, where H is the height in meters, D is the diameter in centimeters (a diameter below 2 cm is replaced by 2 cm, with the height of a tree of that diameter), BAL is the basal area in larger trees in square meters per hectare, and CON is the constant of the species built from the biogeoclimatic zone, elevation, slope and aspect. YCR is limited to the range -9.21 to 9.21, and the crown ratio is 1 / (1 + exp(YCR)). The change is the difference of the two crown ratios, and it is limited as in equation {4.9.1.1} (`canada/bc/crown.f` lines 730 to 779).
+**Crown ratio change in the BC variant when LV2ATV is false.** Subroutine CRNMD evaluates, at the start and at the end of the cycle, YCR = CON + CRHTDBH x (H / D) + CRHT x H + CRDBH2 x D^2 + CRBAL x BAL, where H is the height in meters, D is the diameter in centimeters (a diameter below 2 cm is replaced by 2 cm, with the height of a tree of that diameter), BAL is the basal area in larger trees in square meters per hectare, and CON is the constant of the species built from the biogeoclimatic zone, elevation, slope and aspect. Entry CRCONS loads CON and the coefficients from the structure CRKONST of the zone (`canada/bc/crown.f:690-717`), which is set by DATA statements in `canada/bc/crown.f:178-272`. YCR is limited to the range -9.21 to 9.21, and the crown ratio is 1 / (1 + exp(YCR)). The change is the difference of the two crown ratios, and it is limited as in equation {4.9.1.1} (`canada/bc/crown.f` lines 730 to 779).
 
 **Crown ratio change in the CR variant.** CROWN calls subroutine GEMCR with the end-of-cycle height, HF = HT + HTG, and diameter, DF = DBH + DG / BARK (at least DBH). GEMCR returns the crown length, CL, with an equation of the species and model type of the stand (1, southwest mixed conifer; 2, southwest ponderosa pine; 3, Black Hills ponderosa pine; 4, spruce-fir; 5, lodgepole pine), and CRNEW = 100 x CL / HF with the bounds of equation {4.9.1.6}, except for species MH, RC and WL, for which GEMCR returns the crown ratio directly. The equations are given in the next table, where BA is the stand basal area, BAU is the basal area in the diameter classes larger than the class of the tree, PCTI is PCT, and DF and HF are as above.
 
@@ -12854,9 +12860,9 @@ Where:
 - BAREA: Stand basal area, with a minimum of 1.0 (square feet per acre)
 - EL: Elevation in hundreds of feet, limited to a range by species
 - HI: Hopkins index of the western equations, defined in the text above
-- BF: Multiplier of the Crookston R6 model 2 equations for the national forest, and 1.0 for the other forests
+- BF: Multiplier of the Crookston R6 model 2 equations for the national forest, and 1.0 for the other forests; it is set by national forest and species in `vie/cwcalc.f:467-848`
 
-Terms in brackets are included only for some species; model 05 has the terms of BAREA and EL, H, or CL omitted for some species (the 5-character case shows the terms). Equation 07 (Moeur) is coded but is not assigned to any species.
+Terms in brackets are included only for some species; model 05 has the terms of BAREA and EL, H, or CL omitted for some species (the 5-character case shows the terms). Equation 07 (Moeur) is coded but is not assigned to any species. The coefficients and the maximum crown width of each equation are constants in the CASE blocks of `vie/cwcalc.f:873-2386`, and the species maps of the variants are DATA statements in `vie/cwcalc.f:91-329`; the coefficient arrays of R5CRWD are DATA statements in `vws/r5crwd.f:113-266`.
 
 For example, equation 01 of species 066 is CW = 2.1431 + 1.3447 x D - 0.0228 x D^2 (cap 29 feet), and equation 05 of species 122 is CW = 4.7762 x BF x D^0.74126 x H^-0.28734 x CL^0.17137 x (BAREA + 1)^-0.00602 x (e^EL)^-0.00209 (cap 50 feet; `vie/cwcalc.f` lines 1215 and 1773).
 
@@ -13028,7 +13034,7 @@ kable(cwcalc_east,
   column_spec(4, width = "34em")
 ```
 
-The ON variant has its own copy of the eastern routine, which maps the species through its own table of two-character codes. The crown width of the cover model (subroutine CVCW) is CRWDTH(i), and subroutine CCFCAL of the eastern variants uses the open-grown crown width of subroutine CWCALC with CR of 90 and IWHO of 1 to calculate the crown competition factor, CCFT = 0.001803 x CW^2 x P.
+The ON variant has its own copy of the eastern routine, which maps the species through its own table of two-character codes (the array JSP2, `canada/on/cwcalc.f:74-81`, `99`). The crown width of the cover model (subroutine CVCW) is CRWDTH(i), and subroutine CCFCAL of the eastern variants uses the open-grown crown width of subroutine CWCALC with CR of 90 and IWHO of 1 to calculate the crown competition factor, CCFT = 0.001803 x CW^2 x P.
 
 When crown widths have been updated for all tree records, subroutine CWIDTH returns program control to subroutine GRADD. If the cover extension is active, subroutine GRADD next calls CVCNOP to compute new crown area and foliage biomass estimates. CVCNOP will exist as a subroutine if the cover extension is part of the program executable or as an entry point in subroutine EXCOV if the extension is not included in the program executable. And finally, subroutine GRADD calls subroutines PCTILE, DIST, and COMP to update distributions and percentile points for various attributes that have changed during the projection cycle. Subroutine GRADD returns program control back to subroutine TREGRO.
 
@@ -13282,6 +13288,7 @@ Where:
 - PI: Number of points inventoried (points)
 - GROSPC: Reciprocal of the stockable fraction of the points (dimensionless)
 - XMAXPT_p: Maximum SDI of point p from subroutine SDICAL (trees per acre); the term is added only when it is greater than 0
+- BC and ON compile `metric/base/dense.f` in place of `base/dense.f` (`bin/FVSbc_sourceList.txt`, `bin/FVSon_sourceList.txt`). It does not calculate PTPAA and PRDA (the statements of `base/dense.f:143-144` and `215-218` are not in it), and it adds a record to the Zeide sum SUMDR0 only when LZEIDE is true (`metric/base/dense.f:182`; `base/dense.f:185` adds it always)
 
 The average height of the dominants, AVH, is the average height of the 40 trees per acre with the largest diameters. DENSE walks IND from the largest diameter, adds the trees per acre of each record, limits the last record so that the cumulative trees per acre is 40, and averages the heights weighted by the trees per acre used. DENSE calls subroutine MBACAL to identify the site species, the species with the most basal area.
 
@@ -14708,7 +14715,7 @@ Subroutine fvsRestart (code contained in subroutine CMDLINE) is used to restart 
 
 Subroutine fvsStopPoint (code contained in subroutine CMDLINE) is called from locations within FVS, for example subroutine GRADD, to find out if the subroutine should return or continue processing.  It is called with the location code within program (for example stop point 5 which is after growth and mortality has been computed, but prior to applying them), and the subroutine compares that code with the stop point that is stored and returns with a flag that indicates if stopping at stop point 5 was requested (using the command line or by calling subroutine fvsSetStoppointCodes (code contained in subroutine CMDLINE)). If the stop point is reached, subroutine GRADD returns back up the call stack. The code in subroutine fvsStopPoint is complicated in that if a stop point is reached and a stop point file name is specified, then subroutine PUTSTD is called to write the stand state variables to mass storage. If the stop point file name is not specified, then the program simply returns up the call stack.
 
-A requested stop is either major or minor. A major stop point (command line option --stoppoint=code,year,file) writes the stand state to the stop point file, if one is named, and ends the stand at that point: the next call to FVS starts the next stand, and a stored stand is continued only by restarting with --restart=file. A minor stop point (subroutine fvsSetStoppointCodes, used by rFVS) writes nothing, and FVS continues the stand from memory when it is called again. In either case a year greater than 0 limits the stop to the cycle that contains that year. A major stop point with a year of 0 is disabled, and a minor stop point with a year of 0 or less is not limited by year.
+A requested stop is either major or minor. A major stop point (command line option --stoppoint=code,year,file) writes the stand state to the stop point file, if one is named, and ends the stand at that point: the next call to FVS starts the next stand, and a stored stand is continued only by restarting with --restart=file. A minor stop point (subroutine fvsSetStoppointCodes, used by rFVS) writes nothing, and FVS continues the stand from memory when it is called again. In either case a year greater than 0 limits the stop to the cycle that contains that year. A major stop point with a year of 0 is disabled, and a minor stop point with a year of 0 or less is not limited by year. After a minor stop (stop status 3, `base/cmdline.f:471`), subroutine fvsRestart does not call GETSTD, so values written through the API after the stop are kept (`base/cmdline.f:306-307`). After a major stop with a stored stand (stop status 1), fvsRestart calls GETSTD only when a restart file is open, which is the case only when the run was started with --restart (unit 72, `base/cmdline.f:154-160`, `293-298`); GETSTD then reads the next stand from the restart file at the current position. With a stop point file and no restart file, fvsRestart sets the restart code to 0 and the next stand is read from the keyword file (`base/cmdline.f:301-303`).
 
 Subroutine fvsGetRestartCode (code contained in subroutine CMDLINE) is called at the beginning of a subroutine to retrieve the prior stop point code. For example, it is called at the beginning of subroutine GRINCR so that subroutine GRINCR will jump ahead to where it left off calculations (its last stopping point) as necessary. The same is true for subroutines TREGRO and GRADD.
 
@@ -23951,6 +23958,8 @@ Rebain, Stephanie A. comp. 2010 (revised March 23, 2015). The Fire and Fuels Ext
 Reineke, L.H. 1933. Perfecting a stand density index for even aged forests. J. Agric. Res. 46:627-638.
 
 Van Dyck, M. G.; Smith-Mateja, E. E. comp. 2000 (revised frequently). Keyword reference guide for the forest vegetation simulator. Internal Rep. Fort Collins, CO: U. S. Department of Agriculture, Forest Service, Forest Management Service Center.
+
+Westfall, James A.; Coulston, John W.; Gray, Andrew N.; Shaw, John D.; Radtke, Philip J.; Walker, David M.; Weiskittel, Aaron R.; MacFarlane, David W.; Affleck, David L.R.; Zhao, Dehai; Temesgen, Hailemariam; Poudel, Krishna P.; Frank, Jereme M.; Prisley, Stephen P.; Wang, Yingfang; Sánchez Meador, Andrew J.; Auty, David; Domke, Grant M. 2024. A national-scale tree volume, biomass, and carbon modeling system for the United States. Gen. Tech. Rep. WO-104. Washington, DC: U.S. Department of Agriculture, Forest Service. 37 p. https://doi.org/10.2737/WO-GTR104.
 
 Wykoff, William R., Crookston, Nicholas L., and Stage, Albert R. 1982. User’s guide to the Stand Prognosis Model. Gen. Tech. Rep. INT-133. Ogden, UT: Forest Service, Intermountain Forest and Range Experiment Station. 112p.
 

@@ -88,9 +88,11 @@ Existing text corrected:
 Not verified (the text states only what was read, or says "some species"):
 - The code observations of this list (WS, CI, SO, CR, CA and OC, ON) were moved to section 15, Potential code bugs.
 - The small-tree equations for trees below 5.0 inches in BM, EC, HI, OP, PN, SO, WC and WS were not written out; the species-to-HTT1 mapping for HI and OP was not checked.
+  - Closed by the user's decision of 2026-12-17: coefficient values are not added to the Rmd, and the text names the arrays with their file and lines. The Rmd now gives the lines of the tests of D below 5.0 inches in CRATET of BM, EC, OP, SO, WC (with PN) and WS (`bm/cratet.f:316`, `wc/cratet.f:443`, and the others). HI is not documented in the Rmd since commit 84117e67.
 - OC and OP: the internal behavior of ORGANON subroutine PREPARE on heights was not read.
   - Resolved: the height handling of PREPARE is described in the section on OC and OP heights (`organon/start2.f:225-226`, `organon/prepare.f:119-141`).
 - The Curtis-Arney coefficients (P2, P3, P4) and the join diameters by species were not tabulated.
+  - Closed by the user's decision of 2026-12-17: coefficient values are not added to the Rmd, and the text names the arrays with their file and lines. The Rmd now gives the DATA statements of each HTDBH file (for example `bm/htdbh.f:65-124`, `pn/htdbh.f:77-201`) and of the AK arrays HTT11 to HTT13 (`ak/blkdat.f:275-296`).
 
 ### Crown ratio dubbing (CROWN, DUBSCR, CRATET)
 
@@ -108,10 +110,15 @@ Code observations: moved to section 15, Potential code bugs.
 
 Not documented (the text states only what was read):
 - The coefficient values of CROWN (BCR, Weibull, C0 and C1 arrays) and DUBSCR (BCR, CRSD arrays) are not transcribed.
+  - Closed by the user's decision of 2026-12-17: coefficient values are not added to the Rmd, and the text names the arrays with their file and lines. The crown model table gives the lines of the CROWN arrays by variant, and the DUBSCR paragraph now gives the DATA statements of each DUBSCR file (for example `ie/dubscr.f:46-85`).
 - The species equations in GEMCR (CR), the SN mean crown ratio function types 2 to 5, the NI-type constants by habitat type, the BC V3 subroutine CRNMD, and the ORGANON crown model (PRDCR) are not written out.
+  - Closed by the user's decision of 2026-12-17 (these were in the coefficient group of the questions): the equations are not written out further. The Rmd names `cr/gemcr.f`, gives the SN forms with MCREQN, describes CRNMD (`canada/bc/crown.f:730-779`) and names PRDCR (`organon/prepare.f`).
 - Whether a CRNMULT keyword for cycle 1 is applied at the dubbing was not traced through OPFIND (`ICYC` is 1 during CRATET).
+  - Resolved by the trace: yes, when a crown ratio is missing; the record is then marked done and is not applied again in cycle 1 (`base/fvs.f:176`, `181`, `197`; `ie/cratet.f:533`; `ie/crown.f:216-221`; `base/opmerg.f:62`). The sentence was added to the CRNMULT paragraph.
 - The density variables (BA, RELDEN, PCT) at the time of dubbing depend on the DENSE call and the back-dating setting; they were not traced for each variant.
+  - Resolved by the trace: in every variant CRATET calls DENSE with LBKDEN = (IDG < 2), then CROWN when a crown ratio is missing, with no DENSE call between them; the dubbing therefore uses the backdated density when IDG is 0 or 1 and the current density when IDG is 2 or 3 (for example `ie/cratet.f:217-219`, `533`; the same order in the 23 other CRATET files). Found on the way: BC and ON compile `metric/base/dense.f`, which does not calculate PTPAA and PRDA and adds to the Zeide sum only when LZEIDE is true; a bullet was added to the DENSE section.
 - The IE and EM crown models by species use the flags set in `ie/crown.f` and `em/crown.f`; the Weibull species of EM and IE were not tabulated.
+  - Resolved, no change: the table of crown models by variant lists them, and it agrees with the flags. IE uses the Weibull model for the species that are not NI, CR or PI/JU species (UTTVAR: LM, PY, AS, MM, PB; `ie/crown.f:301-309`); EM uses it for the EMVAR and UTTVAR species (WB, WL, DF, LM, LP, ES, AF, PP, AS, PB, OS; `em/crown.f:239-250`, `341-366`).
 
 ### Growth calibration (DGDRIV, REGENT), randomization and multipliers
 
@@ -166,7 +173,7 @@ Open:
 ### Diameter increment sequence (Growth, Update and Stop point 5 sections)
 Existing statements corrected (they disagreed with the code):
 - The Growth chapter said DG is scaled back to the cycle length in `UPDATE`; the scaling is in `GRADD` (`gradd.f`, before stop point 5). `UPDATE` does not change DG. The cross-reference to Regeneration establishment in that sentence was also wrong.
-  - verification.md, section "4.2.1.2.2 Growth estimation and calibration", row 5: X. One statement still says that diameter growth is scaled to a 10-year basis "for rescaling in subroutine UPDATE" (Rmd line 9494).
+  - verification.md, section "4.2.1.2.2 Growth estimation and calibration", row 5: X. One statement still says that diameter growth is scaled to a 10-year basis "for rescaling in subroutine UPDATE" (Rmd line 9496).
   - Resolved: the last such statement was corrected; the Rmd now says that diameter growth is converted to the YR basis and that GRADD scales it to the cycle length when FINT differs from YR (`base/gradd.f:77-92`).
 - Several places said DG after `DGDRIV` is on a "10-year basis". It is on the `YR` basis: 10 years in every variant except NC, OC, OP and SN (5 years).
   - Resolved: no statement of a 10-year basis remains in the diameter increment text.
@@ -179,15 +186,20 @@ Existing statements corrected (they disagreed with the code):
 
 Not verified (the text states only what was read):
 - Each variant's `DGF` must return `WK2` on the `YR` basis for the `GRADD` scaling to be consistent. Confirmed for NC (5-year) and AK (`YR` times the annual rate) only (about 90 percent that all follow it).
+  - Checked in every compiled DGF: the conversions are in the table "Conversions of the length of the period" of the Rmd (OC and OP halve DDS for all species, `oc/dgf.f:402-403`, `op/dgf.f:482-483`; NC halves it for RW and for SP, IC and RF, `nc/dgf.f:396-397`, `415-416`; CA and OC double it for TO, `ca/dgf.f:392-395`; WS doubles it for the oaks, `ws/dgf.f:747-750`). AK multiplies the annual increment by YR (`ak/dgf.f:521`), and NE and ON sum 10 annual steps (`ne/dgf.f:125-127`, `canada/on/dgf.f:347`), with YR 10. Open for the user: the other species of NC (CASE DEFAULT, `nc/dgf.f:418-430`) and all species of SN (`sn/dgf.f:370`) have YR 5 and no conversion. The code does not say whether those equations were fit to 5-year data; the NC coefficients differ from the WC ones (`nc/dgf.f:88-90`, `wc/dgf.f:110-113`), which points to equations fit for NC (about 70 percent that they are 5-year equations).
 - The 22 `DGDRIV` files (all except `acd/`) were compared by their DG statements, not line by line. Beyond the `WK4` climate multiplier (17 variants) and the 1.33 limit (CI, CR, EM, IE, UT, with the species lists given in the text), other differences may exist.
+  - Checked: every compiled DGDRIV was compared statement by statement with `wc/dgdriv.f` (comments, output formats and declarations left out). The differences beyond the `WK4` multiplier and the 1.33 limit are the minimum diameter of the calibration sample (already in the table of the Rmd), the PSIGSQ values, the SO calibration statements, the NOCALIB variance of BC, NC and ON, the BC cap of COR and the BC multiplier SEIMORT (`canada/bc/dgdriv.f:235-238`), the missing DBSCALIB call of ON, the DGBND statement of WC, PN and HI, and the ORGANON sequence of OC and OP. The section "Variant differences in the diameter growth calibration" now gives the lines, row 1 of the table of DG through the cycle now gives SEIMORT, and the two definitions of PVAR now say PSIGSQ of DGDRIV (they said DGF).
 - `MISTOE`, `BWECUP`, `FMMAIN`, `FMKILL`, `BRTREG` and `RDTREG` were not traced for changes to DG. Only `TMCOUP` (subtracts `DGLOSS`) was confirmed. `RDGROW` also rewrites DG, but whether it is reached in this window was not traced.
   - Resolved: MISTOE, FMMAIN and FMKILL do not assign DG; RDTREG calls RDGROW (`rd/rdtreg.f:217`), which recomputes DG (`rd/rdgrow.f:94-104`); TMCOUP, BWECUP and BRTREG are stubs in every variant (`base/exdftm.f`, `base/exbudl.f`, `base/exbrus.f`). Row 7 of the table of DG through the cycle now says so.
 - `FFERT` was read only for its DG and HTG statements, not for the conditions under which it acts.
   - Resolved: the conditions (OPFIND of the activity, the 10-year effect, IFLEN) are in the fertilizer section (`base/ffert.f:63-102`).
 - `MORTS` use of DG and `WK1` is variant-specific (IE uses `DG(I)/BARK`); only the copy to `WK1` in `DGDRIV` is documented.
+  - Checked in every compiled MORTS: BC, CI, EM, IE, KT and TT use WK1/OLDFNT, and DG/(10 BARK) in the first cycle (equation 4.3.1.4, `ie/morts.f:259-277`); the SDI-based files use DG/BARK times FINT/10, or FINT/5 in NC, OC and SN (equation 4.3.1.11, `ca/morts.f:205`, `nc/morts.f:199`); AK uses DG/BARK for its 10-year quadratic mean diameter (`ak/morts.f:229`); WC, PN and OP calculate G from WK1/OLDFNT but their survival equations do not use it (`vwc/morts.f:306-311`, `op/morts.f:343-348`). Rmd error fixed: DBHEND of keyword MORTMSB gave FINT/5 for NC only; OC and SN also use it (`oc/morts.f:665`, `sn/morts.f:645`).
 - When a stop point file is in use, `fvsRestart` calls `GETSTD` for stop status 1 and 2 (`cmdline.f`). Whether that reload overwrites values written through the API after the stop was not traced (about 80 percent that it does).
+  - Resolved by the trace, with a correction: GETSTD is called only when a restart file is open (unit 72, opened only for --restart, `base/cmdline.f:154-160`, `293-298`), not when only a stop point file is named (`base/cmdline.f:186`, `301-303`). After a minor stop (stop status 3, the rFVS case) no GETSTD is called and values written through the API are kept (`base/cmdline.f:306-307`, `471`). In a run started with --restart, GETSTD reads the next stored stand of the restart file, not the state at the new stop (about 85 percent; the file position logic at `base/cmdline.f:296-297` was read but not run). The sentences were added after the major and minor stop paragraph.
 - Code observations of this list were moved to section 15, Potential code bugs.
 - `BRATIO` is variant-specific and was not read. The documented formulas use it only as a function of species, `DBH` and `HT`, as the call sites do.
+  - Resolved in part: the Rmd now says which BRATIO file each variant compiles, that KT, CS and NE (`kt/bratio.f`) and LS (`ls/bratio.f`) return a constant by species, and that only ON uses the height (`canada/on/bratio.f:44`). Open for the user: whether to add the forms of the other files (no coefficients).
 
 
 #### REGENT, DGBND and DGDRIV compared across the variants (second pass)
@@ -195,6 +207,7 @@ All REGENT files with a source list were read at the diameter increment statemen
 Code observations: moved to section 15, Potential code bugs.
 Not verified:
 - The units of the thresholds in BC and ON (the Canadian variants are metric builds); the table gives the values as coded.
+  - Resolved: the thresholds are in inches. REGENT compares them with DBH(i), which BC and ON keep in inches (`canada/bc/regent.f:1322`); ON codes 8 cm and 12 cm as 3.15 and 4.72 (`canada/on/regent.f:8-10`, `78`), and BC converts 2 cm with CMtoIN (`canada/bc/regent.f:1656`). No change to the Rmd.
 - For TT, UT, CI, KT, EM, IE and BC, only the diameter statements were read in full; the height increment code was not compared across variants.
 - The bounds on the small-tree increment (0 or 0.1 below; a species maximum above in many variants) were read per variant but are summarized in the text only in general terms.
 - `SMHGDG` (HI, OP, PN, WC) was not read; only how `REGENT` uses its result.
@@ -237,9 +250,11 @@ Not documented (the text states only what was read):
 - DGCON for the variants other than IE, WC, PN, HI and OP (entry point DGCONS of each file). Now described for all 25 variants in section 4.2.1.1.1 (see "Large-tree diameter increment section (4.2.1.1.1) rewrite" below).
   - Resolved: DGCON is described for the variants in section 4.2.1.1.1.
 - The coefficients of the diameter and height arrays (DGLD, DGCR, HGLD, COFLM, COFAS, COF1 to COF11, SMLD and the others) are listed by array name and file only.
+  - Closed by the user's decision of 2026-12-17: coefficient values are not added to the Rmd, and the text names the arrays with their file and lines. The Where lists of the diameter and height sections now give the DATA statements (for example `ie/dgf.f:96-120`, `bm/dgf.f:130-156`, `ie/htgf.f:87-105`, `tt/htgf.f:125-221`).
 - The species equations of GEMHT (`cr/gemht.f` lines 200 to 421), the inline GEMHT of TT, UT and WS, the PP and OS curves in `em/pothtg.f`, the AK arrays (NOPERMH1 to NOPERMH6, PERMH1 to PERMH6) and the ON function HTONT. Now described (equations, with the arrays by name) in section 4.2.1.1.2 (see "Large-tree height increment section (4.2.1.1.2) rewrite" below).
   - Resolved: the equations are described in section 4.2.1.1.2.
 - The BC coefficient tables (ST_COEF, LTHG, LTSP), the SEISTHG entry, and the SN, LS, NE and CS curve coefficients (LTBHEC and the SN B1 to B5 values). The equations of BC (V3HTG), SN, LS, NE and CS are now in section 4.2.1.1.2; the coefficient arrays remain by name.
+  - Closed by the user's decision of 2026-12-17: coefficient values are not added to the Rmd, and the text names the arrays with their file and lines. The Rmd now gives `canada/bc/regent.f:225-1087` (ST_COEF), `canada/bc/htgf.f:134-1566` (LTHG), `canada/bc/htgf.f:111-127` (LTSP) and `sn/htcalc.f:36-134` (LTBHEC).
 - Species that exceed the cases listed for WC in `wc/htgf.f` (the species equations of WO and RW were read; the rest follow the site index form).
 - Large-tree height growth of the ORGANON trees in OC and OP, and dwarf mistletoe, fire and insect effects on DG and HTG.
 
@@ -398,7 +413,9 @@ Code observations: moved to section 15, Potential code bugs.
 
 Not documented (the text states only what was read):
 - The habitat index arrays IPDG and IPDG2 (30 habitat types by 6 to 15 forests) and the potential index of each habitat type are not listed.
+  - Closed by the user's decision of 2026-12-17: coefficient values are not added to the Rmd, and the text names the arrays with their file and lines. The Rmd now gives the DATA statements of IPDG, IPDG2 and POT (`ie/morts.f:96-149`, `ci/morts.f:136-191`, `kt/morts.f:91-144`, `em/morts.f:145-244`, `canada/bc/morts.f:127-200`).
 - The SDI-based background coefficients (PMSC, PMD) and species group maps are not listed (array names and variants only).
+  - Closed by the user's decision of 2026-12-17: coefficient values are not added to the Rmd, and the text names the arrays with their file and lines. The Rmd now gives the DATA statements of PMSC and PMD of each SDI-based variant (for example `ca/morts.f:102-105`, `vls/morts.f:99-100`).
 - The distribution efficiencies of VARMRT (other than CA), BMTMRT, NWCMRT, SCOMRT, TTMRT and UTMRT, and the metric equations of ON, are not described.
   - Resolved: the efficiencies of all the distribution subroutines are described in the mortality section (paragraph on VARMRT, NWCMRT, SCOMRT, BMTMRT, TTMRT and UTMRT), with the ON equations.
 - The BC non-V2 individual rate and the ON mortality equations were not read.
@@ -469,13 +486,19 @@ Corrections to the old text (applied in ModelStructure_FVS.Rmd):
 
 Code observations: moved to section 15, Potential code bugs.
 - The EFVS guide section 7.4 (the "three general types") was not compared.
+  - Resolved from Essential FVS (Dixon 2002 rev. 2026, section 7.4 and 7.4.1, p. 188): the three types are the Prognosis model, the Weibull-based model and models from other systems; the guide's constraints of the Prognosis model agree with the PCR(start) definition of the Rmd. A paragraph was added at the start of "Crown ratio change".
 
 Not documented (the text states only what was read):
 - The Weibull coefficient arrays (C0, C1, WEIBA, WEIBB0, WEIBB1, WEIBC0, WEIBC1), the SN arrays MCREQN and WEIBUL, the NI-type arrays CRCON and PARM, the TWIGS arrays BCR1 to BCR4, and the AK arrays are cited by name and line only.
+  - Closed by the user's decision of 2026-12-17: coefficient values are not added to the Rmd, and the text names the arrays with their file and lines. The crown model table already gave the lines by variant; the lines of CS, NE and ON in it were corrected (`cs/crown.f:59-86`, `ne/crown.f:59-78`, `canada/on/crown.f:61-80`).
 - The species groups of the IMAP arrays of CA, HI, PN, OC and OP, and the BC CRCONS data (CRKONST).
+  - Closed by the user's decision of 2026-12-17: coefficient values are not added to the Rmd, and the text names the arrays with their file and lines. The Rmd now names IMAP with its lines in CA, OC, PN, WC and OP (`ca/crown.f:63-67`, `195`, and the others), and CRKONST (`canada/bc/crown.f:178-272`, `690-717`). HI is not documented in the Rmd.
 - The coefficients of the Bechtold, Crookston, Donnelly and Castle equations of the western CWCALC, of the equations of the eastern CWCALC, and of R5CRWD; the species caps; the forest values of BF (forests 601 to 999).
+  - Closed by the user's decision of 2026-12-17: coefficient values are not added to the Rmd, and the text names the arrays with their file and lines. The Rmd now gives the CASE blocks of the equations and caps (`vie/cwcalc.f:873-2386`), the BF statements (`vie/cwcalc.f:467-848`), the species maps (`vie/cwcalc.f:91-329`) and the R5CRWD arrays (`vws/r5crwd.f:113-266`).
 - The ON species map (JSP2) and the ON crown ratio and crown width differences beyond the shared forms.
+  - Resolved in part: JSP2 is now named with its lines (`canada/on/cwcalc.f:74-81`, `99`), and the ON crown ratio model is in the crown model table (TWIGS, `canada/on/crown.f:61-80`). Differences of ON beyond these were not compared.
 - Crown width and crown competition factor equations in the CCFCAL routines of the western variants.
+  - Resolved, no change: the CCF table of the Rmd gives the form, break diameter and lines of each variant (for example `bm/ccfcal.f:160-168`, `ci/ccfcal.f:207-239`); coefficient values are not added, by the user's decision of 2026-12-17.
 
 ### Record tripling and fertilizer (Chapter 4.3)
 
@@ -508,21 +531,35 @@ Existing text corrected:
 
 Not verified (the text says only what was read):
 - `volume/NVEL` is a git submodule (FMSC-Measurements/VolumeLibrary) pinned to commit 38548071. It must be initialized to read `nsvb.f`; no fact in `facts.json` refers to NVEL files for that reason.
+  - Still open (2026-12-17). verification.md section 4.7 records that the NVBC statements were checked in a clone of the submodule at the pinned commit. The submodule is not initialized in this clone (`git submodule status`) and is a separate repository, so that check was not repeated. The text in "Calculation in subroutine NVBC" rests on that earlier check.
 - The coefficient tables (`tables1.inc` to `tables11.inc`, `wdbkwtdata.inc`, `regndftdata.inc`) and the routines `JENKINS` and `WOODLAND_BIO` were not read.
+  - Still open (2026-12-17), for the same reason as the item above. No coefficient values are to be added (the user's decision of 2026-12-17).
 - The Westfall and others (2023) citation is in the text but not in the Literature Cited list; only the title and "Westfall, J.A. etal 2023" are in the source header.
   - verification.md, section "15 Literature Cited", row 1: P. Westfall and others (2023) is cited in the text and is not in the list.
+  - Resolved in part (2026-12-17). Dixon (2002, section 5.3.1.3, p. 104) cites the same title as Westfall and others 2024, Gen. Tech. Rep. WO-104, and gives the full reference in its Literature Cited. The reference was added to Literature Cited as Dixon (2002) gives it, and the two citations in the text were changed to 2024. Open: the source header in NVEL reads "2023" (as recorded above); the user should confirm that 2024 is the year to cite.
 - The unit of the per-tree weights (pounds) is inferred from the division by 2000 in `DBSCARBBIOSUMRY`; the section does not state it for the per-tree values.
+  - Resolved (2026-12-17). Two places divide the per-acre sums by 2000 to give tons (`base/stats.f:109-110`, `vdbsqlite/dbscarbbiosumry.f:38-45`), `DBS_FIAVBC_TRLS` writes the per-tree arrays without conversion (`dbsqlite/dbs_fiavbc_trls.f:258-287`), and the column descriptions of FVS_FIAVBC_TreeList in Appendix C give lbs. "Use of the results in FVS" now says pounds and cites these.
 - Where `ECOREG` is set was not traced. VOLS versions other than `ie/vols.f` were not compared for the NSVB block (`organon/vols.f` and `vls/vols.f` exist).
+  - Resolved (2026-12-17). ECOREG is blank at the start (`ie/grinit.f:71`, same in every `grinit.f`), and is set by STDINFO field 8 (`vbase/initre.f:906-910`), by STDINFO field 2 in SN when field 8 is blank (`vbase/initre.f:948-953`) and by the ECOREGION column of the stand table (`vdbsqlite/dbsstandin.f:607-609`). `metric/vdbsqlite/dbsstandin.f` (BC, ON) does not set it. Added to "Selection of the equation" with Dixon (2002, section 5.3.1.3, pp. 104-105).
+  - VOLS versions: 20 variants compile `ie/vols.f`; OC and OP compile `organon/vols.f`; BC and ON compile their own; no variant compiles `vls/vols.f`. `organon/vols.f` differs from `ie/vols.f` in the FIAVBC block in three ways: it does not store SCF in SCFV (`ie/vols.f:200-201` has no counterpart after `organon/vols.f:335`), it skips the cubic foot defect of MCFV when FIAVBC is active (`organon/vols.f:444-448`), and it sets CUBSAW_CARB without an index (`organon/vols.f:352`; see section 15). The first two were added to the text.
+  - BC and ON do not have the FIAVBC keyword (no FIAVBC option in `canada/bc/initre.f` or `metric/vbase/initre.f`; no `fiavbc/` files in their source lists). The text said that the SITSET of each variant calls NVB_REGION_CHECK; corrected to every variant except BC and ON.
 - The comment dated "Spring 2026" in `fvsvol.f` about the top diameter inputs for cruise types `I` and `F` is not described.
+  - Still open (2026-12-17). Not worked in this pass.
 - In the FIAVBC option of `INITRE` the echo of the species uses `KARD(2)` although the species is read from field 3 (`SPDECD(3,...)`); the echo may print the wrong field. Not changed.
+  - Confirmed (2026-12-17): `vbase/initre.f:6457` and `6497` echo `KARD(2)`; SPDECD reads field 3. Field 2 is disabled, so the echo prints a blank species code unless field 2 has a value. Copied to section 15.
 
 ### Volume timing (initial pass, UPDATE, CUTS)
 
 Volume timing (initial pass, UPDATE, CUTS; text in "Volume at the start of the projection" and "Volume of the removed trees"):
 - CUTS and PRTRLS use the per-tree volumes stored by the last VOLS call (start-of-cycle values); VOLS is not called after the cut, so the residual tree volumes in the after treatment list are not recalculated. This is the code as read, not a tested result.
+  - Resolved (2026-12-17). The only calls of VOLS in the compiled files are `base/fvs.f:211` and `base/update.f:108` (`canada/on/update.f:107` is not compiled). Added to "Volume of the removed trees and after treatment records".
 - The trial totals CMCUT, SCCUT and BFCUT use PREM x (1 - PRLOST) (`vbase/cuts.f:1394-1397`) and the cut list arrays WK5, WK7 and WK6 use PREM2 = PREM - DSNG - SSNG (`cuts.f:1686-1691`). They agree when PRLOST is the same in all requests that cut a record; this equivalence was not verified.
+  - Resolved, with a correction (2026-12-17; about 85%, from reading, not a run). Each request adds PREM x PRLOST to DSNG and SSNG (`cuts.f:1382-1385`), so the two agree even when PRLOST differs between requests. The exception is a record whose residual in the final pass is below 0.0005 trees per acre: the record is cut completely (`cuts.f:1631-1638`) and the remainder is in WK2, WK5, WK6 and WK7 but not in the totals. When fire is active without YARDLOSS, FMATV sets LYARD with PRLOST 0 (`cuts.f:367-368`), so no loss is taken. Added to the text.
 - The thinning requests that use a volume target, and the path of stop and restart that skips the initial block of `base/fvs.f`, were not traced for volume.
+  - Resolved (2026-12-17). No thinning keyword has a volume target (the targets are trees, basal area, SDI, canopy cover, relative density and the six SETPTHIN attributes); the volume totals are used only by the MINHARV tests (`cuts.f:1566-1567`, `1589-1590`). A restart from stop point 7 goes to label 19 and runs CRATET and VOLS (`base/fvs.f:86`, `190`, `197`, `211`); any other restart goes to label 41 (`fvs.f:87`, `369`), and GETSTD reads back the per-tree volumes, biomass, carbon and LSTART that PUTSTD wrote (`pg/getstd.f:394`, `574`, `610`, `655`, `728`; `pg/putstd.f:399`, `586`, `622`, `667`, `740`). Added to "Volume at the start of the projection".
 - BC and ON compile `vbase/cuts.f` (`bin/FVSbc_sourceList.txt:96`, `bin/FVSon_sourceList.txt:107`); `canada/on/cuts.f` is in the repository but not in the ON source list. BC and ON compile `metric/vbase/prtrls.f` (`bin/FVSbc_sourceList.txt:93`, `bin/FVSon_sourceList.txt:103`), whose volume columns were not compared with `vbase/prtrls.f`.
+  - Resolved in part (2026-12-17). The VOLS of BC and ON store the merchantable volume in WK1 (`canada/bc/vols.f:167`, `canada/on/vols.f:164`), and no file in their source lists assigns MCFV or SCFV other than by copying or scaling. `vbase/cuts.f` uses MCFV and SCFV for CMCUT, SCCUT, WK5 and WK7 (`cuts.f:1395`, `1397`, `1689-1690`); `canada/on/cuts.f` uses WK1 (`canada/on/cuts.f:1101`, `1319`). Added to the text and to section 15.
+  - `metric/vbase/prtrls.f` prints CFV, WK1 and BFV converted with FT3toM3 and no sawlog column (for example `metric/vbase/prtrls.f:387`). DGDRIV of BC and ON also writes WK1 (`canada/bc/dgdriv.f:141`, `canada/on/dgdriv.f:128`); whether WK1 still holds the merchantable volume at each call of PRTRLS was not traced (open).
 
 ## 5. Output, option processing and event monitor (Chapters 5 to 7)
 
@@ -1564,7 +1601,7 @@ Open:
 
 ## 15. Potential code bugs
 
-Code observations that may be errors in the FVS code, not in `ModelStructure_FVS.Rmd`. The items were moved here without changes to their wording; the heading of each group names the section they came from.
+Code observations that may be errors in the FVS code, not in `ModelStructure_FVS.Rmd`. The items were moved here without changes to their wording; the heading of each group names the section they came from. A group whose heading gives a date holds items found on that date.
 
 ### From section 2: Height-diameter calibration and height dubbing (CRATET)
 
@@ -1591,12 +1628,15 @@ Code observations that may be errors in the FVS code, not in `ModelStructure_FVS
 - The height calibration term HCOR attenuates toward half of the diameter calibration term; when the species has no diameter calibration the goal is 0. HCOR is attenuated only when LDGCAL is true.
 - In `ci/regent.f` and `tt/regent.f` SCALE3 is selected with `SELECT CASE (ISPC)` before the species loop, where ISPC is not defined.
 - `COR2` is used with `LOG(COR2)` unguarded in some DGF routines (ie, ci, em, tt, ut, ws, ec, so, hi); a value of 0 was not tested.
+  - Checked: the variant list was incomplete. The statements in the tree loop that add `LOG(COR2)` with no test of `LDCOR2` or of `COR2` above 0 are in `bm/dgf.f:504`, `ca/dgf.f:374`, `ci/dgf.f:436`, `ec/dgf.f:554`, `em/dgf.f:538`, `ie/dgf.f:487`, `nc/dgf.f:395`, `oc/dgf.f:373`, `op/dgf.f:411` and `457`, `pn/dgf.f:411` and `457`, `so/dgf.f:596` and `612`, `tt/dgf.f:566`, `ut/dgf.f:582`, `wc/dgf.f:378` and `424`, and `ws/dgf.f:715` (HI has the same at `hi/dgf.f:413` and `459`). The `DGCON` statements of every compiled DGF test `LDCOR2.AND.COR2(ISPC).GT.0.0` (for example `ak/dgf.f:597`); AK, BC, CR, CS, KT, LS and SN have only this guarded form, and NE and ON multiply DIAGR by `COR2` with the same test (`ne/dgf.f:158`, `canada/on/dgf.f:556`). READCORD reads `COR2` with `FORMAT (8F10.0)` (`vbase/initre.f:2466-2467`), so a blank field gives 0. A value of 0 was not run.
 - NC has YR of 5 in `nc/blkdat.f` and FINT of 10 in `nc/grinit.f`.
 - DGBND results are overwritten in the last loop of `wc/dgdriv.f` and `hi/dgdriv.f`.
+  - Checked: PN also has it, because PN compiles `wc/dgdriv.f` (`bin/FVSpn_sourceList.txt`). The statement after the call is `wc/dgdriv.f:734` and `hi/dgdriv.f:734`; in the other 21 compiled DGDRIV files the call is followed by the end of the IF block.
 
 ### From section 3: Diameter increment sequence (Growth, Update and Stop point 5 sections)
 
 - The `DGDRIV` header comment says `DGF` loads `WK3`; the code uses `WK2`.
+  - Checked: the header of every compiled DGDRIV file says WK3 (for example `ak/dgdriv.f:17`); every DGF assigns WK2 (for example `ak/dgf.f:551`, `ie/dgf.f:521`), and WK3 is the diameter argument of the calibration call (`ak/dgdriv.f:373-377`).
 
 ### From section 3: Diameter increment sequence (Growth, Update and Stop point 5 sections): REGENT, DGBND and DGDRIV compared across the variants (second pass)
 
@@ -1715,6 +1755,16 @@ Code observations that may be errors in the FVS code, not in `ModelStructure_FVS
 - CCFCAL forms without the 0.001 floor at D of 0.1 or less: KT (all species), EM species 5, IE species 1 to 12, 14 and 23, CI species 1 to 10 and 18, EC species 11, 13 to 15, 17 to 30 and 32 (linear form). TT species 10 keeps the power curve at D of 0.1 or less while TT species 15 and 18 return 0.001. `ls/ccfcal.f` ignores MODE; `bm/ccfcal.f` returns CRWDTH = 0 in MODE 2 (code commented out); `ca/ccfcal.f` computes CCFT from the R5 crown width in every forest, including those whose CRWDTH comes from R6CRWD.
 - In DENSE the PCT array comes from the first (backdated) pass while PTBAL and WK5 come from the second pass, so during calibration PCT and PTBALT refer to different diameters.
 - `base/dense.f` backdating: records with G above D are excluded from BAGR in the first loop (line 105) but are set to G = D in the second loop (line 124).
+
+### From section 4: Volume (items found on 2026-12-17)
+
+- `vbase/initre.f:6457` and `6497`: the FIAVBC echo of the species prints `KARD(2)`, but the species is read from field 3 (`SPDECD(3,...)`); field 2 is disabled.
+- `fiavbc/nvb_region_check.f:19-21`: when ECOREG is blank (its value at the start, `ie/grinit.f:71`), SCAN returns 0 and the statement `ECOREG(I:I) = '0'` uses the substring (0:0), which is out of range. SITSET calls the routine whenever FIAVBC is active (for example `ie/sitset.f:126`). The build has no bounds checking flag; in COMMON /PLTCHR/ the character variable before ECOREG is DBCN (`common/PLOT.F77:31`), so the write may change the last character of DBCN. About 90% that the substring is out of range; the effect depends on the compiler.
+- `organon/vols.f:352`: `CUBSAW_CARB = 0` has no index, so for every tree in OC and OP with FIAVBC the whole array is set to 0 before CUBSAW_CARB(I) of that tree is set; only the last tree keeps its value (`ie/vols.f:219` has the index). About 90%.
+- `organon/vols.f`: with FIAVBC, OC and OP do not store the sawlog cubic volume of NATCRS in SCFV (`ie/vols.f:200-201` has no counterpart), so the sawlog cubic volume is not reported in OC and OP.
+- `ie/vols.f:294`, `326-331`: with FIAVBC the cubic foot defect of the tree record, which BASDAM sets from damage codes 25 and 26 (`base/basdam.f:45-50`), still reduces MCFV in the 20 variants that compile `ie/vols.f` (the pulpwood part in CS, LS, NE and SN, `ie/vols.f:319-325`). Dixon (2002, section 5.3.1.3, p. 104) says that defect from damage and severity codes cannot be applied to cubic foot volume when FIAVBC is used, and `organon/vols.f:445` skips it. About 80%.
+- `vbase/cuts.f:1669`, `1671`: the cubic volume passed to ECHARV is SCFV(I) or MCFV(I), where I is the loop index and IT = IND2(I) is the record (`cuts.f:1600-1601`); the other statements of the loop use IT. About 85% that this passes the volume of another record to the economics extension.
+- BC and ON: `vbase/cuts.f` computes CMCUT, SCCUT, WK5 and WK7 from MCFV and SCFV (`cuts.f:1395`, `1397`, `1689-1690`), which no file in the BC or ON source lists sets; their VOLS store the merchantable volume in WK1 (`canada/bc/vols.f:167`, `canada/on/vols.f:164`). The merchantable and sawlog cubic removals and the MINHARV merchantable cubic minimum in BC and ON therefore do not use the tree volumes. `canada/on/cuts.f`, which uses WK1, is not in the ON source list. About 85%.
 
 ## Earlier location of each section
 
