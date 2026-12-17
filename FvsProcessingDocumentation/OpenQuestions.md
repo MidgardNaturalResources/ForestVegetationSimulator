@@ -52,6 +52,7 @@ Documentation items not yet done:
   - verification.md, section "3.1.1 Input and output file subroutines", row 3: X (contradicted). GENRPT closes the scratch file with `status='delete'` whatever the number of reports (`base/genrpt.f:96`; verification.md cites line 94).
 - [M] Table 3-1 unit numbers vs BLKDAT and extension DATA statements (scripted comparison). Spot checks agree. BGC rows may be obsolete.
   - Partly resolved: JOMPDK (unit 9) and JONEWF (unit 92), which are not in the code, were removed, and the common block of JOSCRT was corrected to GENRCM (declared in `base/genrpt.f`). Still open: whether to keep the rows of the retired BGC extension (`vbase/initre.f:4050-4057`), the CRUZFILE row (keyword removed, `vbase/initre.f:4513`) and the rows of extensions that no `bin/FVS*_sourceList.txt` compiles (budworm, blister rust, western pine beetle, mountain pine beetle, tussock moth, Douglas-fir beetle).
+  - Resolved: the BGC and other leftover rows were removed, and the units of the 29 rows that remain were compared with the assignments in the compiled sources (DATA statements of BLKDAT and the extensions, `rd/rdinit.f:182` for IRGEN, `vbase/initre.f:2963-2964` for JOCALB). All agree except IBBOUT: its unit 27 is commented out (`rd/rdin.f:2600`) and RDBOUT gets the unit JOSCRT (93) from GETLUN (`rd/rdbout.f:109`, `base/genrpt.f:52-60`); the row now says so.
 - [M] Table 3-2 default suffixes vs FILOPN.
   - Resolved, no change: the suffixes agree with `base/filopn.f:188`, `204`, `217`, `230` and `base/intree.f:174`.
 - [M] Section 3.4 event monitor flow (EVIF, EVCOMP, EVTHEN/EVEND in EVTACT): names exist, flow not read line by line.
@@ -85,13 +86,8 @@ Existing text corrected:
   - Resolved: verified in the code; the minimum diameter table of the Rmd agrees for the variants it covers (HI is not documented in the Rmd since commit 84117e67).
 
 Not verified (the text states only what was read, or says "some species"):
+- The code observations of this list (WS, CI, SO, CR, CA and OC, ON) were moved to section 15, Potential code bugs.
 - The small-tree equations for trees below 5.0 inches in BM, EC, HI, OP, PN, SO, WC and WS were not written out; the species-to-HTT1 mapping for HI and OP was not checked.
-- The Region 5 site index equation in WS (live and dead species lists differ, and R5SI and SC may be stale in the dead-tree loop).
-- CI: `IABF` is not set when fewer than 3 trees of species 15 are available.
-- SO: HTT2 is 0.0 for many species, so the calibration sum and the dubbing equation use different slopes.
-- CR: the comment says the Black Hills logistic is used if calibration occurred; the code uses it when IABFLG is 1.
-- CA and OC: the BLKDAT comment says HT1 and HT2 apply to trees of 5.0 inches and larger; CRATET uses 3.0 inches.
-- ON: AX and BX are calculated in CRATET and not used in an equation there.
 - OC and OP: the internal behavior of ORGANON subroutine PREPARE on heights was not read.
   - Resolved: the height handling of PREPARE is described in the section on OC and OP heights (`organon/start2.f:225-226`, `organon/prepare.f:119-141`).
 - The Curtis-Arney coefficients (P2, P3, P4) and the join diameters by species were not tabulated.
@@ -108,15 +104,7 @@ Existing text corrected:
 - The 1 percent per year bound on the crown ratio increase does not hold for AK (3 percent per year, `ak/crown.f`).
   - Resolved: verified (`ak/crown.f:322`); the Rmd text says so.
 
-Code observations (not changed):
-- `em/regent.f` line 1039 calls DUBSCR with 8 arguments, and `em/dubscr.f` declares 6. `ie/regent.f` and `ie/dubscr.f` match.
-- `canada/on/crown.f` has no assignment of `ISPCC` for CRNMULT (other variants assign it after `OPDONE`).
-- `tt/crown.f` evaluates `TPCCF=PCCF(IITRE)` before `IITRE=ITRE(I)` in the dead tree loop (UT and SO assign `IITRE` first).
-- `ci/crown.f` and `ie/crown.f` limit `RMAI` where `RMAILM` appears to be intended (`IF(RMAILM .GT. 128.0)RMAI=128.0`).
-- The headers of `bm/dubscr.f`, `so/dubscr.f`, `tt/dubscr.f`, `ut/dubscr.f` and `ws/dubscr.f` give a 5.0 inch threshold and `wc/crown.f`, `bm/crown.f`, `ec/crown.f` and `nc/crown.f` give 3 inches; the code uses 1.0 inch.
-- `canada/bc/crown.f` has a comment that a bug fails to calculate ICR in the change calculation, and the block is commented out.
-- In OC and OP, the lower bounds of 10 percent and CRMAX in CROWN are inside a test of `.NOT.LORGANON`, so they are skipped when ORGANON is on (the default).
-- `base/intree.f` has a comment that crown ratios of trees under 3 inches are set to zero in CRATET; no such code was found.
+Code observations: moved to section 15, Potential code bugs.
 
 Not documented (the text states only what was read):
 - The coefficient values of CROWN (BCR, Weibull, C0 and C1 arrays) and DUBSCR (BCR, CRSD arrays) are not transcribed.
@@ -143,21 +131,21 @@ Existing text and manual statements that differ from the code:
 - The old Rmd text on the order of FINDAG and AVHT40 in CRATET held only for some variants.
   - Resolved: the Rmd text gives the order by variant (see Batch C above).
 
-Code observations (not changed):
-- The height calibration term HCOR attenuates toward half of the diameter calibration term; when the species has no diameter calibration the goal is 0. HCOR is attenuated only when LDGCAL is true.
-- In `ci/regent.f` and `tt/regent.f` SCALE3 is selected with `SELECT CASE (ISPC)` before the species loop, where ISPC is not defined.
-- `COR2` is used with `LOG(COR2)` unguarded in some DGF routines (ie, ci, em, tt, ut, ws, ec, so, hi); a value of 0 was not tested.
-- NC has YR of 5 in `nc/blkdat.f` and FINT of 10 in `nc/grinit.f`.
-- DGBND results are overwritten in the last loop of `wc/dgdriv.f` and `hi/dgdriv.f`.
+Code observations: moved to section 15, Potential code bugs.
 
 Not documented (the text states only what was read):
 - The DGSCOR error computation and its taper at large predicted DDS were not described in the text.
+  - Resolved: step 3 of the DGDRIV tree loop (section "Calibration terms, multipliers and the steps of DGDRIV") describes the draw, the redraw beyond DGSD standard deviations and the taper between ln(DDS) of 4.0 and 5.0 (`base/dgscor.f`).
 - The Climate-FVS multiplier WK4 and the mistletoe factor on diameter growth; FIXDG and FIXHTG were taken from the manual.
+  - Resolved: the DGDRIV tree loop describes CLGMULT and WK4 (17 variants and PN; the count was corrected from 18) and the factor MISDGF (`ie/dgdriv.f:153`, `239`), and the FIXDG and FIXHTG paragraphs of GRINCR are written from the code (`base/grincr.f:492-519`).
 - How ORGANON calibrates diameter growth in OC and OP.
   - Resolved: the section "ORGANON diameter growth calibration (OC and OP)" describes it, and the two statements of the CRATET section that said it was not described now point to it.
 - The PSIGSQ and SIGMAR arrays and the equations of the small-tree height models by variant.
+  - Resolved in part: the small-tree height equations of every variant are in section 4.2.1.2.4 (`#sec-small-ht`); the arrays PSIGSQ and SIGMAR are given by name only.
 - How a RANNSEED seed carries across several stands in one run.
+  - Resolved: a RANNSEED seed replaces the stored seed SS and nothing resets it, so the stands that follow restart from the last seed given (`base/rann.f:56-60`, `vbase/initre.f:181`); the sentence was added to the RANNSEED paragraph.
 - The meaning of the IDG and IHTG codes beyond the conversion in CRATET.
+  - Resolved: the codes are defined in the table of the GROWTH keyword fields of Chapter 3 (`common/CONTRL.F77:134-141`, `common/HTCAL.F77:26`).
 
 ## 3. Projection cycle: growth, mortality, crowns, tripling and density (Chapter 4)
 
@@ -165,79 +153,92 @@ Not documented (the text states only what was read):
 Done (Batches 1-2): NATCRZ, BGCFVS and SYSTEM keyword statements removed; stop points 1-6, ECSTATUS, ECCALC, second FMKILL, RDMN2/RDTRP/FMSDIT added; FIA-VBC and DBS summary calls added; VARMRT variant list (ACD, WS added); end-of-cycle flow; tree list compression thresholds (40%, 70%/30%, MXRR/2); CWCALC locations (VIE, HI, LS). Verified as written: MORTS 55%/85% SDI thresholds, 0.1" QMD tolerance, 10 passes, 1 ft2 BA tolerance; 1/300-acre plots; minimum 50 plots (MINREP default; ESTAB keyword minimum 20); NC 5-year small-tree basis; BREAK in GGCOM.
 Open:
 - [M] SYSTEM keyword: not found in the base keyword table (`base/keywds.f`); only `metric/ppbase/ppin.f` lists it. Statements removed (about 85% confident).
+  - Resolved, no change: SYSTEM is not in the keyword table of `base/keywds.f`; it is only in the table of `metric/ppbase/ppin.f:56`, and the Rmd has no SYSTEM keyword statement.
 - [M] VARMRT callers per grep: ca, cr, ec, oc, sn, vls (CS/LS/NE), ws. OC calls VARMRT; the text lists variants without OC.
+  - Resolved, no change: the Rmd lists OC and ON among the VARMRT variants (mortality section, table of the models by variant), as `oc/morts.f` and `canada/on/morts.f` call it.
 - [H] ESNUTR/ESTAB internals (ESETPR, ESPREP, ESTOCK, ESPADV/ESPSUB/ESPXCS, ESSUBH, ESGENT) were read line by line in batches R1 to R9 of the regeneration audit and are documented in Chapter 10.
+  - Resolved: record of work done; Chapter 10 describes these routines.
 - [L] DISPLY database summary calls and FIA-VBC "when requested" conditions are only confirmed for the FIA-VBC early-return checks.
+  - Resolved: the conditions are now in the Rmd: FVS_Summary when SUMMARY has no 2 in field 1, FVS_Summary2 when it has, FVS_Compute with COMPUTDB, and the FIA-VBC tables with VBCSUMDB or VBCTRLDB and FIAVBC (`vdbsqlite/dbssumry.f:40`, `261`, `dbsqlite/dbscmpu.f:89`, `vdbsqlite/dbscarbbiosumry.f:24-28`, `dbsqlite/dbs_fiavbc_trls.f:54-57`).
 - [M] ECCALC is described as running when the economics extension is active; the condition in GRADD was not confirmed.
+  - Resolved: GRADD calls ECCALC in every cycle (`base/gradd.f:239`); ECCALC returns unless an analysis has started before the next cycle, and without an ECON record the start year stays 9999 (`econ/eccalc.f:69-70`, `econ/ecsetp.f:26-29`). The Chapter 10 sentence now says so.
 
 ### Diameter increment sequence (Growth, Update and Stop point 5 sections)
 Existing statements corrected (they disagreed with the code):
 - The Growth chapter said DG is scaled back to the cycle length in `UPDATE`; the scaling is in `GRADD` (`gradd.f`, before stop point 5). `UPDATE` does not change DG. The cross-reference to Regeneration establishment in that sentence was also wrong.
-  - verification.md, section "4.2.1.2.2 Growth estimation and calibration", row 5: X. One statement still says that diameter growth is scaled to a 10-year basis "for rescaling in subroutine UPDATE" (Rmd line 9690).
+  - verification.md, section "4.2.1.2.2 Growth estimation and calibration", row 5: X. One statement still says that diameter growth is scaled to a 10-year basis "for rescaling in subroutine UPDATE" (Rmd line 9494).
+  - Resolved: the last such statement was corrected; the Rmd now says that diameter growth is converted to the YR basis and that GRADD scales it to the cycle length when FINT differs from YR (`base/gradd.f:77-92`).
 - Several places said DG after `DGDRIV` is on a "10-year basis". It is on the `YR` basis: 10 years in every variant except NC, OC, OP and SN (5 years).
+  - Resolved: no statement of a 10-year basis remains in the diameter increment text.
 - The `UPDATE` arrays table said FINT scales DG. In `UPDATE`, FINT divides the mortality volume (`WK6 = WKI*CFV/FINT`).
+  - Resolved: the UPDATE arrays table no longer says that FINT scales DG.
 - The Figure 2-1 update box said `UPDATE` rescales growth to the cycle length; the box for dwarf mistletoe now carries the `GRADD` scaling.
+  - Resolved: the dwarf mistletoe box of `figures/fvs_sequence_data.js` carries the GRADD scaling.
 - The Figure 2-1 pest box said DG must be on a "per-year basis"; the `GRADD` comment says "YR-period basis" for `MPBMOD`.
+  - Resolved: the pest box of `figures/fvs_sequence_data.js` says that DG is still on the YR basis.
 
 Not verified (the text states only what was read):
 - Each variant's `DGF` must return `WK2` on the `YR` basis for the `GRADD` scaling to be consistent. Confirmed for NC (5-year) and AK (`YR` times the annual rate) only (about 90 percent that all follow it).
 - The 22 `DGDRIV` files (all except `acd/`) were compared by their DG statements, not line by line. Beyond the `WK4` climate multiplier (17 variants) and the 1.33 limit (CI, CR, EM, IE, UT, with the species lists given in the text), other differences may exist.
 - `MISTOE`, `BWECUP`, `FMMAIN`, `FMKILL`, `BRTREG` and `RDTREG` were not traced for changes to DG. Only `TMCOUP` (subtracts `DGLOSS`) was confirmed. `RDGROW` also rewrites DG, but whether it is reached in this window was not traced.
+  - Resolved: MISTOE, FMMAIN and FMKILL do not assign DG; RDTREG calls RDGROW (`rd/rdtreg.f:217`), which recomputes DG (`rd/rdgrow.f:94-104`); TMCOUP, BWECUP and BRTREG are stubs in every variant (`base/exdftm.f`, `base/exbudl.f`, `base/exbrus.f`). Row 7 of the table of DG through the cycle now says so.
 - `FFERT` was read only for its DG and HTG statements, not for the conditions under which it acts.
+  - Resolved: the conditions (OPFIND of the activity, the 10-year effect, IFLEN) are in the fertilizer section (`base/ffert.f:63-102`).
 - `MORTS` use of DG and `WK1` is variant-specific (IE uses `DG(I)/BARK`); only the copy to `WK1` in `DGDRIV` is documented.
 - When a stop point file is in use, `fvsRestart` calls `GETSTD` for stop status 1 and 2 (`cmdline.f`). Whether that reload overwrites values written through the API after the stop was not traced (about 80 percent that it does).
-- The `DGDRIV` header comment says `DGF` loads `WK3`; the code uses `WK2`.
+- Code observations of this list were moved to section 15, Potential code bugs.
 - `BRATIO` is variant-specific and was not read. The documented formulas use it only as a function of species, `DBH` and `HT`, as the call sites do.
 
 
 #### REGENT, DGBND and DGDRIV compared across the variants (second pass)
 All REGENT files with a source list were read at the diameter increment statements (AK, BC, BM, CA, CI, CR, CS, EC, EM, HI, IE, KT, LS, NC, NE, OC, ON, OP, SN, SO, TT, UT, WC, WS; PN compiles the WC REGENT, DGDRIV and DGBND). The table in "Diameter increment through the projection cycle" follows the code, which differs from the earlier statement that diameter growth is never averaged: it is averaged in 14 variants for the species shown.
-Code observations (not changed):
-- SO `REGENT`: for species 9 and 27, after the averaging `GO TO 23` skips the `CALL DGBND` that every other path reaches, so the size limit is not applied to those species in the cycle calculation.
-- WS `REGENT`, species 41: the increment is not converted to the `YR` basis (no `DDS*SCALE2` step), whereas the other species are. `GRADD` then scales it by `FINT/YR`. This matters only when the cycle length differs from `YR` (about 80 percent that the omission is unintended).
-- CS, LS, NE and ON `REGENT`: the averaged increment is given a minimum of 0.1 (`IF(DGGR .LT. .1) DGGR = .1`) and a negative increment becomes 0.1, so trees in the averaging range cannot have an increment below 0.1 on the `YR` basis.
-- The comments in CI and TT `REGENT` say the increment is scaled back to a `FINT`-year basis in `UPDATE`; the scaling is in `GRADD`. Comments in BM, EC and other files say "10-YR" where the basis is `YR` (5 years in NC, OC, OP and SN).
-- AK `REGENT` uses a local array named `DGMAX` as the diameter threshold; other variants use `DGMAX` for a maximum increment.
-- NC `REGENT` tests `IF(DG(K).LT.0.) DG(K)=0.` before `DGSM` is computed; the test appears to be on the wrong variable (no effect expected).
+Code observations: moved to section 15, Potential code bugs.
 Not verified:
 - The units of the thresholds in BC and ON (the Canadian variants are metric builds); the table gives the values as coded.
 - For TT, UT, CI, KT, EM, IE and BC, only the diameter statements were read in full; the height increment code was not compared across variants.
 - The bounds on the small-tree increment (0 or 0.1 below; a species maximum above in many variants) were read per variant but are summarized in the text only in general terms.
 - `SMHGDG` (HI, OP, PN, WC) was not read; only how `REGENT` uses its result.
-- `DGBND` in ON: the argument `DBH` is reset to 150 when it is larger, which changes the caller's value (not checked for effect).
+  - Resolved: SMHGDG is now described in the section "The SMHGDG equations of OP, PN and WC" (`#sec-sdg-smhgdg`); the definition of ATAVH there was corrected to the average height after thinning at the start of the cycle (`common/PLOT.F77:53`, `base/grincr.f:318`).
 
 - The repository's `acd/` directory is not used in this documentation: the ACD variant is an R hybrid of the FVS-NE solution in the fvsOL package (as for FVS-ADK), not the Fortran in `acd/`. It was removed from the VARMRT variant list and from the Appendix A directory list.
+  - Resolved: record of a change made.
 
 ### Large-tree diameter and height increment, small-tree height increment (DGF, AUTCOR, DGSCOR, HTGF, REGENT, SMHTGF, SMHGDG)
 
 Corrections to the old text (applied in ModelStructure_FVS.Rmd):
 - WK2 is ln(DDS), the natural logarithm of the change in squared inside bark diameter, not the logarithm of basal area increment.
+  - Resolved: record of a correction applied.
 - The ARMA(1,1) model applies to the annual increments in AUTCOR only. Between cycles DGSCOR applies an AR(1)-type carry-over with the correlation RHO.
+  - Resolved: record of a correction applied.
 - CLGMULT is called in BC, BM, CA, CI, CR, EC, EM, HI, IE, KT, NC, OC, OP, SO, TT, UT, WC, WS and PN (through the WC file). It is not called in AK, CS, LS, NE, SN and ON.
+  - Resolved: record of a correction applied.
 - The record tripling branch of DGDRIV does not call DGSCOR.
+  - Resolved: record of a correction applied.
 - SN DGBND sets DG to 0.048 above the upper diameter, not only a minimum of 0.048.
+  - Resolved: record of a correction applied.
 - The keyword is TREESZCP (not TRESZCP); its fifth field defaults to 999 feet.
+  - Resolved: record of a correction applied (no TRESZCP remains in the Rmd).
 - HTGF adds 5 years, not 10, to the age in NC, OC and OP.
+  - Resolved: record of a correction applied.
 - The small-tree equation period (REGYR) is 5 years in CA, NC, OC, OP and SN, and for some species of SO and WS.
+  - Resolved: record of a correction applied.
 - The period sub-cycles are split evenly (7 years gives 3 and 4), not as 5 and 2.
+  - Resolved: record of a correction applied.
 - The mid-cycle CCF and top height interpolation is made only in the regeneration establishment call (BM, CR, EC, HI, OP, PN, SO, UT, WC, WS).
+  - Resolved: record of a correction applied.
 - The survival factor of the sub-cycles is 0.985 per year (1.5 percent), not 1 percent.
+  - Resolved: record of a correction applied.
 - The FIXHTG diameter limits are not normalized as they are for FIXDG.
+  - Resolved: record of a correction applied.
 
-Code observations (not changed):
-- WC, PN and OP (species RW): `wc/regent.f` applies the large and small tree weight twice (the weight inside the RW block, and again in the statement after it), so the large-tree weight of RW is XWT squared. `ca/regent.f`, `oc/regent.f` and `ws/regent.f` apply it once for the same species.
-- `ws/dgf.f`: the DDSMAX bound is coded after WK2(I) is assigned, so it has no effect.
-- IE, CI, EM and UT tripling branches of DGDRIV test DG(I) (the original record) for the 1.33 limit and assign the result to the tripled record.
-- `ec/htgf.f`: for the species of the WC case, when HT is above HTMAX and below HTMAX2 the code branches to label 161 with HTG of zero. The source comment says that the normal calculation should follow.
-- `cr/gemdg.f`: DFSWPP of the southwest mixed conifer ponderosa pine branch uses DP, not DPP, in the squared logarithm term. The default case of the species select (ln(DDS) of -9.21) is not reachable because all 38 species have a case.
-- The DGDRIV comment "covariance is zero in the first cycle" disagrees with AUTCOR, which is called with the previous cycle length and gives a nonzero covariance.
-- `hi/blkdat.f` has a species list of 45 entries that starts with the same codes as the PN list.
-- In CI the HTGF equation of species MC is computed, but the source comment says that MC and WJ get their height growth from REGENT.
+Code observations: moved to section 15, Potential code bugs.
 
 Not documented (the text states only what was read):
 - DGCON for the variants other than IE, WC, PN, HI and OP (entry point DGCONS of each file). Now described for all 25 variants in section 4.2.1.1.1 (see "Large-tree diameter increment section (4.2.1.1.1) rewrite" below).
+  - Resolved: DGCON is described for the variants in section 4.2.1.1.1.
 - The coefficients of the diameter and height arrays (DGLD, DGCR, HGLD, COFLM, COFAS, COF1 to COF11, SMLD and the others) are listed by array name and file only.
 - The species equations of GEMHT (`cr/gemht.f` lines 200 to 421), the inline GEMHT of TT, UT and WS, the PP and OS curves in `em/pothtg.f`, the AK arrays (NOPERMH1 to NOPERMH6, PERMH1 to PERMH6) and the ON function HTONT. Now described (equations, with the arrays by name) in section 4.2.1.1.2 (see "Large-tree height increment section (4.2.1.1.2) rewrite" below).
+  - Resolved: the equations are described in section 4.2.1.1.2.
 - The BC coefficient tables (ST_COEF, LTHG, LTSP), the SEISTHG entry, and the SN, LS, NE and CS curve coefficients (LTBHEC and the SN B1 to B5 values). The equations of BC (V3HTG), SN, LS, NE and CS are now in section 4.2.1.1.2; the coefficient arrays remain by name.
 - Species that exceed the cases listed for WC in `wc/htgf.f` (the species equations of WO and RW were read; the rest follow the site index form).
 - Large-tree height growth of the ORGANON trees in OC and OP, and dwarf mistletoe, fire and insect effects on DG and HTG.
@@ -260,19 +261,18 @@ Plan: rewrite the subsection "Large-tree diameter increment" (heading 4.2.1.1.1 
 #### Open points
 
 - **Tags and links.** The old tags 4.2.1.1.1 to 4.2.1.1.10 are gone; no text outside the section referred to them (searched `ModelStructure_FVS.Rmd` and this file). The section has 78 display equations, each with one Where block; the document has 488 (script `check_where.py`: 0 equations without a Where, 0 with several, 0 duplicate tags). The `toc_depth` of 6 adds the existing level-5 and level-6 headings of the whole document to the table of contents.
+  - Resolved: record of work done.
 - **Variable CRID of the old text.** The old text defined CRID wrongly and gave no separate equation for the NC species 2, 6 and 9. CRID is 1.8 for DBH below 2 inches and ICR squared divided by 1000 ln(DBH + 1) for larger trees, with ICR in percent (`nc/dgf.f:372-424`; the WS species 7 uses the same term); the text now has the equation and the definition. The row for CR in the variable table was changed to say that the crown ratio is a proportion, and a percent in CS and LS.
+  - Resolved: record of a correction applied.
 - **The lower bound of ln(DDS).** The old text said that the bound of -9.21 applies "in all variants". It does not: NE and ON have none (NE bounds DIAGR at 0.0001; ON assigns WK2 only when DDS is above 0), CR applies it inside GEMDG, before DGF adds COR and DGCON, CS and LS apply it twice and BC after the logarithm. In OP, OC, CA, NC and WS the conversion between 5 and 10 years comes before the bound, so the bound applies to the converted value (table of the section; `cr/gemdg.f:370-375`, `cs/dgf.f:546`, `555`, `canada/bc/dgf.f:1995`, `ne/dgf.f:159`, `canada/on/dgf.f:557-566`).
-- **WS: the default equation differs from the equation of the other species.** The default equation has no term DGBAL x BAL, which the equation of the species LP, WB, PM, KP, FP, CP, LM, GP, WE, WJ, UJ and CJ has, and HOAVH has no maximum of 1.5 in it; the equation of the species LP, WB and others caps it (`ws/dgf.f:641-751`). About 60 percent that the omission of the cap is unintended; the effect appears only for trees taller than 1.5 times the average height of the stand.
-- **BM: HOAVH is computed and not used.** BM computes HOAVH, caps it at 1.5 and sets it to 1.0 when IPCCF is below 100, and no statement of the file uses it (`bm/dgf.f:406-408`; the only other match of the name is the declaration at line 94). About 90 percent that it is a remnant of an earlier equation.
-- **CS and LS: the limit of QMDGE5 is applied in place.** DGF assigns QMDGE5 once for the stand and the limits by species change the variable itself, so after a tree of a species with a limit (for example 12 inches for the species 50 of CS) the smaller value stays for the trees of the species that follow in the loop (`cs/dgf.f:460-478`; `ls/dgf.f:382-399`). The increment of a tree then depends on the order of the species. About 85 percent that a local copy was intended. The text describes the code.
-- **CS and LS: RELDBHSQ is D squared divided by QMDGE5.** The name suggests the square of the relative diameter; the code divides by QMDGE5, not by its square (`cs/dgf.f:501`; `ls/dgf.f:407`). The header of LS states the same form (`ls/dgf.f:88`), so about 70 percent that it is as fitted.
-- **ON: BARK of the last tree.** DGF computes BARK in the first loop and the final loop that assigns WK2 does not compute it again, so each tree uses the bark ratio of the last tree that the first loop processed (`canada/on/dgf.f:362-363`, `545-568`). About 90 percent that this is unintended. The hybrid correction of the hardwoods (Penner, 2020) is switched off by `LHYBRID = .FALSE.` with the comment "temporarily disable the hybrid model for BlueSource 09-Mar-2022" (`canada/on/dgf.f:393-543`).
-- **BC: the zones other than ICH, IDF, SBS and SBPS take the logarithm twice.** With LV2ATV true the equation gives ln(DDS) (`canada/bc/dgf.f:1938-1941`), and the statements that follow take the maximum of it and 0.001 and then the logarithm again (`canada/bc/dgf.f:1992-1995`; the comment says "temporary: during SBS fit"). About 85 percent that the double logarithm is a defect, and any ln(DDS) at or below 0.001 becomes ln(0.001) = -6.91.
-- **BC: no DG for the species 11 and 15 outside ICH and IDF.** The branch for the zones with LV2ATV false assigns DDS for the species 11 and 15 only in IDF and in ICH (`canada/bc/dgf.f:1948-1964`); in SBS and SBPS the value of the previous tree stays (about 90 percent that the code reads as described; about 50 percent that a stand of SBS or SBPS with birch or other hardwood occurs in a run).
-- **BC: BRATIO with the diameter in centimeters.** The first branch calls BRATIO(species, D, 0) with D in centimeters (`canada/bc/dgf.f:1986-1995`). If BRATIO expects inches, the bark ratio is that of a tree 2.54 times larger (about 70 percent; the effect on ln(DDS) is small).
+  - Resolved: record of a correction applied.
+- Code observations of this list were moved to section 15, Potential code bugs.
 - **Numeric checks.** The real subroutines were compiled with gfortran (`-fdefault-real-8` for the comparison to remove the cancellation of single precision in the difference of two squares) and compared with Python ports written from the equations of the section: GEMDG of CR with all 38 species and the five model types (8,000 random cases, 0 mismatches above 2E-7, largest relative difference 4.7E-8; in single precision 12 cases differed by up to 2E-3 because DIAGR is a small difference of two nearly equal numbers) and DGFASP (aspen; 5,000 random cases, largest relative difference 1.9E-15). The other equations were checked against the source with the facts `diam-dg-*` (237 statements) and were read, not run: DGF of each variant needs the common blocks of the stand and the ENTRY DGCONS, and BALMOD, the DF forms, SN, AK, CS and LS, NE, ON and BC were not compiled.
+  - Resolved: record of work done.
 - **Facts.** The 237 facts `diam-dg-*` fix the order of the tokens of the equations of this section in the source files; `tools/facts.json` has 4,954 facts after this batch. `check_doc_names.py` reports only `vol-voleqdef-valid` (the directory `volume/NVEL` is empty in this container).
+  - Resolved: record of work done.
 - **Constants.** Every numeric constant of the old cells and lists was searched in the new text: 270 distinct constants, all present.
+  - Resolved: record of work done.
 
 ### Large-tree height increment section (4.2.1.1.2) rewrite: tracker and open points
 
@@ -292,20 +292,24 @@ Plan: rewrite the subsection "Large-tree height increment" (heading 4.2.1.1.2 of
 #### Open points
 
 - **Tags and links.** The old tags 4.2.1.1.11 to 4.2.1.1.15 are gone; no text outside the section referred to them (searched `ModelStructure_FVS.Rmd` and this file). The section has 82 display equations, each with one Where block, and 6 tables (form map, HTCON map, POTHTG rules, FINDAG limits, site index curve map, Johnson SB use); the document has 565 equations (script `check_where.py`: 0 equations without a Where, 0 with several, 0 duplicate tags). The section has 17 level-6 headings.
+  - Resolved: record of work done.
 - **MISHGF is not applied in every variant.** The old text said that HTG "is then multiplied by the dwarf mistletoe factor MISHGF". HTGF of SN, LS, NE, CS and ON has no such statement (`sn/htgf.f`, `ls/htgf.f`, `ne/htgf.f`, `cs/htgf.f`, `canada/on/htgf.f`; the other 19 HTGF files multiply; PN uses `wc/htgf.f`; BC puts MISHGF in the factor Y = SCALE x XHT x MISHGF, `canada/bc/htgf.f:1612-1617`). The text now says so. About 95 percent that this is as the files read.
-- **BC has no 0.1-foot floor before the size cap.** The old text gave a minimum of 0.1 foot "when the limit is applied" for all variants; the BC statements apply the cap without the floor (`canada/bc/htgf.f:1656-1659`). About 85 percent that the omission is unintended, because V3HTG can return 0 for a species with no coefficients in the zone (LTH%FIT false), so HTG is then 0.
-- **FINDAG: the flatness test is dead code.** The loop has a third test (a curve that has flattened), but the logical variable INCRNG is set to 0 at the start of each pass of the loop, so the test cannot be true (`wc/findag.f:80`, `107-119`). The old text said that FINDAG stops at 2.0 feet or when the curve height is exceeded; the new text drops the dead test and states that it is dead. About 90 percent that the files of the other variants that use the same loop are the same (not each file was compared).
+  - Resolved: record of a correction applied.
+- Code observations of this list were moved to section 15, Potential code bugs.
 - **FINDAG: starting age differs by variant.** The old text said that FINDAG starts at 2 years in steps of 2. In EC the starting age is 0.5 years for the species 1 to 10, 12, 16 and 31 (with an expression of SI for PP and 18 years for DF); in SO it is 2.0 years, with an expression of SI for SP and PP and 18 years for DF (`ec/findag.f:142-165`, `so/findag.f:71-75`). The text now gives the starting ages.
-- **EM: the crown ratio modifier is 1.** HTGF of EM assigns C1MOD = 1.117148 and C2MOD = -4.26558 and then sets CRMOD to 1.0, so the constants are not used (`em/htgf.f:128-131`, `185-218`). About 90 percent that this is a remnant of an earlier equation.
-- **GEMHT: the second call for IMODTY = 3 is not used.** For the Black Hills ponderosa pine type GEMHT returns the height after the growth of the age interval, HTGF sets HHE1 to the height of the tree and HHE2 to the value returned by the first call, so the second call does not enter the result (`cr/gemht.f:91-130`, `cr/htgf.f:233-236`). About 80 percent that this is as designed (a type that needs one call).
-- **ON: the second height-diameter model is not reachable.** HTONT has a second model (Sharma and Parton) for the species with OSPMAP_SP different from 0; the array is 0 for all the species, and BALMOD of ON sets GM to 1 and returns (`canada/on/htont.f:59-67`, `150-153`; `canada/on/balmod.f:21-22`). About 90 percent that both are stubs for later work.
-- **WS default equation: the DG factor.** For DG below 1 and DBH above 30 the increment is multiplied by DG (`ws/htgf.f:868`). The multiplication lowers the increment of large trees with little diameter growth and is not described in the source comments. About 60 percent that it is as fitted; no comment explains it.
+  - Resolved: record of a correction applied.
 - **WS: HTCON has no HCOR2 term.** In WS the location sum of ENTRY HTCONS replaces the term of the multiplier; HCOR2 enters as XHT2 in the scaling statement (`ws/htgf.f:313-315`, `456`, `518`, `777`, `910`), the same as in ON. The old text stated this for ON only.
+  - Resolved: record of a correction applied.
 - **Redwood: the year basis of DGLT (resolved from the code).** DGDRIV returns DG as an inside bark increment on the YR-year basis, and GRADD scales it to the cycle only after HTGF and REGENT have run (`base/grincr.f:431-449`, `base/gradd.f:77-90`). YR is 10 in WC, PN, HI, CA and WS and 5 in OP, OC and NC (`DATA YR` of the BLKDAT files). In the five 10-year variants DGLT of the height equation is therefore DG itself, and the DGF equation enters WK2 unscaled, so the equation is a 10-year equation (about 95 percent). In OP, OC and NC the DGF comment says that the equations predict 10-year growth and the code halves the change in squared diameter to 5 years (`op/dgf.f:480-485`, `oc/dgf.f:402-403`, `nc/dgf.f:396-397`, `415-416`), and HTGF doubles DG and halves LTHTG (`op/htgf.f:212-230`, `oc/htgf.f:116-159`, `nc/htgf.f:131-175`). The doubling is an approximation: the 10-year increment is sqrt(D^2 + 2 DDS5) - D, which is smaller than twice the 5-year increment. Arithmetic of the two forms (not a run of the code) gives an overstatement of the increment of 0.8 to 6.5 percent and of LTHTG of 0.3 to 4.4 percent for D of 10 to 30 inches and a 10-year increment of 1 to 3 inches; the largest value of the sweep was 6 percent of LTHTG (D of 5 inches, increment of 5 inches). About 85 percent that this is a simplification and not a defect. The Where line of the equation had said "of the cycle outside bark"; it now says inside bark and the period of YR years.
+  - Resolved: record of a correction applied; the doubling in OP, OC and NC is described as coded.
 - **Reference of the EM curves.** The old text cited "Monserud (1985)" for the DF curve of EM. The source comment names Monserud without a year (`em/htgf.f:144`); the new text gives the names of the comment and not the year. About 50 percent that 1985 is correct (the list of literature of the document does not have the entry).
+  - Resolved: the Rmd gives the names of the source comment and no year, so it makes no claim about the year.
 - **Numeric checks.** The real routines were compiled with gfortran (`-cpp -fdefault-real-8 -ffpe-trap=...`, with the include directories of the variant) and compared with Python ports written from the equations of the section, on random inputs, with 0 mismatches (largest relative difference 1.1E-10, in the WS curve): HTCALC of nine variants (12,000 cases), GEMHT of CR (22,443 cases; the check found the rule of H2 for the species 10, now in the text), POTHTG of EM (8,000), the Chapman-Richards curve of LS, CS and NE (8,160) and of SN (2,700), BALMOD of LS (2,720) and CS (3,840). Not compiled, read and compared with the source by the facts `diam-ht-*`: HTONT, BALMOD of NE, the AK equation, V3HTG of BC, the WS default equation, and the HTGF bodies (their statements need the common blocks of the stand).
+  - Resolved: record of work done.
 - **Facts.** 251 facts `diam-ht-*` fix the order of the tokens of the statements of this section in the source files; `tools/facts.json` has 5,205 facts. `check_doc_names.py` reports only `vol-voleqdef-valid` among the facts (the directory `volume/NVEL` is empty in this container).
+  - Resolved: record of work done.
 - **Constants.** Every numeric constant of the old text (114 distinct numbers) was searched in the new text; the script reported 7 that it could not match (-1.31, -0.1997, 0.01679, 57, 58, 400 and 1985), and all but the year 1985 were found by hand (57 and 58 were line numbers of the old cite, 400 is the AGMAX of CA and OC for IFOR of 5 or less, in the table of limits).
+  - Resolved: record of work done.
 
 ### Small-tree diameter increment section (4.2.1.2.3) rewrite: tracker and open points
 
@@ -326,22 +330,18 @@ Plan: replace the four places of `ModelStructure_FVS.Rmd` that hold the small-tr
 #### Open points
 
 - **Tags, anchors and counts.** The new subsection has 33 display equations (tags 4.2.1.2.3.1 to 4.2.1.2.3.33), each with one Where block, and one table (the form map, chunk `regent-dg-by-variant`, 6 columns). The old tags 4.2.1.2.3 to 4.2.1.2.5 (SMHGDG) moved into it (now 4.2.1.2.3.21 to 4.2.1.2.3.23, with the equation of the species 17 as 4.2.1.2.3.24, and the equations of the two evaluations and of the combination as 4.2.1.2.3.25 and 4.2.1.2.3.26); the literal tags 4.2.1.2.6 to 4.2.1.2.10 are now 4.2.1.2.3 to 4.2.1.2.7, and their references were renumbered by script. The anchors `sec-growing-the-small-trees` and `sec-diameter-increment-through-the-projection-cycle` are kept; the SMHGDG sentence of the height subsection and the paragraph of section 4.2.1.3 point to the new subsection.
-- **DG(K) of the fallback is assigned but the conversion uses a stale variable (NC and AK).** In both files the fallback `0.2 HTG BARK XRDGRO` is assigned to DG(K), and the statements that follow convert DGSM, which keeps the value of the previous tree record (`nc/regent.f:290-297`, `305-317`; `ak/regent.f:414-432`). About 85 percent that the fallback was meant to be converted and weighted as in the main case. The test `IF(DG(K).LT.0.)` of NC is on the wrong variable for the same reason. The documented equation is the case without the fallback; the fallback was not among the cases of the numeric checks of these two files (the stale value depends on the order of the records).
-- **The conversion is applied twice for the regression species of SO (15, 19 to 23, 25, 26, 28 to 31 and 33), and for the TT-form species of CI and TT.** The first conversion is inside the statements of the relation and the second in the statements that all the species share (`so/regent.f:630-631`, `687-688`; `ci/regent.f:1138-1143`, `1242-1254`; `tt/regent.f:934-939`, `1035-1046`). The second conversion applies the scale factor to a value that is already on the YR basis; the effect is zero only when SCALE2 is 1. About 80 percent that a single conversion was meant. The equations of the section show both conversions, and the numeric checks reproduce the double conversion.
-- **Stale BARK in the CR and UT forms of IE and EM, in the UT cases of TT (4, 11, 12, 14, 15 and 18) and in the CIVAR fallback of CI.** BARK is assigned after the increment of the record (`ie/regent.f:445`, `975`, `1001`; `em/regent.f:422`, `1001`, `1030`; `tt/regent.f:1035`) but the first calculation of G uses it before (`ie/regent.f:961`, `em/regent.f:990`, `tt/regent.f:1022`), so G of a record uses the bark ratio of the previous record. About 90 percent that this is an ordering defect and not intended. With the real BRATIO the port of the section differs from the code in these forms, with the largest difference 9E-3 inch (see the numeric checks); with a constant BARK of 0.85 the difference is 0.
-- **EC lines 416 and 417.** `IF(DK .LT. DK) DKK=DK+.01` compares the variable with itself and is never true, and `IF(DKK .LT. 0.0) DK=D` sets DK, not DKK (`ec/regent.f:416-417`). About 90 percent that the first test was meant to compare the diameter at HK with the diameter at H. The records concerned are those for which the relation gives a diameter at HK that is lower than the diameter at H.
-- **EM species 5 uses H1 in the NI form.** RELH is calculated with the height H1 of the loop of the periods in place of H (`em/regent.f:868`). About 70 percent unintended.
-- **EM species of the EMVAR form use WK3.** HK is the height WK3 of the loop of the periods, and not H + HTG(K) of the cycle (`em/regent.f:878-880`). About 60 percent that this is intended (the periods are the calculation unit of EM).
-- **EM TT and EMVAR forms have no lower bound.** A negative difference of the diameters gives a negative argument of the square root, and NaN under `-ffpe-trap` (`em/regent.f:953-957`). About 85 percent that a bound like the one of CI and TT was omitted. The harness does not produce a negative difference.
-- **IE TT form: XRDGRO is applied twice.** WK5 of the last period already contains XRDGRO (`ie/regent.f:630`) and the equation multiplies the difference by XRDGRO again (`ie/regent.f:918-933`). The first loop of the periods, in which WK5 is not yet calculated, was not tested. About 75 percent that a single application was meant.
-- **WC, OP and HI fallback overwrites DBH(K).** When D is negative or DG(K) is negative, the statements assign `DG(K)=HTG(K)*0.2*BARK*XRDGRO` and `DBH(K)=D+DG(K)` (`wc/regent.f:398-400`, `op/regent.f:418`, `hi/regent.f:401`); DG(K) is then converted, and the floor DIAM and DGBND use the changed DBH(K) (`wc/regent.f:423-435`, `456`). About 75 percent that the assignment of DBH(K) was not intended. The fallback was not among the cases of the numeric checks of WC, PN and OP.
+  - Resolved: record of work done.
+- Code observations of this list were moved to section 15, Potential code bugs.
 - **Items already recorded in earlier sections and confirmed here.** WS species 41 has no conversion to the YR basis (`ws/regent.f:601-621`), the species 9 and 27 of SO skip DGBND (`so/regent.f:635-663`), and the weight of the species 17 in WC, PN and OP is applied twice in the height increment (and once in the diameter increment).
-- **The XMAX gate.** A record at or above the array XMAX is skipped by the small-tree model. XMAX is below the threshold diameter only for the species 2 and 5 of BM (2.0 inches) and the species 5 of SO (2.0 inches), so that for these species the large-tree increment is kept from 2.0 inches (`bm/regent.f:129-130`, `so/regent.f:109-114`). The first port of BM without the gate failed on these species; the section states the gate. About 80 percent that the lower XMAX is intended.
-- **The fallback of CS, LS, NE and ON is not converted nor weighted.** For D0 or D1 negative, G = 0.2 HTG BARK XRDGRO is used as the increment and `DKK = D + DG` is set (`cs/regent.f:359-361`). About 60 percent that this is intended.
+  - Resolved: record; the items are in section 15.
 - **HI.** The diameter block of HI was not run. `hi/smhgdg.f` and `vwc/smhgdg.f` have the same statements and differ in the DATA arrays (45 and 39 species), and `hi/regent.f` has the same structure as `wc/regent.f`; the section states them from the code with the cites of both. About 85 percent that a run of HI gives 0 mismatches.
+  - Resolved: the HI variant is not documented in the Rmd (removed in commit 84117e67), so the item no longer applies.
 - **Numeric checks.** The real `regent.f` of each variant was compiled with gfortran (`-fdefault-real-8`, `-ffpe-trap=invalid,zero`, `-ffixed-line-length-none`, stubs for the routines outside the diameter block, and for the sub-cycle variants the heights and diameters WK3 and WK5 of the periods given by the driver), run on 1,120 random trees per variant (random species, heights below and above 4.5 feet, diameters, crown ratios, site, calibration and height-diameter coefficients, XRDGRO multipliers and FINT, with HTG(K), WK4 and the large-tree DG(K) given by the driver in place of the height model, and with WK3 and WK5 of the periods given by the driver in the sub-cycle variants), and DG(K) after the call was compared with a Python port written from the equations of the section. CS, LS, NE, ON, SN, CA, OC (with the ORGANON records), NC, AK, WC, PN, OP (with the ORGANON records), BM, EC, CR, UT, SO, WS, KT and BC: 0 mismatches, largest difference 5.6E-15. IE, EM, CI and TT: 0 mismatches (largest 4.8E-16) with a constant BARK of 0.85, and with the real BRATIO mismatches of IE 156, EM 247, TT 169 and CI 6 records of 1,120, all in the forms of the stale BARK item above. The harness also confirmed that the inverse of the Curtis-Arney equation of HTDBH matches the relation of the section (CS family). Not run: HI; the LESTB branch (the statements of Chapter 10); the fallback of NC and AK (stale value); EM TT and EMVAR forms with a negative difference; the first loop of the periods of the TT form of IE; subroutine DGBND and the large-tree DG, which are stubs (the large-tree increment is read as given by the driver).
+  - Resolved: record of work done.
 - **A step of the survey that was not a defect.** The statement `DDS = DG(K)*(2.0*BARK*D+DG(K))` of the TT branch of EM has no SCALE factor, while the other conversions have it. Without the factor, $\sqrt{(BARK\,D)^{2} + DG\,(2\,BARK\,D + DG)} = BARK\,D + DG$, so the statement returns DG(K) unchanged (`em/regent.f:953-957`); the conversion with SCALE follows in the statements that all the forms share (`em/regent.f:1007`). The section does not record it as a defect (about 90 percent that it has no effect).
+  - Resolved: record of work done.
 - **Facts.** 327 new facts `smdg-eq-*` fix the order of the tokens of the statements cited in the subsection and in the Chapter 10 paragraph (323 cites); `tools/facts.json` has 5,634 facts. `check_doc_names.py` reports only `vol-voleqdef-valid` among the facts. The final render has 629 display equations, each with one Where block, no unresolved anchors, and 0 KaTeX errors in 2,269 math strings.
+  - Resolved: record of work done.
 - **Chapter 10.** The LESTB statements (`DBH = max[D1, DIAM] + 0.001 HK`, with the variants of the diameter at the height 4.5 feet and of SMHGDG) are in section 10.9.5 as equation 10.9.5.2, after equation 10.9.5.1 of ESGENT. The numeric checks did not run the LESTB branch. About 75 percent that the paragraph is complete for all the variants; the bullets of the SMHGDG species and of the $D_{4.5}$ replacement (BM, EC, SO, UT, WS, CI, TT) carry most of the risk.
 
 ### Small-tree height increment section (4.2.1.2.4) rewrite: tracker and open points
@@ -362,23 +362,17 @@ Plan: replace the subsection "Small-tree height equations" of `ModelStructure_FV
 #### Open points
 
 - **Tags, anchors and counts.** The new subsection `#sec-small-ht` has 38 display equations (tags 4.2.1.2.4.1 to 4.2.1.2.4.38), each with one Where block, and one table (the form map, chunk `sth-form-map`). It replaces the block "Small-tree height equations" (214 lines: the CR, KT, UT, BC and WS paragraphs, the tables `smhtgf-forms` and `smhtgf-ca-ws` with their 80 equations, and the numbered list of forms); the old literal tags 4.2.1.2.3 to 4.2.1.2.7 are gone (they were referenced only inside the removed block), 4.2.1.2.1 and 4.2.1.2.2 (the weight XWT) are kept, and the diameter tags 4.2.1.2.3.n were not renumbered. Three links `[Small-tree height equations](#sec-growing-the-small-trees)` and the keyword table link were pointed to `#sec-small-ht`; the anchor `sec-growing-the-small-trees` is kept for the paragraph on the periods of "Growth estimation and calibration", which now points to `#sec-sth-subcycle`. The document has 662 display equations, each with one Where block.
-- **BC: the SEISTHG branch is never executed.** The old text gave the equation of the species flagged by SEISTHG (constants 0.00101, 0.003254, 0.518176 and 0.62921) as a live form of the V2 zones. Entry SEISTHG of `becset.f` sets its flag to false and returns (`canada/bc/becset.f:1660-1662`), and no other definition exists in the repository, so LSPPOK is always false and every species of the V2 zones has the NI form. The section describes the branch in one sentence and gives no equation or constants for it. About 98 percent that the branch is dead code in the compiled program (the numeric check links a stub with the same body).
-- **TT: the end-of-cycle loop does not set XRHGRO and CON.** The loop that applies the random term and the weight takes XRHGRO and CON from the values that the last species of the loop of the periods left in the variables, and the CI-form statement (species 10) and the UT-form statements use them (`tt/regent.f:409-422`, `660-684`, `753`, `768-772`). About 85 percent that this is unintended; the numeric check reads the stale values from a dump.
-- **TT: species 10 applies XRHGRO and CON twice.** The period statement is `H2 = H1 + HTGRL SCALE XRHGRO CON` and the end-of-cycle statement multiplies the increment by `XRHGRO CON` again (`tt/regent.f:552`, `753`). About 70 percent unintended.
-- **TT: species 6 (AS) has the TT form but is processed in the first period only.** Line 407 skips the species 6 (and the UT and CI forms) for J of 2 or more, and the TT form has SCALE = KPER(1)/REGYR, so that the height at the end of the cycle of a species 6 record is the height after the first period (`tt/regent.f:387-395`, `407`). About 65 percent unintended.
-- **SO: the equation of the species 27 (black oak, from CA) uses PCT of the species index.** SMHTGF selects the case with `SELECT CASE(I)` where I is the species, and the basal area in larger trees of the case 27 is `((100 - PCT(I))/100) BA`, so PCT is read at the subscript of the species and not of the record (`so/smhtgf.f:54`, `234`). About 95 percent unintended: CA, OC and WS calculate BAL in REGENT from the PCT of the record and pass it to SMHTGF (`ca/regent.f:179`, `oc/regent.f:203`, `ws/regent.f:302`), and only the copy in SO calculates it inside SMHTGF from the species index. The numeric check sets PCT(27) in the driver and reproduces the equation as coded for the species 27 of SO (28 records, 0 mismatches, largest 1.4E-15); the same port with the PCT of the record fails.
-- **Chapman-Richards: the logarithm of the effective age is not guarded.** The effective age is `ALOG((1 - (C1/SI H)**(1/C4))/C2)/C3` without a test of the argument in BM (species WP), EC (WP), and SO (WP and RC) (`bm/smhtgf.f:97`, `ec/smhtgf.f:125`, `so/smhtgf.f:72`, `206`); EC for RC has the test and sets the age to 100 (`ec/smhtgf.f:159-164`). A height above the asymptote gives a negative argument and NaN under `-ffpe-trap`. About 80 percent that the test was omitted.
-- **WS: unreachable test.** `NSPC.EQ.4 .OR. NSPC.EQ.23` is inside the CASE for the species 2, 3, 7, 13 and 22 of SMHTGF (`ws/smhtgf.f:124-125`), so it is never true. About 95 percent dead code.
-- **BM: SMHTGF cases for the species 12 and 15 are not reached from REGENT.** The species 12 has POTHTG = SI/5 in REGENT, and the cases of SMHTGF for the species 12 and 15 are not called. About 85 percent dead code.
-- **CR: POTHTG uses SITEAR unclamped and RELSI from the clamped site index.** SI is limited to SITEHI and, at or below SITELO, set to SITELO + 0.5, RELSI is calculated from this SI, and the numerator of POTHTG is SITEAR of the species (`cr/regent.f:207-217`). About 70 percent unintended; the section states both.
-- **AF and SH equations of SO, CA and OC: scale of CR.** The crown ratio in percent is divided by 100 in SO and by 10 in CA and OC "as coded". About 80 percent unintended in CA and OC. The section states each variant as coded.
-- **AK and the species 12 of NC average the two increments.** The old text did not say that $(HTGR + HTG_{L})/2$ is formed before the weight for all the species of AK, for the species 12 of NC, 23 and 50 of CA and OC, 4 and 23 of WS, and 17 of HI, OP, PN and WC. About 60 percent that the average was intended for all the species of AK.
-- **RW: the weight is applied twice in HI, OP, PN and WC.** The species 17 has the average above, and the weight of the average is then XWT squared in the combination (already recorded in the diameter section for WC, PN and OP; HI has the same statements).
+  - Resolved: record of work done.
+- Code observations of this list were moved to section 15, Potential code bugs.
 - **The old text of the CI form omitted four terms.** The terms SBA BA, SRLHT RELHT, SCRSQ RCR squared and SCR RCR of the regression were not in the old text; the section gives the equation as coded (`ci/regent.f:639-641`).
+  - Resolved: record of a correction applied.
 - **The establishment model.** The statements for the call from the establishment model (LSKIPH, the interpolation of the density from TEMBA and TEMCCF in BC, the dubbing of the crown ratio) are described in the section only where they enter the height equations; the numeric checks run REGENT with LESTB false, so these branches were not run.
 - **Numeric checks.** The real `regent.f` of each of the 25 variants (and `smhtgf.f`, `htgr5.f`, `smhgdg.f`, HTCALC, BALMOD, FINDAG, CCFCAL and RDPSRT where the height block calls them) was compiled with gfortran (`-fdefault-real-8`, `-ffixed-line-length-none`), with a `WRITE` of the intermediate values before the statements of the height block (heights of the periods, density variables, stale multipliers, coefficients of the species) and stubs for the routines outside the block, and run on 840 or 980 random trees per variant (random species, heights below and above 4.5 feet, diameters, crown ratios, site index, XRHMLT, RHCON and calibration, FINT of 5, 7, 10, 13 and 15 years, and the large-tree increment given by the driver). HTG(K) after the call was compared with a Python port written from the equations of the section; the periods of the sub-cycle variants were compared period by period. CS, LS, NE, ON, SN, AK, NC, CA, OC, BM, EC, SO, CR, UT, WS, WC, PN, HI, OP, KT, IE, EM, CI, TT and BC (zones V2, V3 and SBS): 0 mismatches, largest relative difference 1.7E-14. Not covered: the random term is 0 in all runs except BC (a second run of BC with a draw of 0.3 and DGSD of 1.0 confirmed HSIGMA of 0.59 and the standard deviations of ST_COEF; the draws of 0.1, 0.2 and HSIGMA of the other variants were not exercised); the density statistics BANEXT and RDNEXT of the sub-cycle variants (the ports did not recompute them, and the tests used the dumped values where the height equations need them, so the density equations are fixed by reading and by the facts only); the branch for the establishment model; and a negative argument of the Chapman-Richards logarithm (see above).
+  - Resolved: record of work done.
 - **Facts.** 245 new facts `smht-*` fix the order of the tokens of the statements cited in the subsection (245 cites); `tools/facts.json` has 5,879 facts. `check_doc_names.py` reports only `vol-voleqdef-valid` among the facts. The final render has 662 display equations, each with one Where block, no unresolved anchors, and 0 KaTeX errors in 2,598 math strings.
+  - Resolved: record of work done.
 - **Constants.** The numbers of the old text (93 distinct) were searched in the new text; 22 were not found as such: the line numbers of the old cites (166, 170, 173, 177, 178, 180, 192, 209, 212, 259, 410, 418, 602, 1765, 1790, 2050, 2100), the four constants of the SEISTHG branch (see above), and 7.0 (DGMIN of GS and RW of CA and OC, which belongs to the diameter increment and is in section 4.2.1.2.3 of the document). 3.5 and 4.0 (XMAX of WS, CA and OC) and 0.0328084 (CMtoFT) are now given in the Where blocks.
+  - Resolved: record of work done.
 
 ### Mortality (MORTS and the distribution subroutines)
 
@@ -386,27 +380,32 @@ Text revised: "Mortality" (equations 4.2.1.4.1 to 4.2.1.4.12 of the earlier text
 
 Existing text corrected:
 - "Prognosis-type or SDI-based in all variants except OC and OP" is not true. AK uses an individual logistic survival equation, PN, WC and OP use survival equations derived from ORGANON, EM and TT combine two models by species, and BC is Prognosis-type with a BC-specific individual rate in the zones that are not V2.
+  - Resolved: record of a correction applied.
 - Subroutine SEAMRT is compiled in AK but never called. No distribution subroutine is called in AK, BC, CI, EM, IE, KT, OP, PN and WC. OC (the CA source file) and ON were missing from the VARMRT list.
+  - Resolved: record of a correction applied.
 - MORTS and the distribution subroutines do not reduce PROB; they store the dying trees in WK2, and UPDATE subtracts it.
+  - Resolved: record of a correction applied.
 - CLMORTS is not called in CS, LS, NE, SN and ON.
+  - Resolved: record of a correction applied.
 - MORTMULT multiplies the whole combined rate in the Prognosis-type model, and only the background rate in the SDI-based model. It is not applied to ORGANON mortality.
+  - Resolved: record of a correction applied.
 - OP does not fall back to SDI-based mortality; it uses the survival equations of WC and PN.
+  - Resolved: record of a correction applied.
 - The manual (Dixon 2002, section 7.3.3) describes a TWIGS-based model that has no code in MORTS of LS, CS and NE.
+  - Resolved: record of a correction applied.
 
-Code observations (not changed):
-- In the SDI-based variants the distribution total is taken from the stand total only when the last tree processed has the density related rate (RIP equals RN); otherwise the sum of the background mortality is used (`SUMTRE`, `ca/morts.f`).
-- MSBMRT uses FINT/10 for the end of cycle diameter, while NC uses FINT/5 in MORTS.
-- `ak/morts.f` has the header "VWC" and AK calls CLMORTS but links the stub in `base/exclim.f`.
-- The Prognosis-type Ra uses SQRT(D) and SQRT(BA); the form in Dixon (2002) section 7.3.1 was not compared.
-- `ak/morts.f` multiplies WK2 by the pass number, which can exceed the trees per acre of a record (capped at PROB).
+Code observations: moved to section 15, Potential code bugs.
 
 Not documented (the text states only what was read):
 - The habitat index arrays IPDG and IPDG2 (30 habitat types by 6 to 15 forests) and the potential index of each habitat type are not listed.
 - The SDI-based background coefficients (PMSC, PMD) and species group maps are not listed (array names and variants only).
 - The distribution efficiencies of VARMRT (other than CA), BMTMRT, NWCMRT, SCOMRT, TTMRT and UTMRT, and the metric equations of ON, are not described.
+  - Resolved: the efficiencies of all the distribution subroutines are described in the mortality section (paragraph on VARMRT, NWCMRT, SCOMRT, BMTMRT, TTMRT and UTMRT), with the ON equations.
 - The BC non-V2 individual rate and the ON mortality equations were not read.
+  - Resolved: both are described in the mortality section (`canada/bc/morts.f:357-386`, `508-626`; `canada/on/morts.f`).
 - Mortality interactions with dwarf mistletoe, the fire and fuels extension, and snag creation were not in scope.
 - Whether XMMULT is reset between cycles: no reset was found in MORTS.
+  - Resolved: GRINIT sets XMMULT to 1.0 for the stand (`ie/grinit.f:82`), MORTS assigns it only from a MORTMULT record (`ie/morts.f:159-178`) and no other routine assigns it except GETSTD at a restart (`pg/getstd.f:757`); the MORTS paragraph now says that a multiplier stays in effect until replaced.
 
 ### Mortality section (4.2.1.4) rewrite: tracker and open points
 
@@ -425,42 +424,50 @@ Plan: rewrite the subsection "Mortality" (heading 4.2.1.4 of `ModelStructure_FVS
 #### Open points
 
 - **Tags, anchors and counts.** The old tags 4.2.1.4.1 to 4.2.1.4.13 are gone; the section has 46 display equations (tags 4.2.1.4.1 to 4.2.1.4.46), each with one Where block, and 6 tables (variable definitions, models by variant, species multipliers of the Prognosis-type rate, BC species classes, MORTMSB fields, form of the survival equation by species); the document has 598 equations (script `check_where.py`: 0 without a Where, 0 with several, 0 duplicate tags). No text outside the section referred to the old tags. The anchors `#sec-mortality-models`, `#prognosis-type-mortality-model`, `#sdi-based-mortality-model` and `#steps-after-the-mortality-of-the-tree-records` are kept for the links of Appendix D. The tables of coefficient values (PMSC of the Prognosis-type rate, BM0 to BM5 of the survival equations, the table of the HI variant) and the table of the cases of TN10 were removed; the arrays are described by name and the TN10 cases are one equation.
+  - Resolved: record of work done.
 - **HI removed.** The HI row, sentences, coefficient table and the facts `mort-hi-form5`, `mort-hi-form6` and `mort-hi-alpha` were removed from the mortality section; the HI variant stays in the other sections, and `hi/morts.f` was not read in this batch.
+  - Resolved: record of work done.
 - **DG in MORTS is inside bark on the YR-year basis.** The old variable table said "outside bark, of the cycle". DGDRIV gives the increment inside bark on the YR basis, and GRADD scales it to the cycle after MORTS (`base/grincr.f:431-437`, `base/gradd.f:77-90`); the equations of MORTS divide by BARK to get the outside bark increment and scale it by FINT/YR themselves (YR is 10 years, and 5 in SN, NC, OC and OP). About 95 percent.
+  - Resolved: record of a correction applied.
 - **The points of the line are logarithms.** The old text said that d55 and d85 are diameters ("d85 = 1.25 d55, limited to 0.125 to 5.0"). In the code, D55M and D85M are natural logarithms of diameters: D55M is divided by -1.605 as a logarithm of the diameter, T85M uses EXP(D85M), and the line is `CEPT + SLP * ALOG(DIA0)` (`ca/morts.f:386-403`). The comments of the source call them diameters. About 95 percent that they are logarithms (the numeric comparison below runs the real routine).
-- **WC and PN: the rate above 0.999 becomes 0.001.** The old text said that the rate is not more than 0.999. The statement is `IF((1.0-RIP).LT.0.001) RIP=0.001` (`vwc/morts.f:427`), which sets a rate of more than 0.999 to 0.001, so the record almost does not die. OP does not have the statement. About 90 percent that 0.999 was intended; the text describes the code, and the comparison with the compiled routine reproduced the reset 319 times.
-- **Stale species index in the size cap of AK, WC, PN and OP.** The bark ratio of the statement of G of the size cap is `BRATIO(IS,D,HT(I))` with IS the species of the last tree record of the list, left by the first loop of MORTS; the other files use ISPC or the species of the record (`ak/morts.f:345`, `vwc/morts.f:432`, `op/morts.f:481`, `ie/morts.f:324`). The effect is small (only the condition D + G of the size cap, for trees near the limit). About 90 percent that it is unintended. The numeric comparison failed on five records of one stand until the quirk was added to the port.
+  - Resolved: record of a correction applied; the text describes the code.
+- Code observations of this list were moved to section 15, Potential code bugs.
 - **The size cap uses FINT/5 in more variants.** The old text said that the size cap uses FINT/5 in NC. It is FINT/5 in NC, OC, OP and SN, and FINT/10 in the others (`nc/morts.f`, `oc/morts.f`, `op/morts.f`, `sn/morts.f`); the same holds for G of the SDI-based model.
+  - Resolved: record of a correction applied.
 - **The logit limits.** The old text gave the limits of CI, BC and TT and sent the reader to the source files for the others. The limits are 70 in IE, KT, EM and BC (V2 zones), and in CI for the species 11 to 17 and 19, and 88.5 in CI for the other species and for PP of TT.
+  - Resolved: record of a correction applied.
 - **The protection of the best trees only in some variants.** X is multiplied by 1 - XCHECK only in AK, BC, CI, EM, IE, KT, OP, PN, TT and WC (the statements with IESTAT); the SDI-based variants and ON do not have them (counts of IESTAT in the MORTS files). The comment says 20 years after the disturbance date (`ie/morts.f:300-304`).
+  - Resolved: record of a correction applied.
 - **BC outside the V2 zones.** The equation was not in the old text. For the species 1 to 10 and 14 the rate is a table of rates by species class, class of basal area and class of diameter (arrays FMRT, 9 classes by two BEC classes); for the species 11, 12, 13 and 15 it is a logistic equation with one set of coefficients (`canada/bc/morts.f:357-386`, `508-626`). The code sets RIP to 99 for a species without a fit, so that every tree of it dies; every species of the four zones has a table or a fit, so that fallback is not reached (about 90 percent). The FMRT comment lists six species classes, the code has nine.
-- **TT: SUMTRE and the distribution.** SUMTRE is taken from the last tree record processed (`IF(RIP .EQ. RN)`); in TT the same variable holds the Prognosis-type rate of PP, so SUMTRE is 0 when PP is the last species of the list, and TTMRT then takes the sum of the per-record rates of all the species, which includes the PP records, as the total to distribute (`tt/morts.f:679-684`, `tt/ttmrt.f`). The distribution subroutines (all variants) set WK2 to 0 for every record before they distribute, so the per-record values of the species of the Prognosis-type model are replaced. About 75 percent that this is as intended; the effect depends on the stand.
-- **ON: TPHMAX and the exhausted record.** TPHMAX is 35000 x HAtoACR (86,485), and MORTS compares it with trees per acre (`canada/on/morts.f:185`, `413`, `425`), so the limit of 35,000 trees per acre of the other variants is 86,485 in ON (about 70 percent that the conversion was not intended). In VARMRT of ON, a record that is killed completely gets TEMWK2 = PROB, and in the other files PROB - WK2, so the record can receive more than its trees when it was partly killed in an earlier pass (`canada/on/varmrt.f`; about 75 percent unintended; the numeric comparison runs the real routine).
+  - Resolved: record of a correction applied.
 - **The comments of the old text that were checked.** The statement that the previous increment is 0.05 inch per year for a tree of 1.0 inch or less and 0.05(5 - D)/4 between 1.0 and 5.0 inches is as in the code for D after the minimum of 0.5 inch; the old sentence "in the first cycle, and when the previous increment is 0, and the predicted increment is more than 0.5 inch" is, in the code, (first cycle or previous increment 0) and the predicted increment above 0.5 inch (`ie/morts.f:273-274`).
+  - Resolved: record of work done.
 - **Numeric checks.** The real MORTS and distribution files were compiled with gfortran (`-fdefault-real-8`, stubs for DBCHK, OPFIND, OPGET, OPDONE, SDICAL with a given SDIMAX, CLMORTS, RDPSRT and a linear BRATIO) and compared with Python ports written from the equations of the section, on random stands. Prognosis-type MORTS (the equations of Rb, G, Ra, MORCON on the grid POT, RIPP, the species multipliers, the protection of the best trees, the size cap and SDIMAX below 5): IE 2,019, CI 1,871 and KT 1,941 values, 0 mismatches, largest relative difference 8.5E-15. SDI-based MORTS with its VARMRT-type routine and MSBMRT linked (the stand sums with DBHSDI, DBHSTAGE and the Zeide diameter, TN10 in all of its cases including the iteration of the line, the direct line, the 5 trees per acre special case and SDIMAX below 5, RN, RI with the variant differences, the iteration on D10, the size cap and the basal area check): CA 3,966, SN 3,624, NC 3,651, BM 3,638, CR 3,513, EC 3,581, SO 3,847, UT 3,724, WS 3,353, CS 3,626, LS 3,810 and NE 3,622 values, 0 mismatches, largest 2.2E-12. Survival MORTS (the six forms, the small-tree equation, the limits of the rate, the passes, with the quirk of the species index): AK 2,493, WC 2,600, PN 2,600 and OP 2,600 values, 0 mismatches, largest 5.3E-16. Distribution subroutines alone (efficiency of the 13 files and the passes): 19,429 values, 0 mismatches, largest 8.6E-13; VARMRT of ON 1,562 values, largest 3.2E-15; MSBMRT 4,401 values, largest 5.2E-16. Not run: MORTS of EM, TT, OC, ON and BC (the stand sums and the rates are written from the code and fixed by the facts `mort-eq-*`), FIXMORT (the statements are fixed by facts only), the carry-over of CEPMRT, SLPMRT and TPAMRT between cycles (the SDI test is one cycle), MORTMSB inside MORTS (QMDMSB 999; MSBMRT alone was run), CLMORTS, and the arrays IPDG and IPDG2 (the test checks that POTEN is a value of the grid POT).
+  - Resolved: record of work done.
 - **Facts.** 105 new facts `mort-eq-*` fix the order of the tokens of the statements of the section in the source files; 3 facts `mort-hi-*` were removed; `tools/facts.json` has 5,307 facts. `check_doc_names.py` reports only `vol-voleqdef-valid` among the facts.
+  - Resolved: record of work done.
 - **Constants.** The numbers of the old text (95 distinct) were searched in the new text; five were not found as such: -88.5 and -0.6001 (the minus sign is part of the expression in the new text, 88.5 and 0.6001 are present), 0.999 (replaced by the corrected statement above), 2.90 (the end of the array POT, which is now given as 0.25 + 0.05 (j - 1) for j = 1 to 54) and 45 (the number of species of HI).
+  - Resolved: record of work done.
 
 ### Crown ratio change and crown width (CROWN, GEMCR, CWIDTH, CWCALC)
 
 Corrections to the old text (applied in ModelStructure_FVS.Rmd):
 - The limit of 1 percent per year is a fraction of the crown ratio at the start of the cycle (ICR x 0.01 x FINT), not a percentage point, and it applies to a decrease as well as an increase. AK limits an increase to 3 percent and a decrease to 1 percent.
+  - Resolved: record of a correction applied.
 - The height growth limit CRMAX is not applied in KT, in EM species LL, or in the NI-type species of IE (14 species: the species with index 12 or less, 14 and 23). It is applied in all other variants, including to the ORGANON trees of OC and OP.
+  - Resolved: record of a correction applied.
 - Crown ratio is held constant for trees smaller than 3.0 inches during the cycles only in KT, EM species LL and IE NI-type species; no other variant has a threshold in the cycles (the 1.0 inch test applies only when missing crown ratios are dubbed).
+  - Resolved: record of a correction applied.
 - The NI-type species of IE are 14, not 11.
+  - Resolved: record of a correction applied.
 - RANN is used in CROWN only for a tree with a diameter of zero (Weibull branch); BACHLO with RANN appears in KT, EM, IE and BC only when missing crown ratios are dubbed with DGSD of 1.0 or more.
+  - Resolved: record of a correction applied.
 - The code has more than three model forms: Weibull, NI-type new minus old, TWIGS, crown length regressions (CR and species of CI, EM, IE, TT, UT, WS), logistic (AK and the redwood equations), and ORGANON.
+  - Resolved: record of a correction applied.
 - CWIDTH has a second loop for the dead tree records of the first cycle, processes FIXCW, and CWCALC is compiled from four files (the VIE file for 19 variants, HI, the LS file for CS, LS, NE and SN, and the ON file).
+  - Resolved: record of a correction applied.
 
-Code observations (not changed):
-- UPDATE runs before CROWN, so HT is already the end-of-cycle height in CROWN. CRMAX (HT + HTG in numerator and denominator) and the crown length equations (HF = HT + HTG) add HTG to a height that already includes it. KT backdates with H = H - HTG, which is consistent with the updated height.
-- `oc/crown.f` and `op/crown.f`: the minimum of 10 and the replacement by CRMAX are inside IF((.NOT. LORGANON) .AND. (IORG(I) .NE. 1)), which is false for every tree when LORGANON is true, so non-ORGANON trees also lose the minimum of 10 in an ORGANON run.
-- `canada/on/crown.f` reads the CRNMULT activity without assigning ISPCC = INT(PRM(1)).
-- CRNMLT, DLOW, DHI and ICFLG are local arrays set by DATA statements; they are not reset between stands in a multi-stand run (not tested).
-- The Weibull branch comments in several files say 3 inches ("DBH LESS THAN 3.0 IN ARE DUBBED HERE"), but the test is DBH less than 1.0 at the start of the projection only.
-- `vie/cwcalc.f`: in the Bechtold model 2 equations with a D squared term (for example 01702), the branch for D below MIND uses D*D, not MIND*MIND.
-- `vie/cwcalc.f`: equation 07 (Moeur) is coded but is not assigned to any species.
-- `common/CWDCOM.F77`: the comment for the user equation omits the multiplication of the second term.
+Code observations: moved to section 15, Potential code bugs.
 - The EFVS guide section 7.4 (the "three general types") was not compared.
 
 Not documented (the text states only what was read):
@@ -474,32 +481,19 @@ Not documented (the text states only what was read):
 
 Corrections made to the text: the citation of section 6.4.2 of the EFVS guide for the 60/25/15 split was replaced by the source (`base/triple.f`); FMTRIP copies tree-level fire arrays, not snag attributes; the auxiliary subroutine list was corrected (OPFIND/OPGET/OPDONE/OPDEL1/RCDSET belong to FFERT); NUMTRIP is the last cycle in which tripling can occur; the ISCT array holds (start, end) per species, not (start, count, pointer).
 
-Code observations (not changed):
-- `base/triple.f`: FOLI_BIO, ABVGRD_CARB, MERCH_CARB, CUBSAW_CARB, FOLI_CARB and CARB_FRAC are assigned at index ITRN, not ITFN, so the two new records do not receive them (about 80% a latent bug).
-- `fire/base/fmtrip.f` is called for the 0.6 weight with the third record's index and overwrites FMPROB of that record (about 70% harmless because FMMAIN/FMSDIT reset FMPROB).
-- `common/CONTRL.F77` lines 277-279 describe tripling as "ICYC 2 or less and ITRN 450 or less" (stale); the header of `base/ffert.f` says it is called by TREGRO (it is called by GRINCR).
-- FFERT: the habitat warning (ICL5 not 520 or 530) fires for nearly every stand; the 5-year-cycle warning fires when IFLEN is not 10 even if the whole cycle is covered; the species test (RELDSP(3)+RELDSP(4))/RELDEN is an index test with no RELDEN guard and is DF and GF only in IE; OPDONE is skipped when IACTK < 0.
+Code observations: moved to section 15, Potential code bugs.
 - The same ISCT description error ("start index, count, pointer") remains in the array table near line 1426 of `ModelStructure_FVS.Rmd`.
   - verification.md, section "Tree Data Reading", row 4: X, the same error.
+  - Resolved: the ISCT row of the array table now says that ISCT(MAXSP,2) holds the first and the last position of each species in IND1 (`common/CONTRL.F77:166-167`, `base/setup.f:38-40`).
 
 Gaps: whether `orgfert.f` is compiled in OC and OP (about 70%); stop/restart handling of tripled records beyond the saved LTRIP, NOTRIP and ICL4; the YR value by variant used in FFERT.
+  - Resolved in part: `organon/orgfert.f` is in no source list (`bin/FVS*_sourceList.txt`) and is described in Chapter 9 as a developer note (section "File orgfert.f"); FFERT uses the YR of the variant from the BLKDAT files (`base/ffert.f:155-166`). The stop and restart handling of tripled records remains open.
 
 ### Stand density, CCF, SDI and relative density (Chapter 4.9)
 
 Corrections made to existing text: "relative density by species" for the DENSE output (CCF by species) was changed to "crown competition factor by species" (R: Model Calibration array table and the DENSE paragraph); the RDJ definition in the IE and EM small-tree height text was changed to crown competition factor (`ie/regent.f:77,252,355`, `em/regent.f:77,237,341`: RDNEXT is documented as "RELATIVE DENSITY (CCF)" and starts at RELDEN); the BAL definition now says basal area distribution (`base/pctile.f` is applied to WK5 = D²·P); the DENSE output list in the function table now includes DR016, RELDM1, OLDBA, the point values and PTBAA, PTBALT; "Maximum SDI by species (for relative density)" was shortened to "Maximum SDI by species".
 
-Code observations (read in source; not changed):
-- `base/dense.f` comments (lines 8, 10, 221) call the CCF sums "relative density".
-- Dixon (2002) equation 7.3.2.2.1 gives SDImax = BAmax / 0.54542. `vbase/sdical.f:206-208` computes `XMAX = BAMAX/(0.5454154*TEM)` with `TEM = PMSDIU/100`, so the code also divides by the PMSDIU proportion (0.85 by default). The inverse, `BAMAX = XMAX*0.5454154*PMSDIU`, is at line 204.
-- Dixon (2002) section 7.1.2 states that recent mortality records enter the backdated density with PROB scaled by the period ratio. `base/dense.f` sums only records listed in ISCT/IND1 (live records) and loads WK3 for records IREC2 to MAXTRE without summing them. Where recent mortality enters the density sums was not traced.
-- `DR016` in `base/dense.f:185,251` sums only records with D at or above DBHSDI in the numerator but divides by TPROB, which includes all records. DBHSDI is set to 0 in every `grinit.f` and no keyword or restart array sets it (grep of `.f` and `.F77`), although `CONTRL.F77` describes it as a user breakpoint.
-- LFIXSD is set in `base/sdichk.f:102` and `metric/base/sdichk.f:108` and is otherwise only saved in `pg/putstd.f:391` and restored in `pg/getstd.f:386`; the `VARCOM.F77` description is blank.
-- The header of `vbase/sdical.f` lists the DGF callers as CR, EM, IE, TT, UT and WS; `CALL SDICAL` is also in `dgf.f` of AK, CA, HI, NC, OC, OP, PN, WC and (a second call) WS.
-- `vbase/sdical.f` uses 0.0054542 for basal area (lines 123, 143) while DENSE and PTBAL use 0.005454154; EC, HI, OP, PN and WC SITSET set BAMAX with 0.54542.
-- SITSET sets BAMAX from BAMAXA (CI, EM, IE, KT) or from SDIDEF (EC, HI, OP, PN, WC) while LBAMAX is false; SDICAL then replaces it from SDIMAX each time it is called. In `vbase/sdical.f:204` PMSDIU is still a percent when DGF calls SDICAL before SDICHK converts it (`base/sdichk.f:51-52`); no reader of the variable BAMAX was found between those calls (readers: MORTS files, `ci/crown.f:219`, `tt/crown.f:181`; text search of `.f` and `.F77` only).
-- CCFCAL forms without the 0.001 floor at D of 0.1 or less: KT (all species), EM species 5, IE species 1 to 12, 14 and 23, CI species 1 to 10 and 18, EC species 11, 13 to 15, 17 to 30 and 32 (linear form). TT species 10 keeps the power curve at D of 0.1 or less while TT species 15 and 18 return 0.001. `ls/ccfcal.f` ignores MODE; `bm/ccfcal.f` returns CRWDTH = 0 in MODE 2 (code commented out); `ca/ccfcal.f` computes CCFT from the R5 crown width in every forest, including those whose CRWDTH comes from R6CRWD.
-- In DENSE the PCT array comes from the first (backdated) pass while PTBAL and WK5 come from the second pass, so during calibration PCT and PTBALT refer to different diameters.
-- `base/dense.f` backdating: records with G above D are excluded from BAGR in the first loop (line 105) but are set to G = D in the second loop (line 124).
+Code observations: moved to section 15, Potential code bugs.
 
 Gaps (not documented in the section): the values of the SDICON, BAMAXA, R4SDI, R5SDI, C5, C6, FMSDI and RD1 to RDB coefficient arrays (cited by name and line only); CLMAXDEN equations (climate extension); BC and ON CCFCAL/SITSET internals beyond the lines cited; the ORGANON density code in OC and OP; RELSDI forms in the crown routines and the stagnation multiplier of TT and UT (only CR was read for SDIMAX use); thinning (CUTS, CUTSTK) and output (DISPLY, database, event monitor) uses of the density values; the use of CCFCAL from CRATET and the REGENT routines.
 
@@ -1567,6 +1561,160 @@ Open:
 - Code comment conflict: `svsnage.f` says snags under 1 inch are removed in SVOUT; SVOUT keeps them and drops a snag only when its height reaches 0.
 - In `fmsvout.f` the blocks that subtract fallen-snag volume from the CWD pools are disabled (`if (i.lt.0)`); the SVCWD header still describes a subtraction of fallen snag volumes.
 - Not added to the text: `YHFHTH`, `YHFHTS`, `HRATE` defaults in `svinit.f` are used only to back-date heights of snags in the initial treelist and the code comment says they are not valid for most other variants.
+
+## 15. Potential code bugs
+
+Code observations that may be errors in the FVS code, not in `ModelStructure_FVS.Rmd`. The items were moved here without changes to their wording; the heading of each group names the section they came from.
+
+### From section 2: Height-diameter calibration and height dubbing (CRATET)
+
+- The Region 5 site index equation in WS (live and dead species lists differ, and R5SI and SC may be stale in the dead-tree loop).
+- CI: `IABF` is not set when fewer than 3 trees of species 15 are available.
+- SO: HTT2 is 0.0 for many species, so the calibration sum and the dubbing equation use different slopes.
+- CR: the comment says the Black Hills logistic is used if calibration occurred; the code uses it when IABFLG is 1.
+- CA and OC: the BLKDAT comment says HT1 and HT2 apply to trees of 5.0 inches and larger; CRATET uses 3.0 inches.
+- ON: AX and BX are calculated in CRATET and not used in an equation there.
+
+### From section 2: Crown ratio dubbing (CROWN, DUBSCR, CRATET)
+
+- `em/regent.f` line 1039 calls DUBSCR with 8 arguments, and `em/dubscr.f` declares 6. `ie/regent.f` and `ie/dubscr.f` match.
+- `canada/on/crown.f` has no assignment of `ISPCC` for CRNMULT (other variants assign it after `OPDONE`).
+- `tt/crown.f` evaluates `TPCCF=PCCF(IITRE)` before `IITRE=ITRE(I)` in the dead tree loop (UT and SO assign `IITRE` first).
+- `ci/crown.f` and `ie/crown.f` limit `RMAI` where `RMAILM` appears to be intended (`IF(RMAILM .GT. 128.0)RMAI=128.0`).
+- The headers of `bm/dubscr.f`, `so/dubscr.f`, `tt/dubscr.f`, `ut/dubscr.f` and `ws/dubscr.f` give a 5.0 inch threshold and `wc/crown.f`, `bm/crown.f`, `ec/crown.f` and `nc/crown.f` give 3 inches; the code uses 1.0 inch.
+- `canada/bc/crown.f` has a comment that a bug fails to calculate ICR in the change calculation, and the block is commented out.
+- In OC and OP, the lower bounds of 10 percent and CRMAX in CROWN are inside a test of `.NOT.LORGANON`, so they are skipped when ORGANON is on (the default).
+- `base/intree.f` has a comment that crown ratios of trees under 3 inches are set to zero in CRATET; no such code was found.
+
+### From section 2: Growth calibration (DGDRIV, REGENT), randomization and multipliers
+
+- The height calibration term HCOR attenuates toward half of the diameter calibration term; when the species has no diameter calibration the goal is 0. HCOR is attenuated only when LDGCAL is true.
+- In `ci/regent.f` and `tt/regent.f` SCALE3 is selected with `SELECT CASE (ISPC)` before the species loop, where ISPC is not defined.
+- `COR2` is used with `LOG(COR2)` unguarded in some DGF routines (ie, ci, em, tt, ut, ws, ec, so, hi); a value of 0 was not tested.
+- NC has YR of 5 in `nc/blkdat.f` and FINT of 10 in `nc/grinit.f`.
+- DGBND results are overwritten in the last loop of `wc/dgdriv.f` and `hi/dgdriv.f`.
+
+### From section 3: Diameter increment sequence (Growth, Update and Stop point 5 sections)
+
+- The `DGDRIV` header comment says `DGF` loads `WK3`; the code uses `WK2`.
+
+### From section 3: Diameter increment sequence (Growth, Update and Stop point 5 sections): REGENT, DGBND and DGDRIV compared across the variants (second pass)
+
+- SO `REGENT`: for species 9 and 27, after the averaging `GO TO 23` skips the `CALL DGBND` that every other path reaches, so the size limit is not applied to those species in the cycle calculation.
+- WS `REGENT`, species 41: the increment is not converted to the `YR` basis (no `DDS*SCALE2` step), whereas the other species are. `GRADD` then scales it by `FINT/YR`. This matters only when the cycle length differs from `YR` (about 80 percent that the omission is unintended).
+- CS, LS, NE and ON `REGENT`: the averaged increment is given a minimum of 0.1 (`IF(DGGR .LT. .1) DGGR = .1`) and a negative increment becomes 0.1, so trees in the averaging range cannot have an increment below 0.1 on the `YR` basis.
+- The comments in CI and TT `REGENT` say the increment is scaled back to a `FINT`-year basis in `UPDATE`; the scaling is in `GRADD`. Comments in BM, EC and other files say "10-YR" where the basis is `YR` (5 years in NC, OC, OP and SN).
+- AK `REGENT` uses a local array named `DGMAX` as the diameter threshold; other variants use `DGMAX` for a maximum increment.
+- NC `REGENT` tests `IF(DG(K).LT.0.) DG(K)=0.` before `DGSM` is computed; the test appears to be on the wrong variable (no effect expected).
+- `DGBND` in ON: the argument `DBH` is reset to 150 when it is larger, which changes the caller's value (not checked for effect).
+  - Checked: every caller passes the DBH of the tree record (`canada/on/dgdriv.f:219`, `262-264`, `725`; `canada/on/regent.f:393`; `canada/on/rgntsw.f:411`), so `canada/on/dgbnd.f:12` sets the DBH of a record larger than 150 to 150.
+
+### From section 3: Large-tree diameter and height increment, small-tree height increment (DGF, AUTCOR, DGSCOR, HTGF, REGENT, SMHTGF, SMHGDG)
+
+- WC, PN and OP (species RW): `wc/regent.f` applies the large and small tree weight twice (the weight inside the RW block, and again in the statement after it), so the large-tree weight of RW is XWT squared. `ca/regent.f`, `oc/regent.f` and `ws/regent.f` apply it once for the same species.
+- `ws/dgf.f`: the DDSMAX bound is coded after WK2(I) is assigned, so it has no effect.
+- IE, CI, EM and UT tripling branches of DGDRIV test DG(I) (the original record) for the 1.33 limit and assign the result to the tripled record.
+- `ec/htgf.f`: for the species of the WC case, when HT is above HTMAX and below HTMAX2 the code branches to label 161 with HTG of zero. The source comment says that the normal calculation should follow.
+- `cr/gemdg.f`: DFSWPP of the southwest mixed conifer ponderosa pine branch uses DP, not DPP, in the squared logarithm term. The default case of the species select (ln(DDS) of -9.21) is not reachable because all 38 species have a case.
+- The DGDRIV comment "covariance is zero in the first cycle" disagrees with AUTCOR, which is called with the previous cycle length and gives a nonzero covariance.
+- `hi/blkdat.f` has a species list of 45 entries that starts with the same codes as the PN list.
+- In CI the HTGF equation of species MC is computed, but the source comment says that MC and WJ get their height growth from REGENT.
+
+### From section 3: Large-tree diameter increment section (4.2.1.1.1) rewrite: tracker and open points
+
+- **WS: the default equation differs from the equation of the other species.** The default equation has no term DGBAL x BAL, which the equation of the species LP, WB, PM, KP, FP, CP, LM, GP, WE, WJ, UJ and CJ has, and HOAVH has no maximum of 1.5 in it; the equation of the species LP, WB and others caps it (`ws/dgf.f:641-751`). About 60 percent that the omission of the cap is unintended; the effect appears only for trees taller than 1.5 times the average height of the stand.
+- **BM: HOAVH is computed and not used.** BM computes HOAVH, caps it at 1.5 and sets it to 1.0 when IPCCF is below 100, and no statement of the file uses it (`bm/dgf.f:406-408`; the only other match of the name is the declaration at line 94). About 90 percent that it is a remnant of an earlier equation.
+- **CS and LS: the limit of QMDGE5 is applied in place.** DGF assigns QMDGE5 once for the stand and the limits by species change the variable itself, so after a tree of a species with a limit (for example 12 inches for the species 50 of CS) the smaller value stays for the trees of the species that follow in the loop (`cs/dgf.f:460-478`; `ls/dgf.f:382-399`). The increment of a tree then depends on the order of the species. About 85 percent that a local copy was intended. The text describes the code.
+- **CS and LS: RELDBHSQ is D squared divided by QMDGE5.** The name suggests the square of the relative diameter; the code divides by QMDGE5, not by its square (`cs/dgf.f:501`; `ls/dgf.f:407`). The header of LS states the same form (`ls/dgf.f:88`), so about 70 percent that it is as fitted.
+- **ON: BARK of the last tree.** DGF computes BARK in the first loop and the final loop that assigns WK2 does not compute it again, so each tree uses the bark ratio of the last tree that the first loop processed (`canada/on/dgf.f:362-363`, `545-568`). About 90 percent that this is unintended. The hybrid correction of the hardwoods (Penner, 2020) is switched off by `LHYBRID = .FALSE.` with the comment "temporarily disable the hybrid model for BlueSource 09-Mar-2022" (`canada/on/dgf.f:393-543`).
+- **BC: the zones other than ICH, IDF, SBS and SBPS take the logarithm twice.** With LV2ATV true the equation gives ln(DDS) (`canada/bc/dgf.f:1938-1941`), and the statements that follow take the maximum of it and 0.001 and then the logarithm again (`canada/bc/dgf.f:1992-1995`; the comment says "temporary: during SBS fit"). About 85 percent that the double logarithm is a defect, and any ln(DDS) at or below 0.001 becomes ln(0.001) = -6.91.
+- **BC: no DG for the species 11 and 15 outside ICH and IDF.** The branch for the zones with LV2ATV false assigns DDS for the species 11 and 15 only in IDF and in ICH (`canada/bc/dgf.f:1948-1964`); in SBS and SBPS the value of the previous tree stays (about 90 percent that the code reads as described; about 50 percent that a stand of SBS or SBPS with birch or other hardwood occurs in a run).
+- **BC: BRATIO with the diameter in centimeters.** The first branch calls BRATIO(species, D, 0) with D in centimeters (`canada/bc/dgf.f:1986-1995`). If BRATIO expects inches, the bark ratio is that of a tree 2.54 times larger (about 70 percent; the effect on ln(DDS) is small).
+
+### From section 3: Large-tree height increment section (4.2.1.1.2) rewrite: tracker and open points
+
+- **BC has no 0.1-foot floor before the size cap.** The old text gave a minimum of 0.1 foot "when the limit is applied" for all variants; the BC statements apply the cap without the floor (`canada/bc/htgf.f:1656-1659`). About 85 percent that the omission is unintended, because V3HTG can return 0 for a species with no coefficients in the zone (LTH%FIT false), so HTG is then 0.
+- **FINDAG: the flatness test is dead code.** The loop has a third test (a curve that has flattened), but the logical variable INCRNG is set to 0 at the start of each pass of the loop, so the test cannot be true (`wc/findag.f:80`, `107-119`). The old text said that FINDAG stops at 2.0 feet or when the curve height is exceeded; the new text drops the dead test and states that it is dead. About 90 percent that the files of the other variants that use the same loop are the same (not each file was compared).
+- **EM: the crown ratio modifier is 1.** HTGF of EM assigns C1MOD = 1.117148 and C2MOD = -4.26558 and then sets CRMOD to 1.0, so the constants are not used (`em/htgf.f:128-131`, `185-218`). About 90 percent that this is a remnant of an earlier equation.
+- **GEMHT: the second call for IMODTY = 3 is not used.** For the Black Hills ponderosa pine type GEMHT returns the height after the growth of the age interval, HTGF sets HHE1 to the height of the tree and HHE2 to the value returned by the first call, so the second call does not enter the result (`cr/gemht.f:91-130`, `cr/htgf.f:233-236`). About 80 percent that this is as designed (a type that needs one call).
+- **ON: the second height-diameter model is not reachable.** HTONT has a second model (Sharma and Parton) for the species with OSPMAP_SP different from 0; the array is 0 for all the species, and BALMOD of ON sets GM to 1 and returns (`canada/on/htont.f:59-67`, `150-153`; `canada/on/balmod.f:21-22`). About 90 percent that both are stubs for later work.
+- **WS default equation: the DG factor.** For DG below 1 and DBH above 30 the increment is multiplied by DG (`ws/htgf.f:868`). The multiplication lowers the increment of large trees with little diameter growth and is not described in the source comments. About 60 percent that it is as fitted; no comment explains it.
+
+### From section 3: Small-tree diameter increment section (4.2.1.2.3) rewrite: tracker and open points
+
+- **DG(K) of the fallback is assigned but the conversion uses a stale variable (NC and AK).** In both files the fallback `0.2 HTG BARK XRDGRO` is assigned to DG(K), and the statements that follow convert DGSM, which keeps the value of the previous tree record (`nc/regent.f:290-297`, `305-317`; `ak/regent.f:414-432`). About 85 percent that the fallback was meant to be converted and weighted as in the main case. The test `IF(DG(K).LT.0.)` of NC is on the wrong variable for the same reason. The documented equation is the case without the fallback; the fallback was not among the cases of the numeric checks of these two files (the stale value depends on the order of the records).
+- **The conversion is applied twice for the regression species of SO (15, 19 to 23, 25, 26, 28 to 31 and 33), and for the TT-form species of CI and TT.** The first conversion is inside the statements of the relation and the second in the statements that all the species share (`so/regent.f:630-631`, `687-688`; `ci/regent.f:1138-1143`, `1242-1254`; `tt/regent.f:934-939`, `1035-1046`). The second conversion applies the scale factor to a value that is already on the YR basis; the effect is zero only when SCALE2 is 1. About 80 percent that a single conversion was meant. The equations of the section show both conversions, and the numeric checks reproduce the double conversion.
+- **Stale BARK in the CR and UT forms of IE and EM, in the UT cases of TT (4, 11, 12, 14, 15 and 18) and in the CIVAR fallback of CI.** BARK is assigned after the increment of the record (`ie/regent.f:445`, `975`, `1001`; `em/regent.f:422`, `1001`, `1030`; `tt/regent.f:1035`) but the first calculation of G uses it before (`ie/regent.f:961`, `em/regent.f:990`, `tt/regent.f:1022`), so G of a record uses the bark ratio of the previous record. About 90 percent that this is an ordering defect and not intended. With the real BRATIO the port of the section differs from the code in these forms, with the largest difference 9E-3 inch (see the numeric checks); with a constant BARK of 0.85 the difference is 0.
+- **EC lines 416 and 417.** `IF(DK .LT. DK) DKK=DK+.01` compares the variable with itself and is never true, and `IF(DKK .LT. 0.0) DK=D` sets DK, not DKK (`ec/regent.f:416-417`). About 90 percent that the first test was meant to compare the diameter at HK with the diameter at H. The records concerned are those for which the relation gives a diameter at HK that is lower than the diameter at H.
+- **EM species 5 uses H1 in the NI form.** RELH is calculated with the height H1 of the loop of the periods in place of H (`em/regent.f:868`). About 70 percent unintended.
+- **EM species of the EMVAR form use WK3.** HK is the height WK3 of the loop of the periods, and not H + HTG(K) of the cycle (`em/regent.f:878-880`). About 60 percent that this is intended (the periods are the calculation unit of EM).
+- **EM TT and EMVAR forms have no lower bound.** A negative difference of the diameters gives a negative argument of the square root, and NaN under `-ffpe-trap` (`em/regent.f:953-957`). About 85 percent that a bound like the one of CI and TT was omitted. The harness does not produce a negative difference.
+- **IE TT form: XRDGRO is applied twice.** WK5 of the last period already contains XRDGRO (`ie/regent.f:630`) and the equation multiplies the difference by XRDGRO again (`ie/regent.f:918-933`). The first loop of the periods, in which WK5 is not yet calculated, was not tested. About 75 percent that a single application was meant.
+- **WC, OP and HI fallback overwrites DBH(K).** When D is negative or DG(K) is negative, the statements assign `DG(K)=HTG(K)*0.2*BARK*XRDGRO` and `DBH(K)=D+DG(K)` (`wc/regent.f:398-400`, `op/regent.f:418`, `hi/regent.f:401`); DG(K) is then converted, and the floor DIAM and DGBND use the changed DBH(K) (`wc/regent.f:423-435`, `456`). About 75 percent that the assignment of DBH(K) was not intended. The fallback was not among the cases of the numeric checks of WC, PN and OP.
+- **The XMAX gate.** A record at or above the array XMAX is skipped by the small-tree model. XMAX is below the threshold diameter only for the species 2 and 5 of BM (2.0 inches) and the species 5 of SO (2.0 inches), so that for these species the large-tree increment is kept from 2.0 inches (`bm/regent.f:129-130`, `so/regent.f:109-114`). The first port of BM without the gate failed on these species; the section states the gate. About 80 percent that the lower XMAX is intended.
+- **The fallback of CS, LS, NE and ON is not converted nor weighted.** For D0 or D1 negative, G = 0.2 HTG BARK XRDGRO is used as the increment and `DKK = D + DG` is set (`cs/regent.f:359-361`). About 60 percent that this is intended.
+
+### From section 3: Small-tree height increment section (4.2.1.2.4) rewrite: tracker and open points
+
+- **BC: the SEISTHG branch is never executed.** The old text gave the equation of the species flagged by SEISTHG (constants 0.00101, 0.003254, 0.518176 and 0.62921) as a live form of the V2 zones. Entry SEISTHG of `becset.f` sets its flag to false and returns (`canada/bc/becset.f:1660-1662`), and no other definition exists in the repository, so LSPPOK is always false and every species of the V2 zones has the NI form. The section describes the branch in one sentence and gives no equation or constants for it. About 98 percent that the branch is dead code in the compiled program (the numeric check links a stub with the same body).
+- **TT: the end-of-cycle loop does not set XRHGRO and CON.** The loop that applies the random term and the weight takes XRHGRO and CON from the values that the last species of the loop of the periods left in the variables, and the CI-form statement (species 10) and the UT-form statements use them (`tt/regent.f:409-422`, `660-684`, `753`, `768-772`). About 85 percent that this is unintended; the numeric check reads the stale values from a dump.
+- **TT: species 10 applies XRHGRO and CON twice.** The period statement is `H2 = H1 + HTGRL SCALE XRHGRO CON` and the end-of-cycle statement multiplies the increment by `XRHGRO CON` again (`tt/regent.f:552`, `753`). About 70 percent unintended.
+- **TT: species 6 (AS) has the TT form but is processed in the first period only.** Line 407 skips the species 6 (and the UT and CI forms) for J of 2 or more, and the TT form has SCALE = KPER(1)/REGYR, so that the height at the end of the cycle of a species 6 record is the height after the first period (`tt/regent.f:387-395`, `407`). About 65 percent unintended.
+- **SO: the equation of the species 27 (black oak, from CA) uses PCT of the species index.** SMHTGF selects the case with `SELECT CASE(I)` where I is the species, and the basal area in larger trees of the case 27 is `((100 - PCT(I))/100) BA`, so PCT is read at the subscript of the species and not of the record (`so/smhtgf.f:54`, `234`). About 95 percent unintended: CA, OC and WS calculate BAL in REGENT from the PCT of the record and pass it to SMHTGF (`ca/regent.f:179`, `oc/regent.f:203`, `ws/regent.f:302`), and only the copy in SO calculates it inside SMHTGF from the species index. The numeric check sets PCT(27) in the driver and reproduces the equation as coded for the species 27 of SO (28 records, 0 mismatches, largest 1.4E-15); the same port with the PCT of the record fails.
+- **Chapman-Richards: the logarithm of the effective age is not guarded.** The effective age is `ALOG((1 - (C1/SI H)**(1/C4))/C2)/C3` without a test of the argument in BM (species WP), EC (WP), and SO (WP and RC) (`bm/smhtgf.f:97`, `ec/smhtgf.f:125`, `so/smhtgf.f:72`, `206`); EC for RC has the test and sets the age to 100 (`ec/smhtgf.f:159-164`). A height above the asymptote gives a negative argument and NaN under `-ffpe-trap`. About 80 percent that the test was omitted.
+- **WS: unreachable test.** `NSPC.EQ.4 .OR. NSPC.EQ.23` is inside the CASE for the species 2, 3, 7, 13 and 22 of SMHTGF (`ws/smhtgf.f:124-125`), so it is never true. About 95 percent dead code.
+- **BM: SMHTGF cases for the species 12 and 15 are not reached from REGENT.** The species 12 has POTHTG = SI/5 in REGENT, and the cases of SMHTGF for the species 12 and 15 are not called. About 85 percent dead code.
+- **CR: POTHTG uses SITEAR unclamped and RELSI from the clamped site index.** SI is limited to SITEHI and, at or below SITELO, set to SITELO + 0.5, RELSI is calculated from this SI, and the numerator of POTHTG is SITEAR of the species (`cr/regent.f:207-217`). About 70 percent unintended; the section states both.
+- **AF and SH equations of SO, CA and OC: scale of CR.** The crown ratio in percent is divided by 100 in SO and by 10 in CA and OC "as coded". About 80 percent unintended in CA and OC. The section states each variant as coded.
+- **AK and the species 12 of NC average the two increments.** The old text did not say that $(HTGR + HTG_{L})/2$ is formed before the weight for all the species of AK, for the species 12 of NC, 23 and 50 of CA and OC, 4 and 23 of WS, and 17 of HI, OP, PN and WC. About 60 percent that the average was intended for all the species of AK.
+- **RW: the weight is applied twice in HI, OP, PN and WC.** The species 17 has the average above, and the weight of the average is then XWT squared in the combination (already recorded in the diameter section for WC, PN and OP; HI has the same statements).
+
+### From section 3: Mortality (MORTS and the distribution subroutines)
+
+- In the SDI-based variants the distribution total is taken from the stand total only when the last tree processed has the density related rate (RIP equals RN); otherwise the sum of the background mortality is used (`SUMTRE`, `ca/morts.f`).
+- MSBMRT uses FINT/10 for the end of cycle diameter, while NC uses FINT/5 in MORTS.
+- `ak/morts.f` has the header "VWC" and AK calls CLMORTS but links the stub in `base/exclim.f`.
+- The Prognosis-type Ra uses SQRT(D) and SQRT(BA); the form in Dixon (2002) section 7.3.1 was not compared.
+- `ak/morts.f` multiplies WK2 by the pass number, which can exceed the trees per acre of a record (capped at PROB).
+
+### From section 3: Mortality section (4.2.1.4) rewrite: tracker and open points
+
+- **WC and PN: the rate above 0.999 becomes 0.001.** The old text said that the rate is not more than 0.999. The statement is `IF((1.0-RIP).LT.0.001) RIP=0.001` (`vwc/morts.f:427`), which sets a rate of more than 0.999 to 0.001, so the record almost does not die. OP does not have the statement. About 90 percent that 0.999 was intended; the text describes the code, and the comparison with the compiled routine reproduced the reset 319 times.
+- **Stale species index in the size cap of AK, WC, PN and OP.** The bark ratio of the statement of G of the size cap is `BRATIO(IS,D,HT(I))` with IS the species of the last tree record of the list, left by the first loop of MORTS; the other files use ISPC or the species of the record (`ak/morts.f:345`, `vwc/morts.f:432`, `op/morts.f:481`, `ie/morts.f:324`). The effect is small (only the condition D + G of the size cap, for trees near the limit). About 90 percent that it is unintended. The numeric comparison failed on five records of one stand until the quirk was added to the port.
+- **TT: SUMTRE and the distribution.** SUMTRE is taken from the last tree record processed (`IF(RIP .EQ. RN)`); in TT the same variable holds the Prognosis-type rate of PP, so SUMTRE is 0 when PP is the last species of the list, and TTMRT then takes the sum of the per-record rates of all the species, which includes the PP records, as the total to distribute (`tt/morts.f:679-684`, `tt/ttmrt.f`). The distribution subroutines (all variants) set WK2 to 0 for every record before they distribute, so the per-record values of the species of the Prognosis-type model are replaced. About 75 percent that this is as intended; the effect depends on the stand.
+- **ON: TPHMAX and the exhausted record.** TPHMAX is 35000 x HAtoACR (86,485), and MORTS compares it with trees per acre (`canada/on/morts.f:185`, `413`, `425`), so the limit of 35,000 trees per acre of the other variants is 86,485 in ON (about 70 percent that the conversion was not intended). In VARMRT of ON, a record that is killed completely gets TEMWK2 = PROB, and in the other files PROB - WK2, so the record can receive more than its trees when it was partly killed in an earlier pass (`canada/on/varmrt.f`; about 75 percent unintended; the numeric comparison runs the real routine).
+
+### From section 3: Crown ratio change and crown width (CROWN, GEMCR, CWIDTH, CWCALC)
+
+- UPDATE runs before CROWN, so HT is already the end-of-cycle height in CROWN. CRMAX (HT + HTG in numerator and denominator) and the crown length equations (HF = HT + HTG) add HTG to a height that already includes it. KT backdates with H = H - HTG, which is consistent with the updated height.
+- `oc/crown.f` and `op/crown.f`: the minimum of 10 and the replacement by CRMAX are inside IF((.NOT. LORGANON) .AND. (IORG(I) .NE. 1)), which is false for every tree when LORGANON is true, so non-ORGANON trees also lose the minimum of 10 in an ORGANON run.
+- `canada/on/crown.f` reads the CRNMULT activity without assigning ISPCC = INT(PRM(1)).
+- CRNMLT, DLOW, DHI and ICFLG are local arrays set by DATA statements; they are not reset between stands in a multi-stand run (not tested).
+- The Weibull branch comments in several files say 3 inches ("DBH LESS THAN 3.0 IN ARE DUBBED HERE"), but the test is DBH less than 1.0 at the start of the projection only.
+- `vie/cwcalc.f`: in the Bechtold model 2 equations with a D squared term (for example 01702), the branch for D below MIND uses D*D, not MIND*MIND.
+- `vie/cwcalc.f`: equation 07 (Moeur) is coded but is not assigned to any species.
+- `common/CWDCOM.F77`: the comment for the user equation omits the multiplication of the second term.
+
+### From section 3: Record tripling and fertilizer (Chapter 4.3)
+
+- `base/triple.f`: FOLI_BIO, ABVGRD_CARB, MERCH_CARB, CUBSAW_CARB, FOLI_CARB and CARB_FRAC are assigned at index ITRN, not ITFN, so the two new records do not receive them (about 80% a latent bug).
+- `fire/base/fmtrip.f` is called for the 0.6 weight with the third record's index and overwrites FMPROB of that record (about 70% harmless because FMMAIN/FMSDIT reset FMPROB).
+- `common/CONTRL.F77` lines 277-279 describe tripling as "ICYC 2 or less and ITRN 450 or less" (stale); the header of `base/ffert.f` says it is called by TREGRO (it is called by GRINCR).
+- FFERT: the habitat warning (ICL5 not 520 or 530) fires for nearly every stand; the 5-year-cycle warning fires when IFLEN is not 10 even if the whole cycle is covered; the species test (RELDSP(3)+RELDSP(4))/RELDEN is an index test with no RELDEN guard and is DF and GF only in IE; OPDONE is skipped when IACTK < 0.
+
+### From section 3: Stand density, CCF, SDI and relative density (Chapter 4.9)
+
+- `base/dense.f` comments (lines 8, 10, 221) call the CCF sums "relative density".
+- Dixon (2002) equation 7.3.2.2.1 gives SDImax = BAmax / 0.54542. `vbase/sdical.f:206-208` computes `XMAX = BAMAX/(0.5454154*TEM)` with `TEM = PMSDIU/100`, so the code also divides by the PMSDIU proportion (0.85 by default). The inverse, `BAMAX = XMAX*0.5454154*PMSDIU`, is at line 204.
+- Dixon (2002) section 7.1.2 states that recent mortality records enter the backdated density with PROB scaled by the period ratio. `base/dense.f` sums only records listed in ISCT/IND1 (live records) and loads WK3 for records IREC2 to MAXTRE without summing them. Where recent mortality enters the density sums was not traced.
+- `DR016` in `base/dense.f:185,251` sums only records with D at or above DBHSDI in the numerator but divides by TPROB, which includes all records. DBHSDI is set to 0 in every `grinit.f` and no keyword or restart array sets it (grep of `.f` and `.F77`), although `CONTRL.F77` describes it as a user breakpoint.
+- LFIXSD is set in `base/sdichk.f:102` and `metric/base/sdichk.f:108` and is otherwise only saved in `pg/putstd.f:391` and restored in `pg/getstd.f:386`; the `VARCOM.F77` description is blank.
+- The header of `vbase/sdical.f` lists the DGF callers as CR, EM, IE, TT, UT and WS; `CALL SDICAL` is also in `dgf.f` of AK, CA, HI, NC, OC, OP, PN, WC and (a second call) WS.
+- `vbase/sdical.f` uses 0.0054542 for basal area (lines 123, 143) while DENSE and PTBAL use 0.005454154; EC, HI, OP, PN and WC SITSET set BAMAX with 0.54542.
+- SITSET sets BAMAX from BAMAXA (CI, EM, IE, KT) or from SDIDEF (EC, HI, OP, PN, WC) while LBAMAX is false; SDICAL then replaces it from SDIMAX each time it is called. In `vbase/sdical.f:204` PMSDIU is still a percent when DGF calls SDICAL before SDICHK converts it (`base/sdichk.f:51-52`); no reader of the variable BAMAX was found between those calls (readers: MORTS files, `ci/crown.f:219`, `tt/crown.f:181`; text search of `.f` and `.F77` only).
+- CCFCAL forms without the 0.001 floor at D of 0.1 or less: KT (all species), EM species 5, IE species 1 to 12, 14 and 23, CI species 1 to 10 and 18, EC species 11, 13 to 15, 17 to 30 and 32 (linear form). TT species 10 keeps the power curve at D of 0.1 or less while TT species 15 and 18 return 0.001. `ls/ccfcal.f` ignores MODE; `bm/ccfcal.f` returns CRWDTH = 0 in MODE 2 (code commented out); `ca/ccfcal.f` computes CCFT from the R5 crown width in every forest, including those whose CRWDTH comes from R6CRWD.
+- In DENSE the PCT array comes from the first (backdated) pass while PTBAL and WK5 come from the second pass, so during calibration PCT and PTBALT refer to different diameters.
+- `base/dense.f` backdating: records with G above D are excluded from BAGR in the first loop (line 105) but are set to G = D in the second loop (line 124).
 
 ## Earlier location of each section
 

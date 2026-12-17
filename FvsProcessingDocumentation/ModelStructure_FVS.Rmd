@@ -571,8 +571,7 @@ update_arrays <- data.frame(
     "BFV()",
     "MCFV()",
     "WK6()",
-    "OMORT(,,)",
-    "ONTCUR(,,)",
+    "OMORT()",
     "FINT",
     "IMC()"
   ),
@@ -588,7 +587,6 @@ update_arrays <- data.frame(
     "ARRAYS",
     "ARRAYS",
     "OUTCOM",
-    "OUTCOM",
     "PLOT",
     "ARRAYS"
   ),
@@ -603,8 +601,7 @@ update_arrays <- data.frame(
     "REAL(MAXTRE)",
     "REAL(MAXTRE)",
     "REAL(MAXTRE)",
-    "REAL(2,3,MAXSP)",
-    "REAL(2,3,MAXSP)",
+    "REAL(7)",
     "REAL",
     "INTEGER(MAXTRE)"
   ),
@@ -615,7 +612,6 @@ update_arrays <- data.frame(
     "INPUT",
     "INPUT/OUTPUT",
     "INPUT",
-    "OUTPUT",
     "OUTPUT",
     "OUTPUT",
     "OUTPUT",
@@ -635,8 +631,7 @@ update_arrays <- data.frame(
     "Board foot volume per tree (Scribner)",
     "Merchantable cubic foot volume per tree",
     "Mortality volume (cubic feet)",
-    "Accumulated mortality by size/species",
-    "Current stand totals by size/species",
+    "Mortality volume per acre per year with its distribution: positions 1 to 5 are the diameters at the 90, 70, 50, 30 and 10 percentile points, position 6 the largest diameter and position 7 the total (`common/OUTCOM.F77:25`, `base/update.f:93-98`, `base/dist.f:6-13`)",
     "Cycle length (years); divides the mortality volume to give WK6, a per-year rate",
     "Tree value class (1 = desirable, 2 = acceptable, 3 = live cull)"
   ),
@@ -768,9 +763,6 @@ kable(dense_arrays,
 ```{r setup-arrays, echo=FALSE}
 setup_arrays <- data.frame(
   Array_Name = c(
-    "ISP()",
-    "DBH()",
-    "PROB()",
     "IND1()",
     "IND2()",
     "ISCT(,1)",
@@ -784,9 +776,6 @@ setup_arrays <- data.frame(
   Common_Block = c(
     "ARRAYS",
     "ARRAYS",
-    "ARRAYS",
-    "ARRAYS",
-    "ARRAYS",
     "CONTRL",
     "CONTRL",
     "CONTRL",
@@ -797,43 +786,34 @@ setup_arrays <- data.frame(
   ),
   Type = c(
     "INTEGER(MAXTRE)",
-    "REAL(MAXTRE)",
-    "REAL(MAXTRE)",
-    "INTEGER(MAXTRE)",
     "INTEGER(MAXTRE)",
     "INTEGER(MAXSP)",
     "INTEGER(MAXSP)",
     "INTEGER",
     "INTEGER",
-    "INTEGER(MAXTRE)",
+    "INTEGER(MAXSP)",
     "INTEGER(MAXSP)",
     "INTEGER(MAXSP)"
   ),
   Direction = c(
-    "INPUT",
-    "INPUT",
+    "OUTPUT",
     "INPUT",
     "OUTPUT",
-    "INPUT/OUTPUT",
     "OUTPUT",
     "OUTPUT",
     "INPUT",
     "INPUT",
-    "INPUT/OUTPUT",
-    "OUTPUT",
-    "OUTPUT"
+    "INPUT",
+    "INPUT"
   ),
   Description = c(
-    "Species code for each tree",
-    "Diameter (used for secondary sort within species)",
-    "Trees per acre (to identify zero-prob records)",
     "Pointers to the tree records in species order (one sector per species, see ISCT)",
     "Pointer work array used in the chain sort (INTREE and SETUP)",
     "Subscript to first tree of each species in IND1",
     "Subscript to last tree of each species in IND1",
     "Total number of tree records",
     "Number of projectable tree records input (set in INTREE)",
-    "Reference index work array",
+    "Index of each species in the order of occurrence of the species (set in INTREE); 0 for a species with no records (`common/CONTRL.F77:26`, `164-165`)",
     "Count of trees by species",
     "Beginning position by species"
   ),
@@ -870,7 +850,7 @@ cuts_arrays <- data.frame(
     "WK4()",
     "WK5()",
     "WK6()",
-    "ONTREM(,,)",
+    "ONTREM()",
     "IND1()",
     "PCT()",
     "BA",
@@ -904,7 +884,7 @@ cuts_arrays <- data.frame(
     "REAL(MAXTRE)",
     "REAL(MAXTRE)",
     "REAL(MAXTRE)",
-    "REAL(2,3,MAXSP)",
+    "REAL(7)",
     "INTEGER(MAXTRE)",
     "REAL(MAXTRE)",
     "REAL",
@@ -938,7 +918,7 @@ cuts_arrays <- data.frame(
     "Current trees per acre of each record, reduced as thinnings are applied",
     "Merchantable cubic volume removed",
     "Merchantable board foot volume removed (can be preloaded with the proportion to cut)",
-    "Removal accumulator by size/species",
+    "Trees per acre removed in thinning with their distribution: positions 1 to 5 are the diameters at the 90, 70, 50, 30 and 10 percentile points, position 6 the largest diameter of a removed tree and position 7 the total (`common/OUTCOM.F77:25`, `111-112`; `vbase/cuts.f:1772-1773`, `1814`)",
     "Pointers to the tree records in species order (one sector per species, see ISCT)",
     "Percentile of each tree record in the basal area distribution",
     "Basal area - updated after cuts",
@@ -972,7 +952,7 @@ FVS code contains many comment statements to describe the function of each subro
 
 FVS code also has an internal debugging feature in the form of WRITE statements that output various program calculations and model controls. Outputs from these WRITE statements are included in the FVS main output file. This internal debug feature is turned on using the DEBUG keyword record. It can be activated for individual subroutines or globally throughout the model, and for individual cycles or all cycles. This feature produces a lot of output when turned on globally for all cycles. However, this feature is powerful enough that some programmers use it exclusively to find program bugs rather than implementing an off-the-shelf debugging product.
 
-Subroutine INITRE processes model keyword records, including the DEBUG keyword record. INITRE calls subroutines DBPRSE or DBALL to schedule debug requests to the activity table. Subroutine DBCHK is used throughout program to check the activity table and see if the internal debug feature is active in an individual subroutine at the time the subroutine is called. A local logical variable, usually named DEBUG, is set to a value of “.TRUE.” when the internal DEBUG feature is on for that subroutine in that cycle or “.FALSE.” when it is not.
+Subroutine INITRE processes model keyword records, including the DEBUG keyword record. INITRE calls subroutines DBPRSE or DBALL, which call subroutine DBADD to store the debug requests in the debug stack (common blocks DBSTK and DBCHR, `common/DBSTK.F77`; `base/dbprse.f:54`, `base/dball.f:22-24`); the debug requests are not in the activity table. Subroutine DBCHK is used throughout program to check the debug stack and see if the internal debug feature is active in an individual subroutine at the time the subroutine is called. A local logical variable, usually named DEBUG, is set to a value of “.TRUE.” when the internal DEBUG feature is on for that subroutine in that cycle or “.FALSE.” when it is not.
 
 In some instances, the logical variable DEBUG is passed through a subroutine call list to a secondary subroutine. This occurs when the secondary subroutine is an integral part of the subroutine that called it, or when the secondary subroutine is called from multiple places for different purposes and you may want the debug output for only one of those places. An example of the first case is subroutine VARMRT that is variant-specific and only called from subroutine MORTS in the processing logic. However, if you are debugging mortality calculations, then it only makes sense that turning on debug for  subroutine MORTS also turns on debug in subroutine VARMRT so all mortality calculations are displayed. An example of the second case is subroutine FINDAG that estimates tree age from tree height and a site index curve for the individual species.  Subroutine FINDAG is called from various other subroutines. You may want debug output from FINDAG during model calibration in the projection initialization phase, but not during height growth estimation in the projection cycling phase.
 
@@ -1170,7 +1150,7 @@ The following tables document the major arrays used in each phase of projection 
 ```{r section3-1-arrays, echo=FALSE}
 file_arrays <- data.frame(
   Array_Name = c("IREAD", "JOSTND", "ISTDAT", "JOLIST", "JOSUM", "JOSUME", "JOSCRT", "KOLIST", "JOCALB"),
-  Common_Block = c("CONTRL", "CONTRL", "CONTRL", "CONTRL", "CONTRL", "ECON", "local", "FVSSTDCM/local", "CONTRL"),
+  Common_Block = c("CONTRL", "CONTRL", "CONTRL", "CONTRL", "CONTRL", "ECON", "GENRCM", "FVSSTDCM", "CONTRL"),
   Type = c("INTEGER", "INTEGER", "INTEGER", "INTEGER", "INTEGER", "INTEGER", "INTEGER", "INTEGER", "INTEGER"),
   Direction = c("OUTPUT", "OUTPUT", "OUTPUT", "OUTPUT", "OUTPUT", "OUTPUT", "OUTPUT", "OUTPUT", "OUTPUT"),
   Description = c(
@@ -1181,7 +1161,7 @@ file_arrays <- data.frame(
     "Unit 4: Summary statistics file (ECHOSUM)",
     "Unit 13: CHEAPO II / calibration stats file",
     "Unit 93: GENRPT scratch file for reports",
-    "Unit 30: FVSSTAND/National Cruise file",
+    "Unit 27: FVSSTAND post-processor file",
     "Unit 13: Calibration statistics output (CALBSTAT)"
   ),
   stringsAsFactors = FALSE
@@ -1316,7 +1296,7 @@ keyword_arrays <- data.frame(
     "OPCOM",
     "OPCOM",
     "local",
-    "local"
+    "CONTRL"
   ),
   Type = c(
     "CHARACTER*8(ISIZE)",
@@ -1346,7 +1326,7 @@ keyword_arrays <- data.frame(
     "Event monitor phase (1=before thin, 2=after thin)",
     ".TRUE. if event monitor sequence open",
     "Activity number (option code) identifier",
-    "Transformed activity code for logic control"
+    "Activity code of the thinning keyword being processed, passed to OPNEW (codes 223 to 228 in INITRE); in CUTS, the index of the cutting algorithm, the activity code minus 220 (`common/CONTRL.F77:117-121`, `vbase/initre.f:1151-1251`, `vbase/cuts.f:535`)"
   ),
   stringsAsFactors = FALSE
 )
@@ -1439,7 +1419,7 @@ tree_data_arrays <- data.frame(
     "Normal height of trees with broken or dead tops (hundredths of a foot)",
     "Pointers to the tree records in species order (one sector per species, see ISCT)",
     "Pointer work array used in the chain sort (INTREE and SETUP)",
-    "Species sort control: start index, count, pointer",
+    "First (ISCT(s,1)) and last (ISCT(s,2)) position of the records of species s in the species-ordered list IND1, set in SETUP (`common/CONTRL.F77:166-167`, `base/setup.f:38-40`)",
     "Total number of live tree records",
     "Number of projectable tree records input (set in INTREE)",
     "Index of the first dead tree record; dead records are stored from IREC2 to MAXTRE (MAXTP1 if none)",
@@ -1639,7 +1619,7 @@ Programmers need to be aware that subroutine MYOPEN once contained operating-sys
 
 Sometime in the early 2000s, a new file handling subroutine was added called “openIfClosed” (the source code for this subroutine is part of the source code of subroutine FILOPN). An example using this code is in subroutine PRTRLS, the subroutine that writes the tree list output table. Subroutine openIfClosed is called prior to writing to the designed unit number. It checks to see if the file is opened, and opens it if it is not. It always opens a file with POSITION=’append’, so if a fresh file is desired, the old one needs to be discarded prior to the run starting. The assigned file name is the prefix name of the keyword record file and the suffix that is passed to subroutine openIfClosed (in the case of the tree list, the suffix is “.trl” as shown in table 3-2). This strategy was introduced so FVS does not create many unused empty files that need to be deleted later. It also simplified the coding of the stop/restart capability ([Stop/restart and the FVS API](#sec-stop-restart-and-the-fvs-api)) because the upper-level programming code need not open files until, and unless, they are actually needed for output.
 
-A unit number is associated with each file. Those used by the FVS base model are specified in subroutine BLKDAT; those used in the regeneration establishment extension can be found in subroutine ESBLKD; those associated with other extensions can be found in various other places. Table 3-1 shows unit numbers and associated variable names that are used for some purpose in FVS. Programmers should avoid using these unit numbers for any other purpose in FVS when adding new features to the model. Furthermore, there is a capability in modern FORTRAN that provides a file unit number for use. An example of its use is in the Climate-FVS extension’s CLIN subroutine where the OPEN statement uses the NEWUNIT feature of the FORTRAN OPEN statement. This construct should replace the fixed unit assignments for many files listed in table 3-1. Unit 30 associated with variable KOLIST is a good example of where the OPEN(NEWUNIT =…) construct could easily replace the unit assignment, and should be changed.
+A unit number is associated with each file. Those used by the FVS base model are specified in subroutine BLKDAT; those used in the regeneration establishment extension can be found in subroutine ESBLKD; those associated with other extensions can be found in various other places. Table 3-1 shows unit numbers and associated variable names that are used for some purpose in FVS. Programmers should avoid using these unit numbers for any other purpose in FVS when adding new features to the model. Furthermore, there is a capability in modern FORTRAN that provides a file unit number for use. An example of its use is in the Climate-FVS extension’s CLIN subroutine where the OPEN statement uses the NEWUNIT feature of the FORTRAN OPEN statement. This construct should replace the fixed unit assignments for many files listed in table 3-1. Unit 27 associated with variable KOLIST (set in subroutine BLKDAT of each variant, for example `ie/blkdat.f:243`) is a good example of where the OPEN(NEWUNIT =…) construct could easily replace the unit assignment, and should be changed.
 
 ```{r tbl-3-1, echo=FALSE}
 df <- data.frame(
@@ -1649,72 +1629,28 @@ df <- data.frame(
     "JOSUM",
     "",
     "JOSCRN",
-    "JOMPB",
     "JOTREE",
-    "JODFTM",
-    "JODFEC",
     "JOCALB",
     "JOSUME",
     "IREAD",
     "JOSTND",
     "JOREGT",
     "IRUNIT",
-    "JODFB",
-    "JODFBX",
     "IOUNIT",
     "IRGEN(2)",
     "JCVNOH",
-    "JBMCYC",
-    "JOWSBW",
     "IMCOUT",
-    "JBMTRE",
     "KOLIST",
-    "IBBOUT",
-    "JBMBKP",
-    "JBMLPY",
-    "JOMPBX",
-    "KOLIST",
-    "JBMVOL",
     "JCOUT",
     "JSNOUT",
     "JLOUT(1)",
     "JLOUT(2)",
     "JLOUT(3)",
-    "JOWE",
-    "JOBWP1",
-    "JOBWP2",
-    "JOBWP3",
-    "JOBWP4",
-    "JOBWP5",
-    "JOBWP6",
-    "JOBWP7",
-    "JOBWP8",
-    "ICIN",
-    "IDTOUT",
-    "IDCOUT",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
     "JSTASH",
     "JDSTASH",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
     "JSVOUT",
     "JSVPIC",
+    "IBBOUT",
     "JOSCRT",
     "FNO"
   ),
@@ -1724,72 +1660,28 @@ df <- data.frame(
     "CONTRL",
     "",
     "SCREEN",
-    "MPBCOM",
     "CONTRL",
-    "TMCOM1",
-    "TMCOM1",
     "CONTRL",
     "ECON",
     "CONTRL",
     "CONTRL",
     "ESHAP",
     "RDCOM",
-    "DFBCOM",
-    "DFBCOM",
     "RDCOM",
     "RDCOM",
     "CVCOM",
-    "BMPCOM",
-    "BWECOM",
     "RDCOM",
-    "BMPCOM",
     "FVSSTDCM",
-    "RDCOM",
-    "BMPCOM",
-    "BMPCOM",
-    "MPBCOM",
-    "local in subroutine NATCRZ",
-    "BMPCOM",
     "FMCOM",
     "FMFCOM",
     "FMCOM",
     "FMCOM",
     "FMCOM",
-    "BWEBOX",
-    "BWECOM",
-    "BWECOM",
-    "BWECOM",
-    "BWECOM",
-    "BWECOM",
-    "BWECOM",
-    "BWECOM",
-    "BWECOM",
-    "BRCOM",
-    "BRCOM",
-    "BRCOM",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
     "",
     "",
     "SVDATA",
     "SVDATA",
+    "RDCOM",
     "GENRCM (declared in subroutine GENRPT)",
     ""
   ),
@@ -1799,72 +1691,28 @@ df <- data.frame(
     "4",
     "5",
     "6",
-    "7",
     "8",
-    "10",
-    "11",
     "13",
     "13",
     "15",
     "16",
     "17",
     "18",
-    "19",
-    "21",
     "22",
     "24",
     "24",
-    "25",
-    "26",
     "26",
     "27",
-    "27",
-    "27",
-    "28",
-    "29",
-    "29",
-    "30",
-    "30",
     "30",
     "35",
     "36",
     "37",
     "38",
-    "40",
-    "41",
-    "42",
-    "43",
-    "44",
-    "45",
-    "46",
-    "47",
-    "48",
-    "55",
-    "56",
-    "57",
-    "60",
-    "61",
-    "62",
-    "63",
-    "64",
-    "65",
-    "66",
-    "67",
-    "68",
-    "69",
-    "70",
-    "71",
     "71",
     "72",
-    "72",
-    "73",
-    "74",
-    "75",
-    "76",
-    "77",
-    "78",
     "90",
     "91",
+    "93",
     "93",
     "101"
   ),
@@ -1874,72 +1722,28 @@ df <- data.frame(
     "Copy of the Summary Statistics output file (requested with the ECHOSUM keyword record)",
     "Reserved in FORTRAN as the default input unit",
     "Reserved in FORTRAN as the default output unit",
-    "Output file for the lodgepole pine mountain pine beetle extension",
     "Scratch file for the Sample Tree output table",
-    "Output file for the Douglas-fir tussock moth extension",
-    "Used in the Douglas-fir tussock moth extension",
     "Used for outputting the calibration statistics (requested with the CALBSTAT keyword record)",
     "Auxiliary file used as input to the CHEAOP II economics post-processor (requested with the CHEAPO keyword record)",
     "Keyword record file",
     "Main FVS output file",
     "Scratch file used for regeneration establishment reports",
     "Used in the root disease extension",
-    "Douglas-fir beetle extension output",
-    "Holds a copy of Douglas-fir beetle extension summary output for post-processing",
     "Used in the root disease extension",
     "Machine readable output file for the root disease extension",
     "Cover extension: output file of cover statistics for post-processing",
-    "Used  in the west-wide pine beetle extension",
-    "Budworm extension output file",
     "Root disease extension: spread-rate Monte Carlo results",
-    "West-wide pine beetle extension: detailed tree report by size class",
     "File with detailed tree data for input to the FVSSTAND post-processor",
-    "Root disease extension: bark beetle mortality table",
-    "West-wide pine beetle extension: beetle kill potential report",
-    "West-wide pine beetle extension: landscape average output file",
-    "Copy of lodgepole pine mountain pine beetle extension output for post-processing",
-    "File with detailed tree data for input to the National Cruise Program (requested with the CRUZFILE keyword record)",
-    "West-wide pine beetle extension: detailed volume report by size class",
     "Fire and fuels extension: output file used in development and testing (activated with the MOREOUT keyword record)",
     "Fire and fuels extension: detailed snag report",
     "Fire and fuels extension: landscape level fuel loading output table",
     "Fire and fuels extension: landscape level fuel model output table",
     "Fire and fuels extension: landscape level fire information output table",
-    "Used in the western spruce budworm extension",
-    "Budworm extension output table 1",
-    "Budworm extension output table 2",
-    "Budworm extension output table 3",
-    "Budworm extension output table 4",
-    "Budworm extension output table 5",
-    "Budworm extension output table 6",
-    "Budworm extension output table 7",
-    "Budworm extension output table 8",
-    "Used in the white pine blister rust extension",
-    "Used in the white pine blister rust extension",
-    "Used in the white pine blister rust extension",
-    "BGC extension: climate.clm file",
-    "BGC extension: beta.dat file",
-    "BGC extension: site.dat file",
-    "BGC extension: struct.out file",
-    "BGC extension: daystand.out file",
-    "BGC extension: dayenty.out file",
-    "BGC extension: yrenty.out file",
-    "BGC extension: layer.out file",
-    "BGC extension: dead.out file",
-    "BGC extension: scratch file",
-    "BGC extension: yrstand.out file",
-    "BGC extension: daywatr.out file",
     "Open-FVS: output the memory for stands in a run",
     "Open-FVS: retrieve the memory for stands in a run",
-    "BGC extension: test.out file",
-    "BGC extension: incr.out file",
-    "BGC extension: entylist.out file",
-    "BGC extension: fractions.out file",
-    "BGC extension: vigor.out file",
-    "BGC extension: crowns.out file",
-    "BGC extension: npp_gpp.out file",
     "Used to write the “.svs” files when using the SVS keyword record",
     "Used to write the index file when using the SVS keyword record",
+    "Root disease extension: bark beetle mortality table, written to the general report file: subroutine RDBOUT gets its unit from GETLUN, which returns JOSCRT (`rd/rdbout.f:109`, `base/genrpt.f:52-60`); the assignment of unit 27 in subroutine RDIN is commented out (`rd/rdin.f:2600`)",
     "Scratch file used by GENRPT to store various print files which eventually get written to the FVS output in sequence",
     "Used to add regeneration from an external source"
   ),
@@ -2057,7 +1861,7 @@ The Program Control keyword records NUMCYCLE, TIMEINT, CYCLEAT, NOTRIPLE, NUMTRI
 
 A special case of keyword records that can be dealt with once in FVS by subroutine INITRE are those that transfer control to another keyword record processing subroutine within the FVS structure. Examples are the COMPUTE keyword record that transfers control to the event monitor subroutine EVUSRV, and the FMIN keyword record that transfers control to the fire and fuels extension keyword record processing subroutine [FMIN](#sec-ffe-fmin).
 
-Control remains in the location outside of subroutine INITRE until an END keyword record is encountered at which time control returns to subroutine INITRE. Any keyword records encountered between these special signal keyword records are processed by the designated components of FVS. Some of these between keyword records will be handled directly by the receiving subroutine as discussed above, and some will be scheduled as discussed below. In either case, keyword records are handled in the same way as discussed for subroutine INITRE base model keyword record processing, with one exception. Processing of event monitor instructions is quite different and will be discussed in [Processing event monitor instructions](#sec-processing-event-monitor-instructions). Subroutines that process extension specific keyword records include: BMPPIN, BRIN, BWEIN, CVIN, CLIN, DBSIN, DFBIN, DFTMIN, ESIN, FMIN, MISIN, MPBIN, ORIN, and RDIN.
+Control remains in the location outside of subroutine INITRE until an END keyword record is encountered at which time control returns to subroutine INITRE. Any keyword records encountered between these special signal keyword records are processed by the designated components of FVS. Some of these between keyword records will be handled directly by the receiving subroutine as discussed above, and some will be scheduled as discussed below. In either case, keyword records are handled in the same way as discussed for subroutine INITRE base model keyword record processing, with one exception. Processing of event monitor instructions is quite different and will be discussed in [Processing event monitor instructions](#sec-processing-event-monitor-instructions). Subroutines that process extension specific keyword records include: BMIN, BRIN, BWEIN, CVIN, CLIN, DBSIN, DFBIN, DFTMIN, ECIN, ESIN, FMIN, MISIN, MPBIN, ORIN, and RDIN (called from INITRE, `vbase/initre.f:688`, `696`, `707`, `2301`, `2311`, `2886`, `3417`, `3633`, `3641`, `3732`, `4161`, `4171`, `4872`, `5984`, `6206`). BMPPIN is an entry of the stub `base/exbm.f` that is called from PPIN of the Parallel Processing Extension, not from INITRE (`base/exbm.f:44`, `metric/ppbase/ppin.f:1020`).
 
 #### Keyword records that need to be scheduled {#sec-keyword-records-that-need-to-be-scheduled}
 
@@ -2095,7 +1899,7 @@ Subroutine FORKOD is used to translate the forest code entered on the STDINFO ke
 
 Subroutine GETSED is called to generate a seed value for the FVS random number generator. The seed value is passed to RANSED, an entry point in subroutine RANN, to reseed the random number generator.
 
-The RANNSEED keyword record is dealt with once by INITRE, which passes field 1 to RANSED (`vbase/initre.f:2711-2718`). A field 1 of 0 first calls GETSED for a seed, an even seed is increased by 1, and a blank field 1 restarts the generator from the stored seed (`base/rann.f:51-61`). The stored seed is 55329 from the BLOCK DATA of the variant (for example `oc/blkdat.f:252`), and INITRE restarts the generator from it at the start of each stand (`vbase/initre.f:181`). Inside an ESTAB - END sequence the RANNSEED keyword record is processed by subroutine ESIN and reseeds the generator of the regeneration establishment extension with ESRNSD in the same way (`estb/esin.f:542-546`, `strp/esin.f:516-520`, `estb/esrann.f:50-58`, seed 55329 in `estb/esblkd.f:30`). The two generators are independent: a RANNSEED outside the sequence does not change the establishment generator.
+The RANNSEED keyword record is dealt with once by INITRE, which passes field 1 to RANSED (`vbase/initre.f:2711-2718`). A field 1 of 0 first calls GETSED for a seed, an even seed is increased by 1, and a blank field 1 restarts the generator from the stored seed (`base/rann.f:51-61`). The stored seed is 55329 from the BLOCK DATA of the variant (for example `oc/blkdat.f:252`), and INITRE restarts the generator from it at the start of each stand (`vbase/initre.f:181`). A seed given on a RANNSEED record replaces the stored seed SS (`base/rann.f:56-60`), and nothing sets SS back to 55329, so in a run of several stands the stands that follow restart from the last seed given on a RANNSEED record, unless they have one of their own. Inside an ESTAB - END sequence the RANNSEED keyword record is processed by subroutine ESIN and reseeds the generator of the regeneration establishment extension with ESRNSD in the same way (`estb/esin.f:542-546`, `strp/esin.f:516-520`, `estb/esrann.f:50-58`, seed 55329 in `estb/esblkd.f:30`). The two generators are independent: a RANNSEED outside the sequence does not change the establishment generator.
 
 Subroutine HABTYP is used to translate the habitat type entered on the STDINFO keyword record into a subscript that is stored in variable ITYPE and used to index habitat specific growth constants or coefficients in various parts of FVS. If the habitat type is missing, or invalid, a default value is assigned. The actual habitat type corresponding to the habitat type index is stored in variable KODTYP.  Both ITYPE and KODTYP are stored in the PLOT labeled COMMON block.
 
@@ -2103,7 +1907,7 @@ Subroutine KEYDMP writes a keyword record to the main output file when the param
 
 Subroutine KEYOPN opens an external file for input or output as requested with the OPEN keyword record.
 
-Subroutine KEYRDR is used to read the FVS base model keyword records. Keyword records are read in both character and real formats. Keyword records are decoded and scanned for the PARMS format. If a STOP keyword record is encountered, subroutine KEYRDR calls GRSTOP, an entry point in subroutine ERRGRO, to close database connections, close any open file units, set an appropriate return code, and return back to subroutine FVS.
+Subroutine KEYRDR is used to read the FVS base model keyword records. Keyword records are read in both character and real formats. Keyword records are decoded and scanned for the PARMS format. If a STOP keyword record is encountered, subroutine KEYRDR returns the code KODE = 3 (`base/keyrdr.f:59-63`); subroutine INITRE then sets the return code to 2 and returns to subroutine FVS (`vbase/initre.f:141-144`).
 
 The COMMENT keyword record is dealt with by subroutine KEYRDR before KEYRDR looks for any other keyword (`base/keyrdr.f:83-98`). When the first 8 characters of a record, changed to upper case, are COMMENT, KEYRDR writes COMMENT to the main output file if the keyword echo is on, and then reads the following records without decoding them, writing each one starting in column 12 if the keyword echo is on, until it reads a record whose first 4 characters, changed to upper case, are END followed by a blank. It writes END and goes on to read the next keyword record. COMMENT is not in the keyword table (`base/keywds.f`), so subroutine INITRE does not see it.
 
@@ -2448,7 +2252,7 @@ Subroutine CRATET has an extra task in the two ORGANON-FVS variants (OC and OP).
 
 #### Calculate site and stand level variables
 
-Some variants use the stands’ mean annual increment as a growth predictor variable; some variants use the species representing the most basal area, also called the “site species” as a growth predictor variable. Subroutine CRATET calls subroutine MBACAL to identify the site species based on plurality of basal area, and subroutine MAICAL to compute mean annual increment. In a bare ground simulation (no tree records), CRATET does not call MBACAL itself; subroutine DENSE, which CRATET calls before DGDRIV in that case, still calls MBACAL (`sn/cratet.f:97-106`, `base/dense.f:63`, `133`, `162`).
+Some variants use the stands’ mean annual increment as a growth predictor variable; some variants use the species representing the most basal area, also called the “site species” as a growth predictor variable. Subroutine CRATET calls subroutine MBACAL to identify the site species based on plurality of basal area, and subroutine MAICAL to compute mean annual increment, except in BC, where the two calls of MAICAL are commented out (`canada/bc/cratet.f:120-122`, `163-165`). In a bare ground simulation (no tree records), CRATET does not call MBACAL itself; subroutine DENSE, which CRATET calls before DGDRIV in that case, still calls MBACAL (`sn/cratet.f:97-106`, `base/dense.f:63`, `133`, `162`).
 
 Most growth equations in FVS contain terms for site level variables that have constant values for a stand projection unless climate change modeling is taking place. Examples of these variables include habitat type, site index, slope, aspect, and elevation. In the absence of climate change, these terms only need to be aggregated once with the results stored in vectors that are subscripted by species; these aggregations get used when processing each tree record. Subroutine CRATET calls subroutine RCON to direct the calculation of these terms. In climate change modeling, if any site level variables change, subroutine RCON gets called again from subroutine GRINCR and these aggregations get recomputed. Subroutine GRINCR will be discussed in [Projection Cycling Phase](#sec-projection-cycling-phase).
 
@@ -5533,7 +5337,7 @@ Subroutine FVS next calls subroutine DBSREFERENCE, which writes the inventory re
 
 Subroutine FVS then needs to write inventory information to various output files. Subroutine FVS calls subroutine DISPLY to write the initial stand statistics to the main output file. Subroutine FVS calls MISPRT to write the dwarf mistletoe infection and mortality information if mistletoe was specified as a damage code in the input data. MISPRT will exist as a subroutine if the dwarf mistletoe extension is part of the variant or as an entry point in subroutine EXMIST if the dwarf mistletoe extension is not part of the variant. Subroutine FVS calls subroutine PRTRLS to write the cycle 0 tree list output if it was called for with the TREELIST keyword record, and subroutine FVSSTD to write the cycle 0 information needed by the FVSStand post-processing program if it was called for with the FVSSTAND keyword record. Subroutine FVS does not call subroutine NATCRZ, and the CRUZFILE keyword record that requested the National Cruise Program file was removed (`vbase/initre.f:4513`).
 
-Subroutine FVS also calls subroutine DBS_FIAVBC_TRLS to write the FIA-VBC tree list table to the output database when it has been requested, and subroutine SVSTART to create the initial stand visualization.
+Subroutine FVS also calls subroutine DBS_FIAVBC_TRLS to write the FIA-VBC tree list table to the output database; the subroutine returns unless the VBCTRLDB keyword record of the database extension was read and the FIAVBC keyword record is in effect (`dbsqlite/dbs_fiavbc_trls.f:54-57`, `dbsqlite/dbsin.f:868-870`, `vbase/initre.f:6371`), and subroutine SVSTART to create the initial stand visualization.
 
 At this point FVS is done with the dead trees that were present in the initial inventory. Dead trees are not physically purged (i.e. resetting all the storage locations in the tree data arrays that hold dead tree information back to zeroes); they are purged by resetting the variable IREC2, which is a pointer to the location in the tree data arrays where information for dead tree records starts. Dead tree information is stored at the bottom of the tree data arrays. The maximum number of tree records FVS allows is stored in variable MAXTRE in the PRGPRM labeled COMMON block; it is 3000 in most variants, 4000 in BC and 6000 in ON (`ie/common/PRGPRM.F77:9`, `canada/bc/PRGPRM.F77:9`, `canada/on/PRGPRM.F77:10`). So, storage locations IREC2 to MAXTRE contain dead tree information in the bottom of the tree data arrays. Subroutine FVS resets IREC2 to MAXTP1 (also in the PRGPRM labeled COMMON block), which is MAXTRE+1 (`base/fvs.f:342`). In FVS, looping over dead trees goes from IREC2 to MAXTRE, and is preceded by a simple test that if IREC2 is greater than MAXTRE then skip that section of code. So this reassignment of IREC2 effectively frees up those storage locations for later use in storing live tree information.
 
@@ -5710,7 +5514,7 @@ evmon_harvest_arrays <- data.frame(
     "REAL(MAXTRE)",
     "REAL(MAXTRE)",
     "REAL(MAXTRE)",
-    "REAL(MAXTRE)",
+    "REAL(7)",
     "INTEGER",
     "INTEGER(array)"
   ),
@@ -5740,7 +5544,7 @@ evmon_harvest_arrays <- data.frame(
     "Current trees per acre of each record, reduced as thinnings are applied",
     "Merchantable cubic foot volume removed",
     "Merchantable board foot volume removed (can be preloaded with the proportion to cut)",
-    "Trees removed by thinning (TPA)",
+    "Trees per acre removed in thinning with their distribution: positions 1 to 5 are the diameters at the 90, 70, 50, 30 and 10 percentile points, position 6 the largest diameter of a removed tree and position 7 the total (`common/OUTCOM.F77:25`, `111-112`; `vbase/cuts.f:1772-1773`, `1814`); the trees removed from each record are in WK3",
     "Activity number/option code",
     "Activity codes processed by subroutine"
   ),
@@ -5797,7 +5601,7 @@ growth_mort_arrays <- data.frame(
     "REAL(MAXSP)",
     "REAL(MAXSP)",
     "INTEGER(MAXTRE)",
-    "REAL(MAXTRE)",
+    "REAL(7)",
     "REAL",
     "REAL",
     "REAL",
@@ -5818,14 +5622,14 @@ growth_mort_arrays <- data.frame(
     "INPUT"
   ),
   Description = c(
-    "Diameter growth (10-year increment, inches)",
+    "Diameter growth inside bark (inches) on the YR basis (10 years; 5 years in NC, OC, OP and SN, `DATA YR` of the BLKDAT files) until subroutine GRADD scales it to the cycle length (`base/gradd.f:77-92`)",
     "Height growth (cycle-length, feet)",
-    "Work array: ln(BAI) for large trees",
+    "Work array: ln(DDS) from DGF during the diameter growth step, then the trees per acre dying in MORTS, which UPDATE subtracts from PROB (`common/ARRAYS.F77:223-232`)",
     "Min DBH for small-tree HT growth weighting",
     "Max DBH for small-tree HT growth weighting",
     "Threshold DBH: small vs large tree DG",
     "Tree value class (1 = desirable, 2 = acceptable, 3 = live cull)",
-    "Mortality trees per acre by tree",
+    "Mortality volume per acre per year with its distribution: positions 1 to 5 are the diameters at the 90, 70, 50, 30 and 10 percentile points, position 6 the largest diameter and position 7 the total (`common/OUTCOM.F77:25`, `base/update.f:93-98`, `base/dist.f:6-13`); the mortality of each record in trees per acre is WK2",
     "Stand basal area (sq ft/acre)",
     "Quadratic mean diameter (inches)",
     "Maximum basal area for stand",
@@ -6020,7 +5824,7 @@ regen_arrays <- data.frame(
   ),
   Description = c(
     "Index of the first dead tree record; dead records are stored from IREC2 to MAXTRE (MAXTP1 if none)",
-    "Maximum tree records (3000 in all variants)",
+    "Maximum tree records (3000 in most variants, 4000 in BC and 6000 in ON; `ie/common/PRGPRM.F77:9`, `canada/bc/PRGPRM.F77:9`, `canada/on/PRGPRM.F77:10`)",
     "MAXTRE + 1",
     "Flag to select new sample trees after regen",
     "Best tree designation by species (1=present)",
@@ -8075,7 +7879,7 @@ For the species whose equation predicts DF or the aspen increment, the bounds of
 
 Subroutine DGDRIV has an extra task in the two ORGANON-FVS variants (OC and OP). That is to direct estimation of large tree diameter and height growth, crown ratio change, and mortality using ORGANON equations for valid ORGANON trees. This step is done by calling the ORGANON subroutine EXECUTE and does not occur in any of the other FVS variants. Processing then continues somewhat as described below, with structural differences as discussed in [ORGANON-FVS variants](#sec-structural-differences-in-the-organon-fvs-variants).
 
-Subroutine DGDRIV then enters its own nested species and trees-within-species DO loops. Before the loops, DGDRIV copies the diameter increment of the previous cycle, DG(i), to work array WK1(i), where the mortality routines use it. In 18 variants (BC, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, SO, TT, UT, WC and WS) and in PN, which compiles the WC version of DGDRIV, DGDRIV also calls subroutine CLGMULT to load a tree-level growth multiplier from the climate extension into work array WK4(i). For each species, the serial correlation of diameter growth estimates from one cycle to the next is adjusted for the cycle length and diameter growth errors are calculated. The scale factors are attenuated and then the tree loop within species is entered. For each tree record the following steps are made.
+Subroutine DGDRIV then enters its own nested species and trees-within-species DO loops. Before the loops, DGDRIV copies the diameter increment of the previous cycle, DG(i), to work array WK1(i), where the mortality routines use it. In 17 variants (BC, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, SO, TT, UT, WC and WS) and in PN, which compiles the WC version of DGDRIV, DGDRIV also calls subroutine CLGMULT to load a tree-level growth multiplier from the climate extension into work array WK4(i). For each species, the serial correlation of diameter growth estimates from one cycle to the next is adjusted for the cycle length and diameter growth errors are calculated. The scale factors are attenuated and then the tree loop within species is entered. For each tree record the following steps are made.
 
 1. The diameter inside bark is computed as D = DBH(i) × BRATIO(species, DBH(i), HT(i)). The array DBH(i) is always the diameter outside bark; FVS does not keep an inside bark diameter array.
 2. The expected change in squared inside bark diameter is DDS = exp(WK2(i) + ln(XDMULT)). WK2(i) is the ln(DDS) estimate from subroutine DGF, and XDMULT is the species multiplier from the BAIMULT keyword record (1.0 if none). In the variants listed above, DDS is also multiplied by WK4(i).
@@ -9687,7 +9491,7 @@ Subroutine REGENT is another one of those subroutines containing two sections; t
 
 For most variants, a single pair of nested species and trees-within-species DO loops control subroutine execution. In these variants, height growth is estimated for the period length for which the small tree equations were fit (REGYR: 10 years in the AK, BM, CR, CS, EC, LS, NE, ON, PN, UT and WC variants; 5 years in the CA, NC, OC, OP and SN variants; in SO, 5 years for species SH and WO and 10 years for the others; in WS, 10 years for species GB and MC and 5 years for the others), scaled to the cycle length, and then weighted with height growth estimates previously calculated using the large tree equations. Diameter growth is then estimated for the cycle length and converted to the YR basis used by subroutine DGDRIV on the scale of the change in squared diameter (equation {4.2.1.2.3.1}); the equations of the increment are in section [Small-tree diameter increment](#sec-small-dg). Diameter growth is scaled back to the cycle length in subroutine GRADD, not in subroutine UPDATE (see [Diameter increment through the projection cycle](#sec-diameter-increment-through-the-projection-cycle)).
 
-Some variants use a slightly different logic because the small tree height growth equations were fit to 5-year data. To avoid bias associated with projection cycles longer than the period to which the equation was fit, the projection cycle is first divided into periods that are no longer than 5-years in length (the CI, EM, IE, KT, TT and BC variants). The cycle is divided as evenly as possible: the number of periods is the number of whole 5-year periods in the cycle, plus 1 when a remainder exists, the length of each period is the integer quotient of the years that remain and the periods that remain, and the last period receives the remainder (a 10-year cycle has 2 periods of 5 years, a 7-year cycle has periods of 3 and 4 years, and a 13-year cycle has periods of 4, 4 and 5 years). A triple-nested DO loop structure is used to estimate end of cycle tree height for each tree record which gets stored in work array WK3(j), where j is the tree index. The outside loop is over periods, the middle loop is over species, and the inner loop is over tree records within species. Stand density statistics and tree attributes are updated each period. The height estimate for the last period is scaled to the length of the last period. Double nested species and trees-within-species DO loops are then entered. Height growth for the projection cycle is obtained by subtracting the start-of-cycle tree height from the end-of-cycle tree height. This estimate gets weighted with height growth estimates previously calculated using the large tree equations as discussed above. Diameter growth is estimated and then scaled to a 10-year basis for rescaling in subroutine UPDATE. The equations of the periods are in section [The variants with 5-year sub-cycles](#sec-sth-subcycle).
+Some variants use a slightly different logic because the small tree height growth equations were fit to 5-year data. To avoid bias associated with projection cycles longer than the period to which the equation was fit, the projection cycle is first divided into periods that are no longer than 5-years in length (the CI, EM, IE, KT, TT and BC variants). The cycle is divided as evenly as possible: the number of periods is the number of whole 5-year periods in the cycle, plus 1 when a remainder exists, the length of each period is the integer quotient of the years that remain and the periods that remain, and the last period receives the remainder (a 10-year cycle has 2 periods of 5 years, a 7-year cycle has periods of 3 and 4 years, and a 13-year cycle has periods of 4, 4 and 5 years). A triple-nested DO loop structure is used to estimate end of cycle tree height for each tree record which gets stored in work array WK3(j), where j is the tree index. The outside loop is over periods, the middle loop is over species, and the inner loop is over tree records within species. Stand density statistics and tree attributes are updated each period. The height estimate for the last period is scaled to the length of the last period. Double nested species and trees-within-species DO loops are then entered. Height growth for the projection cycle is obtained by subtracting the start-of-cycle tree height from the end-of-cycle tree height. This estimate gets weighted with height growth estimates previously calculated using the large tree equations as discussed above. Diameter growth is estimated and converted to the YR-year basis (YR is 10 years in these six variants, for example `ie/blkdat.f:57`); subroutine GRADD then scales it to the cycle length when the cycle length FINT differs from YR (`base/gradd.f:77-92`). The equations of the periods are in section [The variants with 5-year sub-cycles](#sec-sth-subcycle).
 
 ###### A closer look at the logic
 
@@ -10198,7 +10002,7 @@ Where:
 
 - $DGS$: Increment of 5 years (inches); $DMAX$ and $\alpha_{0}$ to $\alpha_{9}$: Arrays of the species, DMAX and ALPHA(0:9, species) of the file (`vwc/smhgdg.f:275-278`)
 - $PTBA$: Basal area of the inventory point of the tree, PTBAA(ITRE(IT)); $PTBAL$: Basal area in larger trees on the point, PTBALT(IT) (square feet per acre); $CR$: Crown ratio ICR(IT)/100; $RELHT$: $H/AVHT$ with a maximum of 1.5, and 0 when AVHT is not above 0 (`vwc/smhgdg.f:244-252`)
-- $AVHT$: AVH for the call from REGENT scaled by $(5/FINT)\,AVH + ((FINT - 5)/FINT)\,ATAVH$, where ATAVH is the average height at the end of the cycle (the call mode 1; with the call mode 0, or for a record IT that is not above 0, CR is 0.5, PTBA and PTBAL are 0, and AVHT is scaled in the same way) (`vwc/smhgdg.f:234-252`)
+- $AVHT$: AVH for the call from REGENT scaled by $(5/FINT)\,AVH + ((FINT - 5)/FINT)\,ATAVH$, where ATAVH is the average height after thinning at the start of the cycle (`common/PLOT.F77:53`, `base/grincr.f:318`) (the call mode 1; with the call mode 0, or for a record IT that is not above 0, CR is 0.5, PTBA and PTBAL are 0, and AVHT is scaled in the same way) (`vwc/smhgdg.f:234-252`)
 - $SI$: SITEAR of the species (feet); for the species 16 of WC it is $5.21486 + 0.66486\;SITEAR$ (`vwc/smhgdg.f:205`, `259-261`)
 
 $$
@@ -11063,7 +10867,7 @@ dg_sequence <- tibble::tribble(
   "4", "FFERT", "Recomputed on the DDS scale for the fertilizer response", "Inside bark; YR years",
   "5", "GRADD (MPBCUP, DFBDRV)", "Called before the scaling; the source comment states that DG must be on the YR basis for the mountain pine beetle model (MPBMOD)", "Inside bark; YR years",
   "6", "GRADD (scaling)", "DDS = DG × (2 × BARK × D + DG) × FINT/YR, then DG = sqrt((D × BARK)² + DDS) − BARK × D; done only when FINT is not equal to YR; a DG that is not positive is set to 0", "Inside bark; FINT years",
-  "7", "GRADD (MISTOE, TMCOUP and later calls)", "Called after the scaling, so any change is to the cycle-length increment; TMCOUP subtracts DGLOSS from DG", "Inside bark; FINT years",
+  "7", "GRADD (MISTOE, TMCOUP and later calls)", "Called after the scaling, so any change is to the cycle-length increment. MISTOE, FMMAIN and FMKILL do not assign DG; RDTREG calls RDGROW, which recomputes DG of the records in root disease patches (`rd/rdtreg.f:217`, `rd/rdgrow.f:94-104`) in the variants that compile the root disease extension. TMCOUP (which subtracts DGLOSS from DG in `dftm/`), BWECUP and BRTREG are the stubs of `base/exdftm.f`, `base/exbudl.f` and `base/exbrus.f` in every variant", "Inside bark; FINT years",
   "8", "GRADD (stop point 5)", "Not changed; available through the API as the attribute dg", "Inside bark; FINT years",
   "9", "UPDATE (VOLS)", "Not changed; VOLS computes volume at D = DBH + DG/BARK", "Inside bark; FINT years",
   "10", "UPDATE (diameters)", "Not changed; DBH(i) = DBH(i) + DG(i)/BRATIO(species, DBH(i), HT(i)), with HT(i) already updated", "DBH is outside bark",
@@ -11207,7 +11011,7 @@ The OC variant uses the VARMRT source file of the CA variant, and PN uses the MO
 
 #### Steps common to the models
 
-Subroutine MORTS calls subroutine DBCHK to see if debug output is called for. It calls subroutines OPFIND, OPGET (an entry point in OPFIND) and OPDONE (another entry point in OPFIND) to process any mortality multipliers scheduled for the projection cycle with keyword MORTMULT. The multipliers are stored by species in XMMULT, with the lower and upper diameter limits XMDIA1 and XMDIA2 (`ie/morts.f:159-178`). The values of PMSDIL and PMSDIU that are above 1.0 are read as percent and divided by 100 (`ie/morts.f:183-184`).
+Subroutine MORTS calls subroutine DBCHK to see if debug output is called for. It calls subroutines OPFIND, OPGET (an entry point in OPFIND) and OPDONE (another entry point in OPFIND) to process any mortality multipliers scheduled for the projection cycle with keyword MORTMULT. The multipliers are stored by species in XMMULT, with the lower and upper diameter limits XMDIA1 and XMDIA2 (`ie/morts.f:159-178`). GRINIT sets the multipliers to 1.0 at the start of the stand (for example `ie/grinit.f:82`) and MORTS does not reset them, so a multiplier stays in effect in the later cycles until another MORTMULT record for the species replaces it; no other subroutine assigns XMMULT, apart from the restart of a stop point (`pg/getstd.f:757`). The values of PMSDIL and PMSDIU that are above 1.0 are read as percent and divided by 100 (`ie/morts.f:183-184`).
 
 Maximum basal area and maximum stand density index are two measures of the maximum capacity of an area to grow trees. Maximum basal area can be entered with keyword BAMAX. Maximum SDI of the species can be entered with keyword SDIMAX, whose fields 5 and 6 also change the limits PMSDIL and PMSDIU. Subroutine MORTS calls subroutine SDICAL, which gives the maximum SDI of the stand as the average of the species values weighted by the basal area of the species, and sets BAMAX when no maximum basal area has been entered. This step also serves the climate extension.
 
@@ -12074,9 +11878,7 @@ When the sum is 0, which includes the case where no "big 6" species is present a
 
 Subroutine DBCHK is used to see if debug output should be written to the output file.
 
-Subroutine MULTS is used by:
-
-Subroutine MORTS to retrieve any mortality multipliers entered with the MORTMULT keyword record.
+Subroutine MORTS does not call subroutine MULTS: it reads the MORTMULT records itself with OPFIND, OPGET and OPDONE (`ie/morts.f:159-178`), and no compiled MORTS file calls MULTS. MULTS has a kind for MORTMULT (kind 4, activity 94; `base/mults.f:24`, `36`) that no subroutine uses.
 
 OPDONE, an entry point in subroutine OPFIND, is used to mark the disposition of growth or mortality activities scheduled during a projection cycle.
 
@@ -14124,7 +13926,7 @@ When the CHEAPO keyword record was used (LECON is true), subroutine DISPLY then 
 
 The summary output table is written next. Subroutine DISPLY calls subroutine GROHED to produce header information for the table; subroutine LBSPLW to write the stand policy label set if one was entered using the SPLABEL keyword record (see section 6.6 of the EFVS guide for a description of policy labeling); and subroutine SUMOUT to write the summary statistics table contents.
 
-Subroutine SUMOUT also calls subroutine DBSSUMRY, which writes the FVS_Summary table to the output database when it has been requested. Subroutine DISPLY calls subroutine OPLIST to produce the Activity Summary table; OPLIST calls subroutine DBSCMPU, which writes the FVS_Compute table to the output database when it has been requested. When DISPLY is called after the inventory (that is, at the end of each cycle and again at the end of the projection), it calls subroutine DBSSUMRY2, which writes the FVS_Summary2 rows for the cycle, and subroutine DBSCARBBIOSUMRY, which writes the FVS_FIAVBC_Summary rows. DISPLY then returns program control back to subroutine FVS.
+Subroutine SUMOUT also calls subroutine DBSSUMRY, which writes the FVS_Summary table to the output database when the SUMMARY keyword record of the database extension was read without the value 2 in field 1 (`vdbsqlite/dbssumry.f:40`, `dbsqlite/dbsin.f:204-205`). Subroutine DISPLY calls subroutine OPLIST to produce the Activity Summary table; OPLIST calls subroutine DBSCMPU, which writes the FVS_Compute table to the output database when the COMPUTDB keyword record was read and there are Event Monitor variables to write (`dbsqlite/dbscmpu.f:89`, `dbsqlite/dbsin.f:213`). When DISPLY is called after the inventory (that is, at the end of each cycle and again at the end of the projection), it calls subroutine DBSSUMRY2, which writes the FVS_Summary2 rows for the cycle when the SUMMARY keyword record had the value 2 in field 1, and subroutine DBSCARBBIOSUMRY, which writes the FVS_FIAVBC_Summary rows when the VBCSUMDB keyword record was read and the FIAVBC keyword record is in effect (`vbase/disply.f:426-429`, `vdbsqlite/dbssumry.f:261`, `vdbsqlite/dbscarbbiosumry.f:24-28`, `dbsqlite/dbsin.f:862`). DISPLY then returns program control back to subroutine FVS.
 
 Subroutine FVS calls subroutine SSTAGE to compute the structural stage classes for the stand at the end of the projection.
 
@@ -17364,7 +17166,7 @@ kable(regen_calls,
 
 ### Sequence in a cycle {#sec-regen-sequence}
 
-1. GRADD calls CLAUESTB, ESNUTR, SVESTB, ECCALC and DENSE in this order, after the growth of the cycle and before CROWN (`base/gradd.f:223-250`). CLAUESTB is the climate-driven establishment of the Climate extension: when its automatic establishment is on (LAESTB) and the trees per acre TPROB are not above AESTOCK percent of TMAXTRS, the trees per acre that the extension computes for full stocking (`clim/base/clauestb.f:41-55`, `218-219`), it adds a NATURAL activity (code 431) for each species with a positive potential establishment, with 100 percent survival, in the last year of the cycle (`clim/base/clauestb.f:218-232`); in a program without the Climate extension it is an entry that returns (`base/exclim.f:126-129`). SVESTB updates the Stand Visualization System for the new trees, ECCALC calculates the costs and revenues when the Economics extension is active, and DENSE calculates the density after the establishment.
+1. GRADD calls CLAUESTB, ESNUTR, SVESTB, ECCALC and DENSE in this order, after the growth of the cycle and before CROWN (`base/gradd.f:223-250`). CLAUESTB is the climate-driven establishment of the Climate extension: when its automatic establishment is on (LAESTB) and the trees per acre TPROB are not above AESTOCK percent of TMAXTRS, the trees per acre that the extension computes for full stocking (`clim/base/clauestb.f:41-55`, `218-219`), it adds a NATURAL activity (code 431) for each species with a positive potential establishment, with 100 percent survival, in the last year of the cycle (`clim/base/clauestb.f:218-232`); in a program without the Climate extension it is an entry that returns (`base/exclim.f:126-129`). SVESTB updates the Stand Visualization System for the new trees, ECCALC calculates the costs and revenues (GRADD calls it in every cycle; it returns at once when no economic analysis has started before the next cycle, which is always the case without an ECON keyword record, `econ/eccalc.f:69-70`, `econ/ecsetp.f:26-29`), and DENSE calculates the density after the establishment.
 2. ESNUTR adds the trees of an external source (ESADDT with the argument 1, `estb/esnutr.f:59`), reads the activities SPECMULT (code 95), STOCKADJ (440) and HTADJ (442) (`esnutr.f:63-106`), gives IDSDAT and IYRLRM, the years of the last disturbance and of the last removal, the value 20 years before the first year of the projection when they have none, and sets IYRLRM to the first year of the cycle when trees were removed in it (`esnutr.f:113-117`).
 3. If sprouting is on (LSPRUT) and stump records exist (ITRNRM of 1 or more), ESNUTR compresses the tree list when the sprouts would not fit, calls ESUCKR, re-sorts the species and the diameters and sets IFST to 1 so that FVS selects new sample trees (`esnutr.f:125-148`; section [Stump and root sprouts](#sec-regen-sprouts)).
 4. ESNUTR decides whether a tally takes place: a TALLYONE or a TALLYTWO of the cycle, a TALLY keyword, an automatic tally after a removal (LAUTAL), the next tally of a sequence in progress, ingrowth (LINGRW), or PLANT and NATURAL activities (`esnutr.f:161-360`; section [Tallies](#sec-regen-tallies)).
@@ -19991,9 +19793,8 @@ EndSQL
 END
 
 ! Simulation keywords...
-NUMCYCLE
-10
-TIMEINT          10
+NUMCYCLE        10.0
+TIMEINT            0        10
 Process
 ```
 
