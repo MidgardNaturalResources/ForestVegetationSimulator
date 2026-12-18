@@ -3951,7 +3951,7 @@ Rmd lines 18434–18446. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18436–18446 | Output workflow | V | Descriptive; DBSOPEN, DBSCASE. |
+| 1 | 18436–18446 | Output workflow | V | Descriptive; DBSOPEN, DBSCASE. Added on 2026-12-18: point 3 now says that a run without any database keyword still writes FVSOut.db with FVS_Cases and FVS_InvReference (`base/fvs.f:311` calls DBSREFERENCE for every stand; tested with FVSie and `rFVS/tests/iet01.key`). |
 
 #### 11.4.2 Key Output Keywords
 
@@ -3960,7 +3960,7 @@ Rmd lines 18447–18517. Status: *done*.
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
 | 1 | 18449–18517 | Output keywords (37 named: SUMMARY, TREELIDB, CUTLIDB, ATRTLIDB, COMPUTDB, CALBSTDB, FUELREDB, POTFIRDB, … VBCSUMDB) | V | All 37 occur in the DBSIN keyword table. |
-| 2 | 18494 | MISRPTS example lists FVS_DM_TreeList | P | The imperial `dbsqlite/dbsmis.f` creates only FVS_DM_Spp_Sum, FVS_DM_Stnd_Sum and FVS_DM_Sz_Sum; a DM tree list exists only in the metric variants, as FVS_DM_TreeList_Metric (`metric/dbsqlite/dbsmis.f:779-781`). |
+| 2 | 18494 | MISRPTS example lists FVS_DM_TreeList | P | The imperial `dbsqlite/dbsmis.f` creates only FVS_DM_Spp_Sum, FVS_DM_Stnd_Sum and FVS_DM_Sz_Sum; a DM tree list exists only in the metric variants, as FVS_DM_TreeList_Metric (`metric/dbsqlite/dbsmis.f:779-781`). Corrected on 2026-12-18: the example now lists the three imperial tables and FVS_DM_TreeList_Metric for BC only; ON compiles no `dbsmis.f` (`bin/FVSon_sourceList.txt`), BC compiles `metric/dbsqlite/dbsmis.f`. |
 
 #### 11.4.3 FVS_Summary Table Structure
 
@@ -4104,7 +4104,7 @@ Rmd lines 18898–18906. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18900–18906 | CaseID from uuidgen.f, 36 characters; "guarantees uniqueness" | P | `dbsqlite/uuidgen.f` makes a version 4 UUID from pseudo-random numbers, so a repeat is improbable, not impossible (`OpenQuestions.md:1237`). |
+| 1 | 18900–18906 | CaseID from uuidgen.f, 36 characters; "guarantees uniqueness" | P | `dbsqlite/uuidgen.f` makes a version 4 UUID from pseudo-random numbers, so a repeat is improbable, not impossible (`OpenQuestions.md:1237`). Corrected on 2026-12-18: the bullet now says that the version 4 UUID makes a repeat improbable but does not guarantee uniqueness. |
 
 #### 11.7.3 Metric Units Support
 
@@ -4112,7 +4112,7 @@ Rmd lines 18907–18910. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18909 | In metric variants the table names end in _Metric and column names change | V | BC and ON compile `metric/dbsqlite` and `metric/vdbsqlite`, which create FVS_Summary_Metric, FVS_TreeList_Metric, FVS_CutList_Metric, FVS_Stats_Species_Metric, FVS_Regen_*_Metric, FVS_DM_*_Metric, … The note of `OpenQuestions.md:1189` that the code has no `_Metric` names is wrong (it searched only the imperial directories). |
+| 1 | 18909 | In metric variants the table names end in _Metric and column names change | V | BC and ON compile `metric/dbsqlite` and `metric/vdbsqlite`, which create FVS_Summary_Metric, FVS_TreeList_Metric, FVS_CutList_Metric, FVS_Stats_Species_Metric, FVS_Regen_*_Metric, FVS_DM_*_Metric, … The note of `OpenQuestions.md:1189` that the code has no `_Metric` names is wrong (it searched only the imperial directories). Added on 2026-12-18: the sentence now names BC and ON as the metric variants. |
 
 #### 11.7.4 Platform-Specific Considerations
 
@@ -5117,7 +5117,7 @@ Rmd lines 23369–24436. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 23369–24436 | Column names and types of the 45 tables are those of the CREATE TABLE statements | V | Script comparison of the 45 tribbles with the CREATE TABLE statements of \`dbsqlite/\` and \`vdbsqlite/\` (9 tables through a table-name variable): 872 columns, 0 differences in name, order or type. Descriptions come from the Crookston guide (not checkable against code). Corrected on 2026-12-18 (descriptions, not columns): the Year of FVS_Regen_Sprouts and FVS_Regen_Tally is the last year of the cycle plus 1 and that of FVS_Regen_Ingrow the last year of the cycle (`dbsqlite/dbssprt.f:98`, `dbstally.f:130`, `dbsingrow.f:88`); TallyNumber is NTALLY and can exceed 2 (`estb/esnutr.f:298-306`); TpaSmall and PctOfTotalSmall use REGNBK (0.499 in CR, 1.000 in AK, 2.999 elsewhere). |
+| 1 | 23369–24436 | Column names and types of the 45 tables are those of the CREATE TABLE statements | V | Script comparison of the 45 tribbles with the CREATE TABLE statements of \`dbsqlite/\` and \`vdbsqlite/\` (9 tables through a table-name variable): 872 columns, 0 differences in name, order or type. Descriptions come from the Crookston guide (not checkable against code). Corrected on 2026-12-18 (descriptions, not columns): the Year of FVS_Regen_Sprouts and FVS_Regen_Tally is the last year of the cycle plus 1 and that of FVS_Regen_Ingrow the last year of the cycle (`dbsqlite/dbssprt.f:98`, `dbstally.f:130`, `dbsingrow.f:88`); TallyNumber is NTALLY and can exceed 2 (`estb/esnutr.f:298-306`); TpaSmall and PctOfTotalSmall use REGNBK (0.499 in CR, 1.000 in AK, 2.999 elsewhere). Added on 2026-12-18: the 26 blank descriptions were filled: TreeVal, MortTPA, FIA_AbvGrdCarb and Carbon_Released_From_Fire with the guide wording of TreeValue, MortPA, FIA_AbvGrdCrb and Carbon_Released_From_Fire; TreeAge from `dbsqlite/dbstrls.f:205-211`; the FVS_PotFire_Cond columns from `vdbsqlite/dbsfmpfc.f` and `fire/vbase/fmpofl.f:279-297` (units from the echo formats of `fire/base/fmin.f`); the species columns of FVS_RD_Det with the wording of the other tables. |
 
 ### Base FVS System Tables
 

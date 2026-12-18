@@ -18435,7 +18435,7 @@ The guide states that a number with a decimal part cannot be coded for an intege
 
 1. The **DSNOUT** keyword record names the output SQLite database (the default is `FVSOut.db`). The database is opened immediately and cannot be redefined once a case has been created.
 2. Keyword records such as SUMMARY and TREELIDB activate the desired tables.
-3. The FVS_Cases record for the stand is created by the first database output call for the stand (subroutine DBSCASE, for example from DBSREFERENCE, which writes the FVS_InvReference table at the start of the stand). CaseID is a UUID.
+3. The FVS_Cases record for the stand is created by the first database output call for the stand (subroutine DBSCASE, for example from DBSREFERENCE, which writes the FVS_InvReference table at the start of the stand). FVS calls DBSREFERENCE for every stand, so a run without any database keyword still writes the output database, FVSOut.db, with the tables FVS_Cases and FVS_InvReference (tested with FVSie and the rFVS test stand). CaseID is a UUID.
 4. During the simulation, the output subroutines are called at the appropriate points in the processing sequence, for example the tree list at the end of each cycle and the cut list when a thinning occurs. In the code, the FVS_Summary and FVS_Compute tables are written when the final reports are produced at the end of the simulation of a case, the FVS_Summary2 rows are written by DISPLY as each cycle is completed, and most other tables, including those from extensions, are written during the simulation when the corresponding report is produced.
 5. Each output subroutine:
    - Creates the table if it does not exist
@@ -18491,7 +18491,7 @@ DWDCVDB     ! FVS_Down_Wood_Cov
 
 ```
 ECONRPTS    ! FVS_EconSummary, FVS_EconHarvestValue
-MISRPTS     ! FVS_DM_Spp_Sum, FVS_DM_Stnd_Sum, FVS_DM_Sz_Sum, FVS_DM_TreeList
+MISRPTS     ! FVS_DM_Spp_Sum, FVS_DM_Stnd_Sum, FVS_DM_Sz_Sum (and FVS_DM_TreeList_Metric in BC)
 RDSUM       ! FVS_RD_Sum
 RDDETAIL    ! FVS_RD_Det
 RDBBMORT    ! FVS_RD_Beetle
@@ -18901,12 +18901,12 @@ CaseID uses UUID (Universally Unique Identifier):
 
 - Generated in **uuidgen.f**
 - 36-character format: `550e8400-e29b-41d4-a716-446655440000`
-- Guarantees uniqueness across all FVS runs
+- A version 4 UUID built from pseudo-random numbers (`dbsqlite/uuidgen.f`), which makes a repeat improbable but does not guarantee uniqueness
 - Enables merging databases from multiple users
 
 ### Metric Units Support
 
-In metric variants, the names of tables that contain metric units end in `_Metric`, and column names that imply an imperial unit are changed to imply the metric unit (for example TPA becomes TPH and CuFt becomes CuM; a column such as Consumption_6to12 becomes Consumption_152to305). The conversion factors are listed in the appendix of the database extension user's guide (Crookston and others 2003).
+In metric variants (BC and ON, which compile the files of `metric/dbsqlite`), the names of tables that contain metric units end in `_Metric`, and column names that imply an imperial unit are changed to imply the metric unit (for example TPA becomes TPH and CuFt becomes CuM; a column such as Consumption_6to12 becomes Consumption_152to305). The conversion factors are listed in the appendix of the database extension user's guide (Crookston and others 2003).
 
 ### Platform-Specific Considerations
 
@@ -23491,7 +23491,7 @@ c_FVS_TreeList <- tibble::tribble(
   "SpeciesFVS", "TEXT", "FVS species code",
   "SpeciesPLANTS", "TEXT", "PLANTS database species symbol",
   "SpeciesFIA", "TEXT", "FIA species code",
-  "TreeVal", "INT", "",
+  "TreeVal", "INT", "Tree value class (the guide names the column TreeValue)",
   "SSCD", "INT", "Special tree code",
   "PtIndex", "INT", "Point (or plot) index",
   "TPA", "REAL", "Trees per acre",
@@ -23516,7 +23516,7 @@ c_FVS_TreeList <- tibble::tribble(
   "ActPt", "INT", "Actual point (or plot) number from input",
   "Ht2TDCF", "REAL", "Height to the merchantable cubic foot top diameter in western variants and height to the pulpwood top diameter in eastern variants *only available when using profile equations",
   "Ht2TDBF", "REAL", "Height to the merchantable board foot top diameter in western variants and height to the sawlog top diameter in eastern variants *only available when using profile equations",
-  "TreeAge", "REAL", ""
+  "TreeAge", "REAL", "Age of the tree, ABIRTH, when an age was input or computed for the record (LBIRTH true); otherwise 0 (`dbsqlite/dbstrls.f:205-211`)"
 )
 
 c_FVS_CutList <- tibble::tribble(
@@ -23530,7 +23530,7 @@ c_FVS_CutList <- tibble::tribble(
   "SpeciesFVS", "TEXT", "FVS species code",
   "SpeciesPLANTS", "TEXT", "PLANTS database species symbol",
   "SpeciesFIA", "TEXT", "FIA species code",
-  "TreeVal", "INT", "",
+  "TreeVal", "INT", "Tree value class (the guide names the column TreeValue)",
   "SSCD", "INT", "Special tree code",
   "PtIndex", "INT", "Point (or plot) index",
   "TPA", "REAL", "Trees per acre",
@@ -23549,7 +23549,7 @@ c_FVS_CutList <- tibble::tribble(
   "TruncHt", "INT", "Truncated height",
   "EstHt", "REAL", "Estimated height",
   "ActPt", "INT", "Actual point (or plot) number from input",
-  "TreeAge", "REAL", ""
+  "TreeAge", "REAL", "Age of the tree, ABIRTH, when an age was input or computed for the record (LBIRTH true); otherwise 0"
 )
 
 c_FVS_ATRTList <- tibble::tribble(
@@ -23563,7 +23563,7 @@ c_FVS_ATRTList <- tibble::tribble(
   "SpeciesFVS", "TEXT", "FVS species code",
   "SpeciesPLANTS", "TEXT", "PLANTS database species symbol",
   "SpeciesFIA", "TEXT", "FIA species code",
-  "TreeVal", "INT", "",
+  "TreeVal", "INT", "Tree value class (the guide names the column TreeValue)",
   "SSCD", "INT", "Special tree code",
   "PtIndex", "INT", "Point (or plot) index",
   "TPA", "REAL", "Trees per acre",
@@ -23582,7 +23582,7 @@ c_FVS_ATRTList <- tibble::tribble(
   "TruncHt", "INT", "Truncated height",
   "EstHt", "REAL", "Estimated height",
   "ActPt", "INT", "Actual point (or plot) number from input",
-  "TreeAge", "REAL", ""
+  "TreeAge", "REAL", "Age of the tree, ABIRTH, when an age was input or computed for the record (LBIRTH true); otherwise 0"
 )
 
 c_FVS_CalibStats <- tibble::tribble(
@@ -23664,7 +23664,7 @@ c_FVS_Stats_Species <- tibble::tribble(
   "CubicFeet", "REAL", "Species cubic feet per acre",
   "BoardFeet", "REAL", "Species board feet per acre",
   "FIA_AbvGrdBio", "REAL", "Species above ground biomass (tons/ac). Requires use of FIAVBC keyword in simulation.",
-  "FIA_AbvGrdCarb", "REAL", ""
+  "FIA_AbvGrdCarb", "REAL", "Species above ground carbon (tons/ac). Requires use of FIAVBC (the guide names the column FIA_AbvGrdCrb)"
 )
 
 c_FVS_Stats_Stand <- tibble::tribble(
@@ -23830,18 +23830,18 @@ c_FVS_PotFire_East <- tibble::tribble(
 
 c_FVS_PotFire_Cond <- tibble::tribble(
   ~Column, ~Type, ~Description,
-  "CaseID", "TEXT", "",
-  "StandID", "TEXT", "",
-  "Fire_Condition", "TEXT", "",
-  "Wind_Speed", "REAL", "",
-  "Temperature", "INT", "",
-  "One_Hr_Moisture", "REAL", "",
-  "Ten_Hr_Moisture", "REAL", "",
-  "Hundred_Hr_Moisture", "REAL", "",
-  "Thousand_Hr_Moisture", "REAL", "",
-  "Duff_Moisture", "REAL", "",
-  "Live_Woody_Moisture", "REAL", "",
-  "Live_Herb_Moisture", "REAL", ""
+  "CaseID", "TEXT", "Unique FVS case identifier that corresponds to the FVS_Cases table",
+  "StandID", "TEXT", "Stand identification",
+  "Fire_Condition", "TEXT", "Severe or Moderate; two rows are written, in the first cycle only (`vdbsqlite/dbsfmpfc.f:42-44`, `fire/vbase/fmpofl.f:279-297`)",
+  "Wind_Speed", "REAL", "Wind speed of the potential fire (PREWND, miles per hour; keyword POTFWIND)",
+  "Temperature", "INT", "Temperature of the potential fire (POTEMP, degrees F; keyword POTFTEMP)",
+  "One_Hr_Moisture", "REAL", "Moisture of the 1-hour fuels (percent)",
+  "Ten_Hr_Moisture", "REAL", "Moisture of the 10-hour fuels (percent)",
+  "Hundred_Hr_Moisture", "REAL", "Moisture of the 100-hour fuels (percent)",
+  "Thousand_Hr_Moisture", "REAL", "Moisture of the 1000-hour fuels (percent)",
+  "Duff_Moisture", "REAL", "Moisture of the duff (percent)",
+  "Live_Woody_Moisture", "REAL", "Moisture of the live woody fuels (percent)",
+  "Live_Herb_Moisture", "REAL", "Moisture of the live herbaceous fuels (percent)"
 )
 
 c_FVS_Consumption <- tibble::tribble(
@@ -23978,7 +23978,7 @@ c_FVS_Carbon <- tibble::tribble(
   "Forest_Shrub_Herb", "REAL", "Shrub & herb C (tons/ac)",
   "Total_Stand_Carbon", "REAL", "Total stand C (tons/ac)",
   "Total_Removed_Carbon", "REAL", "Total removed C (tons/ac)",
-  "Carbon_Released_From_Fire", "REAL", ""
+  "Carbon_Released_From_Fire", "REAL", "C in fuel consumed by fire (tons/ac)"
 )
 
 c_FVS_Hrv_Carbon <- tibble::tribble(
@@ -24171,9 +24171,9 @@ c_FVS_RD_Det <- tibble::tribble(
   "StandID", "TEXT", "Stand identification",
   "Year", "INT", "Year of the projection",
   "RD_Area", "REAL", "Disease area in acres",
-  "SpeciesFVS", "TEXT", "",
-  "SpeciesPLANTS", "TEXT", "",
-  "SpeciesFIA", "TEXT", "",
+  "SpeciesFVS", "TEXT", "FVS species code",
+  "SpeciesPLANTS", "TEXT", "PLANTS database species symbol",
+  "SpeciesFIA", "TEXT", "FIA species code",
   "Mort_10Pctile_DBH", "REAL", "Mortality trees 10 percentile DBH inches",
   "Mort_30Pctile_DBH", "REAL", "Mortality trees 30 percentile DBH inches",
   "Mort_50Pctile_DBH", "REAL", "Mortality trees 50 percentile DBH inches",
@@ -24338,7 +24338,7 @@ c_FVS_FIAVBC_TreeList <- tibble::tribble(
   "SpeciesPLANTS", "TEXT", "Species code using USDA Plants code",
   "SpeciesFIA", "TEXT", "Species code using FIA code",
   "TPA", "REAL", "Trees represented by the record",
-  "MortTPA", "REAL", "",
+  "MortTPA", "REAL", "Trees represented by the record that died that cycle (the guide names the column MortPA)",
   "DBH", "REAL", "Current diameter",
   "Ht", "REAL", "This height is used to determine taper on the stem for volume calculations. If the tree record represents trees with broken or dead tops, this is the height of the highest live limb. All trees with dead or broken tops are assumed to have a leader that becomes the new “top”. This is why even broken and dead top trees continue to increase in height.",
   "EstHt", "REAL", "Estimated height",
@@ -24374,7 +24374,7 @@ c_FVS_FIAVBC_CutList <- tibble::tribble(
   "SpeciesPLANTS", "TEXT", "Species code using USDA Plants code",
   "SpeciesFIA", "TEXT", "Species code using FIA code",
   "TPA", "REAL", "Trees represented by the record",
-  "MortTPA", "REAL", "",
+  "MortTPA", "REAL", "Trees represented by the record that died that cycle (the guide names the column MortPA)",
   "DBH", "REAL", "Current diameter",
   "Ht", "REAL", "This height is used to determine taper on the stem for volume calculations. If the tree record represents trees with broken or dead tops, this is the height of the highest live limb. All trees with dead or broken tops are assumed to have a leader that becomes the new “top”. This is why even broken and dead top trees continue to increase in height.",
   "EstHt", "REAL", "Estimated height",
@@ -24410,7 +24410,7 @@ c_FVS_FIAVBC_ATRTList <- tibble::tribble(
   "SpeciesPLANTS", "TEXT", "Species code using USDA Plants code",
   "SpeciesFIA", "TEXT", "Species code using FIA code",
   "TPA", "REAL", "Trees represented by the record",
-  "MortTPA", "REAL", "",
+  "MortTPA", "REAL", "Trees represented by the record that died that cycle (the guide names the column MortPA)",
   "DBH", "REAL", "Current diameter",
   "Ht", "REAL", "This height is used to determine taper on the stem for volume calculations. If the tree record represents trees with broken or dead tops, this is the height of the highest live limb. All trees with dead or broken tops are assumed to have a leader that becomes the new “top”. This is why even broken and dead top trees continue to increase in height.",
   "EstHt", "REAL", "Estimated height",

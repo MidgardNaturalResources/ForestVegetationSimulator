@@ -1086,7 +1086,7 @@ Environment note: the fact `vol-voleqdef-valid` fails in this container since th
 - **The old Ferguson sections were replaced by section 10.15.** "Concepts used in the full establishment model" and "Full establishment model structure" (the 13 steps) were dissolved; the first table of section 10.15 gives the place of each concept and the second the place of each step. The three differences between that text and the code are listed in the section: the 50-year regeneration period of AK, the 20-year ingrowth, and the species of the equations (R3, R7). Two statements of the old text have no counterpart in the code: "a minimum of 5 regeneration plots is recommended" (the code has a minimum of 20 with MINPLOTS, default 50: `estb/esin.f:580-591`) and "EM does not recognize the species 4, 5 and 6, whose probabilities are 0" (the code of EM has an own advance equation for the species 5: section 10.9.7). About 85 percent that the chapter, which compared the compiled routines of EM, is right.
 - **Links of the older text.** The mentions of ESEZCR in the text on the stand and tree input and on the PROCESS and NOTREES keywords, of ESTUMP in the base text and in the FFE and Fire-and-fuels passages, and of the regeneration activities in the Economics chapter now link to sections of chapter 10. The Usage column of Table D-15 has links for all 28 rows, with the section of ESIN for each keyword and the section where the keyword acts; the links to the anchors of the old sections (`#planting`, `#ingrowth`, `#best-trees`, `#stump-and-root-sprouting`, `#planting-and-natural-regeneration`, `#regeneration-period-and-tally-sequence`) were replaced, and so was the link of NOAUTOES in the Program Control table of Appendix D.
 - **Appendix C, the year of the regeneration tables.** The column description says "Year of the tally"; DBSTALLY and DBSSPRT write the year plus 1 (`dbsqlite/dbstally.f:130`, `255`; `dbsqlite/dbssprt.f:98`), DBSINGROW writes the year that ESTAB passes, KDT (`dbsqlite/dbsingrow.f:88`; `estb/estab.f:1628`), so FVS_Regen_Ingrow has the last year of the cycle and the two other tables the first year of the next one. The report says "in the fall of" the last year of the cycle (section 10.12.2). About 70 percent that the year of the table is the first year of the next cycle on purpose. The description was not changed.
-  - Resolved on 2026-12-18: code as the truth, the Year descriptions now say what the code writes (last year of the cycle plus 1 for FVS_Regen_Tally and FVS_Regen_Sprouts, the last year of the cycle for FVS_Regen_Ingrow); whether the plus 1 is intended is in section 15.
+  - Resolved on 2026-12-18: code as the truth, the Year descriptions now say what the code writes (last year of the cycle plus 1 for FVS_Regen_Tally and FVS_Regen_Sprouts, the last year of the cycle for FVS_Regen_Ingrow); whether the plus 1 is intended was not found (about 70 percent that it is).
 - **Appendix C, TallyNumber.** The description says "1 or 2". The value is NTALLY, which ESNUTR increases by 1 for each cycle of a sequence while the end of the cycle is within 19 years of IDSDAT (`estb/esnutr.f:298-306`), so cycles shorter than 10 years give tally numbers above 2 (read, not run). About 85 percent that the description assumes cycles of 10 years or more.
   - Resolved on 2026-12-18: the TallyNumber description now gives NTALLY and says that cycles shorter than 10 years can give numbers above 2.
 - **Appendix C, ProbStock.** The note says that the value is only present for the variants with the full model. That agrees with the code: the partial ESTAB gives DBSTALLY the value 1.1, which DBSTALLY takes as no probability of stocking and creates the table with 14 columns (`strp/estab.f:773`, `dbsqlite/dbstally.f:41`; section 10.12.4). In the full model the value is 0 when STOCKADJ is 0 (`estb/estab.f:1559`).
@@ -1108,6 +1108,7 @@ Environment note: the fact `vol-voleqdef-valid` fails in this container since th
 ### Chapter 11 (Database Input and Output Extension)
 Done: column mapping table, FVS_Summary/FVS_Summary2/FVS_TreeList column lists, table list additions (FVS_InvReference, FVS_FIAVBC_*, FVS_Error, FVS_PotFire_Cond), directory structure, output keywords, workflow, FVS_Cases columns, practical examples (MGMTID instead of GROUPS, EndSQL, Variant). Verified against the Crookston and others database extension user's guide (rev. June 2026): FVS_Cases, tree input columns, STANDSQL/TREESQL substitution rules, keyword field meanings (database-only redirect, species code format, COMPUTDB options, ECONRPTS), FVS_PlotInit, metric table naming.
 Open (the Rmd follows the repository code; the PDF documents a newer release, 2025.4 and later):
+Status 2026-12-18: the Rmd follows the code (code as the truth); the differences of the guide below are kept as information for the guide authors and the code maintainers.
 - [H] Summary tables: the PDF says the summary tables were standardized at release 2025.4 (30 Sep 2025): no FVS_Summary_East / FVS_Summary2_East; FVS_Summary gains TPrdTpa, TPrdTCuFt, TPrdMCuFt, TPrdSCuFt, TPrdBdFt (36 columns versus 31 in the code) and its numeric columns are Real (the code uses integers); FVS_Summary2 gains ZeideSDI, ReinekeSDI, SDIMax, RDSDI, GMD. The last change to `vdbsqlite/dbssumry.f` in this repository is 28 Aug 2025 and no fetched branch contains these changes.
 - [H] Table name: the PDF documents FVS_Regen_Ingrowth; the code creates FVS_Regen_Ingrow.
 - [H] Column name differences, PDF versus code: TreeValue / TreeVal (tree lists); MortPA / MortTPA (FVS_FIAVBC_TreeList, _CutList, _ATRTList); FIA_AbvGrdCrb / FIA_AbvGrdCarb (FVS_Stats_Species).
@@ -1115,7 +1116,9 @@ Open (the Rmd follows the repository code; the PDF documents a newer release, 20
 - [M] Data types: the PDF lists Real for many columns the code creates as integers (for example FVS_StrClass strata columns, FVS_PotFire fuel model columns, FVS_BurnReport slope and fuel model columns, FVS_CalibStats SpeciesFVSnum is Text in the PDF and integer in the code).
 - [M] Tables in the code and not in the PDF: FVS_PotFire_Cond, FVS_DM_TreeList.
 - [M] DSNIN/DSNOUT defaults: the PDF text says FVSIn.mdb and FVSOut.xls (apparently left over from the ODBC version); its examples and the code use FVS_Data.db and FVSOut.db.
+  - No change needed: the Rmd gives the defaults of the code, FVS_Data.db and FVSOut.db.
 - [M] PDF section 2.8 describes tables generated by the user interface (StdStk, Cmp* tables); they are not in the Rmd.
+  - Not added (2026-12-18): the tables of the user interface are not created by the FVS code.
 - [L] The Common SQL Errors and Performance sections and the GIS and climate examples are generic or illustrative and were not verified. THINBTA field values in the Treatment Optimization example were not checked.
 - Full table-by-table comparison: scratchpad file `crookston_vs_code.md` (session-only; regenerate from the PDF if needed).
 
@@ -1124,9 +1127,11 @@ Rebuilt as a `tribble()` with 45 rows, one per table created by a `CREATE TABLE`
 - `FVS_DM_TreeList` was removed from the list: it appears only in the table comment of `dbsqlite/dbsinit.f` and in `metric/dbsqlite/dbsmis.f`; the production `dbsmis.f` creates only `FVS_DM_Spp_Sum`, `FVS_DM_Stnd_Sum` and `FVS_DM_Sz_Sum`. MISRPTS still sets `IDM5` and `IDM6`, which no production routine tests.
 - The comment table in `dbsqlite/dbsinit.f` also lists `FVS_Summary_East` and `FVS_Summary2_East`, which no code creates. It omits `FVS_InvReference`, `FVS_Error` and the four FVS_FIAVBC tables.
 - `DBSREFERENCE` calls `DBSCASE(1)`, which forces a case row, and `FVS` calls `DBSREFERENCE` for every stand. Read from the code, not run: a run without any database keyword may therefore still create a case row and `FVS_InvReference` in the output database (about 70 percent likely).
+  - Resolved on 2026-12-18: confirmed by a run: tested with FVSie built from this repository and the rFVS test stand (`rFVS/tests/iet01.key`), with no database keyword, wrote FVSOut.db with the tables FVS_Cases (one row per stand) and FVS_InvReference. The Rmd now says so (Chapter 11, Case Management).
 - `FVS_Regen_Tally` is created with one of two column layouts in `dbstally.f` (14 or 15 columns, chosen by `PRBSTK > 1`), under the same table name.
 - Existing text not changed: "metric table names end in `_Metric`" (Chapter 11, metric units) is not supported by the code, which contains no `_Metric` table names.
   - verification.md, section "11.4.2 Key Output Keywords", row 2, cites the table FVS_DM_TreeList_Metric (`metric/dbsqlite/dbsmis.f:779-781`). The files of `metric/dbsqlite/` contain table names that end in `_Metric` (for example FVS_DM_Spp_Sum_Metric, `metric/dbsqlite/dbsmis.f:116`); the imperial `dbsqlite/` and `vdbsqlite/` files were not searched for this note.
+  - Resolved on 2026-12-18: the statement is right for the metric variants: BC and ON compile `metric/dbsqlite`, whose files create the `_Metric` tables (for example `metric/dbsqlite/dbsatrtls.f:130`); the text now names BC and ON.
 - Audit of the other Chapter 11 tables (not changed): the column mapping table puts three parallel names in one cell in the rows `DAMAGE1, DAMAGE2, DAMAGE3` / `DMG1, DMG2, DMG3` and `SEVERITY1, SEVERITY2, SEVERITY3` / `SVR1, SVR2, SVR3`, and the alias pair `HABITAT, PV_CODE`; the `DECAYCD` description now holds two sentences. The FVS_Summary, FVS_Summary2 and FVS_TreeList column descriptions are bulleted lists that group several columns per bullet (for example `TCuFt`, `MCuFt`, `SCuFt`, `BdFt`).
 
 ### Appendix C (database output table reference) findings
@@ -1143,6 +1148,7 @@ Columns with no description because the guide has no column of that name (left b
 - `FVS_FIAVBC_CutList`: `MortTPA`
 - `FVS_FIAVBC_ATRTList`: `MortTPA`
 - Probable near matches that were not used because the names differ: `TreeVal` (code) and `TreeValue` (guide); `MortTPA` (code) and `MortPA` (guide); `FIA_AbvGrdCarb` (code) and `FIA_AbvGrdCrb` (guide). `FVS_PotFire_Cond` is not in the guide.
+  - Resolved on 2026-12-18: the 26 blank descriptions were filled: TreeVal, MortTPA, FIA_AbvGrdCarb and Carbon_Released_From_Fire with the guide wording of TreeValue, MortPA, FIA_AbvGrdCrb and Carbon_Released_From_Fire (the guide does have Carbon_Released_From_Fire, in its FVS_Carbon table); TreeAge, the FVS_PotFire_Cond columns and the species columns of FVS_RD_Det from the code.
 Guide columns not created by the code (not added to the appendix):
 - `FVS_Summary`: `TPrdTpa`, `TPrdTCuFt`, `TPrdMCuFt`, `TPrdSCuFt`, `TPrdBdFt`
 - `FVS_Compute`: `Variable1`, `Variable2`
@@ -1156,7 +1162,7 @@ Guide columns not created by the code (not added to the appendix):
 - `FVS_FIAVBC_CutList`: `MortPA`
 - `FVS_FIAVBC_ATRTList`: `MortPA`
 The guide documents release 2025.4; where its column lists differ from the repository code, the appendix follows the code.
-Knitting Appendix C needs the `tibble` package (`tibble::tribble` is used); the setup chunk loads only `knitr` and `kableExtra`. R is not installed in the environment used to write it, so the chunks were checked structurally (balanced brackets, three quoted strings per row, row counts equal to the code) but not run.
+Knitting Appendix C needs the `tibble` package (`tibble::tribble` is used); the setup chunk loads only `knitr` and `kableExtra`. Resolved on 2026-12-18: `tibble::tribble` needs the package to be installed, not loaded, so no change is needed. R is not installed in the environment used to write it, so the chunks were checked structurally (balanced brackets, three quoted strings per row, row counts equal to the code) but not run.
 
 ### Chapter 11 mechanisms (Case Management and Run-Time Behavior; column matching and data types)
 Differences between the Database Extension user's guide (release 2025.4) and the code. The Rmd follows the code.
@@ -1165,26 +1171,24 @@ Differences between the Database Extension user's guide (release 2025.4) and the
 - Guide section 5.0 says only user-defined Event Monitor variables are matched to result columns. `DBSEXECSQL` also creates a new Event Monitor variable (first 8 characters of the column name) for an unmatched column when the variable table has room.
 
 Code concerns (not changed; confirmed with a scratch build of `DBSPRSSQL` unless noted).
-- `%FVSCase%` inserts a blank before the CaseID (`' '//CASEID`), so a quoted token gives a value with a leading blank.
-- In the `FVSCASE` branch of `DBSPRSSQL`, `KODE` is not set to 1. When `%FVSCase%` is the last token in the statement, `KODE` stays 0 and the statement fails with the parsing error (`WHERE C='%FVSCase%'` fails; `WHERE C='%FVSCase%' AND S='%StandID%'` succeeds).
-- In `DBSCASE`, `INDEX(".KEY",KEYFNAME)` has its arguments in the reverse order, so the `.key` extension is not stripped from `KeywordFile` (about 85 percent; not run).
-- `DBSERROR` calls `DBSCASE(1)`, and `ERRGRO` calls `DBSERROR` for warnings and errors. A run with no output switch on that issues a warning therefore appears to create the output database and a FVS_Cases row (about 70 percent; not run).
-- The FVS_InvReference upgrade in `DBSREFERENCE` adds `LocationCode` but not `SDIType`, so an older table without `SDIType` would fail on insert (about 70 percent; not run).
-- Table upgrades exist only for `SCuFt` (tree list, cut list, ATRTList), FVS_Compute variables and `LocationCode`. No other column added in later releases is added to an existing table.
 
 Existing Chapter 11 text to review.
 - The UUID Generation section says the routine guarantees uniqueness; `UUIDGEN` produces a version 4 UUID from pseudo-random numbers, which makes a repeat improbable but is not a guarantee.
   - verification.md, section "11.7.2 UUID Generation", row 1: P, same finding.
+  - Resolved on 2026-12-18: the UUID bullet now says that a repeat is improbable but that uniqueness is not guaranteed.
 - The keyword example near the end of the chapter still lists FVS_DM_TreeList.
   - verification.md, section "11.4.2 Key Output Keywords", row 2: P, same finding.
+  - Resolved on 2026-12-18: the example now lists the three imperial tables and FVS_DM_TreeList_Metric for BC; ON compiles no `dbsmis.f` (`bin/FVSon_sourceList.txt`), so it writes no mistletoe table.
 - The Input Workflow section lists `%FVSCase%` among the substitutions; see the `KODE` concern above.
+  - Kept (2026-12-18): the substitution is in the code; the `KODE` concern is in section 15.
+- Code observations of this list were moved to section 15, Potential code bugs.
 
 ### Figure 11-2 (Database processing during a run)
 - Correction of an earlier entry: the claim that no call closes the databases at the end of a normal run was wrong. `DBSCLOSE` is called from `FILClose` (an entry in `FILOPN`), `DBSOPEN`, `DBSCHPUT` and `DBSPPGET`. `FILClose` is called by `fvsSetRtnCode` for any nonzero code (`INITRE` sets 2 when it reads `STOP`; `ERRGRO` and `RCDSET` also set codes) and by `fvsSetCmdLine` when the return code or restart code is nonzero. The databases are closed when the call to FVS after the last stand reads `STOP` (or the end of the keyword file, which also writes error FVS02 and sets the exit status through `ICCODE`).
 - When a stand finishes, `fvsStopPoint(-1)` sets restart code 100 and FVS returns code 0, so the connections stay open. The `rFVS` function `fvsRun()` (FVSInterface repository, `rFVS/R/fvsRun.R`) breaks out of its loop when the restart code is nonzero, so it returns 0 after each stand and returns 2 only on the following call. The `fvsOL` custom run scripts break at restart code 100 ("end of current stand") and return 0. `fvsInteractRun()` loops until the return code is nonzero and so closes the databases. The explanation for open database handles after a completed `fvsRun()` rests on reading the code (about 90 percent); it was not run because R is not installed in the environment.
-- `fvsLoad()` in `rFVS` calls `dyn.unload` on a previously loaded library without closing the databases first. Unloading the library does not release the SQLite file in the Windows environment (reported by the project owner); the code has no unload hook that closes the connections.
-- The `fvsRun()` documentation in `rFVS` describes return code 2 as "finished processing all the stands". The code returns 2 only on the call after the last stand, not on the call that finishes it.
+  - Resolved on 2026-12-18: confirmed by runs in section 6: `fvsRun()` returned 0 with restart code 100 at the end of each stand and 2 only on the following call (`rFVS/R/fvsRun.R`, test stand of rFVS).
 - `DBSINIT` turns off every output switch at the start of each stand, so output keywords must be read for each stand (consistent with the documented per-stand keyword records).
+- Code observations of this list were moved to section 15, Potential code bugs.
 
 ## 10. Fire and Fuels Extension (Chapter 12)
 
@@ -1930,6 +1934,26 @@ From "Regeneration chapter: open points":
 - **The bounds of RAN differ in the partial model.** LS, CS and NE use -2.5 to 2.5 (`ls/estab.f:345`) and the other partial variants 0 to 1.5 (`strp/estab.f:486`). With the mean 0.5 and the standard deviation 0.25 the limits of LS, CS and NE cut fewer than 1 draw in 10^12 (the lower limit is 12 standard deviations below the mean and the upper one 8 above), so the effect is nil (about 95 percent); the limits 0 and 1.5 cut about 2 draws in 100 at the lower end.
 - **The cap of 99 requests is above 99 requests in the partial model.** ITPP is 0, so up to 99 requests are processed (`strp/estab.f:426-431`), against 99 minus the natural trees in the full model.
 - **ESSUBH of BC and ON is a stub.** The computed GO TO has 11 cases and every case gives 1.0 foot, so a species number above 11 continues at statement 10 and gives the same value (`strp/essubh.f:45-120`); the height of the planted trees is then 1.0 foot plus RAN, whatever the species (about 90 percent that a height of 1.0 for all species is what runs; the species lists of BC and ON were not compared with the cases).
+
+### From section 9: Database extension (Chapter 11 and Appendix C)
+
+The items were moved here on 2026-12-18 without changes to their wording, by the subsection they came from; notes of 2026-12-18 are added under two of them.
+
+From "Chapter 11 mechanisms (Case Management and Run-Time Behavior; column matching and data types)":
+
+- `%FVSCase%` inserts a blank before the CaseID (`' '//CASEID`), so a quoted token gives a value with a leading blank.
+- In the `FVSCASE` branch of `DBSPRSSQL`, `KODE` is not set to 1. When `%FVSCase%` is the last token in the statement, `KODE` stays 0 and the statement fails with the parsing error (`WHERE C='%FVSCase%'` fails; `WHERE C='%FVSCase%' AND S='%StandID%'` succeeds).
+- In `DBSCASE`, `INDEX(".KEY",KEYFNAME)` has its arguments in the reverse order, so the `.key` extension is not stripped from `KeywordFile` (about 85 percent; not run).
+  - Note of 2026-12-18: a run of FVSie wrote KeywordFile = iet01 for the keyword file iet01.key, so the reversed INDEX has no visible effect there; the name in the common block already has no extension.
+- `DBSERROR` calls `DBSCASE(1)`, and `ERRGRO` calls `DBSERROR` for warnings and errors. A run with no output switch on that issues a warning therefore appears to create the output database and a FVS_Cases row (about 70 percent; not run).
+  - Note of 2026-12-18: a run without database keywords writes FVSOut.db with FVS_Cases and FVS_InvReference anyway (through DBSREFERENCE; see section 9), so the effect described here exists whether or not a warning is issued.
+- The FVS_InvReference upgrade in `DBSREFERENCE` adds `LocationCode` but not `SDIType`, so an older table without `SDIType` would fail on insert (about 70 percent; not run).
+- Table upgrades exist only for `SCuFt` (tree list, cut list, ATRTList), FVS_Compute variables and `LocationCode`. No other column added in later releases is added to an existing table.
+
+From "Figure 11-2 (Database processing during a run)":
+
+- `fvsLoad()` in `rFVS` calls `dyn.unload` on a previously loaded library without closing the databases first. Unloading the library does not release the SQLite file in the Windows environment (reported by the project owner); the code has no unload hook that closes the connections.
+- The `fvsRun()` documentation in `rFVS` describes return code 2 as "finished processing all the stands". The code returns 2 only on the call after the last stand, not on the call that finishes it.
 
 ## Earlier location of each section
 
