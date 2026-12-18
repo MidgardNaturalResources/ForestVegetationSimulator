@@ -2873,7 +2873,7 @@ Rmd lines 13713–13748. Status: *done*.
 
 ### 8.3 The rFVS R Package Interface
 
-Rmd lines 13749–13752. Status: *done*. Checked against the rFVS source cloned from USDAForestService/ForestVegetationSimulator-Interface (`rFVS/`, DESCRIPTION version 2024.07.01, commit of Dec 4 2026). R is not installed, so no example was run.
+Rmd lines 13749–13752. Status: *done*. Checked against the rFVS source cloned from USDAForestService/ForestVegetationSimulator-Interface (`rFVS/`, DESCRIPTION version 2024.07.01, commit of Dec 4 2026). R is not installed, so no example was run. On 2026-12-18 R was installed, FVSie was built as a shared library, rFVS 2026.12.04 was installed, and the examples were run (see the rows below).
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
@@ -2885,7 +2885,7 @@ Rmd lines 13753–13773. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 13755–13773 | Purpose; version 2024.07.01; 24 exported functions | V | `rFVS/DESCRIPTION`; `rFVS/NAMESPACE` (24 `export` lines). |
+| 1 | 13755–13773 | Purpose; version 2024.07.01; 24 exported functions | V | `rFVS/DESCRIPTION`; `rFVS/NAMESPACE` (24 `export` lines). Corrected on 2026-12-18: the license is CC0, not MIT, in 2024.07.01 and 2026.12.04 (`rFVS/DESCRIPTION`), and the author is given as in DESCRIPTION; a note now says that 2026.12.04 adds six functions, four of which call routines that are not in this source and two of which a gfortran build cannot call by name. |
 
 #### 8.3.2 Architecture and Design
 
@@ -2893,7 +2893,7 @@ Rmd lines 13774–13787. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 13776–13787 | R calls the shared library through `.C()`/`.Fortran()`; state stays in COMMON | V | `rFVS/R/*.R` (all compiled calls are `.C` or `.Fortran`). |
+| 1 | 13776–13787 | R calls the shared library through `.C()`/`.Fortran()`; state stays in COMMON | V | `rFVS/R/*.R` (all compiled calls are `.C` or `.Fortran`). Corrected on 2026-12-18: the text said only `.C()`; 14 calls use `.C()` and 21 use `.Fortran()` (`rFVS/R/*.R`), and the C wrappers are `base/apisubsc.c` in the FVS library. |
 
 #### 8.3.3 Core Functions and Workflow
 
@@ -2909,7 +2909,7 @@ Rmd lines 13792–13831. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 13794–13831 | fvsLoad(fvsProgram, bin), fvsSetCmdLine(cl), fvsMakeKeyFile(keyFileName, runTitle, standIDs, inDataBase, outDataBase, ncycles, moreKeywords), fvsSetupSummary(asum) | V | Formals of `rFVS/R/fvsLoad.R:13`, `fvsSetCmdLine.R:11`, `fvsMakeyFile.R:24`, `fvsSetupSummary.R:13`. |
+| 1 | 13794–13831 | fvsLoad(fvsProgram, bin), fvsSetCmdLine(cl), fvsMakeKeyFile(keyFileName, runTitle, standIDs, inDataBase, outDataBase, ncycles, moreKeywords), fvsSetupSummary(asum) | V | Formals of `rFVS/R/fvsLoad.R:13`, `fvsSetCmdLine.R:11`, `fvsMakeyFile.R:24`, `fvsSetupSummary.R:13`. Corrected on 2026-12-18: `fvsSetCmdLine()` returns, invisibly, the list from `.C()`, whose third element is the return code (`rFVS/R/fvsSetCmdLine.R:16-17`; tested: 1 for a keyword file that cannot be opened). |
 
 ##### 8.3.3.2 Simulation Execution
 
@@ -2917,7 +2917,7 @@ Rmd lines 13832–13866. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 13834–13866 | fvsRun(stopPointCode, stopPointYear); fvsInteractRun with trace, BeforeEM1, AfterEM1, BeforeEM2, AfterEM2, BeforeAdd, BeforeEstab, SimEnd | V | `rFVS/R/fvsRun.R:32`; `fvsInteractRun.R:35-55` (the names are read from `...`). |
+| 1 | 13834–13866 | fvsRun(stopPointCode, stopPointYear); fvsInteractRun with trace, BeforeEM1, AfterEM1, BeforeEM2, AfterEM2, BeforeAdd, BeforeEstab, SimEnd | V | `rFVS/R/fvsRun.R:32`; `fvsInteractRun.R:35-55` (the names are read from `...`). Checked on 2026-12-18 (rFVS 2026.12.04 with FVSie built from this repository and `rFVS/tests/iet01.key`): `fvsRun(7, 1990)` stopped at code 7 and `fvsRun(7, 2000)` did not, so the year applies to code 7 as the Rmd says (`base/cmdline.f:467-469`); the rFVS help is wrong. Added: `fvsRun()` sets a request only when both arguments are given (`rFVS/R/fvsRun.R:35`), and `fvsInteractRun()` sets one request at a time with year -1 and has no block for code 7 (`rFVS/R/fvsInteractRun.R:71-85`). |
 
 ##### 8.3.3.3 Data Retrieval Functions
 
@@ -2925,7 +2925,7 @@ Rmd lines 13867–13923. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 13869–13923 | fvsGetDims (ntrees, ncycles, nplots, maxtrees, maxspecies, maxplots, maxcycles), fvsGetTreeAttrs(vars), fvsGetSummary, fvsGetStandIDs, fvsGetSpeciesCodes, fvsGetSpeciesAttrs(vars), fvsGetEventMonitorVariables(vars), fvsGetRestartcode, fvsGetSVSDims, fvsGetSVSObjectSet, fvsUnitConversion(name) | V | Formals match; `rFVS/R/fvsGetDims.R:15-16`. |
+| 1 | 13869–13923 | fvsGetDims (ntrees, ncycles, nplots, maxtrees, maxspecies, maxplots, maxcycles), fvsGetTreeAttrs(vars), fvsGetSummary, fvsGetStandIDs, fvsGetSpeciesCodes, fvsGetSpeciesAttrs(vars), fvsGetEventMonitorVariables(vars), fvsGetRestartcode, fvsGetSVSDims, fvsGetSVSObjectSet, fvsUnitConversion(name) | V | Formals match; `rFVS/R/fvsGetDims.R:15-16`. Corrected on 2026-12-18 (tested with rFVS 2026.12.04 with FVSie built from this repository and `rFVS/tests/iet01.key`): the API tree attribute is `ptbalt`, not `ptbal`, and the API has 30 tree attributes (`base/apisubs.f:98-246`); `fvsGetSummary()` and `fvsGetSpeciesCodes()` return matrices, `fvsGetStandIDs()` a list, and `fvsGetSVSDims()` the current and maximum numbers of objects. |
 
 ##### 8.3.3.4 Data Modification Functions
 
@@ -2941,7 +2941,7 @@ Rmd lines 13976–13984. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 13978–13984 | fvsCompositeSum(allsum); fvsSetupSummary adds TPrdTpa, TPrdTCuFt, TPrdMCuFt, TPrdBdFt | V | `rFVS/R/fvsCompositeSum.R:9`; `fvsSetupSummary.R:18`, `38`. |
+| 1 | 13978–13984 | fvsCompositeSum(allsum); fvsSetupSummary adds TPrdTpa, TPrdTCuFt, TPrdMCuFt, TPrdBdFt | V | `rFVS/R/fvsCompositeSum.R:9`; `fvsSetupSummary.R:18`, `38`. Corrected on 2026-12-18: `fvsCompositeSum()` returns a list of `sumTable`, `ForType`, `SizeCls` and `StkCls` (`rFVS/R/fvsCompositeSum.R:103`). |
 
 #### 8.3.4 Typical Workflow
 
@@ -2949,7 +2949,7 @@ Rmd lines 13985–14016. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 13987–14016 | Workflow sketch (not run) | N | The section itself says it has not been run. |
+| 1 | 13987–14016 | Workflow sketch (not run) | N | The section itself says it has not been run. Checked on 2026-12-18: run with rFVS 2026.12.04 with FVSie built from this repository and `rFVS/tests/iet01.key` (year 2000 in place of 2025); every call returned without error. The text now says so. |
 
 #### 8.3.5 Integration with FVS API and Stop/Restart
 
@@ -2957,8 +2957,8 @@ Rmd lines 14017–14070. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 14019–14040 | fvsRun uses the stop point codes; state in memory; restart via fvsGetRestartCode | V | `rFVS/R/fvsRun.R`. |
-| 2 | 14042–14068 | Mapping of each rFVS function to the compiled routines; fvsLoad checks 17 routines with is.loaded; routines not called by rFVS; fvsCutTrees not implemented | V | `.C`/`.Fortran` names extracted from every `rFVS/R/*.R` file match the list; `rFVS/R/fvsLoad.R:38-44`; `base/apisubs.f:1008-1027` (`print *,"Not yet implemented"`). |
+| 1 | 14019–14040 | fvsRun uses the stop point codes; state in memory; restart via fvsGetRestartCode | V | `rFVS/R/fvsRun.R`. Corrected on 2026-12-18: point 5 said that `fvsRun()` uses `fvsGetRestartCode()` to jump back; FVS itself reads the restart code (`base/fvs.f:79`, `base/grincr.f:78`, `base/tregro.f:36`, `base/gradd.f:52`). |
+| 2 | 14042–14068 | Mapping of each rFVS function to the compiled routines; fvsLoad checks 17 routines with is.loaded; routines not called by rFVS; fvsCutTrees not implemented | V | `.C`/`.Fortran` names extracted from every `rFVS/R/*.R` file match the list; `rFVS/R/fvsLoad.R:38-44`; `base/apisubs.f:1008-1027` (`print *,"Not yet implemented"`). Corrected on 2026-12-18: the text said that `fvsGetVersion` and `fvsGetBuildInfo` can be called with `.C()` or `.Fortran()`; they are module procedures without a C binding (`base/version.f90:22`, `79`), not exported under those names by a gfortran build (`nm -D`), and rFVS `fvsGetVersion()` fails (tested). |
 
 #### 8.3.6 Advanced Use Cases
 
@@ -2966,7 +2966,7 @@ Rmd lines 14071–14126. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 14073–14126 | Advanced use cases (sensitivity analysis, …) | N | Illustrative examples, not run. |
+| 1 | 14073–14126 | Advanced use cases (sensitivity analysis, …) | N | Illustrative examples, not run. Checked on 2026-12-18: the three sketches ran with rFVS 2026.12.04 with FVSie built from this repository and `rFVS/tests/iet01.key`. The multiplier sketch gave final total cubic-foot volumes of 9858, 11880 and 13116; the site index sketch gave the same summary each time, because IE diameter growth uses site index only for species 13 and 15 to 22 (`ie/dgf.f:453-503`, `580-585`). The text now gives these results. |
 
 #### 8.3.7 Installation and Configuration
 
@@ -2974,7 +2974,7 @@ Rmd lines 14127–14179. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 14129–14179 | Prerequisites, building the shared library, install_github, load_all | N | Not tested (OpenQuestions chapter 8: unsourced and untested). |
+| 1 | 14129–14179 | Prerequisites, building the shared library, install_github, load_all | N | Not tested (OpenQuestions chapter 8: unsourced and untested). Corrected on 2026-12-18: the build steps ("modify build scripts to include shared library flags") were replaced by the tested `make FVSie.so` in `bin` (`bin/makefile`); installation option 2 was tested; options 1 and 3 were not (no devtools). The tests folder holds a keyword file and tree data, not a test suite. |
 
 #### 8.3.8 Comparison with Other FVS Interfaces
 
@@ -2990,7 +2990,7 @@ Rmd lines 14194–14224. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 14196–14224 | Limitations (performance, memory, error propagation) | N | Not checked against the rFVS code (OpenQuestions chapter 8). |
+| 1 | 14196–14224 | Limitations (performance, memory, error propagation) | N | Not checked against the rFVS code (OpenQuestions chapter 8). Corrected on 2026-12-18: the error handling claim was replaced by tested facts (return code 1 for a keyword file that cannot be opened; an invalid keyword goes to the main output file and `fvsRun()` returns 0). The other bullets are still unchecked. |
 
 #### 8.3.10 Future Developments
 

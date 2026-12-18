@@ -13765,21 +13765,21 @@ rFVS is an R package that enables users to programmatically control and interact
 
 **Package Information:**
 
-- **Version**: 2024.07.01
-- **Author**: Nicholas L. Crookston (ncrookston.fs@gmail.com)
-- **License**: MIT
+- **Version**: 2024.07.01. Version 2026.12.04 of the repository (December 2026) adds six functions. `fvsGetVersion()` and `fvsGetBuildInfo()` call the routines of the same names in `base/version.f90`, which a gfortran build of this source does not export under those names (see API Function Access below). `fvsSetMemoryTables()`, `fvsGetTableNames()`, `fvsGetTable()`, and `fvsClearTable()` call `fvsSetMemoryTables`, `fvsTableList`, `fvsTableDims`, `fvsTableColumns`, `fvsTableNum`, `fvsTableTxt`, and `fvsClearTable`, which are not in this source.
+- **Author**: Nicholas Crookston (ncrookston.fs@gmail.com)
+- **License**: CC0
 - **Requirements**: R version 4.0.0 or higher
 - **Repository**: https://github.com/USDAForestService/ForestVegetationSimulator-Interface/tree/main/rFVS
 
 ### Architecture and Design
 
-rFVS follows a client-server architecture where R acts as the client and the FVS shared library acts as the server. R code calls functions in the rFVS package, which in turn use the `.C()` interface to call C/Fortran routines in the FVS shared library.
+rFVS follows a client-server architecture where R acts as the client and the FVS shared library acts as the server. R code calls functions in the rFVS package, which in turn use the `.C()` and `.Fortran()` interfaces to call routines in the FVS shared library.
 
 **Component Layers:**
 
 1. **R User Interface Layer**: R functions that users call (e.g., `fvsRun()`, `fvsGetTreeAttrs()`)
 2. **R Package Layer**: rFVS package functions that prepare data and handle function calls
-3. **C Interface Layer**: C wrapper functions that interface between R and Fortran
+3. **C Interface Layer**: C wrapper functions in `base/apisubsc.c`, compiled into the FVS shared library, that pass character arguments between R and the Fortran API routines
 4. **FVS Shared Library Layer**: The FVS Fortran code compiled as a shared library
 5. **FVS Core**: The FVS model engine with all its growth, mortality, and management logic
 
@@ -13812,7 +13812,7 @@ Loads the FVS shared library for a specific variant.
 Sets the command line passed to FVS.
 
 - **Parameters:** `cl` is a character string containing the FVS command line, for example `"--keywordfile=base.key"`. If it is missing, the command line arguments passed to R when it was started (including from Rscript) are used.
-- Must be called before running the simulation. Returns the FVS return code, or NULL if no command line is specified.
+- Must be called before running the simulation. Returns, invisibly, the list from the `.C()` call, whose third element is the FVS return code (1 when the keyword file cannot be opened), or NULL if no command line is specified.
 
 **`fvsMakeKeyFile(keyFileName, runTitle, standIDs, inDataBase, outDataBase, ncycles, moreKeywords)`**
 
@@ -13846,7 +13846,7 @@ Executes the FVS simulation up to a designated stop point.
     - `5`: Stop after growth and mortality are computed, before they are applied
     - `6`: Stop before the regeneration establishment (ESTAB) routines
     - `7`: Stop after input is read, before missing values are imputed and the model is calibrated
-  - `stopPointYear`: A year above 0 stops only in the cycle that contains that year. `-1` means no year limit, so FVS stops in every cycle (any value below 0 behaves the same). For code 7 a year above 0 must be in the first cycle.
+  - `stopPointYear`: A year above 0 stops only in the cycle that contains that year. `-1` means no year limit, so FVS stops in every cycle (any value below 0 behaves the same). For code 7 a year above 0 must be in the first cycle. The rFVS help says that the year is ignored for code 7, but `fvsStopPoint` applies the year test to code 7 too (`base/cmdline.f:467-469`); with the rFVS test stand (inventory year 1990, 10-year cycles), `fvsRun(7, 1990)` stopped at code 7 and `fvsRun(7, 2000)` ran to the end of the stand.
 - **Return Codes:**
   - `-1`: FVS not initialized
   - `0`: Normal operation
@@ -13854,14 +13854,14 @@ Executes the FVS simulation up to a designated stop point.
   - `2`: Processing complete
 - **Process**: Implements a loop-based execution model, repeatedly calling the FVS engine and checking for stopping conditions
 - **End of stand**: Also returns at the end of each stand, with restart code 100 (even with code 0). The next call starts the next stand.
-- **Persistence**: A stop request stays in effect until it is changed. `fvsRun()` with no arguments does not clear it; `fvsRun(0, 0)` turns it off.
+- **Persistence**: A stop request stays in effect until it is changed. `fvsRun()` sets the request only when both arguments are given (`rFVS/R/fvsRun.R:35`); with either one missing, as in `fvsRun()` or `fvsRun(7)`, it leaves the earlier request in place, so `fvsRun(7)` alone does not stop at code 7. `fvsRun(0, 0)` turns the request off.
 
 **`fvsInteractRun(trace, BeforeEM1, AfterEM1, BeforeEM2, AfterEM2, BeforeAdd, BeforeEstab, SimEnd)`**
 
 Runs FVS and R code together.
 
 - Each argument after `trace` is an optional R code block that is run at the corresponding stop point: just before and just after the first Event Monitor call (`BeforeEM1`, `AfterEM1`), just before and just after the second Event Monitor call (`BeforeEM2`, `AfterEM2`), after growth and mortality are computed but before they are applied (`BeforeAdd`), just before the regeneration establishment model (`BeforeEstab`), and at the end of each stand (`SimEnd`).
-- After each code block finishes, FVS runs to the next stop point. When `trace` is true, informative messages are written.
+- After each code block finishes, FVS runs to the next stop point. `fvsInteractRun()` sets one stop request at a time, with the year -1, for the next stop point that has a code block (`rFVS/R/fvsInteractRun.R:71-85`); it has no code block for stop point 7. When `trace` is true, informative messages are written.
 - Returns a list of the stands and years simulated.
 
 #### Data Retrieval Functions
@@ -13876,24 +13876,24 @@ Retrieves attributes of the tree records.
 
 - **Parameters:** `vars` is a character vector of attribute names.
 - **Returns:** a data frame with one row per tree record and one column per requested attribute.
-- **Available attributes (lower case, 25 in all):** `id`, `species` (FVS numeric species index), `tpa`, `mort` (trees per acre predicted to die), `dbh`, `dg` (inside bark diameter increment; it is on the cycle-length basis at stop point 5, after GRADD has scaled it), `ht`, `htg`, `crwdth` (crown width), `cratio`, `age`, `plot` (FVS plot index), `tcuft`, `mcuft`, `bdft`, `ptbal` (point basal area in larger trees), `bapctile` (percentile in the basal area distribution), `defect` (coded 11223344), `mgmtcd` (tree value class), `plotsize`, and `crownwt0` to `crownwt5` (weights of foliage and of crown material in the 0 to 0.25, 0.25 to 1, 1 to 3, 3 to 6, and 6 to 12 inch classes).
+- **Available attributes (lower case, 30 in all, from `fvsTreeAttr` in `base/apisubs.f`):** `id`, `species` (FVS numeric species index), `tpa`, `mort` (trees per acre predicted to die), `dbh`, `dg` (inside bark diameter increment; it is on the cycle-length basis at stop point 5, after GRADD has scaled it), `ht`, `htg`, `crwdth` (crown width), `cratio`, `age`, `plot` (FVS plot index), `tcuft`, `mcuft`, `scuft` (sawlog cubic-foot volume), `bdft`, `ptbalt` (point basal area in larger trees; the rFVS help gives the name as `ptbal`, which the API does not recognize), `bapctile` (percentile in the basal area distribution), `defect` (coded 11223344), `mgmtcd` (tree value class), `plotsize`, `crownwt0` to `crownwt5` (weights of foliage and of crown material in the 0 to 0.25, 0.25 to 1, 1 to 3, 3 to 6, and 6 to 12 inch classes), `special` (special tree status code, ISPECL), `kutkod` (prescription thinning status flag, KUTKOD), and `wk6` (work array WK6). A name that the API does not recognize is left out of the result without a warning.
 
 **`fvsGetSummary()`**
 
 Retrieves the stand-level summary statistics, one row per period.
 
-- **Returns:** a data frame with 20 columns: `Year`, `Age`, `Tpa`, `TCuFt`, `MCuFt`, `BdFt`, `RTpa`, `RTCuFt`, `RMCuFt`, `RBdFt`, `ATBA`, `ATCCF`, `ATTopHt`, `PrdLen`, `Acc`, `Mort`, `SampWt`, `ForTyp`, `SizeCls`, and `StkCls`.
+- **Returns:** a numeric matrix with 20 columns: `Year`, `Age`, `Tpa`, `TCuFt`, `MCuFt`, `BdFt`, `RTpa`, `RTCuFt`, `RMCuFt`, `RBdFt`, `ATBA`, `ATCCF`, `ATTopHt`, `PrdLen`, `Acc`, `Mort`, `SampWt`, `ForTyp`, `SizeCls`, and `StkCls`.
 - **Note**: Returns `NULL` until a simulation has been executed.
 
 **`fvsGetStandIDs()`**
 
-Returns a named character vector with the stand identification (`standid`), stand control number (`standcn`), management identification (`mgmtid`), and `caseID` of the current stand. The values are blank until a run is started.
+Returns a named list of character strings with the stand identification (`standid`), stand control number (`standcn`), management identification (`mgmtid`), and `caseID` of the current stand. The values are blank until a run is started.
 
 **`fvsGetSpeciesCodes()` and `fvsGetSpeciesAttrs(vars)`**
 
 Retrieve species-level information.
 
-- `fvsGetSpeciesCodes()` returns a data frame with one row for each species, with the internal FVS species index as the row name and the FVS (`fvs`), FIA (`fia`), and PLANTS (`plant`) codes as columns.
+- `fvsGetSpeciesCodes()` returns a character matrix with one row for each species, with the internal FVS species index as the row name and the FVS (`fvs`), FIA (`fia`), and PLANTS (`plant`) codes as columns.
 - `fvsGetSpeciesAttrs(vars)` takes a character vector of attribute names and returns the species-level values, for example `spsdi` (SDI maximums), `spsiteindx` (site indices), `baimult` (basal area increment multiplier), `htgmult`, `mortmult`, and the volume specification attributes (`bfmind`, `bftopd`, `bfstmp`, `frmcls`, `bfmeth`, `mcmind`, `mctopd`, `mcstmp`, `mcmeth`).
 
 **`fvsGetEventMonitorVariables(vars)`**
@@ -13914,7 +13914,7 @@ Obtains the current restart status code.
 
 Retrieve Stand Visualization System (SVS) data.
 
-- `fvsGetSVSDims()` returns the maximum dimensions of the SVS data storage.
+- `fvsGetSVSDims()` returns the current numbers of SVS objects (`nsvsobjs`, `ndeadobjs`, `ncwdobjs`) and the maximum numbers (`mxsvsobjs`, `mxdeadobjs`, `mxcwdobjs`).
 - `fvsGetSVSObjectSet()` returns a named list of data frames of trees, snags, and coarse woody debris; the data frames are empty until a run is made using SVS.
 
 **`fvsUnitConversion(name)`**
@@ -13980,11 +13980,11 @@ Sets the values of Event Monitor variables.
 Builds a composite summary table from a list of summary tables.
 
 - **Parameters:** `allsum` is a list of tables returned by `fvsGetSummary()`.
-- The composite is a weighted average of the values for the years that are common to all of the tables.
+- The composite is a weighted average of the values for the years that are common to all of the tables, weighted by the sample weight (`SampWt`). It returns a list with the composite table (`sumTable`) and three tables of the summed sample weights by year: by forest type (`ForType`), size class (`SizeCls`), and stocking class (`StkCls`).
 
 ### Typical Workflow
 
-The following sketch of an rFVS session uses the function signatures documented above. It has not been run; the file names are placeholders.
+The following sketch of an rFVS session uses the function signatures documented above. It was run with FVSie built from this repository and the rFVS test keyword file (`rFVS/tests/iet01.key` in place of `base.key`, and the year 2000 in place of 2025).
 
 ```r
 # 1. Load the FVS shared library
@@ -14026,7 +14026,7 @@ rFVS's `fvsRun()` function uses the same stop point codes as the FVS API. When e
 2. Control returns up the call stack to the R environment
 3. All FVS state variables remain in memory (in COMMON blocks)
 4. R code can call API functions to inspect or modify the simulation state
-5. Subsequent calls to `fvsRun()` use `fvsGetRestartCode()` to jump back to the stop point and continue
+5. The next call to `fvsRun()` calls `fvs` again; FVS reads the restart code with `fvsRestart` (`base/fvs.f:79`) and `fvsGetRestartCode` (`base/grincr.f:78`, `base/tregro.f:36`, `base/gradd.f:52`) and continues after the stop point
 
 **Memory Management:**
 
@@ -14066,13 +14066,13 @@ All FVS API functions documented at https://github.com/USDAForestService/ForestV
 - `fvsAddActivity()` calls `fvsAddActivity`
 - `fvsCutNow()` calls no API routine directly. It calls the R functions `fvsGetRestartcode()`, `fvsGetDims()`, `fvsGetEventMonitorVariables()`, `fvsAddActivity()` and `fvsSetTreeAttrs()`
 
-No rFVS function calls these API routines: `fvsGetKeywordFileName`, `fvsGetStoppointCodes`, `fvsRestartLastStand`, `fvsGetRtnCode`, `fvsSetRtnCode`, `fvsGetICCode`, `fvsCutTrees` (it returns an error because it is not yet implemented), `fvsCloseFile`, `fvsGetVersion` and `fvsGetBuildInfo`. They can be called with `.C()` or `.Fortran()` after `fvsLoad()`.
+No rFVS function calls these API routines: `fvsGetKeywordFileName`, `fvsGetStoppointCodes`, `fvsRestartLastStand`, `fvsGetRtnCode`, `fvsSetRtnCode`, `fvsGetICCode`, `fvsCutTrees` (it returns an error because it is not yet implemented), `fvsCloseFile`, `fvsGetVersion` and `fvsGetBuildInfo`. All but the last two can be called with `.Fortran()` after `fvsLoad()`. `fvsGetVersion` and `fvsGetBuildInfo` are module procedures of module FVSVERSION without a C binding (`base/version.f90:22`, `79`), so a gfortran build exports them only under module names (`__fvsversion_MOD_fvsgetversion`), and `.Fortran("fvsGetVersion", ...)` fails with "not available for .Fortran()".
 
 ### Advanced Use Cases
 
 **Sensitivity Analysis:**
 
-rFVS enables sensitivity analyses by changing model parameters at a stop point and comparing the summaries. The following sketch, which has not been run, varies the basal area increment multiplier for all species:
+rFVS enables sensitivity analyses by changing model parameters at a stop point and comparing the summaries. The following sketch varies the basal area increment multiplier for all species. Run with FVSie and the rFVS test keyword file, it gave final total cubic-foot volumes of 9858, 11880, and 13116 for the multipliers 0.8, 1.0, and 1.2:
 
 ```r
 results <- list()
@@ -14107,7 +14107,7 @@ rFVS can be coupled with external ecological or economic models:
 
 **Monte Carlo Simulation:**
 
-Uncertainty can be assessed by running many realizations with randomly varied inputs. The following sketch, which has not been run, scales the species site indices:
+Uncertainty can be assessed by running many realizations with randomly varied inputs. The following sketch scales the species site indices. Run with FVSie and the rFVS test keyword file (3 realizations), it gave the same summary each time; the IE diameter growth equations use site index only for species 13 and 15 to 22 (`ie/dgf.f:453-503`, `580-585`).
 
 ```r
 nSims <- 100
@@ -14154,13 +14154,13 @@ composite <- fvsCompositeSum(results)
 
 Detailed instructions are available in the FVS wiki: https://github.com/USDAForestService/ForestVegetationSimulator/wiki
 
-General steps:
+General steps (tested on Linux with gfortran and gcc):
 
-1. Obtain FVS source code
-2. Modify build scripts to include shared library flags (`-shared` for Linux, `/LD` for Windows)
-3. Compile the desired variant
-4. Place the resulting `.so` or `.dll` file in a known directory
-5. Specify this directory in `fvsLoad()`
+1. Get the FVS source code (this repository).
+2. In the `bin` directory, run `make FVSie.so` for one variant or `make all` for every variant (`bin/makefile`); `bin/CMakeLists.txt` also builds the shared libraries.
+3. The makefile writes the shared library (`FVSie.so`) and the program (`FVSie`) to `bin`.
+4. Install rFVS, for example with `R CMD INSTALL rFVS` in a copy of the FVS-Interface repository.
+5. Give the `bin` directory to `fvsLoad()`.
 
 **Package Structure:**
 
@@ -14173,7 +14173,7 @@ rFVS/
 │   ├── fvsGetTreeAttrs.R
 │   ├── fvsGetSummary.R
 │   └── ...
-├── tests/              # Test suite
+├── tests/              # Test keyword file and tree data (iet01.key, iet01.tre)
 └── makefile            # Build automation
 ```
 
@@ -14213,7 +14213,7 @@ rFVS/
 
 **Error Handling:**
 
-- Errors in FVS may not always propagate cleanly to R
+- A keyword file that cannot be opened makes `fvsSetCmdLine()` and `fvsRun()` return 1. A keyword error, such as an invalid keyword, is written to the main output file, and `fvsRun()` still returns 0 (both tested with FVSie)
 - Check the return code returned by `fvsRun()` after each call (0 is normal, 1 is an error, and 2 means all stands have been processed)
 
 **Documentation:**
