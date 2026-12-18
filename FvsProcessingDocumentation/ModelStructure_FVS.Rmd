@@ -16001,7 +16001,7 @@ The introduction of the regeneration establishment model in the projection is in
 
 Simulating the establishment of regeneration is an important component in mid- to long-term FVS projections and those investigating non-timber values such as wildlife, fuel loading, or fire effects. The regeneration establishment extension (aka regeneration establishment model) was created for this purpose. Two versions of the regeneration establishment model are used in FVS variants. The partial establishment model simulates regeneration from planting and stump and root sprouting; the full establishment model simulates regeneration from natural regeneration, planting, and stump and root sprouting. The partial establishment model is used in variants for which the natural regeneration component of the full establishment model has not been developed or calibrated. When using the partial establishment model, users can simulate their own natural regeneration component with creative keyword use.
 
-The full establishment model was developed for use with the North Idaho (NI) FVS variant and is applicable to 11 conifer species in the forests of northern Idaho and western Montana. The NI variant was expanded from its original 11 species to 23 species or species groups in 2003 and is now referred to as the Inland Empire (IE) variant. The IE full establishment model is also used in the Kootenai (KT) variant. The full establishment model was calibrated for use in the Eastern Montana (EM) variant and 3 National Forests in the Central Idaho (CI) variant. The internal workings of the full establishment model in these 4 variants (IE, KT, EM, and CI) are basically the same; they use the source code in the `estb` directory, with variant copies of some routines (section [Variants and source files](#sec-regen-models)). A special version of the full establishment model was developed for use with the Southeast Alaska / Coastal British Columbia (AK) variant for which the internal workings were changed with the most significant difference being that the regeneration period (discussed below) was adjusted from 20 years to 50 years; the AK variant has its own versions of 15 subroutines, among them ESNUTR, ESTAB, ESTOCK, and ESTPP, in the `ak` directory. All other variants use the partial establishment model, which uses the source code in the `strp` directory, with a variant copy of ESSUBH in most of them and the metric copies of three files in BC and ON.
+The full establishment model was developed for use with the North Idaho (NI) FVS variant and is applicable to 11 conifer species in the forests of northern Idaho and western Montana. The NI variant was expanded from its original 11 species to 23 species or species groups in 2003 and is now referred to as the Inland Empire (IE) variant. The IE full establishment model is also used in the Kootenai (KT) variant. The full establishment model was calibrated for use in the Eastern Montana (EM) variant and 3 National Forests in the Central Idaho (CI) variant. The internal workings of the full establishment model in these 4 variants (IE, KT, EM, and CI) are basically the same; they use the source code in the `estb` directory, with variant copies of some routines (section [Variants and source files](#sec-regen-models)). A special version of the full establishment model was developed for use with the Southeast Alaska / Coastal British Columbia (AK) variant, for which the internal workings were changed. The header comment of `ak/esnutr.f` says that the regeneration period (discussed below) was changed from 20 years to 50 years, but the code of AK limits the tallies to 20 years after the disturbance, as in the other full variants (`ak/esnutr.f:10`, `203`, `257`); the AK variant has its own versions of 15 subroutines, among them ESNUTR, ESTAB, ESTOCK, and ESTPP, in the `ak` directory. All other variants use the partial establishment model, which uses the source code in the `strp` directory, with a variant copy of ESSUBH in most of them and the metric copies of three files in BC and ON.
 
 The purpose of this document is to present a general description of the model structure for the full establishment model. Structure of the partial establishment model is similar except all the code and subroutines for generating estimates of natural regeneration, and the associated tree records, have been stripped out. Additional detailed information about the model use and development can be found in Ferguson and Crookston 1984 and 1991, Ferguson and Carlson 1993, and Dixon 2002. Much of what is presented here is duplicated from those documents and reproduced here as testimony to the importance of the regeneration establishment model, and for a reader’s convenience.
 
@@ -24234,7 +24234,7 @@ c_FVS_Regen_Sprouts <- tibble::tribble(
   ~Column, ~Type, ~Description,
   "CaseID", "TEXT", "Unique FVS case identifier that corresponds to the FVS_Cases table",
   "StandID", "TEXT", "Stand identification",
-  "Year", "INT", "Year of the tally",
+  "Year", "INT", "Last year of the cycle of the tally plus 1 (`dbsqlite/dbssprt.f:98`)",
   "SpeciesFVS", "TEXT", "Species that sprouted during the tally. A final row is added for ALL. (FVS alpha code)",
   "SpeciesPLANTS", "TEXT", "PLANTS database species symbol",
   "SpeciesFIA", "TEXT", "FIA species code",
@@ -24268,9 +24268,9 @@ c_FVS_Regen_Tally <- tibble::tribble(
   ~Column, ~Type, ~Description,
   "CaseID", "TEXT", "Unique FVS case identifier that corresponds to the FVS_Cases table",
   "StandID", "TEXT", "Stand identification",
-  "Year", "INT", "Year of the tally",
+  "Year", "INT", "Last year of the cycle of the tally plus 1; the report says that the tally is made in the fall of the last year of the cycle (`dbsqlite/dbstally.f:130`)",
   "ProbStock", "REAL", "Note: this value if only present and populated for variants with the full establishment model",
-  "TallyNumber", "INT", "A tally sequence, the process of passing regeneration to the FVS tree list at the end of a projection cycle, can be denoted with either a 1 or a 2.",
+  "TallyNumber", "INT", "The tally number NTALLY: 1 for the first tally of a sequence (2 for a TALLYTWO), and 1 more for each later cycle of the sequence while the end of the cycle is within 19 years of the date of disturbance (`estb/esnutr.f:298-306`), so cycles shorter than 10 years can give numbers above 2",
   "SpeciesFVS", "TEXT", "Species that regenerated during the tally either by natural regeneration, plantings or sprouting. (FVS alpha code)",
   "SpeciesPLANTS", "TEXT", "PLANTS database species symbol",
   "SpeciesFIA", "TEXT", "FIA species code",
@@ -24279,15 +24279,15 @@ c_FVS_Regen_Tally <- tibble::tribble(
   "TpaBest", "INT", "Trees per acre of the best trees regenerating during a given tally, minus any sprouts, for a given species. Best trees are the “desirable” trees most likely to survive and contribute to yield & future stand development.",
   "PctOfTotalBest", "INT", "Percentage of the total trees per acre of the best trees regenerating during a given tally, minus any sprouts, for a given species.",
   "AverageHt", "REAL", "The average height of the best trees regenerating during a given tally, for a given species",
-  "TpaSmall", "INT", "Trees per acre of all small trees in the simulation (< 1 inch in AK variant and <3 inches in all other variants).",
-  "PctOfTotalSmall", "INT", "Percentage of the total trees per acre of all small trees in the simulation (< 1 inch in AK variant and <3 inches in all other variants)."
+  "TpaSmall", "INT", "Trees per acre of all small trees in the simulation, the trees with a DBH below REGNBK: 0.499 inch in CR, 1.000 inch in AK and 2.999 inches in the other variants (`estb/estab.f:303-305`, `cr/blkdat.f:242`, `ak/blkdat.f:194`).",
+  "PctOfTotalSmall", "INT", "Percentage of the total trees per acre of all small trees in the simulation (DBH below REGNBK, as for TpaSmall)."
 )
 
 c_FVS_Regen_Ingrow <- tibble::tribble(
   ~Column, ~Type, ~Description,
   "CaseID", "TEXT", "Unique FVS case identifier that corresponds to the FVS_Cases table",
   "StandID", "TEXT", "Stand identification",
-  "Year", "INT", "Year of the tally",
+  "Year", "INT", "Last year of the cycle of the tally (`dbsqlite/dbsingrow.f:88`; `estb/estab.f:1628`)",
   "IngrowthTotalTpa", "REAL", "The total number of trees per acre regenerating as ingrowth",
   "SpeciesFVS", "TEXT", "Species regenerating as ingrowth (FVS alpha code)",
   "SpeciesPLANTS", "TEXT", "PLANTS database species symbol",
@@ -25309,7 +25309,7 @@ d_other_regen <- tibble::tribble(
   "HTADJ", "regeneration HeighT ADJustment", "All", "Specifies a species-specific initial height adjustment for newly established trees before the tree records are passed to the base FVS model.", "[Keywords of the extension, ESIN](#sec-regen-esin); [Heights of the best trees, ESADVH and ESSUBH](#sec-regen-best-heights); [Age, delay and height of the trees of a request](#sec-regen-plant-trees)",
   "INGROW", "INGROWth", "AK, CI, EM, KT, NI", "Requests addition of new trees in the absence of disturbance in recent cycles. Ingrowth will occur every 20 years after the completion of a regeneration period if there are no regeneration activities scheduled for the next cycle.", "[Keywords of the extension, ESIN](#sec-regen-esin); [Ingrowth and calls without a tally](#sec-regen-ingrowth)",
   "MECHPREP", "MECHanical site PREParation", "AK, CI, EM, KT, NI", "Specifies the percentage of regeneration plots receiving site preparation by mechanical means. When site preparation treatments have not been specified or assigned with MECHPREP or BURNPREP keywords, default equations are invoked.", "[Keywords of the extension, ESIN](#sec-regen-esin); [Site preparation keywords](#sec-regen-esetpr); [Assignment of site preparation to the plot copies](#sec-regen-prep-assign)",
-  "MINPLOTS", "MINimum number of PLOTS", "All", "Specifies the minimum number of regeneration plots to process. The regeneration model produces plot-to-plot variation in the number of trees per plot, species composition, and initial tree heights.", "[Keywords of the extension, ESIN](#sec-regen-esin); [Plot replication](#sec-regen-replication)",
+  "MINPLOTS", "MINimum number of PLOTS", "All", "Specifies the minimum number of regeneration plots to process; a value below 20 gives 20 (`estb/esin.f:587-588`). The regeneration model produces plot-to-plot variation in the number of trees per plot, species composition, and initial tree heights.", "[Keywords of the extension, ESIN](#sec-regen-esin); [Plot replication](#sec-regen-replication)",
   "NATURAL", "NATURAL regeneration", "All", "Specifies natural regeneration that will be added to the stand.", "[Keywords of the extension, ESIN](#sec-regen-esin); [Planting and NATURAL](#sec-regen-planting)",
   "NOAUTALY", "NO AUTomatic seedling TALLY", "AK, CI, EM, KT, NI", "Suppresses the automatic scheduling of regeneration following thinnings (see AUTALLY).", "[Keywords of the extension, ESIN](#sec-regen-esin); [Automatic tallies](#sec-regen-autotally)",
   "NOINGROW", "NO automatic INGROWth", "AK, CI, EM, KT, NI", "Suppresses the automatic scheduling of ingrowth (see INGROW).", "[Keywords of the extension, ESIN](#sec-regen-esin); [Ingrowth and calls without a tally](#sec-regen-ingrowth)",

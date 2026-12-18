@@ -3220,7 +3220,7 @@ Rmd lines 15998–16011. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 16000–16010 | Chapter scope; full model from NI (11 species, IE 23 in 2003); LAUTAL, LINGRW, STOADJ defaults in ESINIT; NOAUTALY, NOINGROW and STOCKADJ 0 make the full model run like the partial one | V | Batch R1/R2 of the regeneration rewrite (`OpenQuestions.md:1039-1058`); facts `reg-r*`. NI history (11 species, 2003) N. |
+| 1 | 16000–16010 | Chapter scope; full model from NI (11 species, IE 23 in 2003); LAUTAL, LINGRW, STOADJ defaults in ESINIT; NOAUTALY, NOINGROW and STOCKADJ 0 make the full model run like the partial one | V | Batch R1/R2 of the regeneration rewrite (`OpenQuestions.md:1039-1058`); facts `reg-r*`. NI history (11 species, 2003) N. Corrected on 2026-12-18 (code as the truth): the sentence that the AK regeneration period was adjusted from 20 to 50 years now says that only the header comment of `ak/esnutr.f` says so and that the code limits the tallies to 20 years (`ak/esnutr.f:10`, `203`, `257`). |
 | 2 | 15998–18111 | Citations of the chapter | V | `ver/cites.py`: 388 citations; 351 use a short file name with several candidates (estab.f, essubh.f …, whose copy the text names), 1 range error (10.14.2), no unresolved file. |
 
 ### 10.1 Variants and source files
@@ -5117,7 +5117,7 @@ Rmd lines 23369–24436. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 23369–24436 | Column names and types of the 45 tables are those of the CREATE TABLE statements | V | Script comparison of the 45 tribbles with the CREATE TABLE statements of \`dbsqlite/\` and \`vdbsqlite/\` (9 tables through a table-name variable): 872 columns, 0 differences in name, order or type. Descriptions come from the Crookston guide (not checkable against code). |
+| 1 | 23369–24436 | Column names and types of the 45 tables are those of the CREATE TABLE statements | V | Script comparison of the 45 tribbles with the CREATE TABLE statements of \`dbsqlite/\` and \`vdbsqlite/\` (9 tables through a table-name variable): 872 columns, 0 differences in name, order or type. Descriptions come from the Crookston guide (not checkable against code). Corrected on 2026-12-18 (descriptions, not columns): the Year of FVS_Regen_Sprouts and FVS_Regen_Tally is the last year of the cycle plus 1 and that of FVS_Regen_Ingrow the last year of the cycle (`dbsqlite/dbssprt.f:98`, `dbstally.f:130`, `dbsingrow.f:88`); TallyNumber is NTALLY and can exceed 2 (`estb/esnutr.f:298-306`); TpaSmall and PctOfTotalSmall use REGNBK (0.499 in CR, 1.000 in AK, 2.999 elsewhere). |
 
 ### Base FVS System Tables
 
@@ -5679,7 +5679,7 @@ Rmd lines 25293–25332. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 25293–25332 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
+| 1 | 25293–25332 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). Added on 2026-12-18: MINPLOTS now says that a value below 20 gives 20 (`estb/esin.f:587-588`). |
 
 ### Fire and Fuels Extension
 
