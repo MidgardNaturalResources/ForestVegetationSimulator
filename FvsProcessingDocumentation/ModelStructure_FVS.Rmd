@@ -1083,49 +1083,49 @@ The main routine for the FVS model is appropriately called PROGRAM MAIN (source 
 
 As part of its projection initialization phase, subroutine FVS calls subroutines to perform the following tasks:
 
-check (again) for command line options,
+- check (again) for command line options,
 
-check for return codes that may have been set at various stages,
+- check for return codes that may have been set at various stages,
 
-check for restart codes causing the program to restart from a previously created stop point file if specified on the command line (a restart from stop point 7 resumes at the model calibration step; any other restart code resumes in the projection cycling phase; see [Stop/restart and the FVS API](#sec-stop-restart-and-the-fvs-api)),
+- check for restart codes causing the program to restart from a previously created stop point file if specified on the command line (a restart from stop point 7 resumes at the model calibration step; any other restart code resumes in the projection cycling phase; see [Stop/restart and the FVS API](#sec-stop-restart-and-the-fvs-api)),
 
-open the key input and output files that will be required for the projection,
+- open the key input and output files that will be required for the projection,
 
-initialize parameters to their default condition,
+- initialize parameters to their default condition,
 
-process all keyword record requests, including reading stand and tree data from a database (the DATABASE – END sequence with STANDSQL and TREESQL) or from a tree data file,
+- process all keyword record requests, including reading stand and tree data from a database (the DATABASE – END sequence with STANDSQL and TREESQL) or from a tree data file,
 
-set up the main projection cycling array (cycle lengths and any additional cycle boundaries requested with the CYCLEAT keyword record),
+- set up the main projection cycling array (cycle lengths and any additional cycle boundaries requested with the CYCLEAT keyword record),
 
-process and list the activity schedule, including the option lists of insect, disease, and economic extensions,
+- process and list the activity schedule, including the option lists of insect, disease, and economic extensions,
 
-establish the initial species sort,
+- establish the initial species sort,
 
-expand the tree data to a trees per acre basis based on the specified sample design,
+- expand the tree data to a trees per acre basis based on the specified sample design,
 
-initialize any data needed by extensions such as the root disease and insect models,
+- initialize any data needed by extensions such as the root disease and insect models,
 
-process stop point 7 (see [Stop/restart and the FVS API](#sec-stop-restart-and-the-fvs-api)),
+- process stop point 7 (see [Stop/restart and the FVS API](#sec-stop-restart-and-the-fvs-api)),
 
-calibrate internal equations to match the incoming tree data,
+- calibrate internal equations to match the incoming tree data,
 
-flag best trees for regeneration establishment model use,
+- flag best trees for regeneration establishment model use,
 
-compute initial tree record level variables such as volumes and crown width,
+- compute initial tree record level variables such as volumes and crown width,
 
-compute initial stand level variables such as basal area per acre,
+- compute initial stand level variables such as basal area per acre,
 
-compute the initial percentile distributions of various tree attributes,
+- compute the initial percentile distributions of various tree attributes,
 
-assign example trees to the sample tree output arrays, compute cover statistics if the cover extension is being used,
+- assign example trees to the sample tree output arrays, compute cover statistics if the cover extension is being used,
 
-compute a statistical description of the input data,
+- compute a statistical description of the input data,
 
-write any initial stand data that needs to be saved for output, visualization, or use with other programs (for example the database inventory reference table, the output headings, the cycle 0 stand statistics, the tree list, and the stand visualization),
+- write any initial stand data that needs to be saved for output, visualization, or use with other programs (for example the database inventory reference table, the output headings, the cycle 0 stand statistics, the tree list, and the stand visualization),
 
-initialize the root disease and blister rust extensions, and
+- initialize the root disease and blister rust extensions, and
 
-mark the end of the projection initialization phase and initialize the event monitor variables that are computed at inventory time.
+- mark the end of the projection initialization phase and initialize the event monitor variables that are computed at inventory time.
 
 As part of the projection cycling phase, subroutine FVS calls various subroutines to estimate tree growth and mortality, process management requests, establish regeneration, and write any stand data that needs to be saved for output, visualization, or use with other programs.
 
@@ -4280,15 +4280,15 @@ The projection cycling phase is controlled by the variables ICYC and NCYC. ICYC 
 
 The FVS control loop and logic can be summed up very simply:
 
-Increment ICYC by 1.
+1. Increment ICYC by 1.
 
-Check the event monitor and simulate harvest, growth, and mortality.
+2. Check the event monitor and simulate harvest, growth, and mortality.
 
-Predict insect and disease effects (if any) and simulate regeneration establishment.
+3. Predict insect and disease effects (if any) and simulate regeneration establishment.
 
-Write end of cycle values to the output files, predict crown ratio change, and update tree records.
+4. Write end of cycle values to the output files, predict crown ratio change, and update tree records.
 
-Compare ICYC and NCYC; if ICYC is equal to NCYC then the projection cycling phase is completed; if ICYC is less than NCYC then another projection cycle is called for and the process starts over with step 1.
+5. Compare ICYC and NCYC; if ICYC is equal to NCYC then the projection cycling phase is completed; if ICYC is less than NCYC then another projection cycle is called for and the process starts over with step 1.
 
 Step 1 happens in subroutine FVS. Subroutine FVS calls subroutine TREGRO which calls subroutine GRINCR to handle step 2 and subroutine GRADD to handle step 3. Both GRINCR and GRADD call several other subroutines, as outlined in the following sections. Subroutine FVS then calls several subroutines to handle step 4, and performs step 5. Steps 2-4 will be explained in detail in the following sections.
 
@@ -5044,15 +5044,15 @@ The order in which FVS simulates stand-changing events is important. FVS is a fo
 
 The processing sequence through this section of code is to obtain an estimate of:
 
-large tree diameter growth
+1. large tree diameter growth
 
-large tree height growth
+2. large tree height growth
 
-small tree height growth
+3. small tree height growth
 
-small tree diameter growth
+4. small tree diameter growth
 
-mortality
+5. mortality
 
 This is subtly different than the language used in Figure 2-1. Figure 2-1 presents the general processing sequence in conceptual terms; the language here reflects the actual programming sequence. For example, in Figure 2-1 we say “grow large trees (in order: diameter, height)” but here we say “obtain an estimate of: 1) large tree diameter growth, 2) large tree height growth”. Diameter and height growth is estimated for all trees (large and small) using equations in the large-tree portion of FVS; height and diameter growth is estimated for only a portion of the trees using equations in the small-tree portion of FVS; and estimates are combined or discarded as appropriate for the variant and species.
 
@@ -9854,11 +9854,11 @@ Subroutine DUBSCR is called by subroutine REGENT in the IE, KT, EM and BC varian
 
 Subroutine MULTS is used by:
 
-Subroutine DGDRIV to retrieve a flag entered with the MANAGED keyword record indicating the stand should be considered as a “managed stand” for modeling purposes (this affects diameter growth rates in some variants) and any large-tree diameter growth modifiers entered with the BAIMULT keyword record.
+- Subroutine DGDRIV to retrieve a flag entered with the MANAGED keyword record indicating the stand should be considered as a “managed stand” for modeling purposes (this affects diameter growth rates in some variants) and any large-tree diameter growth modifiers entered with the BAIMULT keyword record.
 
-Subroutine HTGF to retrieve any large-tree height growth modifiers entered with the HTGMULT keyword record.
+- Subroutine HTGF to retrieve any large-tree height growth modifiers entered with the HTGMULT keyword record.
 
-Subroutine REGENT to retrieve any small-tree height growth modifiers entered with the REGHMULT keyword record or any small-tree diameter growth modifiers entered with the REGDMULT keyword record.
+- Subroutine REGENT to retrieve any small-tree height growth modifiers entered with the REGHMULT keyword record or any small-tree diameter growth modifiers entered with the REGDMULT keyword record.
 
 OPDONE, an entry point in subroutine OPFIND, is used to mark the disposition of growth or mortality activities scheduled during a projection cycle.
 
@@ -12796,7 +12796,7 @@ output_arrays <- data.frame(
   Common_Block = c(
     "CONTRL",
     "CONTRL",
-    "local",
+    "GENRCM",
     "CONTRL",
     "CONTRL",
     "CONTRL",
@@ -12818,8 +12818,8 @@ output_arrays <- data.frame(
     "OUTPUT",
     "INPUT",
     "INPUT",
-    "OUTPUT",
-    "OUTPUT",
+    "INPUT",
+    "INPUT",
     "OUTPUT",
     "INPUT"
   ),
@@ -12828,8 +12828,8 @@ output_arrays <- data.frame(
     "Unit 16: Main FVS output file",
     "Unit 93: GENRPT scratch file with report data",
     "Indices of example trees for output tables",
-    ".TRUE. to restart next stand initialization",
-    ".TRUE. to restart next stand initialization",
+    ".FALSE. during the final reports; FVS sets it to .FALSE. after the summary of the inventory (base/fvs.f:355), and DISPLY tests it",
+    "Set to .TRUE. before the call of ESOUT, so that ESOUT writes no line of dashes before the regeneration output (base/fvs.f:454-455, estb/esout.f:50-54)",
     "Current cycle (reset to 0 for next stand)",
     "Pointers to the activities scheduled for the cycle, in ascending order"
   ),
@@ -12954,7 +12954,7 @@ Subroutine OPSORT is used to sort activities by projection cycles for printing i
 
 Subroutine REVISE is called to retrieve the date of the last git commit at the time of the build, for labeling output tables.
 
-Subroutine SDICAL is called to compute the end-of-cycle SDI maximum.
+SDICLS, an entry point in subroutine SDICAL, is called to compute the stand density index of the stand at the end of the projection, which is stored as both the before-thinning and the after-thinning value (`base/fvs.f:440-442`).
 
 Various code segments are used to retrieve keyword record names used in an FVS extension for printing in the activity summary table. These include: ESKEY for the regeneration establishment extension; TMKEY for the tussock moth extension; MPKEY for the mountain pine beetle extension; CVKEY for the cover extension; DBSKEY for the database extension; BRKEY for the blister rust extension; MISKEY for the dwarf-mistletoe extension; BWKEY for the budworm extension; DFB key for the Douglas-fir beetle extension; BMKEY for the west-wide beetle model extension; RDKEY for the root disease extension; [FMKEY](#sec-ffe-calls) for the fire and fuels effects extension; and ECKEY for the economics extension. These subroutines will exist as subroutines in the extension’s source directory if the extension is part of the program executable; they will exist as entry points in the corresponding externals file in the FVS base source directory if the extension is not part of the program executable (e.g. EXCOV for the cover extension).
 
@@ -13054,7 +13054,7 @@ Steps in adding a new keyword record to the FVS code:
 
     If the activity is being implemented in a base model subroutine, this step may only require that you change one subroutine. However, if the activity is being processed in a variant dependent subroutine, it will require changing every version of the subroutine for all the variants. For example, the activity associated with the CRNMULT keyword record is processed in subroutine CROWN that is a variant dependent routine. So subroutine CROWN for every variant needed to be changed.  The changes involved defining and dimensioning the MYACTS(i) array; loading the CRNMULT activity number (81) into the MYACTS array; inserting calls to the option processing routines to find, retrieve, process the activity, and mark it “DONE”; and inserting other code in the routine to use the parameter values contained on the CRNMULT keyword record.
 
-    When adding code to implement an activity in a subroutine, follow established patterns. Two examples come to mind; subroutines CWIDTH and FFERT both “accomplish” one activity and can be used as templates for coding the important sequences of calling subroutine OPFIND, OPGET (an entry point in subroutine OPFIND), and OPDONE (another entry point in subroutine OPFIND). On the other hand, subroutine CUTS deals with 23 different activities that are organized into 3 groups. If you want to review a more complicated example, see that code.
+    When adding code to implement an activity in a subroutine, follow established patterns. Two examples come to mind; subroutines CWIDTH and FFERT both “accomplish” one activity and can be used as templates for coding the important sequences of calling subroutine OPFIND, OPGET (an entry point in subroutine OPFIND), and OPDONE (another entry point in subroutine OPFIND). On the other hand, subroutine CUTS deals with 23 different activities (array MYACTS, `vbase/cuts.f:80-84`). It looks for activity 200 (MINHARV) alone, for the 21 activities from 201 to 248 together, and for activity 249 (pruning) alone, and a separate search for the activities 223 to 237 suppresses THINAUTO when another thinning is scheduled (`vbase/cuts.f:397`, `403`, `429`, `1873`). If you want to review a more complicated example, see that code.
 
 6. This step may be required; it may not. For some keyword records containing a year/cycle field their implementation is completely handled in step 5; other keyword records containing a year/cycle field get processed as in step 5 and then associated parameter values get passed to other subroutines through argument lists. Keywords not containing a year/cycle field get processed in subroutine INITRE and typically change the value of variables that are contained in COMMON blocks. For those keyword records this step may be required to actually implement the purpose of the keyword record.  Go into the appropriate subroutine, or subroutines:
 
@@ -13128,9 +13128,9 @@ evmon_control_arrays <- data.frame(
     "CONTRL"
   ),
   Type = c(
-    "INTEGER(i,j)",
-    "INTEGER(i,j)",
-    "INTEGER(k)",
+    "INTEGER(MAXEVA,6)",
+    "INTEGER(MAXEVT,3)",
+    "INTEGER(MAXCOD)",
     "REAL(MAXPRM)",
     "INTEGER",
     "LOGICAL",
@@ -13241,7 +13241,7 @@ kable(expr_eval_arrays,
 evmon_groups <- data.frame(
   Group = c("Group 1", "Group 2", "Group 3", "Group 4", "Group 5"),
   Variable_Examples = c("YEAR, AGE, BTPA, BBA, BTOPHT", "ATPA, ABA, ATOPHT", "ACC, MORT, PAI, DTPA", "TM%STND, MPBTPAK", "User-defined"),
-  Op_Code_Range = c("100s", "200s", "300s", "400s", "varies"),
+  Op_Code_Range = c("100s", "200s", "300s", "400s", "501 to 899"),
   When_Defined = c("Phase 1 (before thinning) of every cycle, from cycle 1", "Phase 2 (after thinning) of every cycle", "Phase 1 from cycle 2 forward", "Only when the extension that sets them says so (LTSTV4 true)", "User-defined (COMPUTE)"),
   Description = c("Values known before thinning (TSTV1)", "Values known after thinning (TSTV2)", "Values known after cycle 1 (TSTV3)", "Variables set by extensions, such as the tussock moth and mountain pine beetle models (TSTV4)", "Variables defined with the COMPUTE keyword (TSTV5)"),
   stringsAsFactors = FALSE
@@ -13263,7 +13263,7 @@ An event is a logical expression that is entered with the IF keyword record. Sub
 
 The 2 dimensional array IEVACT(i,j), in the OPCOM labeled COMMON block, stores the relationships between activities and events. The idea of an “activity group” is important to this logic. An activity group is the set of activities that are all scheduled when an event occurs. IEVNTS(i,j) is another 2 dimensional array, in the OPCOM labeled COMMON block, where each row stores pointers to the operation code associated with the event. That is, when an IF keyword record is read, the logical expression is compiled into operations code (by subroutine ALGCMP) and stored in vector IEVCOD(k). The location of that operation code inside IEVCOD(k) is stored in IEVNTS(i,j).
 
-Operations code is a set of integer values that define a sequence of operations in post-fix notation. Post-fix notation is also called Reverse Polish notation (RPN) and is a mathematical notation in which every operator follows all of its operands, in contrast to Polish notation, which puts the operator in the prefix position. For example, the adding of 3 and 4, in prefix position is: 3+4 and in RPN it is 3 4 +. Expressions entered in prefix notation are converted to postfix by subroutine ALGCMP. Operations codes are used in this logic. For example, consider the expression: BTOPHT GT 80. Table 7-1 shows how this expression would be converted to a sequence of 4 integers stored in IEVCOD(k):
+Operations code is a set of integer values that define a sequence of operations in post-fix notation. Post-fix notation is also called Reverse Polish notation (RPN) and is a mathematical notation in which every operator follows all of its operands, in contrast to Polish notation, which puts the operator in the prefix position. For example, the adding of 3 and 4, in prefix position is: 3+4 and in RPN it is 3 4 +. Expressions entered in prefix notation are converted to postfix by subroutine ALGCMP. Operations codes are used in this logic. For example, consider the expression: BTOPHT GT 80. Table 7-1 shows how this expression would be converted to a sequence of 4 integers stored in IEVCOD(k). The code that loads a constant is 1000 plus the location of the constant in PARMS (`base/evldx.f:74-75`). EVCOMP passes ALGCMP the pointer ITOPRM, which OPINIT sets to MAXPRM, 7999 (`base/opinit.f:26`, `common/OPCOM.F77:11`), so the constants of event monitor expressions are stored from the top of PARMS down, a constant that is already stored is used again, and the location of a constant depends on the expressions compiled before it (`base/evcomp.f:91-92`, `base/algcmp.f:316-357`). The table gives the codes of the first expression of a run:
 
 ```{r tbl-7-1, echo=FALSE}
 df <- data.frame(
@@ -13275,13 +13275,13 @@ df <- data.frame(
   ),
   c2 = c(
     "109",
-    "1001",
+    "8999",
     "6",
     "0"
   ),
   c3 = c(
     "load the pre-defined event monitor variable BTOPHT onto a stack (a vector of real numbers)",
-    "load constant number 1 which has the value 80, and is stored in the first location of array PARMS(i) (called CONSTS in ALGCMP), onto the stack structure ",
+    "load the constant 80, which is stored in location 7999 of array PARMS(i) (called CONSTS in ALGCMP), onto the stack structure; the code is 1000 plus the location",
     "GT, compare the two values on the stack, put the result on the logical stack, and pop the numeric stack ",
     "signals that the expression is finished and the result in on the logical stack"
   ),
@@ -13299,7 +13299,7 @@ kable(df,
 
 The comments in subroutine ALGKEY provide a comprehensive list of operations codes. That information is repeated in subroutine ALGEVL. Keeping these comments up to date is essential.
 
-Functions, are powerful and are used extensively to compute new variables and in defining events. An example is the MIN function, operations code 109NN, where NN is the actual number of arguments (up to 99), each separated by a comma. For example, consider this expression: MIN (10,BBA,ABA,1), where BBA and ABA are the pre-defined event monitor variables for total stand basal area before-thinning and after-thinning, respectively. Table 7-2 shows how this expression is converted to operations code:
+Functions, are powerful and are used extensively to compute new variables and in defining events. An example is the MIN function, operations code 109NN, where NN is the actual number of arguments (up to 99), each separated by a comma. For example, consider this expression: MIN (10,BBA,ABA,1), where BBA and ABA are the pre-defined event monitor variables for total stand basal area before-thinning and after-thinning, respectively. Table 7-2 shows how this expression is converted to operations code when it is compiled after the expression of Table 7-1:
 
 ```{r tbl-7-2, echo=FALSE}
 df <- data.frame(
@@ -13312,18 +13312,18 @@ df <- data.frame(
     "6"
   ),
   c2 = c(
-    "1002",
+    "8998",
     "107",
     "205",
-    "1001",
+    "8997",
     "10904",
     "0"
   ),
   c3 = c(
-    "load constant number 2, which has the value 10, and is stored in the second location of array PARMS(i) (called CONSTS in ALGCMP), onto the stack structure",
+    "load the constant 10, which is stored in location 7998 of array PARMS(i) (called CONSTS in ALGCMP), onto the stack structure",
     "load the pre-defined event monitor variable BBA, before-thinning total stand basal area ",
     "load the pre-defined event monitor variable ABA, after-thinning total stand basal area ",
-    "load constant number 1 which happens to have the value 1, and is stored in the first location of array PARMS(i) (called CONSTS in ALGCMP), onto the stack structure",
+    "load the constant 1, which is stored in location 7997 of array PARMS(i), onto the stack structure",
     "find the min of 4 values (because NN=4), place it at the top of the stack and pop 3 times)",
     "signals that the expression is finished and the answer is on the top of the numeric stack"
   ),
