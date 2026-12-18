@@ -877,7 +877,7 @@ Rmd lines 2563–2663. Status: *done*. The 21 citations were read against the st
 | 1 | 2565 | CRATET calls PREPARE once; skipped when LORGPREP, no records, not LORGANON, or no major species; PREPARE calls HDCALIB, CRCALIB, DGCALIB | V | `oc/cratet.f:146`, `206-219`; `op/cratet.f:139`, `195-208`; `organon/prepare.f:119-141`. |
 | 2 | 2567–2584 | Valid species, NSPN, IB and model types of OC and OP | V | `oc/cratet.f:166-205`, `op/cratet.f:155-194` (cited in the caption); species lists not re-mapped one by one. |
 | 3 | 2586–2604 | Model types 1 SWO, 2 NWO, 3 SMC, 4 RAP | V | Sources of the caption. |
-| 4 | 2606–2634 | Ratio estimator {3.6.2.3.6} computed with ≥ 2 measured heights; CALTST t test with TVAL (63.657 at 1 df, 2.750 at 30, interpolation to 2.576 above 1000); β limited to 0.5–2.0 | V | `organon/start2.f:162-167`, `1037-1085` (the TVAL table and the interpolation bands 30–40, 40–60, 60–120, 120–1000 match exactly). |
+| 4 | 2606–2634 | Ratio estimator {3.6.2.3.6} computed with ≥ 2 measured heights; CALTST t test with TVAL (63.657 at 1 df, 2.750 at 30, interpolation to 2.576 above 1000); β limited to 0.5–2.0 | V | `organon/start2.f:162-167`, `1037-1085` (the TVAL table and the interpolation bands 30–40, 40–60, 60–120, 120–1000 match exactly). Added on 2026-12-18: every record with a height above 0 enters the sums, including the surrogate-code records of species that are not valid ORGANON species and heights raised to 4.6 feet (`organon/start2.f:112-116`, `154-160`; `oc/cratet.f:228-233`). |
 | 5 | 2636–2647 | Missing heights dubbed with equation {3.6.2.3.8}, minimum 4.6 feet; CRATET loads them back and counts KNTOHT; the FVS calibration then runs on all records | V | `organon/start2.f:225-226`; `oc/cratet.f:350-360`, `210-213`. |
 | 6 | 2649 | CALIB(1) blends ACALIB toward 1 with 0.5^(0.5 CYCLG), CYCLG = ICYC − 1, when CALH | V | `organon/execute2.f:232-240`; `oc/dgdriv.f:180`, `op/dgdriv.f:175`; used in `organon/htgrowth.f`, `organon/diamcal.f:256-257`. |
 | 7 | 2662 | Height calibration on by default (INDS(1) = 1), changed by ORGANON keyword field 4; user values read in ORG_INTREE; values outside 0.5–2.0 flagged (SERROR(20)) | V | `oc/grinit.f:356`, `op/grinit.f:354`, `vorganon/orin.f:186-196`, `vorganon/org_intree.f:141-148`, `oc/cratet.f:394-400`, `organon/execute2.f:591-596`. |
@@ -920,7 +920,7 @@ Rmd lines 2915–3072. Status: *done*. The 41 citations were read against the st
 |---|---|---|---|---|
 | 1 | 2917–2921 | CR1 from ICR; MISSCR when CR ≤ 0, TERROR(i,4) when CR > 1; HCB equations A_HCB_SWO, HCB_NWO, HCB_SMC with HCBPAR; MCW; CCFL, SSUM, OLDGROWTH | V | `oc/cratet.f:235`, `organon/prepare.f:262-267`, `organon/start2.f:353-373`, `426-523`, `organon/crngrow.f:155-614`, `organon/diamcal.f:486-611`. |
 | 2 | 2954 | CCFL(500) for trees of 50 inches or less (0.1-inch classes) and CCFLL(51) above 50 inches (1-inch classes), the same for BAL and BALL; GET_CCFL and GET_BAL lookups (0 above 100 inches) | V | `organon/diamcal.f:540-557`, `organon/statsorg.f:47-65`, `organon/start2.f:1021-1035`, `organon/crngrow.f:1334-1348`, `organon/diamcal.f:618-632`. |
-| 3 | 3022–3039 | CR calibration CALIB(2) by CALTST; dubbed CR = PCR × CALIB(2), limited to 0.05–1.0 | V | `organon/start2.f:337-387`, `447-449`. |
+| 3 | 3022–3039 | CR calibration CALIB(2) by CALTST; dubbed CR = PCR × CALIB(2), limited to 0.05–1.0 | V | `organon/start2.f:337-387`, `447-449`. Added on 2026-12-18: the records of species that are not valid ORGANON species enter CRCALIB with their surrogate code (`organon/start2.f:346-381`). |
 | 4 | 3056–3071 | ICR loaded back from CR1; CROWN skips them; CALIB(2) blended over the cycles when INDS(2) = 1 (default on, ORGANON keyword field 5) | V | `oc/cratet.f:359`, `oc/crown.f:228`, `organon/execute2.f:94-96`, `241-246`, `oc/grinit.f:357`, `vorganon/orin.f:206-209`, `organon/crngrow.f:69-110`. |
 
 ###### 3.6.2.5.2 ORGANON PREPARE: EDIT checks (OC and OP)
@@ -3057,7 +3057,7 @@ Rmd lines 14284–14289. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 14286 | NWO and SMC 11 species; "PN recognizes 38"; SWO 19; "CA recognizes 49" | P | MAXSP is 39 in PN and OP and 50 in CA and OC (`pn/common/PRGPRM.F77:12`, `ca/common/PRGPRM.F77:12`); open item in `OpenQuestions.md:767` (about 60 percent stale). |
+| 1 | 14286 | NWO and SMC 11 species; "PN recognizes 38"; SWO 19; "CA recognizes 49" | P | MAXSP is 39 in PN and OP and 50 in CA and OC (`pn/common/PRGPRM.F77:12`, `ca/common/PRGPRM.F77:12`); open item in `OpenQuestions.md:767` (about 60 percent stale). Corrected on 2026-12-18 (code as the truth): CA has 50 species codes, all used (`ca/blkdat.f:154-162`), so the text now says 50; PN has 38 codes and one unused place in its 39 (`pn/blkdat.f:134-140`), so 38 is right. The numbers 38 and 49 are those of the 2018 document. |
 | 2 | 14288 | Big 6 species; at least one must be present | V | Facts `orgk-*`; `oc/morts.f`. |
 
 ##### 9.2.2.2 Tree size limits
@@ -3067,7 +3067,7 @@ Rmd lines 14290–14297. Status: *done*.
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
 | 1 | 14292 | ORGANON minimum: HT > 4.5 ft and DBH ≥ 0.1 in; temporary 0.1 in and 4.6 ft | V | `oc/cratet.f:161-181`, `232-234`. |
-| 2 | 14296 | Non-valid records use FVS equations with a 3.0-inch breakpoint | P | Open item (`OpenQuestions.md:772`): REGENT blends over 2.0 to 4.0 inches; not confirmed. |
+| 2 | 14296 | Non-valid records use FVS equations with a 3.0-inch breakpoint | P | Open item (`OpenQuestions.md:772`): REGENT blends over 2.0 to 4.0 inches; not confirmed. Corrected on 2026-12-18: there is no single 3.0-inch breakpoint. REGENT takes the records below XMAX (4.0 inches for most species) and weights its height growth with the large-tree estimate between XMIN (2.0) and XMAX (`oc/regent.f:102`, `176`, `244-245`; `op/regent.f:117-118`, `202`, `282-283`); in OC the diameter growth of most species is weighted between 1.5 and 3.0 inches (`oc/regent.f:347-354`). The text now says so; the 3.0-inch sentence came from the 2018 document. |
 
 #### 9.2.3 Dubbing of missing input data and calibration of ORGANON equations
 
@@ -3116,7 +3116,7 @@ Rmd lines 14401–14404. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | — | Statements of the subsection | V | Batch B1 (FVS-side hooks; FVSoc run with DEBUG on DGDRIV, HTGF, MORTS, CROWN, GRADD); facts `orgx-*`. |
+| 1 | — | Statements of the subsection | V | Batch B1 (FVS-side hooks; FVSoc run with DEBUG on DGDRIV, HTGF, MORTS, CROWN, GRADD); facts `orgx-*`. Corrected on 2026-12-18: the sentence that non-valid records are small trees below 3.0 inches now refers to the XMIN and XMAX range of REGENT described under "Tree size limits". |
 
 ##### 9.2.5.4 Mortality
 
