@@ -12771,7 +12771,7 @@ Subroutine OPFIND is used to find any RESETAGE, FVSSTAND, or TREELIST activities
 
 OPGET, an entry point in subroutine OPFIND, is used to retrieve any RESETAGE, FVSSTAND, or TREELIST activities scheduled for the projection cycle.
 
-Subroutine SDICAL is called to compute the end-of-cycle SDI maximum.
+Subroutine SDICAL is not one of the end-of-cycle updating routines. GRINCR calls SDICAL and its entry point SDICLS at the start of each cycle, before thinning and again after thinning, for the maximum SDI and the SDI of the stand (`base/grincr.f:240-241`, `322-323`). Its other callers, including MORTS and the CROWN routines of the AK, CA, NC, OC, OP, PN, WC, and WS variants, are listed in [Computing stand density and relative density](#sec-computing-stand-density).
 
 # Projection Summarization Phase {#sec-projection-summarization-phase}
 

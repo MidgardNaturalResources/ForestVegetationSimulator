@@ -39,8 +39,8 @@ Contradicted statements (X):
 - 3.1.1 Input and output file subroutines, row 15 (Rmd 1624–1758): JONEWF unit 92, local in GENRPT
 - 3.3.2 Keyword record processing auxiliary subroutines, row 12 (Rmd 1910): On STOP, KEYRDR calls GRSTOP, an entry of ERRGRO, "to close database connections, close any open file units, set an appropriate return code,
 - 3.5.1 Stand and tree data input subroutines, row 2 (Rmd 2173): "If an SQL statement fails or a token cannot be replaced, a message is written … and the error severity is set so that FVS stops processing 
-- 3.7.1 Final initialization subroutines, row 7 (Rmd 4163): FVS calls NATCRZ to write the cycle 0 information for the National Cruise Program
-- 3.7.1 Final initialization subroutines, row 9 (Rmd 4167): The maximum number of tree records is 3000 "(2000 in the ORGANON-FVS variants)"; MAXTP1 is 3001 "(2001 in ORGANON-FVS variants)"
+- 3.7.1 Final initialization subroutines, row 7 (Rmd 4165): FVS calls NATCRZ to write the cycle 0 information for the National Cruise Program
+- 3.7.1 Final initialization subroutines, row 9 (Rmd 4169): The maximum number of tree records is 3000 "(2000 in the ORGANON-FVS variants)"; MAXTP1 is 3001 "(2001 in ORGANON-FVS variants)"
 - Event Monitor and Harvest, row 2 (Rmd 4301–4384): ONTREM(): OUTCOM, REAL(MAXTRE), "trees removed by thinning (TPA)"
 - Growth and Mortality, row 4 (Rmd 4393–4471): OMORT(): REAL(MAXTRE), "mortality trees per acre by tree"
 - Regeneration Establishment, row 2 (Rmd 4614–4667): MAXTRE: "3000 in all variants"
@@ -60,10 +60,10 @@ Rmd lines 1–43. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 2–6 | Title, authors (Dixon and Crookston), "Revised: October 5, 2018" | D | The date in the YAML (October 5, 2018) does not match the citation at line 39 ("2016 … Revised: June 29, 2016"). |
-| 2 | 39 | Citation: internal report, FMSC Fort Collins, 128 p. | N | Publication facts; the page count is that of the original report, not of this document. |
-| 3 | 41 | The document covers the base model, including the regeneration establishment and event monitor extensions | P | The document now also has full chapters on ORGANON, the Database, Fire and Fuels, Economics and Cover extensions. In the code, the event monitor is part of the base model (`base/evmon.f`, `base/algevl.f` and others in every source list), not a separate extension directory. |
-| 4 | 41 | The document discusses common programming tasks of maintenance and enhancement | D | Sections such as "Steps in adding a new event monitor variable to FVS" exist. |
+| 1 | 2–6 | Title, authors (Dixon and Crookston), "Revised: October 5, 2018" | D | The date in the YAML (October 5, 2018) does not match the citation at line 38 ("2016 … Revised: June 29, 2016"). |
+| 2 | 38 | Citation: internal report, FMSC Fort Collins, 128 p. | N | Publication facts; the page count is that of the original report, not of this document. |
+| 3 | 40 | The document covers the base model, including the regeneration establishment and event monitor extensions | P | The document now also has full chapters on ORGANON, the Database, Fire and Fuels, Economics and Cover extensions. In the code, the event monitor is part of the base model (`base/evmon.f`, `base/algevl.f` and others in every source list), not a separate extension directory. |
+| 4 | 40 | The document discusses common programming tasks of maintenance and enhancement | D | Sections such as "Steps in adding a new event monitor variable to FVS" exist. |
 
 ### About the Authors
 
@@ -255,7 +255,7 @@ Rmd lines 654–655. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 655 | Heading | D | — |
+| 1 | 654 | Heading | D | — |
 
 ##### DENSE Subroutine - Density Calculation Arrays
 
@@ -371,11 +371,11 @@ Rmd lines 1003–1079. Status: *done*.
 |---|---|---|---|---|
 | 1 | 1005 | The tree list holds up to 3000 records by default | P | See 2.1.4 row 4 (BC 4000, ON 6000). |
 | 2 | 1007 | ITRN, in /CONTRL/, is the number of tree records; records are indexed 1 to ITRN | V | `common/CONTRL.F77:187`. |
-| 3 | 1011–1026 | QMD loop example | D | Illustrative code; not from a source file. |
-| 4 | 1028 | Three arrays of /ARRAYS/ (IND, IND1, IND2) support looping by size and species | V | All three are in /ARRAYS/ (`common/ARRAYS.F77:9`). |
-| 5 | 1030 | IND is sorted by descending diameter | V | `common/ARRAYS.F77:135-136`. |
-| 6 | 1032 | IND1 is divided into one sector per species; ISCT(i,1) and ISCT(i,2) point to the first and last record of species i, and are 0 when there are none | V | `base/setup.f:33-54`; ISCT is zeroed by LNKINT and SPESRT (`base/lnkint.f:23-24`, `base/spesrt.f:30-31`). |
-| 7 | 1034–1077 | Species loop example from DGF | V | Matches `ie/dgf.f:443-520` (CONSPP, the tree loop through IND1, the ln(DDS) equation and the bound −9.21); the document copy omits some intermediate statements. |
+| 3 | 1011–1024 | QMD loop example | D | Illustrative code; not from a source file. |
+| 4 | 1026 | Three arrays of /ARRAYS/ (IND, IND1, IND2) support looping by size and species | V | All three are in /ARRAYS/ (`common/ARRAYS.F77:9`). |
+| 5 | 1028 | IND is sorted by descending diameter | V | `common/ARRAYS.F77:135-136`. |
+| 6 | 1030 | IND1 is divided into one sector per species; ISCT(i,1) and ISCT(i,2) point to the first and last record of species i, and are 0 when there are none | V | `base/setup.f:33-54`; ISCT is zeroed by LNKINT and SPESRT (`base/lnkint.f:23-24`, `base/spesrt.f:30-31`). |
+| 7 | 1032–1078 | Species loop example from DGF | V | Matches `ie/dgf.f:443-520` (CONSPP, the tree loop through IND1, the ln(DDS) equation and the bound −9.21); the document copy omits some intermediate statements. |
 
 ### 2.2 The Main FVS Routine
 
@@ -508,8 +508,8 @@ Rmd lines 1612–1801. Status: *done*.
 | 15 | 1624–1758 | JONEWF unit 92, local in GENRPT | X | No variable JONEWF exists, and GENRPT opens only unit JOSCRT. |
 | 16 | 1624–1758 | JOSCRT local in GENRPT | P | In COMMON /GENRCM/ declared in GENRPT (`base/genrpt.f:15`). |
 | 17 | 1624–1758 | BGC extension units 60–78 | N | The BGC extension's source is not in this repository (only the stub `base/exbgc.f`). |
-| 18 | 1759–1795 | Table 3-2: default suffixes .key, .out, .tre, .trl, .sum, .chp | V | See rows 5 and 6 of section 3.1. |
-| 19 | 1797 | Database connections are made when DATABASE – END is processed | V | DBSIN is called from the keyword processing (Database Extension). |
+| 18 | 1762–1797 | Table 3-2: default suffixes .key, .out, .tre, .trl, .sum, .chp | V | See rows 5 and 6 of section 3.1. |
+| 19 | 1800 | Database connections are made when DATABASE – END is processed | V | DBSIN is called from the keyword processing (Database Extension). |
 
 #### 3.1.2 Input and output file auxiliary subroutines
 
@@ -635,16 +635,16 @@ Rmd lines 1886–2073. Status: *done*. All 101 `file:line` citations of the sect
 | 13 | 1912 | COMMENT is handled in KEYRDR before any other keyword and is not in the keyword table | V | `base/keyrdr.f:83-98`; not in `base/keywds.f`. |
 | 14 | 1914–1916 | KSSTAG processes STRCLASS; fields 1–7 and defaults (LPRNT on, GAPPCT 30, SSDBH 5, SAWDBH 25, CCMIN 5, TPAMIN 200, PCTSMX 30); ISSTAG sets them; RQSSTG is never called | V | `base/ksstag.f:32-76`; `base/isstag.f:30-37`, `46-51`; no CALL RQSSTG in the compiled sources. |
 | 15 | 1918–1920 | LBAGLR reads AGPLABEL; LBDSET writes the default label set; LBSPLR reads SPLABEL | V | AGPLABEL and SPLABEL sections of INITRE call LBAGLR and LBSPLR. |
-| 16 | 1922–1924 | SDEFLN processes BFFDLN and MCFDLN; SDEFET schedules MCDEFECT and BFDEFECT | V | The four INITRE sections call SDEFLN or SDEFET. |
-| 17 | 1926 | SPDECD decodes a species number, alpha code, group name, or 0 for all | V | Used by DEFECT, SPCODES, CWEQN and the species keywords. |
-| 18 | 1928 | SVKEY processes the SVS keyword | V | The SVS section of INITRE calls SVKEY. |
-| 19 | 1930–1932 | TRNASP multiplies the aspect by 0.0174533; TRNSLO divides the slope by 100 | V | `base/trnasp.f`, `base/trnslo.f` (TRNSLO also sets a negative slope to 0, as the STDINFO table says). |
-| 20 | 1934–1936 | LOCATE stores TLAT, TLONG, ISTATE, ICNTY; FORTYP's California test; EVTSTV sets LAT, LONG, STATE, COUNTY when ICYC ≤ 1; NE and CS FORKOD set TLAT and TLONG by forest | V | `vbase/initre.f:4040-4048`, `vbase/fortyp.f:1117-1129`, `vbase/evtstv.f:299-308`, `ne/forkod.f:185-208`, `cs/forkod.f:171-186`. |
+| 16 | 1924–1926 | SDEFLN processes BFFDLN and MCFDLN; SDEFET schedules MCDEFECT and BFDEFECT | V | The four INITRE sections call SDEFLN or SDEFET. |
+| 17 | 1928 | SPDECD decodes a species number, alpha code, group name, or 0 for all | V | Used by DEFECT, SPCODES, CWEQN and the species keywords. |
+| 18 | 1930 | SVKEY processes the SVS keyword | V | The SVS section of INITRE calls SVKEY. |
+| 19 | 1932–1934 | TRNASP multiplies the aspect by 0.0174533; TRNSLO divides the slope by 100 | V | `base/trnasp.f`, `base/trnslo.f` (TRNSLO also sets a negative slope to 0, as the STDINFO table says). |
+| 20 | 1936 | LOCATE stores TLAT, TLONG, ISTATE, ICNTY; FORTYP's California test; EVTSTV sets LAT, LONG, STATE, COUNTY when ICYC ≤ 1; NE and CS FORKOD set TLAT and TLONG by forest | V | `vbase/initre.f:4040-4048`, `vbase/fortyp.f:1117-1129`, `vbase/evtstv.f:299-308`, `ne/forkod.f:185-208`, `cs/forkod.f:171-186`. |
 | 21 | 1938 | MODTYPE: field 1 to IMODTY in CR only; field 2 unused; field 3 forest type, above 999 constant (LFLAGV); FORTYP checks it | V | `vbase/initre.f:3745-3791`, `cr/ccfcal.f:136-142`, `vbase/setcubicdflts.f:143`, `vbase/fortyp.f:139-172`, `190`. |
 | 22 | 1940 | STDIDENT and MGMTID: NPLT 26 characters, ITITLE, MGMID (A4, default NONE); written by GHEADS, OPLIST and DBSCASE | V | `vbase/initre.f:977-1007`, `2792-2801`; `ne/grinit.f:208`, `221`; `vbase/gheads.f:39-40`, `82`; `base/oplist.f:121`; `dbsqlite/dbscase.f:256-273`. |
 | 23 | 1942–1966 | STDINFO fields 1–9, their variables and the cited lines | V | `vbase/initre.f:884-975` and the cited lines. |
 | 24 | 1970–1996 | Defaults of IFOR, ELEV and SLOPE for the 24 variants | V | All 72 values match the IFOR, ELEV and SLOPE assignments of each variant's `grinit.f`. |
-| 25 | 1998–2015 | SITECODE processing (single species, group, all species, Dunning codes); SITSET of NE; STNDSI | V | `vbase/initre.f:3317-3410`, `ne/sitset.f:184-203`, `base/grincr.f:191-196`. |
+| 25 | 2008–2015 | SITECODE processing (single species, group, all species, Dunning codes); SITSET of NE; STNDSI | V | `vbase/initre.f:3317-3410`, `ne/sitset.f:184-203`, `base/grincr.f:191-196`. |
 | 26 | 2017–2047 | DESIGN: equation {3.3.2.1}, defaults BAF 40 (62.5 in AK), FPA 300, BRK 5.0, IPTINV and NONSTK −9999, SAMWT, GROSPC | V | `base/notre.f:43-69`; the BAF, FPA, BRK and GROSPC defaults of all 24 `grinit.f` files; `vbase/initre.f:324-381`, `797-828`. |
 | 27 | 2049–2072 | GROWTH fields IDG, FINT, IHTG, FINTH, FINTM; IFINT and IFINTH are set by GRINIT and DBSSTANDIN, not by the keyword | V | `vbase/initre.f:851-882`, `common/CONTRL.F77:134-141`, and the cited NE lines. |
 
@@ -666,7 +666,7 @@ Rmd lines 2080–2106. Status: *done*.
 | 1 | 2082 | An event is an IF record, a logical expression, THEN, the activities, and ENDIF | V | EVIF, EVTHEN and EVEND (below). |
 | 2 | 2084–2092 | Coding rules for expressions, from Crookston (1990) | N | External document; the rules are consistent with the expression compiler ALGEXP/ALGCMP but were not tested one by one. |
 | 3 | 2094–2102 | Example 1 of Crookston (1990) | N | External document. |
-| 4 | 2104 | AGPLABEL and SPLABEL relate activity groups to stand policies; THEN and ALSOTRY groups are alternatives | V | LBAGLR and LBSPLR; ENTRY EVALSO in `base/evtact.f:43`. |
+| 4 | 2105 | AGPLABEL and SPLABEL relate activity groups to stand policies; THEN and ALSOTRY groups are alternatives | V | LBAGLR and LBSPLR; ENTRY EVALSO in `base/evtact.f:43`. |
 
 ##### 3.4.1.1 IF-THEN-ENDIF subroutines
 
@@ -755,7 +755,7 @@ Rmd lines 2171–2192. Status: *done*. All 13 citations resolve and match.
 |---|---|---|---|---|
 | 1 | 2173 | DATABASE calls DBSIN until END; DSNIN opens the input database with DBSOPEN; STANDSQL uses DBSPRSSQL and DBSSTANDIN; TREESQL uses DBSPRSSQL, then INTREE with DBSTREESIN | V | `dbsqlite/dbsin.f:299-305` (DBSOPEN), `318-330`, `348-358`. |
 | 2 | 2173 | "If an SQL statement fails or a token cannot be replaced, a message is written … and the error severity is set so that FVS stops processing the stand" | X | The message is written, but the routines call RCDSET(2,.TRUE.) (`vdbsqlite/dbsstandin.f:205`, `dbsqlite/dbsin.f:327`, `354`). With the second argument true, RCDSET only raises the condition code ICCODE to 2 and does not set a return code (`base/rcdset.f`), so the stand is still processed; the code affects only the exit status (about 85 percent sure; nothing else tests ICCODE). |
-| 3 | 2175–2179 | INTREE is called by INITRE at TREEDATA, or at PROCESS when no tree data was read; PROCESS is required | V | `vbase/initre.f:263-276`, `664`. |
+| 3 | 2175–2181 | INTREE is called by INITRE at TREEDATA, or at PROCESS when no tree data was read; PROCESS is required | V | `vbase/initre.f:263-276`, `664`. |
 | 4 | 2181 | Actions of PROCESS (EVEND, INTREE, FVS08 and NOTREES, DAMPRO, TRESOR, plot count tests, SAMWT, GROSPC, default options table, SITSET, LBDSET, TRNSLO, TRNASP, ESPLT2) | V | `vbase/initre.f:239-554` (DAMPRO 298, TRESOR 305, SITSET 469, LBDSET 535, TRNSLO 540, TRNASP 544, ESPLT2 553). |
 | 5 | 2183 | NOTREES sets LNOTRE and calls ESEZCR, which sets INADV = 1 | V | `vbase/initre.f:2951-2958`; `estb/esinit.f:87-92`. |
 | 6 | 2185 | TREEFMT: two 80-character records into TREFMT; the AK default format; INTREE's read list; warning FVS07 | V | `vbase/initre.f:672-681`, `368-370`; `ak/blkdat.f:90-92`; `base/intree.f:185-188`; `base/errgro.f:105-111`. |
@@ -838,12 +838,12 @@ Rmd lines 2319–2463. Status: *done*.
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
 | 1 | 2321–2331 | Equation {3.6.2.3.1}, HT = 4.5 + exp(B1 + B2/(DBH + 1)) | V | `ie/cratet.f:389`. |
-| 2 | 2333 | Sample: HT > 4.5, NORMHT not negative, DBH at least the minimum (3.0 by default) | V | `ie/cratet.f:333`; the same test in all 24 CRATET versions. |
-| 3 | 2335–2355 | Table of minimum diameters of 5.0 inches (AK, OP, WC, PN all species; BM, EC, SO, WS, CI, TT, UT for the species listed) | V | All 11 rows match: `ak/cratet.f:307`, `op/cratet.f:606`, `wc/cratet.f:289` (PN uses it), `bm/cratet.f:315-316` (species 13, 14, 16, 18 = PY, YC, CW, OH), `ec/cratet.f:340` (BKPT, 19 species), `so/cratet.f:299` (13 species), `ws/cratet.f:344` (SIZE, 12 species), `ci/cratet.f:381` (MC), `tt/cratet.f:360` (BI, MC), `ut/cratet.f:367` (MC, BI); species numbers mapped to the JSP codes of each `blkdat.f`. |
-| 4 | 2359–2365 | Calibration only when K1 ≥ 3 and LHTDRG; AA from equation {3.6.2.3.2}; AA < 0 discarded; IABFLG = 0 otherwise; no upper limit | V | `ie/cratet.f:334-337` (sum of ln(H − 4.5) − B2/(D + 1)), `359-366`. |
-| 5 | 2389 | REGENT inverts the equation for small trees, at the start and the end of the cycle | V | Checked in the small-tree diameter work (section 4.2.1.2.3). |
-| 6 | 2399 | REGENT refers to AA in AK, BM, CA, CI, CR, CS, EC, EM, IE, LS, NC, NE, OC, ON, OP, SN, SO, TT, UT, WC, WS (and PN through WC) | V | A search of the 23 REGENT versions: AA appears in all of these; not in KT and BC. |
-| 7 | 2400–2405 | KT does not use AA or IABFLG; BC uses HHT1 and HHT2; HTDBH replaces the inversion when not calibrated; BM, EC, TT, UT special rules | V | `kt/regent.f` (no AA, no IABFLG); `canada/bc/regent.f` (HHT1, 6 references, no AA); CALL HTDBH in the REGENT of the variants with HTDBH. |
+| 2 | 2336 | Sample: HT > 4.5, NORMHT not negative, DBH at least the minimum (3.0 by default) | V | `ie/cratet.f:333`; the same test in all 24 CRATET versions. |
+| 3 | 2338–2361 | Table of minimum diameters of 5.0 inches (AK, OP, WC, PN all species; BM, EC, SO, WS, CI, TT, UT for the species listed) | V | All 11 rows match: `ak/cratet.f:307`, `op/cratet.f:606`, `wc/cratet.f:289` (PN uses it), `bm/cratet.f:315-316` (species 13, 14, 16, 18 = PY, YC, CW, OH), `ec/cratet.f:340` (BKPT, 19 species), `so/cratet.f:299` (13 species), `ws/cratet.f:344` (SIZE, 12 species), `ci/cratet.f:381` (MC), `tt/cratet.f:360` (BI, MC), `ut/cratet.f:367` (MC, BI); species numbers mapped to the JSP codes of each `blkdat.f`. |
+| 4 | 2365–2371 | Calibration only when K1 ≥ 3 and LHTDRG; AA from equation {3.6.2.3.2}; AA < 0 discarded; IABFLG = 0 otherwise; no upper limit | V | `ie/cratet.f:334-337` (sum of ln(H − 4.5) − B2/(D + 1)), `359-366`. |
+| 5 | 2402 | REGENT inverts the equation for small trees, at the start and the end of the cycle | V | Checked in the small-tree diameter work (section 4.2.1.2.3). |
+| 6 | 2416 | REGENT refers to AA in AK, BM, CA, CI, CR, CS, EC, EM, IE, LS, NC, NE, OC, ON, OP, SN, SO, TT, UT, WC, WS (and PN through WC) | V | A search of the 23 REGENT versions: AA appears in all of these; not in KT and BC. |
+| 7 | 2418–2422 | KT does not use AA or IABFLG; BC uses HHT1 and HHT2; HTDBH replaces the inversion when not calibrated; BM, EC, TT, UT special rules | V | `kt/regent.f` (no AA, no IABFLG); `canada/bc/regent.f` (HHT1, 6 references, no AA); CALL HTDBH in the REGENT of the variants with HTDBH. |
 | 8 | 2407–2463 | Default LHTDRG table (on: BC, CI, CR, EM, IE, KT, TT, UT, WS; off: the others) and its exceptions | V | All 24 rows match the GRINIT code: `bm/grinit.f:151-154` (WJ, WB, LM, AS on), `ci/grinit.f:130` (MC off), `tt/grinit.f:145-146` (BI, MC off), `ut/grinit.f:125-126` (MC, BI off), `ws/grinit.f:178-183` (13 species off: LP, WB, PM, KP, FP, CP, LM, GP, WE, WJ, UJ, CJ, MC). |
 
 ###### 3.6.2.3.2 Dubbing missing heights
@@ -855,8 +855,8 @@ Rmd lines 2464–2520. Status: *done*.
 | 1 | 2466 | DBH ≤ 0.1 gives 1.01 feet; otherwise equation {3.6.2.3.1} with AA or HT1; below 4.5 set to 4.5 | V | `ie/cratet.f:383-390`. |
 | 2 | 2468 | Broken or dead top: NORMHT dubbed; ITRUNC 80 percent of the measured or dubbed height when 0; height raised to ITRUNC | V | `ie/cratet.f:396-413`. (When the height is missing and ITRUNC is given, the height is set to ITRUNC, line 410; the document does not mention this case.) |
 | 3 | 2470–2491 | HTDBH forms by variant; OP uses PN's HTDBH, OC uses CA's | V | `htdbh.f` in bm, ec, nc, pn, so, wc, sn, ca, ws, cs, ls, ne, canada/on; `bin/FVSop_sourceList.txt` lists `pn/htdbh.f`, `bin/FVSoc_sourceList.txt` lists `ca/htdbh.f`. |
-| 4 | 2493–2507 | Equation {3.6.2.3.4} (Curtis-Arney) and the linear interpolation to 4.51 feet at 0.3 inch below 3.0 inches | V | `pn/htdbh.f:231-236`. |
-| 5 | 2509 | PN: DF on forests 2, 4 and 6 joins at 5.0 inches; SS on forests 1 and 3 with DBH ≥ 100 gets 0.25 DBH + 248 | V | `pn/htdbh.f:228-234`, `254-257` (species 6 = SS, 16 = DF). |
+| 4 | 2499–2517 | Equation {3.6.2.3.4} (Curtis-Arney) and the linear interpolation to 4.51 feet at 0.3 inch below 3.0 inches | V | `pn/htdbh.f:231-236`. |
+| 5 | 2519 | PN: DF on forests 2, 4 and 6 joins at 5.0 inches; SS on forests 1 and 3 with DBH ≥ 100 gets 0.25 DBH + 248 | V | `pn/htdbh.f:228-234`, `254-257` (species 6 = SS, 16 = DF). |
 
 ###### 3.6.2.3.3 Variant differences in height calibration and dubbing
 
@@ -864,9 +864,9 @@ Rmd lines 2521–2562. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 2524 | AK uses the Chapman-Richards equation (HTT11–13) and multiplies by 0.45 for AD, WI, OH and 0.65 for SU | V | `ak/cratet.f:388-396`. |
-| 2 | 2544 | CI (MC), TT (BI, MC), UT (MC, BI): a linear function of DBH below 5.0 inches when calibrated | V | `ci/cratet.f:467`, `559`; `tt/cratet.f:446`, `544`; `ut/cratet.f:453`, `549`. |
-| 3 | 2532–2550 | KT, BC, ON, CR, BM/EC/OP/PN/SO/WC/WS and WS rules | V | Consistent with the CRATET sources (KT square-root regression, BC LMHTDUB, ON HTONT, CR model type 3); not every coefficient was re-read. |
+| 1 | 2525 | AK uses the Chapman-Richards equation (HTT11–13) and multiplies by 0.45 for AD, WI, OH and 0.65 for SU | V | `ak/cratet.f:388-396`. |
+| 2 | 2548 | CI (MC), TT (BI, MC), UT (MC, BI): a linear function of DBH below 5.0 inches when calibrated | V | `ci/cratet.f:467`, `559`; `tt/cratet.f:446`, `544`; `ut/cratet.f:453`, `549`. |
+| 3 | 2536–2559 | KT, BC, ON, CR, BM/EC/OP/PN/SO/WC/WS and WS rules | V | Consistent with the CRATET sources (KT square-root regression, BC LMHTDUB, ON HTONT, CR model type 3); not every coefficient was re-read. |
 
 ###### 3.6.2.3.4 ORGANON height calibration (OC and OP)
 
@@ -875,10 +875,10 @@ Rmd lines 2563–2663. Status: *done*. The 21 citations were read against the st
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
 | 1 | 2565 | CRATET calls PREPARE once; skipped when LORGPREP, no records, not LORGANON, or no major species; PREPARE calls HDCALIB, CRCALIB, DGCALIB | V | `oc/cratet.f:146`, `206-219`; `op/cratet.f:139`, `195-208`; `organon/prepare.f:119-141`. |
-| 2 | 2567–2580 | Valid species, NSPN, IB and model types of OC and OP | V | `oc/cratet.f:166-205`, `op/cratet.f:155-194` (cited in the caption); species lists not re-mapped one by one. |
-| 3 | 2582–2596 | Model types 1 SWO, 2 NWO, 3 SMC, 4 RAP | V | Sources of the caption. |
-| 4 | 2598–2622 | Ratio estimator {3.6.2.3.6} computed with ≥ 2 measured heights; CALTST t test with TVAL (63.657 at 1 df, 2.750 at 30, interpolation to 2.576 above 1000); β limited to 0.5–2.0 | V | `organon/start2.f:162-167`, `1037-1085` (the TVAL table and the interpolation bands 30–40, 40–60, 60–120, 120–1000 match exactly). |
-| 5 | 2634–2638 | Missing heights dubbed with equation {3.6.2.3.8}, minimum 4.6 feet; CRATET loads them back and counts KNTOHT; the FVS calibration then runs on all records | V | `organon/start2.f:225-226`; `oc/cratet.f:350-360`, `210-213`. |
+| 2 | 2567–2584 | Valid species, NSPN, IB and model types of OC and OP | V | `oc/cratet.f:166-205`, `op/cratet.f:155-194` (cited in the caption); species lists not re-mapped one by one. |
+| 3 | 2586–2604 | Model types 1 SWO, 2 NWO, 3 SMC, 4 RAP | V | Sources of the caption. |
+| 4 | 2606–2634 | Ratio estimator {3.6.2.3.6} computed with ≥ 2 measured heights; CALTST t test with TVAL (63.657 at 1 df, 2.750 at 30, interpolation to 2.576 above 1000); β limited to 0.5–2.0 | V | `organon/start2.f:162-167`, `1037-1085` (the TVAL table and the interpolation bands 30–40, 40–60, 60–120, 120–1000 match exactly). |
+| 5 | 2636–2647 | Missing heights dubbed with equation {3.6.2.3.8}, minimum 4.6 feet; CRATET loads them back and counts KNTOHT; the FVS calibration then runs on all records | V | `organon/start2.f:225-226`; `oc/cratet.f:350-360`, `210-213`. |
 | 6 | 2649 | CALIB(1) blends ACALIB toward 1 with 0.5^(0.5 CYCLG), CYCLG = ICYC − 1, when CALH | V | `organon/execute2.f:232-240`; `oc/dgdriv.f:180`, `op/dgdriv.f:175`; used in `organon/htgrowth.f`, `organon/diamcal.f:256-257`. |
 | 7 | 2662 | Height calibration on by default (INDS(1) = 1), changed by ORGANON keyword field 4; user values read in ORG_INTREE; values outside 0.5–2.0 flagged (SERROR(20)) | V | `oc/grinit.f:356`, `op/grinit.f:354`, `vorganon/orin.f:186-196`, `vorganon/org_intree.f:141-148`, `oc/cratet.f:394-400`, `organon/execute2.f:591-596`. |
 
@@ -931,7 +931,7 @@ Rmd lines 3073–3197. Status: *done*.
 |---|---|---|---|---|
 | 1 | 3081–3118 | SERROR(1)–SERROR(13) and TERROR(i,1)–TERROR(i,5) conditions | V | `organon/prepare.f:199-232`, `254-270`, `310-355` (each condition matches; any SERROR stops PREPARE, lines 233–238). |
 | 2 | 3120–3138 | Site index conversions: SWO proportional; NWO and SMC linear in SI_2 and SI_1; RAP a power function of SI_1 | V | `organon/prepare.f:356-375`. |
-| 3 | 3140–3168 | SWARNING(1)–SWARNING(8) limits (SI ranges 40–150, 50–140, 90–142, 20–90, 70–160; BHAGE; 50 records; old-growth ages) | V | `organon/prepare.f:378-460`. |
+| 3 | 3155–3178 | SWARNING(1)–SWARNING(8) limits (SI ranges 40–150, 50–140, 90–142, 20–90, 70–160; BHAGE; 50 records; old-growth ages) | V | `organon/prepare.f:378-460`. |
 | 4 | 3075–3079 | EDIT is called first; PREPARE returns IERROR = 1 on error; CRATET's TMPCAL/ACALIB handling | V | `organon/prepare.f:67-75`, `172-175`, `484-487`; `oc/cratet.f:129-134`, `393-401`; `op/cratet.f:122-127`, `380-388`. |
 
 ###### 3.6.2.5.3 ORGANON diameter growth calibration (OC and OP)
@@ -996,7 +996,7 @@ Rmd lines 3601–3678. Status: *done*. Checked in the WC CROWN (also used by PN 
 |---|---|---|---|---|
 | 1 | 3603–3621 | RELSDI = SDIAC/SDIDEF (1.0 when SDIDEF ≤ 0), limited to 1.5; ACR = C0 + C1·100·RELSDI; A, B, C from WEIBA, WEIBB0/1, WEIBC0/1; C ≥ 2.0; minimum B | V | `wc/crown.f:207-217` (minimum B 3.0 in WC). |
 | 2 | 3607–3623 | X = ISORT/ITRN × SCALE, random rank for a zero diameter, limited to 0.05–0.95; SCALE limited to 0.30–1.0 | V | `wc/crown.f:294-307` (`SCALE = 1 − 0.00167(RELDEN − 100)`). |
-| 3 | 3625–3678 | Variant table of SCALE and minimum B; SN and WS details | V | Not re-read for every variant; WC matches. |
+| 3 | 3645–3677 | Variant table of SCALE and minimum B; SN and WS details | V | Not re-read for every variant; WC matches. |
 
 ###### 3.6.2.5.7.3 Crown length equations
 
@@ -1013,7 +1013,7 @@ Rmd lines 3721–3742. Status: *done*.
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
 | 1 | 3723 | OC uses the DUBSCR of CA; OP and PN use that of WC; result limited to 0.05–0.95 | V | Source lists; bounds in each `dubscr.f`. |
-| 2 | 3735 | The error is always added in AK, BM, CA, EC, NC, OC, OP, PN, SO, WC and WS; only when DGSD ≥ 1.0 in CI, EM, IE, KT, TT, UT and BC; not implemented in SN | V | `IF (DGSD.GE.1.0) FCR=BACHLO(…)` in `ci/dubscr.f:152`, `em/dubscr.f:141`, `ie/dubscr.f:103`, `kt/dubscr.f:57`, `tt/dubscr.f:150`, `ut/dubscr.f:161`, `canada/bc/dubscr.f:67`; no DGSD test in the others; the error statements of `sn/dubscr.f:41-44` are comments. |
+| 2 | 3741 | The error is always added in AK, BM, CA, EC, NC, OC, OP, PN, SO, WC and WS; only when DGSD ≥ 1.0 in CI, EM, IE, KT, TT, UT and BC; not implemented in SN | V | `IF (DGSD.GE.1.0) FCR=BACHLO(…)` in `ci/dubscr.f:152`, `em/dubscr.f:141`, `ie/dubscr.f:103`, `kt/dubscr.f:57`, `tt/dubscr.f:150`, `ut/dubscr.f:161`, `canada/bc/dubscr.f:67`; no DGSD test in the others; the error statements of `sn/dubscr.f:41-44` are comments. |
 
 ###### 3.6.2.5.8 Bounds, adjustments and keyword CRNMULT
 
@@ -1022,7 +1022,7 @@ Rmd lines 3743–3760. Status: *done*.
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
 | 1 | 3745 | Dubbed live CR: above 95 to 95; below 10 to 10 when CRNMLT is 1.0; below 1 to 1; top-kill reduction {3.6.2.5.7} | V | `wc/crown.f:370-399`. |
-| 2 | 3753 | CRNMULT fields; multiplier within DLOW–DHI; with field 6 > 0, CRNMLT reset to 1.0 after the dubbing | V | `wc/crown.f:157-170`, `387-388`, `401-404`. |
+| 2 | 3759 | CRNMULT fields; multiplier within DLOW–DHI; with field 6 > 0, CRNMLT reset to 1.0 after the dubbing | V | `wc/crown.f:157-170`, `387-388`, `401-404`. |
 
 ###### 3.6.2.5.9 Variant differences in crown ratio dubbing
 
@@ -1046,10 +1046,10 @@ Rmd lines 3852–4004. Status: *done*. Checked in `ie/dgdriv.f` (the steps are s
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 3922–3934 | CORI is the regression estimator when DIST ≤ 1, the ratio estimator when DIST > 3, a blend in between | V | `ie/dgdriv.f:578-579`. |
-| 2 | 3936 | WC with TEMP limited to 72; COR = WC × CORI | V | `ie/dgdriv.f:637`. |
-| 3 | 3940–3944 | SF = exp(COR), allowed range 0.0821–12.1825 (± 2.5 on the log scale); outside it SF = 1 with a message; fewer than FNMIN trees, NOCALIB, or a negative sum of squares ("POOR SELECTION OF GROWTH SAMPLE TREES DETECTED") give SF = 1 | V | `ie/dgdriv.f:668`, `546`. |
-| 4 | 3948–3952 | SIGMA = sqrt((SSQ + XNOB SIGMAR²)/(FN + XNOB)) | V | `ie/dgdriv.f:611-613` (XNOB = ATTEN, line 416). |
+| 1 | 3940–3959 | CORI is the regression estimator when DIST ≤ 1, the ratio estimator when DIST > 3, a blend in between | V | `ie/dgdriv.f:578-579`. |
+| 2 | 3962 | WC with TEMP limited to 72; COR = WC × CORI | V | `ie/dgdriv.f:637`. |
+| 3 | 3977–3986 | SF = exp(COR), allowed range 0.0821–12.1825 (± 2.5 on the log scale); outside it SF = 1 with a message; fewer than FNMIN trees, NOCALIB, or a negative sum of squares ("POOR SELECTION OF GROWTH SAMPLE TREES DETECTED") give SF = 1 | V | `ie/dgdriv.f:668`, `546`. |
+| 4 | 3990–3993 | SIGMA = sqrt((SSQ + XNOB SIGMAR²)/(FN + XNOB)) | V | `ie/dgdriv.f:611-613` (XNOB = ATTEN, line 416). |
 
 ###### 3.6.2.6.2 Small-tree height growth calibration
 
@@ -1067,7 +1067,7 @@ Rmd lines 4025–4068. Status: *done*.
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
 | 1 | 4027–4031 | WCI = COR/2; CORMLT = 0.5 at 25 years; COR = WCI + CORMLT × WCI; HCOR toward WCI | V | `ie/dgdriv.f:183-184`, `203-205` (`CORMLT = EXP(-0.02773 SFINT)`, which is 0.4999 at 25 years). |
-| 2 | 4031 | For an initial SF of 2.0: goal 1.41; 1.68, 1.54, 1.48, 1.45 at 25, 50, 75, 100 years | V | Recomputed from the code: exp(0.3466(1 + e^(−0.02773 t))) gives 1.682, 1.542, 1.476, 1.445. |
+| 2 | 4041 | For an initial SF of 2.0: goal 1.41; 1.68, 1.54, 1.48, 1.45 at 25, 50, 75, 100 years | V | Recomputed from the code: exp(0.3466(1 + e^(−0.02773 t))) gives 1.682, 1.542, 1.476, 1.445. |
 | 3 | 4067 | READCORD/READCORH/READCORR and REUSCOR* set LDCOR2, LHCOR2, LRCOR2; GRINIT resets them; COR2, HCOR2, RCOR2 are 1.0 only in BLOCK DATA | V | The 8 citations match (`vbase/initre.f:2459-2879`, `ne/grinit.f:201-206`, `ne/blkdat.f:65`). |
 
 ###### 3.6.2.6.4 Variant differences in the diameter growth calibration
@@ -1111,16 +1111,16 @@ Rmd lines 4143–4176. Status: *done*.
 | 1 | 4145–4147 | FVS calls ESFLTR, then sets ICYC to 0 | V | `base/fvs.f:201-203`. |
 | 2 | 4149 | CWIDTH calls CWCALC for all records | V | `base/cwidth.f:77`, `108`. |
 | 3 | 4151–4153 | VOLS for the inventory, then PCTILE and DIST; no DG added while LSTART; per-acre multiplication and division by PROB | V | `base/fvs.f:211-310`; `ie/vols.f:151`. |
-| 4 | 4155–4159 | EXTREE; cover extension; STATS with LSTATS and ALPHA (0.05) | V | `base/fvs.f:284-307`; `vbase/initre.f:1321-1336`; `base/stats.f:58`. |
-| 5 | 4161 | DBSREFERENCE and GHEADS | V | `base/fvs.f:311`, `316`. |
-| 6 | 4163 | DISPLY; MISPRT (subroutine or entry of EXMIST); PRTRLS; FVSSTD | V | `base/fvs.f:321-337`; `base/exmist.f:155`. |
-| 7 | 4163 | FVS calls NATCRZ to write the cycle 0 information for the National Cruise Program | X | No CALL NATCRZ exists in `base/fvs.f`; the only call is `canada/on/cuts.f:1369` (`CALL NATCRZ (2)`, the cut list), and that file is in no source list (ON compiles `vbase/cuts.f`, `bin/FVSon_sourceList.txt:107`). `vbase/natcrz.f` is in no source list; BC and ON compile `canada/bc/natcrz.f`. NATCRZ is therefore never called in any build. |
-| 8 | 4165 | DBS_FIAVBC_TRLS and SVSTART | V | `base/fvs.f:329`, `333`. |
-| 9 | 4167 | The maximum number of tree records is 3000 "(2000 in the ORGANON-FVS variants)"; MAXTP1 is 3001 "(2001 in ORGANON-FVS variants)" | X | MAXTRE is 3000 in OC and OP (`oc/common/PRGPRM.F77`, `op/common/PRGPRM.F77`); 2000 is the size of the ORGANON tree arrays (e.g. `TDATAI(2000,3)` in `organon/start2.f`), not MAXTRE. MAXTRE is also 4000 in BC and 6000 in ON. |
-| 10 | 4167 | "Storage locations 3000-IREC2 to 3000 contain dead tree information" | P | The dead records occupy positions IREC2 to MAXTRE (`common/CONTRL.F77:159`); "3000-IREC2" is not a position. FVS resets IREC2 to MAXTP1 (`base/fvs.f:342`). |
-| 11 | 4169 | RDMN1 and RDPR are subroutines or entries of EXRD | V | `base/fvs.f:346-347`; `base/exrd.f`. |
-| 12 | 4171 | BRSETP and BRPR are subroutines or entries of "the EXBR subroutine" | P | The stub is `SUBROUTINE EXBRUS` (`base/exbrus.f:1`, entries at lines 94 and 100). |
-| 13 | 4173 | LSTART set false, then EVTSTV(-1); routines such as DGDRIV branch on LSTART | V | `base/fvs.f:355`, `359`. |
+| 4 | 4155–4161 | EXTREE; cover extension; STATS with LSTATS and ALPHA (0.05) | V | `base/fvs.f:284-307`; `vbase/initre.f:1321-1336`; `base/stats.f:58`. |
+| 5 | 4163 | DBSREFERENCE and GHEADS | V | `base/fvs.f:311`, `316`. |
+| 6 | 4165 | DISPLY; MISPRT (subroutine or entry of EXMIST); PRTRLS; FVSSTD | V | `base/fvs.f:321-337`; `base/exmist.f:155`. |
+| 7 | 4165 | FVS calls NATCRZ to write the cycle 0 information for the National Cruise Program | X | No CALL NATCRZ exists in `base/fvs.f`; the only call is `canada/on/cuts.f:1369` (`CALL NATCRZ (2)`, the cut list), and that file is in no source list (ON compiles `vbase/cuts.f`, `bin/FVSon_sourceList.txt:107`). `vbase/natcrz.f` is in no source list; BC and ON compile `canada/bc/natcrz.f`. NATCRZ is therefore never called in any build. |
+| 8 | 4167 | DBS_FIAVBC_TRLS and SVSTART | V | `base/fvs.f:329`, `333`. |
+| 9 | 4169 | The maximum number of tree records is 3000 "(2000 in the ORGANON-FVS variants)"; MAXTP1 is 3001 "(2001 in ORGANON-FVS variants)" | X | MAXTRE is 3000 in OC and OP (`oc/common/PRGPRM.F77`, `op/common/PRGPRM.F77`); 2000 is the size of the ORGANON tree arrays (e.g. `TDATAI(2000,3)` in `organon/start2.f`), not MAXTRE. MAXTRE is also 4000 in BC and 6000 in ON. |
+| 10 | 4169 | "Storage locations 3000-IREC2 to 3000 contain dead tree information" | P | The dead records occupy positions IREC2 to MAXTRE (`common/CONTRL.F77:159`); "3000-IREC2" is not a position. FVS resets IREC2 to MAXTP1 (`base/fvs.f:342`). |
+| 11 | 4171 | RDMN1 and RDPR are subroutines or entries of EXRD | V | `base/fvs.f:346-347`; `base/exrd.f`. |
+| 12 | 4173 | BRSETP and BRPR are subroutines or entries of "the EXBR subroutine" | P | The stub is `SUBROUTINE EXBRUS` (`base/exbrus.f:1`, entries at lines 94 and 100). |
+| 13 | 4175 | LSTART set false, then EVTSTV(-1); routines such as DGDRIV branch on LSTART | V | `base/fvs.f:355`, `359`. |
 
 #### 3.7.2 Final initialization auxiliary subroutines
 
@@ -1143,7 +1143,7 @@ Rmd lines 4209–4274. Status: *done*. The 83 citations of section 3.7 resolve; 
 |---|---|---|---|---|
 | 1 | 4237 | VOLUME, BFVOLUME, MCDEFECT, BFDEFECT apply at once when field 1 is blank or 0, and are scheduled with OPNEW otherwise | V | `vbase/initre.f:1523`, `1658`, `1824`, `2117`. |
 | 2 | 4237 | VOLKEY returns in cycle 0, deletes requests with fewer than 6 parameters, marks them done with the first year of the cycle | V | `base/volkey.f:51`, `55-65`, `75`, `112`, `156`. |
-| 3 | 4239–4274 | Keyword table: activities, fields, defaults and arrays | V | Spot-checked against the cited INITRE sections; not every default re-read. |
+| 3 | 4211–4274 | Keyword table: activities, fields, defaults and arrays | V | Spot-checked against the cited INITRE sections; not every default re-read. |
 
 ## 4 Projection Cycling Phase
 
@@ -1289,7 +1289,7 @@ Rmd lines 4977–4990. Status: *done*.
 |---|---|---|---|---|
 | 1 | 4975 | GRINCR calls DENSE after a thinning, then SDICAL, SDICLS, SILFTY and SSTAGE for the after-thinning variables | V | `base/grincr.f:311`, `345`. |
 | 2 | 4979 | EVMON phase 2; stop points 3 and 4; ECSTATUS(…, 1) | V | `base/grincr.f:349-370`. |
-| 3 | 4985 | GRINCR calls COMCUP, which calls COMPRS | V | `base/grincr.f:391`; `base/comcup.f`. |
+| 3 | 4983 | GRINCR calls COMCUP, which calls COMPRS | V | `base/grincr.f:391`; `base/comcup.f`. |
 | 4 | 4987 | Insect and disease set-ups (DFTMGO, TMBMAS …) as subroutines or EX entries | V | `base/grincr.f:397` onward. |
 
 #### 4.1.2 Event monitor and harvest auxiliary subroutines
@@ -1343,7 +1343,7 @@ Rmd lines 5071–5112. Status: *done*. The large-tree DG subsections (4.2.1.1.1.
 |---|---|---|---|---|
 | 1 | 5073 | DGF stores ln(DDS) over YR years in WK2(i); not the log of basal area increment, the factor is not applied | V | `ie/dgf.f:521`; DDS is the change in squared inside-bark diameter (`ie/dgf.f:479`, `506`, `ALOG(DIAGR*(2*DPP*BARK+DIAGR))` for the F2 species). |
 | 2 | 5079–5098 | Variables table: CR a proportion, a percent in CS and LS; COR2 applied as ln(COR2) in DGCON or as a multiplier of DG in NE and ON; YR 10 years, 5 in NC, OC, OP and SN | V | `cs/dgf.f:452` (`CR=ICR(I)`); `ne/dgf.f:158`, `canada/on/dgf.f:556`; facts `diam-dg-yr*`/`smdg-…yr` (YR is 5 in nc, oc, op, sn). |
-| 3 | 5110 | Organization of the subsections | D | Document structure. |
+| 3 | 5111 | Organization of the subsections | D | Document structure. |
 
 ###### 4.2.1.1.1.1 Forms of the equation and where each is used
 
@@ -1366,7 +1366,7 @@ Rmd lines 5196–5547. Status: *done*. The DGCON line ranges of the table were r
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
 | 1 | 5198 | RCON calls DGCONS once (`ie/rcon.f:40` in every variant except EM, which compiles `em/rcon.f:91` with IDTYPE) | V | `ie/rcon.f:40`, `em/rcon.f:91`; every source list except FVSem lists `../ie/rcon.f`. |
-| 2 | 5200–5212 | ln(COR2) statement; absent in NE and ON (DGCON = 0); AK only adds it; CS, LS and CR set DGCON = 0 and add it | V | Facts `diam-dg-*` (COR2 and DGCONS); `ne/dgf.f:188-199`, `canada/on/dgf.f:577-589`. |
+| 2 | 5200–5213 | ln(COR2) statement; absent in NE and ON (DGCON = 0); AK only adds it; CS, LS and CR set DGCON = 0 and add it | V | Facts `diam-dg-*` (COR2 and DGCONS); `ne/dgf.f:188-199`, `canada/on/dgf.f:577-589`. |
 | 3 | 5214–5233 | DGCON table: equation, arrays loaded, file and lines for 25 variants | V | Line ranges resolve; arrays were read in the earlier rewrite (facts). |
 | 4 | 5235–5547 | DGCON equations by variant (IE/EM/CI/KT, BM/TT/UT, SO, EC, Pacific coast, NC, WS, SN, BC) | V | Sample: SO Warm Springs constants (`so/dgf.f:829-915`); redwood constant linear in ln(SI) in WC, PN, OP, CA, OC, NC, WS (`wc/dgf.f:509`, `ca/dgf.f:443`, `nc/dgf.f:469`, `ws/dgf.f:819`, `pn/dgf.f:525`, `op/dgf.f:530`, `oc/dgf.f:446`). |
 
@@ -1391,14 +1391,14 @@ Rmd lines 5952–6143. Status: *done*. Constants read in this pass.
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
 | 1 | 5954 | Several species of IE, EM, CI, BM, SO, TT, UT, WS and CR predict the future diameter DF; increment DF − DPP converted to inside bark and to ln(DDS) | V | `ie/dgf.f:466-509`. |
-| 2 | 5956–5982 | Table of the species of each DF form and of the aspen form | V | Same branches as the form map (4.2.1.1.1.1). |
-| 3 | 5984–5996 | Juniper and pinyon form {45}: DF linear in DPP, BATEM and SI, + CONSPP | V | `ie/dgf.f:471-479`; `ut/dgf.f:566-567`. |
-| 4 | 5998–6010 | GB of UT and WS {46} with DSTAG | V | `ut/dgf.f:605-632`. |
-| 5 | 6012–6023 | Equation {47}: DF linear in DPP, BA and SI, DF ≤ 36, floor −9.21, + COR + DGCON | V | `ie/dgf.f:498-509`; `em/dgf.f:550`; `ci/dgf.f:475`. When DPP > 36 the code sets DF = DPP (the second test), which the bound DPP ≤ DF ≤ 36.0 implies. |
-| 6 | 6025–6037 | Equation {48}: DF = a constant times a function linear in DPP, ln BATEM, SI and BAU/BA | V | `tt/dgf.f:612`, `618-619`. |
-| 7 | 6039–6052 | DSTAG {49}: SDI exponent 1.605, RELSDI ≤ 0.85, 3.33333(1 − RELSDI) above 0.7 | V | `ut/dgf.f:494`, `503-504`. |
-| 8 | 6054–6075 | Aspen DGFASP {50}: POT, FOFR, GOFAD, VALMOD with √((310 − BA*)/310), PREDGR, ln(2·DBH·BARK·PREDGR + PREDGR²) | V | `ut/dgfasp.f:45-71` (BA* = BA, 305 when BA ≥ 310). |
-| 9 | 6077–6093 | BM blend {51}: XWT = 1 below 3 in, (10 − DBH)/7, at least 0 | V | `bm/dgf.f:467-470`. |
+| 2 | 5956–5990 | Table of the species of each DF form and of the aspen form | V | Same branches as the form map (4.2.1.1.1.1). |
+| 3 | 5992–6014 | Juniper and pinyon form {45}: DF linear in DPP, BATEM and SI, + CONSPP | V | `ie/dgf.f:471-479`; `ut/dgf.f:566-567`. |
+| 4 | 6015–6032 | GB of UT and WS {46} with DSTAG | V | `ut/dgf.f:605-632`. |
+| 5 | 6033–6049 | Equation {47}: DF linear in DPP, BA and SI, DF ≤ 36, floor −9.21, + COR + DGCON | V | `ie/dgf.f:498-509`; `em/dgf.f:550`; `ci/dgf.f:475`. When DPP > 36 the code sets DF = DPP (the second test), which the bound DPP ≤ DF ≤ 36.0 implies. |
+| 6 | 6050–6067 | Equation {48}: DF = a constant times a function linear in DPP, ln BATEM, SI and BAU/BA | V | `tt/dgf.f:612`, `618-619`. |
+| 7 | 6068–6084 | DSTAG {49}: SDI exponent 1.605, RELSDI ≤ 0.85, 3.33333(1 − RELSDI) above 0.7 | V | `ut/dgf.f:494`, `503-504`. |
+| 8 | 6085–6107 | Aspen DGFASP {50}: POT, FOFR, GOFAD, VALMOD with √((310 − BA*)/310), PREDGR, ln(2·DBH·BARK·PREDGR + PREDGR²) | V | `ut/dgfasp.f:45-71` (BA* = BA, 305 when BA ≥ 310). |
+| 9 | 6108–6130 | BM blend {51}: XWT = 1 below 3 in, (10 − DBH)/7, at least 0 | V | `bm/dgf.f:467-470`. |
 
 ###### 4.2.1.1.1.5 The SN equation
 
@@ -1408,8 +1408,8 @@ Rmd lines 6144–6206. Status: *done*.
 |---|---|---|---|---|
 | 1 | 6146 | BA set to 25 when ≤ 0, ICR to 25 when ≤ 0, PBA to BA when ≤ 0 | V | `sn/dgf.f:270-271`, `283`. ICR(I) is changed in the COMMON array itself. |
 | 2 | 6148–6156 | Equation {53} with HREL·RELHT; RELHT ≤ 1.5 | V | `sn/dgf.f:264-266`, `294`. |
-| 3 | 6158–6176 | Forest type groups table (KNOHD 701, 801, 805 …) | V | `sn/dgf.f:184-241` (first group read at `184-185`); all groups covered by facts `diam-dg-*` (SN forest types). |
-| 4 | 6178–6198 | Fort Bragg (IFOR = 20) species 8 and 13, equation {54} constants | V | `sn/dgf.f:347-358`. |
+| 3 | 6167–6186 | Forest type groups table (KNOHD 701, 801, 805 …) | V | `sn/dgf.f:184-241` (first group read at `184-185`); all groups covered by facts `diam-dg-*` (SN forest types). |
+| 4 | 6188–6206 | Fort Bragg (IFOR = 20) species 8 and 13, equation {54} constants | V | `sn/dgf.f:347-358`. |
 
 ###### 4.2.1.1.1.6 The AK equation
 
@@ -1418,7 +1418,7 @@ Rmd lines 6207–6261. Status: *done*.
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
 | 1 | 6209 | AK predicts the annual outside-bark increment; ELEV × 100, SLOPE × 100, ICR in percent | V | `ak/dgf.f:378-380`, `431`. |
-| 2 | 6224 | Permafrost modifier for species 4–7, 13, 16–23 | V | `ak/dgf.f:403-414`, `496-514`; facts `diam-dg-*` (AK). |
+| 2 | 6228 | Permafrost modifier for species 4–7, 13, 16–23 | V | `ak/dgf.f:403-414`, `496-514`; facts `diam-dg-*` (AK). |
 
 ###### 4.2.1.1.1.7 The CS and LS equation
 
@@ -1427,7 +1427,7 @@ Rmd lines 6262–6325. Status: *done*.
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
 | 1 | 6264 | CS and LS share the equation, outside bark then inside bark | V | `cs/dgf.f:510-556`. |
-| 2 | 6284 | QMDGE5 is one variable changed in place, so the smaller value stays for later trees | V | QMDGE5 is computed once before the species loop (`cs/dgf.f:417-436`) and capped inside the tree loop (`cs/dgf.f:458-476`); same in LS (`ls/dgf.f:339-358`, `380-389`). |
+| 2 | 6290 | QMDGE5 is one variable changed in place, so the smaller value stays for later trees | V | QMDGE5 is computed once before the species loop (`cs/dgf.f:417-436`) and capped inside the tree loop (`cs/dgf.f:458-476`); same in LS (`ls/dgf.f:339-358`, `380-389`). |
 | 3 | 6286–6306 | Limits table: 13 CS rows and 5 LS rows | V | All 18 rows match `cs/dgf.f:458-490` and `ls/dgf.f:380-398`. |
 
 ###### 4.2.1.1.1.8 The NE equation
@@ -1464,8 +1464,8 @@ Rmd lines 6600–6635. Status: *done*.
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
 | 1 | 6602 | LV2ATV is false in ICH, IDF, SBS and SBPS, true in the other zones | V | `canada/bc/becset.f:855-862`. |
-| 2 | 6602–6615 | V2 branch: metric D, BAL in m²/ha, CR ≤ 0.8 for species 5 in ICH and 11, 15 in ICH or IDF; birch IDF and aspen forms {72} | V | `canada/bc/dgf.f:1913-1970`. |
-| 3 | 6615 | Species 11 and 15 in a zone other than ICH or IDF: no statement assigns DG, the previous tree's value stays | V | `canada/bc/dgf.f:1948-1964` (IF/ELSEIF with no ELSE). |
+| 2 | 6602–6620 | V2 branch: metric D, BAL in m²/ha, CR ≤ 0.8 for species 5 in ICH and 11, 15 in ICH or IDF; birch IDF and aspen forms {72} | V | `canada/bc/dgf.f:1913-1970`. |
+| 3 | 6620 | Species 11 and 15 in a zone other than ICH or IDF: no statement assigns DG, the previous tree's value stays | V | `canada/bc/dgf.f:1948-1964` (IF/ELSEIF with no ELSE). |
 | 4 | 6617–6635 | Equation {73}; other zones use {20} with BA/100 and SEICCF | V | `canada/bc/dgf.f:1986-1995`, `1913-1918`, `1928`. |
 
 ###### 4.2.1.1.1.12 Special species, conversions and bounds
@@ -1475,10 +1475,10 @@ Rmd lines 6636–6724. Status: *done*.
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
 | 1 | 6638–6653 | Red alder equation {74} in WC, PN, OP, SO and EC: CONST linear in BA, the DBH ≤ 18 and > 18 branches | V | `wc/dgf.f:369-380`, `so/dgf.f:605-607`, `ec/dgf.f:547-549`. |
-| 2 | 6655–6666 | Redwood equation {75}, the same statement in eight files | V | The same coefficients occur in `wc`, `pn`, `op`, `ca`, `oc`, `nc` and `ws/dgf.f` (and `ca`/`oc` once more each, for TO). |
-| 3 | 6668–6686 | Conversion table: OP and OC ÷ 2; CA/OC TO × 2; NC ÷ 2; WS species 28–40 and 43 × 2 | V | `op/dgf.f:480-483`, `oc/dgf.f:400-403`, `ca/dgf.f:392-395`, `ws/dgf.f:745-750`; NC from facts. |
-| 4 | 6688–6710 | Lower bound −9.21 table | V | `ie/dgf.f:520`; `ne/dgf.f:159` (DIAGR ≥ 0.0001); CS/LS, CR, BC, ON locations from the earlier rewrite (facts). |
-| 5 | 6712 | WS DDSMAX is coded after WK2(i) is assigned, so it has no effect | V | `ws/dgf.f:761` (`WK2(I)=DDS`), DDSMAX at `ws/dgf.f:774-784`. |
+| 2 | 6657–6676 | Redwood equation {75}, the same statement in eight files | V | The same coefficients occur in `wc`, `pn`, `op`, `ca`, `oc`, `nc` and `ws/dgf.f` (and `ca`/`oc` once more each, for TO). |
+| 3 | 6678–6699 | Conversion table: OP and OC ÷ 2; CA/OC TO × 2; NC ÷ 2; WS species 28–40 and 43 × 2 | V | `op/dgf.f:480-483`, `oc/dgf.f:400-403`, `ca/dgf.f:392-395`, `ws/dgf.f:745-750`; NC from facts. |
+| 4 | 6701–6721 | Lower bound −9.21 table | V | `ie/dgf.f:520`; `ne/dgf.f:159` (DIAGR ≥ 0.0001); CS/LS, CR, BC, ON locations from the earlier rewrite (facts). |
+| 5 | 6723 | WS DDSMAX is coded after WK2(i) is assigned, so it has no effect | V | `ws/dgf.f:761` (`WK2(I)=DDS`), DDSMAX at `ws/dgf.f:774-784`. |
 
 ###### 4.2.1.1.1.13 Calibration terms, multipliers and the steps of DGDRIV
 
@@ -1490,12 +1490,12 @@ Rmd lines 6725–6788. Status: *done*. DGDRIV read in `ie/dgdriv.f`; the variant
 | 2 | 6729 | OC and OP DGDRIV calls the ORGANON EXECUTE | V | Facts `orgx-call-*`. |
 | 3 | 6731 | DG copied to WK1 before the loops | V | `ie/dgdriv.f:142`. |
 | 4 | 6731 | CLGMULT called in 18 variants (17 named) and PN | P | The DGDRIV of BC, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, SO, TT, UT, WC, WS and PN (the WC file) calls CLGMULT (18); AK, CS, LS, NE, SN and ON do not. HI's DGDRIV also calls it, which makes 19 of the 25 variants counted elsewhere; the sentence "In 18 variants (…) and in PN" can also be read as 18 + PN. |
-| 5 | 6733–6739 | Steps 1, 2 and 4: D inside bark; DDS = exp(WK2 + ln XDMULT)·WK4; DG = √(D² + DDS·FRM) − D | V | `ie/dgdriv.f:216-225`. |
+| 5 | 6733–6736 | Steps 1, 2 and 4: D inside bark; DDS = exp(WK2 + ln XDMULT)·WK4; DG = √(D² + DDS·FRM) − D | V | `ie/dgdriv.f:216-225`. |
 | 6 | 6735 | Step 3: DGSCOR, zero error when DGSD < 1, when ln(DDS) > 5, factor (ln DDS − 4) between 4 and 5 | V | Facts `diam-dg-*` (DGSCOR). |
-| 7 | 6741 | Step 5: DG ≤ 1.33 × the expected increment, CR all species, CI 17,19; EM 11,13–16,19; IE 19,22; UT 17–19,22 | V | `ci/dgdriv.f:259-263`, `em/dgdriv.f:233-237`, `ie/dgdriv.f:230-234`, `ut/dgdriv.f:244-248`, `cr/dgdriv.f:223-225`. |
-| 8 | 6743 | Step 6: MISDGF | V | `ie/dgdriv.f:239`; DGBND at `243`. |
-| 9 | 6745 | Step 7: five DGBND versions; IE size limit; WC 7.92·exp(−0.03·DBH), DBH ≤ 150, not species 17; WS; SN DLODHI rule and 0.048; ON 6.0·exp(−0.03·DBH), no size limit | V | Source lists: `ie/dgbnd.f` (18), `wc/dgbnd.f` (3), `ws`, `sn`, `canada/on` (one each; `hi/dgbnd.f` is a sixth); `wc/dgbnd.f:32-37`; `sn/dgbnd.f` body; `canada/on/dgbnd.f:13-15`. The ON version also sets a negative DG to 0 (not stated). Grammar: "The WC version … first limit … and then apply" (singular subject). |
-| 10 | 6747–6788 | AUTCOR, SERLCORR, SSIGMA, RHO, RHOCP; DGSD defaults; OLDRN; tripled-record errors FRU = 1.271, FRL = −1.549 | V | `ie/dgdriv.f:136`, `160-172`, `195-197`; DGSD defaults verified in 3.6.2.6.5; FU/FL values from facts `diam-dgsd-*`. |
+| 7 | 6737 | Step 5: DG ≤ 1.33 × the expected increment, CR all species, CI 17,19; EM 11,13–16,19; IE 19,22; UT 17–19,22 | V | `ci/dgdriv.f:259-263`, `em/dgdriv.f:233-237`, `ie/dgdriv.f:230-234`, `ut/dgdriv.f:244-248`, `cr/dgdriv.f:223-225`. |
+| 8 | 6738 | Step 6: MISDGF | V | `ie/dgdriv.f:239`; DGBND at `243`. |
+| 9 | 6739 | Step 7: five DGBND versions; IE size limit; WC 7.92·exp(−0.03·DBH), DBH ≤ 150, not species 17; WS; SN DLODHI rule and 0.048; ON 6.0·exp(−0.03·DBH), no size limit | V | Source lists: `ie/dgbnd.f` (18), `wc/dgbnd.f` (3), `ws`, `sn`, `canada/on` (one each; `hi/dgbnd.f` is a sixth); `wc/dgbnd.f:32-37`; `sn/dgbnd.f` body; `canada/on/dgbnd.f:13-15`. The ON version also sets a negative DG to 0 (not stated). Grammar: "The WC version … first limit … and then apply" (singular subject). |
+| 10 | 6743–6783 | AUTCOR, SERLCORR, SSIGMA, RHO, RHOCP; DGSD defaults; OLDRN; tripled-record errors FRU = 1.271, FRL = −1.549 | V | `ie/dgdriv.f:136`, `160-172`, `195-197`; DGSD defaults verified in 3.6.2.6.5; FU/FL values from facts `diam-dgsd-*`. |
 
 ###### 4.2.1.1.2 Large-tree height increment
 
@@ -1516,7 +1516,7 @@ Rmd lines 6793–6867. Status: *done*. Species branches of HTGF read in IE, EM, 
 | 3 | 6795–6859 | TT: 10 HDG; 4,11,12 HTG 0; 13,16 site curve; 15,18 GEMHT inline. UT: 11–16,24 HTG 0; 17–19,22 GEMHT; EM: 5 HDG, 6 HTG 0, 4 COFLM | V | `tt/htgf.f:284-332`, `447`; `ut/htgf.f:275-309`; `em/htgf.f:185`, `222-246`. |
 | 4 | 6795–6859 | BM WJ (6) and SO WJ (11): HTG of 0.1 ft before the scaling | V | `bm/htgf.f:253` (GO TO 999), `516-522` (0 raised to 0.1 then scaled); `so/htgf.f:226`. BM's FINDAG branch for a tree at or above HTMAX (`bm/htgf.f:221-229`) runs before this test for all species. |
 | 5 | 6795–6859 | SO 9,27 CA modifier; 16,24 Johnson SB. WS 21 GEMHT, 41 site curve, 4,23 redwood, 9,10,12,14–17,19,20,25–27 CA modifier | V | `so/htgf.f:187`, `272`; `ws/htgf.f:341`, `503`, `635-665`. |
-| 6 | 6861 | PN compiles `wc/htgf.f` and `wc/findag.f` with `pn/htcalc.f`; OP has its own `htgf.f` | V | `bin/FVSpn_sourceList.txt:64`, `90`, `91`; `bin/FVSop_sourceList.txt:61`. |
+| 6 | 6866 | PN compiles `wc/htgf.f` and `wc/findag.f` with `pn/htcalc.f`; OP has its own `htgf.f` | V | `bin/FVSpn_sourceList.txt:64`, `90`, `91`; `bin/FVSop_sourceList.txt:61`. |
 
 ###### 4.2.1.1.2.2 The constant HTCON
 
@@ -1647,9 +1647,9 @@ Rmd lines 8293–8321. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 8295–8303 | HTG × SCALE × XHT × f_c; f_c by variant | V | `ie/htgf.f:287-292`; `bm/htgf.f:522`; `ws/htgf.f:456`. |
-| 2 | 8305–8317 | MISHGF absent in SN, LS, NE, CS and ON; SIZCAP(i,4) limit with 0.1 minimum | V | No MISHGF in `sn`, `ls`, `ne`, `cs/htgf.f` or `canada/on/htgf.f` (grep count 0); `bm/htgf.f:532-537`. |
-| 3 | 8319 | Large-tree height growth is not calibrated automatically; READCORH is the only way to change it | P | First half V: the automatic height calibration term HCOR is used only by REGENT (no HTGF references HCOR). Second half: HTGMULT (XHT, same section) and FIXHTG also change the increment, so "the only way" holds only for a calibration-type adjustment. |
+| 1 | 8295–8306 | HTG × SCALE × XHT × f_c; f_c by variant | V | `ie/htgf.f:287-292`; `bm/htgf.f:522`; `ws/htgf.f:456`. |
+| 2 | 8308–8319 | MISHGF absent in SN, LS, NE, CS and ON; SIZCAP(i,4) limit with 0.1 minimum | V | No MISHGF in `sn`, `ls`, `ne`, `cs/htgf.f` or `canada/on/htgf.f` (grep count 0); `bm/htgf.f:532-537`. |
+| 3 | 8320 | Large-tree height growth is not calibrated automatically; READCORH is the only way to change it | P | First half V: the automatic height calibration term HCOR is used only by REGENT (no HTGF references HCOR). Second half: HTGMULT (XHT, same section) and FIXHTG also change the increment, so "the only way" holds only for a calibration-type adjustment. |
 
 ##### 4.2.1.2 Growing the small trees
 
@@ -1669,7 +1669,7 @@ Rmd lines 8326–8364. Status: *done*. Checked in `ie/regent.f` and `cr/regent.f
 | 2 | 8332–8349 | XWT {4.2.1.2.1} and the weighted estimate {4.2.1.2.2} | P | `ie/regent.f:836-842`: XWT = 0 when DBH ≤ XMIN (the equation has <) and also whenever REGENT is called from the establishment model (LESTB), which the equation does not show. |
 | 3 | 8361 | Diameter thresholds local (XMAX, DGMIN, DGMAX, BKPT) or BREAK(i) in GGCOM initialized in BLKDAT | V | `common/GGCOM.F77:14`, `18`, `33`; BREAK is set in `cr/blkdat.f:267`, `tt/blkdat.f`, `ut/blkdat.f` and used by `cr`, `tt`, `ut/regent.f` and `cr`, `ut/dgdriv.f`. |
 | 4 | 8361 | Averaging in AK, CA, CS, LS, NC, NE, OC, ON, OP, PN, SO, WC and WS; replacement elsewhere | V | Small-tree DG rewrite: facts `smdg-*` (323) and the numeric check of every variant's REGENT (`OpenQuestions.md:358`). |
-| 5 | 8353 | Pinyon pine in CR uses REGENT for all sizes, thresholds set high | V | `cr/regent.f:112-121` (species 12 PI: XMAX 199, XMIN 99), `cr/blkdat.f:267-270` (BREAK 99). |
+| 5 | 8363 | Pinyon pine in CR uses REGENT for all sizes, thresholds set high | V | `cr/regent.f:112-121` (species 12 PI: XMAX 199, XMIN 99), `cr/blkdat.f:267-270` (BREAK 99). |
 
 ###### 4.2.1.2.2 Growth estimation and calibration
 
@@ -1860,7 +1860,7 @@ Rmd lines 9078–9139. Status: *done*.
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
 | 1 | 9082–9134 | Form map of the small-tree height increment | V | Facts `smht-*` (245) and the numeric check of the REGENT height statements (the REGENT of each of the 25 variants, 840 or 980 random trees each, 0 mismatches; the establishment-model (LESTB) branches were not run; `OpenQuestions.md:389`). |
-| 2 | 9136 | PN compiles `wc/regent.f`; OC compiles `ca/smhtgf.f` | V | `bin/FVSpn_sourceList.txt:93`; `bin/FVSoc_sourceList.txt:82`. |
+| 2 | 9138 | PN compiles `wc/regent.f`; OC compiles `ca/smhtgf.f` | V | `bin/FVSpn_sourceList.txt:93`; `bin/FVSoc_sourceList.txt:82`. |
 
 ###### 4.2.1.2.4.2 The common steps
 
@@ -1937,16 +1937,16 @@ Rmd lines 9748–9846. Status: *done*. The table was followed through `ie/dgdriv
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
 | 1 | 9750 | DG is inside bark; DBH outside bark at all times; BRATIO converts | V | `base/update.f:115`. |
-| 2 | 9817 | Steps 1–3: DGDRIV, REGENT, FIXDG | V | `base/grincr.f:437`, `449`, `453-490`. |
-| 3 | 9817 | Step 4: FFERT recomputes DG on the DDS scale for fertilizer | V | `base/grincr.f:564` (after MORTS at `535`); `base/ffert.f:8`, `40-41`. |
-| 4 | 9817 | Step 5: MPBCUP and DFBDRV before the scaling; comment "DG MUST BE ON A YR-PERIOD BASIS FOR MPBMOD" | V | `base/gradd.f:58-74`. |
-| 5 | 9817 | Step 6: GRADD scaling DDS·FINT/YR when FINT ≠ YR; DG ≤ 0 set to 0 | V | `base/gradd.f:77-91`. |
-| 6 | 9817 | Step 7: MISTOE, TMCOUP after the scaling; TMCOUP subtracts DGLOSS | V | `base/gradd.f:96`, `103`; `dftm/tmcoup.f:784-786`. |
-| 7 | 9817 | Step 8: stop point 5 | V | `base/gradd.f:170`. |
-| 8 | 9817 | Steps 9–10: UPDATE calls VOLS at D = DBH + DG/BARK, then DBH = DBH + DG/BRATIO with HT already updated | V | `base/update.f:65` (HT), `108` (VOLS), `115`; `ie/vols.f:150-151`. |
-| 9 | 9817 | Step 11: DG copied to WK1 in the next cycle | V | `ie/dgdriv.f:142`. |
-| 10 | 9839 | DGSCOR is not called in any REGENT | V | No `CALL DGSCOR` in any `regent.f` (it is called by DGDRIV). |
-| 11 | 9841 | YR is 10 years, 5 in NC, OC, OP and SN; set in BLKDAT | V | `DATA YR` of the blkdat files; facts. |
+| 2 | 9819 | Steps 1–3: DGDRIV, REGENT, FIXDG | V | `base/grincr.f:437`, `449`, `453-490`. |
+| 3 | 9821 | Step 4: FFERT recomputes DG on the DDS scale for fertilizer | V | `base/grincr.f:564` (after MORTS at `535`); `base/ffert.f:8`, `40-41`. |
+| 4 | 9822 | Step 5: MPBCUP and DFBDRV before the scaling; comment "DG MUST BE ON A YR-PERIOD BASIS FOR MPBMOD" | V | `base/gradd.f:58-74`. |
+| 5 | 9823 | Step 6: GRADD scaling DDS·FINT/YR when FINT ≠ YR; DG ≤ 0 set to 0 | V | `base/gradd.f:77-91`. |
+| 6 | 9824 | Step 7: MISTOE, TMCOUP after the scaling; TMCOUP subtracts DGLOSS | V | `base/gradd.f:96`, `103`; `dftm/tmcoup.f:784-786`. |
+| 7 | 9825 | Step 8: stop point 5 | V | `base/gradd.f:170`. |
+| 8 | 9827 | Steps 9–10: UPDATE calls VOLS at D = DBH + DG/BARK, then DBH = DBH + DG/BRATIO with HT already updated | V | `base/update.f:65` (HT), `108` (VOLS), `115`; `ie/vols.f:150-151`. |
+| 9 | 9828 | Step 11: DG copied to WK1 in the next cycle | V | `ie/dgdriv.f:142`. |
+| 10 | 9843 | DGSCOR is not called in any REGENT | V | No `CALL DGSCOR` in any `regent.f` (it is called by DGDRIV). |
+| 11 | 9845 | YR is 10 years, 5 in NC, OC, OP and SN; set in BLKDAT | V | `DATA YR` of the blkdat files; facts. |
 
 #### 4.2.2 Growth auxiliary subroutines
 
@@ -1989,12 +1989,12 @@ Rmd lines 9922–9965. Status: *done*. Checked against every compiled MORTS file
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 9924 | Table: MORTS file of each variant | V | Source lists: `vls/morts.f` in CS, LS, NE; `vwc/morts.f` in PN and WC; the others their own. |
-| 2 | 9924 | Table: distribution subroutine (BMTMRT, VARMRT, NWCMRT, SCOMRT, TTMRT, UTMRT, none) | V | `CALL` statements of each compiled MORTS match every row. |
-| 3 | 9924 | Table: CLMORTS Yes in AK, BC, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS; No in CS, LS, NE, ON, SN | V | `CALL CLMORTS` count per compiled MORTS; AK compiles `base/exclim.f`. |
-| 4 | 9924 | Table: MORTMULT application and equation numbers | V | Facts `mort-eq-*`; numeric checks. |
-| 5 | 9926 | SEAMRT is compiled in AK but not called | V | `bin/FVSak_sourceList.txt` lists `ak/seamrt.f`; no `CALL SEAMRT` anywhere. |
-| 6 | 9963 | OC uses CA's VARMRT; PN uses WC's MORTS; CS, LS, NE share one MORTS and have own VARMRT; ON VARMRT has a fourth argument; CLMORTS stub in EXCLIM | V | `bin/FVSoc_sourceList.txt` (`../ca/varmrt.f`); `cs`, `ls`, `ne/varmrt.f`; `base/exclim.f`. |
+| 1 | 9926–9962 | Table: MORTS file of each variant | V | Source lists: `vls/morts.f` in CS, LS, NE; `vwc/morts.f` in PN and WC; the others their own. |
+| 2 | 9926–9962 | Table: distribution subroutine (BMTMRT, VARMRT, NWCMRT, SCOMRT, TTMRT, UTMRT, none) | V | `CALL` statements of each compiled MORTS match every row. |
+| 3 | 9926–9962 | Table: CLMORTS Yes in AK, BC, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC, WS; No in CS, LS, NE, ON, SN | V | `CALL CLMORTS` count per compiled MORTS; AK compiles `base/exclim.f`. |
+| 4 | 9926–9962 | Table: MORTMULT application and equation numbers | V | Facts `mort-eq-*`; numeric checks. |
+| 5 | 9924 | SEAMRT is compiled in AK but not called | V | `bin/FVSak_sourceList.txt` lists `ak/seamrt.f`; no `CALL SEAMRT` anywhere. |
+| 6 | 9964 | OC uses CA's VARMRT; PN uses WC's MORTS; CS, LS, NE share one MORTS and have own VARMRT; ON VARMRT has a fourth argument; CLMORTS stub in EXCLIM | V | `bin/FVSoc_sourceList.txt` (`../ca/varmrt.f`); `cs`, `ls`, `ne/varmrt.f`; `base/exclim.f`. |
 
 ##### 4.3.1.2 Steps common to the models
 
@@ -2004,7 +2004,7 @@ Rmd lines 9966–9999. Status: *done*.
 |---|---|---|---|---|
 | 1 | 9968 | DBCHK; MORTMULT via OPFIND/OPGET/OPDONE into XMMULT, XMDIA1, XMDIA2; PMSDIL/PMSDIU above 1.0 divided by 100 | V | `ie/morts.f:155-184`. |
 | 2 | 9970 | SDICAL gives SDIMAX as the BA-weighted mean of the species SDIDEF and sets BAMAX = 0.5454154·SDIMAX·PMSDIU when none entered; otherwise SDIMAX = BAMAX/(0.5454154·PMSDIU) {4.3.1.1} | V | `vbase/sdical.f:196-202`. |
-| 3 | 9981–9997 | MORTMULT multiplier X for D1 ≤ D < D2; protection of the best trees (AK, BC, CI, EM, IE, KT, OP, PN, TT, WC) with XCHECK {4.3.1.2} | V | `ie/morts.f:244-247`, `298-310`; IESTAT appears in the MORTS of exactly those ten variants (and HI). |
+| 3 | 9986–9998 | MORTMULT multiplier X for D1 ≤ D < D2; protection of the best trees (AK, BC, CI, EM, IE, KT, OP, PN, TT, WC) with XCHECK {4.3.1.2} | V | `ie/morts.f:244-247`, `298-310`; IESTAT appears in the MORTS of exactly those ten variants (and HI). |
 
 ##### 4.3.1.3 Prognosis-type mortality model
 
@@ -2202,13 +2202,13 @@ Rmd lines 10850–10990. Status: *done*.
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
 | 1 | 10852–10856 | LTRIP = ICYC ≤ ICL4 and ITRN ≤ MAXTRE/3 and not NOTRIP {4.4.1.1}, every cycle | V | `base/grincr.f:74`. |
-| 2 | 10860 | ICL4 default 2, 0 in OC and OP; NUMTRIP sets it | V | `ICL4 =` in the `grinit.f` of each variant (0 only in `oc/grinit.f`, `op/grinit.f`); `vbase/initre.f:2739-2745`. |
-| 3 | 10861 | MAXTRE "3000 in the variants whose limits were checked", so the limit on ITRN is 1000 | P | MAXTRE is 3000 in 22 variants, but 4000 in BC (`canada/bc/PRGPRM.F77:9`, limit 1333) and 6000 in ON (`canada/on/PRGPRM.F77:10`, limit 2000) (and 6000 in HI). |
-| 4 | 10862 | NOTRIP after NOTRIPLE or after COMCUP compresses (only when ITARG < ITRN); the COMPRESS statement is commented out | V | `base/comcup.f:97`, `126`; `vbase/initre.f:3814`, `2452-2457`. |
-| 5 | 10864 | RDTRP with IRRTRE 1500, limit 500 | V | `rd/RDPARM.F77:14` (1500; `rd/RDPARMCA.F77` has 500 but no source list compiles it); `rd/rdtrp.f:42`. |
-| 6 | 10866 | Sequence: growth, FIXDG/FIXHTG, MORTS, TRIPLE, ITRN × 3, REASS, IREC1 × 3, FFERT last | V | `base/grincr.f:437-564`. |
-| 7 | 10868 | NOTRIPLE and NUMTRIP actions; bare ground ITRN 0 in cycle 1 | V | `vbase/initre.f:2452-2457`, `2739-2745`; `base/grincr.f:540`. |
-| 8 | 10870–10890 | Growth of the three records; FU 1.271, FM −0.14228, FL −1.549; 60/25/15 percent | V | `ie/dgdriv.f:687-689`; `base/triple.f:42`, `121`, `130`. |
+| 2 | 10863 | ICL4 default 2, 0 in OC and OP; NUMTRIP sets it | V | `ICL4 =` in the `grinit.f` of each variant (0 only in `oc/grinit.f`, `op/grinit.f`); `vbase/initre.f:2739-2745`. |
+| 3 | 10865 | MAXTRE "3000 in the variants whose limits were checked", so the limit on ITRN is 1000 | P | MAXTRE is 3000 in 22 variants, but 4000 in BC (`canada/bc/PRGPRM.F77:9`, limit 1333) and 6000 in ON (`canada/on/PRGPRM.F77:10`, limit 2000) (and 6000 in HI). |
+| 4 | 10866 | NOTRIP after NOTRIPLE or after COMCUP compresses (only when ITARG < ITRN); the COMPRESS statement is commented out | V | `base/comcup.f:97`, `126`; `vbase/initre.f:3814`, `2452-2457`. |
+| 5 | 10868 | RDTRP with IRRTRE 1500, limit 500 | V | `rd/RDPARM.F77:14` (1500; `rd/RDPARMCA.F77` has 500 but no source list compiles it); `rd/rdtrp.f:42`. |
+| 6 | 10870 | Sequence: growth, FIXDG/FIXHTG, MORTS, TRIPLE, ITRN × 3, REASS, IREC1 × 3, FFERT last | V | `base/grincr.f:437-564`. |
+| 7 | 10872 | NOTRIPLE and NUMTRIP actions; bare ground ITRN 0 in cycle 1 | V | `vbase/initre.f:2452-2457`, `2739-2745`; `base/grincr.f:540`. |
+| 8 | 10874–10896 | Growth of the three records; FU 1.271, FM −0.14228, FL −1.549; 60/25/15 percent | V | `ie/dgdriv.f:687-689`; `base/triple.f:42`, `121`, `130`. |
 | 9 | 10898–10920 | TRIPLE indexes ITFN = ITRN + 2I − 1 and + 2 {4.4.1.2}; PROB split {4.4.1.3} | V | `base/triple.f`. |
 
 ##### 4.4.1.1 ORGANON tripling (OC and OP)
@@ -2229,7 +2229,7 @@ Rmd lines 11033–11146. Status: *done*.
 | 1 | 11035 | GRINCR calls FFERT; stub in BC and ON | V | `base/grincr.f:564`; BC and ON compile only `base/exfert.f` (ENTRY FFERT at `38`). |
 | 2 | 11037 | Effect starts at the start of the cycle where found, lasts 10 years; IFSTRT, IFFIN, IFLEN {4.4.1.6} | V | `base/ffert.f:75`, `97-102`. |
 | 3 | 11050–11095 | RDDS = min(2.6, exp(a ln DBH + b BAL/ln(DBH + 1))); DDSIT and DG {4.4.1.8}; RHT for HTG | V | `base/ffert.f:154-165`. |
-| 4 | 11137 | FFERT is called after MORTS | V | `base/grincr.f:535`, `564`. |
+| 4 | 11143 | FFERT is called after MORTS | V | `base/grincr.f:535`, `564`. |
 
 #### 4.4.3 Record tripling and fertilizer auxiliary subroutines
 
@@ -2260,9 +2260,9 @@ Rmd lines 11169–11252. Status: *done*. Checked in `base/gradd.f` and `base/htg
 | 2 | 11173 | HTGSTP processes activities 110 and 111; FIXHTG (99) processed in GRINCR | V | `base/htgstp.f:29`; `base/grincr.f:55`, `492-519`; GRADD calls HTGSTP at `base/gradd.f:158`. |
 | 3 | 11175 | Fields; candidate HT1 < H ≤ HT2; PRB test; PKIL ≤ 0 not affected; AVEPRB blank 1.0 for HTGSTOP | V | `base/htgstp.f:95`, `100`, `110-111`. |
 | 4 | 11177–11187 | HTGSTOP: HTG × min(1, PKIL); ABIRTH = 0 | V | `base/htgstp.f:115-122`. |
-| 5 | 11189–11207 | TOPKILL: PKIL ≤ 0.8, TOPK, TOPH, ITRC2 {4.5.1.2}; three cases; 25 ft, 6 in, DTK 4.0 in; IMC = 3 | V | `base/htgstp.f:124`, `150`, `163`, `173`. |
-| 6 | 11209–11225 | Form factor {4.5.1.3}: AF0 = CFV/(0.00545415 D² H); AF coefficients; DTK | V | `base/htgstp.f:158-163`. |
-| 7 | 11227–11236 | Crown ratio {4.5.1.4}: −max(5, nint(100((ICR/100)H − H + TOPH)/TOPH)); skipped when ICR < 0; IMC 1 → 2 | V | `base/htgstp.f:182-195`. |
+| 5 | 11191–11215 | TOPKILL: PKIL ≤ 0.8, TOPK, TOPH, ITRC2 {4.5.1.2}; three cases; 25 ft, 6 in, DTK 4.0 in; IMC = 3 | V | `base/htgstp.f:124`, `150`, `163`, `173`. |
+| 6 | 11217–11238 | Form factor {4.5.1.3}: AF0 = CFV/(0.00545415 D² H); AF coefficients; DTK | V | `base/htgstp.f:158-163`. |
+| 7 | 11240–11245 | Crown ratio {4.5.1.4}: −max(5, nint(100((ICR/100)H − H + TOPH)/TOPH)); skipped when ICR < 0; IMC 1 → 2 | V | `base/htgstp.f:182-195`. |
 
 #### 4.5.2 Disturbance effects auxiliary subroutines
 
@@ -2290,10 +2290,10 @@ Rmd lines 11269–11293. Status: *done*.
 |---|---|---|---|---|
 | 1 | 11271 | GRADD calls SVMORT, which treats dead trees as standing snags and calls SVRMOV; stop point 5 right after | V | `base/gradd.f:164`, `170`; `base/svmort.f:29`, `127`, `134`. |
 | 2 | 11273–11279 | UPDATE order: HT + HTG and NORMHT + 100·HTG; WKI = min(WK2, PROB), PROB reduced, WK6 = WKI·CFV/FINT into SPCMO; VOLS at D = DBH + DG/BARK; DBH updated last | V | `base/update.f:65-77`, `108`, `115`; `ie/vols.f:150-151`. |
-| 3 | 11283 | UPDATE calls PCTILE, DIST and COMP for mortality volume | V | `base/update.f:93`, `98`, `102`. |
-| 4 | 11287 | GRADD calls RDPSRT, DENSE | V | `base/gradd.f:186`, `192`. |
-| 5 | 11289 | CVGO, CVBROW, subroutines or entries of EXCOV | V | `base/gradd.f:197`, `200`. |
-| 6 | 11291 | GRADD updates ABIRTH; stop point 6 before establishment | V | `base/gradd.f:202-205`. |
+| 3 | 11282 | UPDATE calls PCTILE, DIST and COMP for mortality volume | V | `base/update.f:93`, `98`, `102`. |
+| 4 | 11286 | GRADD calls RDPSRT, DENSE | V | `base/gradd.f:186`, `192`. |
+| 5 | 11288 | CVGO, CVBROW, subroutines or entries of EXCOV | V | `base/gradd.f:197`, `200`. |
+| 6 | 11290 | GRADD updates ABIRTH; stop point 6 before establishment | V | `base/gradd.f:202-205`. |
 
 #### 4.6.2 Tree description update auxiliary subroutines
 
@@ -2301,13 +2301,13 @@ Rmd lines 11294–11311. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 11296 | DBCHK; ECVOL for the economics post-processor | V | — |
+| 1 | 11298 | DBCHK; ECVOL for the economics post-processor | V | — |
 | 2 | 11300 | VOLS calls VOLKEY first; METHC/METHB default 6, ON 8; SITSET changes 999 to 6 | V | `ie/vols.f:105`; `canada/on/grinit.f:148-149`; `ie/sitset.f:108-111`. |
-| 3 | 11301–11303 | Methods 6, 10 (5 in CS, LS, NE) call NATCRS; 8 calls OCFVOL/OBFVOL; others CFVOL/BFVOL | V | `ie/vols.f:177-188`, `366-381`. |
-| 4 | 11305 | Board feet from the same NATCRS call when METHB 5, 6 or 9 and METHC 6 or 10; CFTOPK not called for NSVB or FIAVBC | V | `ie/vols.f:366-371`, `190-193`. |
-| 5 | 11305 | "Entry point GETEQN of FVSVOL is used by subroutine NATCRZ to return the volume equation numbers … for the National Cruise Program post-processor" | P | `vbase/natcrz.f` is the only caller of GETEQN (`vvolume/fvsvol.f:631`), but `vbase/natcrz.f` is in no source list and the compiled NATCRZ (`canada/bc/natcrz.f` in BC and ON) is never called (see 3.1.1 row 14, 3.7.1 row 7). |
-| 6 | 11307 | VOLKEY processes MCDEFECT, BFDEFECT, VOLUME, BFVOLUME; MCDEFECT and VOLUME no effect after FIAVBC | V | Facts `vol-*` (55). |
-| 7 | 11309 | Stop-point routines in CMDLINE | V | `base/cmdline.f`. |
+| 3 | 11300–11304 | Methods 6, 10 (5 in CS, LS, NE) call NATCRS; 8 calls OCFVOL/OBFVOL; others CFVOL/BFVOL | V | `ie/vols.f:177-188`, `366-381`. |
+| 4 | 11306 | Board feet from the same NATCRS call when METHB 5, 6 or 9 and METHC 6 or 10; CFTOPK not called for NSVB or FIAVBC | V | `ie/vols.f:366-371`, `190-193`. |
+| 5 | 11306 | "Entry point GETEQN of FVSVOL is used by subroutine NATCRZ to return the volume equation numbers … for the National Cruise Program post-processor" | P | `vbase/natcrz.f` is the only caller of GETEQN (`vvolume/fvsvol.f:631`), but `vbase/natcrz.f` is in no source list and the compiled NATCRZ (`canada/bc/natcrz.f` in BC and ON) is never called (see 3.1.1 row 14, 3.7.1 row 7). |
+| 6 | 11308 | VOLKEY processes MCDEFECT, BFDEFECT, VOLUME, BFVOLUME; MCDEFECT and VOLUME no effect after FIAVBC | V | Facts `vol-*` (55). |
+| 7 | 11310 | Stop-point routines in CMDLINE | V | `base/cmdline.f`. |
 
 ### 4.7 National Scale Volume and Biomass (NSVB) estimation
 
@@ -2315,8 +2315,8 @@ Rmd lines 11312–11316. Status: *done*. NVEL routines were checked in the submo
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 11314 | NSVB equations in NVEL (git submodule `volume/NVEL`, FMSC-Measurements/VolumeLibrary); NVBC in `nsvb.f`; used only after FIAVBC | V | `.gitmodules`; NVEL `nsvb.f`; `ie/vols.f:190` (LFIANVB). |
-| 2 | 11314 | Westfall and others (2023) | N | External reference. Changed to 2024 and added to Literature Cited on 2026-12-17 from Dixon (2002, section 5.3.1.3, p. 104, and its Literature Cited); the year 2024 and the DOI were confirmed on 2026-12-17 from the Crossref record of the DOI (OpenQuestions.md section 4); the page count is left out. |
+| 1 | 11315 | NSVB equations in NVEL (git submodule `volume/NVEL`, FMSC-Measurements/VolumeLibrary); NVBC in `nsvb.f`; used only after FIAVBC | V | `.gitmodules`; NVEL `nsvb.f`; `ie/vols.f:190` (LFIANVB). |
+| 2 | 11315 | Westfall and others (2023) | N | External reference. Changed to 2024 and added to Literature Cited on 2026-12-17 from Dixon (2002, section 5.3.1.3, p. 104, and its Literature Cited); the year 2024 and the DOI were confirmed on 2026-12-17 from the Crossref record of the DOI (OpenQuestions.md section 4); the page count is left out. |
 
 #### 4.7.1 The FIAVBC keyword record
 
@@ -2324,8 +2324,8 @@ Rmd lines 11317–11332. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 11319–11332 | First FIAVBC: LFIANVB true, METHC 10, CFLA0/CFLA1/CFDEFT none, merchantability 0; field 1 0/1 (CFCTYPE I/F), other values error; field 2 disabled (error) | V | `vbase/initre.f` option FIAVBC (label 14700 onward). |
-| 2 | 11332 | Cubic records MCFDLN, MCDEFECT, VOLUME, VOLEQNUM, DEFECT cubic part have no effect after FIAVBC | V | `vbase/initre.f:1453`, `1483`, `1512`, `1790` (messages); facts `vol-*`. |
+| 1 | 11319–11329 | First FIAVBC: LFIANVB true, METHC 10, CFLA0/CFLA1/CFDEFT none, merchantability 0; field 1 0/1 (CFCTYPE I/F), other values error; field 2 disabled (error) | V | `vbase/initre.f` option FIAVBC (label 14700 onward). |
+| 2 | 11331 | Cubic records MCFDLN, MCDEFECT, VOLUME, VOLEQNUM, DEFECT cubic part have no effect after FIAVBC | V | `vbase/initre.f:1453`, `1483`, `1512`, `1790` (messages); facts `vol-*`. |
 
 #### 4.7.2 Selection of the equation
 
@@ -2365,8 +2365,8 @@ Rmd lines 11440–11453. Status: *done*.
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
 | 1 | 11442–11447 | ABVGRD_BIO element 1, ABVGRD_CARB 15, FOLI_CARB 13 × 0.5, MERCH_BIO 6 + 8 at or above DBHMIN, CUBSAW_BIO 6 | V | `ie/vols.f:211-254`. |
-| 2 | 11449 | GRADD percentile arrays; CUTS; FIAVBC tables | V | Facts `vol-*`; not reread. |
-| 3 | 11451 | MINHARV field 5 accepted in all variants with FIAVBC, otherwise only CS, LS, NE, SN; FVS53 | V | `vbase/cuts.f:409-417`. |
+| 2 | 11450 | GRADD percentile arrays; CUTS; FIAVBC tables | V | Facts `vol-*`; not reread. |
+| 3 | 11452 | MINHARV field 5 accepted in all variants with FIAVBC, otherwise only CS, LS, NE, SN; FVS53 | V | `vbase/cuts.f:409-417`. |
 
 ### 4.8 Regeneration establishment
 
@@ -2392,14 +2392,14 @@ Rmd lines 11462–11769. Status: *done*. Checked in `ie/crown.f`, `ak/crown.f`, 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
 | 1 | 11464 | CROWN called after UPDATE; DBH and HT end-of-cycle, DG and HTG still the increments | V | `base/gradd.f:180`, `250`. |
-| 2 | 11483 | Step 1: negative ICR (set by HTGSTP, FFE, budworm, tussock moth) has its sign changed and nothing else | V | `ie/crown.f:382`. |
-| 3 | 11486 | Step 3: CHG limited by PDIFPY ±0.01 {4.9.1.1}; AK +0.03 | V | `ie/crown.f:532-536`; `ak/crown.f:321-323`. |
-| 4 | 11487 | Step 4: "If DLOW is not more than DBH(i) and DBH(i) is not more than DHI", ICR + CHG·CRNMLT | P | Most CROWN files test `DBH .LE. DHI` (AK, BM, CA, CI, CR, CS, EC, …), but IE and EM test `DBH .LT. DHI` (`ie/crown.f:540`, `em/crown.f:458`, `467`), so in those two the upper limit is exclusive. |
-| 5 | 11488–11489 | Steps 5–6: CRMAX {4.9.1.2}; ICRI < 10 with CRNMLT 1 set to CRMAX; ≤ 95; ≥ 10 when CRNMLT 1; ≥ 1 | V | `ie/crown.f:556-568`, `615-617`; `ak/crown.f:358`, `392-394`. |
-| 6 | 11508 | HT in {4.9.1.2} is the height after the update (HTG added twice) | V | `ie/crown.f:556-560` after UPDATE. |
-| 7 | 11512–11553 | Weibull {4.9.1.3}; SCALE forms {4.9.1.4}: 1 − 0.00167(RELDEN − 100), 1.5 − RELSDI, 1 − 0.00333(RELDEN − 50) | V | `bm/crown.f:255`; `ws/crown.f:366`; facts. |
-| 8 | 11555–11583 | SN mean crown ratio forms {4.9.1.5}; CR-type and PI/JU-type crown length {4.9.1.6}: linear in HF and BA, and linear in HF | V | `ut/crown.f:229-231`; facts. |
-| 9 | 11583–11769 | Remaining model forms and the variant table | V | Facts; earlier rewrite checks (not reread). |
+| 2 | 11502 | Step 1: negative ICR (set by HTGSTP, FFE, budworm, tussock moth) has its sign changed and nothing else | V | `ie/crown.f:382`. |
+| 3 | 11504 | Step 3: CHG limited by PDIFPY ±0.01 {4.9.1.1}; AK +0.03 | V | `ie/crown.f:532-536`; `ak/crown.f:321-323`. |
+| 4 | 11505 | Step 4: "If DLOW is not more than DBH(i) and DBH(i) is not more than DHI", ICR + CHG·CRNMLT | P | Most CROWN files test `DBH .LE. DHI` (AK, BM, CA, CI, CR, CS, EC, …), but IE and EM test `DBH .LT. DHI` (`ie/crown.f:540`, `em/crown.f:458`, `467`), so in those two the upper limit is exclusive. |
+| 5 | 11506–11507 | Steps 5–6: CRMAX {4.9.1.2}; ICRI < 10 with CRNMLT 1 set to CRMAX; ≤ 95; ≥ 10 when CRNMLT 1; ≥ 1 | V | `ie/crown.f:556-568`, `615-617`; `ak/crown.f:358`, `392-394`. |
+| 6 | 11536 | HT in {4.9.1.2} is the height after the update (HTG added twice) | V | `ie/crown.f:556-560` after UPDATE. |
+| 7 | 11538–11577 | Weibull {4.9.1.3}; SCALE forms {4.9.1.4}: 1 − 0.00167(RELDEN − 100), 1.5 − RELSDI, 1 − 0.00333(RELDEN − 50) | V | `bm/crown.f:255`; `ws/crown.f:366`; facts. |
+| 8 | 11579–11614 | SN mean crown ratio forms {4.9.1.5}; CR-type and PI/JU-type crown length {4.9.1.6}: linear in HF and BA, and linear in HF | V | `ut/crown.f:229-231`; facts. |
+| 9 | 11615–11769 | Remaining model forms and the variant table | V | Facts; earlier rewrite checks (not reread). |
 
 #### 4.9.2 Crown width
 
@@ -2409,7 +2409,7 @@ Rmd lines 11770–11797. Status: *done*.
 |---|---|---|---|---|
 | 1 | 11772 | CWIDTH called by GRADD after CROWN and by FVS once after CRATET; regeneration via CWCALC | V | `base/gradd.f:254`; `base/fvs.f:197`, `207`. |
 | 2 | 11774–11777 | User CWEQN equation {4.9.1.10}; else CWCALC with IWHO 0; FIXCW multiplier, limit 99.9, not cumulative | V | `base/cwidth.f:152`, `177`. |
-| 3 | 11794 | BC and ON use `metric/base/cwidth.f` | V | Facts `cvch-*`/source lists. |
+| 3 | 11796 | BC and ON use `metric/base/cwidth.f` | V | Facts `cvch-*`/source lists. |
 
 ##### 4.9.2.1 Crown width equations (subroutine CWCALC)
 
@@ -2418,9 +2418,9 @@ Rmd lines 11798–12025. Status: *done*.
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
 | 1 | 11800 | "CWCALC is compiled from four files" | P | The table lists three (`vie/cwcalc.f` 19 variants, `ls/cwcalc.f` CS/LS/NE/SN, `canada/on/cwcalc.f` ON), which match the source lists; the fourth file is `hi/cwcalc.f` (HI), whose row was removed. |
-| 2 | 11802–11812 | Bounds 0.5 to 99.9 ft; MIND 5.0, OMIND 1.0 (western) and 3.0 (eastern) | V | `vie/cwcalc.f:83`, `2391-2392`; `ls/cwcalc.f:76`, `2456-2460`. |
-| 3 | 11814 | Hopkins index ((100·ELEV − 5449)/100) + (LAT − 42.16)·4 + (−116.39 − LONG)·1.25 | V | `vie/cwcalc.f:865-866`. |
-| 4 | 11816–12025 | Equation forms and species mappings | V | Facts; not reread. |
+| 2 | 11818 | Bounds 0.5 to 99.9 ft; MIND 5.0, OMIND 1.0 (western) and 3.0 (eastern) | V | `vie/cwcalc.f:83`, `2391-2392`; `ls/cwcalc.f:76`, `2456-2460`. |
+| 3 | 11820 | Hopkins index ((100·ELEV − 5449)/100) + (LAT − 42.16)·4 + (−116.39 − LONG)·1.25 | V | `vie/cwcalc.f:865-866`. |
+| 4 | 11818–12025 | Equation forms and species mappings | V | Facts; not reread. |
 
 #### 4.9.3 Crown ratio change and crown width auxiliary subroutines
 
@@ -2445,8 +2445,8 @@ Rmd lines 12050–12139. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 12052–12082 | Variable table and the table of where the measures are computed | V | Facts; DENSE calls MBACAL, CCFCAL, PCTILE, PTBAL (`base/dense.f:162`, `195`, `244`, `273`, `280`). |
-| 2 | 12084 | GRINCR order: SILFTY, SDICAL and SDICLS (before), saving OLDTPA… ODR016, CUTS, DENSE if a thinning, saving AT values, SDICAL and SDICLS (after) | P | `base/grincr.f:232`, `240-241`, `281-286`, `292`, `311`, `316-321`, `322-323` match, but GRINCR also calls SILFTY a second time after the after-thinning SDICLS (`base/grincr.f:328`), which the list omits (SSTAGE at `248` and `345` is not a density routine). |
+| 1 | 12052–12136 | Variable table and the table of where the measures are computed | V | Facts; DENSE calls MBACAL, CCFCAL, PCTILE, PTBAL (`base/dense.f:162`, `195`, `244`, `273`, `280`). |
+| 2 | 12138 | GRINCR order: SILFTY, SDICAL and SDICLS (before), saving OLDTPA… ODR016, CUTS, DENSE if a thinning, saving AT values, SDICAL and SDICLS (after) | P | `base/grincr.f:232`, `240-241`, `281-286`, `292`, `311`, `316-321`, `322-323` match, but GRINCR also calls SILFTY a second time after the after-thinning SDICLS (`base/grincr.f:328`), which the list omits (SSTAGE at `248` and `345` is not a density routine). |
 
 #### 4.10.2 Subroutine DENSE
 
@@ -2454,12 +2454,12 @@ Rmd lines 12140–12354. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 12142–12162 | Stand sums {4.10.1.1}–{4.10.1.4}; DR016 over D ≥ DBHSDI; RELDEN from CCFCAL MODE 1 | V | `base/dense.f:185`, `190`, `195`, `251`. |
-| 2 | 12164–12182 | Point sums {4.10.1.6}–{4.10.1.10}; PRDA with XMAXPT | V | `base/dense.f:217`. |
-| 3 | 12184 | AVH from the 40 largest trees per acre | V | `base/dense.f:291-294`. |
-| 4 | 12186–12202 | Backdating {4.10.1.11}–{4.10.1.12}: RAT = FINTH/FINT; RELDEN = first pass (C1), RELDM1 interpolated; BA likewise | V | `base/dense.f:255-264`. |
-| 5 | 12204–12217 | PCTILE {4.10.1.13} | V | `base/dense.f:244`, `273`. |
-| 6 | 12219–12232 | PTBAL: 0 in CS, LS, NE, ON; walk from largest diameter otherwise | V | `vbase/ptbal.f` (`CASE ('CS','LS','NE','ON')`); every variant compiles `vbase/ptbal.f`. |
+| 1 | 12142–12204 | Stand sums {4.10.1.1}–{4.10.1.4}; DR016 over D ≥ DBHSDI; RELDEN from CCFCAL MODE 1 | V | `base/dense.f:185`, `190`, `195`, `251`. |
+| 2 | 12206–12275 | Point sums {4.10.1.6}–{4.10.1.10}; PRDA with XMAXPT | V | `base/dense.f:217`. |
+| 3 | 12276 | AVH from the 40 largest trees per acre | V | `base/dense.f:291-294`. |
+| 4 | 12278–12308 | Backdating {4.10.1.11}–{4.10.1.12}: RAT = FINTH/FINT; RELDEN = first pass (C1), RELDM1 interpolated; BA likewise | V | `base/dense.f:255-264`. |
+| 5 | 12309–12325 | PCTILE {4.10.1.13} | V | `base/dense.f:244`, `273`. |
+| 6 | 12326–12352 | PTBAL: 0 in CS, LS, NE, ON; walk from largest diameter otherwise | V | `vbase/ptbal.f` (`CASE ('CS','LS','NE','ON')`); every variant compiles `vbase/ptbal.f`. |
 
 #### 4.10.3 Crown competition factor (subroutine CCFCAL)
 
@@ -2467,7 +2467,7 @@ Rmd lines 12355–12471. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 12357 | CCFCAL forms {4.10.1.16}–{4.10.1.20}; file by variant (CS, LS, NE, ON, SN use LS; OC uses CA; OP uses PN); R5CRWD, R6CRWD or CWCALC in some | V | Thirteen `ccfcal.f` files call a crown width routine; facts. |
+| 1 | 12357–12471 | CCFCAL forms {4.10.1.16}–{4.10.1.20}; file by variant (CS, LS, NE, ON, SN use LS; OC uses CA; OP uses PN); R5CRWD, R6CRWD or CWCALC in some | V | Thirteen `ccfcal.f` files call a crown width routine; facts. |
 
 #### 4.10.4 Stand density index (SDI)
 
@@ -2475,11 +2475,11 @@ Rmd lines 12472–12616. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 12474–12483 | SDICAL {4.10.1.21}–{4.10.1.23}; CLMAXDEN; Dixon divides by 0.54542 only, the code also by TEM | V | `vbase/sdical.f:196-216`. |
-| 2 | 12485–12498 | SDICLS {4.10.1.24}, {4.10.1.25}; LEAVESP excluded when JSPEC ≠ 0 | V | Facts; `vbase/cuts.f:1477`, `1488`. |
-| 3 | 12500–12523 | LZEIDE defaults; SDICALC fields | V | Facts. |
-| 4 | 12525–12543 | SDICHK {4.10.1.26}: CONST = SDIMAX/0.02483133; UPMAX = min(1, PMSDIU + 0.05) | V | `base/sdichk.f:68-82`; CRATET calls SDICHK (e.g. `ak/cratet.f:664`). |
-| 5 | 12545–12616 | SDIDEF and BAMAX by variant; ECOCLS limits | V | Facts; not reread. |
+| 1 | 12474–12514 | SDICAL {4.10.1.21}–{4.10.1.23}; CLMAXDEN; Dixon divides by 0.54542 only, the code also by TEM | V | `vbase/sdical.f:196-216`. |
+| 2 | 12515–12544 | SDICLS {4.10.1.24}, {4.10.1.25}; LEAVESP excluded when JSPEC ≠ 0 | V | Facts; `vbase/cuts.f:1477`, `1488`. |
+| 3 | 12546–12566 | LZEIDE defaults; SDICALC fields | V | Facts. |
+| 4 | 12568–12584 | SDICHK {4.10.1.26}: CONST = SDIMAX/0.02483133; UPMAX = min(1, PMSDIU + 0.05) | V | `base/sdichk.f:68-82`; CRATET calls SDICHK (e.g. `ak/cratet.f:664`). |
+| 5 | 12585–12616 | SDIDEF and BAMAX by variant; ECOCLS limits | V | Facts; not reread. |
 
 #### 4.10.5 Relative density
 
@@ -2487,10 +2487,10 @@ Rmd lines 12617–12705. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 12619–12643 | RDCLS {4.10.1.27} (Curtis/Lu), RDCLS2 and RDSLTR (SILVAH, NE) {4.10.1.28}; CCCL {4.10.1.29} with limit 86 | V | `vbase/sdical.f:465-500`; facts. |
-| 2 | 12645–12649 | CCADJ: CCCOEF 1.0 by GRINIT; activity 444; UPDATECCCOEF called by SSTAGE | V | `base/sstage.f:96`; facts. |
-| 3 | 12651–12663 | BRDEN, ARDEN = (BA/GROSPC)/√RMSQD, 0 when RMSQD 0; BRDEN2, ARDEN2 via RDCLS2 | V | `vbase/evtstv.f:270`, `281`, `288-292`. |
-| 4 | 12665–12705 | RDSDI of FVS_Summary2 {4.10.1.32} | V | Facts (`vbase/disply.f:325-338`). |
+| 1 | 12619–12659 | RDCLS {4.10.1.27} (Curtis/Lu), RDCLS2 and RDSLTR (SILVAH, NE) {4.10.1.28}; CCCL {4.10.1.29} with limit 86 | V | `vbase/sdical.f:465-500`; facts. |
+| 2 | 12660–12662 | CCADJ: CCCOEF 1.0 by GRINIT; activity 444; UPDATECCCOEF called by SSTAGE | V | `base/sstage.f:96`; facts. |
+| 3 | 12664–12690 | BRDEN, ARDEN = (BA/GROSPC)/√RMSQD, 0 when RMSQD 0; BRDEN2, ARDEN2 via RDCLS2 | V | `vbase/evtstv.f:270`, `281`, `288-292`. |
+| 4 | 12691–12705 | RDSDI of FVS_Summary2 {4.10.1.32} | V | Facts (`vbase/disply.f:325-338`). |
 
 #### 4.10.6 Diameter limit of the SDI based mortality sums
 
@@ -2536,7 +2536,7 @@ Rmd lines 12764–12775. Status: *done*.
 |---|---|---|---|---|
 | 1 | 12766 | FORTYP computes the FIA forest type | V | Called by DISPLY (`vbase/disply.f:219`). |
 | 2 | 12768–12772 | OPFIND/OPGET/OPDONE for RESETAGE, FVSSTAND, TREELIST | V | — |
-| 3 | 12774 | "Subroutine SDICAL is called to compute the end-of-cycle SDI maximum" | P | No routine of the end-of-cycle step (EXTREE, DISPLY, RESAGE, PRTRLS, FVSSTD …) calls SDICAL; it is called by GRINCR before and after thinning (`base/grincr.f:240`, `322`), by SDICHK, and by the MORTS, DGF and CROWN of several variants (CROWN runs at the end of GRADD). About 75 percent that the sentence is a leftover. |
+| 3 | 12774 | "Subroutine SDICAL is called to compute the end-of-cycle SDI maximum" | P | No routine of the end-of-cycle step (EXTREE, DISPLY, RESAGE, PRTRLS, FVSSTD …) calls SDICAL; it is called by GRINCR before and after thinning (`base/grincr.f:240`, `322`), by SDICHK, and by the MORTS, DGF and CROWN of several variants (CROWN runs at the end of GRADD). About 75 percent that the sentence is a leftover. Corrected on 2026-12-18: the sentence now says that SDICAL is not one of the end-of-cycle updating routines, that GRINCR calls SDICAL and SDICLS before and after thinning (`base/grincr.f:240-241`, `322-323`), and points to the list of its other callers, which include MORTS and CROWN in the AK, CA, NC, OC, OP, PN, WC, and WS variants (`ak/crown.f:85`). |
 
 ## 5 Projection Summarization Phase
 
@@ -2552,7 +2552,7 @@ Rmd lines 12780–12781. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 12781 | Heading | D | — |
+| 1 | 12780 | Heading | D | — |
 
 #### Output Generation Arrays
 
@@ -2579,7 +2579,7 @@ Rmd lines 12906–12908. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 12908 | Heading | D | — |
+| 1 | 12906 | Heading | D | — |
 
 #### 5.1.1 Final report subroutines
 
@@ -2587,12 +2587,12 @@ Rmd lines 12909–12930. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 12910 | Stop point −1, ICYC + 1, ICL6 = −99, SDICLS for the end SDI, DISPLY | V | `base/fvs.f:426-444`. |
-| 2 | 12912 | DISPLY: ENDFILE of the example-tree scratch file, PRTEXM to JOSTND | V | `vbase/disply.f:374-375`. |
-| 3 | 12914 | ECEND when LECON; entry of ECVOLS; −999 on JOSUME | V | `vbase/disply.f:400`; `base/ecvols.f:138-152`. |
-| 4 | 12916–12918 | GROHED, LBSPLW, SUMOUT (calls DBSSUMRY), OPLIST (calls DBSCMPU), DBSSUMRY2 and DBSCARBBIOSUMRY | V | `vbase/disply.f:408-412`, `427-428`; `vbase/sumout.f:209`; `base/oplist.f:156`. |
-| 5 | 12920–12922 | SSTAGE three times (`base/grincr.f:248`, `345`, `base/fvs.f:449`); LCALC only after STRCLASS; EVUST4 in the first cycle | V | `base/ksstag.f:32`; `base/sstage.f:106-119`. |
-| 6 | 12924–12928 | SVOUT; ESOUT, CVOUT, MPBOUT, DFBOUT, TMOUT, BWEOUT, BRROUT; GENPRT | V | `base/fvs.f:450-462`. |
+| 1 | 12911 | Stop point −1, ICYC + 1, ICL6 = −99, SDICLS for the end SDI, DISPLY | V | `base/fvs.f:426-444`. |
+| 2 | 12913 | DISPLY: ENDFILE of the example-tree scratch file, PRTEXM to JOSTND | V | `vbase/disply.f:374-375`. |
+| 3 | 12915 | ECEND when LECON; entry of ECVOLS; −999 on JOSUME | V | `vbase/disply.f:400`; `base/ecvols.f:138-152`. |
+| 4 | 12917–12919 | GROHED, LBSPLW, SUMOUT (calls DBSSUMRY), OPLIST (calls DBSCMPU), DBSSUMRY2 and DBSCARBBIOSUMRY | V | `vbase/disply.f:408-412`, `427-428`; `vbase/sumout.f:209`; `base/oplist.f:156`. |
+| 5 | 12921–12923 | SSTAGE three times (`base/grincr.f:248`, `345`, `base/fvs.f:449`); LCALC only after STRCLASS; EVUST4 in the first cycle | V | `base/ksstag.f:32`; `base/sstage.f:106-119`. |
+| 6 | 12925–12929 | SVOUT; ESOUT, CVOUT, MPBOUT, DFBOUT, TMOUT, BWEOUT, BRROUT; GENPRT | V | `base/fvs.f:450-462`. |
 
 #### 5.1.2 Final report auxiliary subroutines
 
@@ -2600,13 +2600,13 @@ Rmd lines 12931–12960. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 12932–12934 | DBSCMPU by OPLIST; DBSSUMRY by SUMOUT; DBSSUMRY2, DBSCARBBIOSUMRY by DISPLY; EXDBS entries | V | See 5.1.1. |
-| 2 | 12936 | ECLBL when LECON, entry of ECVOLS | V | `vbase/disply.f:416`. |
-| 3 | 12938–12940 | FORTYP; GRDTIM retrieves the date and time | V | `vbase/disply.f:219`; GRDTIM is called by `base/filopn.f`, `getsed.f`, `ecvols.f`, `vbase/fvsstd.f`. |
-| 4 | 12942–12948 | OPBISR, OPCYCL, OPDONE/OPFIND/OPGET, OPSORT | V | — |
-| 5 | 12950 | REVISE returns the date of the last git commit at build time | V | `vbase/revise.f` (FVSVER_DATE); `bin/makefile:88`, `105` (`git log -1 --format=%cd`). |
+| 1 | 12933–12935 | DBSCMPU by OPLIST; DBSSUMRY by SUMOUT; DBSSUMRY2, DBSCARBBIOSUMRY by DISPLY; EXDBS entries | V | See 5.1.1. |
+| 2 | 12937 | ECLBL when LECON, entry of ECVOLS | V | `vbase/disply.f:416`. |
+| 3 | 12939–12941 | FORTYP; GRDTIM retrieves the date and time | V | `vbase/disply.f:219`; GRDTIM is called by `base/filopn.f`, `getsed.f`, `ecvols.f`, `vbase/fvsstd.f`. |
+| 4 | 12943–12953 | OPBISR, OPCYCL, OPDONE/OPFIND/OPGET, OPSORT | V | — |
+| 5 | 12955 | REVISE returns the date of the last git commit at build time | V | `vbase/revise.f` (FVSVER_DATE); `bin/makefile:88`, `105` (`git log -1 --format=%cd`). |
 | 6 | 12957 | "Subroutine SDICAL is called to compute the end-of-cycle SDI maximum" | P | Same sentence as 4.11.2; at the end of the projection FVS calls SDICLS (`base/fvs.f:440`), not SDICAL. Corrected on 2026-12-18: the sentence now says that SDICLS computes the SDI at the end of the projection, stored as the before-thinning and after-thinning values (`base/fvs.f:440-442`). |
-| 7 | 12954 | Extension keyword routines ESKEY, TMKEY, … "DFB key" | D | "DFB key" is written with a space (the routine is DFBKEY). |
+| 7 | 12959 | Extension keyword routines ESKEY, TMKEY, … "DFB key" | D | "DFB key" is written with a space (the routine is DFBKEY). |
 
 ### 5.2 Running more than one stand
 
@@ -2614,8 +2614,8 @@ Rmd lines 12961–12968. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 12958 | FVS returns, is called again, sets LSTART, LFLAG TRUE and ICYC 0, calls INITRE; STOP ends the run | V | `base/fvs.f:90-92`. |
-| 2 | 12960–12962 | Serial and parallel runs | V | Descriptive; parallel covered in chapter 8. |
+| 1 | 12963 | FVS returns, is called again, sets LSTART, LFLAG TRUE and ICYC 0, calls INITRE; STOP ends the run | V | `base/fvs.f:90-92`. |
+| 2 | 12965–12967 | Serial and parallel runs | V | Descriptive; parallel covered in chapter 8. |
 
 ## 6 Option Processing Logic
 
@@ -2624,7 +2624,7 @@ Rmd lines 12969–12982. Status: *done*.
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
 | 1 | 12971 | Immediate options (STDINFO elevation) versus scheduled options (thinning) | V | Descriptive. |
-| 2 | 12979 | Figure 6-1 | D | Interactive figure; links checked by the earlier figure audit. |
+| 2 | 12973–12981 | Figure 6-1 | D | Interactive figure; links checked by the earlier figure audit. |
 
 ### 6.1 General logic and table structure
 
@@ -2632,11 +2632,11 @@ Rmd lines 12983–12996. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 12982 | OPNEW stores the activity code, the date (IDATE) and the parameters; IACT(i,j) is a 2-D array in OPCOM | V | `common/OPCOM.F77:36` (`IACT(MAXACT,5)`, `IDATE(MAXACT)`). |
-| 2 | 12984 | IF-THEN activities: the date is years after the event | V | Chapter 7 (EVTACT). |
-| 3 | 12988 | ALG___ for expressions; ALGSLP linear interpolation used in FFE and the climate extension; EV___ and OP___ prefixes | V | `base/algslp.f:1`; ALGSLP is used in `fire/*/fmcfmd.f`, `fire/ne/fmsfall.f`, `clim/base/clgmult.f`, `clim/base/clauestb.f`. |
-| 4 | 12990 | LB___ routines for AGPLABEL and SPLABEL | V | `base/lb*.f`. |
-| 5 | 12992 | OPCACT stores a string; OPGETC is an entry of OPFIND; OPGET and OPGET2 for numbers | V | `base/opcact.f:1`; `base/opfind.f:110`; `base/opget2.f:1`. |
+| 1 | 12985 | OPNEW stores the activity code, the date (IDATE) and the parameters; IACT(i,j) is a 2-D array in OPCOM | V | `common/OPCOM.F77:36` (`IACT(MAXACT,5)`, `IDATE(MAXACT)`). |
+| 2 | 12987 | IF-THEN activities: the date is years after the event | V | Chapter 7 (EVTACT). |
+| 3 | 12991 | ALG___ for expressions; ALGSLP linear interpolation used in FFE and the climate extension; EV___ and OP___ prefixes | V | `base/algslp.f:1`; ALGSLP is used in `fire/*/fmcfmd.f`, `fire/ne/fmsfall.f`, `clim/base/clgmult.f`, `clim/base/clauestb.f`. |
+| 4 | 12993 | LB___ routines for AGPLABEL and SPLABEL | V | `base/lb*.f`. |
+| 5 | 12995 | OPCACT stores a string; OPGETC is an entry of OPFIND; OPGET and OPGET2 for numbers | V | `base/opcact.f:1`; `base/opfind.f:110`; `base/opget2.f:1`. |
 
 ### 6.2 Understanding option codes and activity numbers
 
@@ -2644,8 +2644,8 @@ Rmd lines 12997–13004. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 12995 | THINABA is keyword 27 of TABLE with activity 226; ITRSL1 and ITRSL2 in OPLIST | V | `base/keywds.f` (TABLE(27) = THINABA); `base/oplist.f:39-59` (NTRSLT 148; 226 ↔ 27). |
-| 2 | 12997 | Extension activities have their own coding | V | Descriptive. |
+| 1 | 12999 | THINABA is keyword 27 of TABLE with activity 226; ITRSL1 and ITRSL2 in OPLIST | V | `base/keywds.f` (TABLE(27) = THINABA); `base/oplist.f:39-59` (NTRSLT 148; 226 ↔ 27). |
+| 2 | 13001 | Extension activities have their own coding | V | Descriptive. |
 
 ### 6.3 Adding new keyword records
 
@@ -2653,7 +2653,7 @@ Rmd lines 13005–13012. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 13002–13006 | Seven steps; steps 3 and 5 only with a year/cycle field; CRNMULT example | V | Descriptive; the CRNMULT facts are checked in 6.3.1–6.3.4. |
+| 1 | 13007–13011 | Seven steps; steps 3 and 5 only with a year/cycle field; CRNMULT example | V | Descriptive; the CRNMULT facts are checked in 6.3.1–6.3.4. |
 
 #### 6.3.1 Adding the keyword record name
 
@@ -2661,7 +2661,7 @@ Rmd lines 13013–13026. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 13009–13013 | TABLE in KEYCOM sized by ISIZE (PARAMETER); KEYWDS DATA; CRNMULT location 96 | V | `common/KEYCOM.F77:8-11` (ISIZE 150); `base/keywds.f` (TABLE(96) = CRNMULT). |
+| 1 | 13015–13025 | TABLE in KEYCOM sized by ISIZE (PARAMETER); KEYWDS DATA; CRNMULT location 96 | V | `common/KEYCOM.F77:8-11` (ISIZE 150); `base/keywds.f` (TABLE(96) = CRNMULT). |
 
 #### 6.3.2 Add the activity code (if necessary)
 
@@ -2669,7 +2669,7 @@ Rmd lines 13027–13036. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 13016–13019 | ITRSL1 ascending, NTRSLT; CRNMULT 96 in ITRSL2 at the position of its activity code | V | `base/oplist.f:39-59`; 81 ↔ 96. |
+| 1 | 13029–13035 | ITRSL1 ascending, NTRSLT; CRNMULT 96 in ITRSL2 at the position of its activity code | V | `base/oplist.f:39-59`; 81 ↔ 96. |
 
 #### 6.3.3 Adding code to read and process the keyword record
 
@@ -2677,10 +2677,10 @@ Rmd lines 13037–13064. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 13022–13027 | INITRE computed GO TO after 90 CONTINUE; label 9800 in position 96 for CRNMULT | V | `vbase/initre.f` (`90 CONTINUE`; 147 labels; 9800 is the 96th), `3424` (`9800 CONTINUE`). |
-| 2 | 13029–13032 | CRNMULT activity 81 processed in CROWN of every variant (MYACTS) | V | `ie/crown.f:94` (`DATA MYACTS/81/`). |
+| 1 | 13039–13047 | INITRE computed GO TO after 90 CONTINUE; label 9800 in position 96 for CRNMULT | V | `vbase/initre.f` (`90 CONTINUE`; 147 labels; 9800 is the 96th), `3424` (`9800 CONTINUE`). |
+| 2 | 13049–13057 | CRNMULT activity 81 processed in CROWN of every variant (MYACTS) | V | `ie/crown.f:94` (`DATA MYACTS/81/`). |
 | 3 | 13057 | CWIDTH and FFERT accomplish one activity; CUTS deals with 23 activities in 3 groups | V | `vbase/cuts.f:80` (`MYACTS(23)`); OPFIND for MYACTS(1), MYACTS(2…22) and MYACTS(23) (`403`, `429`, `1873`), with a pre-check of 15 at `397`. Not three groups: four OPFIND calls (200 alone, 201 to 248, 249 alone, 223 to 237 for THINAUTO); the sentence was corrected on 2026-12-18 (`vbase/cuts.f:80-84`). |
-| 4 | 13035 | Step 6 | V | Descriptive. |
+| 4 | 13059–13063 | Step 6 | V | Descriptive. |
 
 #### 6.3.4 Assign parameter default values and add variables to subroutines GETSTD and PUTSTD
 
@@ -2688,7 +2688,7 @@ Rmd lines 13065–13077. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 13038–13042 | GRINIT defaults; GETSTD and PUTSTD for stop/restart | V | `pg/getstd.f`, `pg/putstd.f`. |
+| 1 | 13067–13075 | GRINIT defaults; GETSTD and PUTSTD for stop/restart | V | `pg/getstd.f`, `pg/putstd.f`. |
 
 ## 7 Event monitor logic
 
@@ -2697,7 +2697,7 @@ Rmd lines 13078–13101. Status: *done*.
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
 | 1 | 13080 | Events are logical expressions; activities scheduled when true | V | `base/evif.f`, `base/evmon.f`. |
-| 2 | 13083–13100 | Figures 7-1 and 7-2 | D | Interactive figures. |
+| 2 | 13082–13100 | Figures 7-1 and 7-2 | D | Interactive figures. |
 
 ### Event monitor arrays
 
@@ -2705,7 +2705,7 @@ Rmd lines 13102–13103. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 13103 | Heading | D | — |
+| 1 | 13102 | Heading | D | — |
 
 #### Event Monitor Control Arrays
 
@@ -2797,7 +2797,7 @@ Rmd lines 13509–13510. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 13510 | Heading | D | — |
+| 1 | 13509 | Heading | D | — |
 
 #### Stop/Restart Control Arrays
 
@@ -2866,10 +2866,10 @@ Rmd lines 13713–13748. Status: *done*.
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
 | 1 | 13715 | API wiki | N | External. |
-| 2 | 13717–13723 | PUTSTD, GETSTD; IFWRIT, LFWRIT, BFWRIT, CHWRIT and the READ counterparts in PUTGETSUBS; CHWRIT called by CHPUT | V | `pg/putgetsubs.f:1-242`; `pg/chput.f:57-64`. |
-| 3 | 13725–13737 | VARPUT/VARGET; CVPUT/CVGET; MISACT, MSPPPT, MSPPGT; ECNPUT/ECNGET; FMPPPUT/FMPPGET; DBSPPPUT/DBSPPGET; CLPUT/CLGET; subroutines or EX entries | V | `pg/putstd.f:828-883`; `base/excov.f:93`, `105`; `base/execon.f:143`, `155`; `base/exfire.f:483`; `base/exclim.f:52`, `65`. |
-| 4 | 13739 | Other routines for root disease, west-wide pine beetle, budworm | V | RDPPPT/RDPPGT, BMPPPT/BMPPGT, BWEPPPT (OpenQuestions chapter 8 note). |
-| 5 | 13741–13747 | fvsRestart, fvsGetRestartCode, getAmStopping, fvsGetRtnCode (0/1/2), fvsSetRtnCode | V | `base/cmdline.f:255`, `276`, `369`, `386`, `480`. |
+| 2 | 13717–13721 | PUTSTD, GETSTD; IFWRIT, LFWRIT, BFWRIT, CHWRIT and the READ counterparts in PUTGETSUBS; CHWRIT called by CHPUT | V | `pg/putgetsubs.f:1-242`; `pg/chput.f:57-64`. |
+| 3 | 13723–13735 | VARPUT/VARGET; CVPUT/CVGET; MISACT, MSPPPT, MSPPGT; ECNPUT/ECNGET; FMPPPUT/FMPPGET; DBSPPPUT/DBSPPGET; CLPUT/CLGET; subroutines or EX entries | V | `pg/putstd.f:828-883`; `base/excov.f:93`, `105`; `base/execon.f:143`, `155`; `base/exfire.f:483`; `base/exclim.f:52`, `65`. |
+| 4 | 13737 | Other routines for root disease, west-wide pine beetle, budworm | V | RDPPPT/RDPPGT, BMPPPT/BMPPGT, BWEPPPT (OpenQuestions chapter 8 note). |
+| 5 | 13739–13747 | fvsRestart, fvsGetRestartCode, getAmStopping, fvsGetRtnCode (0/1/2), fvsSetRtnCode | V | `base/cmdline.f:255`, `276`, `369`, `386`, `480`. |
 
 ### 8.3 The rFVS R Package Interface
 
@@ -2901,7 +2901,7 @@ Rmd lines 13788–13791. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 13790 | Heading | D | — |
+| 1 | 13788 | Heading | D | — |
 
 ##### 8.3.3.1 Library Loading and Configuration
 
@@ -3024,8 +3024,8 @@ Rmd lines 14251–14272. Status: *done*.
 |---|---|---|---|---|
 | 1 | 14253–14257 | Traditional embedding; CR DGDRIV → DGF → GEMDG | V | `cr/dgf.f`, `cr/gemdg.f`. |
 | 2 | 14261 | GEMDG uses CASE in parts; IDDS selects the future-diameter conversion | V | `cr/gemdg.f:25`, `54`, `123`. |
-| 3 | 14262 | Point 5: the stagnation multiplier is applied "for all species" | P | `cr/gemdg.f:364` applies DSTAG only when ISTAGF(IS) ≠ 0; ISTAGF is 0 by default (`cr/grinit.f:340`) and set by field 7 of SDIMAX (`vbase/initre.f:3184-3199`). |
-| 4 | 14263 | Point 6: Black Hills model type (IMODTY 3) 20 percent reduction | V | `cr/gemdg.f:368` (species 13 PP and 36 CI, which uses the PP equation). |
+| 3 | 14269 | Point 5: the stagnation multiplier is applied "for all species" | P | `cr/gemdg.f:364` applies DSTAG only when ISTAGF(IS) ≠ 0; ISTAGF is 0 by default (`cr/grinit.f:340`) and set by field 7 of SDIMAX (`vbase/initre.f:3184-3199`). |
+| 4 | 14271 | Point 6: Black Hills model type (IMODTY 3) 20 percent reduction | V | `cr/gemdg.f:368` (species 13 PP and 36 CI, which uses the PP equation). |
 
 ### 9.2 ORGANON-FVS model structural differences
 
@@ -3067,7 +3067,7 @@ Rmd lines 14297–14304. Status: *done*.
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
 | 1 | 14299 | ORGANON minimum: HT > 4.5 ft and DBH ≥ 0.1 in; temporary 0.1 in and 4.6 ft | V | `oc/cratet.f:161-181`, `232-234`. |
-| 2 | 14301 | Non-valid records use FVS equations with a 3.0-inch breakpoint | P | Open item (`OpenQuestions.md:772`): REGENT blends over 2.0 to 4.0 inches; not confirmed. |
+| 2 | 14303 | Non-valid records use FVS equations with a 3.0-inch breakpoint | P | Open item (`OpenQuestions.md:772`): REGENT blends over 2.0 to 4.0 inches; not confirmed. |
 
 #### 9.2.3 Dubbing of missing input data and calibration of ORGANON equations
 
@@ -3231,7 +3231,7 @@ Rmd lines 16019–16052. Status: *done*. Checked against all 25 source lists in 
 |---|---|---|---|---|
 | 1 | 16021 | Compiled in all 25 variants; five full (AK, CI, EM, IE, KT), 20 partial; `estb` 30 files, `strp` 21 | V | `ls estb/*.f` 30, `strp/*.f` 21. |
 | 2 | 16025–16038 | Table: KT estb 30; IE, EM 23; CI 22; AK 15; BM … WS 20 strp; LS, CS, NE 19; BC, ON 18; essprt from `vestb` (full) or `vstrp` (partial) | V | Counts of `../estb/` and `../strp/` lines per source list match every row (HI, not in the table, has 20 strp files and `hi/essprt.f`). |
-| 3 | 16040 | `estb` copies of the seven routines are KT's; IE, EM, CI have own copies | V | Source lists. |
+| 3 | 16051 | `estb` copies of the seven routines are KT's; IE, EM, CI have own copies | V | Source lists. |
 
 ### 10.2 Routines of the extension
 
@@ -3837,7 +3837,7 @@ Rmd lines 18123–18124. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18124 | Heading | D | — |
+| 1 | 18123 | Heading | D | — |
 
 #### 11.1.1 Purpose and Benefits
 
@@ -3870,7 +3870,7 @@ Rmd lines 18172–18173. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18173 | Heading | D | — |
+| 1 | 18172 | Heading | D | — |
 
 #### 11.2.1 Directory Structure
 
@@ -3903,7 +3903,7 @@ Rmd lines 18315–18316. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18316 | Heading | D | — |
+| 1 | 18315 | Heading | D | — |
 
 #### 11.3.1 Input Workflow
 
@@ -3943,7 +3943,7 @@ Rmd lines 18439–18440. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18440 | Heading | D | — |
+| 1 | 18439 | Heading | D | — |
 
 #### 11.4.1 Output Workflow
 
@@ -4048,7 +4048,7 @@ Rmd lines 18737–18738. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18738 | Heading | D | — |
+| 1 | 18737 | Heading | D | — |
 
 #### 11.6.1 Landscape-Scale Analysis
 
@@ -4088,7 +4088,7 @@ Rmd lines 18891–18892. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18892 | Heading | D | — |
+| 1 | 18891 | Heading | D | — |
 
 #### 11.7.1 Transaction Management
 
@@ -4162,9 +4162,9 @@ Rmd lines 19013–19071. Status: *done*.
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
 | 1 | 19015 | Compiled in all 25 variants (`fire/base/fmmain.f` in every source list) | V | 25 source lists. |
-| 2 | 19016–19019 | `fire/base/` 42 files; `fire/vbase/` 14; FOFEM 51 files in every variant; CFIM 12 files only in BC and ON; ak takes `fire/ie/fmcons.f`, `fmmois.f`, `fire/pn/fmsfall.f` | V | `ls` counts; `bin/FVSbc_sourceList.txt`, `bin/FVSon_sourceList.txt` (CFIM); `bin/FVSak_sourceList.txt`. |
-| 3 | 19021 | Canadian metric and `canada/fire/` files | V | Batch F1 (source lists). |
-| 4 | 19023 | LFMON false in FMINIT, true in FMIN; FMMAIN, FMSDIT, FMKILL return when false; FMATV | V | `fire/base/fminit.f:125`, `fire/base/fmin.f:137`, `fire/base/fmmain.f:52`. |
+| 2 | 19017–19020 | `fire/base/` 42 files; `fire/vbase/` 14; FOFEM 51 files in every variant; CFIM 12 files only in BC and ON; ak takes `fire/ie/fmcons.f`, `fmmois.f`, `fire/pn/fmsfall.f` | V | `ls` counts; `bin/FVSbc_sourceList.txt`, `bin/FVSon_sourceList.txt` (CFIM); `bin/FVSak_sourceList.txt`. |
+| 3 | 19022 | Canadian metric and `canada/fire/` files | V | Batch F1 (source lists). |
+| 4 | 19024 | LFMON false in FMINIT, true in FMIN; FMMAIN, FMSDIT, FMKILL return when false; FMATV | V | `fire/base/fminit.f:125`, `fire/base/fmin.f:137`, `fire/base/fmmain.f:52`. |
 | 5 | 19025–19071 | Routine table | V | Batch F1/F10 (all routines named; facts). |
 
 ### 12.2 Calls in the projection
@@ -4589,8 +4589,8 @@ Rmd lines 21317–21348. Status: *done*.
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
 | 1 | 21319 | Files in the source lists of 23 variants (22 named); BC and ON link `base/execon.f` | V | `econ/eccalc.f` is in 23 source lists (the 22 named and HI, whose name was removed by decision; the count keeps it); `bin/FVSbc_sourceList.txt:173`, `bin/FVSon_sourceList.txt:191`. |
-| 2 | 21321–21336 | File table; ECNCOM and ECNCOMSAVES; option routines | V | Files exist (`econ/*.f`, `pg/ecnput.f`, `pg/ecnget.f`, `base/execon.f`). |
-| 3 | 21338 | CHEAPO sets LECON; ECVOLS, ECREMS, ECOUT, ECEND, ECLBL in `base/ecvols.f` | V | `vbase/disply.f:400`, `416`; see 5.1.1. |
+| 2 | 21321–21345 | File table; ECNCOM and ECNCOMSAVES; option routines | V | Files exist (`econ/*.f`, `pg/ecnput.f`, `pg/ecnget.f`, `base/execon.f`). |
+| 3 | 21347 | CHEAPO sets LECON; ECVOLS, ECREMS, ECOUT, ECEND, ECLBL in `base/ecvols.f` | V | `vbase/disply.f:400`, `416`; see 5.1.1. |
 
 ### 13.2 Calls in the projection
 
@@ -4599,7 +4599,7 @@ Rmd lines 21349–21381. Status: *done*.
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
 | 1 | 21351–21379 | Call sites: ECINIT `vbase/initre.f:195`; ECIN `4161`; ECSETP `base/fvs.f:148`; ECSTATUS `base/grincr.f:273`, `370`; getIsPretendActive `vbase/cuts.f:381`; ECHARV `vbase/cuts.f:1673`; ECCALC `base/gradd.f:239`; ECNPUT/ECNGET `pg/putstd.f:873`, `pg/getstd.f` | V | Each line holds the stated call (checked in this pass). |
-| 2 | 21381 | Order in a cycle; ECVOL tests isEconToBe | V | Call order above; `econ/ecvol.f:40` (not reread). |
+| 2 | 21380 | Order in a cycle; ECVOL tests isEconToBe | V | Call order above; `econ/ecvol.f:40` (not reread). |
 
 ### 13.3 Keywords and stored inputs
 
@@ -5051,7 +5051,7 @@ Rmd lines 22955–22972. Status: *done*.
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
 | 1 | 22957–22964 | METRIC and FIRE/CFIM omitted because they "are not used in any production variants" | P | BC and ON, built by `make Canada` (`bin/makefile` CANprgs), compile 59 files of `metric/` (BC) and link the 12 files of `fire/cfim/` (`bin/FVSbc_sourceList.txt`, `bin/FVSon_sourceList.txt`); the statement holds only if BC and ON are not counted as production variants. |
-| 2 | 22966–22970 | COMMON at two levels; BIN contents; the makefile passes git version, organization, branch, hash and date (-DFVS_GIT_VERSION …); FVSvar_buildDir | V | `bin/makefile:69-105`. |
+| 2 | 22967–22971 | COMMON at two levels; BIN contents; the makefile passes git version, organization, branch, hash and date (-DFVS_GIT_VERSION …); FVSvar_buildDir | V | `bin/makefile:69-105`. |
 
 ### Directories containing files that are used in all executables
 
