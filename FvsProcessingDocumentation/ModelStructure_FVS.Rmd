@@ -13765,7 +13765,7 @@ rFVS is an R package that enables users to programmatically control and interact
 
 **Package Information:**
 
-- **Version**: 2024.07.01. Version 2026.12.04 of the repository (December 2026) adds six functions. `fvsGetVersion()` and `fvsGetBuildInfo()` call the routines of the same names in `base/version.f90`, which a gfortran build of this source does not export under those names (see API Function Access below). `fvsSetMemoryTables()`, `fvsGetTableNames()`, `fvsGetTable()`, and `fvsClearTable()` call `fvsSetMemoryTables`, `fvsTableList`, `fvsTableDims`, `fvsTableColumns`, `fvsTableNum`, `fvsTableTxt`, and `fvsClearTable`, which are not in this source.
+- **Version**: 2024.07.01
 - **Author**: Nicholas Crookston (ncrookston.fs@gmail.com)
 - **License**: CC0
 - **Requirements**: R version 4.0.0 or higher
@@ -14030,12 +14030,12 @@ rFVS's `fvsRun()` function uses the same stop point codes as the FVS API. When e
 
 **Memory Management:**
 
-Unlike standalone FVS with restart files, rFVS keeps all state in memory:
+`fvsRun()` stops without storing: the current stand stays in memory and no file is written. To bring many stands to a common stop point, pass `--stoppoint=code,year,file` to `fvsSetCmdLine()`; FVS then writes each stand to the stop point file with PUTSTD and goes on to the next stand, and `--restart=file` reloads the stands one at a time with GETSTD (`base/cmdline.f:296-304`, `440-451`; tested with the three stands of the rFVS test keyword file).
 
-- No need for `PUTSTD`/`GETSTD` file I/O when using rFVS
-- Faster execution for iterative analyses
+- With the stop points of `fvsRun()`, no `PUTSTD`/`GETSTD` file I/O is needed
 - Variables in COMMON blocks persist between R function calls
-- Only limitation is available RAM
+- Only one stand is in memory at a time, in arrays whose sizes are set when FVS is compiled (`fvsGetDims()` gives them)
+- Stands stored at a stop point are held in the stop point file, so their number is limited by disk space
 
 **API Function Access:**
 
@@ -14189,21 +14189,14 @@ rFVS/
 
 - **Command-Line FVS**: Standalone executable; processes keyword files sequentially
 - **rFVS**: Interactive and programmable; can stop, inspect, modify, and resume
-- Command-line FVS can create restart files; rFVS keeps state in memory
+- Both can write and reload stop point files (`--stoppoint`, `--restart`); the stop points of `fvsRun()` keep the current stand in memory instead
 
 ### Limitations and Considerations
 
-**Performance:**
-
-- Each call between R and FVS has some overhead
-- For very simple runs, command-line FVS may be faster
-- For batch processing with data manipulation, rFVS is typically faster overall
-
 **Memory:**
 
-- All simulation state is kept in RAM
-- Very large multi-stand analyses may exhaust memory
-- Consider processing in batches if memory is limited
+- FVS holds one stand in memory at a time
+- Many stands use more disk space (stop point files) or more R memory (the results kept in R), not more FVS memory
 
 **Platform Compatibility:**
 

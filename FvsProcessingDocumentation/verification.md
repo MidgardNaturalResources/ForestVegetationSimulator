@@ -2885,7 +2885,7 @@ Rmd lines 13753–13773. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 13755–13773 | Purpose; version 2024.07.01; 24 exported functions | V | `rFVS/DESCRIPTION`; `rFVS/NAMESPACE` (24 `export` lines). Corrected on 2026-12-18: the license is CC0, not MIT, in 2024.07.01 and 2026.12.04 (`rFVS/DESCRIPTION`), and the author is given as in DESCRIPTION; a note now says that 2026.12.04 adds six functions, four of which call routines that are not in this source and two of which a gfortran build cannot call by name. |
+| 1 | 13755–13773 | Purpose; version 2024.07.01; 24 exported functions | V | `rFVS/DESCRIPTION`; `rFVS/NAMESPACE` (24 `export` lines). Corrected on 2026-12-18: the license is CC0, not MIT, in 2024.07.01 and 2026.12.04 (`rFVS/DESCRIPTION`), and the author is given as in DESCRIPTION; a note now says that 2026.12.04 adds six functions, four of which call routines that are not in this source and two of which a gfortran build cannot call by name. Changed again on 2026-12-18 by the user's decision: the note on the six functions of 2026.12.04 was removed; the Rmd documents 2024.07.01. |
 
 #### 8.3.2 Architecture and Design
 
@@ -2957,7 +2957,7 @@ Rmd lines 14017–14070. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 14019–14040 | fvsRun uses the stop point codes; state in memory; restart via fvsGetRestartCode | V | `rFVS/R/fvsRun.R`. Corrected on 2026-12-18: point 5 said that `fvsRun()` uses `fvsGetRestartCode()` to jump back; FVS itself reads the restart code (`base/fvs.f:79`, `base/grincr.f:78`, `base/tregro.f:36`, `base/gradd.f:52`). |
+| 1 | 14019–14040 | fvsRun uses the stop point codes; state in memory; restart via fvsGetRestartCode | V | `rFVS/R/fvsRun.R`. Corrected on 2026-12-18: point 5 said that `fvsRun()` uses `fvsGetRestartCode()` to jump back; FVS itself reads the restart code (`base/fvs.f:79`, `base/grincr.f:78`, `base/tregro.f:36`, `base/gradd.f:52`). Corrected on 2026-12-18: Memory Management said that rFVS keeps all state in memory "unlike standalone FVS with restart files" and that the "only limitation is available RAM"; it now says that `fvsRun()` stops without storing, that `--stoppoint=code,year,file` passed to `fvsSetCmdLine()` stores each stand in the stop point file and `--restart=file` reloads them (`base/cmdline.f:296-304`, `440-451`; tested with the three stands of `rFVS/tests/iet01.key`), that one stand is in memory at a time in arrays of compiled size, and that stored stands are limited by disk space. "Faster execution for iterative analyses" (not tested) was removed. |
 | 2 | 14042–14068 | Mapping of each rFVS function to the compiled routines; fvsLoad checks 17 routines with is.loaded; routines not called by rFVS; fvsCutTrees not implemented | V | `.C`/`.Fortran` names extracted from every `rFVS/R/*.R` file match the list; `rFVS/R/fvsLoad.R:38-44`; `base/apisubs.f:1008-1027` (`print *,"Not yet implemented"`). Corrected on 2026-12-18: the text said that `fvsGetVersion` and `fvsGetBuildInfo` can be called with `.C()` or `.Fortran()`; they are module procedures without a C binding (`base/version.f90:22`, `79`), not exported under those names by a gfortran build (`nm -D`), and rFVS `fvsGetVersion()` fails (tested). |
 
 #### 8.3.6 Advanced Use Cases
@@ -2982,113 +2982,113 @@ Rmd lines 14180–14193. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 14182–14193 | Comparison with FVSOnline and other interfaces | N | Descriptive. |
+| 1 | 14182–14193 | Comparison with FVSOnline and other interfaces | N | Descriptive. Corrected on 2026-12-18: the line "Command-line FVS can create restart files; rFVS keeps state in memory" now says that both can write and reload stop point files and that the stop points of `fvsRun()` keep the current stand in memory. The rest is kept by the user's decision; fvsOL runs FVS through rFVS (`fvsOL/DESCRIPTION`, `fvsOL/R/server.R:4448-4455`). |
 
 #### 8.3.9 Limitations and Considerations
 
-Rmd lines 14194–14224. Status: *done*.
+Rmd lines 14194–14217. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 14196–14224 | Limitations (performance, memory, error propagation) | N | Not checked against the rFVS code (OpenQuestions chapter 8). Corrected on 2026-12-18: the error handling claim was replaced by tested facts (return code 1 for a keyword file that cannot be opened; an invalid keyword goes to the main output file and `fvsRun()` returns 0). The other bullets are still unchecked. |
+| 1 | 14196–14217 | Limitations (performance, memory, error propagation) | N | Not checked against the rFVS code (OpenQuestions chapter 8). Corrected on 2026-12-18: the error handling claim was replaced by tested facts (return code 1 for a keyword file that cannot be opened; an invalid keyword goes to the main output file and `fvsRun()` returns 0). The other bullets are still unchecked. Changed on 2026-12-18 by the user's decision: the Performance bullets (not tested) were removed, and the Memory bullets now say that FVS holds one stand in memory at a time and that more stands use more disk space or R memory, not more FVS memory. |
 
 #### 8.3.10 Future Developments
 
-Rmd lines 14225–14237. Status: *done*.
+Rmd lines 14218–14230. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 14227–14237 | Future developments (e.g. fvsOptimizeThinning) | N | Unsourced; fvsOptimizeThinning does not exist in rFVS or FVS. |
+| 1 | 14220–14230 | Future developments (e.g. fvsOptimizeThinning) | N | Unsourced; fvsOptimizeThinning does not exist in rFVS or FVS. Kept by the user's decision (2026-12-18). |
 
 #### 8.3.11 References and Resources
 
-Rmd lines 14238–14246. Status: *done*.
+Rmd lines 14231–14239. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 14240–14246 | Repository and resource links | V | The rFVS repository URL resolves (cloned in this pass). |
+| 1 | 14233–14239 | Repository and resource links | V | The rFVS repository URL resolves (cloned in this pass). |
 
 ## 9 ORGANON-FVS variants
 
-Rmd lines 14247–14250. Status: *done*.
+Rmd lines 14240–14243. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 14249 | CR uses GENGYM, NE/CS/LS TWIGS, OC/OP ORGANON | V | `cr/gemdg.f`; facts. |
+| 1 | 14242 | CR uses GENGYM, NE/CS/LS TWIGS, OC/OP ORGANON | V | `cr/gemdg.f`; facts. |
 
 ### 9.1 Traditional embedding of equations from another model
 
-Rmd lines 14251–14272. Status: *done*.
+Rmd lines 14244–14265. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 14253–14257 | Traditional embedding; CR DGDRIV → DGF → GEMDG | V | `cr/dgf.f`, `cr/gemdg.f`. |
-| 2 | 14261 | GEMDG uses CASE in parts; IDDS selects the future-diameter conversion | V | `cr/gemdg.f:25`, `54`, `123`. |
-| 3 | 14269 | Point 5: the stagnation multiplier is applied "for all species" | P | `cr/gemdg.f:364` applies DSTAG only when ISTAGF(IS) ≠ 0; ISTAGF is 0 by default (`cr/grinit.f:340`) and set by field 7 of SDIMAX (`vbase/initre.f:3184-3199`). |
-| 4 | 14271 | Point 6: Black Hills model type (IMODTY 3) 20 percent reduction | V | `cr/gemdg.f:368` (species 13 PP and 36 CI, which uses the PP equation). |
+| 1 | 14246–14250 | Traditional embedding; CR DGDRIV → DGF → GEMDG | V | `cr/dgf.f`, `cr/gemdg.f`. |
+| 2 | 14254 | GEMDG uses CASE in parts; IDDS selects the future-diameter conversion | V | `cr/gemdg.f:25`, `54`, `123`. |
+| 3 | 14262 | Point 5: the stagnation multiplier is applied "for all species" | P | `cr/gemdg.f:364` applies DSTAG only when ISTAGF(IS) ≠ 0; ISTAGF is 0 by default (`cr/grinit.f:340`) and set by field 7 of SDIMAX (`vbase/initre.f:3184-3199`). |
+| 4 | 14264 | Point 6: Black Hills model type (IMODTY 3) 20 percent reduction | V | `cr/gemdg.f:368` (species 13 PP and 36 CI, which uses the PP equation). |
 
 ### 9.2 ORGANON-FVS model structural differences
 
-Rmd lines 14273–14280. Status: *done*.
+Rmd lines 14266–14273. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 14275–14279 | FVS routines call the ORGANON source routines and use the results | V | `oc/dgdriv.f` EXECUTE call (facts `orgx-call-*`). |
+| 1 | 14268–14272 | FVS routines call the ORGANON source routines and use the results | V | `oc/dgdriv.f` EXECUTE call (facts `orgx-call-*`). |
 
 #### 9.2.1 Code limits on the number of tree records
 
-Rmd lines 14281–14284. Status: *done*.
+Rmd lines 14274–14277. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 14283 | ORGANON limited to 2000 records, hard coded; FVS MAXTRE 3000 in OC and OP | V | `organon/execute2.f:34-37`; `oc/common/PRGPRM.F77`, `op/common/PRGPRM.F77` (3000). |
+| 1 | 14276 | ORGANON limited to 2000 records, hard coded; FVS MAXTRE 3000 in OC and OP | V | `organon/execute2.f:34-37`; `oc/common/PRGPRM.F77`, `op/common/PRGPRM.F77` (3000). |
 
 #### 9.2.2 Species codes and tree size limits
 
-Rmd lines 14285–14290. Status: *done*.
+Rmd lines 14278–14283. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 14287–14289 | Valid and non-valid ORGANON records | D | Definition. |
+| 1 | 14280–14282 | Valid and non-valid ORGANON records | D | Definition. |
 
 ##### 9.2.2.1 Species codes
 
-Rmd lines 14291–14296. Status: *done*.
+Rmd lines 14284–14289. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 14293 | NWO and SMC 11 species; "PN recognizes 38"; SWO 19; "CA recognizes 49" | P | MAXSP is 39 in PN and OP and 50 in CA and OC (`pn/common/PRGPRM.F77:12`, `ca/common/PRGPRM.F77:12`); open item in `OpenQuestions.md:767` (about 60 percent stale). |
-| 2 | 14295 | Big 6 species; at least one must be present | V | Facts `orgk-*`; `oc/morts.f`. |
+| 1 | 14286 | NWO and SMC 11 species; "PN recognizes 38"; SWO 19; "CA recognizes 49" | P | MAXSP is 39 in PN and OP and 50 in CA and OC (`pn/common/PRGPRM.F77:12`, `ca/common/PRGPRM.F77:12`); open item in `OpenQuestions.md:767` (about 60 percent stale). |
+| 2 | 14288 | Big 6 species; at least one must be present | V | Facts `orgk-*`; `oc/morts.f`. |
 
 ##### 9.2.2.2 Tree size limits
 
-Rmd lines 14297–14304. Status: *done*.
+Rmd lines 14290–14297. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 14299 | ORGANON minimum: HT > 4.5 ft and DBH ≥ 0.1 in; temporary 0.1 in and 4.6 ft | V | `oc/cratet.f:161-181`, `232-234`. |
-| 2 | 14303 | Non-valid records use FVS equations with a 3.0-inch breakpoint | P | Open item (`OpenQuestions.md:772`): REGENT blends over 2.0 to 4.0 inches; not confirmed. |
+| 1 | 14292 | ORGANON minimum: HT > 4.5 ft and DBH ≥ 0.1 in; temporary 0.1 in and 4.6 ft | V | `oc/cratet.f:161-181`, `232-234`. |
+| 2 | 14296 | Non-valid records use FVS equations with a 3.0-inch breakpoint | P | Open item (`OpenQuestions.md:772`): REGENT blends over 2.0 to 4.0 inches; not confirmed. |
 
 #### 9.2.3 Dubbing of missing input data and calibration of ORGANON equations
 
-Rmd lines 14305–14316. Status: *done*.
+Rmd lines 14298–14309. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 14307–14315 | CRATET calls PREPARE (skipped with an .INP file or without valid records); ORGSPC surrogate codes; reload | V | Facts `orgx-*`, `orgk-*`; section 3.6.2.3.4 of this file. |
+| 1 | 14300–14308 | CRATET calls PREPARE (skipped with an .INP file or without valid records); ORGSPC surrogate codes; reload | V | Facts `orgx-*`, `orgk-*`; section 3.6.2.3.4 of this file. |
 
 #### 9.2.4 The ORGANON .INP file
 
-Rmd lines 14317–14391. Status: *done*.
+Rmd lines 14310–14384. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 14319–14391 | INPFILE in the ORGANON block; unit 80, record length 101; line formats; RVARS to SITEAR/SDIDEF; calibration lines; tree record format; species matching | V | Batch B8 and the .INP audit (`OpenQuestions.md:860`); cites resolve. |
-| 2 | 14321–14383 | Formats of the stand line (A20, 2I4, 2F5.1, 2A1, 2I3, 3I4, 3I1, 19X, 3F5.0, F6.0), calibration lines (19F5.2), line 5 (5A1, 5I1, 5F4.1, 5F6.1), tree records (I3, 2I2, 2F5.1, F4.2, F8.4, F5.2, I3, T1, A3); record length 101 | V | Checked in this pass: `vorganon/org_intree.f:107-110`, `139-150`, `152-158`, `194-198`; `vorganon/orin.f:300` (RECL=101). |
+| 1 | 14312–14384 | INPFILE in the ORGANON block; unit 80, record length 101; line formats; RVARS to SITEAR/SDIDEF; calibration lines; tree record format; species matching | V | Batch B8 and the .INP audit (`OpenQuestions.md:860`); cites resolve. |
+| 2 | 14314–14376 | Formats of the stand line (A20, 2I4, 2F5.1, 2A1, 2I3, 3I4, 3I1, 19X, 3F5.0, F6.0), calibration lines (19F5.2), line 5 (5A1, 5I1, 5F4.1, 5F6.1), tree records (I3, 2I2, 2F5.1, F4.2, F8.4, F5.2, I3, T1, A3); record length 101 | V | Checked in this pass: `vorganon/org_intree.f:107-110`, `139-150`, `152-158`, `194-198`; `vorganon/orin.f:300` (RECL=101). |
 
 #### 9.2.5 ORGANON growth and mortality estimates
 
-Rmd lines 14392–14395. Status: *done*.
+Rmd lines 14385–14388. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
@@ -3096,7 +3096,7 @@ Rmd lines 14392–14395. Status: *done*.
 
 ##### 9.2.5.1 Large tree diameter growth
 
-Rmd lines 14396–14401. Status: *done*.
+Rmd lines 14389–14394. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
@@ -3104,7 +3104,7 @@ Rmd lines 14396–14401. Status: *done*.
 
 ##### 9.2.5.2 Large tree height growth
 
-Rmd lines 14402–14407. Status: *done*.
+Rmd lines 14395–14400. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
@@ -3112,7 +3112,7 @@ Rmd lines 14402–14407. Status: *done*.
 
 ##### 9.2.5.3 Small tree diameter and height growth
 
-Rmd lines 14408–14411. Status: *done*.
+Rmd lines 14401–14404. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
@@ -3120,7 +3120,7 @@ Rmd lines 14408–14411. Status: *done*.
 
 ##### 9.2.5.4 Mortality
 
-Rmd lines 14412–14415. Status: *done*.
+Rmd lines 14405–14408. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
@@ -3128,7 +3128,7 @@ Rmd lines 14412–14415. Status: *done*.
 
 ##### 9.2.5.5 Crown ratio change
 
-Rmd lines 14416–14419. Status: *done*.
+Rmd lines 14409–14412. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
@@ -3136,923 +3136,923 @@ Rmd lines 14416–14419. Status: *done*.
 
 #### 9.2.6 Data exchange between FVS and ORGANON in each cycle (OC and OP)
 
-Rmd lines 14420–14573. Status: *done*.
+Rmd lines 14413–14566. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 14422–14573 | Data exchange each cycle (OC and OP) | V | ORGANON audit batches B1–B10 of the earlier review (`OpenQuestions.md:868-983`) with numeric checks: batch B1, FVSoc run with DEBUG. |
+| 1 | 14415–14566 | Data exchange each cycle (OC and OP) | V | ORGANON audit batches B1–B10 of the earlier review (`OpenQuestions.md:868-983`) with numeric checks: batch B1, FVSoc run with DEBUG. |
 
 #### 9.2.7 Checks of the projection cycle and the growth effective age (OC and OP)
 
-Rmd lines 14574–14713. Status: *done*.
+Rmd lines 14567–14706. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 14576–14713 | Edit checks and growth effective age (HS_HG, B_HG, F_HG) | V | ORGANON audit batches B1–B10 of the earlier review (`OpenQuestions.md:868-983`) with numeric checks: batch B2, 60 random cases. |
+| 1 | 14569–14706 | Edit checks and growth effective age (HS_HG, B_HG, F_HG) | V | ORGANON audit batches B1–B10 of the earlier review (`OpenQuestions.md:868-983`) with numeric checks: batch B2, 60 random cases. |
 
 #### 9.2.8 Height growth (OC and OP)
 
-Rmd lines 14714–14966. Status: *done*.
+Rmd lines 14707–14959. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 14716–14966 | Height growth (HTGRO1, HTGRO2, LIMIT, HTFORTY, RAGEA, RAH40, RASITE, CON_RASI) | V | ORGANON audit batches B1–B10 of the earlier review (`OpenQuestions.md:868-983`) with numeric checks: batch B3, 4,700 comparisons. |
+| 1 | 14709–14959 | Height growth (HTGRO1, HTGRO2, LIMIT, HTFORTY, RAGEA, RAH40, RASITE, CON_RASI) | V | ORGANON audit batches B1–B10 of the earlier review (`OpenQuestions.md:868-983`) with numeric checks: batch B3, 4,700 comparisons. |
 
 #### 9.2.9 Crown growth and crown closure (OC and OP)
 
-Rmd lines 14967–15118. Status: *done*.
+Rmd lines 14960–15111. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 14969–15118 | Crown growth and closure (CROWGRO, OLDGRO, …) | V | ORGANON audit batches B1–B10 of the earlier review (`OpenQuestions.md:868-983`) with numeric checks: batch B4, 30,336 comparisons (cases A and B of CROWGRO not reachable in OC/OP). |
+| 1 | 14962–15111 | Crown growth and closure (CROWGRO, OLDGRO, …) | V | ORGANON audit batches B1–B10 of the earlier review (`OpenQuestions.md:868-983`) with numeric checks: batch B4, 30,336 comparisons (cases A and B of CROWGRO not reachable in OC/OP). |
 
 #### 9.2.10 Mortality (OC and OP)
 
-Rmd lines 15119–15357. Status: *done*.
+Rmd lines 15112–15350. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 15121–15357 | Mortality (MORTAL_RUN, PM_*, RAMORT, QUAD1, SUBMAX) | V | ORGANON audit batches B1–B10 of the earlier review (`OpenQuestions.md:868-983`) with numeric checks: batch B5, 36,000 comparisons. |
+| 1 | 15114–15350 | Mortality (MORTAL_RUN, PM_*, RAMORT, QUAD1, SUBMAX) | V | ORGANON audit batches B1–B10 of the earlier review (`OpenQuestions.md:868-983`) with numeric checks: batch B5, 36,000 comparisons. |
 
 #### 9.2.11 Red alder plantation model type (RAP) in the OC and OP source
 
-Rmd lines 15358–15530. Status: *done*.
+Rmd lines 15351–15523. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 15360–15530 | RAP model type routines | V | ORGANON audit batches B1–B10 of the earlier review (`OpenQuestions.md:868-983`) with numeric checks: batch B6 (driver over the RAP routines). |
+| 1 | 15353–15523 | RAP model type routines | V | ORGANON audit batches B1–B10 of the earlier review (`OpenQuestions.md:868-983`) with numeric checks: batch B6 (driver over the RAP routines). |
 
 #### 9.2.12 OSU volume equations (OC and OP)
 
-Rmd lines 15531–15763. Status: *done*.
+Rmd lines 15524–15756. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 15533–15763 | OSU volume (VOLCAL and the SWO/NWO/SMC/RAP equations) | V | ORGANON audit batches B1–B10 of the earlier review (`OpenQuestions.md:868-983`) with numeric checks: batch B7, 5,000 comparisons. On 2026-12-18 the Scribner tables SVTBL, SVTBL16 and SVTBL32 and the coefficient values of the equations were removed from the Rmd and replaced with citations of `organon/voleqns.f`. |
+| 1 | 15526–15756 | OSU volume (VOLCAL and the SWO/NWO/SMC/RAP equations) | V | ORGANON audit batches B1–B10 of the earlier review (`OpenQuestions.md:868-983`) with numeric checks: batch B7, 5,000 comparisons. On 2026-12-18 the Scribner tables SVTBL, SVTBL16 and SVTBL32 and the coefficient values of the equations were removed from the Rmd and replaced with citations of `organon/voleqns.f`. |
 
 #### 9.2.13 ORGANON keywords, output table and stored state (OC and OP)
 
-Rmd lines 15764–15914. Status: *done*.
+Rmd lines 15757–15907. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 15766–15914 | ORGANON keywords, ORGTAB output, stored state | V | ORGANON audit batches B1–B10 of the earlier review (`OpenQuestions.md:868-983`) with numeric checks: batch B8 (read in the earlier review; stored-state sizes recorded; not reread in this pass). |
+| 1 | 15759–15907 | ORGANON keywords, ORGTAB output, stored state | V | ORGANON audit batches B1–B10 of the earlier review (`OpenQuestions.md:868-983`) with numeric checks: batch B8 (read in the earlier review; stored-state sizes recorded; not reread in this pass). |
 
 #### 9.2.14 Wood quality and pruning code that does not run (OC and OP)
 
-Rmd lines 15915–15951. Status: *done*.
+Rmd lines 15908–15944. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 15917–15951 | Wood quality and pruning code that does not run | V | Batch B9 (read in the earlier review; not reread in this pass). |
+| 1 | 15910–15944 | Wood quality and pruning code that does not run | V | Batch B9 (read in the earlier review; not reread in this pass). |
 
 #### 9.2.15 First cycle and restart of ORGANON
 
-Rmd lines 15952–16004. Status: *done*.
+Rmd lines 15945–15997. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 15954–16004 | First cycle and restart | V | `OpenQuestions.md:853` (open points recorded; read in the earlier review, not reread in this pass). |
+| 1 | 15947–15997 | First cycle and restart | V | `OpenQuestions.md:853` (open points recorded; read in the earlier review, not reread in this pass). |
 
 ## 10 Regeneration establishment in FVS variants
 
-Rmd lines 16005–16018. Status: *done*.
+Rmd lines 15998–16011. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 16007–16017 | Chapter scope; full model from NI (11 species, IE 23 in 2003); LAUTAL, LINGRW, STOADJ defaults in ESINIT; NOAUTALY, NOINGROW and STOCKADJ 0 make the full model run like the partial one | V | Batch R1/R2 of the regeneration rewrite (`OpenQuestions.md:1039-1058`); facts `reg-r*`. NI history (11 species, 2003) N. |
-| 2 | 16005–18118 | Citations of the chapter | V | `ver/cites.py`: 388 citations; 351 use a short file name with several candidates (estab.f, essubh.f …, whose copy the text names), 1 range error (10.14.2), no unresolved file. |
+| 1 | 16000–16010 | Chapter scope; full model from NI (11 species, IE 23 in 2003); LAUTAL, LINGRW, STOADJ defaults in ESINIT; NOAUTALY, NOINGROW and STOCKADJ 0 make the full model run like the partial one | V | Batch R1/R2 of the regeneration rewrite (`OpenQuestions.md:1039-1058`); facts `reg-r*`. NI history (11 species, 2003) N. |
+| 2 | 15998–18111 | Citations of the chapter | V | `ver/cites.py`: 388 citations; 351 use a short file name with several candidates (estab.f, essubh.f …, whose copy the text names), 1 range error (10.14.2), no unresolved file. |
 
 ### 10.1 Variants and source files
 
-Rmd lines 16019–16052. Status: *done*. Checked against all 25 source lists in this pass.
+Rmd lines 16012–16045. Status: *done*. Checked against all 25 source lists in this pass.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 16021 | Compiled in all 25 variants; five full (AK, CI, EM, IE, KT), 20 partial; `estb` 30 files, `strp` 21 | V | `ls estb/*.f` 30, `strp/*.f` 21. |
-| 2 | 16025–16038 | Table: KT estb 30; IE, EM 23; CI 22; AK 15; BM … WS 20 strp; LS, CS, NE 19; BC, ON 18; essprt from `vestb` (full) or `vstrp` (partial) | V | Counts of `../estb/` and `../strp/` lines per source list match every row (HI, not in the table, has 20 strp files and `hi/essprt.f`). |
-| 3 | 16051 | `estb` copies of the seven routines are KT's; IE, EM, CI have own copies | V | Source lists. |
+| 1 | 16014 | Compiled in all 25 variants; five full (AK, CI, EM, IE, KT), 20 partial; `estb` 30 files, `strp` 21 | V | `ls estb/*.f` 30, `strp/*.f` 21. |
+| 2 | 16018–16031 | Table: KT estb 30; IE, EM 23; CI 22; AK 15; BM … WS 20 strp; LS, CS, NE 19; BC, ON 18; essprt from `vestb` (full) or `vstrp` (partial) | V | Counts of `../estb/` and `../strp/` lines per source list match every row (HI, not in the table, has 20 strp files and `hi/essprt.f`). |
+| 3 | 16044 | `estb` copies of the seven routines are KT's; IE, EM, CI have own copies | V | Source lists. |
 
 ### 10.2 Routines of the extension
 
-Rmd lines 16053–16096. Status: *done*.
+Rmd lines 16046–16089. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 16053–16096 | Statements of the subsection (written from the code in regeneration batch R1) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1039-1048` (routines and calls read; no numeric check). Not reread in this pass. |
-| 2 | 16060 | ESINIT sets the defaults and opens the report file "once for each run" | P | Checked in this pass: INITRE calls ESINIT in the block that runs when the first keyword of a stand is read (`vbase/initre.f:172-176`), and LFIRST is set true at every entry of INITRE (`vbase/initre.f:124`), so ESINIT runs once for each stand; the full-model ESINIT reopens the report file each time without testing the unit (`estb/esinit.f:70-83`). The economics table states the same block correctly (ECINIT "once for each stand"). |
+| 1 | 16046–16089 | Statements of the subsection (written from the code in regeneration batch R1) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1039-1048` (routines and calls read; no numeric check). Not reread in this pass. |
+| 2 | 16053 | ESINIT sets the defaults and opens the report file "once for each run" | P | Checked in this pass: INITRE calls ESINIT in the block that runs when the first keyword of a stand is read (`vbase/initre.f:172-176`), and LFIRST is set true at every entry of INITRE (`vbase/initre.f:124`), so ESINIT runs once for each stand; the full-model ESINIT reopens the report file each time without testing the unit (`estb/esinit.f:70-83`). The economics table states the same block correctly (ECINIT "once for each stand"). |
 
 ### 10.3 Calls in the projection
 
-Rmd lines 16097–16098. Status: *done*.
+Rmd lines 16090–16091. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 16097–16098 | Statements of the subsection (written from the code in regeneration batch R1) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1039-1048` (routines and calls read; no numeric check). Not reread in this pass. |
+| 1 | 16090–16091 | Statements of the subsection (written from the code in regeneration batch R1) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1039-1048` (routines and calls read; no numeric check). Not reread in this pass. |
 
 #### 10.3.1 Calls from the base
 
-Rmd lines 16099–16129. Status: *done*.
+Rmd lines 16092–16122. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 16097–16098 | Statements of the subsection (written from the code in regeneration batch R1) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1039-1048` (routines and calls read; no numeric check). Not reread in this pass. |
-| 2 | 16106–16116 | Call sites of ESINIT, ESIN, ESNOAU, ESEZCR, ESPLT2, ESPLT1, ESFLTR, ESTUMP, ESNUTR, ESKEY, ESOUT | V | Checked in this pass with `ver/cites.py -s`: all 16 cited lines hold the stated CALL. |
+| 1 | 16090–16091 | Statements of the subsection (written from the code in regeneration batch R1) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1039-1048` (routines and calls read; no numeric check). Not reread in this pass. |
+| 2 | 16099–16109 | Call sites of ESINIT, ESIN, ESNOAU, ESEZCR, ESPLT2, ESPLT1, ESFLTR, ESTUMP, ESNUTR, ESKEY, ESOUT | V | Checked in this pass with `ver/cites.py -s`: all 16 cited lines hold the stated CALL. |
 
 #### 10.3.2 Sequence in a cycle
 
-Rmd lines 16130–16137. Status: *done*.
+Rmd lines 16123–16130. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 16130–16137 | Statements of the subsection (written from the code in regeneration batch R1) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1039-1048` (routines and calls read; no numeric check). Not reread in this pass. |
+| 1 | 16123–16130 | Statements of the subsection (written from the code in regeneration batch R1) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1039-1048` (routines and calls read; no numeric check). Not reread in this pass. |
 
 #### 10.3.3 The routine ESTAB
 
-Rmd lines 16138–16143. Status: *done*.
+Rmd lines 16131–16136. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 16138–16143 | Statements of the subsection (written from the code in regeneration batch R1) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1039-1048` (routines and calls read; no numeric check). Not reread in this pass. |
+| 1 | 16131–16136 | Statements of the subsection (written from the code in regeneration batch R1) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1039-1048` (routines and calls read; no numeric check). Not reread in this pass. |
 
 ##### 10.3.3.1 Initialization steps
 
-Rmd lines 16144–16153. Status: *done*.
+Rmd lines 16137–16146. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 16130–16137 | Statements of the subsection (written from the code in regeneration batch R1) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1039-1048` (routines and calls read; no numeric check). Not reread in this pass. |
+| 1 | 16123–16130 | Statements of the subsection (written from the code in regeneration batch R1) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1039-1048` (routines and calls read; no numeric check). Not reread in this pass. |
 
 ##### 10.3.3.2 Creating the tree records
 
-Rmd lines 16154–16173. Status: *done*.
+Rmd lines 16147–16166. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 16138–16143 | Statements of the subsection (written from the code in regeneration batch R1) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1039-1048` (routines and calls read; no numeric check). Not reread in this pass. |
+| 1 | 16131–16136 | Statements of the subsection (written from the code in regeneration batch R1) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1039-1048` (routines and calls read; no numeric check). Not reread in this pass. |
 
 #### 10.3.4 Interfaces with other extensions
 
-Rmd lines 16174–16177. Status: *done*.
+Rmd lines 16167–16170. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 16174–16177 | Statements of the subsection (written from the code in regeneration batch R1) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1039-1048` (routines and calls read; no numeric check). Not reread in this pass. |
+| 1 | 16167–16170 | Statements of the subsection (written from the code in regeneration batch R1) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1039-1048` (routines and calls read; no numeric check). Not reread in this pass. |
 
 ### 10.4 Initialization and keywords
 
-Rmd lines 16178–16181. Status: *done*.
+Rmd lines 16171–16174. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 16178–16181 | Statements of the subsection (written from the code in regeneration batch R2) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1049-1059` (read; "Numeric checks. None"). Not reread in this pass. |
+| 1 | 16171–16174 | Statements of the subsection (written from the code in regeneration batch R2) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1049-1059` (read; "Numeric checks. None"). Not reread in this pass. |
 
 #### 10.4.1 Defaults of ESINIT and ESBLKD
 
-Rmd lines 16182–16218. Status: *done*.
+Rmd lines 16175–16211. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 16182–16218 | Statements of the subsection (written from the code in regeneration batch R2) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1049-1059` (read; "Numeric checks. None"). Not reread in this pass. |
-| 2 | 16184–16214 | Defaults table (STOADJ 1.0/0.0, LAUTAL and LINGRW true/false, LSPRUT, THRES1 0.10, THRES2 0.30, MINREP 50, CONFID 5.0, IPRINT 1, INADV 0, IBLK 0, LOAD, IPINFO, NTALLY, IDSDAT and IYRLRM −9999, KDTOLD −99, XTES, NPTIDS, ITRNRM, NBWHST, HTADJ 0.0, XESMLT 1.0) | V | Checked in this pass: `estb/esinit.f:43-69` and `strp/esinit.f:40-66` match every value of both columns; ESEZCR sets INADV = 1 (`estb/esinit.f:87-88`). |
-| 3 | 16215 | CI has its own ESINIT with the partial-model defaults (STOADJ 0.0, LAUTAL and LINGRW false) | V | `ci/esinit.f:73-76`. |
+| 1 | 16175–16211 | Statements of the subsection (written from the code in regeneration batch R2) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1049-1059` (read; "Numeric checks. None"). Not reread in this pass. |
+| 2 | 16177–16207 | Defaults table (STOADJ 1.0/0.0, LAUTAL and LINGRW true/false, LSPRUT, THRES1 0.10, THRES2 0.30, MINREP 50, CONFID 5.0, IPRINT 1, INADV 0, IBLK 0, LOAD, IPINFO, NTALLY, IDSDAT and IYRLRM −9999, KDTOLD −99, XTES, NPTIDS, ITRNRM, NBWHST, HTADJ 0.0, XESMLT 1.0) | V | Checked in this pass: `estb/esinit.f:43-69` and `strp/esinit.f:40-66` match every value of both columns; ESEZCR sets INADV = 1 (`estb/esinit.f:87-88`). |
+| 3 | 16208 | CI has its own ESINIT with the partial-model defaults (STOADJ 0.0, LAUTAL and LINGRW false) | V | `ci/esinit.f:73-76`. |
 
 #### 10.4.2 Keywords of the extension, ESIN
 
-Rmd lines 16219–16263. Status: *done*.
+Rmd lines 16212–16256. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 16219–16263 | Statements of the subsection (written from the code in regeneration batch R2) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1049-1059` (read; "Numeric checks. None"). Not reread in this pass. |
+| 1 | 16212–16256 | Statements of the subsection (written from the code in regeneration batch R2) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1049-1059` (read; "Numeric checks. None"). Not reread in this pass. |
 
 #### 10.4.3 Parameters of the variants
 
-Rmd lines 16264–16295. Status: *done*.
+Rmd lines 16257–16288. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 16174–16177 | Statements of the subsection (written from the code in regeneration batch R2) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1049-1059` (read; "Numeric checks. None"). Not reread in this pass. |
+| 1 | 16167–16170 | Statements of the subsection (written from the code in regeneration batch R2) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1049-1059` (read; "Numeric checks. None"). Not reread in this pass. |
 
 ### 10.5 Tallies
 
-Rmd lines 16296–16299. Status: *done*.
+Rmd lines 16289–16292. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 16178–16181 | Statements of the subsection (written from the code in regeneration batch R3) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1060-1069` (read; no numeric check: ESNUTR needs the option processor). Not reread in this pass. |
+| 1 | 16171–16174 | Statements of the subsection (written from the code in regeneration batch R3) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1060-1069` (read; no numeric check: ESNUTR needs the option processor). Not reread in this pass. |
 
 #### 10.5.1 Tally keywords and the regeneration period
 
-Rmd lines 16300–16308. Status: *done*.
+Rmd lines 16293–16301. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 16182–16218 | Statements of the subsection (written from the code in regeneration batch R3) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1060-1069` (read; no numeric check: ESNUTR needs the option processor). Not reread in this pass. |
+| 1 | 16175–16211 | Statements of the subsection (written from the code in regeneration batch R3) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1060-1069` (read; no numeric check: ESNUTR needs the option processor). Not reread in this pass. |
 
 #### 10.5.2 Automatic tallies
 
-Rmd lines 16309–16347. Status: *done*.
+Rmd lines 16302–16340. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 16219–16263 | Statements of the subsection (written from the code in regeneration batch R3) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1060-1069` (read; no numeric check: ESNUTR needs the option processor). Not reread in this pass. |
+| 1 | 16212–16256 | Statements of the subsection (written from the code in regeneration batch R3) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1060-1069` (read; no numeric check: ESNUTR needs the option processor). Not reread in this pass. |
 
 #### 10.5.3 Ingrowth and calls without a tally
 
-Rmd lines 16348–16374. Status: *done*.
+Rmd lines 16341–16367. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 16348–16374 | Statements of the subsection (written from the code in regeneration batch R3) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1060-1069` (read; no numeric check: ESNUTR needs the option processor). Not reread in this pass. |
+| 1 | 16341–16367 | Statements of the subsection (written from the code in regeneration batch R3) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1060-1069` (read; no numeric check: ESNUTR needs the option processor). Not reread in this pass. |
 
 #### 10.5.4 Choice of the call in a cycle
 
-Rmd lines 16375–16408. Status: *done*.
+Rmd lines 16368–16401. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 16375–16408 | Statements of the subsection (written from the code in regeneration batch R3) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1060-1069` (read; no numeric check: ESNUTR needs the option processor). Not reread in this pass. |
+| 1 | 16368–16401 | Statements of the subsection (written from the code in regeneration batch R3) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1060-1069` (read; no numeric check: ESNUTR needs the option processor). Not reread in this pass. |
 
 #### 10.5.5 ESNUTR in the partial model and in AK
 
-Rmd lines 16409–16417. Status: *done*.
+Rmd lines 16402–16410. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 16409–16417 | Statements of the subsection (written from the code in regeneration batch R3) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1060-1069` (read; no numeric check: ESNUTR needs the option processor). Not reread in this pass. |
+| 1 | 16402–16410 | Statements of the subsection (written from the code in regeneration batch R3) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1060-1069` (read; no numeric check: ESNUTR needs the option processor). Not reread in this pass. |
 
 #### 10.5.6 Stop and restart
 
-Rmd lines 16418–16421. Status: *done*.
+Rmd lines 16411–16414. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 16418–16421 | Statements of the subsection (written from the code in regeneration batch R3) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1060-1069` (read; no numeric check: ESNUTR needs the option processor). Not reread in this pass. |
+| 1 | 16411–16414 | Statements of the subsection (written from the code in regeneration batch R3) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1060-1069` (read; no numeric check: ESNUTR needs the option processor). Not reread in this pass. |
 
 ### 10.6 Stump and root sprouts
 
-Rmd lines 16422–16425. Status: *done*.
+Rmd lines 16415–16418. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 16422–16425 | Statements of the subsection (written from the code in regeneration batch R4) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1070-1080` (ESSPRT entries of `vestb/essprt.f` run, 3,000 cases, 0 mismatches; `vstrp/essprt.f` swept over 31,752 cases). Not reread in this pass. |
+| 1 | 16415–16418 | Statements of the subsection (written from the code in regeneration batch R4) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1070-1080` (ESSPRT entries of `vestb/essprt.f` run, 3,000 cases, 0 mismatches; `vstrp/essprt.f` swept over 31,752 cases). Not reread in this pass. |
 
 #### 10.6.1 Stump records, ESTUMP
 
-Rmd lines 16426–16462. Status: *done*.
+Rmd lines 16419–16455. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 16426–16462 | Statements of the subsection (written from the code in regeneration batch R4) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1070-1080` (ESSPRT entries of `vestb/essprt.f` run, 3,000 cases, 0 mismatches; `vstrp/essprt.f` swept over 31,752 cases). Not reread in this pass. |
+| 1 | 16419–16455 | Statements of the subsection (written from the code in regeneration batch R4) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1070-1080` (ESSPRT entries of `vestb/essprt.f` run, 3,000 cases, 0 mismatches; `vstrp/essprt.f` swept over 31,752 cases). Not reread in this pass. |
 
 #### 10.6.2 Creation of the sprout records, ESUCKR
 
-Rmd lines 16463–16513. Status: *done*.
+Rmd lines 16456–16506. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 16463–16513 | Statements of the subsection (written from the code in regeneration batch R4) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1070-1080` (ESSPRT entries of `vestb/essprt.f` run, 3,000 cases, 0 mismatches; `vstrp/essprt.f` swept over 31,752 cases). Not reread in this pass. |
+| 1 | 16456–16506 | Statements of the subsection (written from the code in regeneration batch R4) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1070-1080` (ESSPRT entries of `vestb/essprt.f` run, 3,000 cases, 0 mismatches; `vstrp/essprt.f` swept over 31,752 cases). Not reread in this pass. |
 
 #### 10.6.3 Rules of the variants, ESSPRT
 
-Rmd lines 16514–16606. Status: *done*.
+Rmd lines 16507–16599. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 16514–16606 | Statements of the subsection (written from the code in regeneration batch R4) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1070-1080` (ESSPRT entries of `vestb/essprt.f` run, 3,000 cases, 0 mismatches; `vstrp/essprt.f` swept over 31,752 cases). Not reread in this pass. |
+| 1 | 16507–16599 | Statements of the subsection (written from the code in regeneration batch R4) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1070-1080` (ESSPRT entries of `vestb/essprt.f` run, 3,000 cases, 0 mismatches; `vstrp/essprt.f` swept over 31,752 cases). Not reread in this pass. |
 
 #### 10.6.4 Compression of the tree list, ESCPRS
 
-Rmd lines 16607–16610. Status: *done*.
+Rmd lines 16600–16603. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 16348–16374 | Statements of the subsection (written from the code in regeneration batch R4) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1070-1080` (ESSPRT entries of `vestb/essprt.f` run, 3,000 cases, 0 mismatches; `vstrp/essprt.f` swept over 31,752 cases). Not reread in this pass. |
+| 1 | 16341–16367 | Statements of the subsection (written from the code in regeneration batch R4) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1070-1080` (ESSPRT entries of `vestb/essprt.f` run, 3,000 cases, 0 mismatches; `vstrp/essprt.f` swept over 31,752 cases). Not reread in this pass. |
 
 #### 10.6.5 Report of the sprouts
 
-Rmd lines 16611–16614. Status: *done*.
+Rmd lines 16604–16607. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 16375–16408 | Statements of the subsection (written from the code in regeneration batch R4) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1070-1080` (ESSPRT entries of `vestb/essprt.f` run, 3,000 cases, 0 mismatches; `vstrp/essprt.f` swept over 31,752 cases). Not reread in this pass. |
+| 1 | 16368–16401 | Statements of the subsection (written from the code in regeneration batch R4) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1070-1080` (ESSPRT entries of `vestb/essprt.f` run, 3,000 cases, 0 mismatches; `vstrp/essprt.f` swept over 31,752 cases). Not reread in this pass. |
 
 ### 10.7 Site preparation and the time since a disturbance
 
-Rmd lines 16615–16618. Status: *done*.
+Rmd lines 16608–16611. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 16409–16417 | Statements of the subsection (written from the code in regeneration batch R5) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1081-1096` (ESPREP, ESBLKD and the time routines run against ports, 0 mismatches; one layout defect of the site preparations recorded at `1216`). Not reread in this pass. |
+| 1 | 16402–16410 | Statements of the subsection (written from the code in regeneration batch R5) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1081-1096` (ESPREP, ESBLKD and the time routines run against ports, 0 mismatches; one layout defect of the site preparations recorded at `1216`). Not reread in this pass. |
 
 #### 10.7.1 Plot data of the inventory
 
-Rmd lines 16619–16674. Status: *done*.
+Rmd lines 16612–16667. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 16418–16421 | Statements of the subsection (written from the code in regeneration batch R5) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1081-1096` (ESPREP, ESBLKD and the time routines run against ports, 0 mismatches; one layout defect of the site preparations recorded at `1216`). Not reread in this pass. |
+| 1 | 16411–16414 | Statements of the subsection (written from the code in regeneration batch R5) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1081-1096` (ESPREP, ESBLKD and the time routines run against ports, 0 mismatches; one layout defect of the site preparations recorded at `1216`). Not reread in this pass. |
 
 #### 10.7.2 Site preparation keywords
 
-Rmd lines 16675–16684. Status: *done*.
+Rmd lines 16668–16677. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 16422–16425 | Statements of the subsection (written from the code in regeneration batch R5) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1081-1096` (ESPREP, ESBLKD and the time routines run against ports, 0 mismatches; one layout defect of the site preparations recorded at `1216`). Not reread in this pass. |
+| 1 | 16415–16418 | Statements of the subsection (written from the code in regeneration batch R5) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1081-1096` (ESPREP, ESBLKD and the time routines run against ports, 0 mismatches; one layout defect of the site preparations recorded at `1216`). Not reread in this pass. |
 
 #### 10.7.3 Default percentages of the preparations
 
-Rmd lines 16685–16723. Status: *done*.
+Rmd lines 16678–16716. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 16426–16462 | Statements of the subsection (written from the code in regeneration batch R5) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1081-1096` (ESPREP, ESBLKD and the time routines run against ports, 0 mismatches; one layout defect of the site preparations recorded at `1216`). Not reread in this pass. |
-| 2 | 16689–16706 | ESPREP logistic predictors {10.7.3.1} (none, mechanical, burn) with all 21 coefficients | V | Checked in this pass: `estb/esprep.f:27-38` (every coefficient matches). |
+| 1 | 16419–16455 | Statements of the subsection (written from the code in regeneration batch R5) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1081-1096` (ESPREP, ESBLKD and the time routines run against ports, 0 mismatches; one layout defect of the site preparations recorded at `1216`). Not reread in this pass. |
+| 2 | 16682–16699 | ESPREP logistic predictors {10.7.3.1} (none, mechanical, burn) with all 21 coefficients | V | Checked in this pass: `estb/esprep.f:27-38` (every coefficient matches). |
 
 #### 10.7.4 Assignment of site preparation to the plot copies
 
-Rmd lines 16724–16770. Status: *done*.
+Rmd lines 16717–16763. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 16463–16513 | Statements of the subsection (written from the code in regeneration batch R5) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1081-1096` (ESPREP, ESBLKD and the time routines run against ports, 0 mismatches; one layout defect of the site preparations recorded at `1216`). Not reread in this pass. |
+| 1 | 16456–16506 | Statements of the subsection (written from the code in regeneration batch R5) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1081-1096` (ESPREP, ESBLKD and the time routines run against ports, 0 mismatches; one layout defect of the site preparations recorded at `1216`). Not reread in this pass. |
 
 #### 10.7.5 Years since the disturbance
 
-Rmd lines 16771–16821. Status: *done*.
+Rmd lines 16764–16814. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 16514–16606 | Statements of the subsection (written from the code in regeneration batch R5) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1081-1096` (ESPREP, ESBLKD and the time routines run against ports, 0 mismatches; one layout defect of the site preparations recorded at `1216`). Not reread in this pass. |
+| 1 | 16507–16599 | Statements of the subsection (written from the code in regeneration batch R5) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1081-1096` (ESPREP, ESBLKD and the time routines run against ports, 0 mismatches; one layout defect of the site preparations recorded at `1216`). Not reread in this pass. |
 
 #### 10.7.6 Budworm variables of the time
 
-Rmd lines 16822–16891. Status: *done*.
+Rmd lines 16815–16884. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 16822–16891 | Statements of the subsection (written from the code in regeneration batch R5) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1081-1096` (ESPREP, ESBLKD and the time routines run against ports, 0 mismatches; one layout defect of the site preparations recorded at `1216`). Not reread in this pass. |
+| 1 | 16815–16884 | Statements of the subsection (written from the code in regeneration batch R5) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1081-1096` (ESPREP, ESBLKD and the time routines run against ports, 0 mismatches; one layout defect of the site preparations recorded at `1216`). Not reread in this pass. |
 
 #### 10.7.7 Delay between the disturbance and the germination
 
-Rmd lines 16892–16984. Status: *done*.
+Rmd lines 16885–16977. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 16892–16984 | Statements of the subsection (written from the code in regeneration batch R5) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1081-1096` (ESPREP, ESBLKD and the time routines run against ports, 0 mismatches; one layout defect of the site preparations recorded at `1216`). Not reread in this pass. |
+| 1 | 16885–16977 | Statements of the subsection (written from the code in regeneration batch R5) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1081-1096` (ESPREP, ESBLKD and the time routines run against ports, 0 mismatches; one layout defect of the site preparations recorded at `1216`). Not reread in this pass. |
 
 ### 10.8 Probability of stocking, trees and species of a plot
 
-Rmd lines 16985–16988. Status: *done*.
+Rmd lines 16978–16981. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 16985–16988 | Statements of the subsection (written from the code in regeneration batch R6) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1097-1107` (ESTOCK 4,000 cases, ESTPP 4,000, ESNSPE; 0 mismatches). Not reread in this pass. |
+| 1 | 16978–16981 | Statements of the subsection (written from the code in regeneration batch R6) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1097-1107` (ESTOCK 4,000 cases, ESTPP 4,000, ESNSPE; 0 mismatches). Not reread in this pass. |
 
 #### 10.8.1 Calibration to the inventory
 
-Rmd lines 16989–17024. Status: *done*.
+Rmd lines 16982–17017. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 16989–17024 | Statements of the subsection (written from the code in regeneration batch R6) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1097-1107` (ESTOCK 4,000 cases, ESTPP 4,000, ESNSPE; 0 mismatches). Not reread in this pass. |
+| 1 | 16982–17017 | Statements of the subsection (written from the code in regeneration batch R6) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1097-1107` (ESTOCK 4,000 cases, ESTPP 4,000, ESNSPE; 0 mismatches). Not reread in this pass. |
 
 #### 10.8.2 Probability of stocking by series, ESTOCK
 
-Rmd lines 17025–17120. Status: *done*.
+Rmd lines 17018–17113. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 17025–17120 | Statements of the subsection (written from the code in regeneration batch R6) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1097-1107` (ESTOCK 4,000 cases, ESTPP 4,000, ESNSPE; 0 mismatches). Not reread in this pass. |
+| 1 | 17018–17113 | Statements of the subsection (written from the code in regeneration batch R6) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1097-1107` (ESTOCK 4,000 cases, ESTPP 4,000, ESNSPE; 0 mismatches). Not reread in this pass. |
 
 #### 10.8.3 Adjustment of the probability and the keyword STOCKADJ
 
-Rmd lines 17121–17143. Status: *done*.
+Rmd lines 17114–17136. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 17121–17143 | Statements of the subsection (written from the code in regeneration batch R6) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1097-1107` (ESTOCK 4,000 cases, ESTPP 4,000, ESNSPE; 0 mismatches). Not reread in this pass. |
+| 1 | 17114–17136 | Statements of the subsection (written from the code in regeneration batch R6) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1097-1107` (ESTOCK 4,000 cases, ESTPP 4,000, ESNSPE; 0 mismatches). Not reread in this pass. |
 
 #### 10.8.4 Trees per stocked plot, ESTPP
 
-Rmd lines 17144–17168. Status: *done*.
+Rmd lines 17137–17161. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 17144–17168 | Statements of the subsection (written from the code in regeneration batch R6) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1097-1107` (ESTOCK 4,000 cases, ESTPP 4,000, ESNSPE; 0 mismatches). Not reread in this pass. |
+| 1 | 17137–17161 | Statements of the subsection (written from the code in regeneration batch R6) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1097-1107` (ESTOCK 4,000 cases, ESTPP 4,000, ESNSPE; 0 mismatches). Not reread in this pass. |
 
 #### 10.8.5 Number of species on a stocked plot, ESNSPE
 
-Rmd lines 17169–17213. Status: *done*.
+Rmd lines 17162–17206. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 17169–17213 | Statements of the subsection (written from the code in regeneration batch R6) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1097-1107` (ESTOCK 4,000 cases, ESTPP 4,000, ESNSPE; 0 mismatches). Not reread in this pass. |
+| 1 | 17162–17206 | Statements of the subsection (written from the code in regeneration batch R6) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1097-1107` (ESTOCK 4,000 cases, ESTPP 4,000, ESNSPE; 0 mismatches). Not reread in this pass. |
 
 #### 10.8.6 Choice of the species of the best trees
 
-Rmd lines 17214–17245. Status: *done*.
+Rmd lines 17207–17238. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 17214–17245 | Statements of the subsection (written from the code in regeneration batch R6) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1097-1107` (ESTOCK 4,000 cases, ESTPP 4,000, ESNSPE; 0 mismatches). Not reread in this pass. |
+| 1 | 17207–17238 | Statements of the subsection (written from the code in regeneration batch R6) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1097-1107` (ESTOCK 4,000 cases, ESTPP 4,000, ESNSPE; 0 mismatches). Not reread in this pass. |
 
 ### 10.9 Species and heights of the natural regeneration
 
-Rmd lines 17246–17249. Status: *done*.
+Rmd lines 17239–17242. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 17246–17249 | Statements of the subsection (written from the code in regeneration batch R7) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1108-1120` (ESPADV, ESPSUB, ESPXCS term tables tested against the compiled routines; heights). Not reread in this pass. |
+| 1 | 17239–17242 | Statements of the subsection (written from the code in regeneration batch R7) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1108-1120` (ESPADV, ESPSUB, ESPXCS term tables tested against the compiled routines; heights). Not reread in this pass. |
 
 #### 10.9.1 Probabilities of the species
 
-Rmd lines 17250–17311. Status: *done*.
+Rmd lines 17243–17304. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 17250–17311 | Statements of the subsection (written from the code in regeneration batch R7) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1108-1120` (ESPADV, ESPSUB, ESPXCS term tables tested against the compiled routines; heights). Not reread in this pass. |
+| 1 | 17243–17304 | Statements of the subsection (written from the code in regeneration batch R7) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1108-1120` (ESPADV, ESPSUB, ESPXCS term tables tested against the compiled routines; heights). Not reread in this pass. |
 
 #### 10.9.2 Advance and subsequent status of the best trees
 
-Rmd lines 17312–17327. Status: *done*.
+Rmd lines 17305–17320. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 17312–17327 | Statements of the subsection (written from the code in regeneration batch R7) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1108-1120` (ESPADV, ESPSUB, ESPXCS term tables tested against the compiled routines; heights). Not reread in this pass. |
+| 1 | 17305–17320 | Statements of the subsection (written from the code in regeneration batch R7) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1108-1120` (ESPADV, ESPSUB, ESPXCS term tables tested against the compiled routines; heights). Not reread in this pass. |
 
 #### 10.9.3 Heights of the best trees, ESADVH and ESSUBH
 
-Rmd lines 17328–17424. Status: *done*.
+Rmd lines 17321–17417. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 17328–17424 | Statements of the subsection (written from the code in regeneration batch R7) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1108-1120` (ESPADV, ESPSUB, ESPXCS term tables tested against the compiled routines; heights). Not reread in this pass. |
+| 1 | 17321–17417 | Statements of the subsection (written from the code in regeneration batch R7) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1108-1120` (ESPADV, ESPSUB, ESPXCS term tables tested against the compiled routines; heights). Not reread in this pass. |
 
 #### 10.9.4 Heights of the excess trees, ESXCSH
 
-Rmd lines 17425–17447. Status: *done*.
+Rmd lines 17418–17440. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 17425–17447 | Statements of the subsection (written from the code in regeneration batch R7) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1108-1120` (ESPADV, ESPSUB, ESPXCS term tables tested against the compiled routines; heights). Not reread in this pass. |
+| 1 | 17418–17440 | Statements of the subsection (written from the code in regeneration batch R7) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1108-1120` (ESPADV, ESPSUB, ESPXCS term tables tested against the compiled routines; heights). Not reread in this pass. |
 
 #### 10.9.5 Growth of the new records to the end of the cycle, ESGENT
 
-Rmd lines 17448–17487. Status: *done*.
+Rmd lines 17441–17480. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 17448–17487 | Statements of the subsection (written from the code in regeneration batch R7) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1108-1120` (ESPADV, ESPSUB, ESPXCS term tables tested against the compiled routines; heights). Not reread in this pass. |
+| 1 | 17441–17480 | Statements of the subsection (written from the code in regeneration batch R7) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1108-1120` (ESPADV, ESPSUB, ESPXCS term tables tested against the compiled routines; heights). Not reread in this pass. |
 
 #### 10.9.6 Best trees of the inventory, ESFLTR
 
-Rmd lines 17488–17511. Status: *done*.
+Rmd lines 17481–17504. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 17488–17511 | Statements of the subsection (written from the code in regeneration batch R7) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1108-1120` (ESPADV, ESPSUB, ESPXCS term tables tested against the compiled routines; heights). Not reread in this pass. |
+| 1 | 17481–17504 | Statements of the subsection (written from the code in regeneration batch R7) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1108-1120` (ESPADV, ESPSUB, ESPXCS term tables tested against the compiled routines; heights). Not reread in this pass. |
 
 #### 10.9.7 Differences between the copies of the full model
 
-Rmd lines 17512–17535. Status: *done*.
+Rmd lines 17505–17528. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 16822–16891 | Statements of the subsection (written from the code in regeneration batch R7) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1108-1120` (ESPADV, ESPSUB, ESPXCS term tables tested against the compiled routines; heights). Not reread in this pass. |
+| 1 | 16815–16884 | Statements of the subsection (written from the code in regeneration batch R7) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1108-1120` (ESPADV, ESPSUB, ESPXCS term tables tested against the compiled routines; heights). Not reread in this pass. |
 
 ### 10.10 Planting and NATURAL
 
-Rmd lines 17536–17539. Status: *done*.
+Rmd lines 17529–17532. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 16892–16984 | Statements of the subsection (written from the code in regeneration batch R8) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1121-1133` (ESTAB slices for GENTIM, HTIMLT, AGEPL and request heights run; reports read). Not reread in this pass. |
+| 1 | 16885–16977 | Statements of the subsection (written from the code in regeneration batch R8) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1121-1133` (ESTAB slices for GENTIM, HTIMLT, AGEPL and request heights run; reports read). Not reread in this pass. |
 
 #### 10.10.1 Requests of the cycle
 
-Rmd lines 17540–17545. Status: *done*.
+Rmd lines 17533–17538. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 16985–16988 | Statements of the subsection (written from the code in regeneration batch R8) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1121-1133` (ESTAB slices for GENTIM, HTIMLT, AGEPL and request heights run; reports read). Not reread in this pass. |
+| 1 | 16978–16981 | Statements of the subsection (written from the code in regeneration batch R8) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1121-1133` (ESTAB slices for GENTIM, HTIMLT, AGEPL and request heights run; reports read). Not reread in this pass. |
 
 #### 10.10.2 Age, delay and height of the trees of a request
 
-Rmd lines 17546–17592. Status: *done*.
+Rmd lines 17539–17585. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 16989–17024 | Statements of the subsection (written from the code in regeneration batch R8) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1121-1133` (ESTAB slices for GENTIM, HTIMLT, AGEPL and request heights run; reports read). Not reread in this pass. |
+| 1 | 16982–17017 | Statements of the subsection (written from the code in regeneration batch R8) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1121-1133` (ESTAB slices for GENTIM, HTIMLT, AGEPL and request heights run; reports read). Not reread in this pass. |
 
 #### 10.10.3 ADDTREES, requests from an external program
 
-Rmd lines 17593–17605. Status: *done*.
+Rmd lines 17586–17598. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 17025–17120 | Statements of the subsection (written from the code in regeneration batch R8) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1121-1133` (ESTAB slices for GENTIM, HTIMLT, AGEPL and request heights run; reports read). Not reread in this pass. |
+| 1 | 17018–17113 | Statements of the subsection (written from the code in regeneration batch R8) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1121-1133` (ESTAB slices for GENTIM, HTIMLT, AGEPL and request heights run; reports read). Not reread in this pass. |
 
 ### 10.11 Allocation of regeneration to tree records
 
-Rmd lines 17606–17609. Status: *done*.
+Rmd lines 17599–17602. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 17121–17143 | Statements of the subsection (written from the code in regeneration batch R1/R8) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1039-1048`, `1253-1265` (read; ESTAB slices run). Not reread in this pass. |
+| 1 | 17114–17136 | Statements of the subsection (written from the code in regeneration batch R1/R8) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1039-1048`, `1253-1265` (read; ESTAB slices run). Not reread in this pass. |
 
 #### 10.11.1 Plot replication
 
-Rmd lines 17610–17624. Status: *done*.
+Rmd lines 17603–17617. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 17144–17168 | Statements of the subsection (written from the code in regeneration batch R1/R8) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1039-1048`, `1253-1265` (read; ESTAB slices run). Not reread in this pass. |
+| 1 | 17137–17161 | Statements of the subsection (written from the code in regeneration batch R1/R8) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1039-1048`, `1253-1265` (read; ESTAB slices run). Not reread in this pass. |
 
 #### 10.11.2 Planted trees
 
-Rmd lines 17625–17647. Status: *done*.
+Rmd lines 17618–17640. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 17169–17213 | Statements of the subsection (written from the code in regeneration batch R1/R8) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1039-1048`, `1253-1265` (read; ESTAB slices run). Not reread in this pass. |
+| 1 | 17162–17206 | Statements of the subsection (written from the code in regeneration batch R1/R8) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1039-1048`, `1253-1265` (read; ESTAB slices run). Not reread in this pass. |
 
 #### 10.11.3 Natural regeneration
 
-Rmd lines 17648–17681. Status: *done*.
+Rmd lines 17641–17674. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 17214–17245 | Statements of the subsection (written from the code in regeneration batch R1/R8) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1039-1048`, `1253-1265` (read; ESTAB slices run). Not reread in this pass. |
+| 1 | 17207–17238 | Statements of the subsection (written from the code in regeneration batch R1/R8) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1039-1048`, `1253-1265` (read; ESTAB slices run). Not reread in this pass. |
 
 #### 10.11.4 Best trees
 
-Rmd lines 17682–17685. Status: *done*.
+Rmd lines 17675–17678. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 17246–17249 | Statements of the subsection (written from the code in regeneration batch R1/R8) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1039-1048`, `1253-1265` (read; ESTAB slices run). Not reread in this pass. |
+| 1 | 17239–17242 | Statements of the subsection (written from the code in regeneration batch R1/R8) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1039-1048`, `1253-1265` (read; ESTAB slices run). Not reread in this pass. |
 
 #### 10.11.5 Passing the records to the tree list
 
-Rmd lines 17686–17782. Status: *done*.
+Rmd lines 17679–17775. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 17250–17311 | Statements of the subsection (written from the code in regeneration batch R1/R8) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1039-1048`, `1253-1265` (read; ESTAB slices run). Not reread in this pass. |
+| 1 | 17243–17304 | Statements of the subsection (written from the code in regeneration batch R1/R8) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1039-1048`, `1253-1265` (read; ESTAB slices run). Not reread in this pass. |
 
 ### 10.12 Reports
 
-Rmd lines 17783–17786. Status: *done*.
+Rmd lines 17776–17779. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 17312–17327 | Statements of the subsection (written from the code in regeneration batch R8) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1121-1133` (ESTAB slices for GENTIM, HTIMLT, AGEPL and request heights run; reports read). Not reread in this pass. |
+| 1 | 17305–17320 | Statements of the subsection (written from the code in regeneration batch R8) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1121-1133` (ESTAB slices for GENTIM, HTIMLT, AGEPL and request heights run; reports read). Not reread in this pass. |
 
 #### 10.12.1 The report file
 
-Rmd lines 17787–17790. Status: *done*.
+Rmd lines 17780–17783. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 17328–17424 | Statements of the subsection (written from the code in regeneration batch R8) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1121-1133` (ESTAB slices for GENTIM, HTIMLT, AGEPL and request heights run; reports read). Not reread in this pass. |
+| 1 | 17321–17417 | Statements of the subsection (written from the code in regeneration batch R8) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1121-1133` (ESTAB slices for GENTIM, HTIMLT, AGEPL and request heights run; reports read). Not reread in this pass. |
 
 #### 10.12.2 Contents of the report of a tally
 
-Rmd lines 17791–17821. Status: *done*.
+Rmd lines 17784–17814. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 17425–17447 | Statements of the subsection (written from the code in regeneration batch R8) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1121-1133` (ESTAB slices for GENTIM, HTIMLT, AGEPL and request heights run; reports read). Not reread in this pass. |
+| 1 | 17418–17440 | Statements of the subsection (written from the code in regeneration batch R8) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1121-1133` (ESTAB slices for GENTIM, HTIMLT, AGEPL and request heights run; reports read). Not reread in this pass. |
 
 #### 10.12.3 Report of ingrowth
 
-Rmd lines 17822–17825. Status: *done*.
+Rmd lines 17815–17818. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 17448–17487 | Statements of the subsection (written from the code in regeneration batch R8) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1121-1133` (ESTAB slices for GENTIM, HTIMLT, AGEPL and request heights run; reports read). Not reread in this pass. |
+| 1 | 17441–17480 | Statements of the subsection (written from the code in regeneration batch R8) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1121-1133` (ESTAB slices for GENTIM, HTIMLT, AGEPL and request heights run; reports read). Not reread in this pass. |
 
 #### 10.12.4 Database tables
 
-Rmd lines 17826–17848. Status: *done*.
+Rmd lines 17819–17841. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 17488–17511 | Statements of the subsection (written from the code in regeneration batch R8) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1121-1133` (ESTAB slices for GENTIM, HTIMLT, AGEPL and request heights run; reports read). Not reread in this pass. |
+| 1 | 17481–17504 | Statements of the subsection (written from the code in regeneration batch R8) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1121-1133` (ESTAB slices for GENTIM, HTIMLT, AGEPL and request heights run; reports read). Not reread in this pass. |
 
 ### 10.13 The AK version
 
-Rmd lines 17849–17852. Status: *done*.
+Rmd lines 17842–17845. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 17849–17852 | Statements of the subsection (written from the code in regeneration batch R9) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1134-1151` (AK ESTOCK, ESTPP, ESNSPE 4,000 cases, 0 mismatches above 2e-4; forest type slice 600 cases). Not reread in this pass. |
+| 1 | 17842–17845 | Statements of the subsection (written from the code in regeneration batch R9) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1134-1151` (AK ESTOCK, ESTPP, ESNSPE 4,000 cases, 0 mismatches above 2e-4; forest type slice 600 cases). Not reread in this pass. |
 
 #### 10.13.1 Forest type and plot size
 
-Rmd lines 17853–17886. Status: *done*.
+Rmd lines 17846–17879. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 17853–17886 | Statements of the subsection (written from the code in regeneration batch R9) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1134-1151` (AK ESTOCK, ESTPP, ESNSPE 4,000 cases, 0 mismatches above 2e-4; forest type slice 600 cases). Not reread in this pass. |
+| 1 | 17846–17879 | Statements of the subsection (written from the code in regeneration batch R9) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1134-1151` (AK ESTOCK, ESTPP, ESNSPE 4,000 cases, 0 mismatches above 2e-4; forest type slice 600 cases). Not reread in this pass. |
 
 #### 10.13.2 Probability of stocking, trees and species
 
-Rmd lines 17887–17957. Status: *done*.
+Rmd lines 17880–17950. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 17887–17957 | Statements of the subsection (written from the code in regeneration batch R9) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1134-1151` (AK ESTOCK, ESTPP, ESNSPE 4,000 cases, 0 mismatches above 2e-4; forest type slice 600 cases). Not reread in this pass. |
+| 1 | 17880–17950 | Statements of the subsection (written from the code in regeneration batch R9) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1134-1151` (AK ESTOCK, ESTPP, ESNSPE 4,000 cases, 0 mismatches above 2e-4; forest type slice 600 cases). Not reread in this pass. |
 
 #### 10.13.3 Probabilities of the species
 
-Rmd lines 17958–17983. Status: *done*.
+Rmd lines 17951–17976. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 17958–17983 | Statements of the subsection (written from the code in regeneration batch R9) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1134-1151` (AK ESTOCK, ESTPP, ESNSPE 4,000 cases, 0 mismatches above 2e-4; forest type slice 600 cases). Not reread in this pass. |
+| 1 | 17951–17976 | Statements of the subsection (written from the code in regeneration batch R9) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1134-1151` (AK ESTOCK, ESTPP, ESNSPE 4,000 cases, 0 mismatches above 2e-4; forest type slice 600 cases). Not reread in this pass. |
 
 #### 10.13.4 Delay, time, heights and records
 
-Rmd lines 17984–17993. Status: *done*.
+Rmd lines 17977–17986. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 17984–17993 | Statements of the subsection (written from the code in regeneration batch R9) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1134-1151` (AK ESTOCK, ESTPP, ESNSPE 4,000 cases, 0 mismatches above 2e-4; forest type slice 600 cases). Not reread in this pass. |
+| 1 | 17977–17986 | Statements of the subsection (written from the code in regeneration batch R9) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1134-1151` (AK ESTOCK, ESTPP, ESNSPE 4,000 cases, 0 mismatches above 2e-4; forest type slice 600 cases). Not reread in this pass. |
 
 ### 10.14 The partial model
 
-Rmd lines 17994–17997. Status: *done*.
+Rmd lines 17987–17990. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 17994–17997 | Statements of the subsection (written from the code in regeneration batch R9) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1134-1151` (AK ESTOCK, ESTPP, ESNSPE 4,000 cases, 0 mismatches above 2e-4; forest type slice 600 cases). Not reread in this pass. |
+| 1 | 17987–17990 | Statements of the subsection (written from the code in regeneration batch R9) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1134-1151` (AK ESTOCK, ESTPP, ESNSPE 4,000 cases, 0 mismatches above 2e-4; forest type slice 600 cases). Not reread in this pass. |
 
 #### 10.14.1 What ESTAB does in the partial model
 
-Rmd lines 17998–18021. Status: *done*.
+Rmd lines 17991–18014. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 17998–18021 | Statements of the subsection (written from the code in regeneration batch R9) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1134-1151` (AK ESTOCK, ESTPP, ESNSPE 4,000 cases, 0 mismatches above 2e-4; forest type slice 600 cases). Not reread in this pass. |
+| 1 | 17991–18014 | Statements of the subsection (written from the code in regeneration batch R9) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1134-1151` (AK ESTOCK, ESTPP, ESNSPE 4,000 cases, 0 mismatches above 2e-4; forest type slice 600 cases). Not reread in this pass. |
 
 #### 10.14.2 Heights of ESSUBH of the variants
 
-Rmd lines 18022–18053. Status: *done*.
+Rmd lines 18015–18046. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18022–18053 | Statements of the subsection (written from the code in regeneration batch R9) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1134-1151` (AK ESTOCK, ESTPP, ESNSPE 4,000 cases, 0 mismatches above 2e-4; forest type slice 600 cases). Not reread in this pass. |
-| 2 | 18040 | BC and ON: 1.0 foot for every species (`strp/essubh.f:45-120`) | P | The value is right (`HHT = 1.0` near the end of `strp/essubh.f`), but the citation range runs past the end of the file (113 lines); 120 is the statement label of the last CONTINUE, not a line number. |
+| 1 | 18015–18046 | Statements of the subsection (written from the code in regeneration batch R9) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1134-1151` (AK ESTOCK, ESTPP, ESNSPE 4,000 cases, 0 mismatches above 2e-4; forest type slice 600 cases). Not reread in this pass. |
+| 2 | 18033 | BC and ON: 1.0 foot for every species (`strp/essubh.f:45-120`) | P | The value is right (`HHT = 1.0` near the end of `strp/essubh.f`), but the citation range runs past the end of the file (113 lines); 120 is the statement label of the last CONTINUE, not a line number. |
 
 #### 10.14.3 Report and metric versions
 
-Rmd lines 18054–18059. Status: *done*.
+Rmd lines 18047–18052. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18054–18059 | Statements of the subsection (written from the code in regeneration batch R9) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1134-1151` (AK ESTOCK, ESTPP, ESNSPE 4,000 cases, 0 mismatches above 2e-4; forest type slice 600 cases). Not reread in this pass. |
+| 1 | 18047–18052 | Statements of the subsection (written from the code in regeneration batch R9) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1134-1151` (AK ESTOCK, ESTPP, ESNSPE 4,000 cases, 0 mismatches above 2e-4; forest type slice 600 cases). Not reread in this pass. |
 
 ### 10.15 Correspondence with the description of Ferguson and Carlson
 
-Rmd lines 18060–18118. Status: *done*.
+Rmd lines 18053–18111. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18060–18118 | Statements of the subsection (written from the code in regeneration batch R10) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1152-1166, 1175-1176` (reconciliation; read). Not reread in this pass. |
+| 1 | 18053–18111 | Statements of the subsection (written from the code in regeneration batch R10) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1152-1166, 1175-1176` (reconciliation; read). Not reread in this pass. |
 
 ## 11 Database Input and Output Extension
 
-Rmd lines 18119–18122. Status: *done*.
+Rmd lines 18112–18115. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18121 | dbsqlite reads stand and tree data from SQLite and writes results to tables | V | `dbsqlite/`, `vdbsqlite/`. |
+| 1 | 18114 | dbsqlite reads stand and tree data from SQLite and writes results to tables | V | `dbsqlite/`, `vdbsqlite/`. |
 
 ### 11.1 Overview and Architecture
 
-Rmd lines 18123–18124. Status: *done*.
+Rmd lines 18116–18117. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18123 | Heading | D | — |
+| 1 | 18116 | Heading | D | — |
 
 #### 11.1.1 Purpose and Benefits
 
-Rmd lines 18125–18141. Status: *done*.
+Rmd lines 18118–18134. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18127–18141 | Input and output functions; benefits list | N | Descriptive (benefits are claims of use, not of code). |
+| 1 | 18120–18134 | Input and output functions; benefits list | N | Descriptive (benefits are claims of use, not of code). |
 
 #### 11.1.2 Technology Stack
 
-Rmd lines 18142–18160. Status: *done*.
+Rmd lines 18135–18153. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18144–18149 | SQLite 3; `fvsqlite3.c` bridge; Fortran calls the C functions; .dll/.so | V | `dbsqlite/fvsqlite3.c`, `sqlite3.c`. |
-| 2 | 18151–18159 | Figure 11-1 | D | Interactive figure. |
+| 1 | 18137–18142 | SQLite 3; `fvsqlite3.c` bridge; Fortran calls the C functions; .dll/.so | V | `dbsqlite/fvsqlite3.c`, `sqlite3.c`. |
+| 2 | 18144–18152 | Figure 11-1 | D | Interactive figure. |
 
 #### 11.1.3 Database Structure
 
-Rmd lines 18161–18171. Status: *done*.
+Rmd lines 18154–18164. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18163–18170 | Case-based organization; FVS_Cases columns CaseID, Stand_CN, StandID, MgmtID, RunTitle, KeywordFile, SamplingWt, Variant, Version, RV, Groups, RunDateTime | V | `dbsqlite/dbscase.f` (CREATE TABLE FVS_Cases: the 12 columns in this order). |
+| 1 | 18156–18163 | Case-based organization; FVS_Cases columns CaseID, Stand_CN, StandID, MgmtID, RunTitle, KeywordFile, SamplingWt, Variant, Version, RV, Groups, RunDateTime | V | `dbsqlite/dbscase.f` (CREATE TABLE FVS_Cases: the 12 columns in this order). |
 
 ### 11.2 Implementation and Source Files
 
-Rmd lines 18172–18173. Status: *done*.
+Rmd lines 18165–18166. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18172 | Heading | D | — |
+| 1 | 18165 | Heading | D | — |
 
 #### 11.2.1 Directory Structure
 
-Rmd lines 18174–18219. Status: *done*.
+Rmd lines 18167–18212. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18176 | `dbsqlite/` 47 Fortran files; `vdbsqlite/` six files (dbsstandin, dbssumry, dbsreference, dbscarbbiosumry, dbsfmpf, dbsfmpfc) | V | `ls dbsqlite/*.f` 47; `ls vdbsqlite/`. |
-| 2 | 18178–18219 | Core, I/O and output files; DBSIN has 43 keywords | V | `dbsqlite/dbsin.f` (43 entries in TABLE); files exist. |
+| 1 | 18169 | `dbsqlite/` 47 Fortran files; `vdbsqlite/` six files (dbsstandin, dbssumry, dbsreference, dbscarbbiosumry, dbsfmpf, dbsfmpfc) | V | `ls dbsqlite/*.f` 47; `ls vdbsqlite/`. |
+| 2 | 18171–18212 | Core, I/O and output files; DBSIN has 43 keywords | V | `dbsqlite/dbsin.f` (43 entries in TABLE); files exist. |
 
 #### 11.2.2 Complete Table List
 
-Rmd lines 18220–18288. Status: *done*.
+Rmd lines 18213–18281. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18222–18288 | Complete list of 45 output tables | V | 36 tables are created by literal CREATE TABLE statements and 9 through a table-name variable (FVS_TreeList, FVS_CutList, FVS_ATRTList, FVS_Summary2, FVS_InvReference and the four FVS_FIAVBC tables); together they match the 45 rows. The metric variants (BC, ON) create `_Metric` versions (`metric/dbsqlite`, `metric/vdbsqlite`), not listed. |
+| 1 | 18215–18281 | Complete list of 45 output tables | V | 36 tables are created by literal CREATE TABLE statements and 9 through a table-name variable (FVS_TreeList, FVS_CutList, FVS_ATRTList, FVS_Summary2, FVS_InvReference and the four FVS_FIAVBC tables); together they match the 45 rows. The metric variants (BC, ON) create `_Metric` versions (`metric/dbsqlite`, `metric/vdbsqlite`), not listed. |
 
 #### 11.2.3 C Interface Functions
 
-Rmd lines 18289–18314. Status: *done*.
+Rmd lines 18282–18307. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18291–18314 | C interface functions fsql3_open, close, errmsg, exec, prepare, step, finalize, colcnt, colname, coltype, colint, coldouble, colreal, coltext, colisnull … | V | All 21 names occur in `dbsqlite/fvsqlite3.c`. |
+| 1 | 18284–18307 | C interface functions fsql3_open, close, errmsg, exec, prepare, step, finalize, colcnt, colname, coltype, colint, coldouble, colreal, coltext, colisnull … | V | All 21 names occur in `dbsqlite/fvsqlite3.c`. |
 
 ### 11.3 Database Input Processing
 
-Rmd lines 18315–18316. Status: *done*.
+Rmd lines 18308–18309. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18315 | Heading | D | — |
+| 1 | 18308 | Heading | D | — |
 
 #### 11.3.1 Input Workflow
 
-Rmd lines 18317–18328. Status: *done*.
+Rmd lines 18310–18321. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18319–18328 | Input workflow; substitution of %StandID% and other tokens | P | Earlier review (`OpenQuestions.md:1229-1230`): %FVSCase% is listed among the substitutions, but DBSPRSSQL inserts a leading blank and does not set KODE when it is the last token (statement fails), confirmed with a scratch build. |
+| 1 | 18312–18321 | Input workflow; substitution of %StandID% and other tokens | P | Earlier review (`OpenQuestions.md:1229-1230`): %FVSCase% is listed among the substitutions, but DBSPRSSQL inserts a leading blank and does not set KODE when it is the last token (statement fails), confirmed with a scratch build. |
 
 #### 11.3.2 Input Keywords
 
-Rmd lines 18329–18363. Status: *done*.
+Rmd lines 18322–18356. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18331–18363 | DSNIN, STANDSQL, TREESQL, SQLIN; %StandID% replaced by the stand identifier; one stand per query | V | Keywords in `dbsqlite/dbsin.f`; `dbsqlite/dbsprssql.f`. |
+| 1 | 18324–18356 | DSNIN, STANDSQL, TREESQL, SQLIN; %StandID% replaced by the stand identifier; one stand per query | V | Keywords in `dbsqlite/dbsin.f`; `dbsqlite/dbsprssql.f`. |
 
 #### 11.3.3 Column Name Mapping
 
-Rmd lines 18364–18402. Status: *done*.
+Rmd lines 18357–18395. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18366–18402 | Column name mapping table | V | Earlier audit (`OpenQuestions.md:1188`): names checked; three parallel names in one cell noted. |
+| 1 | 18359–18395 | Column name mapping table | V | Earlier audit (`OpenQuestions.md:1188`): names checked; three parallel names in one cell noted. |
 
 #### 11.3.4 Column Matching, Data Types, and Keyword Order
 
-Rmd lines 18403–18438. Status: *done*.
+Rmd lines 18396–18431. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18405–18438 | Column matching, data types and keyword order | V | Earlier mechanism audit (`OpenQuestions.md:1222-1230`); the Rmd follows the code where the guide differs. |
+| 1 | 18398–18431 | Column matching, data types and keyword order | V | Earlier mechanism audit (`OpenQuestions.md:1222-1230`); the Rmd follows the code where the guide differs. |
 
 ### 11.4 Database Output Processing
 
-Rmd lines 18439–18440. Status: *done*.
+Rmd lines 18432–18433. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18439 | Heading | D | — |
+| 1 | 18432 | Heading | D | — |
 
 #### 11.4.1 Output Workflow
 
-Rmd lines 18441–18453. Status: *done*.
+Rmd lines 18434–18446. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18443–18453 | Output workflow | V | Descriptive; DBSOPEN, DBSCASE. |
+| 1 | 18436–18446 | Output workflow | V | Descriptive; DBSOPEN, DBSCASE. |
 
 #### 11.4.2 Key Output Keywords
 
-Rmd lines 18454–18524. Status: *done*.
+Rmd lines 18447–18517. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18456–18524 | Output keywords (37 named: SUMMARY, TREELIDB, CUTLIDB, ATRTLIDB, COMPUTDB, CALBSTDB, FUELREDB, POTFIRDB, … VBCSUMDB) | V | All 37 occur in the DBSIN keyword table. |
-| 2 | 18501 | MISRPTS example lists FVS_DM_TreeList | P | The imperial `dbsqlite/dbsmis.f` creates only FVS_DM_Spp_Sum, FVS_DM_Stnd_Sum and FVS_DM_Sz_Sum; a DM tree list exists only in the metric variants, as FVS_DM_TreeList_Metric (`metric/dbsqlite/dbsmis.f:779-781`). |
+| 1 | 18449–18517 | Output keywords (37 named: SUMMARY, TREELIDB, CUTLIDB, ATRTLIDB, COMPUTDB, CALBSTDB, FUELREDB, POTFIRDB, … VBCSUMDB) | V | All 37 occur in the DBSIN keyword table. |
+| 2 | 18494 | MISRPTS example lists FVS_DM_TreeList | P | The imperial `dbsqlite/dbsmis.f` creates only FVS_DM_Spp_Sum, FVS_DM_Stnd_Sum and FVS_DM_Sz_Sum; a DM tree list exists only in the metric variants, as FVS_DM_TreeList_Metric (`metric/dbsqlite/dbsmis.f:779-781`). |
 
 #### 11.4.3 FVS_Summary Table Structure
 
-Rmd lines 18525–18551. Status: *done*.
+Rmd lines 18518–18544. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18527–18551 | FVS_Summary has 31 columns (CaseID … StkCls) with the stated types; FVS_Summary2 adds RmvCode | V | CREATE TABLE of `vdbsqlite/dbssumry.f`: 31 columns in the same order. |
+| 1 | 18520–18544 | FVS_Summary has 31 columns (CaseID … StkCls) with the stated types; FVS_Summary2 adds RmvCode | V | CREATE TABLE of `vdbsqlite/dbssumry.f`: 31 columns in the same order. |
 
 #### 11.4.4 FVS_TreeList Table Structure
 
-Rmd lines 18552–18581. Status: *done*.
+Rmd lines 18545–18574. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18554–18581 | FVS_TreeList 35 columns | V | Appendix C audit (`OpenQuestions.md:1193`): names and types from the CREATE TABLE statements. |
+| 1 | 18547–18574 | FVS_TreeList 35 columns | V | Appendix C audit (`OpenQuestions.md:1193`): names and types from the CREATE TABLE statements. |
 
 ### 11.5 Case Management and Run-Time Behavior
 
-Rmd lines 18582–18593. Status: *done*.
+Rmd lines 18575–18586. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18584–18593 | Case management and run-time behavior | V | Earlier mechanism audit (`OpenQuestions.md:1222-1242`). |
+| 1 | 18577–18586 | Case management and run-time behavior | V | Earlier mechanism audit (`OpenQuestions.md:1222-1242`). |
 
 #### 11.5.1 Cases and the FVS_Cases Table
 
-Rmd lines 18594–18633. Status: *done*.
+Rmd lines 18587–18626. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18596–18633 | Cases and FVS_Cases | V | `dbsqlite/dbscase.f`; earlier audit (the .KEY stripping concern is a code defect, recorded). |
+| 1 | 18589–18626 | Cases and FVS_Cases | V | `dbsqlite/dbscase.f`; earlier audit (the .KEY stripping concern is a code defect, recorded). |
 
 #### 11.5.2 Event Monitor Interaction
 
-Rmd lines 18634–18667. Status: *done*.
+Rmd lines 18627–18660. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18636–18667 | Event monitor interaction (DBSEXECSQL creates variables for unmatched columns; undefined tokens become NULL) | V | Earlier mechanism audit, scratch build of DBSPRSSQL. |
+| 1 | 18629–18660 | Event monitor interaction (DBSEXECSQL creates variables for unmatched columns; undefined tokens become NULL) | V | Earlier mechanism audit, scratch build of DBSPRSSQL. |
 
 #### 11.5.3 Stop and Restart
 
-Rmd lines 18668–18675. Status: *done*.
+Rmd lines 18661–18668. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18670–18675 | Stop and restart: DBSPPPUT/DBSPPGET | V | `pg/putstd.f:878`. |
+| 1 | 18663–18668 | Stop and restart: DBSPPPUT/DBSPPGET | V | `pg/putstd.f:878`. |
 
 #### 11.5.4 Releasing the Databases from an Interactive Session
 
-Rmd lines 18676–18700. Status: *done*.
+Rmd lines 18669–18693. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18678–18700 | Releasing the databases from an interactive session | V | Earlier audit (`OpenQuestions.md:1222`). |
+| 1 | 18671–18693 | Releasing the databases from an interactive session | V | Earlier audit (`OpenQuestions.md:1222`). |
 
 #### 11.5.5 Upgrading Existing Databases
 
-Rmd lines 18701–18708. Status: *done*.
+Rmd lines 18694–18701. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18703–18708 | Upgrading existing databases (SCuFt, Compute variables, LocationCode) | V | Earlier audit: upgrades exist only for these columns. |
+| 1 | 18696–18701 | Upgrading existing databases (SCuFt, Compute variables, LocationCode) | V | Earlier audit: upgrades exist only for these columns. |
 
 #### 11.5.6 The FVS_Error Table
 
-Rmd lines 18709–18712. Status: *done*.
+Rmd lines 18702–18705. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18711 | FVS_Error table | V | `dbsqlite/dbserror.f`. |
+| 1 | 18704 | FVS_Error table | V | `dbsqlite/dbserror.f`. |
 
 #### 11.5.7 Relationships among Tables
 
-Rmd lines 18713–18736. Status: *done*.
+Rmd lines 18706–18729. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18715–18736 | Relationships among tables (CaseID) | V | All tables carry CaseID (Appendix C audit). |
+| 1 | 18708–18729 | Relationships among tables (CaseID) | V | All tables carry CaseID (Appendix C audit). |
 
 ### 11.6 Practical Applications
 
-Rmd lines 18737–18738. Status: *done*.
+Rmd lines 18730–18731. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18737 | Heading | D | — |
+| 1 | 18730 | Heading | D | — |
 
 #### 11.6.1 Landscape-Scale Analysis
 
-Rmd lines 18739–18783. Status: *done*.
+Rmd lines 18732–18776. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
@@ -4060,7 +4060,7 @@ Rmd lines 18739–18783. Status: *done*.
 
 #### 11.6.2 Treatment Optimization
 
-Rmd lines 18784–18829. Status: *done*.
+Rmd lines 18777–18822. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
@@ -4068,7 +4068,7 @@ Rmd lines 18784–18829. Status: *done*.
 
 #### 11.6.3 GIS Integration Example
 
-Rmd lines 18830–18856. Status: *done*.
+Rmd lines 18823–18849. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
@@ -4076,7 +4076,7 @@ Rmd lines 18830–18856. Status: *done*.
 
 #### 11.6.4 Climate Change Scenario Analysis
 
-Rmd lines 18857–18890. Status: *done*.
+Rmd lines 18850–18883. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
@@ -4084,1640 +4084,1640 @@ Rmd lines 18857–18890. Status: *done*.
 
 ### 11.7 Technical Details and Troubleshooting
 
-Rmd lines 18891–18892. Status: *done*.
+Rmd lines 18884–18885. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18891 | Heading | D | — |
+| 1 | 18884 | Heading | D | — |
 
 #### 11.7.1 Transaction Management
 
-Rmd lines 18893–18904. Status: *done*.
+Rmd lines 18886–18897. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18895–18904 | Transactions with Begin; and Commit; | V | `dbsqlite/dbs_fiavbc_trls.f` and other output files. |
+| 1 | 18888–18897 | Transactions with Begin; and Commit; | V | `dbsqlite/dbs_fiavbc_trls.f` and other output files. |
 
 #### 11.7.2 UUID Generation
 
-Rmd lines 18905–18913. Status: *done*.
+Rmd lines 18898–18906. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18907–18913 | CaseID from uuidgen.f, 36 characters; "guarantees uniqueness" | P | `dbsqlite/uuidgen.f` makes a version 4 UUID from pseudo-random numbers, so a repeat is improbable, not impossible (`OpenQuestions.md:1237`). |
+| 1 | 18900–18906 | CaseID from uuidgen.f, 36 characters; "guarantees uniqueness" | P | `dbsqlite/uuidgen.f` makes a version 4 UUID from pseudo-random numbers, so a repeat is improbable, not impossible (`OpenQuestions.md:1237`). |
 
 #### 11.7.3 Metric Units Support
 
-Rmd lines 18914–18917. Status: *done*.
+Rmd lines 18907–18910. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18916 | In metric variants the table names end in _Metric and column names change | V | BC and ON compile `metric/dbsqlite` and `metric/vdbsqlite`, which create FVS_Summary_Metric, FVS_TreeList_Metric, FVS_CutList_Metric, FVS_Stats_Species_Metric, FVS_Regen_*_Metric, FVS_DM_*_Metric, … The note of `OpenQuestions.md:1189` that the code has no `_Metric` names is wrong (it searched only the imperial directories). |
+| 1 | 18909 | In metric variants the table names end in _Metric and column names change | V | BC and ON compile `metric/dbsqlite` and `metric/vdbsqlite`, which create FVS_Summary_Metric, FVS_TreeList_Metric, FVS_CutList_Metric, FVS_Stats_Species_Metric, FVS_Regen_*_Metric, FVS_DM_*_Metric, … The note of `OpenQuestions.md:1189` that the code has no `_Metric` names is wrong (it searched only the imperial directories). |
 
 #### 11.7.4 Platform-Specific Considerations
 
-Rmd lines 18918–18943. Status: *done*.
+Rmd lines 18911–18936. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18920–18943 | Platform-specific considerations | N | Not tested. |
+| 1 | 18913–18936 | Platform-specific considerations | N | Not tested. |
 
 #### 11.7.5 Common SQL Errors
 
-Rmd lines 18944–18965. Status: *done*.
+Rmd lines 18937–18958. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18946–18965 | Common SQL errors | N | Descriptive. |
+| 1 | 18939–18958 | Common SQL errors | N | Descriptive. |
 
 #### 11.7.6 Performance Optimization
 
-Rmd lines 18966–18993. Status: *done*.
+Rmd lines 18959–18986. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18968–18993 | Performance optimization | N | Descriptive. |
+| 1 | 18961–18986 | Performance optimization | N | Descriptive. |
 
 ### 11.8 References and Integration
 
-Rmd lines 18994–19008. Status: *done*.
+Rmd lines 18987–19001. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 18996–19008 | References | N | External. |
+| 1 | 18989–19001 | References | N | External. |
 
 ## 12 Fire and Fuels Extension
 
-Rmd lines 19009–19012. Status: *done*. The FFE chapter was written from the code in batches F1–F10 of the earlier review (`OpenQuestions.md:1252-1362`); 566 `ffe-*` facts and the other FFE facts hold.
+Rmd lines 19002–19005. Status: *done*. The FFE chapter was written from the code in batches F1–F10 of the earlier review (`OpenQuestions.md:1252-1362`); 566 `ffe-*` facts and the other FFE facts hold.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 19011 | Pointer paragraph | D | — |
-| 2 | 19009–21312 | Citations of the chapter | P | `ver/cites.py`: 677 citations; 120 use a short name with several candidates (fmcons.f, fmdout.f, fmfout.f …); one wrong path, `fire/base/gradd.f:122` (12.10.3). |
+| 1 | 19004 | Pointer paragraph | D | — |
+| 2 | 19002–21305 | Citations of the chapter | P | `ver/cites.py`: 677 citations; 120 use a short name with several candidates (fmcons.f, fmdout.f, fmfout.f …); one wrong path, `fire/base/gradd.f:122` (12.10.3). |
 
 ### 12.1 Overview
 
-Rmd lines 19013–19071. Status: *done*.
+Rmd lines 19006–19064. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 19015 | Compiled in all 25 variants (`fire/base/fmmain.f` in every source list) | V | 25 source lists. |
-| 2 | 19017–19020 | `fire/base/` 42 files; `fire/vbase/` 14; FOFEM 51 files in every variant; CFIM 12 files only in BC and ON; ak takes `fire/ie/fmcons.f`, `fmmois.f`, `fire/pn/fmsfall.f` | V | `ls` counts; `bin/FVSbc_sourceList.txt`, `bin/FVSon_sourceList.txt` (CFIM); `bin/FVSak_sourceList.txt`. |
-| 3 | 19022 | Canadian metric and `canada/fire/` files | V | Batch F1 (source lists). |
-| 4 | 19024 | LFMON false in FMINIT, true in FMIN; FMMAIN, FMSDIT, FMKILL return when false; FMATV | V | `fire/base/fminit.f:125`, `fire/base/fmin.f:137`, `fire/base/fmmain.f:52`. |
-| 5 | 19025–19071 | Routine table | V | Batch F1/F10 (all routines named; facts). |
+| 1 | 19008 | Compiled in all 25 variants (`fire/base/fmmain.f` in every source list) | V | 25 source lists. |
+| 2 | 19010–19013 | `fire/base/` 42 files; `fire/vbase/` 14; FOFEM 51 files in every variant; CFIM 12 files only in BC and ON; ak takes `fire/ie/fmcons.f`, `fmmois.f`, `fire/pn/fmsfall.f` | V | `ls` counts; `bin/FVSbc_sourceList.txt`, `bin/FVSon_sourceList.txt` (CFIM); `bin/FVSak_sourceList.txt`. |
+| 3 | 19015 | Canadian metric and `canada/fire/` files | V | Batch F1 (source lists). |
+| 4 | 19017 | LFMON false in FMINIT, true in FMIN; FMMAIN, FMSDIT, FMKILL return when false; FMATV | V | `fire/base/fminit.f:125`, `fire/base/fmin.f:137`, `fire/base/fmmain.f:52`. |
+| 5 | 19018–19064 | Routine table | V | Batch F1/F10 (all routines named; facts). |
 
 ### 12.2 Calls in the projection
 
-Rmd lines 19072–19113. Status: *done*.
+Rmd lines 19065–19106. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 19074–19113 | Calls of the base model into the extension; CUTS uses FMATV for YARDLOSS | V | Batch F1; `vbase/cuts.f:367`. |
+| 1 | 19067–19106 | Calls of the base model into the extension; CUTS uses FMATV for YARDLOSS | V | Batch F1; `vbase/cuts.f:367`. |
 
 ### 12.3 Sequence of the extension in a cycle
 
-Rmd lines 19114–19133. Status: *done*.
+Rmd lines 19107–19126. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 19116 | Order: FMSDIT (GRINCR), CUTS with FMSALV, FMSCUT, FMTREM, FMPRUN, growth and mortality, FMMAIN, FMKILL(1), pests, FMKILL(2) | V | `base/grincr.f:227`; `base/gradd.f:118-135`. |
-| 2 | 19118–19133 | FMSDIT and FMMAIN steps; FMKILL(1) | V | Batch F1 (`fire/base/fmmain.f`, `fmsdit.f`, `fmkill.f`); not reread in this pass. |
+| 1 | 19109 | Order: FMSDIT (GRINCR), CUTS with FMSALV, FMSCUT, FMTREM, FMPRUN, growth and mortality, FMMAIN, FMKILL(1), pests, FMKILL(2) | V | `base/grincr.f:227`; `base/gradd.f:118-135`. |
+| 2 | 19111–19126 | FMSDIT and FMMAIN steps; FMKILL(1) | V | Batch F1 (`fire/base/fmmain.f`, `fmsdit.f`, `fmkill.f`); not reread in this pass. |
 
 ### 12.4 Initialization and inputs
 
-Rmd lines 19134–19137. Status: *done*.
+Rmd lines 19127–19130. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 19134–19137 | Statements of the subsection (written from the code in FFE batch F2) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1274-1285` (read; facts). Not reread in this pass. |
+| 1 | 19127–19130 | Statements of the subsection (written from the code in FFE batch F2) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1274-1285` (read; facts). Not reread in this pass. |
 
 #### 12.4.1 Defaults of FMINIT
 
-Rmd lines 19138–19157. Status: *done*.
+Rmd lines 19131–19150. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 19138–19157 | Statements of the subsection (written from the code in FFE batch F2) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1274-1285` (read; facts). Not reread in this pass. |
+| 1 | 19131–19150 | Statements of the subsection (written from the code in FFE batch F2) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1274-1285` (read; facts). Not reread in this pass. |
 
 #### 12.4.2 Defaults of the variant, FMVINIT
 
-Rmd lines 19158–19222. Status: *done*.
+Rmd lines 19151–19215. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 19158–19222 | Statements of the subsection (written from the code in FFE batch F2) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1274-1285` (read; facts). Not reread in this pass. |
+| 1 | 19151–19215 | Statements of the subsection (written from the code in FFE batch F2) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1274-1285` (read; facts). Not reread in this pass. |
 
 #### 12.4.3 Keywords of the extension, FMIN
 
-Rmd lines 19223–19321. Status: *done*.
+Rmd lines 19216–19314. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 19223–19321 | Statements of the subsection (written from the code in FFE batch F2) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1274-1285` (read; facts). Not reread in this pass. |
+| 1 | 19216–19314 | Statements of the subsection (written from the code in FFE batch F2) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1274-1285` (read; facts). Not reread in this pass. |
 
 #### 12.4.4 Stored variables
 
-Rmd lines 19322–19422. Status: *done*.
+Rmd lines 19315–19415. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 19322–19422 | Statements of the subsection (written from the code in FFE batch F2) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1274-1285` (read; facts). Not reread in this pass. |
+| 1 | 19315–19415 | Statements of the subsection (written from the code in FFE batch F2) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1274-1285` (read; facts). Not reread in this pass. |
 
 ### 12.5 Live fuels
 
-Rmd lines 19423–19426. Status: *done*.
+Rmd lines 19416–19419. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 19423–19426 | Statements of the subsection (written from the code in FFE batch F3) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1286-1293` (FMCROWW 600 trees, FMCROWE 1,500, FMPOCR 300 stands run against ports). Not reread in this pass. |
+| 1 | 19416–19419 | Statements of the subsection (written from the code in FFE batch F3) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1286-1293` (FMCROWW 600 trees, FMCROWE 1,500, FMPOCR 300 stands run against ports). Not reread in this pass. |
 
 #### 12.5.1 Crown component weights
 
-Rmd lines 19427–19432. Status: *done*.
+Rmd lines 19420–19425. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 19427–19432 | Statements of the subsection (written from the code in FFE batch F3) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1286-1293` (FMCROWW 600 trees, FMCROWE 1,500, FMPOCR 300 stands run against ports). Not reread in this pass. |
+| 1 | 19420–19425 | Statements of the subsection (written from the code in FFE batch F3) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1286-1293` (FMCROWW 600 trees, FMCROWE 1,500, FMPOCR 300 stands run against ports). Not reread in this pass. |
 
 ##### 12.5.1.1 Western equations, FMCROWW
 
-Rmd lines 19433–19495. Status: *done*.
+Rmd lines 19426–19488. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 19433–19495 | Statements of the subsection (written from the code in FFE batch F3) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1286-1293` (FMCROWW 600 trees, FMCROWE 1,500, FMPOCR 300 stands run against ports). Not reread in this pass. |
+| 1 | 19426–19488 | Statements of the subsection (written from the code in FFE batch F3) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1286-1293` (FMCROWW 600 trees, FMCROWE 1,500, FMPOCR 300 stands run against ports). Not reread in this pass. |
 
 ##### 12.5.1.2 Eastern equations, FMCROWE
 
-Rmd lines 19496–19570. Status: *done*.
+Rmd lines 19489–19563. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 19496–19570 | Statements of the subsection (written from the code in FFE batch F3) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1286-1293` (FMCROWW 600 trees, FMCROWE 1,500, FMPOCR 300 stands run against ports). Not reread in this pass. |
+| 1 | 19489–19563 | Statements of the subsection (written from the code in FFE batch F3) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1286-1293` (FMCROWW 600 trees, FMCROWE 1,500, FMPOCR 300 stands run against ports). Not reread in this pass. |
 
 #### 12.5.2 Canopy fuel profile, canopy base height and canopy bulk density
 
-Rmd lines 19571–19629. Status: *done*.
+Rmd lines 19564–19622. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 19571–19629 | Statements of the subsection (written from the code in FFE batch F3) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1286-1293` (FMCROWW 600 trees, FMCROWE 1,500, FMPOCR 300 stands run against ports). Not reread in this pass. |
+| 1 | 19564–19622 | Statements of the subsection (written from the code in FFE batch F3) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1286-1293` (FMCROWW 600 trees, FMCROWE 1,500, FMPOCR 300 stands run against ports). Not reread in this pass. |
 
 #### 12.5.3 Crown lifting, litterfall and branch breakage
 
-Rmd lines 19630–19687. Status: *done*.
+Rmd lines 19623–19680. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 19630–19687 | Statements of the subsection (written from the code in FFE batch F3) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1286-1293` (FMCROWW 600 trees, FMCROWE 1,500, FMPOCR 300 stands run against ports). Not reread in this pass. |
+| 1 | 19623–19680 | Statements of the subsection (written from the code in FFE batch F3) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1286-1293` (FMCROWW 600 trees, FMCROWE 1,500, FMPOCR 300 stands run against ports). Not reread in this pass. |
 
 ### 12.6 Dead fuels
 
-Rmd lines 19688–19691. Status: *done*.
+Rmd lines 19681–19684. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 19688–19691 | Statements of the subsection (written from the code in FFE batch F4) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1294-1300` (FMCWD 60 cases, FMCADD 40 run against ports). Not reread in this pass. |
+| 1 | 19681–19684 | Statements of the subsection (written from the code in FFE batch F4) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1294-1300` (FMCWD 60 cases, FMCADD 40 run against ports). Not reread in this pass. |
 
 #### 12.6.1 Initial live and dead fuels, FMCBA
 
-Rmd lines 19692–19753. Status: *done*.
+Rmd lines 19685–19746. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 19692–19753 | Statements of the subsection (written from the code in FFE batch F4) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1294-1300` (FMCWD 60 cases, FMCADD 40 run against ports). Not reread in this pass. |
+| 1 | 19685–19746 | Statements of the subsection (written from the code in FFE batch F4) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1294-1300` (FMCWD 60 cases, FMCADD 40 run against ports). Not reread in this pass. |
 
 #### 12.6.2 Decay, duff and the change from hard to soft, FMCWD
 
-Rmd lines 19754–19814. Status: *done*.
+Rmd lines 19747–19807. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 19754–19814 | Statements of the subsection (written from the code in FFE batch F4) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1294-1300` (FMCWD 60 cases, FMCADD 40 run against ports). Not reread in this pass. |
+| 1 | 19747–19807 | Statements of the subsection (written from the code in FFE batch F4) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1294-1300` (FMCWD 60 cases, FMCADD 40 run against ports). Not reread in this pass. |
 
 #### 12.6.3 Moving fuel between classes, FUELMOVE and the activity fuels
 
-Rmd lines 19815–19850. Status: *done*.
+Rmd lines 19808–19843. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 19815–19850 | Statements of the subsection (written from the code in FFE batch F4) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1294-1300` (FMCWD 60 cases, FMCADD 40 run against ports). Not reread in this pass. |
+| 1 | 19808–19843 | Statements of the subsection (written from the code in FFE batch F4) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1294-1300` (FMCWD 60 cases, FMCADD 40 run against ports). Not reread in this pass. |
 
 ### 12.7 Snags
 
-Rmd lines 19851–19854. Status: *done*.
+Rmd lines 19844–19847. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 19851–19854 | Statements of the subsection (written from the code in FFE batch F5) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1301-1308` (FMSFALL 400, FMSNGHT 300, FMSNGDK 100, CWD1 300, FMSCRO 200 run against ports). Not reread in this pass. |
+| 1 | 19844–19847 | Statements of the subsection (written from the code in FFE batch F5) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1301-1308` (FMSFALL 400, FMSNGHT 300, FMSNGDK 100, CWD1 300, FMSCRO 200 run against ports). Not reread in this pass. |
 
 #### 12.7.1 The snag list and new snags, FMSSEE and FMSADD
 
-Rmd lines 19855–19900. Status: *done*.
+Rmd lines 19848–19893. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 19855–19900 | Statements of the subsection (written from the code in FFE batch F5) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1301-1308` (FMSFALL 400, FMSNGHT 300, FMSNGDK 100, CWD1 300, FMSCRO 200 run against ports). Not reread in this pass. |
+| 1 | 19848–19893 | Statements of the subsection (written from the code in FFE batch F5) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1301-1308` (FMSFALL 400, FMSNGHT 300, FMSNGDK 100, CWD1 300, FMSCRO 200 run against ports). Not reread in this pass. |
 
 #### 12.7.2 Annual change of the snags, FMSNAG
 
-Rmd lines 19901–20011. Status: *done*.
+Rmd lines 19894–20004. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 19901–20011 | Statements of the subsection (written from the code in FFE batch F5) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1301-1308` (FMSFALL 400, FMSNGHT 300, FMSNGDK 100, CWD1 300, FMSCRO 200 run against ports). Not reread in this pass. |
+| 1 | 19894–20004 | Statements of the subsection (written from the code in FFE batch F5) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1301-1308` (FMSFALL 400, FMSNGHT 300, FMSNGDK 100, CWD1 300, FMSCRO 200 run against ports). Not reread in this pass. |
 
 #### 12.7.3 Debris from falling and breaking snags, CWD1 and CWD2
 
-Rmd lines 20012–20044. Status: *done*.
+Rmd lines 20005–20037. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 20012–20044 | Statements of the subsection (written from the code in FFE batch F5) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1301-1308` (FMSFALL 400, FMSNGHT 300, FMSNGDK 100, CWD1 300, FMSCRO 200 run against ports). Not reread in this pass. |
+| 1 | 20005–20037 | Statements of the subsection (written from the code in FFE batch F5) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1301-1308` (FMSFALL 400, FMSNGHT 300, FMSNGDK 100, CWD1 300, FMSCRO 200 run against ports). Not reread in this pass. |
 
 #### 12.7.4 Crowns of snags, FMSCRO
 
-Rmd lines 20045–20068. Status: *done*.
+Rmd lines 20038–20061. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 20045–20068 | Statements of the subsection (written from the code in FFE batch F5) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1301-1308` (FMSFALL 400, FMSNGHT 300, FMSNGDK 100, CWD1 300, FMSCRO 200 run against ports). Not reread in this pass. |
+| 1 | 20038–20061 | Statements of the subsection (written from the code in FFE batch F5) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1301-1308` (FMSFALL 400, FMSNGHT 300, FMSNGDK 100, CWD1 300, FMSCRO 200 run against ports). Not reread in this pass. |
 
 ### 12.8 Treatments and the harvest interface
 
-Rmd lines 20069–20072. Status: *done*.
+Rmd lines 20062–20065. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 20069–20072 | Statements of the subsection (written from the code in FFE batch F6) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1309-1317` (read; FMSALV, FMSCUT, FMTRET, FMUSRFM need the option processor, not run). Not reread in this pass. |
+| 1 | 20062–20065 | Statements of the subsection (written from the code in FFE batch F6) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1309-1317` (read; FMSALV, FMSCUT, FMTRET, FMUSRFM need the option processor, not run). Not reread in this pass. |
 
 #### 12.8.1 Salvage of snags, FMSALV
 
-Rmd lines 20073–20112. Status: *done*.
+Rmd lines 20066–20105. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 20073–20112 | Statements of the subsection (written from the code in FFE batch F6) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1309-1317` (read; FMSALV, FMSCUT, FMTRET, FMUSRFM need the option processor, not run). Not reread in this pass. |
+| 1 | 20066–20105 | Statements of the subsection (written from the code in FFE batch F6) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1309-1317` (read; FMSALV, FMSCUT, FMTRET, FMUSRFM need the option processor, not run). Not reread in this pass. |
 
 #### 12.8.2 Cut trees, removed crowns and pruning, FMSCUT, FMTREM and FMPRUN
 
-Rmd lines 20113–20157. Status: *done*.
+Rmd lines 20106–20150. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 20113–20157 | Statements of the subsection (written from the code in FFE batch F6) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1309-1317` (read; FMSALV, FMSCUT, FMTRET, FMUSRFM need the option processor, not run). Not reread in this pass. |
+| 1 | 20106–20150 | Statements of the subsection (written from the code in FFE batch F6) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1309-1317` (read; FMSALV, FMSCUT, FMTRET, FMUSRFM need the option processor, not run). Not reread in this pass. |
 
 #### 12.8.3 Pile and jackpot burns and the treatment of the fuels, FMTRET and FMUSRFM
 
-Rmd lines 20158–20185. Status: *done*.
+Rmd lines 20151–20178. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 20158–20185 | Statements of the subsection (written from the code in FFE batch F6) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1309-1317` (read; FMSALV, FMSCUT, FMTRET, FMUSRFM need the option processor, not run). Not reread in this pass. |
+| 1 | 20151–20178 | Statements of the subsection (written from the code in FFE batch F6) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1309-1317` (read; FMSALV, FMSCUT, FMTRET, FMUSRFM need the option processor, not run). Not reread in this pass. |
 
 #### 12.8.4 Tree records of the extension, FMTRIP, FMCMPR and FMTDEL
 
-Rmd lines 20186–20193. Status: *done*.
+Rmd lines 20179–20186. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 20186–20193 | Statements of the subsection (written from the code in FFE batch F6) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1309-1317` (read; FMSALV, FMSCUT, FMTRET, FMUSRFM need the option processor, not run). Not reread in this pass. |
+| 1 | 20179–20186 | Statements of the subsection (written from the code in FFE batch F6) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1309-1317` (read; FMSALV, FMSCUT, FMTRET, FMUSRFM need the option processor, not run). Not reread in this pass. |
 
 ### 12.9 Fire behavior
 
-Rmd lines 20194–20197. Status: *done*.
+Rmd lines 20187–20190. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 20194–20197 | Statements of the subsection (written from the code in FFE batch F7) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1318-1331` (FMFINT with FMGFMV and the other fire behavior routines run against ports). Not reread in this pass. |
+| 1 | 20187–20190 | Statements of the subsection (written from the code in FFE batch F7) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1318-1331` (FMFINT with FMGFMV and the other fire behavior routines run against ports). Not reread in this pass. |
 
 #### 12.9.1 Sequence of the calculation
 
-Rmd lines 20198–20214. Status: *done*.
+Rmd lines 20191–20207. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 20198–20214 | Statements of the subsection (written from the code in FFE batch F7) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1318-1331` (FMFINT with FMGFMV and the other fire behavior routines run against ports). Not reread in this pass. |
+| 1 | 20191–20207 | Statements of the subsection (written from the code in FFE batch F7) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1318-1331` (FMFINT with FMGFMV and the other fire behavior routines run against ports). Not reread in this pass. |
 
 #### 12.9.2 Keywords of the fire
 
-Rmd lines 20215–20245. Status: *done*.
+Rmd lines 20208–20238. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 20215–20245 | Statements of the subsection (written from the code in FFE batch F7) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1318-1331` (FMFINT with FMGFMV and the other fire behavior routines run against ports). Not reread in this pass. |
+| 1 | 20208–20238 | Statements of the subsection (written from the code in FFE batch F7) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1318-1331` (FMFINT with FMGFMV and the other fire behavior routines run against ports). Not reread in this pass. |
 
 #### 12.9.3 Wind and moisture
 
-Rmd lines 20246–20292. Status: *done*.
+Rmd lines 20239–20285. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 20246–20292 | Statements of the subsection (written from the code in FFE batch F7) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1318-1331` (FMFINT with FMGFMV and the other fire behavior routines run against ports). Not reread in this pass. |
-| 2 | 20262–20292 | Six FMMOIS versions and their variants (ie 12, ws 4, ut 3, ls 2, sn 2, ne 1); the four presets of `fire/ie/fmmois.f` (4/4/5/10/15/70/70; 8/8/10/15/50/110/110; 12/12/14/25/125/150/150; 16/16/18/50/200/150/150 percent) | V | Checked in this pass: source-list counts (`fire/ie/fmmois.f` also in HI); `fire/ie/fmmois.f:55-93`. |
+| 1 | 20239–20285 | Statements of the subsection (written from the code in FFE batch F7) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1318-1331` (FMFINT with FMGFMV and the other fire behavior routines run against ports). Not reread in this pass. |
+| 2 | 20255–20285 | Six FMMOIS versions and their variants (ie 12, ws 4, ut 3, ls 2, sn 2, ne 1); the four presets of `fire/ie/fmmois.f` (4/4/5/10/15/70/70; 8/8/10/15/50/110/110; 12/12/14/25/125/150/150; 16/16/18/50/200/150/150 percent) | V | Checked in this pass: source-list counts (`fire/ie/fmmois.f` also in HI); `fire/ie/fmmois.f:55-93`. |
 
 #### 12.9.4 Selection of the fuel model
 
-Rmd lines 20293–20479. Status: *done*.
+Rmd lines 20286–20472. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 20293–20479 | Statements of the subsection (written from the code in FFE batch F7) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1318-1331` (FMFINT with FMGFMV and the other fire behavior routines run against ports). Not reread in this pass. |
+| 1 | 20286–20472 | Statements of the subsection (written from the code in FFE batch F7) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1318-1331` (FMFINT with FMGFMV and the other fire behavior routines run against ports). Not reread in this pass. |
 
 #### 12.9.5 Surface fire, FMFINT
 
-Rmd lines 20480–20669. Status: *done*.
+Rmd lines 20473–20662. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 20480–20669 | Statements of the subsection (written from the code in FFE batch F7) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1318-1331` (FMFINT with FMGFMV and the other fire behavior routines run against ports). Not reread in this pass. |
+| 1 | 20473–20662 | Statements of the subsection (written from the code in FFE batch F7) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1318-1331` (FMFINT with FMGFMV and the other fire behavior routines run against ports). Not reread in this pass. |
 
 #### 12.9.6 Crown fire, FMCFIR
 
-Rmd lines 20670–20765. Status: *done*.
+Rmd lines 20663–20758. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 20670–20765 | Statements of the subsection (written from the code in FFE batch F7) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1318-1331` (FMFINT with FMGFMV and the other fire behavior routines run against ports). Not reread in this pass. |
+| 1 | 20663–20758 | Statements of the subsection (written from the code in FFE batch F7) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1318-1331` (FMFINT with FMGFMV and the other fire behavior routines run against ports). Not reread in this pass. |
 
 #### 12.9.7 Flame length and scorch height
 
-Rmd lines 20766–20804. Status: *done*.
+Rmd lines 20759–20797. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 20766–20804 | Statements of the subsection (written from the code in FFE batch F7) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1318-1331` (FMFINT with FMGFMV and the other fire behavior routines run against ports). Not reread in this pass. |
-| 2 | 20770–20804 | Scorch height {12.9.7.1} (κ1/(κ2 − T)·I^(7/6)/(I + FWIND³)^(1/2), I = BYRAM/60); crown-fire intensity and flame {12.9.7.2} (heat of the canopy fuel and the surface and crown flame relations) | V | Checked in this pass: `fire/vbase/fmburn.f:470-472`, `540-542`. (The bounds MAXINT and MININT at `554-555` use another constant than FLT; recorded in OpenQuestions.md section 10.) |
+| 1 | 20759–20797 | Statements of the subsection (written from the code in FFE batch F7) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1318-1331` (FMFINT with FMGFMV and the other fire behavior routines run against ports). Not reread in this pass. |
+| 2 | 20763–20797 | Scorch height {12.9.7.1} (κ1/(κ2 − T)·I^(7/6)/(I + FWIND³)^(1/2), I = BYRAM/60); crown-fire intensity and flame {12.9.7.2} (heat of the canopy fuel and the surface and crown flame relations) | V | Checked in this pass: `fire/vbase/fmburn.f:470-472`, `540-542`. (The bounds MAXINT and MININT at `554-555` use another constant than FLT; recorded in OpenQuestions.md section 10.) |
 
 #### 12.9.8 Potential fire, FMPOFL
 
-Rmd lines 20805–20830. Status: *done*.
+Rmd lines 20798–20823. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 20805–20830 | Statements of the subsection (written from the code in FFE batch F7) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1318-1331` (FMFINT with FMGFMV and the other fire behavior routines run against ports). Not reread in this pass. |
+| 1 | 20798–20823 | Statements of the subsection (written from the code in FFE batch F7) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1318-1331` (FMFINT with FMGFMV and the other fire behavior routines run against ports). Not reread in this pass. |
 
 #### 12.9.9 Crown fire model of the Canadian variants
 
-Rmd lines 20831–20867. Status: *done*.
+Rmd lines 20824–20860. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 20831–20867 | Statements of the subsection (written from the code in FFE batch F7) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1318-1331` (FMFINT with FMGFMV and the other fire behavior routines run against ports). Not reread in this pass. |
+| 1 | 20824–20860 | Statements of the subsection (written from the code in FFE batch F7) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1318-1331` (FMFINT with FMGFMV and the other fire behavior routines run against ports). Not reread in this pass. |
 
 ### 12.10 Fire effects
 
-Rmd lines 20868–20871. Status: *done*.
+Rmd lines 20861–20864. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 20868–20871 | Statements of the subsection (written from the code in FFE batch F8) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1332-1341` (FMEFF with FMBRKT for several variants and FMCONS run against ports). Not reread in this pass. |
+| 1 | 20861–20864 | Statements of the subsection (written from the code in FFE batch F8) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1332-1341` (FMEFF with FMBRKT for several variants and FMCONS run against ports). Not reread in this pass. |
 
 #### 12.10.1 Mortality of the trees and burning of the crowns, FMEFF
 
-Rmd lines 20872–20998. Status: *done*.
+Rmd lines 20865–20991. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 20872–20998 | Statements of the subsection (written from the code in FFE batch F8) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1332-1341` (FMEFF with FMBRKT for several variants and FMCONS run against ports). Not reread in this pass. |
+| 1 | 20865–20991 | Statements of the subsection (written from the code in FFE batch F8) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1332-1341` (FMEFF with FMBRKT for several variants and FMCONS run against ports). Not reread in this pass. |
 
 #### 12.10.2 Bark thickness, FMBRKT
 
-Rmd lines 20999–21015. Status: *done*.
+Rmd lines 20992–21008. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 20999–21015 | Statements of the subsection (written from the code in FFE batch F8) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1332-1341` (FMEFF with FMBRKT for several variants and FMCONS run against ports). Not reread in this pass. |
-| 2 | 21001–21007 | FMBRKT: own file per variant, 24 named in the source lists; BT = DBH·B1(ISP) in 19 variants and B1(EQNUM(ISP)) in cs, ls, ne, on and sn | V | Checked in this pass: 24 distinct `fmbrkt.f` files plus `hi/fmbrkt.f` (HI, excluded by decision); EQNUM appears only in the cs, ls, ne, sn and `canada/fire/on` files; `fire/ie/fmbrkt.f:45`, `fire/sn/fmbrkt.f:118`. |
+| 1 | 20992–21008 | Statements of the subsection (written from the code in FFE batch F8) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1332-1341` (FMEFF with FMBRKT for several variants and FMCONS run against ports). Not reread in this pass. |
+| 2 | 20994–21000 | FMBRKT: own file per variant, 24 named in the source lists; BT = DBH·B1(ISP) in 19 variants and B1(EQNUM(ISP)) in cs, ls, ne, on and sn | V | Checked in this pass: 24 distinct `fmbrkt.f` files plus `hi/fmbrkt.f` (HI, excluded by decision); EQNUM appears only in the cs, ls, ne, sn and `canada/fire/on` files; `fire/ie/fmbrkt.f:45`, `fire/sn/fmbrkt.f:118`. |
 
 #### 12.10.3 Reconciliation with the base model, FMKILL
 
-Rmd lines 21016–21026. Status: *done*.
+Rmd lines 21009–21019. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 21016–21026 | Statements of the subsection (written from the code in FFE batch F8) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1332-1341` (FMEFF with FMBRKT for several variants and FMCONS run against ports). Not reread in this pass. |
-| 2 | 21018 | FMKILL called twice by GRADD (`fire/base/gradd.f:122`, `135`); ICALL 1: FIRKIL ≤ PROB, ESTUMP, WK2 ≥ FIRKIL, ICR = −FMICR when FMICR < abs(ICR) | P | Checked in this pass: `fire/base/fmkill.f:75`, `79-80`, `86`, `92-94` match, and the calls are at lines 122 and 135, but of `base/gradd.f`; there is no `fire/base/gradd.f` (citation path error). |
+| 1 | 21009–21019 | Statements of the subsection (written from the code in FFE batch F8) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1332-1341` (FMEFF with FMBRKT for several variants and FMCONS run against ports). Not reread in this pass. |
+| 2 | 21011 | FMKILL called twice by GRADD (`fire/base/gradd.f:122`, `135`); ICALL 1: FIRKIL ≤ PROB, ESTUMP, WK2 ≥ FIRKIL, ICR = −FMICR when FMICR < abs(ICR) | P | Checked in this pass: `fire/base/fmkill.f:75`, `79-80`, `86`, `92-94` match, and the calls are at lines 122 and 135, but of `base/gradd.f`; there is no `fire/base/gradd.f` (citation path error). |
 
 #### 12.10.4 Fuel consumption, smoke and mineral soil, FMCONS
 
-Rmd lines 21027–21116. Status: *done*.
+Rmd lines 21020–21109. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 21027–21116 | Statements of the subsection (written from the code in FFE batch F8) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1332-1341` (FMEFF with FMBRKT for several variants and FMCONS run against ports). Not reread in this pass. |
+| 1 | 21020–21109 | Statements of the subsection (written from the code in FFE batch F8) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1332-1341` (FMEFF with FMBRKT for several variants and FMCONS run against ports). Not reread in this pass. |
 
 #### 12.10.5 Soil heating, FMSOILHEAT and FOFEM
 
-Rmd lines 21117–21131. Status: *done*.
+Rmd lines 21110–21124. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 21117–21131 | Statements of the subsection (written from the code in FFE batch F8) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1332-1341` (FMEFF with FMBRKT for several variants and FMCONS run against ports). Not reread in this pass. |
+| 1 | 21110–21124 | Statements of the subsection (written from the code in FFE batch F8) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1332-1341` (FMEFF with FMBRKT for several variants and FMCONS run against ports). Not reread in this pass. |
 
 ### 12.11 Carbon
 
-Rmd lines 21132–21135. Status: *done*.
+Rmd lines 21125–21128. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 21132–21135 | Statements of the subsection (written from the code in FFE batch F9) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1342-1349` (FMCBIO with FMCRBOUT and FMCHRVOUT, 300 cases, run against ports). Not reread in this pass. |
+| 1 | 21125–21128 | Statements of the subsection (written from the code in FFE batch F9) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1342-1349` (FMCBIO with FMCRBOUT and FMCHRVOUT, 300 cases, run against ports). Not reread in this pass. |
 
 #### 12.11.1 Biomass of the trees, FMCBIO
 
-Rmd lines 21136–21155. Status: *done*.
+Rmd lines 21129–21148. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 21136–21155 | Statements of the subsection (written from the code in FFE batch F9) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1342-1349` (FMCBIO with FMCRBOUT and FMCHRVOUT, 300 cases, run against ports). Not reread in this pass. |
-| 2 | 21138–21155 | FMCBIO {12.11.1.1}: ABIO from b0 + b1 ln Dcm (group IGRP); RBIO and MBIO ratios (group JGRP); MBIO only at DBH ≥ DBHMIN; 2.5 cm rule; kg to tons; callers FMCRBOUT, FMSCUT, FMSADD | V | Checked in this pass: `fire/base/fmcbio.f:72-101`; callers by grep. |
+| 1 | 21129–21148 | Statements of the subsection (written from the code in FFE batch F9) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1342-1349` (FMCBIO with FMCRBOUT and FMCHRVOUT, 300 cases, run against ports). Not reread in this pass. |
+| 2 | 21131–21148 | FMCBIO {12.11.1.1}: ABIO from b0 + b1 ln Dcm (group IGRP); RBIO and MBIO ratios (group JGRP); MBIO only at DBH ≥ DBHMIN; 2.5 cm rule; kg to tons; callers FMCRBOUT, FMSCUT, FMSADD | V | Checked in this pass: `fire/base/fmcbio.f:72-101`; callers by grep. |
 
 #### 12.11.2 Pools and the stand carbon report, FMDOUT and FMCRBOUT
 
-Rmd lines 21156–21195. Status: *done*.
+Rmd lines 21149–21188. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 21156–21195 | Statements of the subsection (written from the code in FFE batch F9) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1342-1349` (FMCBIO with FMCRBOUT and FMCHRVOUT, 300 cases, run against ports). Not reread in this pass. |
+| 1 | 21149–21188 | Statements of the subsection (written from the code in FFE batch F9) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1342-1349` (FMCBIO with FMCRBOUT and FMCHRVOUT, 300 cases, run against ports). Not reread in this pass. |
 
 #### 12.11.3 Carbon of the harvested products, FMCHRVOUT
 
-Rmd lines 21196–21215. Status: *done*.
+Rmd lines 21189–21208. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 21196–21215 | Statements of the subsection (written from the code in FFE batch F9) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1342-1349` (FMCBIO with FMCRBOUT and FMCHRVOUT, 300 cases, run against ports). Not reread in this pass. |
+| 1 | 21189–21208 | Statements of the subsection (written from the code in FFE batch F9) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1342-1349` (FMCBIO with FMCRBOUT and FMCHRVOUT, 300 cases, run against ports). Not reread in this pass. |
 
 ### 12.12 Reports and Event Monitor variables
 
-Rmd lines 21216–21217. Status: *done*.
+Rmd lines 21209–21210. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 21216–21217 | Statements of the subsection (written from the code in FFE batch F9) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1342-1349` (FMCBIO with FMCRBOUT and FMCHRVOUT, 300 cases, run against ports). Not reread in this pass. |
+| 1 | 21209–21210 | Statements of the subsection (written from the code in FFE batch F9) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1342-1349` (FMCBIO with FMCRBOUT and FMCHRVOUT, 300 cases, run against ports). Not reread in this pass. |
 
 #### 12.12.1 Reports
 
-Rmd lines 21218–21256. Status: *done*.
+Rmd lines 21211–21249. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 21218–21256 | Statements of the subsection (written from the code in FFE batch F9) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1342-1349` (FMCBIO with FMCRBOUT and FMCHRVOUT, 300 cases, run against ports). Not reread in this pass. |
+| 1 | 21211–21249 | Statements of the subsection (written from the code in FFE batch F9) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1342-1349` (FMCBIO with FMCRBOUT and FMCHRVOUT, 300 cases, run against ports). Not reread in this pass. |
 
 #### 12.12.2 Event Monitor variables and functions
 
-Rmd lines 21257–21312. Status: *done*.
+Rmd lines 21250–21305. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 21257–21312 | Statements of the subsection (written from the code in FFE batch F9) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1342-1349` (FMCBIO with FMCRBOUT and FMCHRVOUT, 300 cases, run against ports). Not reread in this pass. |
+| 1 | 21250–21305 | Statements of the subsection (written from the code in FFE batch F9) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1342-1349` (FMCBIO with FMCRBOUT and FMCHRVOUT, 300 cases, run against ports). Not reread in this pass. |
 
 ## 13 Economics Extension
 
-Rmd lines 21313–21316. Status: *done*.
+Rmd lines 21306–21309. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 21315 | Pointer paragraph | D | — |
-| 2 | 21313–21812 | Citations of the chapter | V | `ver/cites.py`: 168 citations, all resolve. |
+| 1 | 21308 | Pointer paragraph | D | — |
+| 2 | 21306–21805 | Citations of the chapter | V | `ver/cites.py`: 168 citations, all resolve. |
 
 ### 13.1 Overview
 
-Rmd lines 21317–21348. Status: *done*.
+Rmd lines 21310–21341. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 21319 | Files in the source lists of 23 variants (22 named); BC and ON link `base/execon.f` | V | `econ/eccalc.f` is in 23 source lists (the 22 named and HI, whose name was removed by decision; the count keeps it); `bin/FVSbc_sourceList.txt:173`, `bin/FVSon_sourceList.txt:191`. |
-| 2 | 21321–21345 | File table; ECNCOM and ECNCOMSAVES; option routines | V | Files exist (`econ/*.f`, `pg/ecnput.f`, `pg/ecnget.f`, `base/execon.f`). |
-| 3 | 21347 | CHEAPO sets LECON; ECVOLS, ECREMS, ECOUT, ECEND, ECLBL in `base/ecvols.f` | V | `vbase/disply.f:400`, `416`; see 5.1.1. |
+| 1 | 21312 | Files in the source lists of 23 variants (22 named); BC and ON link `base/execon.f` | V | `econ/eccalc.f` is in 23 source lists (the 22 named and HI, whose name was removed by decision; the count keeps it); `bin/FVSbc_sourceList.txt:173`, `bin/FVSon_sourceList.txt:191`. |
+| 2 | 21314–21338 | File table; ECNCOM and ECNCOMSAVES; option routines | V | Files exist (`econ/*.f`, `pg/ecnput.f`, `pg/ecnget.f`, `base/execon.f`). |
+| 3 | 21340 | CHEAPO sets LECON; ECVOLS, ECREMS, ECOUT, ECEND, ECLBL in `base/ecvols.f` | V | `vbase/disply.f:400`, `416`; see 5.1.1. |
 
 ### 13.2 Calls in the projection
 
-Rmd lines 21349–21381. Status: *done*.
+Rmd lines 21342–21374. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 21351–21379 | Call sites: ECINIT `vbase/initre.f:195`; ECIN `4161`; ECSETP `base/fvs.f:148`; ECSTATUS `base/grincr.f:273`, `370`; getIsPretendActive `vbase/cuts.f:381`; ECHARV `vbase/cuts.f:1673`; ECCALC `base/gradd.f:239`; ECNPUT/ECNGET `pg/putstd.f:873`, `pg/getstd.f` | V | Each line holds the stated call (checked in this pass). |
-| 2 | 21380 | Order in a cycle; ECVOL tests isEconToBe | V | Call order above; `econ/ecvol.f:40` (not reread). |
+| 1 | 21344–21372 | Call sites: ECINIT `vbase/initre.f:195`; ECIN `4161`; ECSETP `base/fvs.f:148`; ECSTATUS `base/grincr.f:273`, `370`; getIsPretendActive `vbase/cuts.f:381`; ECHARV `vbase/cuts.f:1673`; ECCALC `base/gradd.f:239`; ECNPUT/ECNGET `pg/putstd.f:873`, `pg/getstd.f` | V | Each line holds the stated call (checked in this pass). |
+| 2 | 21373 | Order in a cycle; ECVOL tests isEconToBe | V | Call order above; `econ/ecvol.f:40` (not reread). |
 
 ### 13.3 Keywords and stored inputs
 
-Rmd lines 21382–21413. Status: *done*.
+Rmd lines 21375–21406. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 21382–21413 | Statements of the subsection | V | Economics chapter review (`OpenQuestions.md:1445-1456`): statements read from `econ/`; computePV, computePNV, calcAppreAmt, calcAppreSev and computeIRR compiled and compared with the chapter's equations on 400 random inputs each (within 0.05 percent); the extension was not run. Not reread in this pass. |
+| 1 | 21375–21406 | Statements of the subsection | V | Economics chapter review (`OpenQuestions.md:1445-1456`): statements read from `econ/`; computePV, computePNV, calcAppreAmt, calcAppreSev and computeIRR compiled and compared with the chapter's equations on 400 random inputs each (within 0.05 percent); the extension was not run. Not reread in this pass. |
 
 #### 13.3.1 Units of measure and rate changes
 
-Rmd lines 21414–21442. Status: *done*.
+Rmd lines 21407–21435. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 21414–21442 | Statements of the subsection | V | Economics chapter review (`OpenQuestions.md:1445-1456`): statements read from `econ/`; computePV, computePNV, calcAppreAmt, calcAppreSev and computeIRR compiled and compared with the chapter's equations on 400 random inputs each (within 0.05 percent); the extension was not run. Not reread in this pass. |
-| 2 | 21419–21426 | Units of measure: codes 1–7 (TPA, BF_1000, FT3_100, BF_1000_LOG, FT3_100_LOG, PER_ACRE, TPA_1000) and their echo labels | V | Checked in this pass: `common/ECNCOM.F77:12-20`. |
+| 1 | 21407–21435 | Statements of the subsection | V | Economics chapter review (`OpenQuestions.md:1445-1456`): statements read from `econ/`; computePV, computePNV, calcAppreAmt, calcAppreSev and computeIRR compiled and compared with the chapter's equations on 400 random inputs each (within 0.05 percent); the extension was not run. Not reread in this pass. |
+| 2 | 21412–21419 | Units of measure: codes 1–7 (TPA, BF_1000, FT3_100, BF_1000_LOG, FT3_100_LOG, PER_ACRE, TPA_1000) and their echo labels | V | Checked in this pass: `common/ECNCOM.F77:12-20`. |
 
 ### 13.4 Start of the analysis and the pretend mode
 
-Rmd lines 21443–21466. Status: *done*.
+Rmd lines 21436–21459. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 21443–21466 | Statements of the subsection | V | Economics chapter review (`OpenQuestions.md:1445-1456`): statements read from `econ/`; computePV, computePNV, calcAppreAmt, calcAppreSev and computeIRR compiled and compared with the chapter's equations on 400 random inputs each (within 0.05 percent); the extension was not run. Not reread in this pass. |
+| 1 | 21436–21459 | Statements of the subsection | V | Economics chapter review (`OpenQuestions.md:1445-1456`): statements read from `econ/`; computePV, computePNV, calcAppreAmt, calcAppreSev and computeIRR compiled and compared with the chapter's equations on 400 random inputs each (within 0.05 percent); the extension was not run. Not reread in this pass. |
 
 ### 13.5 Harvest accumulation
 
-Rmd lines 21467–21526. Status: *done*.
+Rmd lines 21460–21519. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 21467–21526 | Statements of the subsection | V | Economics chapter review (`OpenQuestions.md:1445-1456`): statements read from `econ/`; computePV, computePNV, calcAppreAmt, calcAppreSev and computeIRR compiled and compared with the chapter's equations on 400 random inputs each (within 0.05 percent); the extension was not run. Not reread in this pass. |
+| 1 | 21460–21519 | Statements of the subsection | V | Economics chapter review (`OpenQuestions.md:1445-1456`): statements read from `econ/`; computePV, computePNV, calcAppreAmt, calcAppreSev and computeIRR compiled and compared with the chapter's equations on 400 random inputs each (within 0.05 percent); the extension was not run. Not reread in this pass. |
 
 ### 13.6 Costs and revenues
 
-Rmd lines 21527–21528. Status: *done*.
+Rmd lines 21520–21521. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 21527–21528 | Statements of the subsection | V | Economics chapter review (`OpenQuestions.md:1445-1456`): statements read from `econ/`; computePV, computePNV, calcAppreAmt, calcAppreSev and computeIRR compiled and compared with the chapter's equations on 400 random inputs each (within 0.05 percent); the extension was not run. Not reread in this pass. |
+| 1 | 21520–21521 | Statements of the subsection | V | Economics chapter review (`OpenQuestions.md:1445-1456`): statements read from `econ/`; computePV, computePNV, calcAppreAmt, calcAppreSev and computeIRR compiled and compared with the chapter's equations on 400 random inputs each (within 0.05 percent); the extension was not run. Not reread in this pass. |
 
 #### 13.6.1 Appreciation of an amount
 
-Rmd lines 21529–21548. Status: *done*.
+Rmd lines 21522–21541. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 21529–21548 | Statements of the subsection | V | Economics chapter review (`OpenQuestions.md:1445-1456`): statements read from `econ/`; computePV, computePNV, calcAppreAmt, calcAppreSev and computeIRR compiled and compared with the chapter's equations on 400 random inputs each (within 0.05 percent); the extension was not run. Not reread in this pass. |
+| 1 | 21522–21541 | Statements of the subsection | V | Economics chapter review (`OpenQuestions.md:1445-1456`): statements read from `econ/`; computePV, computePNV, calcAppreAmt, calcAppreSev and computeIRR compiled and compared with the chapter's equations on 400 random inputs each (within 0.05 percent); the extension was not run. Not reread in this pass. |
 
 #### 13.6.2 Thinning costs and harvest revenue
 
-Rmd lines 21549–21597. Status: *done*.
+Rmd lines 21542–21590. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 21549–21597 | Statements of the subsection | V | Economics chapter review (`OpenQuestions.md:1445-1456`): statements read from `econ/`; computePV, computePNV, calcAppreAmt, calcAppreSev and computeIRR compiled and compared with the chapter's equations on 400 random inputs each (within 0.05 percent); the extension was not run. Not reread in this pass. |
+| 1 | 21542–21590 | Statements of the subsection | V | Economics chapter review (`OpenQuestions.md:1445-1456`): statements read from `econ/`; computePV, computePNV, calcAppreAmt, calcAppreSev and computeIRR compiled and compared with the chapter's equations on 400 random inputs each (within 0.05 percent); the extension was not run. Not reread in this pass. |
 
 #### 13.6.3 Annual, special and establishment items
 
-Rmd lines 21598–21605. Status: *done*.
+Rmd lines 21591–21598. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 21598–21605 | Statements of the subsection | V | Economics chapter review (`OpenQuestions.md:1445-1456`): statements read from `econ/`; computePV, computePNV, calcAppreAmt, calcAppreSev and computeIRR compiled and compared with the chapter's equations on 400 random inputs each (within 0.05 percent); the extension was not run. Not reread in this pass. |
+| 1 | 21591–21598 | Statements of the subsection | V | Economics chapter review (`OpenQuestions.md:1445-1456`): statements read from `econ/`; computePV, computePNV, calcAppreAmt, calcAppreSev and computeIRR compiled and compared with the chapter's equations on 400 random inputs each (within 0.05 percent); the extension was not run. Not reread in this pass. |
 
 ### 13.7 Economic measures
 
-Rmd lines 21606–21607. Status: *done*.
+Rmd lines 21599–21600. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 21606–21607 | Statements of the subsection | V | Economics chapter review (`OpenQuestions.md:1445-1456`): statements read from `econ/`; computePV, computePNV, calcAppreAmt, calcAppreSev and computeIRR compiled and compared with the chapter's equations on 400 random inputs each (within 0.05 percent); the extension was not run. Not reread in this pass. |
+| 1 | 21599–21600 | Statements of the subsection | V | Economics chapter review (`OpenQuestions.md:1445-1456`): statements read from `econ/`; computePV, computePNV, calcAppreAmt, calcAppreSev and computeIRR compiled and compared with the chapter's equations on 400 random inputs each (within 0.05 percent); the extension was not run. Not reread in this pass. |
 
 #### 13.7.1 Present value and net present value
 
-Rmd lines 21608–21638. Status: *done*.
+Rmd lines 21601–21631. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 21608–21638 | Statements of the subsection | V | Economics chapter review (`OpenQuestions.md:1445-1456`): statements read from `econ/`; computePV, computePNV, calcAppreAmt, calcAppreSev and computeIRR compiled and compared with the chapter's equations on 400 random inputs each (within 0.05 percent); the extension was not run. Not reread in this pass. |
+| 1 | 21601–21631 | Statements of the subsection | V | Economics chapter review (`OpenQuestions.md:1445-1456`): statements read from `econ/`; computePV, computePNV, calcAppreAmt, calcAppreSev and computeIRR compiled and compared with the chapter's equations on 400 random inputs each (within 0.05 percent); the extension was not run. Not reread in this pass. |
 
 #### 13.7.2 Forest value, benefit cost ratio and realizable rate of return
 
-Rmd lines 21639–21692. Status: *done*.
+Rmd lines 21632–21685. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 21639–21692 | Statements of the subsection | V | Economics chapter review (`OpenQuestions.md:1445-1456`): statements read from `econ/`; computePV, computePNV, calcAppreAmt, calcAppreSev and computeIRR compiled and compared with the chapter's equations on 400 random inputs each (within 0.05 percent); the extension was not run. Not reread in this pass. |
+| 1 | 21632–21685 | Statements of the subsection | V | Economics chapter review (`OpenQuestions.md:1445-1456`): statements read from `econ/`; computePV, computePNV, calcAppreAmt, calcAppreSev and computeIRR compiled and compared with the chapter's equations on 400 random inputs each (within 0.05 percent); the extension was not run. Not reread in this pass. |
 
 #### 13.7.3 Internal rate of return
 
-Rmd lines 21693–21706. Status: *done*.
+Rmd lines 21686–21699. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 21693–21706 | Statements of the subsection | V | Economics chapter review (`OpenQuestions.md:1445-1456`): statements read from `econ/`; computePV, computePNV, calcAppreAmt, calcAppreSev and computeIRR compiled and compared with the chapter's equations on 400 random inputs each (within 0.05 percent); the extension was not run. Not reread in this pass. |
+| 1 | 21686–21699 | Statements of the subsection | V | Economics chapter review (`OpenQuestions.md:1445-1456`): statements read from `econ/`; computePV, computePNV, calcAppreAmt, calcAppreSev and computeIRR compiled and compared with the chapter's equations on 400 random inputs each (within 0.05 percent); the extension was not run. Not reread in this pass. |
 
 #### 13.7.4 Soil expectation value
 
-Rmd lines 21707–21759. Status: *done*.
+Rmd lines 21700–21752. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 21707–21759 | Statements of the subsection | V | Economics chapter review (`OpenQuestions.md:1445-1456`): statements read from `econ/`; computePV, computePNV, calcAppreAmt, calcAppreSev and computeIRR compiled and compared with the chapter's equations on 400 random inputs each (within 0.05 percent); the extension was not run. Not reread in this pass. |
+| 1 | 21700–21752 | Statements of the subsection | V | Economics chapter review (`OpenQuestions.md:1445-1456`): statements read from `econ/`; computePV, computePNV, calcAppreAmt, calcAppreSev and computeIRR compiled and compared with the chapter's equations on 400 random inputs each (within 0.05 percent); the extension was not run. Not reread in this pass. |
 
 ### 13.8 Event Monitor variables and output
 
-Rmd lines 21760–21761. Status: *done*.
+Rmd lines 21753–21754. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 21760–21761 | Statements of the subsection | V | Economics chapter review (`OpenQuestions.md:1445-1456`): statements read from `econ/`; computePV, computePNV, calcAppreAmt, calcAppreSev and computeIRR compiled and compared with the chapter's equations on 400 random inputs each (within 0.05 percent); the extension was not run. Not reread in this pass. |
+| 1 | 21753–21754 | Statements of the subsection | V | Economics chapter review (`OpenQuestions.md:1445-1456`): statements read from `econ/`; computePV, computePNV, calcAppreAmt, calcAppreSev and computeIRR compiled and compared with the chapter's equations on 400 random inputs each (within 0.05 percent); the extension was not run. Not reread in this pass. |
 
 #### 13.8.1 Event Monitor variables
 
-Rmd lines 21762–21795. Status: *done*.
+Rmd lines 21755–21788. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 21762–21795 | Statements of the subsection | V | Economics chapter review (`OpenQuestions.md:1445-1456`): statements read from `econ/`; computePV, computePNV, calcAppreAmt, calcAppreSev and computeIRR compiled and compared with the chapter's equations on 400 random inputs each (within 0.05 percent); the extension was not run. Not reread in this pass. |
-| 2 | 21764–21795 | Event Monitor variables and their indices (DISCCOST 30 … SEV 39, DISCRATE 46 … ECBDFT 50) | V | Checked in this pass: `econ/eccalc.f:42-49` (all 15 indices match; RPRODVAL's parameter is named EC_RPRODVAL). |
+| 1 | 21755–21788 | Statements of the subsection | V | Economics chapter review (`OpenQuestions.md:1445-1456`): statements read from `econ/`; computePV, computePNV, calcAppreAmt, calcAppreSev and computeIRR compiled and compared with the chapter's equations on 400 random inputs each (within 0.05 percent); the extension was not run. Not reread in this pass. |
+| 2 | 21757–21788 | Event Monitor variables and their indices (DISCCOST 30 … SEV 39, DISCRATE 46 … ECBDFT 50) | V | Checked in this pass: `econ/eccalc.f:42-49` (all 15 indices match; RPRODVAL's parameter is named EC_RPRODVAL). |
 
 #### 13.8.2 Tables
 
-Rmd lines 21796–21801. Status: *done*.
+Rmd lines 21789–21794. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 21796–21801 | Statements of the subsection | V | Economics chapter review (`OpenQuestions.md:1445-1456`): statements read from `econ/`; computePV, computePNV, calcAppreAmt, calcAppreSev and computeIRR compiled and compared with the chapter's equations on 400 random inputs each (within 0.05 percent); the extension was not run. Not reread in this pass. |
+| 1 | 21789–21794 | Statements of the subsection | V | Economics chapter review (`OpenQuestions.md:1445-1456`): statements read from `econ/`; computePV, computePNV, calcAppreAmt, calcAppreSev and computeIRR compiled and compared with the chapter's equations on 400 random inputs each (within 0.05 percent); the extension was not run. Not reread in this pass. |
 
 ### 13.9 Interaction with the rest of FVS
 
-Rmd lines 21802–21812. Status: *done*.
+Rmd lines 21795–21805. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 21802–21812 | Statements of the subsection | V | Economics chapter review (`OpenQuestions.md:1445-1456`): statements read from `econ/`; computePV, computePNV, calcAppreAmt, calcAppreSev and computeIRR compiled and compared with the chapter's equations on 400 random inputs each (within 0.05 percent); the extension was not run. Not reread in this pass. |
+| 1 | 21795–21805 | Statements of the subsection | V | Economics chapter review (`OpenQuestions.md:1445-1456`): statements read from `econ/`; computePV, computePNV, calcAppreAmt, calcAppreSev and computeIRR compiled and compared with the chapter's equations on 400 random inputs each (within 0.05 percent); the extension was not run. Not reread in this pass. |
 
 ## 14 Cover Extension
 
-Rmd lines 21813–21816. Status: *done*.
+Rmd lines 21806–21809. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 21815 | Pointer paragraph | D | — |
-| 2 | 21813–22914 | Citations of the chapter | V | `ver/cites.py`: 156 citations, all resolve. |
+| 1 | 21808 | Pointer paragraph | D | — |
+| 2 | 21806–22907 | Citations of the chapter | V | `ver/cites.py`: 156 citations, all resolve. |
 
 ### 14.1 Overview
 
-Rmd lines 21817–21850. Status: *done*.
+Rmd lines 21810–21843. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 21819 | Compiled in 19 variants (18 named); cs, ls, ne, sn and the metric variants use the stub | V | `covr/cvcnop.f` is in 19 source lists (the 18 named and HI, kept in the count by decision). |
-| 2 | 21821–21848 | File table | V | Files exist in `covr/`, `vcovr/`, `pg/`. |
+| 1 | 21812 | Compiled in 19 variants (18 named); cs, ls, ne, sn and the metric variants use the stub | V | `covr/cvcnop.f` is in 19 source lists (the 18 named and HI, kept in the count by decision). |
+| 2 | 21814–21841 | File table | V | Files exist in `covr/`, `vcovr/`, `pg/`. |
 
 ### 14.2 Calls in the projection
 
-Rmd lines 21851–21860. Status: *done*.
+Rmd lines 21844–21853. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 21853 | CVGO true with LCOV or the activity 900 | V | `covr/cvgo.f` (not reread). |
-| 2 | 21855 | Initial inventory: FVS calls CVBROW then CVCNOP; CVCNOP returns when LCOV false | V | `base/fvs.f:295`, `301`; `covr/cvcnop.f:32`. |
-| 3 | 21856 | After a thinning: CVBROW and CVCNOP with LTHIN true | V | `base/grincr.f:336`, `339`. |
-| 4 | 21857 | End of cycle: CVBROW after UPDATE and DENSE, CVCNOP after CROWN and CWIDTH | V | `base/gradd.f:180`, `192`, `200`, `250`, `254`, `261`. |
-| 5 | 21859 | CVCNOP calls CVCW, CVSHAP, CVCBMS, CVSUM, CVCLAS | V | `covr/cvcnop.f:40-67` (not reread). |
+| 1 | 21846 | CVGO true with LCOV or the activity 900 | V | `covr/cvgo.f` (not reread). |
+| 2 | 21848 | Initial inventory: FVS calls CVBROW then CVCNOP; CVCNOP returns when LCOV false | V | `base/fvs.f:295`, `301`; `covr/cvcnop.f:32`. |
+| 3 | 21849 | After a thinning: CVBROW and CVCNOP with LTHIN true | V | `base/grincr.f:336`, `339`. |
+| 4 | 21850 | End of cycle: CVBROW after UPDATE and DENSE, CVCNOP after CROWN and CWIDTH | V | `base/gradd.f:180`, `192`, `200`, `250`, `254`, `261`. |
+| 5 | 21852 | CVCNOP calls CVCW, CVSHAP, CVCBMS, CVSUM, CVCLAS | V | `covr/cvcnop.f:40-67` (not reread). |
 
 ### 14.3 Crown width and crown area
 
-Rmd lines 21861–21862. Status: *done*.
+Rmd lines 21854–21855. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 21861–21862 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
+| 1 | 21854–21855 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
 
 #### 14.3.1 Crown width
 
-Rmd lines 21863–21866. Status: *done*.
+Rmd lines 21856–21859. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 21863–21866 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
+| 1 | 21856–21859 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
 
 #### 14.3.2 Crown area of the stand
 
-Rmd lines 21867–21884. Status: *done*.
+Rmd lines 21860–21877. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 21867–21884 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
+| 1 | 21860–21877 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
 
 ### 14.4 Foliage biomass
 
-Rmd lines 21885–21890. Status: *done*.
+Rmd lines 21878–21883. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 21885–21890 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
+| 1 | 21878–21883 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
 
 #### 14.4.1 Variables of the equations
 
-Rmd lines 21891–21917. Status: *done*.
+Rmd lines 21884–21910. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 21891–21917 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
+| 1 | 21884–21910 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
 
 #### 14.4.2 Trees of 3.5 inches and larger
 
-Rmd lines 21918–21934. Status: *done*.
+Rmd lines 21911–21927. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 21918–21934 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
-| 2 | 21920–21934 | Foliage biomass of trees ≥ 3.5 in, COVOPT 2 {14.4.2.1}: coefficients c_1 to c_6; no bias correction | V | Checked in this pass: `vcovr/cvcbms.f:342-346`. |
+| 1 | 21911–21927 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
+| 2 | 21913–21927 | Foliage biomass of trees ≥ 3.5 in, COVOPT 2 {14.4.2.1}: coefficients c_1 to c_6; no bias correction | V | Checked in this pass: `vcovr/cvcbms.f:342-346`. |
 
 #### 14.4.3 Trees smaller than 3.5 inches
 
-Rmd lines 21935–21951. Status: *done*.
+Rmd lines 21928–21944. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 21935–21951 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
-| 2 | 21937–21951 | Trees < 3.5 in, COVOPT 2 {14.4.3.1}: k_1·exp(b1 + b2 ln CL + c_7 ln TPA + c_8 ln H) | V | Checked in this pass: `vcovr/cvcbms.f:348-350`. |
+| 1 | 21928–21944 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
+| 2 | 21930–21944 | Trees < 3.5 in, COVOPT 2 {14.4.3.1}: k_1·exp(b1 + b2 ln CL + c_7 ln TPA + c_8 ln H) | V | Checked in this pass: `vcovr/cvcbms.f:348-350`. |
 
 #### 14.4.4 Equations with the tree age (COVOPT of 1)
 
-Rmd lines 21952–21973. Status: *done*.
+Rmd lines 21945–21966. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 21952–21973 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
-| 2 | 21954–21973 | COVOPT 1 {14.4.4.1}: k_2·exp(… d_1 ln D … d_2 ln AGE + d_3 ln TPA …) and k_3·exp(b3 + d_4 ln AGE + b4 ln CL + d_5 ln TPA); AGE = ITRE + IY(ICYC+1) − IY(1) | V | Checked in this pass: `vcovr/cvcbms.f:320-340`. The TPA coefficient here differs from that of COVOPT 2 in the fifth decimal, as in the source. |
+| 1 | 21945–21966 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
+| 2 | 21947–21966 | COVOPT 1 {14.4.4.1}: k_2·exp(… d_1 ln D … d_2 ln AGE + d_3 ln TPA …) and k_3·exp(b3 + d_4 ln AGE + b4 ln CL + d_5 ln TPA); AGE = ITRE + IY(ICYC+1) − IY(1) | V | Checked in this pass: `vcovr/cvcbms.f:320-340`. The TPA coefficient here differs from that of COVOPT 2 in the fifth decimal, as in the source. |
 
 ### 14.5 Crown shape
 
-Rmd lines 21974–21996. Status: *done*.
+Rmd lines 21967–21989. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 21974–21996 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
+| 1 | 21967–21989 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
 
 ### 14.6 Crown profile, volume and foliage by height class
 
-Rmd lines 21997–22000. Status: *done*.
+Rmd lines 21990–21993. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 21997–22000 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
+| 1 | 21990–21993 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
 
 #### 14.6.1 Crown dimensions and slabs
 
-Rmd lines 22001–22033. Status: *done*.
+Rmd lines 21994–22026. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 22001–22033 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
+| 1 | 21994–22026 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
 
 #### 14.6.2 The five solids
 
-Rmd lines 22034–22107. Status: *done*.
+Rmd lines 22027–22100. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 22034–22107 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
+| 1 | 22027–22100 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
 
 #### 14.6.3 Values by height class
 
-Rmd lines 22108–22130. Status: *done*.
+Rmd lines 22101–22123. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 22108–22130 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
+| 1 | 22101–22123 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
 
 #### 14.6.4 Canopy closure
 
-Rmd lines 22131–22150. Status: *done*.
+Rmd lines 22124–22143. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 22131–22150 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
+| 1 | 22124–22143 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
 
 ### 14.7 Canopy cover statistics display
 
-Rmd lines 22151–22154. Status: *done*.
+Rmd lines 22144–22147. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 22151–22154 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
+| 1 | 22144–22147 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
 
 ### 14.8 Shrub models
 
-Rmd lines 22155–22207. Status: *done*.
+Rmd lines 22148–22200. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 22155–22207 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
+| 1 | 22148–22200 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
 
 #### 14.8.1 Site codes
 
-Rmd lines 22208–22261. Status: *done*.
+Rmd lines 22201–22254. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 22208–22261 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
+| 1 | 22201–22254 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
 
 #### 14.8.2 Time since disturbance
 
-Rmd lines 22262–22297. Status: *done*.
+Rmd lines 22255–22290. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 22262–22297 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
+| 1 | 22255–22290 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
 
 #### 14.8.3 Total shrub cover
 
-Rmd lines 22298–22329. Status: *done*.
+Rmd lines 22291–22322. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 22298–22329 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
+| 1 | 22291–22322 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
 
 #### 14.8.4 Probability of occurrence of the species
 
-Rmd lines 22330–22358. Status: *done*.
+Rmd lines 22323–22351. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 22330–22358 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
+| 1 | 22323–22351 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
 
 #### 14.8.5 Height of the species
 
-Rmd lines 22359–22426. Status: *done*.
+Rmd lines 22352–22419. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 22359–22426 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
+| 1 | 22352–22419 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
 
 #### 14.8.6 Cover of the species
 
-Rmd lines 22427–22524. Status: *done*.
+Rmd lines 22420–22517. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 22427–22524 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
+| 1 | 22420–22517 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
 
 #### 14.8.7 Totals
 
-Rmd lines 22525–22562. Status: *done*.
+Rmd lines 22518–22555. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 22525–22562 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
+| 1 | 22518–22555 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
 
 #### 14.8.8 Dormant biomass and twigs
 
-Rmd lines 22563–22592. Status: *done*.
+Rmd lines 22556–22585. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 22563–22592 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
+| 1 | 22556–22585 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
 
 #### 14.8.9 Constants of the site
 
-Rmd lines 22593–22717. Status: *done*.
+Rmd lines 22586–22710. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 22593–22717 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
+| 1 | 22586–22710 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
 
 ### 14.9 Calibration of the shrub predictions
 
-Rmd lines 22718–22721. Status: *done*.
+Rmd lines 22711–22714. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 22718–22721 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
+| 1 | 22711–22714 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
 
 #### 14.9.1 Calibration by layer
 
-Rmd lines 22722–22781. Status: *done*.
+Rmd lines 22715–22774. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 22722–22781 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
+| 1 | 22715–22774 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
 
 #### 14.9.2 Calibration by species
 
-Rmd lines 22782–22819. Status: *done*.
+Rmd lines 22775–22812. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 22782–22819 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
+| 1 | 22775–22812 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
 
 #### 14.9.3 Application of the factors
 
-Rmd lines 22820–22837. Status: *done*.
+Rmd lines 22813–22830. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 22820–22837 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
+| 1 | 22813–22830 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
 
 ### 14.10 Successional stage
 
-Rmd lines 22838–22839. Status: *done*.
+Rmd lines 22831–22832. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 22838–22839 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
+| 1 | 22831–22832 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
 
 #### 14.10.1 Shrub-dominated stages
 
-Rmd lines 22840–22866. Status: *done*.
+Rmd lines 22833–22859. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 22840–22866 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
+| 1 | 22833–22859 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
 
 #### 14.10.2 Tree-dominated stages
 
-Rmd lines 22867–22905. Status: *done*.
+Rmd lines 22860–22898. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 22867–22905 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
+| 1 | 22860–22898 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
 
 ### 14.11 Shrub displays
 
-Rmd lines 22906–22914. Status: *done*.
+Rmd lines 22899–22907. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 22906–22914 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
+| 1 | 22899–22907 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
 
 ## 15 Literature Cited
 
-Rmd lines 22915–22954. Status: *done*. Cross-check of author names cited in the text (lines 1–24128) against the 18 entries of the list.
+Rmd lines 22908–22947. Status: *done*. Cross-check of author names cited in the text (lines 1–24128) against the 18 entries of the list.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 22917–22954 | Literature Cited covers the works cited in the text | P | Present: Crookston (1990), Crookston and Stage (1991), Crookston and others (2003), Curtis (1982), Dixon (2002), Ferguson and Crookston (1984, 1991), Marquis and Ernst (1992), Moeur (1981, 1985), Reineke (1933), Wykoff and others (1982), Zeide (1983). Cited in the text but not in the list: Westfall and others (2023) (NSVB, 4.7; added to the list as 2024 on 2026-12-17), Lu et al. (2017) and Shaw (2000) and Stage (1968) and Krajicek et al. (1961) (4.10), Schreuder and Hafley (4.2.1.1.2.7, no year), Hann and Scrivani (1987) and Hann and Hanus (2002) (chapter 9, cited from source comments), Monserud (1981, given inline in 4.5.1). |
+| 1 | 22910–22947 | Literature Cited covers the works cited in the text | P | Present: Crookston (1990), Crookston and Stage (1991), Crookston and others (2003), Curtis (1982), Dixon (2002), Ferguson and Crookston (1984, 1991), Marquis and Ernst (1992), Moeur (1981, 1985), Reineke (1933), Wykoff and others (1982), Zeide (1983). Cited in the text but not in the list: Westfall and others (2023) (NSVB, 4.7; added to the list as 2024 on 2026-12-17), Lu et al. (2017) and Shaw (2000) and Stage (1968) and Krajicek et al. (1961) (4.10), Schreuder and Hafley (4.2.1.1.2.7, no year), Hann and Scrivani (1987) and Hann and Hanus (2002) (chapter 9, cited from source comments), Monserud (1981, given inline in 4.5.1). |
 
 ## Appendix A: Organization of the FVS Source Code
 
-Rmd lines 22955–22972. Status: *done*.
+Rmd lines 22948–22965. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 22957–22964 | METRIC and FIRE/CFIM omitted because they "are not used in any production variants" | P | BC and ON, built by `make Canada` (`bin/makefile` CANprgs), compile 59 files of `metric/` (BC) and link the 12 files of `fire/cfim/` (`bin/FVSbc_sourceList.txt`, `bin/FVSon_sourceList.txt`); the statement holds only if BC and ON are not counted as production variants. |
-| 2 | 22967–22971 | COMMON at two levels; BIN contents; the makefile passes git version, organization, branch, hash and date (-DFVS_GIT_VERSION …); FVSvar_buildDir | V | `bin/makefile:69-105`. |
+| 1 | 22950–22957 | METRIC and FIRE/CFIM omitted because they "are not used in any production variants" | P | BC and ON, built by `make Canada` (`bin/makefile` CANprgs), compile 59 files of `metric/` (BC) and link the 12 files of `fire/cfim/` (`bin/FVSbc_sourceList.txt`, `bin/FVSon_sourceList.txt`); the statement holds only if BC and ON are not counted as production variants. |
+| 2 | 22960–22964 | COMMON at two levels; BIN contents; the makefile passes git version, organization, branch, hash and date (-DFVS_GIT_VERSION …); FVSvar_buildDir | V | `bin/makefile:69-105`. |
 
 ### Directories containing files that are used in all executables
 
-Rmd lines 22973–23011. Status: *done*.
+Rmd lines 22966–23004. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 22973–23011 | Directories used in all executables | V | All listed directories exist (case-insensitive match). |
+| 1 | 22966–23004 | Directories used in all executables | V | All listed directories exist (case-insensitive match). |
 
 ### Directories containing variant-specific files
 
-Rmd lines 23012–23150. Status: *done*.
+Rmd lines 23005–23143. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 23012–23150 | Variant directories | V | All listed directories exist. `hi/` is not listed (removed by decision) and `githooks/`, `working/` and `FvsProcessingDocumentation/` are top-level directories that the appendix does not list. |
+| 1 | 23005–23143 | Variant directories | V | All listed directories exist. `hi/` is not listed (removed by decision) and `githooks/`, `working/` and `FvsProcessingDocumentation/` are top-level directories that the appendix does not list. |
 
 ### Directories for extensions
 
-Rmd lines 23151–23277. Status: *done*.
+Rmd lines 23144–23270. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 23151–23277 | Extension directories | V | All listed directories exist (124 `FVS/…` entries in the three tables, none missing). |
+| 1 | 23144–23270 | Extension directories | V | All listed directories exist (124 `FVS/…` entries in the three tables, none missing). |
 
 ## Appendix B: Stand Visualization (SV)
 
-Rmd lines 23278–23281. Status: *done*.
+Rmd lines 23271–23274. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 23280 | SV component writes files for SVS (McGaughey 2002) | V | `base/svout.f`; reference N. |
+| 1 | 23273 | SV component writes files for SVS (McGaughey 2002) | V | `base/svout.f`; reference N. |
 
 ### FVS and SV representations of a stand
 
-Rmd lines 23282–23291. Status: *done*.
+Rmd lines 23275–23284. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 23284–23291 | SVNTR: object trees = integer part of PROB plus one when a uniform draw (SVRANN) is below the fraction | V | `base/svntr.f` (for PROB ≤ 1 the integer part is 0 and the draw uses PROB itself). |
+| 1 | 23277–23284 | SVNTR: object trees = integer part of PROB plus one when a uniform draw (SVRANN) is below the fraction | V | `base/svntr.f` (for PROB ≤ 1 the integer part is 0 and the draw uses PROB itself). |
 
 ### SV Object Types
 
-Rmd lines 23292–23303. Status: *done*.
+Rmd lines 23285–23296. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 23294–23303 | Object trees, snags, SVSNAGE with FMSFALL, CWD objects from the FFE pools, FMSVOUT from FMEFF | V | `base/svsnage.f`, `base/svcwd.f`; earlier Appendix B review (`OpenQuestions.md:1616-1624`). |
+| 1 | 23287–23296 | Object trees, snags, SVSNAGE with FMSFALL, CWD objects from the FFE pools, FMSVOUT from FMEFF | V | `base/svsnage.f`, `base/svcwd.f`; earlier Appendix B review (`OpenQuestions.md:1616-1624`). |
 
 ### Programming and Data
 
-Rmd lines 23304–23375. Status: *done*.
+Rmd lines 23297–23368. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 23306 | Common blocks SVDEAD, SVDATA, SVRCOM | V | `common/SVDEAD.F77`, `SVDATA.F77`, `SVRCOM.F77`. |
-| 2 | 23308 | 32 SV source files in base and vbase | V | `ls base/sv*.f vbase/sv*.f` = 32. |
-| 3 | 23310–23375 | Table B-1: SVINIT, SVKEY (INITRE); SVSTART, SVOUT (FVS); SVOUT (GRINCR); SVCUTS (CUTS); SVTDEL (TREDEL); SVCMP1–3 (COMPRS); SVTRIP (TRIPLE); SVMORT, SVESTB (GRADD) | V | `CALL` statements in those files; SVCMP1–3 are also called by TREDEL and SVOUT also by CUTS, SVCUTS and SVSTART (not in the table). |
+| 1 | 23299 | Common blocks SVDEAD, SVDATA, SVRCOM | V | `common/SVDEAD.F77`, `SVDATA.F77`, `SVRCOM.F77`. |
+| 2 | 23301 | 32 SV source files in base and vbase | V | `ls base/sv*.f vbase/sv*.f` = 32. |
+| 3 | 23303–23368 | Table B-1: SVINIT, SVKEY (INITRE); SVSTART, SVOUT (FVS); SVOUT (GRINCR); SVCUTS (CUTS); SVTDEL (TREDEL); SVCMP1–3 (COMPRS); SVTRIP (TRIPLE); SVMORT, SVESTB (GRADD) | V | `CALL` statements in those files; SVCMP1–3 are also called by TREDEL and SVOUT also by CUTS, SVCUTS and SVSTART (not in the table). |
 
 ## Appendix C: Database Output Table Reference
 
-Rmd lines 23376–24443. Status: *done*.
+Rmd lines 23369–24436. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 23376–24443 | Column names and types of the 45 tables are those of the CREATE TABLE statements | V | Script comparison of the 45 tribbles with the CREATE TABLE statements of \`dbsqlite/\` and \`vdbsqlite/\` (9 tables through a table-name variable): 872 columns, 0 differences in name, order or type. Descriptions come from the Crookston guide (not checkable against code). |
+| 1 | 23369–24436 | Column names and types of the 45 tables are those of the CREATE TABLE statements | V | Script comparison of the 45 tribbles with the CREATE TABLE statements of \`dbsqlite/\` and \`vdbsqlite/\` (9 tables through a table-name variable): 872 columns, 0 differences in name, order or type. Descriptions come from the Crookston guide (not checkable against code). |
 
 ### Base FVS System Tables
 
-Rmd lines 24444–24444. Status: *done*.
+Rmd lines 24437–24437. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24444–24444 | Heading | D | — |
+| 1 | 24437–24437 | Heading | D | — |
 
 #### FVS_Cases
+
+Rmd lines 24438–24444. Status: *done*.
+
+| # | Rmd line | Statement | Result | Evidence / note |
+|---|---|---|---|---|
+| 1 | 24438–24444 | Columns, types, source file, keyword and control variable of FVS_Cases | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+
+#### FVS_Summary
 
 Rmd lines 24445–24451. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24445–24451 | Columns, types, source file, keyword and control variable of FVS_Cases | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+| 1 | 24445–24451 | Columns, types, source file, keyword and control variable of FVS_Summary | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
 
-#### FVS_Summary
+#### FVS_Summary2
 
 Rmd lines 24452–24458. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24452–24458 | Columns, types, source file, keyword and control variable of FVS_Summary | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+| 1 | 24452–24458 | Columns, types, source file, keyword and control variable of FVS_Summary2 | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
 
-#### FVS_Summary2
+#### FVS_Compute
 
 Rmd lines 24459–24465. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24459–24465 | Columns, types, source file, keyword and control variable of FVS_Summary2 | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+| 1 | 24459–24465 | Columns, types, source file, keyword and control variable of FVS_Compute | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
 
-#### FVS_Compute
+#### FVS_TreeList
 
 Rmd lines 24466–24472. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24466–24472 | Columns, types, source file, keyword and control variable of FVS_Compute | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+| 1 | 24466–24472 | Columns, types, source file, keyword and control variable of FVS_TreeList | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
 
-#### FVS_TreeList
+#### FVS_CutList
 
 Rmd lines 24473–24479. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24473–24479 | Columns, types, source file, keyword and control variable of FVS_TreeList | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+| 1 | 24473–24479 | Columns, types, source file, keyword and control variable of FVS_CutList | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
 
-#### FVS_CutList
+#### FVS_ATRTList
 
 Rmd lines 24480–24486. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24480–24486 | Columns, types, source file, keyword and control variable of FVS_CutList | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+| 1 | 24480–24486 | Columns, types, source file, keyword and control variable of FVS_ATRTList | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
 
-#### FVS_ATRTList
+#### FVS_CalibStats
 
 Rmd lines 24487–24493. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24487–24493 | Columns, types, source file, keyword and control variable of FVS_ATRTList | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+| 1 | 24487–24493 | Columns, types, source file, keyword and control variable of FVS_CalibStats | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
 
-#### FVS_CalibStats
+#### FVS_StrClass
 
 Rmd lines 24494–24500. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24494–24500 | Columns, types, source file, keyword and control variable of FVS_CalibStats | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+| 1 | 24494–24500 | Columns, types, source file, keyword and control variable of FVS_StrClass | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
 
-#### FVS_StrClass
+#### FVS_Stats_Species
 
 Rmd lines 24501–24507. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24501–24507 | Columns, types, source file, keyword and control variable of FVS_StrClass | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+| 1 | 24501–24507 | Columns, types, source file, keyword and control variable of FVS_Stats_Species | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
 
-#### FVS_Stats_Species
+#### FVS_Stats_Stand
 
 Rmd lines 24508–24514. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24508–24514 | Columns, types, source file, keyword and control variable of FVS_Stats_Species | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+| 1 | 24508–24514 | Columns, types, source file, keyword and control variable of FVS_Stats_Stand | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
 
-#### FVS_Stats_Stand
+#### FVS_InvReference
 
 Rmd lines 24515–24521. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24515–24521 | Columns, types, source file, keyword and control variable of FVS_Stats_Stand | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
-
-#### FVS_InvReference
-
-Rmd lines 24522–24528. Status: *done*.
-
-| # | Rmd line | Statement | Result | Evidence / note |
-|---|---|---|---|---|
-| 1 | 24522–24528 | Columns, types, source file, keyword and control variable of FVS_InvReference | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+| 1 | 24515–24521 | Columns, types, source file, keyword and control variable of FVS_InvReference | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
 
 #### FVS_Error
 
-Rmd lines 24529–24536. Status: *done*.
+Rmd lines 24522–24529. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24529–24536 | Columns, types, source file, keyword and control variable of FVS_Error | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+| 1 | 24522–24529 | Columns, types, source file, keyword and control variable of FVS_Error | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
 
 ### Climate Extension Table
 
-Rmd lines 24537–24537. Status: *done*.
+Rmd lines 24530–24530. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24537–24537 | Heading | D | — |
+| 1 | 24530–24530 | Heading | D | — |
 
 #### FVS_Climate
 
-Rmd lines 24538–24545. Status: *done*.
+Rmd lines 24531–24538. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24538–24545 | Columns, types, source file, keyword and control variable of FVS_Climate | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+| 1 | 24531–24538 | Columns, types, source file, keyword and control variable of FVS_Climate | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
 
 ### Fire and Fuels Extension Tables
 
-Rmd lines 24546–24546. Status: *done*.
+Rmd lines 24539–24539. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24546–24546 | Heading | D | — |
+| 1 | 24539–24539 | Heading | D | — |
 
 #### FVS_Fuels
+
+Rmd lines 24540–24546. Status: *done*.
+
+| # | Rmd line | Statement | Result | Evidence / note |
+|---|---|---|---|---|
+| 1 | 24540–24546 | Columns, types, source file, keyword and control variable of FVS_Fuels | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+
+#### FVS_PotFire
 
 Rmd lines 24547–24553. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24547–24553 | Columns, types, source file, keyword and control variable of FVS_Fuels | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+| 1 | 24547–24553 | Columns, types, source file, keyword and control variable of FVS_PotFire | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
 
-#### FVS_PotFire
+#### FVS_PotFire_East
 
 Rmd lines 24554–24560. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24554–24560 | Columns, types, source file, keyword and control variable of FVS_PotFire | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+| 1 | 24554–24560 | Columns, types, source file, keyword and control variable of FVS_PotFire_East | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
 
-#### FVS_PotFire_East
+#### FVS_PotFire_Cond
 
 Rmd lines 24561–24567. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24561–24567 | Columns, types, source file, keyword and control variable of FVS_PotFire_East | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+| 1 | 24561–24567 | Columns, types, source file, keyword and control variable of FVS_PotFire_Cond | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
 
-#### FVS_PotFire_Cond
+#### FVS_Consumption
 
 Rmd lines 24568–24574. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24568–24574 | Columns, types, source file, keyword and control variable of FVS_PotFire_Cond | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+| 1 | 24568–24574 | Columns, types, source file, keyword and control variable of FVS_Consumption | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
 
-#### FVS_Consumption
+#### FVS_BurnReport
 
 Rmd lines 24575–24581. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24575–24581 | Columns, types, source file, keyword and control variable of FVS_Consumption | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+| 1 | 24575–24581 | Columns, types, source file, keyword and control variable of FVS_BurnReport | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
 
-#### FVS_BurnReport
+#### FVS_Mortality
 
 Rmd lines 24582–24588. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24582–24588 | Columns, types, source file, keyword and control variable of FVS_BurnReport | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+| 1 | 24582–24588 | Columns, types, source file, keyword and control variable of FVS_Mortality | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
 
-#### FVS_Mortality
+#### FVS_SnagSum
 
 Rmd lines 24589–24595. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24589–24595 | Columns, types, source file, keyword and control variable of FVS_Mortality | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+| 1 | 24589–24595 | Columns, types, source file, keyword and control variable of FVS_SnagSum | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
 
-#### FVS_SnagSum
+#### FVS_SnagDet
 
 Rmd lines 24596–24602. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24596–24602 | Columns, types, source file, keyword and control variable of FVS_SnagSum | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+| 1 | 24596–24602 | Columns, types, source file, keyword and control variable of FVS_SnagDet | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
 
-#### FVS_SnagDet
+#### FVS_Carbon
 
 Rmd lines 24603–24609. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24603–24609 | Columns, types, source file, keyword and control variable of FVS_SnagDet | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+| 1 | 24603–24609 | Columns, types, source file, keyword and control variable of FVS_Carbon | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
 
-#### FVS_Carbon
+#### FVS_Hrv_Carbon
 
 Rmd lines 24610–24616. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24610–24616 | Columns, types, source file, keyword and control variable of FVS_Carbon | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+| 1 | 24610–24616 | Columns, types, source file, keyword and control variable of FVS_Hrv_Carbon | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
 
-#### FVS_Hrv_Carbon
+#### FVS_Down_Wood_Vol
 
 Rmd lines 24617–24623. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24617–24623 | Columns, types, source file, keyword and control variable of FVS_Hrv_Carbon | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+| 1 | 24617–24623 | Columns, types, source file, keyword and control variable of FVS_Down_Wood_Vol | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
 
-#### FVS_Down_Wood_Vol
+#### FVS_Down_Wood_Cov
 
 Rmd lines 24624–24630. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24624–24630 | Columns, types, source file, keyword and control variable of FVS_Down_Wood_Vol | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
-
-#### FVS_Down_Wood_Cov
-
-Rmd lines 24631–24637. Status: *done*.
-
-| # | Rmd line | Statement | Result | Evidence / note |
-|---|---|---|---|---|
-| 1 | 24631–24637 | Columns, types, source file, keyword and control variable of FVS_Down_Wood_Cov | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+| 1 | 24624–24630 | Columns, types, source file, keyword and control variable of FVS_Down_Wood_Cov | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
 
 #### FVS_CanProfile
 
-Rmd lines 24638–24645. Status: *done*.
+Rmd lines 24631–24638. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24638–24645 | Columns, types, source file, keyword and control variable of FVS_CanProfile | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+| 1 | 24631–24638 | Columns, types, source file, keyword and control variable of FVS_CanProfile | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
 
 ### Economics Extension Tables
 
-Rmd lines 24646–24646. Status: *done*.
+Rmd lines 24639–24639. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24646–24646 | Heading | D | — |
+| 1 | 24639–24639 | Heading | D | — |
 
 #### FVS_EconSummary
 
-Rmd lines 24647–24653. Status: *done*.
+Rmd lines 24640–24646. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24647–24653 | Columns, types, source file, keyword and control variable of FVS_EconSummary | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+| 1 | 24640–24646 | Columns, types, source file, keyword and control variable of FVS_EconSummary | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
 
 #### FVS_EconHarvestValue
 
-Rmd lines 24654–24661. Status: *done*.
+Rmd lines 24647–24654. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24654–24661 | Columns, types, source file, keyword and control variable of FVS_EconHarvestValue | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+| 1 | 24647–24654 | Columns, types, source file, keyword and control variable of FVS_EconHarvestValue | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
 
 ### Dwarf Mistletoe Tables
 
-Rmd lines 24662–24662. Status: *done*.
+Rmd lines 24655–24655. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24662–24662 | Heading | D | — |
+| 1 | 24655–24655 | Heading | D | — |
 
 #### FVS_DM_Spp_Sum
+
+Rmd lines 24656–24662. Status: *done*.
+
+| # | Rmd line | Statement | Result | Evidence / note |
+|---|---|---|---|---|
+| 1 | 24656–24662 | Columns, types, source file, keyword and control variable of FVS_DM_Spp_Sum | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+
+#### FVS_DM_Stnd_Sum
 
 Rmd lines 24663–24669. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24663–24669 | Columns, types, source file, keyword and control variable of FVS_DM_Spp_Sum | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
-
-#### FVS_DM_Stnd_Sum
-
-Rmd lines 24670–24676. Status: *done*.
-
-| # | Rmd line | Statement | Result | Evidence / note |
-|---|---|---|---|---|
-| 1 | 24670–24676 | Columns, types, source file, keyword and control variable of FVS_DM_Stnd_Sum | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+| 1 | 24663–24669 | Columns, types, source file, keyword and control variable of FVS_DM_Stnd_Sum | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
 
 #### FVS_DM_Sz_Sum
 
-Rmd lines 24677–24684. Status: *done*.
+Rmd lines 24670–24677. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24677–24684 | Columns, types, source file, keyword and control variable of FVS_DM_Sz_Sum | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+| 1 | 24670–24677 | Columns, types, source file, keyword and control variable of FVS_DM_Sz_Sum | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
 
 ### Root Disease Tables
 
-Rmd lines 24685–24685. Status: *done*.
+Rmd lines 24678–24678. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24685–24685 | Heading | D | — |
+| 1 | 24678–24678 | Heading | D | — |
 
 #### FVS_RD_Sum
+
+Rmd lines 24679–24685. Status: *done*.
+
+| # | Rmd line | Statement | Result | Evidence / note |
+|---|---|---|---|---|
+| 1 | 24679–24685 | Columns, types, source file, keyword and control variable of FVS_RD_Sum | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+
+#### FVS_RD_Det
 
 Rmd lines 24686–24692. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24686–24692 | Columns, types, source file, keyword and control variable of FVS_RD_Sum | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
-
-#### FVS_RD_Det
-
-Rmd lines 24693–24699. Status: *done*.
-
-| # | Rmd line | Statement | Result | Evidence / note |
-|---|---|---|---|---|
-| 1 | 24693–24699 | Columns, types, source file, keyword and control variable of FVS_RD_Det | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+| 1 | 24686–24692 | Columns, types, source file, keyword and control variable of FVS_RD_Det | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
 
 #### FVS_RD_Beetle
 
-Rmd lines 24700–24707. Status: *done*.
+Rmd lines 24693–24700. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24700–24707 | Columns, types, source file, keyword and control variable of FVS_RD_Beetle | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+| 1 | 24693–24700 | Columns, types, source file, keyword and control variable of FVS_RD_Beetle | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
 
 ### Regeneration Establishment Tables
 
-Rmd lines 24708–24708. Status: *done*.
+Rmd lines 24701–24701. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24708–24708 | Heading | D | — |
+| 1 | 24701–24701 | Heading | D | — |
 
 #### FVS_Regen_Sprouts
+
+Rmd lines 24702–24708. Status: *done*.
+
+| # | Rmd line | Statement | Result | Evidence / note |
+|---|---|---|---|---|
+| 1 | 24702–24708 | Columns, types, source file, keyword and control variable of FVS_Regen_Sprouts | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+
+#### FVS_Regen_SitePrep
 
 Rmd lines 24709–24715. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24709–24715 | Columns, types, source file, keyword and control variable of FVS_Regen_Sprouts | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+| 1 | 24709–24715 | Columns, types, source file, keyword and control variable of FVS_Regen_SitePrep | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
 
-#### FVS_Regen_SitePrep
+#### FVS_Regen_HabType
 
 Rmd lines 24716–24722. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24716–24722 | Columns, types, source file, keyword and control variable of FVS_Regen_SitePrep | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+| 1 | 24716–24722 | Columns, types, source file, keyword and control variable of FVS_Regen_HabType | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
 
-#### FVS_Regen_HabType
+#### FVS_Regen_Tally
 
 Rmd lines 24723–24729. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24723–24729 | Columns, types, source file, keyword and control variable of FVS_Regen_HabType | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
-
-#### FVS_Regen_Tally
-
-Rmd lines 24730–24736. Status: *done*.
-
-| # | Rmd line | Statement | Result | Evidence / note |
-|---|---|---|---|---|
-| 1 | 24730–24736 | Columns, types, source file, keyword and control variable of FVS_Regen_Tally | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+| 1 | 24723–24729 | Columns, types, source file, keyword and control variable of FVS_Regen_Tally | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
 
 #### FVS_Regen_Ingrow
 
-Rmd lines 24737–24744. Status: *done*.
+Rmd lines 24730–24737. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24737–24744 | Columns, types, source file, keyword and control variable of FVS_Regen_Ingrow | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+| 1 | 24730–24737 | Columns, types, source file, keyword and control variable of FVS_Regen_Ingrow | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
 
 ### FIA Volume and Biomass Tables
 
-Rmd lines 24745–24745. Status: *done*.
+Rmd lines 24738–24738. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24745–24745 | Heading | D | — |
+| 1 | 24738–24738 | Heading | D | — |
 
 #### FVS_FIAVBC_Summary
+
+Rmd lines 24739–24745. Status: *done*.
+
+| # | Rmd line | Statement | Result | Evidence / note |
+|---|---|---|---|---|
+| 1 | 24739–24745 | Columns, types, source file, keyword and control variable of FVS_FIAVBC_Summary | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+
+#### FVS_FIAVBC_TreeList
 
 Rmd lines 24746–24752. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24746–24752 | Columns, types, source file, keyword and control variable of FVS_FIAVBC_Summary | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+| 1 | 24746–24752 | Columns, types, source file, keyword and control variable of FVS_FIAVBC_TreeList | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
 
-#### FVS_FIAVBC_TreeList
+#### FVS_FIAVBC_CutList
 
 Rmd lines 24753–24759. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24753–24759 | Columns, types, source file, keyword and control variable of FVS_FIAVBC_TreeList | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
-
-#### FVS_FIAVBC_CutList
-
-Rmd lines 24760–24766. Status: *done*.
-
-| # | Rmd line | Statement | Result | Evidence / note |
-|---|---|---|---|---|
-| 1 | 24760–24766 | Columns, types, source file, keyword and control variable of FVS_FIAVBC_CutList | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+| 1 | 24753–24759 | Columns, types, source file, keyword and control variable of FVS_FIAVBC_CutList | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
 
 #### FVS_FIAVBC_ATRTList
 
-Rmd lines 24767–24774. Status: *done*.
+Rmd lines 24760–24767. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24767–24774 | Columns, types, source file, keyword and control variable of FVS_FIAVBC_ATRTList | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
+| 1 | 24760–24767 | Columns, types, source file, keyword and control variable of FVS_FIAVBC_ATRTList | V | Columns and types match the CREATE TABLE statement (script, 0 differences); source file and keyword from the earlier Appendix C audit (\`OpenQuestions.md:1193\`). |
 
 ## Appendix D: Keywords
 
-Rmd lines 24775–24820. Status: *done*.
+Rmd lines 24768–24813. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24775–24820 | Keyword record layout and the six groups of the guide; keywords outside the groups | N | From the keyword reference guide (external). |
-| 2 | 24775–24820 | Every keyword of the appendix exists in a keyword table of the source | V | Script over the 358 keyword names of the appendix: all occur as keyword strings in the source except ORGVOL and POINTGRP (both flagged in their rows as guide names not in the source; PTGROUP is TABLE(142) of \`base/keywds.f\`) and XSALVAGE (the disabled \`xSALVAGE\` of TABLE(30)). |
-| 3 | 24775–24820 | IF: expression length and default wait from the source (MXEXPR 2000; IWAIT 1) | V | \`common/OPCOM.F77:11\`; \`base/evif.f:57-58\`. |
+| 1 | 24768–24813 | Keyword record layout and the six groups of the guide; keywords outside the groups | N | From the keyword reference guide (external). |
+| 2 | 24768–24813 | Every keyword of the appendix exists in a keyword table of the source | V | Script over the 358 keyword names of the appendix: all occur as keyword strings in the source except ORGVOL and POINTGRP (both flagged in their rows as guide names not in the source; PTGROUP is TABLE(142) of \`base/keywds.f\`) and XSALVAGE (the disabled \`xSALVAGE\` of TABLE(30)). |
+| 3 | 24768–24813 | IF: expression length and default wait from the source (MXEXPR 2000; IWAIT 1) | V | \`common/OPCOM.F77:11\`; \`base/evif.f:57-58\`. |
 
 ### Program Control
 
-Rmd lines 24821–24848. Status: *done*.
+Rmd lines 24814–24841. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24821–24848 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
+| 1 | 24814–24841 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
 
 ### Stand and Tree Information
 
-Rmd lines 24849–24876. Status: *done*.
+Rmd lines 24842–24869. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24849–24876 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
+| 1 | 24842–24869 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
 
 ### Growth and Mortality Modifiers
 
-Rmd lines 24877–24920. Status: *done*.
+Rmd lines 24870–24913. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24877–24920 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
+| 1 | 24870–24913 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
 
 ### Thinning Keywords
 
-Rmd lines 24921–24958. Status: *done*.
+Rmd lines 24914–24951. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24921–24958 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
+| 1 | 24914–24951 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
 
 ### Volume Controls
 
-Rmd lines 24959–24981. Status: *done*.
+Rmd lines 24952–24974. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24959–24981 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
+| 1 | 24952–24974 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
 
 ### Input/Output Control Keywords
 
-Rmd lines 24982–25071. Status: *done*.
+Rmd lines 24975–25064. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 24982–25071 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
+| 1 | 24975–25064 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
 
 ### Event monitor keywords
 
-Rmd lines 25072–25092. Status: *done*.
+Rmd lines 25065–25085. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 25072–25092 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
+| 1 | 25065–25085 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
 
 ### Forest health
 
-Rmd lines 25093–25098. Status: *done*.
+Rmd lines 25086–25091. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 25093–25098 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
+| 1 | 25086–25091 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
 
 #### Forest health keywords of the guide
 
-Rmd lines 25099–25118. Status: *done*.
+Rmd lines 25092–25111. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 25099–25118 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
+| 1 | 25092–25111 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
 
 #### Dwarf Mistletoe Extension keywords
 
-Rmd lines 25119–25140. Status: *done*.
+Rmd lines 25112–25133. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 25119–25140 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
+| 1 | 25112–25133 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
 
 #### Western Root Disease Extension keywords
 
-Rmd lines 25141–25194. Status: *done*.
+Rmd lines 25134–25187. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 25141–25194 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
+| 1 | 25134–25187 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
 
 #### Forest health entries of the source keyword table
 
-Rmd lines 25195–25209. Status: *done*.
+Rmd lines 25188–25202. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 25195–25209 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
+| 1 | 25188–25202 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
 
 #### Extension keyword tables in no source list
 
-Rmd lines 25210–25237. Status: *done*.
+Rmd lines 25203–25230. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 25210–25237 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
+| 1 | 25203–25230 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
 
 ### Economics
 
-Rmd lines 25238–25267. Status: *done*.
+Rmd lines 25231–25260. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 25238–25267 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
+| 1 | 25231–25260 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
 
 ### Cover
 
-Rmd lines 25268–25299. Status: *done*.
+Rmd lines 25261–25292. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 25268–25299 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
+| 1 | 25261–25292 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
 
 ### Regeneration Establishment
 
-Rmd lines 25300–25339. Status: *done*.
+Rmd lines 25293–25332. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 25300–25339 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
+| 1 | 25293–25332 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
 
 ### Fire and Fuels Extension
 
-Rmd lines 25340–25410. Status: *done*.
+Rmd lines 25333–25403. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 25340–25410 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
+| 1 | 25333–25403 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
 
 ### Climate Extension
 
-Rmd lines 25411–25430. Status: *done*.
+Rmd lines 25404–25423. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 25411–25430 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
+| 1 | 25404–25423 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
 
 ### ORGANON
 
-Rmd lines 25431–25449. Status: *done*.
+Rmd lines 25424–25442. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 25431–25449 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
+| 1 | 25424–25442 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
 
 ### Other
 
-Rmd lines 25450–25455. Status: *done*.
+Rmd lines 25443–25448. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 25450–25455 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
+| 1 | 25443–25448 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
 
 #### Keywords of the source table and of the guide that do not match
 
-Rmd lines 25456–25478. Status: *done*.
+Rmd lines 25449–25471. Status: *done*.
 
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
-| 1 | 25456–25478 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
+| 1 | 25449–25471 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
 
