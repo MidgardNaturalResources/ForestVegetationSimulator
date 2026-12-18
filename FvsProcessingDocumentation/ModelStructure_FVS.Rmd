@@ -2548,6 +2548,15 @@ The following variants differ from the description above.
 - CI (species MC), TT (species BI and MC) and UT (species MC and BI) use the Curtis-Arney equation of this section directly, with coefficients written in CRATET, when calibration is off or the species was not calibrated. When the species was calibrated, the height is a linear function of DBH below 5.0 inches, whose two coefficients are written in CRATET (`ci/cratet.f:467`, `559`, `tt/cratet.f:446`, `544`, `ut/cratet.f:453`, `549`), and equation {3.6.2.3.1} at 5.0 inches or more.
 - BM, EC, OP, PN, SO, WC and WS use small-tree equations for trees below 5.0 inches in diameter for some species. These equations are in CRATET (the tests of D below 5.0 inches are at `bm/cratet.f:316`, `383`, `489`; `ec/cratet.f:432`, `544`; `op/cratet.f:606`, `663`, `762`; `so/cratet.f:299`, `382`, `500`; `wc/cratet.f:289`, `346`, `443`, which PN also compiles; and `ws/cratet.f:459`, `582`) and are applied before the HTDBH replacement.
 - WS replaces the dubbed height with a Region 5 equation based on site index for some species when the species was not calibrated.
+- BM leaves the species PY, YC, CW and OH (species 13, 14, 16 and 18, which come from the WC variant) out of the calibration below 5.0 inches (`bm/cratet.f:315-316`). Their missing heights below 5.0 inches are dubbed with $HT = \exp(a + b \cdot DBH)$ for PY and YC and with $HT = a + b \cdot DBH$ for CW and OH, in place of equation {3.6.2.3.1} (`bm/cratet.f:383-396`, `489-500`). The missing heights of the species PP and OS (species 10 and 17) below 3.0 inches are dubbed with $HT = a + b \cdot DBH + c \cdot JCR$ (`bm/cratet.f:402-404`, `506-508`). The coefficients are written in CRATET. HTDBH then replaces the dubbed height when calibration is off or the species was not calibrated, except for the species WJ, WB, LM and AS (species 6, 11, 12 and 15) (`bm/cratet.f:411-419`, `515-523`).
+
+  Where:
+
+  - $HT$: Dubbed total height (feet)
+  - $DBH$: Diameter at breast height (inches)
+  - $a$, $b$, $c$: Coefficients of each equation, written in CRATET
+  - $JCR$: Crown ratio class, (ICR - 1)/10 + 1 limited to 1 to 7, and 4 when the crown ratio is missing (`bm/cratet.f:365-371`, `469-475`)
+
 
 The details of each of these variants are given in the variant overview documents. The unverified items found while reading the code are listed in OpenQuestions.md.
 
@@ -4878,7 +4887,7 @@ The INITRE blocks are THINAUTO `vbase/initre.f:1113-1146`; THINBTA, THINATA, THI
 
 **Prescription thinning.** For THINPRSC the efficiency is field 2 and the amount to remove is the large value 99999, so every selected record is cut by the efficiency (`vbase/cuts.f:641-650`). The selected records are those with a prescription code, KUTKOD, of 2 or more when field 3 is blank, and those with a KUTKOD equal to field 3 when it is given (`vbase/cuts.f:1108-1119`). A field 3 of -1 means that the work array WK6 holds, for each record, the proportion to remove, and that it has to be loaded before CUTS is called (`vbase/cuts.f:194-197`, `1115-1116`, `1201-1203`).
 
-**Automatic thinning.** THINAUTO stores the minimum and maximum stocking and the efficiency in AUTMIN, AUTMAX and AUTEFF, sets LAUTON, and marks the request done (`vbase/cuts.f:549-554`). From then on, after the other requests of a cycle, CUTS tries the automatic thinning once, unless a request of the codes 223 to 237 is scheduled in the cycle or no trees remain (`vbase/cuts.f:397-398`, `1849-1857`). Subroutine AUTSTK returns the normal full stocking, FULSTK, in trees per acre. It is part of the variant files `cutstk.f`, which are `ie/cutstk.f` in 20 variants and `cr/cutstk.f`, `cs/cutstk.f`, `ls/cutstk.f`, `ne/cutstk.f` and `canada/on/cutstk.f` in the others (`bin/FVS*_sourceList.txt`). The rule of CUTS is in equation {4.1.1.2} (`vbase/cuts.f:571-598`).
+**Automatic thinning.** THINAUTO stores the minimum and maximum stocking and the efficiency in AUTMIN, AUTMAX and AUTEFF, sets LAUTON, and marks the request done (`vbase/cuts.f:549-554`). From then on, after the other requests of a cycle, CUTS tries the automatic thinning once, unless a request of the codes 223 to 237 is scheduled in the cycle or no trees remain (`vbase/cuts.f:397-398`, `1849-1857`). Subroutine AUTSTK returns the normal full stocking, FULSTK, in trees per acre. It is part of the variant files `cutstk.f`, which are `ie/cutstk.f` in 19 variants and `cr/cutstk.f`, `cs/cutstk.f`, `ls/cutstk.f`, `ne/cutstk.f` and `canada/on/cutstk.f` in the others (`bin/FVS*_sourceList.txt`). The rule of CUTS is in equation {4.1.1.2} (`vbase/cuts.f:571-598`).
 
 $$
 \begin{aligned} STOCK &= TREES - TCUT \\ RSTOCK &= \frac{AUTMIN}{100} \, FULSTK \\ REMOVE &= \begin{cases} STOCK - RSTOCK & STOCK \ge \dfrac{AUTMAX}{100} \, FULSTK \text{ and } STOCK > RSTOCK \\ 0 & \text{otherwise} \end{cases} \end{aligned}
@@ -11333,21 +11342,42 @@ Subroutine VOLS calls the entry point NATCRS of subroutine FVSVOL for species wi
 
 FVSVOL passes the top diameters of the merchantability standards to NVEL as they are, with no allowance for bark: TOPD(i) for the cubic foot product, and SCFTOPD(i), with the stump height SCFSTMP(i) and the product code `01`, when the variant is in Region 8 or 9 or FIAVBC is active and the DBH is at least SCFMIND(i) (`vvolume/fvsvol.f:191-199`). A comment dated Spring 2026 in the source gives the reason (`vvolume/fvsvol.f:172-186`): the top diameters that FVS keeps are inside bark in every variant except SN, where they are outside bark and NVEL makes the allowance for bark, and the NSVB equations use outside bark diameters, for which NVEL is designed. The comment also states that the NFS standards should not be used with the cruise type `I` and the FIA standards should not be used with the cruise type `F`, because `F` assumes a top diameter outside bark and `I` a top diameter inside bark. FVSVOL does not test the combination. Field 1 of FIAVBC sets the standards and the cruise type together (`vbase/initre.f:6388-6392`); fields 4 to 9 change the standards and do not change the cruise type.
 
-NVEL does not call NVBC for a tree that has a diameter but no height. Its biomass is estimated with the Jenkins equations, which give above ground biomass, foliage and branch components but no volume. The woodland species are handled separately in VOLINITNVB with regional biomass equations.
+Subroutine VOLINITNVB is in the file `volume/NVEL/volinit.f` (`volinit.f:694`). It does not call NVBC for a tree that has a diameter but no total height, product heights, upper stem heights or broken height. The biomass of such a tree is estimated with subroutine JENKINS (`volume/NVEL/jenkins.f`), which gives the above ground biomass from the diameter with the equation of the Jenkins species group, and the foliage, stem wood, bark and branches as proportions of it that depend on the diameter and on the softwood or hardwood class. VOLINITNVB stores the above ground biomass less the foliage, the stem wood, the bark, the branches, the foliage (0 for a dead tree) and the crown in DRYBIO, computes the carbon and green weights, computes no volume, and returns the error code 4 (`volinit.f:785-811`).
+
+The woodland species, which NVBEQDEF gives regional equations, are handled in VOLINITNVB after the volume of the regional equation is computed by subroutine VOLINIT. When NVEL has no default NSVB equation for the species and its Jenkins group is the woodland group (10), the above ground biomass is the cubic volume, reduced by the cull of a missing top, times the dry weight of the wood per cubic foot in Regions 5 and 6, and is computed by subroutine WOODLAND_BIO (`volume/NVEL/fia_rm.f:200`), from the equations of Chojnacky for 13 woodland species to which the other woodland species are mapped, in the other regions. The foliage is computed with JENKINS and reduced for a broken top, the volume and biomass are reduced for cull, or for a dead tree by the density proportion of its decay class, and the carbon and green weights are computed (`volinit.f:844-912`). For a species with a regional equation and a default NSVB equation, VOLINITNVB calls NVBC with the default equation, with the cruise type `B` unless it is `I`, for the biomass (`volinit.f:935-940`); NVBC computes the sawlog and topwood volumes of the cruise type `B` from the ratio equation, as for `I` (`nsvb.f:346`, `416`, `495`).
 
 ### Calculation in subroutine NVBC
 
-Subroutine NVBC returns three arrays of 15 elements: the volumes VOL, the dry weights DRYBIO and the green weights GRNBIO. The following steps are made for a tree.
+Subroutine NVBC (`volume/NVEL/nsvb.f:20-626`) returns three arrays of 15 elements: the volumes VOL, the dry weights DRYBIO and the green weights GRNBIO. The following steps are made for a tree.
 
-1. The species data (species group, specific gravity of the wood, softwood or hardwood indicator SFTHRD, carbon fraction, and green and dry weight factors) are looked up by species code. The merchantability rules for the region are retrieved with subroutine MRULES. When the total height is missing it is estimated from the heights and diameters at the tops of the products or from the broken height and diameter.
-2. When the tree has a broken top, the proportion of the stem that remains (Rrem) is computed from the ratio equation, and the proportion of the branches and foliage that remain (BrchRem) is computed from the crown ratio, or from the average crown ratio of the division when the crown ratio is not given. FVS always passes a crown ratio (`vvolume/fvsvol.f:74`, `295`), because it dubs one for every tree without a measured crown ratio, so the average crown ratio of the division is not used in FVS (Dixon 2002, section 5.3.1.3, p. 104).
-3. The total stem wood volume inside bark, the total stem bark volume and the total stem volume outside bark are computed from equations of the form given in the supplementary tables of Westfall and others (2024). The equation of the species (or of its Jenkins species group, or the default of the national table) is selected from the equation name. The equations are functions of diameter at breast height and total height. Five forms are coded, among them a power function of the form a × D^b × H^c. The soundness adjustments are applied: Rrem for broken tops and the cull percent for rot.
-4. The volumes of the stump, the sawlog, the topwood and the tip are obtained from a taper ratio equation, R = (1 − (1 − h/H)^a)^b, which gives the proportion of the total stem volume below height h. The diameter at a height is obtained from the same equation. For the FIA cruise type (`I`) the sawlog and topwood volumes are the ratio volumes between the stump, the top of the sawlog product and the top of the topwood product. For the other cruise types the stem is divided into logs, with the trim between logs, and the log volumes are summed and scaled to the merchantable ratio volume. The board foot volumes (Scribner and International 1/4 inch) are computed from the log diameters and lengths. A tree can have at most 20 logs.
-5. The dry weights of the stem wood (volume times specific gravity), the stem bark, the branches and the above ground total are computed from the supplementary tables. The component weights are reduced for broken tops and for dead trees. The above ground total from its own equation is kept, and the difference between it and the sum of the components is shared among the wood, bark and branches in proportion to their weights, so that the components add up to the total. The foliage is computed for live trees only.
-6. The weights of the stump, sawlog, topwood and tip are the volumes times the adjusted wood and bark densities.
-7. Carbon is the above ground biomass times the carbon fraction of the species, rounded to three decimals. For a dead tree with a decay code the carbon fraction of the decay class is used.
-8. Green weight is the dry weight times (1 + the moisture content), where the moisture content is computed from the green weight factor of the region and species and the dry weight factor of the tree.
-9. Cord volume is the sawlog cubic volume divided by 90 (79 in regions 3, 8 and 9).
+1. The species data are looked up by FIA species code in the species reference table of NVEL (`wdbkwtdata.inc`): the softwood or hardwood indicator SFTHRD, the Jenkins species group, the dry weight of the wood per cubic foot (the specific gravity times 62.4 pounds per cubic foot), the carbon fraction, and the green and dry weight factors (`volume/NVEL/nsvb.f:170-171`, `1446-1502`). A species that is not in the table takes the values of the row of the code 999. The merchantability rules for the region are retrieved with subroutine MRULES (`nsvb.f:192-195`). When the total height is missing it is estimated from the heights and diameters at the tops of the products or from the broken height and diameter (`nsvb.f:197-219`, subroutine NVB_ESTTHT, `nsvb.f:1179-1214`).
+2. When the tree has a broken top, the proportion of the stem that remains (Rrem) is computed from the ratio equation, and the proportion of the branches and foliage that remain (BrchRem) is computed from the crown ratio, or from the average crown ratio of the division when the crown ratio is not given (`nsvb.f:222-228`, `1243-1292`). NVBC sets the crown ratio of a live tree with a crown ratio of 0 to 1 percent (`nsvb.f:227`). FVS passes the broken height only for a live tree with a top kill (`vvolume/fvsvol.f:84-86`), and always passes a crown ratio for such a tree (`vvolume/fvsvol.f:74`, `295`), because it dubs one for every tree without a measured crown ratio, so the average crown ratio of the division is not used in FVS (Dixon 2002, section 5.3.1.3, p. 104).
+3. The total stem wood volume inside bark, the total stem bark volume and the total stem volume outside bark are computed from equations of the form given in the supplementary tables S1, S2 and S3 of Westfall and others (2024) (`nsvb.f:629-665`). The coefficients of the species are those of the row of the species with the division of the equation name and the stand origin (`P`), or with the division 0; a species with no row takes the equations of its Jenkins species group, and a species with neither takes the last row of the table (`nsvb.f:804-845`, `954-1017`). The equations are functions of the diameter at breast height D and the total height H. The soundness adjustments are applied: the wood volume is multiplied by Rrem and by 1 minus the cull percent over 100, and the bark volume by Rrem (`nsvb.f:302`, `308`). Five forms of equation are coded (`nsvb.f:913-939`):
+
+$$
+\begin{aligned}
+y &= a\,D^{b}\,H^{c} && \text{form 1}\\
+y &= \begin{cases} a_0\,D^{b_0}\,H^{c} & D < k\\ a_0\,k^{\,b_0-b_1}\,D^{b_1}\,H^{c} & D \ge k \end{cases} && \text{form 2}\\
+y &= a\,D^{\,a_1 \left(1 - e^{-b_1 D}\right)^{c_1}}\,H^{c} && \text{form 3}\\
+y &= a\,D^{b}\,H^{c}\,e^{-b_2 D} && \text{form 4}\\
+y &= a\,D^{b}\,H^{c}\,W/62.4 && \text{form 5}
+\end{aligned}
+\tag{4.7.4.1}
+$$
+
+Where:
+
+- y: Volume (cubic feet) or dry weight (pounds)
+- a, a_0, a_1, b, b_0, b_1, b_2, c, c_1: Coefficients of the row of the table
+- k: 9 inches for an FIA species code below 300 and 11 inches otherwise
+- W: Dry weight of the wood per cubic foot of the species (pounds)
+
+4. The volumes of the stump, the sawlog, the topwood and the tip are obtained from a taper ratio equation, R = (1 − (1 − h/H)^a)^b, which gives the proportion of the total stem volume below height h; the coefficients a and b are those of table S5 (inside bark) and S4 (outside bark) (`nsvb.f:33`, `942-951`, `1085-1126`). The diameter at a height is obtained from the same equation. For the FIA cruise type (`I`) the sawlog and topwood volumes are the ratio volumes between the stump, the top of the sawlog product and the top of the topwood product (`nsvb.f:346-351`, `416-425`, `495-502`). For the other cruise types the stem is divided into logs, with the trim between logs, and the cubic log volumes are summed and scaled to the merchantable ratio volume (`nsvb.f:466-478`). The board foot volumes (Scribner and International 1/4 inch) are computed from the log diameters and lengths. A tree can have at most 20 logs (`nsvb.f:379-382`).
+5. The dry weights of the stem wood (the wood volume times the dry weight of the wood per cubic foot), the stem bark (table S6), the branches (table S7) and the above ground total (table S8) are computed (`nsvb.f:519-528`). The stem wood and bark weights are multiplied by Rrem, the branch weight by BrchRem, and, for a dead tree, the three weights by the density proportion of the decay class and the bark and branch weights by the remaining proportions of the decay class. For a live tree the wood weight is also reduced by the cull percent times 1 minus a density proportion of the cull, 0.92 for a softwood and 0.54 for a hardwood (`nsvb.f:230-232`, `518-526`). The above ground total of table S8 is multiplied by the ratio of the reduced to the unreduced sum of the three components, and the difference between it and the reduced sum is shared among the wood, bark and branches in proportion to their reduced weights, so that the components add up to the total (`nsvb.f:529-541`). The foliage (table S9) is multiplied by BrchRem and is 0 for a dead tree (`nsvb.f:545-548`).
+6. The weights of the stump, sawlog, topwood and tip are the volumes times the adjusted wood and bark densities, which are the wood and bark weights of step 5 divided by the sound wood and bark volumes (`nsvb.f:550-561`).
+7. Carbon is the above ground biomass, element 1 of DRYBIO, times the carbon fraction of the species rounded to three decimals. For a dead tree with a decay code the carbon fraction of the decay class is used (`nsvb.f:579-584`).
+8. Green weight is the dry weight times (1 + the moisture content) (`nsvb.f:594-605`). The moisture content is computed from the green weight factor of the region and species (`regndftdata.inc`; the factor of the secondary product when the product code is not `01`, and the factor of the species reference table when the region has none), or, for a dead tree, from the dead weight factor, and from the dry weight factor of the tree, which is the sum of the wood and bark weights divided by the total wood volume, or the dry weight factor of the species when that is below 10 pounds per cubic foot (`nsvb.f:1505-1564`). When the region gives no dead weight factor, it is a proportion of the green weight factor that depends on the region.
+9. Cord volume is the sawlog cubic volume divided by 90 (79 in regions 3, 8 and 9), rounded to three decimals (`nsvb.f:607-609`).
 
 A live tree takes the decay code as 0. For a dead tree with no decay code, class 3 is used. The values for the decay classes are in the next table.
 
@@ -11404,6 +11434,8 @@ kable(nsvb_elements,
                 full_width = TRUE) %>%
   column_spec(1, bold = TRUE, width = "4em")
 ```
+
+The coefficients are in include files of NVEL. The files `tables1.inc` to `tables9.inc` hold the tables S1 to S9 of Westfall and others (2024), with one row for each species, division and stand origin that gives the form of equation {4.7.4.1} and its coefficients, and the coefficients of the Jenkins species groups: S1 the stem wood volume inside bark, S2 the stem bark volume, S3 the stem volume outside bark, S4 the ratio equation outside bark, S5 the ratio equation inside bark, S6 the bark weight, S7 the branch weight, S8 the above ground biomass and S9 the foliage weight (`nsvb.f:629-801`, `1106-1126`, `1179-1185`). The file `tables10.inc` holds the carbon fractions of table S10; no statement calls the subroutine that reads it (NVB_CarbonFrac, `nsvb.f:1217-1240`), and NVBC takes the carbon fraction from the species reference table. The file `tables11.inc` holds the average crown ratio of softwoods and hardwoods by division (table S11), used for BrchRem. The species reference table `wdbkwtdata.inc` gives for each FIA species the softwood or hardwood indicator, the Jenkins species group, the dry weights of the wood and bark per cubic foot, the moisture contents, the bark to wood volume percent, the green and dry weight factors, a sapling adjustment factor and the carbon fraction. The file `regndftdata.inc` gives the green weight factors by region, forest and species.
 
 ### Use of the results in FVS
 
@@ -15986,7 +16018,7 @@ When using the full establishment model, inclusion of the NOAUTALY and NOINGROW 
 
 ## Variants and source files {#sec-regen-models}
 
-The extension is compiled in all 25 variants. Five variants have the full establishment model (AK, CI, EM, IE, KT) and 20 have the partial model; each source list `bin/FVS<xx>_sourceList.txt` names the files of its variant (`bin/FVSak_sourceList.txt`, `bin/FVSbm_sourceList.txt`). Two directories hold the shared files: `estb` has 30 files for the full model and `strp` has 21 files for the partial model (the files `esaddt.f`, `esblkd.f`, `escprs.f`, `esetpr.f`, `esfltr.f`, `esgent.f`, `esin.f`, `esinit.f`, `esmsgs.f`, `esnutr.f`, `esout.f`, `esplt1.f`, `esplt2.f`, `esprep.f`, `esprin.f`, `esrann.f`, `essubh.f`, `estab.f`, `estime.f`, `estump.f` and `esuckr.f` exist in both). The nine routines that only the full model has are ESADVH, ESDLAY, ESNSPE, ESPADV, ESPSUB, ESPXCS, ESTOCK, ESTPP and ESXCSH. The entries of ESSPRT, which depend on the variant, are in `vestb/essprt.f` for the full model and in `vstrp/essprt.f` for the partial model.
+The extension is compiled in all 24 variants. Five variants have the full establishment model (AK, CI, EM, IE, KT) and 19 have the partial model; each source list `bin/FVS<xx>_sourceList.txt` names the files of its variant (`bin/FVSak_sourceList.txt`, `bin/FVSbm_sourceList.txt`). Two directories hold the shared files: `estb` has 30 files for the full model and `strp` has 21 files for the partial model (the files `esaddt.f`, `esblkd.f`, `escprs.f`, `esetpr.f`, `esfltr.f`, `esgent.f`, `esin.f`, `esinit.f`, `esmsgs.f`, `esnutr.f`, `esout.f`, `esplt1.f`, `esplt2.f`, `esprep.f`, `esprin.f`, `esrann.f`, `essubh.f`, `estab.f`, `estime.f`, `estump.f` and `esuckr.f` exist in both). The nine routines that only the full model has are ESADVH, ESDLAY, ESNSPE, ESPADV, ESPSUB, ESPXCS, ESTOCK, ESTPP and ESXCSH. The entries of ESSPRT, which depend on the variant, are in `vestb/essprt.f` for the full model and in `vstrp/essprt.f` for the partial model.
 
 Variants replace some of the shared files with their own copies of the same routine. The next table lists the replacements; the number of shared files that a variant uses is its number of files in the directory minus the replaced ones.
 
@@ -16642,7 +16674,7 @@ LOAD equal to 1 tells ESTAB to take the site preparation of each plot from IPPRE
 
 ### Site preparation keywords {#sec-regen-esetpr}
 
-BURNPREP (activity 491) and MECHPREP (activity 493) enter the activity schedule through ESPRIN, which gives the activity one parameter, the percent of the plots in field 2 (0 when the field is blank; `estb/esprin.f:22-40`, section [Initialization and keywords](#sec-regen-esin)). The FFE adds a BURNPREP activity as well, with the percent of mineral soil exposed by the fire, and the tally activity 427, when LAUTAL is true, in the 22 variants that use `fire/ie/fmcons.f`, in SO, and in BC and ON (`fire/ie/fmcons.f:252-258`, `fire/so/fmcons.f:286`, `canada/fire/bc/fmcons.f:354`; section [Fuel consumption, smoke and mineral soil, FMCONS](#sec-ffe-fmcons)).
+BURNPREP (activity 491) and MECHPREP (activity 493) enter the activity schedule through ESPRIN, which gives the activity one parameter, the percent of the plots in field 2 (0 when the field is blank; `estb/esprin.f:22-40`, section [Initialization and keywords](#sec-regen-esin)). The FFE adds a BURNPREP activity as well, with the percent of mineral soil exposed by the fire, and the tally activity 427, when LAUTAL is true, in the 21 variants that use `fire/ie/fmcons.f`, in SO, and in BC and ON (`fire/ie/fmcons.f:252-258`, `fire/so/fmcons.f:286`, `canada/fire/bc/fmcons.f:354`; section [Fuel consumption, smoke and mineral soil, FMCONS](#sec-ffe-fmcons)).
 
 For the first tally of a sequence ESTAB calls ESETPR (`estab.f:262-266`). ESETPR sets METH, ZMECH, ZBURN, PNONE, PMECH, PBURN and IALN to 0 (`estb/esetpr.f:14-22`) and reads the BURNPREP activities and then the MECHPREP activities that are scheduled from IDSDAT to KDT, in the order of their dates, with OPGET2 (`esetpr.f:26-34`, `60-66`; `base/opget2.f:8-30`). For each activity ZBURN (ZMECH) becomes its date, the percent divided by 100 becomes PBURN (PMECH), and IALN(3) (IALN(2)) becomes 1 (`esetpr.f:32-39`, `66-73`). Each activity replaces the one before it, so the percentages are those of the last activity and are not summed. ESETPR marks the last activity as done with its date, and the earlier ones as cancelled with the date -1 (`esetpr.f:41-55`, `75-89`).
 
@@ -17961,7 +17993,7 @@ The arrays of the three routines are the same: the compiled routines gave PADV, 
 
 ## The partial model {#sec-regen-partial}
 
-The partial establishment model is in the 20 variants BC, BM, CA, CR, CS, EC, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC and WS (section [Variants and source files](#sec-regen-models)). It does not predict natural regeneration: it creates tree records for the PLANT and NATURAL requests, makes the stump and root sprouts (section [Stump and root sprouts](#sec-regen-sprouts)), and processes ADDTREES. The files are those of `strp/`, with ESSUBH of the variant, and the copies of `metric/strp/` in BC and ON. ESTAB of the partial model is the ESTAB of the full model with the code of the natural regeneration removed, and some of the removed places are comments in the file (`strp/estab.f:370-374`, `402-408`, `532`).
+The partial establishment model is in the 19 variants BC, BM, CA, CR, CS, EC, LS, NC, NE, OC, ON, OP, PN, SN, SO, TT, UT, WC and WS (section [Variants and source files](#sec-regen-models)). It does not predict natural regeneration: it creates tree records for the PLANT and NATURAL requests, makes the stump and root sprouts (section [Stump and root sprouts](#sec-regen-sprouts)), and processes ADDTREES. The files are those of `strp/`, with ESSUBH of the variant, and the copies of `metric/strp/` in BC and ON. ESTAB of the partial model is the ESTAB of the full model with the code of the natural regeneration removed, and some of the removed places are comments in the file (`strp/estab.f:370-374`, `402-408`, `532`).
 
 ### What ESTAB does in the partial model {#sec-regen-partial-estab}
 
@@ -18980,14 +19012,14 @@ The Fire and Fuels Extension (FFE) models the fuels of a stand (the live crowns,
 
 ## Overview {#sec-ffe-overview}
 
-The extension is compiled in all 25 variants: `fire/base/fmmain.f` is in every `bin/FVS*_sourceList.txt`. Its code has four parts.
+The extension is compiled in all 24 variants: `fire/base/fmmain.f` is in the source list of each variant. Its code has four parts.
 
 - **Shared code** in `fire/base/` (42 files), which does not depend on the variant, and the include files `fire/base/common/FMCOM.F77`, `FMFCOM.F77`, `FMPARM.F77`, `FMPROP.F77` and `FMSVCM.F77`.
 - **Variant-aware code** in `fire/vbase/` (14 files), which selects data by variant and is linked in every variant.
 - **Variant files** in `fire/<variant>/`: FMVINIT, FMCBA, FMCROW, FMBRKT and FMCBLK in nearly every variant, and FMCFMD, FMSFALL, FMMOIS and FMCONS in some. A source list may take a file of another directory: the list of ak takes `fire/ie/fmcons.f`, `fire/ie/fmmois.f` and `fire/pn/fmsfall.f`, op takes `fire/vop/fmcfmd.f`, pn and wc take `fire/vpn/fmcfmd.f`, and cr, tt and ut take `fire/vut/fmcfmd.f` and `fire/vut/fmsfall.f` (`bin/FVSak_sourceList.txt`, `bin/FVSop_sourceList.txt`, `bin/FVSpn_sourceList.txt`, `bin/FVScr_sourceList.txt`).
 - **Code in C and C++**: the FOFEM routines of `fire/fofem/` (51 files, consumption, soil heating and emissions), which every variant links, and the crown fire initiation model CFIM of `fire/cfim/` (12 files), which only bc and on link.
 
-The Canadian variants bc and on use the metric versions `metric/fire/base/fmdout.f`, `fmin.f`, `fmsout.f` and `fmssum.f` and `metric/fire/vbase/fmfout.f` and `fmpofl.f` in place of the files of the same names, and files of `canada/fire/`: bc has its own FMBRKT, FMBURN, FMCANC, FMCBA, FMCBLK, FMCFIM, FMCONS, FMCROW, FMCROWW, FMSVOL and FMVINIT, and on takes FMBURN, FMCANC, FMCFIM and FMCONS from `canada/fire/bc/` and its own FMBRKT, FMCBLK, FMCFMD and FMCROW from `canada/fire/on/` (`bin/FVSbc_sourceList.txt:398-427`, `bin/FVSon_sourceList.txt:409-443`). FMCFIM and FMCANC are the interface to the CFIM (`canada/fire/bc/fmcfim.f`); the other 23 variants link the stub `fire/base/excfim.f`, whose entries FMCANC and FMCFIM do nothing. The stub `base/exfire.f`, which has the entries FMIN, FMMAIN and FMSSEE for a program without the extension, is in no source list.
+The Canadian variants bc and on use the metric versions `metric/fire/base/fmdout.f`, `fmin.f`, `fmsout.f` and `fmssum.f` and `metric/fire/vbase/fmfout.f` and `fmpofl.f` in place of the files of the same names, and files of `canada/fire/`: bc has its own FMBRKT, FMBURN, FMCANC, FMCBA, FMCBLK, FMCFIM, FMCONS, FMCROW, FMCROWW, FMSVOL and FMVINIT, and on takes FMBURN, FMCANC, FMCFIM and FMCONS from `canada/fire/bc/` and its own FMBRKT, FMCBLK, FMCFMD and FMCROW from `canada/fire/on/` (`bin/FVSbc_sourceList.txt:398-427`, `bin/FVSon_sourceList.txt:409-443`). FMCFIM and FMCANC are the interface to the CFIM (`canada/fire/bc/fmcfim.f`); the other 22 variants link the stub `fire/base/excfim.f`, whose entries FMCANC and FMCFIM do nothing. The stub `base/exfire.f`, which has the entries FMIN, FMMAIN and FMSSEE for a program without the extension, is in no source list.
 
 The extension is active only after the keyword FMIN was read: FMINIT sets the logical LFMON to false for each stand (`fire/base/fminit.f:125`) and FMIN sets it to true (`fire/base/fmin.f:137`). FMMAIN, FMSDIT and FMKILL return at once when LFMON is false (`fire/base/fmmain.f:52`, `fire/base/fmsdit.f:44`, `fire/base/fmkill.f:47`), and the entry FMATV returns LFMON to the routines of the base model that ask whether the extension is active (`fire/base/fminit.f:1017-1024`). The old programmer's guide of the extension, with three flow charts, is `fire/fireDocument/ProgrammersGuide_Fire_2004.doc` (September 2005); the order of the calls in this chapter was checked against the source, not against the charts.
 
@@ -19125,7 +19157,7 @@ The first loop of the snag records assigns the arrays of the salvage values with
 
 ### Defaults of the variant, FMVINIT {#sec-ffe-fmvinit}
 
-FMINIT ends with a call to FMVINIT, which each variant supplies. The source lists name 24 files for the 25 variants: 22 in `fire/<variant>/` and `canada/fire/bc/fmvinit.f` for bc; the source list of on names the file of ls (`bin/FVSon_sourceList.txt`). All files assign the same set of variables, with the values of the variant: the western or eastern type of the variant (LVWEST); the four classes of canopy closure CANCLS and the correction of the wind speed of each class CORFAC; the diameters that group the snags in the snag report SNPRCL and the fire mortality report LOWDBH; the wind speeds PREWND and temperatures POTEMP of the potential fires; the rates of decay DKR and the proportions that go to duff PRDUFF of the 11 fuel classes; the parameters of the snag model NZERO, LIMBRK, HTXSFT, HTR1, HTR2 and PSOFT; the post-burn snag fall PBSCOR, PBSOFT, PBSMAL, PBSIZE and PBTIME; OLDICT, the drought years IDRYB and IDRYE, and the critical change of the fuels SLCRIT; and, for each species, the arrays of the next table.
+FMINIT ends with a call to FMVINIT, which each variant supplies. The source lists name 23 files for the 24 variants: 22 in `fire/<variant>/` and `canada/fire/bc/fmvinit.f` for bc; the source list of on names the file of ls (`bin/FVSon_sourceList.txt`). All files assign the same set of variables, with the values of the variant: the western or eastern type of the variant (LVWEST); the four classes of canopy closure CANCLS and the correction of the wind speed of each class CORFAC; the diameters that group the snags in the snag report SNPRCL and the fire mortality report LOWDBH; the wind speeds PREWND and temperatures POTEMP of the potential fires; the rates of decay DKR and the proportions that go to duff PRDUFF of the 11 fuel classes; the parameters of the snag model NZERO, LIMBRK, HTXSFT, HTR1, HTR2 and PSOFT; the post-burn snag fall PBSCOR, PBSOFT, PBSMAL, PBSIZE and PBTIME; OLDICT, the drought years IDRYB and IDRYE, and the critical change of the fuels SLCRIT; and, for each species, the arrays of the next table.
 
 ```{r ffe-fmvinit-species, echo=FALSE}
 ffe_fmvinit_species <- tibble::tribble(
@@ -20213,7 +20245,7 @@ When MOISTURE is scheduled, FMBURN sets the preset FMOIS to 0 and stores the sev
 
 ### Wind and moisture {#sec-ffe-burn-wind}
 
-The wind speed of SIMFIRE, SWIND, is at 20 feet. FMBURN multiplies it by a factor of the percent canopy cover PERCOV (equation {12.6.1.1}) to get the wind at the height of the flame, FWIND (`fmburn.f:390-391`; `fmpofl.f:81`, `125`). The factor is a linear interpolation between four classes of cover; ALGSLP returns the first value below the first class and the last value from the last class (`base/algslp.f:14-15`, `27-36`). The four classes CANCLS and the four factors CORFAC are the same in the 24 FMVINIT files: 5, 17.5, 37.5 and 75 percent, and 0.5, 0.3, 0.2 and 0.1.
+The wind speed of SIMFIRE, SWIND, is at 20 feet. FMBURN multiplies it by a factor of the percent canopy cover PERCOV (equation {12.6.1.1}) to get the wind at the height of the flame, FWIND (`fmburn.f:390-391`; `fmpofl.f:81`, `125`). The factor is a linear interpolation between four classes of cover; ALGSLP returns the first value below the first class and the last value from the last class (`base/algslp.f:14-15`, `27-36`). The four classes CANCLS, 5, 17.5, 37.5 and 75 percent, and the four factors CORFAC, which decrease from the first class to the last, are the same in the 23 FMVINIT files of the variants (for example `fire/ie/fmvinit.f:35-44`).
 
 $$
 WMULT = c_k + \frac{c_{k+1} - c_k}{p_{k+1} - p_k}\,(PERCOV - p_k)\qquad p_k \le PERCOV < p_{k+1}
@@ -20447,7 +20479,7 @@ Where:
 
 ### Surface fire, FMFINT {#sec-ffe-fmfint}
 
-FMFINT (`fire/base/fmfint.f`) computes the rate of spread, the reaction intensity and the fireline intensity of the surface fire. The header says that it is a copy of the routine FIREMD of the program FIRESUM (Keane and others 1989) (`fmfint.f:9-11`); the equations are those of the Rothermel (1972) model of the spread of a surface fire with the constants of the program. FMFINT loops over the models of FMOD with FWT above 0, loads the parameters of each with FMGFMV, computes the fire, and adds the results of each model times its weight (`fmfint.f:109-135`, `507-519`). The call with FTYP equal to 2 and ICALL equal to 1 computes the model 10 alone, without weights, for the crown fire (`fmfint.f:120-126`, `520-532`); the heat content of that call is chosen with FMOD(1), not with the model 10: it is 9000 Btu per pound when FMOD(1) is 106, ULHV when IFLOGIC is 2 and 8000 otherwise (`fmfint.f:111-118`).
+FMFINT (`fire/base/fmfint.f`) computes the rate of spread, the reaction intensity and the fireline intensity of the surface fire. The header says that it is a copy of the routine FIREMD of the program FIRESUM (Keane and others 1989) (`fmfint.f:9-11`); the equations are those of the Rothermel (1972) model of the spread of a surface fire with the constants of the program. FMFINT loops over the models of FMOD with FWT above 0, loads the parameters of each with FMGFMV, computes the fire, and adds the results of each model times its weight (`fmfint.f:109-135`, `507-519`). The call with FTYP equal to 2 and ICALL equal to 1 computes the model 10 alone, without weights, for the crown fire (`fmfint.f:120-126`, `520-532`); the heat content of that call is chosen with FMOD(1), not with the model 10: it is the constant of the source for the model 106 when FMOD(1) is 106, ULHV when IFLOGIC is 2 and the constant of the other models otherwise (`fmfint.f:111-118`).
 
 **Parameters of the model, FMGFMV.** FMGFMV copies the parameters of the model into MPS (the surface area to volume ratios), FWG (the loads), DEPTH and MEXT(1) (`fire/base/fmgfmv.f:79-107`). The surface area to volume ratio of the dead herb is that of the live herb (`fmgfmv.f:79`). For each model except the model 2, when the load of the live herb is above 0 and its moisture is below 1.2, a part of the live herb load moves to the dead herb class with the moisture of the dead 1-hour fuel (`fmgfmv.f:88-97`). The depth is the depth of the model times DPMOD, the multiplier of the depth of the activity fuels (section [Pile and jackpot burns](#sec-ffe-pileburn)) (`fmgfmv.f:138`). When no class has a load or a surface area to volume ratio, or the depth is 0, FMGFMV prints the model number and calls ERRGRO with the code 4, which stops the run (`fmgfmv.f:120-133`).
 
@@ -20461,7 +20493,7 @@ Where:
 - f~live~: Part of the live herb load that stays in the live class; the dead herb class gets 1 - f~live~
 - M~herb~: Moisture of the live herb fuel, MOIS(2, 2) (fraction); the transfer applies only when it is below 1.2
 
-**The calculation of a model.** The classes are the dead 1-hour, 10-hour and 100-hour fuels and the dead herb (the dead category, index 1), and the live woody and the live herb fuels (the live category, index 2). The classes are sorted by the surface area to volume ratio, and the classes with a ratio below 16 per foot (large logs) are left out (`fmfint.f:195-254`). The source constants are the particle density ρ~p~ = 32 pounds per cubic foot (RHOP), the total mineral content S~T~ = 0.0555 (TMIN) and the effective mineral content S~e~ = 0.01 (SILFRE) (`fmfint.f:91-93`). The slope is a fraction; a value above 1 is taken as percent and divided by 100 (`fmfint.f:81-85`).
+**The calculation of a model.** The classes are the dead 1-hour, 10-hour and 100-hour fuels and the dead herb (the dead category, index 1), and the live woody and the live herb fuels (the live category, index 2). The classes are sorted by the surface area to volume ratio, and the classes with a ratio below 16 per foot (large logs) are left out (`fmfint.f:195-254`). The source sets three constants of the fuel particles: the particle density ρ~p~ (RHOP, pounds per cubic foot), the total mineral content S~T~ (TMIN) and the effective mineral content S~e~ (SILFRE) (`fmfint.f:91-93`). The slope is a fraction; a value above 1 is taken as percent and divided by 100 (`fmfint.f:81-85`).
 
 $$
 a_j = \frac{w_j\,\sigma_j}{\rho_p}\qquad f_j = \frac{a_j}{A_c}\qquad F_c = \frac{A_c}{A_d + A_l}
@@ -20473,7 +20505,7 @@ Where:
 - a~j~: Surface area weight of the class j (`fmfint.f:280-283`)
 - w~j~: Load of the class (pounds per square foot), FWG
 - σ~j~: Surface area to volume ratio of the class (1/ft), MPS
-- ρ~p~: Particle density, 32 pounds per cubic foot
+- ρ~p~: Particle density, RHOP (pounds per cubic foot)
 - f~j~: Fraction of the surface area of its category that the class has
 - A~c~: Sum of a~j~ in the category c; A~d~ and A~l~ are those of the dead and the live category
 - F~c~: Fraction of the surface area of the fuel bed in the category c (`fmfint.f:300-302`)
@@ -20486,7 +20518,7 @@ $$
 Where:
 
 - w~n,c~: Net load of the category c (pounds per square foot) (`fmfint.f:284`, `408-420`)
-- S~T~: Total mineral content, 0.0555
+- S~T~: Total mineral content, TMIN
 - g~j~: Weight of the size class of j
 - a~k~, A~c~: Surface area weights of the classes and their sum in the category, equation {12.9.5.2}
 - B(j): Class of σ~j~ among the five ranges below 48, 48 to 96, 96 to 192, 192 to 1200 and 1200 or more (1/ft)
@@ -20505,7 +20537,7 @@ Where:
 The moisture of extinction of the dead fuels is that of the model, MEXT(1). That of the live fuels depends on the fine fuels (`fmfint.f:307-358`).
 
 $$
-M_{x,l} = \max\left[M_{x,d},\ 2.9\,W'\left(1 - \frac{M_{f,d}}{M_{x,d}}\right) - 0.226\right]\qquad W' = \frac{\sum_{j \in d} w_j\,e^{-138/\sigma_j}}{\sum_{j \in l} w_j\,e^{-500/\sigma_j}}\qquad M_{f,d} = \frac{\sum_{j \in d} w_j\,e^{-138/\sigma_j}\,M_j}{\sum_{j \in d} w_j\,e^{-138/\sigma_j}}
+M_{x,l} = \max\left[M_{x,d},\ \kappa_1\,W'\left(1 - \frac{M_{f,d}}{M_{x,d}}\right) - \kappa_2\right]\qquad W' = \frac{\sum_{j \in d} w_j\,e^{-\kappa_3/\sigma_j}}{\sum_{j \in l} w_j\,e^{-\kappa_4/\sigma_j}}\qquad M_{f,d} = \frac{\sum_{j \in d} w_j\,e^{-\kappa_3/\sigma_j}\,M_j}{\sum_{j \in d} w_j\,e^{-\kappa_3/\sigma_j}}
 \tag{12.9.5.5}
 $$
 
@@ -20516,9 +20548,10 @@ Where:
 - M~f,d~: Moisture of the dead fine fuel; the dead herb takes the moisture of the dead 1-hour fuel
 - M~j~: Moisture of the class (fraction)
 - w~j~: Load of the class (pounds per square foot); the sums run over the classes of the category (d dead, l live) that remain after the classes with a surface area to volume ratio below 16 are left out
+- κ~1~ to κ~4~: Constants of the source (`fmfint.f:320`, `340`, `352`)
 
 $$
-\eta_{M,c} = 1 - 2.59\,r_c + 5.11\,r_c^2 - 3.52\,r_c^3\qquad r_c = \frac{\sum_{j \in c} f_j\,M_j}{M_{x,c}}
+\eta_{M,c} = 1 - \kappa_1\,r_c + \kappa_2\,r_c^2 - \kappa_3\,r_c^3\qquad r_c = \frac{\sum_{j \in c} f_j\,M_j}{M_{x,c}}
 \tag{12.9.5.6}
 $$
 
@@ -20527,16 +20560,18 @@ Where:
 - η~M,c~: Moisture damping coefficient of the category c; it is 0 when the moisture of the category is above M~x,c~ (`fmfint.f:421-424`)
 - r~c~: Ratio of the moisture of the category to the moisture of extinction
 - f~j~, M~j~: As above
+- κ~1~, κ~2~, κ~3~: Constants of the source (`fmfint.f:422-423`)
 
 $$
-\eta_{S} = \min\left(1,\ 0.174\,S_e^{-0.19}\right)
+\eta_{S} = \min\left(1,\ \kappa_1\,S_e^{-\kappa_2}\right)
 \tag{12.9.5.7}
 $$
 
 Where:
 
-- η~S~: Mineral damping coefficient of a category that has fuel; with S~e~ = 0.01 it is 0.417 (`fmfint.f:425-426`)
-- S~e~: Effective mineral content, the sum of f~j~ times 0.01
+- η~S~: Mineral damping coefficient of a category that has fuel (`fmfint.f:425-426`)
+- S~e~: Effective mineral content, the sum of f~j~ times SILFRE (`fmfint.f:396`)
+- κ~1~, κ~2~: Constants of the source (`fmfint.f:425`)
 
 $$
 I_R = \Gamma\sum_{c}\ w_{n,c}\,h\,\eta_{M,c}\,\eta_{S}
@@ -20547,11 +20582,11 @@ Where:
 
 - I~R~: Reaction intensity (Btu per square foot per minute) (`fmfint.f:428`, `463-465`)
 - Γ: Optimum reaction velocity, equation {12.9.5.9}
-- h: Heat content, 8000 Btu per pound (9000 for the model 106, ULHV for the model 89)
+- h: Heat content (Btu per pound), LHV, a constant of the source for the model 106 and another for the other models, ULHV for the model 89 (`fmfint.f:111-118`)
 - w~n,c~, η~M,c~, η~S~: Equations {12.9.5.3}, {12.9.5.6} and {12.9.5.7}
 
 $$
-\Gamma = \frac{\sigma^{1.5}}{495 + 0.0594\,\sigma^{1.5}}\left(\frac{\beta}{\beta_{op}}\right)^{A}\exp\left[A\left(1 - \frac{\beta}{\beta_{op}}\right)\right]\quad A = 133\,\sigma^{-0.7913}\quad \beta_{op} = 3.348\,\sigma^{-0.8189}\quad \beta = \frac{\sum_j w_j/\rho_p}{\delta}
+\Gamma = \frac{\sigma^{1.5}}{\kappa_1 + \kappa_2\,\sigma^{1.5}}\left(\frac{\beta}{\beta_{op}}\right)^{A}\exp\left[A\left(1 - \frac{\beta}{\beta_{op}}\right)\right]\quad A = \kappa_3\,\sigma^{-\kappa_4}\quad \beta_{op} = \kappa_5\,\sigma^{-\kappa_6}\quad \beta = \frac{\sum_j w_j/\rho_p}{\delta}
 \tag{12.9.5.9}
 $$
 
@@ -20562,33 +20597,36 @@ Where:
 - A: Exponent of the reaction velocity
 - The sum of w~j~ is over all classes that remain
 - w~j~: Loads of the classes that remain (pounds per square foot); σ: Equation {12.9.5.4}
+- κ~1~ to κ~6~: Constants of the source (`fmfint.f:454`, `459-462`)
 
 $$
-\rho_b Q_{ig} = \frac{\sum_j w_j}{\delta}\ \sum_{c}F_c\sum_{j \in c} f_j\,(250 + 1116\,M_j)\,e^{-138/\sigma_j}
+\rho_b Q_{ig} = \frac{\sum_j w_j}{\delta}\ \sum_{c}F_c\sum_{j \in c} f_j\,(\kappa_1 + \kappa_2\,M_j)\,e^{-\kappa_3/\sigma_j}
 \tag{12.9.5.10}
 $$
 
 Where:
 
 - ρ~b~Q~ig~: Heat sink of the bed (Btu per cubic foot), RHOBQIG (`fmfint.f:389-402`, `469`)
-- 250 + 1116 M~j~: Heat of pre-ignition of the class (Btu per pound)
+- κ~1~ + κ~2~ M~j~: Heat of pre-ignition of the class (Btu per pound); κ~1~ and κ~2~ are constants of the source (`fmfint.f:389-392`)
+- κ~3~: The constant κ~3~ of equation {12.9.5.5} (`fmfint.f:282`)
 - The other symbols are as in equations {12.9.5.2} to {12.9.5.9}
 - F~c~, f~j~, w~j~: Fractions of the surface area, equation {12.9.5.2}, and the loads of the classes (pounds per square foot)
 
 $$
-\xi I_R = \frac{I_R\,\exp\left[(0.792 + 0.681\sqrt{\sigma})(\beta + 0.1)\right]}{192 + 0.2595\,\sigma}
+\xi I_R = \frac{I_R\,\exp\left[(\kappa_1 + \kappa_2\sqrt{\sigma})(\beta + \kappa_3)\right]}{\kappa_4 + \kappa_5\,\sigma}
 \tag{12.9.5.11}
 $$
 
 Where:
 
 - ξI~R~: Reaction intensity times the propagating flux ratio, XIO (`fmfint.f:473-474`)
+- κ~1~ to κ~5~: Constants of the source (`fmfint.f:473-474`)
 
 $$
 \begin{aligned}
-\phi_s &= 5.275\,\beta^{-0.3}\tan^2\theta\\
+\phi_s &= \kappa_1\,\beta^{-\kappa_2}\tan^2\theta\\
 \phi_w &= C\,(88\,U)^{B}\left(\frac{\beta}{\beta_{op}}\right)^{-E}\\
-C &= 7.47\,e^{-0.133\,\sigma^{0.55}}\qquad B = 0.02526\,\sigma^{0.54}\qquad E = 0.715\,e^{-0.000359\,\sigma}
+C &= \kappa_3\,e^{-\kappa_4\,\sigma^{\kappa_5}}\qquad B = \kappa_6\,\sigma^{\kappa_7}\qquad E = \kappa_8\,e^{-\kappa_9\,\sigma}
 \end{aligned}
 \tag{12.9.5.12}
 $$
@@ -20602,6 +20640,7 @@ Where:
 - C, B, E: Coefficients of the wind factor, functions of σ (the third line of the equation)
 - β, β~op~: Packing ratio and its optimum value, equation {12.9.5.9}
 - σ: Equation {12.9.5.4}
+- κ~1~ to κ~9~: Constants of the source (`fmfint.f:478-479`, `483-485`)
 
 $$
 R = \frac{\xi I_R\,(1 + \phi_w + \phi_s)}{\rho_b Q_{ig}}
@@ -20614,16 +20653,17 @@ Where:
 - ξI~R~, φ~w~, φ~s~, ρ~b~Q~ig~: Equations {12.9.5.11}, {12.9.5.12} and {12.9.5.10}
 
 $$
-I_B = I_R\,R\,\frac{384}{\sigma}\qquad HPA = I_R\,\frac{384}{\sigma}\qquad FLAME = 0.45\left(\frac{I_B}{60}\right)^{0.46}
+I_B = I_R\,R\,\frac{\kappa_1}{\sigma}\qquad HPA = I_R\,\frac{\kappa_1}{\sigma}\qquad FLAME = \kappa_2\left(\frac{I_B}{60}\right)^{\kappa_3}
 \tag{12.9.5.14}
 $$
 
 Where:
 
 - I~B~: Fireline intensity of Byram, BYRAM (Btu per foot per minute) (`fmfint.f:495`)
-- 384/σ: Residence time of the flame (minutes)
+- κ~1~/σ: Residence time of the flame (minutes); κ~1~ is a constant of the source (`fmfint.f:495`, `550`)
 - HPA: Heat per unit area (Btu per square foot) (`fmfint.f:549-553`)
 - FLAME: Flame length (feet); FMFINT sets it from the weighted I~B~ of the models and not from the flame lengths of the models (`fmfint.f:541`)
+- κ~2~, κ~3~: Constants of the source (`fmfint.f:508`, `521`, `541`)
 
 The flags of FMFINT are FLAG(1), which is 1 when the dead fuels are too moist to spread the fire (η~M,d~ is 0), FLAG(2), when the wind speed is above 0.9 I~R~, and FLAG(3), when σ is below 175 and the wind speed is not 0 (`fmfint.f:434`, `499`, `503`). The loop resets the flags for each model (`fmfint.f:185-187`), so FLAG(1) is the flag of the last model that the loop processes, the model of the lowest weight; FMBURN, in the shared and in the Canadian version, is the only routine that tests a flag, and it tests FLAG(1) (`fmburn.f:474`; `canada/fire/bc/fmburn.f:493`); FLAG(2) and FLAG(3) are not read. FMFINT also stores for each type FTYP (1 and 3 are the fires of FMBURN and FMPOFL, 2 is the model 10 or the crowning wind) the weighted σ, ρ~b~Q~ig~, I~R~, ξI~R~, φ~s~, R and C, which FMCFIR uses (`fmfint.f:513-519`).
 
@@ -20632,13 +20672,13 @@ The flags of FMFINT are FLAG(1), which is 1 when the dead fuels are too moist to
 FMCFIR (`fire/base/fmcfir.f`) decides whether the fire reaches the canopy and how much of the canopy burns. It computes the torching index and the crowning index and the crown fraction burned with the form of the method of Scott and Reinhardt (2001); the comment names that reference only for the fraction burned of the passive fire (`fmcfir.f:341-343`), and the attribution of the indices is from the form of the equations (probability 0.8). When CBD is not above 0 there is no crown fire: the type is SURFACE, CRBURN is 0 and both indices are -1 (`fmcfir.f:84-90`). The routine uses the variables of the canopy ACTCBH (feet, -1 when there is none), CBD (kilograms per cubic meter), FOLMC (percent), computed by FMPOCR (section [Canopy fuel profile](#sec-ffe-canopy)), HPA, SSIGMA, SRHOBQ, SIRXI, SPHIS, SFRATE and SCBE of the surface fire (FTYP equal to FMOIS), and SWIND, the wind speed at 20 feet.
 
 $$
-I_0 = \left[0.001333\,(460 + 25.9\,FOLMC)\,ACTCBH\right]^{1.5}\qquad R_{init} = \frac{60\,I_0}{HPA}
+I_0 = \left[\kappa_1\,(\kappa_2 + \kappa_3\,FOLMC)\,ACTCBH\right]^{1.5}\qquad R_{init} = \frac{60\,I_0}{HPA}
 \tag{12.9.6.1}
 $$
 
 Where:
 
-- I~0~: Intensity that ignites the canopy, INIT1 (Btu per foot per second) (`fmcfir.f:99-102`); the form is that of Van Wagner, with the heat of ignition 460 + 25.9 FOLMC; the commented earlier version shows that 0.001333 is 0.3048 × 0.2891^2/3^ / 100, the conversion of the units of the original form to Btu per foot per second (`fmcfir.f:96`); I~0~ is 0 when ACTCBH is -1
+- I~0~: Intensity that ignites the canopy, INIT1 (Btu per foot per second) (`fmcfir.f:99-102`); the form is that of Van Wagner, with the heat of ignition κ~2~ + κ~3~ FOLMC; κ~1~ to κ~3~ are constants of the source (`fmcfir.f:100-101`), and the commented earlier version shows that κ~1~ includes the conversion of the units of the original form to Btu per foot per second (`fmcfir.f:96`); I~0~ is 0 when ACTCBH is -1
 - R~init~: Spread rate that gives the intensity I~0~ for the heat per unit area of the stand (feet per minute), RINIT1 (`fmcfir.f:175`); 0 when HPA is not above 0
 - FOLMC: Moisture of the foliage (percent); default 100
 - ACTCBH: Canopy base height (feet)
@@ -20647,7 +20687,7 @@ Where:
 The crowning index is the wind speed at 20 feet at which a fire in the model 10 reaches the spread rate that sustains an active crown fire. The routine computes the model 10 (FMFINT with FTYP equal to 2 and ICALL equal to 1) at the wind speed 0.4 SWIND, in place of the stand wind (`fmcfir.f:122-147`). It sets the loads and the surface area to volume ratios of the model 10 by hand before the call (`fmcfir.f:122-134`), but FMFINT replaces them with those of the model 10 through FMGFMV, so the model 10 as defined by FMINIT or DEFULMOD is used (`fmfint.f:120-126`).
 
 $$
-CI = \frac{0.01137}{0.4}\left[\frac{1}{0.001612}\left(\frac{2.95\,\rho_b Q_{ig}}{\xi I_R\,CBD} - \phi_s - 1\right)\right]^{0.7}
+CI = \frac{0.01137}{0.4}\left[\frac{1}{\kappa_1}\left(\frac{\kappa_2\,\rho_b Q_{ig}}{\xi I_R\,CBD} - \phi_s - 1\right)\right]^{\kappa_3}
 \tag{12.9.6.2}
 $$
 
@@ -20656,12 +20696,12 @@ Where:
 - CI: Crowning index, OACT1 (miles per hour at 20 feet) (`fmcfir.f:159-169`)
 - ρ~b~Q~ig~, ξI~R~, φ~s~: Values of the model 10, SRHOBQ(2), SIRXI(2), SPHIS(2); CI is -1 when ξI~R~ is below 1 and 0 when the term is not positive
 - CBD: Canopy bulk density (kilograms per cubic meter)
-- The constants 2.95, 0.001612 and 0.7 are those of the source; 0.01137 converts feet per minute to miles per hour (1/88) and 0.4 is the wind adjustment
+- κ~1~, κ~2~, κ~3~: Constants of the source (`fmcfir.f:162-165`); 0.01137 converts feet per minute to miles per hour (1/88) and 0.4 is the wind adjustment
 
-The spread rate of an active crown fire is 3.34 times the spread rate of the model 10 at the wind 0.4 SWIND (`fmcfir.f:173`); the commented code gives the critical value of the spread rate for the active crown fire as 9.84249/CBD (`fmcfir.f:286`), and 2.95 is 9.84249 divided by 3.34 to 3 digits.
+The spread rate of an active crown fire is a constant κ times the spread rate of the model 10 at the wind 0.4 SWIND (`fmcfir.f:173`); the commented code gives the critical value of the spread rate for the active crown fire as a constant divided by CBD (`fmcfir.f:286`), and κ~2~ of equation {12.9.6.2} is that constant divided by κ, to 3 digits.
 
 $$
-R_{act} = 3.34\,R_{10}
+R_{act} = \kappa\,R_{10}
 \tag{12.9.6.3}
 $$
 
@@ -20669,6 +20709,7 @@ Where:
 
 - R~act~: Spread rate of the crown fire, RACT (feet per minute)
 - R~10~: Spread rate of the model 10 at the wind 0.4 SWIND, SFRATE(2)
+- κ: Constant of the source (`fmcfir.f:173`)
 
 The torching index TI, OINIT1, is the wind speed at which the surface fire of the stand reaches R~init~. The routine gets a first value from the factors of the surface fire (`fmcfir.f:208-215`), then replaces it with the result of a search: it computes the spread rate of the stand (FMFINT with FTYP equal to 2 and ICALL equal to 2, which weights the models of the stand) at the wind speed 999 WMULT; when it is below R~init~, TI is set to 999 (never); otherwise it bisects the wind speed between 0 and the first value, or between the first value and 999, until the spread rate is within 0.001 foot per minute of R~init~, at most 1000 times (`fmcfir.f:217-265`). The result is limited to 999 (`fmcfir.f:271`). TI is -1 when ACTCBH is -1 or HPA is not above 0 (`fmcfir.f:272-278`).
 
@@ -20681,7 +20722,7 @@ Where:
 
 - TI~0~: First value of the torching index (miles per hour at 20 feet); 0 when the term is not positive
 - ρ~b~Q~ig~, ξI~R~, φ~s~, C: Values SRHOBQ, SIRXI, SPHIS and SCBE of the surface fire of the stand (FTYP equal to FMOIS)
-- B: 0.02526 σ^0.54^ of the weighted σ of the stand, SSIGMA (`fmcfir.f:151`)
+- B: The coefficient B of equation {12.9.5.12} with the weighted σ of the stand, SSIGMA (`fmcfir.f:151`)
 - The search that follows solves R(TI WMULT) = R~init~ for the stand, with R from FMFINT
 - HPA: Heat per unit area of the surface fire (Btu per square foot), equation {12.9.5.14}
 - WMULT: Equation {12.9.3.1}
@@ -20727,13 +20768,14 @@ Where:
 FMBURN gets BYRAM and FLAME from FMFINT with the fuel model of the stand and the moisture and wind speed of the fire. The flame length of FLAMEADJ is used when it is above 0, and FLMULT multiplies the computed flame length (`fmburn.f:429-453`). When the length was set or multiplied, FMBURN recomputes BYRAM from it with the inverse of the relation of equation {12.9.5.14} (`fmburn.f:459-465`). The scorch height uses the intensity in Btu per foot per second (`fmburn.f:467-472`).
 
 $$
-SCH = \frac{63}{140 - T}\ \frac{I^{7/6}}{\left(I + FWIND^{3}\right)^{1/2}}\qquad I = \frac{BYRAM}{60}
+SCH = \frac{\kappa_1}{\kappa_2 - T}\ \frac{I^{7/6}}{\left(I + FWIND^{3}\right)^{1/2}}\qquad I = \frac{BYRAM}{60}
 \tag{12.9.7.1}
 $$
 
 Where:
 
 - SCH: Scorch height (feet); the equation is that of Van Wagner (1973) in English units
+- κ~1~, κ~2~: Constants of the source (`fmburn.f:471`, `579`)
 - T: Air temperature, ATEMP from SIMFIRE (default 70), POTEMP in FMPOFL (degrees Fahrenheit)
 - I: Fireline intensity (Btu per foot per second)
 - BYRAM: Fireline intensity of Byram from FMFINT (Btu per foot per minute), equation {12.9.5.14}
@@ -20743,9 +20785,9 @@ With a crown fire (CRBURN above 0), FMBURN replaces the flame length and the int
 
 $$
 \begin{aligned}
-FINTEN &= \left(HPA + TCLOAD \cdot 7744.8 \cdot CRBURN\right)\frac{RFINAL}{60}\\
+FINTEN &= \left(HPA + TCLOAD \cdot \kappa_1 \cdot CRBURN\right)\frac{RFINAL}{60}\\
 FLAME &= FLB + CRBURN\,(FLT - FLB)\\
-FLB &= 0.45\,FINTEN^{0.46}\qquad FLT = 0.2\,FINTEN^{0.667}
+FLB &= \kappa_2\,FINTEN^{\kappa_3}\qquad FLT = \kappa_4\,FINTEN^{\kappa_5}
 \end{aligned}
 \tag{12.9.7.2}
 $$
@@ -20755,10 +20797,10 @@ Where:
 - FINTEN: Fireline intensity of the fire with the crown (Btu per foot per second); equation {12.9.7.1} uses it as I in place of BYRAM/60
 - HPA: Heat per unit area of the surface fire (Btu per square foot)
 - TCLOAD: Total canopy load (pounds per square foot), section [Canopy fuel profile](#sec-ffe-canopy)
-- 7744.8: Heat of the canopy fuel (Btu per pound), a constant of the source
+- κ~1~: Heat of the canopy fuel (Btu per pound), a constant of the source (`fmburn.f:540`)
 - CRBURN: Crown fraction burned, 0 to 1
 - RFINAL: Spread rate of the fire with the crown (feet per minute), section [Crown fire](#sec-ffe-fmcfir)
-- FLB, FLT: Flame lengths of the surface relation, 0.45 I^0.46^, and of the crown relation, 0.2 I^0.667^ (feet)
+- FLB, FLT: Flame lengths of the surface relation and of the crown relation (feet); κ~2~ and κ~3~ are the constants of equation {12.9.5.14}, and κ~4~ and κ~5~ constants of the source (`fmburn.f:541-542`)
 
 ### Potential fire, FMPOFL {#sec-ffe-fmpofl}
 
@@ -20766,10 +20808,10 @@ FMPOFL (`fire/vbase/fmpofl.f`) runs after FMBURN in each cycle (`fmmain.f:196`) 
 
 FMPOFL keeps in PFLAM(1) and PFLAM(3) the flame lengths with the crown, and in PFLAM(2) and PFLAM(4) those of the surface fire, for the severe and the moderate set (`fmpofl.f:155-156`, `185-189`). It stores the type of the fire, the spread rate, the reaction intensity and the potential mortality in the variables POTTYP (1 surface, 2 passive, 3 active, 4 conditional crown fire), POTFSR, POTRINT and POTKIL for the Event Monitor functions of the potential fire (`fmpofl.f:205-221`), and sets the Event Monitor variables 22, 26, 27 and 28 to the crowning index, the canopy base height, the torching index and the canopy bulk density of the severe set (`fmpofl.f:247-250`).
 
-The probability of torching of each set comes from the service routine FMPOFL_FMPTRH, called with the surface flame lengths (`fmpofl.f:238-240`, `446-652`). The routine draws 30 virtual plots of the stand with a random generator whose state it saves and restores, and it first draws as many numbers as the last digit of the year (`fmpofl.f:469-478`, `506-513`). In each plot a tree record is present with the probability that at least one tree of the record falls on 0.025 acre (the variable PSIZE); trees are visited from the highest to the lowest canopy base. A plot has a ladder when at least one tree reaches the critical height, which is half the mean height of the first records that add up to 40 trees per acre, between 5 and 50 feet. The lowest canopy base that the fire must ignite is the base of the tree with the lowest canopy base that either reaches the critical height itself or is linked to it by trees whose canopy base is below 1.25 times the greatest height of the ladder so far (`fmpofl.f:532-592`). The probability of torching of a plot is the probability that a height whose logarithm is normally distributed, with the mean of the logarithm of equation {12.9.8.1} and a standard deviation of 0.25, is above that base; the result is the mean over the 30 plots.
+The probability of torching of each set comes from the service routine FMPOFL_FMPTRH, called with the surface flame lengths (`fmpofl.f:238-240`, `446-652`). The routine draws 30 virtual plots of the stand with a random generator whose state it saves and restores, and it first draws as many numbers as the last digit of the year (`fmpofl.f:469-478`, `506-513`). In each plot a tree record is present with the probability that at least one tree of the record falls on 0.025 acre (the variable PSIZE); trees are visited from the highest to the lowest canopy base. A plot has a ladder when at least one tree reaches the critical height, which is half the mean height of the first records that add up to 40 trees per acre, between 5 and 50 feet. The lowest canopy base that the fire must ignite is the base of the tree with the lowest canopy base that either reaches the critical height itself or is linked to it by trees whose canopy base is below 1.25 times the greatest height of the ladder so far (`fmpofl.f:532-592`). The probability of torching of a plot is the probability that a height whose logarithm is normally distributed, with the mean of the logarithm of equation {12.9.8.1} and a standard deviation s, is above that base; the result is the mean over the 30 plots.
 
 $$
-CBH_i = HT_i\left(1 - \frac{ICR_i}{100}\right)\qquad X = \frac{(FL/0.0775)^{1.45}}{30.5}\qquad P_{torch} = \frac{1}{30}\sum_{k=1}^{30}\left[1 - \Phi\left(\frac{\ln CBH_k - \ln X}{0.25}\right)\right]
+CBH_i = HT_i\left(1 - \frac{ICR_i}{100}\right)\qquad X = \frac{(FL/\kappa_1)^{\kappa_2}}{\kappa_3}\qquad P_{torch} = \frac{1}{30}\sum_{k=1}^{30}\left[1 - \Phi\left(\frac{\ln CBH_k - \ln X}{s}\right)\right]
 \tag{12.9.8.1}
 $$
 
@@ -20777,12 +20819,12 @@ Where:
 
 - CBH~i~: Canopy base height of the tree record i (feet) (`fmpofl.f:501`)
 - HT~i~, ICR~i~: Height (feet) and crown ratio (percent) of the record
-- X: Height that a flame of the length FL ignites (feet); the source does not state the origin of the constants 0.0775, 1.45 and 30.5 (`fmpofl.f:622`)
+- X: Height that a flame of the length FL ignites (feet); κ~1~, κ~2~ and κ~3~ are constants of the source, which does not state their origin (`fmpofl.f:622`)
 - FL: Flame length of the surface fire (feet), PFLAM(2) or PFLAM(4)
 - CBH~k~: Lowest canopy base that must ignite in the plot k (feet); the plots without a ladder count as 0 in the sum
 - Φ: Standard normal distribution function; the code computes it with the algorithm of Adams (1969), FMPOFL_NPROB (`fmpofl.f:654-714`), and sets a probability below 10^-7^ to 0 (`fmpofl.f:627`)
 - P~torch~: Probability of torching of the stand for the flame length FL
-- 0.25: Standard deviation of the logarithm of the height, a constant of the source
+- s: Standard deviation of the logarithm of the height, a constant of the source (`fmpofl.f:625`)
 
 After the fire loop FMPOFL returns when the year is outside the period of the report (IPFLMB to IPFLME, which POTFIRE sets to all years) (`fmpofl.f:253`). It computes a critical flame length, a critical spread rate and a critical canopy base that are not used or printed (`fmpofl.f:258-272`), and, when the reports are on, writes the potential fire report to the database (DBSFMPF and DBSFMPFC) and to the text file (section [Reports and Event Monitor variables](#sec-ffe-evmon)).
 
@@ -20795,21 +20837,22 @@ When CFIM_ON is true, FMBURN and FMPOFL call FMCFIM after FMFINT to replace the 
 FMCANC (`canada/fire/bc/fmcanc.f`) decides the type of the crown fire with the equations of the Canadian method. It sets a surface fire when CBD is not above 0 or when the flag of CFIM says that the canopy does not ignite (`fmcanc.f:76-83`).
 
 $$
-CROSA = 11.021\,(3.6\,U)^{0.8966}\,CBD^{0.1901}\,e^{-0.1714\,M_1}\qquad CCR = \frac{3}{CBD}\qquad CAC = \frac{CROSA}{CCR}
+CROSA = \kappa_1\,(3.6\,U)^{\kappa_2}\,CBD^{\kappa_3}\,e^{-\kappa_4\,M_1}\qquad CCR = \frac{\kappa_5}{CBD}\qquad CAC = \frac{CROSA}{CCR}
 \tag{12.9.9.1}
 $$
 
 Where:
 
 - CROSA: Spread rate of an active crown fire (meters per minute) (`fmcanc.f:95-98`)
-- U: Wind speed in meters per second, from FWIND
+- U: Wind speed in meters per second, from FWIND; 3.6 converts it to kilometers per hour
 - CBD: Canopy bulk density (kilograms per cubic meter)
 - M~1~: Moisture of the dead 1-hour fuel, MOIS(1, 1), as a fraction; the comment says that the source of the equation, an email of Miguel Cruz, names the "fuel moisture" and the code uses the 1-hour fuel (`fmcanc.f:89-90`)
 - CCR: Critical spread rate of an active crown fire (meters per minute)
 - CAC: Criterion for the active crown fire
+- κ~1~ to κ~5~: Constants of the source (`fmcanc.f:94-97`)
 
 $$
-CFB = 1 - \exp\left[-0.23\,(CROSA - ROS)\right]
+CFB = 1 - \exp\left[-\kappa\,(CROSA - ROS)\right]
 \tag{12.9.9.2}
 $$
 
@@ -20818,8 +20861,9 @@ Where:
 - CROSA: Spread rate of the active crown fire, equation {12.9.9.1} (meters per minute)
 - CFB: Crown fraction burned of a passive crown fire (`fmcanc.f:114`)
 - ROS: Spread rate of the surface fire (meters per minute)
+- κ: Constant of the source (`fmcanc.f:114`)
 
-When CAC is above 1 the fire is ACTIVE with CRBURN equal to 1 and the spread rate CROSA; otherwise it is PASSIVE with the spread rate CROSA exp(-CAC) and CRBURN equal to CFB (`fmcanc.f:101-118`). FMCANC also returns the intensity in kilowatts per meter, 300 times the spread rate times the load of the surface fuel that burns plus the canopy fuel that burns, and the class of the intensity, 1 to 6, with the limits 10, 500, 2000, 4000 and 10000 (`fmcanc.f:109`, `117`, `123-136`). FMCONS fills CFIM_INPUT(25), the surface fuel that burns, before FMCANC runs (`canada/fire/bc/fmcons.f:194`, `272`; `fmcfim.f:120`).
+When CAC is above 1 the fire is ACTIVE with CRBURN equal to 1 and the spread rate CROSA; otherwise it is PASSIVE with the spread rate CROSA exp(-CAC) and CRBURN equal to CFB (`fmcanc.f:101-118`). FMCANC also returns the intensity in kilowatts per meter, a constant of the source times the spread rate times the load of the surface fuel that burns plus the canopy fuel that burns, and the class of the intensity, 1 to 6, with the limits 10, 500, 2000, 4000 and 10000 (`fmcanc.f:109`, `117`, `123-136`). FMCONS fills CFIM_INPUT(25), the surface fuel that burns, before FMCANC runs (`canada/fire/bc/fmcons.f:194`, `272`; `fmcfim.f:120`).
 
 ## Fire effects {#sec-ffe-effects}
 
@@ -20982,7 +21026,7 @@ The call with ICALL equal to 2 enters in the snag list the trees that the other 
 
 ### Fuel consumption, smoke and mineral soil, FMCONS {#sec-ffe-fmcons}
 
-FMCONS(FMOIS, BTYPE, PLAREA, IYR, ICALL, PSMOKE, PSBURN) computes the proportion of each class of fuel that burns, removes it from the pools of debris, and computes the smoke and the exposure of mineral soil (`fire/ie/fmcons.f:1-21`). The routine has three versions: `fire/ie/fmcons.f` (23 variants), `fire/so/fmcons.f` (so) and `canada/fire/bc/fmcons.f` (bc and on). BTYPE is 0 for a fire of FMBURN or FMPOFL, which burns the unpiled fuels (the first index 1 of CWD), and 1 for the burn of piles of FMTRET, which burns the piled fuels (the first index 2) (`fmcons.f:100-113`, section [Pile and jackpot burns](#sec-ffe-pileburn)). ICALL equal to 0 burns the fuels and ICALL equal to 1 only computes the potential smoke PSMOKE. For ICALL equal to 0 the routine sets the Event Monitor variables FIRE to 1 and FIREYEAR to the year (`fmcons.f:86-89`); a burn of piles, which FMTRET calls with ICALL equal to 0, sets them too. The classes are the 11 fuel classes of CWD: the classes 1 to 3 are the dead fuels of 0 to 0.25, 0.25 to 1 and 1 to 3 inches, 4 to 9 are the larger classes, 10 the litter and 11 the duff. In the next equations M is the moisture of the preset or of MOISTURE as a fraction, and the percent is 100 M (the moisture of the 0.25 to 1 inch class, M~10~ = MOIS(1, 2); of the 3 inch and larger class, M~1000~ = MOIS(1, 4); of the duff, M~duff~ = MOIS(1, 5)).
+FMCONS(FMOIS, BTYPE, PLAREA, IYR, ICALL, PSMOKE, PSBURN) computes the proportion of each class of fuel that burns, removes it from the pools of debris, and computes the smoke and the exposure of mineral soil (`fire/ie/fmcons.f:1-21`). The routine has three versions: `fire/ie/fmcons.f` (21 variants), `fire/so/fmcons.f` (so) and `canada/fire/bc/fmcons.f` (bc and on). BTYPE is 0 for a fire of FMBURN or FMPOFL, which burns the unpiled fuels (the first index 1 of CWD), and 1 for the burn of piles of FMTRET, which burns the piled fuels (the first index 2) (`fmcons.f:100-113`, section [Pile and jackpot burns](#sec-ffe-pileburn)). ICALL equal to 0 burns the fuels and ICALL equal to 1 only computes the potential smoke PSMOKE. For ICALL equal to 0 the routine sets the Event Monitor variables FIRE to 1 and FIREYEAR to the year (`fmcons.f:86-89`); a burn of piles, which FMTRET calls with ICALL equal to 0, sets them too. The classes are the 11 fuel classes of CWD: the classes 1 to 3 are the dead fuels of 0 to 0.25, 0.25 to 1 and 1 to 3 inches, 4 to 9 are the larger classes, 10 the litter and 11 the duff. In the next equations M is the moisture of the preset or of MOISTURE as a fraction, and the percent is 100 M (the moisture of the 0.25 to 1 inch class, M~10~ = MOIS(1, 2); of the 3 inch and larger class, M~1000~ = MOIS(1, 4); of the duff, M~duff~ = MOIS(1, 5)).
 
 **Class 3 (1 to 3 inches), and the smaller classes.** In the years after the last cut that have activity fuels (IYR - HARVYR not above 5) the proportion depends on the moisture of the 0.25 to 1 inch class; otherwise it is 0.65 (`fmcons.f:123-142`).
 
@@ -21058,16 +21102,17 @@ Where:
 **The version of the Canadian variants.** `canada/fire/bc/fmcons.f` is the version of ie with additions that apply when CFIM_ON is true (section [Crown fire model of the Canadian variants](#sec-ffe-cfim)). It computes a duff moisture code DMC from the moisture of the duff and from it a build-up index BUI, with the drought code of USECFIM. The fine fuel consumption of the dead fuels smaller than 1 inch is then the weight WFC, and the consumption of litter and duff is FFC; both are limited to the available load (`canada/fire/bc/fmcons.f:95-116`, `174-210`, `255-297`). The sum of the two is stored in CFIM_INPUT(25), the surface fuel that burns, for FMCANC (`fmcons.f:194`, `272`).
 
 $$
-WFC = 1.5\left(1 - e^{-0.0201\,BUI}\right)\qquad FFC = -0.216 \cdot 0.009\,BD + 0.014\,BUI
+WFC = \kappa_1\left(1 - e^{-\kappa_2\,BUI}\right)\qquad FFC = -\kappa_3 \cdot \kappa_4\,BD + \kappa_5\,BUI
 \tag{12.10.4.5}
 $$
 
 Where:
 
 - WFC: Fine woody fuel consumption (kilograms per square meter); the proportion burned of the classes 1 and 2 is WFC divided by their load in the same units, limited to 1 (`canada/fire/bc/fmcons.f:176-185`)
-- FFC: Consumption of litter and duff (kilograms per square meter), written as the source has it, with a product of -0.216 and 0.009 and not a sum (`canada/fire/bc/fmcons.f:256`); the proportion burned of the duff and the litter is FFC divided by their load, limited to 1
+- FFC: Consumption of litter and duff (kilograms per square meter), written as the source has it, with a product of the constants κ~3~ and κ~4~ and not a sum (`canada/fire/bc/fmcons.f:256`); the proportion burned of the duff and the litter is FFC divided by their load, limited to 1
 - BUI: Build-up index from the duff moisture code and the drought code CFIM_DC (default 300) (`canada/fire/bc/fmcons.f:99-116`)
 - BD: Bulk density of the duff, CFIM_BD (default 80)
+- κ~1~ to κ~5~: Constants of the source (`canada/fire/bc/fmcons.f:176`, `256`)
 
 ### Soil heating, FMSOILHEAT and FOFEM {#sec-ffe-soilheat}
 
@@ -21207,7 +21252,7 @@ Four points about the contents:
 - **The all fuels report** uses `FMSVL2` for the total volume of the live trees and `FMSVOL` for the snags, in tons with V2T. The down wood volume is the load of each class and wood type divided by the density of the type: 18.72 pounds per cubic foot for the soft and 24.96 for the hard, which are the specific gravities 0.3 and 0.4 of Brown (1974) times 62.4 (`fmdout.f:306-324`). The cover of the classes 4 to 9 is a power of the volume, with coefficients and exponents for each class and the square root for the class 9 (`fmdout.f:357-381`).
 - **The snag reports.** FMSOUT classifies the snag records by species, six diameter classes and years since death (up to 100, more is put in the last), computes the volume with FMSVOL and prints the density, the mean diameter, the heights and the volumes; it processes only the first SNAGOUT record of a call, and the reporting interval of the record is not used (`fire/base/fmsout.f:71-83`, `111-178`, `244-261`). FMSSUM prints the sum of the densities by diameter class every cycle when SNAGSUM was entered (`fire/base/fmssum.f:26-82`).
 
-The routine FMHIDE would write one record for each cycle to the unit JCOUT, which the keyword MOREOUT sets to 30: the year, the stand, the density and the volume of the snags of less than 12 inches and of 12 inches or more in diameter, and the arrays CWDNEW(1, 1 to 11) and CWDNEW(2, 1 to 11), which it then sets to 0 (`fire/base/fmhide.f:40-88`, `fire/base/fmin.f:956-961`). It is in the source list of all 25 variants, and its header names FMMAIN as the caller, but no statement of the source calls it, so MOREOUT has no effect on the output.
+The routine FMHIDE would write one record for each cycle to the unit JCOUT, which the keyword MOREOUT sets to 30: the year, the stand, the density and the volume of the snags of less than 12 inches and of 12 inches or more in diameter, and the arrays CWDNEW(1, 1 to 11) and CWDNEW(2, 1 to 11), which it then sets to 0 (`fire/base/fmhide.f:40-88`, `fire/base/fmin.f:956-961`). It is in the source list of all 24 variants, and its header names FMMAIN as the caller, but no statement of the source calls it, so MOREOUT has no effect on the output.
 
 ### Event Monitor variables and functions {#sec-ffe-evmon-functions}
 
@@ -21271,7 +21316,7 @@ The Economics Extension (ECON) values the thinnings, the planting and site prepa
 
 ## Overview {#sec-econ-overview}
 
-The extension has the files of the next table, in the directory `econ/`. The files are in the source lists of 23 variants (ak, bm, ca, ci, cr, cs, ec, em, ie, kt, ls, nc, ne, oc, op, pn, sn, so, tt, ut, wc, ws). The variants bc and on link the stub `base/execon.f` instead (`bin/FVSbc_sourceList.txt:173`, `bin/FVSon_sourceList.txt:191`). In the stub, ECIN reports the error FVS11, that the extension is not part of the program (`base/execon.f:95-96`), and ECINIT sets isEconToBe to false (`base/execon.f:123-124`).
+The extension has the files of the next table, in the directory `econ/`. The files are in the source lists of 22 variants (ak, bm, ca, ci, cr, cs, ec, em, ie, kt, ls, nc, ne, oc, op, pn, sn, so, tt, ut, wc, ws). The variants bc and on link the stub `base/execon.f` instead (`bin/FVSbc_sourceList.txt:173`, `bin/FVSon_sourceList.txt:191`). In the stub, ECIN reports the error FVS11, that the extension is not part of the program (`base/execon.f:95-96`), and ECINIT sets isEconToBe to false (`base/execon.f:123-124`).
 
 ```{r econ-routines, echo=FALSE}
 econ_routines <- tibble::tribble(
@@ -21771,7 +21816,7 @@ The Cover Extension (COVER) adds two options to the projection. The CANOPY optio
 
 ## Overview {#sec-cover-overview}
 
-The extension has the files of the next table, in the directories `covr/` (code that does not depend on the variant) and `vcovr/` (code that selects data by variant with VARACD). The extension is compiled in 19 variants (ak, bm, ca, ci, cr, ec, em, ie, kt, nc, oc, op, pn, so, tt, ut, wc, ws); in the variants cs, ls, ne and sn and in the metric variants bc and on the stub `base/excov.f` replaces it (`bin/FVS*_sourceList.txt`). The logical variable LCOV says that the cover calculations are active, LCNOP that the CANOPY option was requested, and LBROW that the SHRUBS option was requested (`covr/cvinit.f`, `covr/cvin.f:175`, `188`).
+The extension has the files of the next table, in the directories `covr/` (code that does not depend on the variant) and `vcovr/` (code that selects data by variant with VARACD). The extension is compiled in 18 variants (ak, bm, ca, ci, cr, ec, em, ie, kt, nc, oc, op, pn, so, tt, ut, wc, ws); in the variants cs, ls, ne and sn and in the metric variants bc and on the stub `base/excov.f` replaces it (`bin/FVS*_sourceList.txt`). The logical variable LCOV says that the cover calculations are active, LCNOP that the CANOPY option was requested, and LBROW that the SHRUBS option was requested (`covr/cvinit.f`, `covr/cvin.f:175`, `188`).
 
 ```{r cover-routines, echo=FALSE}
 cover_routines <- tibble::tribble(
@@ -22547,7 +22592,7 @@ Where:
 
 ### Constants of the site
 
-CVBROW calls CVSCON once, at the start of the projection, to compute the parts of the equations that depend on the site only (`vcovr/cvbrow.f:486`). CVSCON computes SLOPEC equal to SLOPE - 0.266, SXCOS equal to SLOPE cos(ASPECT), SXSIN equal to SLOPE sin(ASPECT) and ln ELEV (`covr/cvscon.f:478-481`). The constant of the probability of occurrence of the species s is the sum of equations {14.8.9.1} and {14.8.9.2}; the arrays PHABOV, PHABUN, PPHYS, PFLOC, PDIST and POTHER have a coefficient for each species and each value of the code (`covr/cvscon.f:488-494`). The constants of the total cover are those of equations {14.8.9.3} and {14.8.9.4}, where THABU1 and THABU2 have a coefficient for each group ITUN (0.65403, 0.267, -0.00503, 0.454, -0.18 and -1.19 for THABU1, and 0, -0.031625, -0.091442, -0.27636, -0.002983 and -0.771579 for THABU2), and TDIST has one for each type of disturbance (0.420077, -0.138963, 0.112421 and 0) (`covr/cvscon.f:466-471`, `510-516`).
+CVBROW calls CVSCON once, at the start of the projection, to compute the parts of the equations that depend on the site only (`vcovr/cvbrow.f:486`). CVSCON computes SLOPEC equal to SLOPE - 0.266, SXCOS equal to SLOPE cos(ASPECT), SXSIN equal to SLOPE sin(ASPECT) and ln ELEV (`covr/cvscon.f:478-481`). The constant of the probability of occurrence of the species s is the sum of equations {14.8.9.1} and {14.8.9.2}; the arrays PHABOV, PHABUN, PPHYS, PFLOC, PDIST and POTHER have a coefficient for each species and each value of the code (`covr/cvscon.f:488-494`). The constants of the total cover are those of equations {14.8.9.3} and {14.8.9.4}, where THABU1 and THABU2 have a coefficient for each group ITUN, and TDIST has one for each type of disturbance (`covr/cvscon.f:466-471`, `510-516`).
 
 $$
 PSCAL_{s} = P_{1,s} + P_{2,s}\,SLOPE + P_{3,s}\,ELEV + P_{4,s}\,ELEV^{2} + P_{5,s}\,SXCOS + P_{6,s}\,SXSIN
@@ -25053,7 +25098,7 @@ Rows from the guide are condensed in the way of the six groups. Rows from the so
 
 ### Forest health keywords of the guide {-}
 
-The guide has an entry for each of the 8 keywords of Table D-8. THINMIST is a keyword of the base model. The other 7 begin the keyword sequence of an extension, which ends with the END keyword (`vbase/initre.f`, the option of each keyword calls the keyword processor of the extension). The keyword processors of DFB, DFTM, MPB and BRUST are not compiled in any variant: the routines that `base/exdfb.f`, `base/exdftm.f`, `base/exmpb.f` and `base/exbrus.f` define in their place issue error 11, "REQUESTED EXTENSION IS NOT PART OF THIS PROGRAM" (`base/errgro.f:150-157`), and these four files are in the source lists of all 25 variants. WSBW calls BWEIN, which `base/exbudl.f:41-47` defines as a return without a message.
+The guide has an entry for each of the 8 keywords of Table D-8. THINMIST is a keyword of the base model. The other 7 begin the keyword sequence of an extension, which ends with the END keyword (`vbase/initre.f`, the option of each keyword calls the keyword processor of the extension). The keyword processors of DFB, DFTM, MPB and BRUST are not compiled in any variant: the routines that `base/exdfb.f`, `base/exdftm.f`, `base/exmpb.f` and `base/exbrus.f` define in their place issue error 11, "REQUESTED EXTENSION IS NOT PART OF THIS PROGRAM" (`base/errgro.f:150-157`), and these four files are in the source lists of all 24 variants. WSBW calls BWEIN, which `base/exbudl.f:41-47` defines as a return without a message.
 
 ```{r appx-d-fh-guide, echo=FALSE}
 d_fh_guide <- tibble::tribble(
@@ -25224,7 +25269,7 @@ appx_d_show(d_other_econ, "Table D-13: Economics Extension keywords")
 
 This section has the keywords of the Cover Extension. The extension is described in the report of Moeur (1985, GTR INT-190), which the keyword reference guide cites in its entry of the keyword COVER. It predicts, for the stand, the crown cover statistics (the CANOPY option: the crown width, crown shape and foliage biomass of each tree record, and the trees per acre, canopy closure, crown profile area, crown volume and foliage biomass in 10-foot height classes) and the shrub statistics (the SHRUBS option: the probability of occurrence, height and cover of 31 shrub, forb, grass and fern species or groups, from the time since disturbance, the habitat type, the physiographic position and the type of disturbance). It writes three displays, the canopy cover statistics, the shrub statistics and a summary of the canopy and the shrubs (GTR pp. 1-11). The models were fitted to data from northern and central Idaho, western Montana, northeastern Washington, the Blue Mountains of eastern Oregon and northwestern Wyoming, and the report says that the predictions fit best the Northern Region and parts of the Intermountain and Pacific Northwest Regions (GTR pp. 2-3).
 
-The keyword COVER is the option 46 of the keyword table of the base model; INITRE passes it to subroutine CVIN, which then reads the following keyword records itself until the keyword END (`vbase/initre.f:2298-2305`, `covr/cvin.f:135-147`). The guide lists COVER for the variants BM, CI, EC, EM, KT, NC, NI, SO, TT, UT and WS. The source lists of 19 variants have the files of the extension (`covr/` and `vcovr/`): ak, bm, ca, ci, cr, ec, em, ie, kt, nc, oc, op, pn, so, tt, ut, wc and ws. The variants cs, ls, ne and sn and the metric variants bc and on link the stub `base/excov.f` instead, and a COVER record gives the error FVS11 (the extension is not part of the program) (`base/excov.f`, `base/errgro.f:150-156`). The extension is called at the start of the projection (`base/fvs.f:288-301`), in each cycle, after the growth (`base/gradd.f:197-261`) and after a thinning (`base/grincr.f:303-339`), and writes its displays at the end of the run (`base/fvs.f:456`). Three routines of the directory `vcovr/` select data by variant with VARACD: CVCBMS (foliage biomass) and CVSHAP (crown shape) map each species of the variant to one of 11 species groups of the GTR, with the table MAPNI for KT and NC, MAPCA for CA and OC, MAPWC for WC, PN and OP, a table of its own for each of AK, BM, CI, CR, EC, EM, IE, SO, TT, UT and WS, and the group 1 for every species in the other variants (`vcovr/cvcbms.f:222-261`, `vcovr/cvshap.f:288-327`); CVBROW selects the national forest grouping of the shrub models, INF, as INFOR(IFOR) for IE, 2 for the forest code 1 and otherwise 1 for CI, 3 for EM and 1 (the Boise and Payette group) for the other variants (`vcovr/cvbrow.f:376-396`). The row of the guide is condensed as in the six groups; Table D-14 has the entry of the keyword COVER in the columns Name, Variants and Description.
+The keyword COVER is the option 46 of the keyword table of the base model; INITRE passes it to subroutine CVIN, which then reads the following keyword records itself until the keyword END (`vbase/initre.f:2298-2305`, `covr/cvin.f:135-147`). The guide lists COVER for the variants BM, CI, EC, EM, KT, NC, NI, SO, TT, UT and WS. The source lists of 18 variants have the files of the extension (`covr/` and `vcovr/`): ak, bm, ca, ci, cr, ec, em, ie, kt, nc, oc, op, pn, so, tt, ut, wc and ws. The variants cs, ls, ne and sn and the metric variants bc and on link the stub `base/excov.f` instead, and a COVER record gives the error FVS11 (the extension is not part of the program) (`base/excov.f`, `base/errgro.f:150-156`). The extension is called at the start of the projection (`base/fvs.f:288-301`), in each cycle, after the growth (`base/gradd.f:197-261`) and after a thinning (`base/grincr.f:303-339`), and writes its displays at the end of the run (`base/fvs.f:456`). Three routines of the directory `vcovr/` select data by variant with VARACD: CVCBMS (foliage biomass) and CVSHAP (crown shape) map each species of the variant to one of 11 species groups of the GTR, with the table MAPNI for KT and NC, MAPCA for CA and OC, MAPWC for WC, PN and OP, a table of its own for each of AK, BM, CI, CR, EC, EM, IE, SO, TT, UT and WS, and the group 1 for every species in the other variants (`vcovr/cvcbms.f:222-261`, `vcovr/cvshap.f:288-327`); CVBROW selects the national forest grouping of the shrub models, INF, as INFOR(IFOR) for IE, 2 for the forest code 1 and otherwise 1 for CI, 3 for EM and 1 (the Boise and Payette group) for the other variants (`vcovr/cvbrow.f:376-396`). The row of the guide is condensed as in the six groups; Table D-14 has the entry of the keyword COVER in the columns Name, Variants and Description.
 
 Table D-14 has the 13 keywords of the GTR (pages 13 to 19 and the appendix, page 49) and the keyword CVNOHEAD, which the table of the source has and the GTR does not; of the 13 keywords of the GTR, DATELIST is not in the table of the source. The column Description gives what the guide says (for COVER), what the GTR says and what the source does (file and line). The table of CVIN is at `covr/cvin.f:104-106`. The table of CVIN has 20 positions, 13 of them with a name (the position 11 and the positions 15 to 20 are blank).
 
@@ -25250,7 +25295,7 @@ d_cover_keywords <- tibble::tribble(
 appx_d_show(d_cover_keywords, "Table D-14: Cover Extension keywords of the guide, of the GTR and of the source")
 ```
 
-The listed differences are these. The GTR says that the output goes to the data set 18 by default, the guide says 16, and the source writes to the main output file when field 2 is blank. DATELIST is in the GTR and not in the source; CVNOHEAD is in the source and not in the GTR; DEBUG is in both but the source does not process it. CANOPY has a field 1 in the source and none in the GTR. The guide lists 11 variants and the source compiles the extension in 19. The values of the fields 3 and 4 of SHRUBS are not checked by CVIN, and they index arrays (PPHYS and PDIST in CVSCON, and TDTSD, H11DTS and H16DTS with 4 elements in CVBROW; `covr/cvscon.f:492-493`, `vcovr/cvbrow.f:289-291`, `572`, `622`, `631`). These points are in the open points of `OpenQuestions.md`.
+The listed differences are these. The GTR says that the output goes to the data set 18 by default, the guide says 16, and the source writes to the main output file when field 2 is blank. DATELIST is in the GTR and not in the source; CVNOHEAD is in the source and not in the GTR; DEBUG is in both but the source does not process it. CANOPY has a field 1 in the source and none in the GTR. The guide lists 11 variants and the source compiles the extension in 18. The values of the fields 3 and 4 of SHRUBS are not checked by CVIN, and they index arrays (PPHYS and PDIST in CVSCON, and TDTSD, H11DTS and H16DTS with 4 elements in CVBROW; `covr/cvscon.f:492-493`, `vcovr/cvbrow.f:289-291`, `572`, `622`, `631`). These points are in the open points of `OpenQuestions.md`.
 
 ## Regeneration Establishment {-}
 
