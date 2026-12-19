@@ -968,7 +968,7 @@ FVS makes heavy use of labeled COMMON blocks to make data available throughout t
 
 Many computer scientists discourage the use of COMMON blocks. However, FVS uses them for more than simple historical purposes and wholesale removal of them in favor of some other construct would break some model features. A key feature involves the ability to stop the program and restart it from the point where it left off (see [Stop/restart and the FVS API](#sec-stop-restart-and-the-fvs-api)). COMMON blocks are like global structures in C; judicious use is often the only viable alternative to getting the job done.
 
-Some variants utilize variables that are unique to the variant. The VARCOM labeled COMMON block was created to pass variant-specific variables. However, other even more variant-specific labeled COMMON blocks have been created over the years: CICOM is used in the CI variant; EMCOM is used in the EM variant; GGCOM is used in variants that use the GENGYM model logic; TWIGCOM is used in variants that use the Twigs model logic; and ORGANON is used in the two variants that use the ORGANON model logic (see [ORGANON-FVS variants](#sec-structural-differences-in-the-organon-fvs-variants)). These variant-specific COMMON blocks tend to be very small.
+Some variants use variables that are unique to the variant. The VARCOM labeled COMMON block was created to pass variant-specific variables. However, other even more variant-specific labeled COMMON blocks have been created over the years: CICOM is used in the CI variant; EMCOM is used in the EM variant; GGCOM is used in variants that use the GENGYM model logic; TWIGCOM is used in variants that use the Twigs model logic; and ORGANON is used in the two variants that use the ORGANON model logic (see [ORGANON-FVS variants](#sec-structural-differences-in-the-organon-fvs-variants)). These variant-specific COMMON blocks tend to be very small.
 
 Global array dimensions and other controlling scalars are set in parameter statements in the PRGPRM, ESPARM, and other similar code segments. These code segments are variant-specific and set dimensions such as the total number of tree records allowed in the simulation, the number of species contained in the variant, and the FVS sequence numbers for which species will automatically regenerate (sprout) following harvesting.
 
@@ -2136,7 +2136,7 @@ Allowing users to define their own variables is one powerful feature of the even
 
 #### New variable subroutines
 
-When subroutine INITRE encounters a COMPUTE keyword record it calls subroutine EVUSRV to compile and store the expressions defining the variables contained on the supplemental records. Subroutine EVUSRV calls subroutine ALGEXP to read an expression from a supplemental record and utilizes subroutines ALGKEY and EVMKV in a similar fashion as done in processing an IF-THEN-ENDIF sequence. Subroutine EVUSRV then calls subroutine ALGCMP to compile the expression. And since the computation of user-defined variables can be scheduled by year or cycle, subroutine EVUSRV calls subroutine OPNEW to place the action into the activity schedule with an activity code, or option code, 33.
+When subroutine INITRE encounters a COMPUTE keyword record it calls subroutine EVUSRV to compile and store the expressions defining the variables contained on the supplemental records. Subroutine EVUSRV calls subroutine ALGEXP to read an expression from a supplemental record and uses subroutines ALGKEY and EVMKV in a similar fashion as done in processing an IF-THEN-ENDIF sequence. Subroutine EVUSRV then calls subroutine ALGCMP to compile the expression. And since the computation of user-defined variables can be scheduled by year or cycle, subroutine EVUSRV calls subroutine OPNEW to place the action into the activity schedule with an activity code, or option code, 33.
 
 #### New variable auxiliary subroutines
 
@@ -2268,7 +2268,7 @@ Subroutine CRATET next deals with the non-projectable tree records (aka mortalit
 
 Subroutine CRATET identifies the non-projectable tree records. The numbers of records coded as recent mortality, by species, get written to the FVS main output file. Subroutine CRATET then realigns the pointers to the species-ordered sort, eliminating the dead tree indices. (See the discussion of the IND1(i) and ISCT(i,j) arrays in [Accessing Tree Records](#sec-accessing-tree-records).)
 
-It is important to note that FVS is not done with the dead tree information yet, and this information is still stored in the bottom of the tree data arrays. Missing information about dead trees still needs to be filled in, dead tree information needs to be passed to the fire and fuels extension, and dead trees in the inventory data get printed in the tree list output file. Dead tree information will get purged from FVS later in the processing sequence by subroutine FVS (see [Final projection initialization tasks](#sec-final-projection-initialization-tasks)).
+FVS is not done with the dead tree information yet, and this information is still stored in the bottom of the tree data arrays. Missing information about dead trees still needs to be filled in, dead tree information needs to be passed to the fire and fuels extension, and dead trees in the inventory data get printed in the tree list output file. Dead tree information will get purged from FVS later in the processing sequence by subroutine FVS (see [Final projection initialization tasks](#sec-final-projection-initialization-tasks)).
 
 #### Calibrate height-diameter equation and dub missing heights
 
@@ -4763,7 +4763,7 @@ This concludes the event monitor check before thinning and control returns to su
 
 If the cycle number is greater than or equal to 2, subroutine GRINCR calls subroutine SVOUT to write the beginning-of-cycle output file for the stand visualization post-processor.
 
-Subroutine GRINCR then calls subroutine CUTS to process all pruning and thinning management activities. It is important to note that harvesting occurs at the beginning of a projection cycle. So harvests scheduled at any time during the projection cycle are actually done at the beginning of that projection cycle. If harvesting at a particular year is important to a user, then manipulation of the cycle boundaries using the TIMEINT or CYCLEAT keyword records will be necessary.
+Subroutine GRINCR then calls subroutine CUTS to process all pruning and thinning management activities. Harvesting occurs at the beginning of a projection cycle. So harvests scheduled at any time during the projection cycle are actually done at the beginning of that projection cycle. If harvesting at a particular year is important to a user, then manipulation of the cycle boundaries using the TIMEINT or CYCLEAT keyword records will be necessary.
 
 Subroutine CUTS is simple in concept, but very complicated in terms of coding; it makes heavy use of logical variables and work arrays. Fortunately, the subroutine is well documented with comment statements. CUTS is responsible for processing minimum harvest constraints (MINHARV keyword record), setting multipliers for use in the harvest priority algorithm (SPECPREF and TCONDMLT keyword records), accounting for portions of a harvest that may be left in the woods (YARDLOSS keyword record), removing portions of a trees’ crown ratio (PRUNE keyword record), and processing all harvest requests scheduled for the cycle (THIN___ and SETPTHIN keyword records).
 
@@ -8327,7 +8327,7 @@ Subroutine GRINCR calls subroutine REGENT to estimate height and diameter growth
 
 Several threshold diameters are used in subroutine REGENT:
 
-For height growth, two threshold diameters are used. These are contained in local arrays subscripted by species, usually called XMIN(i) and XMAX(i). For species i, an estimate of height growth using small tree equations contained in subroutine REGENT is only calculated for trees with diameter (DBH(i)) less than XMAX(i). Height growth estimates from the small-tree model are weighted with the height growth estimates from the large tree model over a range of diameters, XMIN(i) to XMAX(i), in order to smooth the transition between estimates from the two models. In other words, the closer a tree’s DBH(i) value is to the minimum diameter XMIN(i), the more the growth estimate will be weighted towards the small-tree growth model. The closer a tree’s DBH(i) value is to the maximum diameter XMAX(i), the more the growth estimate will be weighted towards the large-tree growth model. If a tree’s DBH(i) value falls outside of the range given by XMIN(i) and XMAX(i), then the model will use only the estimates from the small-tree equations or large-tree equations in the growth estimate. The weight applied to the growth estimate is calculated using equation {4.2.1.2.1}, and applied as shown in equation {4.2.1.2.2}. The range of diameters for each species is shown in the appropriate variant overview document.
+For height growth, two threshold diameters are used. These are contained in local arrays subscripted by species, usually called XMIN(i) and XMAX(i). For species i, an estimate of height growth using small tree equations contained in subroutine REGENT is only calculated for trees with diameter (DBH(i)) less than XMAX(i). Height growth estimates from the small-tree model are weighted with the height growth estimates from the large tree model over a range of diameters, XMIN(i) to XMAX(i), to smooth the transition between estimates from the two models. In other words, the closer a tree’s DBH(i) value is to the minimum diameter XMIN(i), the more the growth estimate will be weighted towards the small-tree growth model. The closer a tree’s DBH(i) value is to the maximum diameter XMAX(i), the more the growth estimate will be weighted towards the large-tree growth model. If a tree’s DBH(i) value falls outside of the range given by XMIN(i) and XMAX(i), then the model will use only the estimates from the small-tree equations or large-tree equations in the growth estimate. The weight applied to the growth estimate is calculated using equation {4.2.1.2.1}, and applied as shown in equation {4.2.1.2.2}. The range of diameters for each species is shown in the appropriate variant overview document.
 
 $$
 XWT =
@@ -13044,7 +13044,7 @@ Steps in adding a new keyword record to the FVS code:
 
     c. Go to the appropriate place in INITRE and insert a CONTINUE statement with the statement label from step 4b, followed by the appropriate code to process the new keyword. For example, see the code following the 9800 CONTINUE statement for the code which processes the CRNMULT keyword. Also, note the comment statements immediately preceding the 9800 CONTINUE statement.
 
-    When adding code to read the keyword record to the input subroutine, follow established patterns. Find call sequences utilizing subroutine OPNEW and/or subroutine OPNEWC to store the parameter values, subroutines KEYDMP and ERRGRO to process keyword record errors, subroutine SPDECD to process species codes and species groups, and so forth, and duplicate those patterns.
+    When adding code to read the keyword record to the input subroutine, follow established patterns. Find call sequences using subroutine OPNEW and/or subroutine OPNEWC to store the parameter values, subroutines KEYDMP and ERRGRO to process keyword record errors, subroutine SPDECD to process species codes and species groups, and so forth, and duplicate those patterns.
 
 5. Add code to the subroutine that will process the activity code (do this step ONLY if the new keyword record has a year/cycle field). Go into the subroutine where this activity will be processed:
 
@@ -13748,20 +13748,20 @@ Subroutine fvsSetRtnCode (code contained in subroutine CMDLINE) is used to set t
 
 ## The rFVS R Package Interface {#sec-the-rfvs-r-package-interface}
 
-The rFVS package provides a comprehensive R interface to the Forest Vegetation Simulator when it is run as a shared library. This section describes the structure, functionality, and use of rFVS for integrating FVS simulations within R-based analytical workflows.
+The rFVS package runs the Forest Vegetation Simulator from R when FVS is built as a shared library. This section describes how rFVS is organized, what its functions do, and how they are used.
 
 ### Overview and Purpose
 
-rFVS is an R package that enables users to programmatically control and interact with FVS from within the R statistical computing environment. The package leverages the FVS shared library (dynamic link library or .dll on Windows; shared object or .so on Linux/Unix systems) and the FVS API to provide seamless integration between FVS forest growth simulations and R's extensive data analysis, visualization, and statistical modeling capabilities.
+rFVS is an R package that runs FVS from an R session. It loads the FVS shared library (a .dll file on Windows, a .so file on Linux and Unix) and calls the routines of the FVS API, so that an R script can run a projection, read and change the stand and tree data, and analyze the results.
 
-**Key Benefits:**
+With rFVS an R script can:
 
-- **Programmatic Control**: Run FVS simulations directly from R scripts without requiring external file management
-- **Interactive Workflow**: Start, stop, inspect, modify, and resume simulations at designated stop points
-- **Data Integration**: Directly access tree-level and stand-level data as R data frames
-- **Batch Processing**: Efficiently process multiple stands or scenarios in automated workflows
-- **Advanced Analytics**: Combine FVS projections with R's statistical and machine learning tools
-- **Reproducible Research**: Document and share complete analytical workflows using R Markdown
+- run FVS projections;
+- stop a projection at a stop point, read and change its data, and continue it;
+- read the tree and stand data into R data frames, matrices and lists;
+- run many stands or management scenarios in a loop;
+- analyze the results with other R packages;
+- keep the whole analysis in an R script or an R Markdown document.
 
 **Package Information:**
 
@@ -13773,21 +13773,21 @@ rFVS is an R package that enables users to programmatically control and interact
 
 ### Architecture and Design
 
-rFVS follows a client-server architecture where R acts as the client and the FVS shared library acts as the server. R code calls functions in the rFVS package, which in turn use the `.C()` and `.Fortran()` interfaces to call routines in the FVS shared library.
+R loads the FVS shared library into its own process, and the functions of rFVS call the routines of the library through the R interfaces `.C()` and `.Fortran()`.
 
-**Component Layers:**
+**Parts, from R to FVS:**
 
-1. **R User Interface Layer**: R functions that users call (e.g., `fvsRun()`, `fvsGetTreeAttrs()`)
-2. **R Package Layer**: rFVS package functions that prepare data and handle function calls
-3. **C Interface Layer**: C wrapper functions in `base/apisubsc.c`, compiled into the FVS shared library, that pass character arguments between R and the Fortran API routines
-4. **FVS Shared Library Layer**: The FVS Fortran code compiled as a shared library
-5. **FVS Core**: The FVS model engine with all its growth, mortality, and management logic
+1. **rFVS functions**: the R functions that a user calls, for example `fvsRun()` and `fvsGetTreeAttrs()`
+2. **rFVS code**: the bodies of these functions, which check and convert the arguments and the results
+3. **C functions**: the functions in `base/apisubsc.c`, compiled into the FVS shared library, that pass character arguments between R and the Fortran API routines
+4. **FVS shared library**: the FVS Fortran code compiled as a shared library, including the API routines
+5. **FVS model**: the growth, mortality, management and extension routines that the API routines reach
 
-This architecture allows the FVS model to maintain its state in memory (via COMMON blocks) between function calls, enabling the stop/restart functionality critical to interactive use.
+Because the library stays loaded, the COMMON blocks of FVS keep their values from one call to the next. This is what lets a run stop at a stop point and continue later.
 
 ### Core Functions and Workflow
 
-The rFVS package provides 24 exported functions organized into functional categories:
+The rFVS package exports 24 functions. They are grouped here by what they do.
 
 #### Library Loading and Configuration
 
@@ -13852,7 +13852,7 @@ Executes the FVS simulation up to a designated stop point.
   - `0`: Normal operation
   - `1`: Error detected; reset needed
   - `2`: Processing complete
-- **Process**: Implements a loop-based execution model, repeatedly calling the FVS engine and checking for stopping conditions
+- **Process**: calls FVS in a loop and stops when FVS returns a nonzero return code or when the restart code is not 0
 - **End of stand**: Also returns at the end of each stand, with restart code 100 (even with code 0). The next call starts the next stand.
 - **Persistence**: A stop request stays in effect until it is changed. `fvsRun()` sets the request only when both arguments are given (`rFVS/R/fvsRun.R:35`); with either one missing, as in `fvsRun()` or `fvsRun(7)`, it leaves the earlier request in place, so `fvsRun(7)` alone does not stop at code 7. `fvsRun(0, 0)` turns the request off.
 
@@ -13861,7 +13861,7 @@ Executes the FVS simulation up to a designated stop point.
 Runs FVS and R code together.
 
 - Each argument after `trace` is an optional R code block that is run at the corresponding stop point: just before and just after the first Event Monitor call (`BeforeEM1`, `AfterEM1`), just before and just after the second Event Monitor call (`BeforeEM2`, `AfterEM2`), after growth and mortality are computed but before they are applied (`BeforeAdd`), just before the regeneration establishment model (`BeforeEstab`), and at the end of each stand (`SimEnd`).
-- After each code block finishes, FVS runs to the next stop point. `fvsInteractRun()` sets one stop request at a time, with the year -1, for the next stop point that has a code block (`rFVS/R/fvsInteractRun.R:71-85`); it has no code block for stop point 7. When `trace` is true, informative messages are written.
+- After each code block finishes, FVS runs to the next stop point. `fvsInteractRun()` sets one stop request at a time, with the year -1, for the next stop point that has a code block (`rFVS/R/fvsInteractRun.R:71-85`); it has no code block for stop point 7. When `trace` is true, messages about the progress of the run are written.
 - Returns a list of the stands and years simulated.
 
 #### Data Retrieval Functions
@@ -13928,9 +13928,9 @@ Returns an FVS unit conversion factor by name (for example `"MtoFT"`, `"INtoCM"`
 Adds new tree records to the simulation.
 
 - **Parameters:** `newtrees` is a data frame with the columns `dbh` (inches), `species` (FVS species index, see `fvsGetSpeciesCodes()`), `ht` (feet), `cratio` (percent), `plot` (plot index), and `tpa` (trees per acre). No missing values are allowed.
-- **Use Cases:**
-  - Modeling regeneration from external models
-  - Adding underplanting prescriptions
+- **Uses:**
+  - adding regeneration predicted by another model
+  - adding underplanted trees
 - **Stop point**: Call only at stop point 6 or 7. FVS does not check the stop point.
 - Returns 0 if the trees were added and 1 if there was an error.
 
@@ -13947,7 +13947,7 @@ Modifies attributes of the tree records.
 
 - **Parameters:** `vars` is a named list of numeric vectors, where each name is an attribute (see `fvsGetTreeAttrs()`) and each vector holds a value for every tree record, in order. A typical use is to get attributes with `fvsGetTreeAttrs()`, change them, and pass the result back.
 - Returns 0 if the attributes were set and 1 if there was an error.
-- **Important**: Changes should be compatible with FVS model assumptions
+- **Important**: the new values should stay within the ranges that the FVS equations expect
 
 **`fvsSetSpeciesAttrs(vars)`**
 
@@ -13955,7 +13955,7 @@ Modifies species-level data.
 
 - **Parameters:** `vars` is a named list of numeric vectors, where each name is a species attribute (see `fvsGetSpeciesAttrs()`) and each vector holds a value for every species, in order.
 - Examples include basal area increment, height growth, and mortality multipliers, site indices, and SDI maximums.
-- **Caution**: Should only be used by those familiar with FVS internals
+- **Caution**: these values enter the growth and mortality equations directly, so a change needs knowledge of those equations
 
 **`fvsAddActivity(year, activity, parms)`**
 
@@ -14016,11 +14016,11 @@ summaryTable <- fvsSetupSummary(fvsGetSummary())
 
 ### Integration with FVS API and Stop/Restart
 
-The rFVS package directly utilizes the FVS API functionality described in [Stop/restart and the FVS API](#sec-stop-restart-and-the-fvs-api). Key integration points include:
+The rFVS functions call the FVS API described in [Stop/restart and the FVS API](#sec-stop-restart-and-the-fvs-api). This section describes how.
 
 **Stop Point Mechanism:**
 
-rFVS's `fvsRun()` function uses the same stop point codes as the FVS API. When execution reaches a stop point:
+`fvsRun()` uses the stop point codes of the FVS API. When the run reaches a stop point:
 
 1. The FVS Fortran code calls `fvsStopPoint()` ([Stop/restart and the FVS API](#sec-stop-restart-and-the-fvs-api-subroutines-involved-and-their-function))
 2. Control returns up the call stack to the R environment
@@ -14039,7 +14039,7 @@ rFVS's `fvsRun()` function uses the same stop point codes as the FVS API. When e
 
 **API Function Access:**
 
-All FVS API functions documented at https://github.com/USDAForestService/ForestVegetationSimulator/wiki/FVS-API are accessible through rFVS via `.C()` and `.Fortran()` calls. The list below shows the compiled routine that each rFVS function calls. A name that begins with `Cfvs` is a C function in `base/apisubsc.c` that is called with `.C()`; it calls a Fortran routine with a C binding (`fvsXC`), which calls the Fortran API subroutine `fvsX`. The routines `fvsSpeciesCodeC` and `fvsStandIDC` do the work themselves. The other names are Fortran API subroutines that are called with `.Fortran()`.
+The FVS API is documented at https://github.com/USDAForestService/ForestVegetationSimulator/wiki/FVS-API. The list below shows the compiled routine that each rFVS function calls. A name that begins with `Cfvs` is a C function in `base/apisubsc.c` that is called with `.C()`; it calls a Fortran routine with a C binding (`fvsXC`), which calls the Fortran API subroutine `fvsX`. The routines `fvsSpeciesCodeC` and `fvsStandIDC` do the work themselves. The other names are Fortran API subroutines that are called with `.Fortran()`.
 
 - `fvsLoad()` calls no API routine. It loads the library with `dyn.load()` and uses `is.loaded()` to check that these routines are present: `CfvsEvmonAttr`, `CfvsFFEAttrs`, `CfvsSVSObjData`, `CfvsSetCmdLine`, `CfvsSpeciesAttr`, `CfvsSpeciesCode`, `CfvsStandID`, `CfvsTreeAttr`, `CfvsUnitConversion`, `fvs`, `fvsAddActivity`, `fvsAddTrees`, `fvsDimSizes`, `fvsGetRestartCode`, `fvsSVSDimSizes`, `fvsSetStoppointCodes` and `fvsSummary`
 - `fvsSetCmdLine()` calls `CfvsSetCmdLine`
@@ -14072,7 +14072,7 @@ No rFVS function calls these API routines: `fvsGetKeywordFileName`, `fvsGetStopp
 
 **Sensitivity Analysis:**
 
-rFVS enables sensitivity analyses by changing model parameters at a stop point and comparing the summaries. The following sketch varies the basal area increment multiplier for all species. Run with FVSie and the rFVS test keyword file, it gave final total cubic-foot volumes of 9858, 11880, and 13116 for the multipliers 0.8, 1.0, and 1.2:
+A sensitivity analysis can be made by changing a model parameter at a stop point and comparing the summaries. The following sketch varies the basal area increment multiplier for all species. Run with FVSie and the rFVS test keyword file, it gave final total cubic-foot volumes of 9858, 11880, and 13116 for the multipliers 0.8, 1.0, and 1.2:
 
 ```r
 results <- list()
@@ -14096,14 +14096,14 @@ fvsAddActivity(1993, "base_yardloss", c(0.50, 0.70, 0.50))
 fvsAddActivity(1993, "base_thindbh", c(0.00, 12.00, 1.00, 0.00, 0.00))
 ```
 
-**Coupling with External Models:**
+**Other models:**
 
-rFVS can be coupled with external ecological or economic models:
+rFVS can be used together with other models, for example:
 
-- **Climate Models**: Modify species parameters based on climate projections
-- **Economic Models**: Evaluate net present value using R financial functions
-- **Wildlife Models**: Export stand structure to habitat suitability models
-- **Carbon Models**: Track carbon sequestration across scenarios
+- **Climate models**: change species attributes from climate projections
+- **Economic models**: compute net present value in R
+- **Wildlife models**: pass the stand structure to a habitat suitability model
+- **Carbon models**: compare the carbon of the scenarios
 
 **Monte Carlo Simulation:**
 
@@ -14129,12 +14129,12 @@ composite <- fvsCompositeSum(results)
 **Prerequisites:**
 
 1. **R** (version 4.0.0 or higher)
-2. **FVS Compiled as Shared Library**: FVS must be compiled with shared library flags
+2. **FVS built as a shared library**: FVS must be compiled with the shared library options
    - Windows: Produces `.dll` files
    - Linux/Unix: Produces `.so` files
-3. **Build Tools** (if compiling from source):
-   - C/Fortran compiler (gfortran recommended)
-   - make utility
+3. **Build tools** (to compile FVS from the source):
+   - C and Fortran compilers (the tests in this document used gcc and gfortran)
+   - make
 
 **Installation:**
 
@@ -14181,14 +14181,14 @@ rFVS/
 
 **rFVS vs. FVSOnline:**
 
-- **FVSOnline**: Web-based interface using Shiny; good for single-run analyses and learning
-- **rFVS**: Programmatic R package; better for batch processing, optimization, and advanced analytics
-- Both use the same underlying FVS shared library
+- **FVSOnline**: a web interface built with the R package Shiny
+- **rFVS**: an R package for scripts, suited to many runs and to runs that are changed at stop points
+- Both use the FVS shared library
 
 **rFVS vs. Command-Line FVS:**
 
-- **Command-Line FVS**: Standalone executable; processes keyword files sequentially
-- **rFVS**: Interactive and programmable; can stop, inspect, modify, and resume
+- **Command-line FVS**: the FVS program, which reads a keyword file and projects its stands in order
+- **rFVS**: can stop a run, read and change its data, and continue it
 - Both can write and reload stop point files (`--stoppoint`, `--restart`); the stop points of `fvsRun()` keep the current stand in memory instead
 
 ### Limitations and Considerations
@@ -14198,10 +14198,10 @@ rFVS/
 - FVS holds one stand in memory at a time
 - Many stands use more disk space (stop point files) or more R memory (the results kept in R), not more FVS memory
 
-**Platform Compatibility:**
+**Platform:**
 
-- Shared library must match platform (Windows .dll vs. Linux .so)
-- Cannot mix 32-bit and 64-bit components
+- The shared library must be built for the platform (a .dll file on Windows, a .so file on Linux)
+- R and the library must both be 32-bit or both 64-bit
 - R and FVS must be compiled with compatible compilers
 
 **Error Handling:**
@@ -14211,22 +14211,22 @@ rFVS/
 
 **Documentation:**
 
-- rFVS function documentation via `?functionName` in R
-- FVS model documentation remains essential
-- Understanding of FVS internals helpful for advanced use
+- The help page of each rFVS function is shown by `?functionName` in R
+- The FVS user's guides describe the model
+- Changing species or tree attributes at a stop point needs knowledge of the FVS internals
 
 ### Future Developments
 
-Ongoing and potential future developments for rFVS include:
+Possible additions to rFVS:
 
-- **Enhanced Documentation**: Vignettes and tutorials for common workflows
-- **Helper Functions**: Higher-level functions for common tasks (e.g., `fvsOptimizeThinning()`)
-- **Tidyverse Integration**: Functions returning tibbles with standardized names
-- **Visualization Tools**: Built-in plotting functions for common outputs
-- **Error Handling**: Improved R-side error messages and warnings
-- **Unit Tests**: Expanded test suite for reliability
-- **CRAN Submission**: Making rFVS available via CRAN for easier installation
-- **Multi-threading**: Parallel processing of multiple stands using R's parallel package
+- **Documentation**: vignettes and tutorials
+- **Helper functions**: functions for common tasks, for example a search for a thinning schedule
+- **Tibbles**: functions that return tibbles with consistent column names
+- **Plots**: plotting functions for the summary and tree tables
+- **Messages**: clearer error messages and warnings in R
+- **Tests**: more tests
+- **CRAN**: publication on CRAN
+- **Parallel runs**: running stands in parallel with the R package parallel
 
 ### References and Resources
 
@@ -14303,7 +14303,7 @@ ORGANON-FVS can be run using an input file that has already been through the ORG
 
 If valid ORGANON tree records are present, and at least one of the “big 6” species is present, in the input data, then the ORGANON source code routines can be run. Subroutine CRATET calls the ORGANON subroutine PREPARE which directs the dubbing of any data values missing in the input data using ORGANON equations, and calibration of the ORGANON growth model equations to the input data. If conditions for running the ORGANON source code routines are not met, then CRATET skips the call to subroutine PREPARE and processing continues with dubbing of missing data values using the FVS equations and calibration of FVS growth equations to the input data.
 
-In order to get the stand density measures correct for use in the ORGANON growth equations, all tree records must be passed to subroutine PREPARE. All non-valid ORGANON tree records are assigned a surrogate valid ORGANON FIA species code; this is done with a call to subroutine ORGSPC. In addition, all non-valid ORGANON tree records are temporarily assigned a diameter of 0.1 inch if their diameter is less than 0.1 inch, and a height of 4.6 feet if their height is less than 4.6 feet.
+To get the stand density measures correct for use in the ORGANON growth equations, all tree records must be passed to subroutine PREPARE. All non-valid ORGANON tree records are assigned a surrogate valid ORGANON FIA species code; this is done with a call to subroutine ORGSPC. In addition, all non-valid ORGANON tree records are temporarily assigned a diameter of 0.1 inch if their diameter is less than 0.1 inch, and a height of 4.6 feet if their height is less than 4.6 feet.
 
 Upon completion of subroutine PREPARE, the ORGANON-FVS tree-level arrays for diameter, height, and crown ratio are reloaded for the valid ORGANON tree records. Subroutine CRATET then continues with dubbing missing data values for non-valid ORGANON tree records using FVS equations, and calibrating FVS growth equations to the input data.
 
@@ -18111,7 +18111,7 @@ The description and the code differ in the following points, which are read from
 
 # Database Input and Output Extension {#sec-database-input-and-output-extension}
 
-The FVS Database Extension (dbsqlite) provides comprehensive capabilities for reading stand and tree data from SQLite databases and writing simulation results to database tables. This extension replaces traditional text-based input files and ASCII output reports with structured relational database tables, enabling efficient data management, automated batch processing, and integration with Geographic Information Systems (GIS) and other analytical tools.
+The FVS Database Extension (dbsqlite) reads stand and tree data from SQLite databases and writes the results of a projection to database tables. It can take the place of the tree data file and of the text output reports, and the tables can be read by other programs, for example a geographic information system (GIS).
 
 ## Overview and Architecture
 
@@ -18119,27 +18119,27 @@ The FVS Database Extension (dbsqlite) provides comprehensive capabilities for re
 
 The Database Extension serves two primary functions:
 
-1. **Database Input**: Read stand and tree inventory data from SQL database tables instead of traditional text files
-2. **Database Output**: Write simulation results to SQL database tables for analysis and reporting
+1. **Input**: read the stand and tree inventory data from database tables instead of a tree data file
+2. **Output**: write the results of the projection to database tables
 
-**Key Benefits:**
+**Compared with text files:**
 
-- **Scalability**: Process hundreds or thousands of stands efficiently
-- **Integration**: Direct compatibility with GIS databases (e.g., Forest Inventory and Analysis datasets)
-- **Flexibility**: SQL queries allow dynamic filtering and selection of input stands
-- **Automation**: Batch processing without managing individual input/output files
-- **Analysis**: Direct SQL queries on results eliminate post-processing steps
-- **Version Control**: Embedded case management tracks simulation parameters
-- **Metrics**: Both English and metric unit output supported
+- the input and the output of many stands are kept in one database each
+- inventory data distributed as SQLite databases, such as the FVS-ready data of Forest Inventory and Analysis (FIA), can be read directly
+- SQL queries select the stand and tree records
+- no separate tree data file is needed for each stand
+- the results can be queried with SQL
+- each projection is recorded as a case in FVS_Cases, with the stand, the management identifier, the keyword file and the date of the run
+- the metric variants BC and ON write tables in metric units
 
 ### Technology Stack
 
-The Database Extension utilizes:
+The Database Extension is built from:
 
-- **SQLite 3**: Embedded, serverless, zero-configuration SQL database engine
-- **C Interface Layer**: `fvsqlite3.c` provides Fortran-to-SQLite API bridge
-- **Fortran Interface**: Fortran subroutines call C functions via compiler directives
-- **Cross-Platform**: Supports Windows (.dll) and Unix/Linux (.so) builds
+- **SQLite 3**: the SQLite library, compiled into FVS from `dbsqlite/sqlite3.c`
+- **C functions**: `dbsqlite/fvsqlite3.c`, the functions that the Fortran routines call to use SQLite
+- **Fortran routines**: the routines of `dbsqlite/` and `vdbsqlite/`, which call the C functions (the `!DEC$ ATTRIBUTES DLLIMPORT` lines of 16 of the 47 Fortran files of `dbsqlite/` are directives for the Intel Fortran compiler)
+- **Platforms**: the extension is part of the Windows (.dll) and Linux (.so) builds
 
 ```{r fvs-seq-dbarch, echo=FALSE, results='asis'}
 if (knitr::is_html_output()) {
@@ -18153,14 +18153,14 @@ if (knitr::is_html_output()) {
 
 ### Database Structure
 
-FVS databases use a **case-based** organization where each simulation run is assigned a unique CaseID. All output tables include CaseID as a foreign key linking results to the FVS_Cases master table.
+Each projection of a stand is a **case** with its own CaseID. Every output table has a CaseID column that links its rows to the row of the case in FVS_Cases.
 
-**Common Table Organization:**
+**Kinds of tables:**
 
-- **FVS_Cases**: Master table tracking each simulation run. Its columns are CaseID (the primary key), Stand_CN, StandID, MgmtID, RunTitle, KeywordFile, SamplingWt, Variant, Version, RV, Groups, and RunDateTime
+- **FVS_Cases**: one row for each case. Its columns are CaseID (the primary key), Stand_CN, StandID, MgmtID, RunTitle, KeywordFile, SamplingWt, Variant, Version, RV, Groups, and RunDateTime
 - **Summary Tables**: Stand-level results by cycle (e.g., FVS_Summary)
 - **Tree Tables**: Individual tree records (e.g., FVS_TreeList, FVS_CutList)
-- **Extension Tables**: Specialized output from fire, climate, economics, etc.
+- **Extension tables**: the tables of the extensions (fire and fuels, climate, economics and others)
 
 ## Implementation and Source Files
 
@@ -18168,7 +18168,7 @@ FVS databases use a **case-based** organization where each simulation run is ass
 
 The database extension is located in the `dbsqlite/` directory, which contains 47 Fortran source files, and in the `vdbsqlite/` directory, which contains six more files that depend on the variant (`dbsstandin.f`, `dbssumry.f`, `dbsreference.f`, `dbscarbbiosumry.f`, `dbsfmpf.f`, and `dbsfmpfc.f`). The SQLite library files are in `dbsqlite/`.
 
-**Core Files:**
+**Main files:**
 
 - **DBSCOM.F77**: Common block definitions for database variables
 - **dbsinit.f**: Initialize database control flags
@@ -18178,16 +18178,16 @@ The database extension is located in the `dbsqlite/` directory, which contains 4
 - **dbscase.f**: FVS_Cases table management
 - **dbserror.f**: FVS_Error table (warning and error messages)
 
-**I/O Files:**
+**Input and SQL files:**
 
 - **vdbsqlite/dbsstandin.f**: Read the stand record from the input database
 - **dbstreesin.f**: Read tree records from the input database
-- **dbsexecsql.f**: Execute arbitrary SQL statements
+- **dbsexecsql.f**: Run the SQL statements of SQLIN and SQLOUT
 - **dbsprssql.f**: Replace percent sign delimited tokens (for example %StandID%) in SQL statements
 
-**Output Table Files:**
+**Output table files:**
 
-Each output table has a dedicated Fortran file:
+The routines that write the output tables are in these files:
 
 - vdbsqlite/dbssumry.f (FVS_Summary, FVS_Summary2)
 - dbstrls.f (FVS_TreeList)
@@ -18202,13 +18202,13 @@ Each output table has a dedicated Fortran file:
 - dbsmis.f (Mistletoe)
 - dbsrd.f (Root Disease)
 - dbssprt.f, dbsingrow.f, dbstally.f (Regeneration)
-- And 20+ additional extension table files
+- and the files of the other tables of the [Complete Table List](#complete-table-list)
 
-**Interface Files:**
+**C files:**
 
-- **fvsqlite3.c**: C wrapper functions providing Fortran-to-SQLite bridge
-- **sqlite3.c**, **sqlite3.h**: SQLite library (embedded in FVS)
-- **uuidgen.f**: UUID generation for CaseID
+- **fvsqlite3.c**: the C functions that the Fortran routines call to use SQLite
+- **sqlite3.c**, **sqlite3.h**: the SQLite library, compiled into FVS
+- **uuidgen.f**: generates the CaseID
 
 ### Complete Table List
 
@@ -18281,7 +18281,7 @@ The columns of each table are listed in [Appendix C: Database Output Table Refer
 
 ### C Interface Functions
 
-The `fvsqlite3.c` file implements 20+ C functions that Fortran calls to interact with SQLite:
+The C functions of `fvsqlite3.c` that the Fortran routines call include:
 
 **Database Management:**
 
@@ -18309,13 +18309,13 @@ The `fvsqlite3.c` file implements 20+ C functions that Fortran calls to interact
 
 ### Input Workflow
 
-Database input allows FVS to read inventory data directly from SQL tables. Each stand is projected by its own call to FVS, and the keyword records for that stand contain a DATABASE – END sequence:
+FVS can read the inventory from the tables of an SQLite database. Each stand is projected by its own call to FVS, and the keyword records for that stand contain a DATABASE – END sequence:
 
 1. The **DSNIN** keyword record names the input SQLite database (the default is `FVS_Data.db`); the database is opened immediately.
 2. The **STANDSQL** keyword record defines the query that returns the stand level record for the current stand (the **STANDIN** keyword record is a shortcut that builds the query from a list of column names). **DBSSTANDIN** stores the returned columns in the corresponding FVS stand variables.
 3. The **TREESQL** keyword record defines the query that returns the tree records for the current stand. **DBSIN** runs the query and **INTREE** reads each returned row, with **DBSTREESIN** supplying the column values.
 4. Each query ends with an `EndSQL` line. Before a query is run, text wrapped in percent signs is replaced with a value for the current stand: `%StandID%`, `%MgmtID%`, `%Stand_CN%`, `%Variant%`, and `%FVSCase%`.
-5. Normal FVS processing continues (calibration, simulation, output).
+5. The projection then goes on as with a tree data file (calibration, growth, output).
 
 By convention the stand level table is named `FVS_StandInit` (or `FVS_PlotInit` when individual plots are projected as stands) and the tree level table is named `FVS_TreeInit`. Both contain a `Stand_ID` column (and `Stand_CN`) that links the two tables, and any table or view can be used if the queries return the expected column names.
 
@@ -18434,9 +18434,9 @@ The guide states that a number with a decimal part cannot be coded for an intege
 ### Output Workflow
 
 1. The **DSNOUT** keyword record names the output SQLite database (the default is `FVSOut.db`). The database is opened immediately and cannot be redefined once a case has been created.
-2. Keyword records such as SUMMARY and TREELIDB activate the desired tables.
+2. Keyword records such as SUMMARY and TREELIDB request the tables.
 3. The FVS_Cases record for the stand is created by the first database output call for the stand (subroutine DBSCASE, for example from DBSREFERENCE, which writes the FVS_InvReference table at the start of the stand). FVS calls DBSREFERENCE for every stand, so a run without any database keyword still writes the output database, FVSOut.db, with the tables FVS_Cases and FVS_InvReference (tested with FVSie and the rFVS test stand). CaseID is a UUID.
-4. During the simulation, the output subroutines are called at the appropriate points in the processing sequence, for example the tree list at the end of each cycle and the cut list when a thinning occurs. In the code, the FVS_Summary and FVS_Compute tables are written when the final reports are produced at the end of the simulation of a case, the FVS_Summary2 rows are written by DISPLY as each cycle is completed, and most other tables, including those from extensions, are written during the simulation when the corresponding report is produced.
+4. During the projection, each output routine is called where its data are computed, for example the tree list at the end of each cycle and the cut list when a thinning occurs. In the code, the FVS_Summary and FVS_Compute tables are written when the final reports are produced at the end of the simulation of a case, the FVS_Summary2 rows are written by DISPLY as each cycle is completed, and most other tables, including those from extensions, are written during the simulation when the corresponding report is produced.
 5. Each output subroutine:
    - Creates the table if it does not exist
    - Prepares an INSERT statement
@@ -18454,7 +18454,7 @@ DSNOUT
 C:\FVS\results.db
 ```
 
-**Table Activation Keywords:**
+**Keywords that request tables:**
 
 ```
 SUMMARY     ! Activate FVS_Summary (field 1 = 2: FVS_Summary2)
@@ -18517,7 +18517,7 @@ Without a value in field 1 the statements run immediately; with a year in field 
 
 ### FVS_Summary Table Structure
 
-The FVS_Summary table is the most commonly used output table, containing stand-level statistics for each cycle. It has 31 columns:
+The FVS_Summary table holds the stand-level statistics of each cycle. It has 31 columns:
 
 - **CaseID** (TEXT): Links to FVS_Cases
 - **StandID** (TEXT): Stand identifier
@@ -18731,7 +18731,7 @@ The user's guide (appendix 1) assigns each output table to a level: run (FVS_Cas
 
 ### Landscape-Scale Analysis
 
-Process stands from a Forest Inventory and Analysis (FIA) database. The keyword records below are repeated, with a different STDIDENT, for each stand to be projected:
+Projecting the stands of a Forest Inventory and Analysis (FIA) database: the keyword records below are repeated, with a different STDIDENT, for each stand to be projected:
 
 ```
 STDIDENT
@@ -18759,7 +18759,7 @@ TIMEINT            0        10
 Process
 ```
 
-Results in `landscape_projections.db` can then be analyzed:
+The results in `landscape_projections.db` can then be queried:
 
 ```sql
 -- Average growth by ownership
@@ -18776,7 +18776,7 @@ GROUP BY c.Groups, s.Year;
 
 ### Treatment Optimization
 
-Compare multiple management scenarios:
+Comparing management scenarios:
 
 ```
 ! Scenario loop using different thinning prescriptions
@@ -18805,7 +18805,7 @@ THINBTA          10        100
 Process
 ```
 
-Query optimal treatment:
+A query that ranks the scenarios by present net value:
 
 ```sql
 SELECT
@@ -18822,7 +18822,7 @@ ORDER BY Net_Present_Value DESC;
 
 ### GIS Integration Example
 
-Use Python with geopandas and sqlite3:
+Joining the results to a stand map with Python (geopandas and sqlite3):
 
 ```python
 import geopandas as gpd
@@ -18849,7 +18849,7 @@ merged.plot(column='BA', legend=True, cmap='YlGn')
 
 ### Climate Change Scenario Analysis
 
-Couple with climate projection data:
+Projections with climate data:
 
 ```
 DATABASE
@@ -18867,7 +18867,7 @@ END
 ! Use the MGMTID keyword record to track the scenario (MgmtID in FVS_Cases)
 ```
 
-Analyze climate sensitivity:
+A query of the change in basal area under each scenario:
 
 ```sql
 SELECT
@@ -18885,7 +18885,7 @@ GROUP BY c.MgmtID;
 
 ### Transaction Management
 
-FVS uses SQL transactions for efficiency:
+Each output routine writes its rows inside a transaction:
 
 ```fortran
 iRet = fsql3_exec(IoutDBref,"Begin;"//Char(0))  ! Start transaction
@@ -18893,16 +18893,14 @@ iRet = fsql3_exec(IoutDBref,"Begin;"//Char(0))  ! Start transaction
 iRet = fsql3_exec(IoutDBref,"Commit;"//Char(0)) ! Commit transaction
 ```
 
-Large batch runs benefit from explicit transaction control.
-
 ### UUID Generation
 
-CaseID uses UUID (Universally Unique Identifier):
+The CaseID is a UUID (universally unique identifier):
 
 - Generated in **uuidgen.f**
 - 36-character format: `550e8400-e29b-41d4-a716-446655440000`
 - A version 4 UUID built from pseudo-random numbers (`dbsqlite/uuidgen.f`), which makes a repeat improbable but does not guarantee uniqueness
-- Enables merging databases from multiple users
+- Because a repeat is improbable, the output databases of several runs can be merged
 
 ### Metric Units Support
 
@@ -18924,7 +18922,7 @@ In metric variants (BC and ON, which compile the files of `metric/dbsqlite`), th
 
 **Compiler Name Mangling:**
 
-Different handling for GCC vs. Intel compilers:
+The C names depend on the compiler:
 
 ```c
 #ifdef CMPgcc
@@ -18986,12 +18984,12 @@ PRAGMA optimize;  -- Optimize all indices
 
 ## References and Integration
 
-The Database Extension integrates tightly with:
+The Database Extension is used by, or uses, these parts of FVS:
 
-- **rFVS** ([The rFVS R Package Interface](#sec-the-rfvs-r-package-interface)): R package can query database results for analysis
-- **FVS API** ([Stop/restart and the FVS API](#sec-stop-restart-and-the-fvs-api-subroutines-involved-and-their-function)): Shared library mode uses same CaseID structure
-- **Event Monitor** ([Event monitor logic](#sec-event-monitor-logic)): COMPUTDB table stores Event Monitor variables
-- **All Extensions**: Fire, climate, economics, etc. have dedicated tables
+- **rFVS** ([The rFVS R Package Interface](#sec-the-rfvs-r-package-interface)): an R session can query the output database
+- **FVS API** ([Stop/restart and the FVS API](#sec-stop-restart-and-the-fvs-api-subroutines-involved-and-their-function)): the shared library writes the same tables, with the same CaseID
+- **Event Monitor** ([Event monitor logic](#sec-event-monitor-logic)): the FVS_Compute table, requested with COMPUTDB, stores Event Monitor variables
+- **Extensions**: fire and fuels, climate, economics and others write their own tables
 
 **Related Documentation:**
 
@@ -19102,7 +19100,7 @@ kable(ffe_calls,
   column_spec(3, width = "26em")
 ```
 
-The keywords of the extension are posted as activities and are carried out by the routines of the extension; for example, SALVAGE is carried out by FMSALV, which CUTS calls. CUTS also asks whether the extension is active (FMATV) in order to set the default of YARDLOSS (`vbase/cuts.f:367`). The part of CUTS that serves the extension is described in [Processing thinning and pruning requests](#processing-thinning-and-pruning-requests).
+The keywords of the extension are posted as activities and are carried out by the routines of the extension; for example, SALVAGE is carried out by FMSALV, which CUTS calls. CUTS also asks whether the extension is active (FMATV) to set the default of YARDLOSS (`vbase/cuts.f:367`). The part of CUTS that serves the extension is described in [Processing thinning and pruning requests](#processing-thinning-and-pruning-requests).
 
 ## Sequence of the extension in a cycle {#sec-ffe-sequence}
 
@@ -19462,7 +19460,7 @@ Where:
 - W~s~: Total crown weight of the small tree of species group s, a function of the height of the tree (pounds)
 - SMWGT: Weight of the small-tree equations, equation {12.5.1.1.1}
 
-For D not less than DCTLOW the large-tree equations apply, with D limited to 40 inches (`fmcroww.f:372`). Each species group has expressions of the diameter, and for some groups of the crown ratio R (the crown ratio in tenths, R = IC / 10) or of the crown length, for the weight of the live crown, LIVEWT, the weight of the dead crown, DEADWT, the cumulative proportions of the live crown in the sizes 1 to 4, P1 to P4, and the cumulative proportions of the dead crown in the sizes 1 to 3, DP1 to DP3 (`fmcroww.f:372-1148`). For the groups 3, 8, 11, 13 and 25 the expressions of the trees that are lower than the 60th percentile of the height (HP less than DOMPCT = 60) differ from those of the dominant and codominant trees, in order to scale back the crowns of intermediate and suppressed trees (`fmcroww.f:106`, `449`, `619`, `732`, `768`, `1112`). The final step limits each proportion to the range 0 to 1 and makes each proportion not less than the previous one, and then divides the live and the dead crown among the sizes with the proportions (equation {12.5.1.1.3}; `fmcroww.f:1152-1208`). The component of the size 5 gets no weight for these groups.
+For D not less than DCTLOW the large-tree equations apply, with D limited to 40 inches (`fmcroww.f:372`). Each species group has expressions of the diameter, and for some groups of the crown ratio R (the crown ratio in tenths, R = IC / 10) or of the crown length, for the weight of the live crown, LIVEWT, the weight of the dead crown, DEADWT, the cumulative proportions of the live crown in the sizes 1 to 4, P1 to P4, and the cumulative proportions of the dead crown in the sizes 1 to 3, DP1 to DP3 (`fmcroww.f:372-1148`). For the groups 3, 8, 11, 13 and 25 the expressions of the trees that are lower than the 60th percentile of the height (HP less than DOMPCT = 60) differ from those of the dominant and codominant trees, to scale back the crowns of intermediate and suppressed trees (`fmcroww.f:106`, `449`, `619`, `732`, `768`, `1112`). The final step limits each proportion to the range 0 to 1 and makes each proportion not less than the previous one, and then divides the live and the dead crown among the sizes with the proportions (equation {12.5.1.1.3}; `fmcroww.f:1152-1208`). The component of the size 5 gets no weight for these groups.
 
 $$
 \begin{aligned}
@@ -24348,17 +24346,17 @@ c_FVS_FIAVBC_TreeList <- tibble::tribble(
   "WdldStem", "INT", "Count of stems for woodland species",
   "DecayCd", "INT", "Decay code",
   "CarbFrac", "REAL", "Wood carbon fraction used to convert biomass to mass of carbon content",
-  "TCuFt", "REAL", "Total cubic foot volume (cuft). Since this is a per tree value it must be multiplied by the TPA value for the record in order to get the total volume for the entire record.",
-  "MCuFt", "REAL", "Merchantable cubic foot volume (cuft). Since this is a per tree value it must be multiplied by the TPA value for the record in order to get the merchantable volume for the entire record.",
-  "SCuFt", "REAL", "Sawlog cubic foot volume (cuft). Since this is a per tree value it must be multiplied by the TPA value for the record in order to get the sawlog volume for the entire record.",
-  "AbvGrdBio", "REAL", "Aboveground biomass of wood and bark (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record in order to get the aboveground biomass for the entire record.",
-  "MerchBio", "REAL", "Biomass of wood in merchantable stem (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record in order to get the merchantable stem biomass for the entire record.",
-  "SawBio", "REAL", "Biomass of wood in sawlog portion of the stem (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record in order to get the sawlog biomass for the entire record.",
-  "FoliBio", "REAL", "Biomass of foliage (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record in order to get the foliage biomass for the entire record.",
-  "AbvGrdCarb", "REAL", "Carbon contained in aboveground wood and bark (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record in order to get the aboveground carbon for the entire record.",
-  "MerchCarb", "REAL", "Carbon contained in wood of merchantable stem (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record in order to get the merchantable stem carbon for the entire record.",
-  "SawCarb", "REAL", "Carbon contained in wood of sawlog portion of stem (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record in order to get the sawlog carbon for the entire record.",
-  "FoliCarb", "REAL", "Carbon contained in foliage (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record in order to get the foliage carbon for the entire record. A carbon fraction of 0.5 is used to calculate foliage carbon from foliage biomass (FoliBio)."
+  "TCuFt", "REAL", "Total cubic foot volume (cuft). Since this is a per tree value it must be multiplied by the TPA value for the record to get the total volume for the entire record.",
+  "MCuFt", "REAL", "Merchantable cubic foot volume (cuft). Since this is a per tree value it must be multiplied by the TPA value for the record to get the merchantable volume for the entire record.",
+  "SCuFt", "REAL", "Sawlog cubic foot volume (cuft). Since this is a per tree value it must be multiplied by the TPA value for the record to get the sawlog volume for the entire record.",
+  "AbvGrdBio", "REAL", "Aboveground biomass of wood and bark (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record to get the aboveground biomass for the entire record.",
+  "MerchBio", "REAL", "Biomass of wood in merchantable stem (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record to get the merchantable stem biomass for the entire record.",
+  "SawBio", "REAL", "Biomass of wood in sawlog portion of the stem (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record to get the sawlog biomass for the entire record.",
+  "FoliBio", "REAL", "Biomass of foliage (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record to get the foliage biomass for the entire record.",
+  "AbvGrdCarb", "REAL", "Carbon contained in aboveground wood and bark (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record to get the aboveground carbon for the entire record.",
+  "MerchCarb", "REAL", "Carbon contained in wood of merchantable stem (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record to get the merchantable stem carbon for the entire record.",
+  "SawCarb", "REAL", "Carbon contained in wood of sawlog portion of stem (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record to get the sawlog carbon for the entire record.",
+  "FoliCarb", "REAL", "Carbon contained in foliage (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record to get the foliage carbon for the entire record. A carbon fraction of 0.5 is used to calculate foliage carbon from foliage biomass (FoliBio)."
 )
 
 c_FVS_FIAVBC_CutList <- tibble::tribble(
@@ -24384,17 +24382,17 @@ c_FVS_FIAVBC_CutList <- tibble::tribble(
   "WdldStem", "INT", "Count of stems for woodland species",
   "DecayCd", "INT", "Decay code",
   "CarbFrac", "REAL", "Wood carbon fraction used to convert biomass to mass of carbon content",
-  "TCuFt", "REAL", "Total cubic foot volume (cuft). Since this is a per tree value it must be multiplied by the TPA value for the record in order to get the total volume for the entire record.",
-  "MCuFt", "REAL", "Merchantable cubic foot volume (cuft). Since this is a per tree value it must be multiplied by the TPA value for the record in order to get the merchantable volume for the entire record.",
-  "SCuFt", "REAL", "Sawlog cubic foot volume (cuft). Since this is a per tree value it must be multiplied by the TPA value for the record in order to get the sawlog volume for the entire record.",
-  "AbvGrdBio", "REAL", "Aboveground biomass of wood and bark (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record in order to get the aboveground biomass for the entire record.",
-  "MerchBio", "REAL", "Biomass of wood in merchantable stem (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record in order to get the merchantable stem biomass for the entire record.",
-  "SawBio", "REAL", "Biomass of wood in sawlog portion of the stem (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record in order to get the sawlog biomass for the entire record.",
-  "FoliBio", "REAL", "Biomass of foliage (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record in order to get the foliage biomass for the entire record.",
-  "AbvGrdCarb", "REAL", "Carbon contained in aboveground wood and bark (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record in order to get the aboveground carbon for the entire record.",
-  "MerchCarb", "REAL", "Carbon contained in wood of merchantable stem (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record in order to get the merchantable stem carbon for the entire record.",
-  "SawCarb", "REAL", "Carbon contained in wood of sawlog portion of stem (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record in order to get the sawlog carbon for the entire record.",
-  "FoliCarb", "REAL", "Carbon contained in foliage (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record in order to get the foliage carbon for the entire record. A carbon fraction of 0.5 is used to calculate foliage carbon from foliage biomass (FoliBio)."
+  "TCuFt", "REAL", "Total cubic foot volume (cuft). Since this is a per tree value it must be multiplied by the TPA value for the record to get the total volume for the entire record.",
+  "MCuFt", "REAL", "Merchantable cubic foot volume (cuft). Since this is a per tree value it must be multiplied by the TPA value for the record to get the merchantable volume for the entire record.",
+  "SCuFt", "REAL", "Sawlog cubic foot volume (cuft). Since this is a per tree value it must be multiplied by the TPA value for the record to get the sawlog volume for the entire record.",
+  "AbvGrdBio", "REAL", "Aboveground biomass of wood and bark (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record to get the aboveground biomass for the entire record.",
+  "MerchBio", "REAL", "Biomass of wood in merchantable stem (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record to get the merchantable stem biomass for the entire record.",
+  "SawBio", "REAL", "Biomass of wood in sawlog portion of the stem (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record to get the sawlog biomass for the entire record.",
+  "FoliBio", "REAL", "Biomass of foliage (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record to get the foliage biomass for the entire record.",
+  "AbvGrdCarb", "REAL", "Carbon contained in aboveground wood and bark (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record to get the aboveground carbon for the entire record.",
+  "MerchCarb", "REAL", "Carbon contained in wood of merchantable stem (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record to get the merchantable stem carbon for the entire record.",
+  "SawCarb", "REAL", "Carbon contained in wood of sawlog portion of stem (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record to get the sawlog carbon for the entire record.",
+  "FoliCarb", "REAL", "Carbon contained in foliage (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record to get the foliage carbon for the entire record. A carbon fraction of 0.5 is used to calculate foliage carbon from foliage biomass (FoliBio)."
 )
 
 c_FVS_FIAVBC_ATRTList <- tibble::tribble(
@@ -24420,17 +24418,17 @@ c_FVS_FIAVBC_ATRTList <- tibble::tribble(
   "WdldStem", "INT", "Count of stems for woodland species",
   "DecayCd", "INT", "Decay code",
   "CarbFrac", "REAL", "Wood carbon fraction used to convert biomass to mass of carbon content",
-  "TCuFt", "REAL", "Total cubic foot volume (cuft). Since this is a per tree value it must be multiplied by the TPA value for the record in order to get the total volume for the entire record.",
-  "MCuFt", "REAL", "Merchantable cubic foot volume (cuft). Since this is a per tree value it must be multiplied by the TPA value for the record in order to get the merchantable volume for the entire record.",
-  "SCuFt", "REAL", "Sawlog cubic foot volume (cuft). Since this is a per tree value it must be multiplied by the TPA value for the record in order to get the sawlog volume for the entire record.",
-  "AbvGrdBio", "REAL", "Aboveground biomass of wood and bark (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record in order to get the aboveground biomass for the entire record.",
-  "MerchBio", "REAL", "Biomass of wood in merchantable stem (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record in order to get the merchantable stem biomass for the entire record.",
-  "SawBio", "REAL", "Biomass of wood in sawlog portion of the stem (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record in order to get the sawlog biomass for the entire record.",
-  "FoliBio", "REAL", "Biomass of foliage (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record in order to get the foliage biomass for the entire record.",
-  "AbvGrdCarb", "REAL", "Carbon contained in aboveground wood and bark (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record in order to get the aboveground carbon for the entire record.",
-  "MerchCarb", "REAL", "Carbon contained in wood of merchantable stem (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record in order to get the merchantable stem carbon for the entire record.",
-  "SawCarb", "REAL", "Carbon contained in wood of sawlog portion of stem (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record in order to get the sawlog carbon for the entire record.",
-  "FoliCarb", "REAL", "Carbon contained in foliage (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record in order to get the foliage carbon for the entire record. A carbon fraction of 0.5 is used to calculate foliage carbon from foliage biomass (FoliBio)."
+  "TCuFt", "REAL", "Total cubic foot volume (cuft). Since this is a per tree value it must be multiplied by the TPA value for the record to get the total volume for the entire record.",
+  "MCuFt", "REAL", "Merchantable cubic foot volume (cuft). Since this is a per tree value it must be multiplied by the TPA value for the record to get the merchantable volume for the entire record.",
+  "SCuFt", "REAL", "Sawlog cubic foot volume (cuft). Since this is a per tree value it must be multiplied by the TPA value for the record to get the sawlog volume for the entire record.",
+  "AbvGrdBio", "REAL", "Aboveground biomass of wood and bark (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record to get the aboveground biomass for the entire record.",
+  "MerchBio", "REAL", "Biomass of wood in merchantable stem (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record to get the merchantable stem biomass for the entire record.",
+  "SawBio", "REAL", "Biomass of wood in sawlog portion of the stem (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record to get the sawlog biomass for the entire record.",
+  "FoliBio", "REAL", "Biomass of foliage (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record to get the foliage biomass for the entire record.",
+  "AbvGrdCarb", "REAL", "Carbon contained in aboveground wood and bark (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record to get the aboveground carbon for the entire record.",
+  "MerchCarb", "REAL", "Carbon contained in wood of merchantable stem (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record to get the merchantable stem carbon for the entire record.",
+  "SawCarb", "REAL", "Carbon contained in wood of sawlog portion of stem (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record to get the sawlog carbon for the entire record.",
+  "FoliCarb", "REAL", "Carbon contained in foliage (lbs). Since this is a per tree value it must be multiplied by the TPA value for the record to get the foliage carbon for the entire record. A carbon fraction of 0.5 is used to calculate foliage carbon from foliage biomass (FoliBio)."
 )
 ```
 
