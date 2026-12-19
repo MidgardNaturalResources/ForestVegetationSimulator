@@ -4918,6 +4918,7 @@ Rmd lines 22255–22290. Status: *done*.
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
 | 1 | 22255–22290 | Statements of the subsection | V | Cover chapter review (`OpenQuestions.md:1459-1486`): statements read from `covr/`, `vcovr/` and Moeur (1985); bullets marked tested there used a driver calling the real subroutines (IE arrays). Not reread in this pass. |
+| 2 | 22261–22262 | RESETAGE with SHRUBS stops the run at `cvbrow.f:516` in a build with the makefile; a thinning of all trees uses the stale CRAREA and does not reset SAGE; OCVCUR(7) of 0 gives 0/0 and stops the run at `cvbrow.f:532` | V | Added on 2026-12-19. `vcovr/cvbrow.f:500-537`, `covr/cvcw.f:64-72`, `bin/makefile:61`. Tested in a scratch build of FVSie with the makefile flags: SHRUBS 20 with RESETAGE 2000 (ages 5 and 40) stopped with SIGFPE at `cvbrow.f:516` (return code 136, twice); THINDBH of all trees in 2000 left SAGE at 50 in 2020, THINBTA to 20 reset it (50 in 2050); a seedling stand with 0 total cubic volume thinned in 1990 stopped with SIGFPE at `cvbrow.f:532`. |
 
 #### 14.8.3 Total shrub cover
 
@@ -5675,6 +5676,7 @@ Rmd lines 25261–25292. Status: *done*.
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
 | 1 | 25261–25292 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
+| 2 | 25274 | SHRUBS row: a RESETAGE request with the option stopped IE runs with a floating-point exception | V | Added on 2026-12-19. Same tests as 14.8.2 row 2. |
 
 ### Regeneration Establishment
 
