@@ -647,6 +647,7 @@ Rmd lines 1886–2073. Status: *done*. All 101 `file:line` citations of the sect
 | 25 | 2008–2015 | SITECODE processing (single species, group, all species, Dunning codes); SITSET of NE; STNDSI | V | `vbase/initre.f:3317-3410`, `ne/sitset.f:184-203`, `base/grincr.f:191-196`. |
 | 26 | 2017–2047 | DESIGN: equation {3.3.2.1}, defaults BAF 40 (62.5 in AK), FPA 300, BRK 5.0, IPTINV and NONSTK −9999, SAMWT, GROSPC | V | `base/notre.f:43-69`; the BAF, FPA, BRK and GROSPC defaults of all 24 `grinit.f` files; `vbase/initre.f:324-381`, `797-828`. |
 | 27 | 2049–2072 | GROWTH fields IDG, FINT, IHTG, FINTH, FINTM; IFINT and IFINTH are set by GRINIT and DBSSTANDIN, not by the keyword | V | `vbase/initre.f:851-882`, `common/CONTRL.F77:134-141`, and the cited NE lines. |
+| 28 | 1955 | STDINFO field 9: code 0 (natural origin, the default) or 1 | V | Corrected on 2026-12-19 (the text read "0 for natural origin and 1"). `vbase/initre.f:911-922`. |
 
 ### 3.4 Processing event monitor instructions
 
@@ -717,6 +718,7 @@ Rmd lines 2145–2150. Status: *done*.
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
 | 1 | 2149 | The keyword guide lists the keywords that accept PARMS (43 keywords) | P | The list is the guide's (N), but a search of the keyword sections of INITRE, ESIN, FFIN and SDEFET for OPNEWC calls differs from it: GROWTH is dealt with once and never scheduled (`vbase/initre.f:851-882`), so it cannot take PARMS; the code also accepts PARMS on ADDTREES, CCADJ, PRMFROST, SETPTHIN, SETSITE, SPLEAVE, THINQFA and YARDLOSS, which the list omits. (Keywords that share a code block, such as THINBTA, THINATA, THINBBA and THINABA, were not resolved one by one; confidence in this comparison is about 85 percent.) |
+| 2 | 2149 | GROWTH is not an activity; INITRE does not test for PARMS and does not call OPNEWC for it | V | Added on 2026-12-19. `vbase/initre.f:851-882`. |
 
 ##### 3.4.3.1 PARMS notation subroutines
 
@@ -790,6 +792,8 @@ Rmd lines 2217–2244. Status: *done*. The 23 citations were read against the st
 | 5 | 2239 | OPCSET sets IOPCYC sorted by ascending activity number | V | `base/opcset.f:9-10`. |
 | 6 | 2241 | Stop point 7 is processed here; a restart from 7 resumes at SDICLS and CRATET | V | `base/fvs.f:185`, `86` (goto 19). |
 | 7 | 2243 | SDICLS, an entry of SDICAL, computes the maximum SDI, needed for the Weibull crown models | V | `vbase/sdical.f:223`; `base/fvs.f:196`. |
+| 8 | 2219 | Default cycle length 10 years, 5 in NC, OC, OP and SN; the last year is not changed below MAXCYC | V | Corrected on 2026-12-19 (the text said 10 years and that the last year is never changed). `nc/grinit.f:145-147`, `oc/grinit.f:151-153`, `op/grinit.f:149-151`, `sn/grinit.f:148-150`, `base/fvs.f:108-129`. |
+| 9 | 2227 | CYCLEAT at MAXCYC drops the last boundary; NUMCYCLE 40 and CYCLEAT 1995 ended in 2380 instead of 2390 | V | Added on 2026-12-19. `base/fvs.f:124-129`. Tested in a scratch build of FVSie: NUMCYCLE 40 alone ended in 2390; with CYCLEAT 1995, 2380; NUMCYCLE 39 with CYCLEAT 1995, 2380 (40 cycles). |
 
 #### 3.6.2 Model calibration and data dubbing
 
@@ -1144,6 +1148,7 @@ Rmd lines 4209–4274. Status: *done*. The 83 citations of section 3.7 resolve; 
 | 1 | 4237 | VOLUME, BFVOLUME, MCDEFECT, BFDEFECT apply at once when field 1 is blank or 0, and are scheduled with OPNEW otherwise | V | `vbase/initre.f:1523`, `1658`, `1824`, `2117`. |
 | 2 | 4237 | VOLKEY returns in cycle 0, deletes requests with fewer than 6 parameters, marks them done with the first year of the cycle | V | `base/volkey.f:51`, `55-65`, `75`, `112`, `156`. |
 | 3 | 4211–4274 | Keyword table: activities, fields, defaults and arrays | V | Spot-checked against the cited INITRE sections; not every default re-read. |
+| 4 | 4239 | Scheduled BFVOLUME for one species: a given field 4 sets BFTOPD when read, a blank field 4 is stored as 0 and raised to 2.0 by VOLS | V | Added on 2026-12-19. `vbase/initre.f:2265`, `ie/vols.f:105-109`; NE run recorded in `OpenQuestions.md` (Volume keywords). |
 
 ## 4 Projection Cycling Phase
 
@@ -2527,6 +2532,7 @@ Rmd lines 12746–12763. Status: *done*.
 | 3 | 12752–12754 | RESAGE after DISPLY; RESETAGE option 443 with one parameter, PARMS allowed | V | `base/fvs.f:396`; `vbase/initre.f:3289-3314` (OPNEWC/OPNEW with 443). |
 | 4 | 12756–12760 | MISPRT, RDPR, BRPR (subroutines or EX entries); PRTRLS, DBS_FIAVBC_TRLS, FVSSTD | V | `base/fvs.f:400-417`. |
 | 5 | 12762 | Not last cycle: restart code cleared, ICYC incremented, back to TREGRO; last cycle: stop point −1, ICYC + 1, ICL6 = −99 | V | `base/fvs.f:363-367`, `426-432`. |
+| 6 | 12754 | IAGE in HTGF of BM, CI, EM, IE, SO, TT and UT only up to the first cycle, before RESAGE | V | Added on 2026-12-19. `ie/htgf.f:230-231`, `bm/htgf.f:368-369`, `ci/htgf.f:255-256`, `em/htgf.f:311-312`, `so/htgf.f:379-380`, `tt/htgf.f:669-670`, `ut/htgf.f:670-671`, `base/fvs.f:376`, `396`; grep of dgf.f, htgf.f, morts.f, regent.f, crown.f and sitset.f of the variant directories and `canada/`. |
 
 #### 4.11.2 End-of-cycle updating auxiliary subroutines
 
@@ -5564,6 +5570,7 @@ Rmd lines 24814–24841. Status: *done*.
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
 | 1 | 24814–24841 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
+| 2 | 24829 | RESETAGE row: the age is set to field 2 in the year or cycle of field 1 (cycle 1 by default); a blank field 2 gives 0 | V | Corrected on 2026-12-19 (the row said that the age is set to zero). `vbase/initre.f:3289-3314`, `base/keyrdr.f:161-162`, `base/resage.f:31-38`; the user's decision of 2026-12-19: follow the code and note the default. |
 
 ### Stand and Tree Information
 
@@ -5580,6 +5587,8 @@ Rmd lines 24870–24913. Status: *done*.
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
 | 1 | 24870–24913 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
+| 2 | 24884 | MORTMSB variants: those whose morts.f calls MSBMRT | V | Corrected on 2026-12-19 (the guide list). `bm`, `ca`, `cr`, `ec`, `em`, `nc`, `oc`, `sn`, `so`, `tt`, `ut`, `ws` and `vls` (CS, LS, NE) morts.f and `canada/on/morts.f` call MSBMRT; `ak/morts.f` does not. |
+| 3 | 24899 | PRMFROST field 2 required; LPERM set for 0 or 1 only; echo OFF for other values | V | Added on 2026-12-19. `vbase/initre.f:6348-6359`, `base/grincr.f:209-213`. |
 
 ### Thinning Keywords
 
@@ -5588,6 +5597,8 @@ Rmd lines 24914–24951. Status: *done*.
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
 | 1 | 24914–24951 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
+| 2 | 24936 | POINTGRP is the guide's name of PTGROUP; no POINTGRP in the table | V | Corrected on 2026-12-19. `base/keywds.f:56`, `base/fndkey.f:33-38`. |
+| 3 | 24946 | SPGROUP stores up to 90 species codes; the code beyond 90 replaces the last one | V | Corrected on 2026-12-19 (the guide gave 50). `vbase/initre.f:4817`, `common/CONTRL.F77:27`. |
 
 ### Volume Controls
 
@@ -5596,6 +5607,7 @@ Rmd lines 24952–24974. Status: *done*.
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
 | 1 | 24952–24974 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
+| 2 | 24969 | BFVOLUME sets the board foot limits, form class and method; the sawlog cubic limits are VOLUME fields 8 to 10 | V | Corrected on 2026-12-19. `base/volkey.f:76-104`, `124-147`. |
 
 ### Input/Output Control Keywords
 
@@ -5677,6 +5689,7 @@ Rmd lines 25261–25292. Status: *done*.
 |---|---|---|---|---|
 | 1 | 25261–25292 | Keywords of the group: names exist in the source tables; descriptions from the guide | V | Name check by script (see the Appendix D heading); descriptions are the guide's text (not checkable against code); rows that cite a file were read in the earlier Appendix D audit (\`OpenQuestions.md:1503-1564, 1493-1516\`). |
 | 2 | 25274 | SHRUBS row: a RESETAGE request with the option stopped IE runs with a floating-point exception | V | Added on 2026-12-19. Same tests as 14.8.2 row 2. |
+| 3 | 25272 | COVER variants: the 18 variants whose source lists have `covr/` (HI not referenced) | V | Corrected on 2026-12-19 (the guide list, with NI). `bin/FVS*_sourceList.txt`. |
 
 ### Regeneration Establishment
 
