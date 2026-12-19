@@ -61,7 +61,7 @@ Anyone reading this document should also have “Essential FVS: A user’s guide
 
 Developers should also obtain the FVS overview document for the variant pertaining to their geographic area from the same web site. With these three documents, plus this one, model developers should have a good start towards understanding the FVS model structure.
 
-Users wanting to interface with FVS using the Suppose graphical user interface should obtain that software along with the “exercise guide” pertaining to their geographic area. These products are also available from the FMSC web site. A new online tool for running FVS, called FVSOnline, is now available.  FVSOnline is intended to replace Suppose and takes advantage of some newer programming constructs documented in this document. FVSOnline can also be run on a local machine.
+Suppose, the earlier graphical user interface of FVS, is legacy software: the FVS software page of the Forest Service says that its maintenance ended in April 2020 and that it can be requested through the support page. FVSOnline, which replaces Suppose, takes advantage of some newer programming constructs documented in this document and can also be run on a local machine; the Complete Package of the FVS software page includes the FVS graphical user interface.
 
 # Introduction
 
@@ -22911,7 +22911,7 @@ Crookston, Nicholas L. 1990. User’s guide to the Event Monitor: part of Progno
 
 Crookston, N. L.; Stage, A. R. 1991. User’s guide to the parallel processing extension of the Prognosis Model. Gen. Tech. Rep. INT-281. Ogden, UT: U. S. Department of Agriculture, Forest Service, Intermountain Research Station. 87p.
 
-Crookston, N. L.; Gammel, D. L.; Rebain, S.; Robinson, D. C. E.; Keyser, C. 2003 (revised frequently). User’s guide to the Database Extension of the Forest Vegetation Simulator Version 2.0. Internal Rep. Fort Collins, CO: U. S. Department of Agriculture, Forest Service, Forest Management Service Center.
+Crookston, Nicholas L.; Gammel, Dennis L.; Rebain, Stephanie; Robinson, Donald; Keyser, Chad E.; Dahl, Christopher A.; David, Lance R.; Shettles, Michael A. 2003 (revised April 2024). Users guide to the Database Extension of the Forest Vegetation Simulator Version 2.0. Internal Rep. Fort Collins, CO: U. S. Department of Agriculture, Forest Service, Forest Management Service Center. 64p. url: https://fs.usda.gov/fmsc/ftp/fvs/docs/gtr/DBSUserGuide.pdf
 
 Curtis, R. O. 1982. A simple index of stand density for Douglas-fir. For. Science, 28(1):92-94.
 
@@ -22927,13 +22927,13 @@ Keyser, Chad E.; Dixon, Gary E., comps. 2008 (revised frequently). Tetons (TT) V
 
 Marquis, D.A.; Ernst, R. L. 1992. User’s guide to SILVAH. Gen. Tech. Rep. NE-162. Warren, PA: U. S. Department of Agriculture, Forest Service, Northeastern Research Station. 130 p.
 
-McGaughey, Robert J. 2002. Stand visualization system version 3.30. U. S. Department of Agriculture, Forest Service, Pacific Northwest Research Station. 141 p. url: http://forsys.cfr.washington.edu/winsvs/manual.pdf.
+McGaughey, Robert J. 2002. Stand visualization system version 3.30. U. S. Department of Agriculture, Forest Service, Pacific Northwest Research Station. 141 p. url: https://www.fs.usda.gov/fmsc/ftp/fvs/docs/gtr/WinSVS3_3.pdf.
 
 Moeur, Melinda. 1981. Crown width and foliage weight of northern Rocky Mountain conifers. Res. Pap. INT-283. Ogden, UT: U. S. Department of Agriculture, Forest Service, Intermountain Forest and Range Experiment Station. 14 p.
 
 Moeur, Melinda. 1985. COVER: A user’s guide to the CANOPY and SHRUBS extension of the Stand Prognosis Model. Gen. Tech. Rep. INT-190. Ogden, UT: U. S. Department of Agriculture, Forest Service, Intermountain Research Station. 49 p.
 
-Rebain, Stephanie A. comp. 2010 (revised March 23, 2015). The Fire and Fuels Extension to the Forest Vegetation Simulator: Updated Model Documentation. Internal Rep. Fort Collins, CO: U. S. Department of Agriculture, Forest Service, Forest Management Service Center. 403p. url: https://www.fs.usda.gov/sites/default/files/forest-management/fvs-ffe-guide.pdf
+Rebain, Stephanie A. comp. 2010 (revised July 10, 2026). The Fire and Fuels Extension to the Forest Vegetation Simulator: Updated Model Documentation. Internal Rep. Fort Collins, CO: U. S. Department of Agriculture, Forest Service, Forest Management Service Center. 413p. url: https://www.fs.usda.gov/sites/default/files/forest-management/fvs-ffe-guide.pdf
 
 Reineke, L.H. 1933. Perfecting a stand density index for even aged forests. J. Agric. Res. 46:627-638.
 
@@ -22949,9 +22949,9 @@ Zeide, B. 1983. The mean diameter for stand density index. Can. J. For. Res. 13:
 
 FVS source code changes frequently. Structure of the source code directories changes less frequently, but it does change. The source code structure depicted here was compared with the repository on 2026-10-19, with the following exceptions:
 
-The FVS/METRIC directory is omitted. These routines are used to create metric versions of selected variants, and are not used in any production variants.
+The FVS/METRIC directory is omitted. These routines are used to create metric versions of selected variants; of the variants built from `bin`, only the metric variants BC and ON use them (59 and 53 files of their source lists).
 
-The FVS/FIRE/CFIM directory is omitted. These routines are for the Crown Fire Initiation Model, which isn’t used in any production variants.
+The FVS/FIRE/CFIM directory is omitted. These routines are for the Crown Fire Initiation Model; they are in the source lists of BC and ON only.
 
 The .git and .github directories are omitted. These directories belong to the source code management system and GitHub. Any directory in the FVS source code repository that starts with a dot, such as “.git”, should be ignored and left in place.
 
@@ -22989,7 +22989,7 @@ df <- data.frame(
     "Miscellaneous documents",
     "Source code for “put” and “get” subroutines used for the STOP and RESTART features of FVS",
     "Source code for the National Cruise System volume equations that does not contain any variant-specific coding and gets used in all variants (also see VVOLUME)",
-    "Source code for the FIA volume and biomass region checks; used in all variants"
+    "Source code for the FIA volume and biomass region checks; used in all variants except BC and ON"
   ),
   stringsAsFactors = FALSE
 )
@@ -23078,9 +23078,9 @@ df <- data.frame(
     "",
     "Variant-specific source code for the British Columbia, Canada, variant; this is a metric variant built and maintained by a Canadian contracting company. A copy of the code is in the repository for informational and development purposes.",
     "Executable and build directory for the Canadian variants.",
-    "Fire and Fuels Extension (FFE) source code for the Canadian British Columbia variant (under development).",
+    "Fire and Fuels Extension (FFE) source code for the Canadian British Columbia variant (under development); its files are in the source lists of BC and ON.",
     "Fire and Fuels Extension (FFE) source code for the Canadian Ontario variant.",
-    "Source code for a new dwarf mistletoe model that is being tested and used in the Canadian variants.",
+    "Source code for a new dwarf mistletoe model that is being tested; it is in the source list of BC only.",
     "Source code for the Ontario, Canada, variant; this is a metric variant built and maintained by a Canadian contracting company. A copy of the code is in the repository for informational and development purposes.",
     "Central Idaho variant-specific source code",
     "CI variant-specific labeled COMMON blocks",
@@ -23122,7 +23122,7 @@ df <- data.frame(
     "Inland Empire source code that contains code related to other variants (also see IE)",
     "Lake States source code that contains code related to other variants (also see LS)",
     "South Central Oregon / Northeast California source code that contains code related to other variants (also see SO)",
-    "Source code for the National Cruise System volume equations that contains variant-specific coding and gets used in all variants",
+    "Source code for the National Cruise System volume equations that contains variant-specific coding and gets used in all variants except BC",
     "Westside Cascades source code that contains code related to other variants (also see WC)",
     "Westside Sierra Nevada source code that contains code related to other variants (also see WS)",
     "Westside Cascades variant-specific source code that does not contain any code related to other variants (also see VWC)",
@@ -23228,11 +23228,11 @@ df <- data.frame(
     "NE variant-specific FFE source code",
     "OC variant-specific FFE source code",
     "OP variant-specific FFE source code that does not contain any code related to other variants and only gets used in the OP variant (also see FIRE/VOP)",
-    "PN variant-specific FFE source code that does not contain any code related to other variants and only gets used in the PN variant (also see FIRE/VPN)",
-    "SN variant-specific FFE source code that does not contain any code related to other variants and only gets used in the SN variant",
+    "PN variant-specific FFE source code that does not contain any code related to other variants; its files are in the source lists of AK, BM, EC, OP, PN and WC (also see FIRE/VPN)",
+    "SN variant-specific FFE source code that does not contain any code related to other variants; its files are in the source lists of CS and SN",
     "SO variant-specific FFE source code",
     "TT variant-specific FFE source code",
-    "UT variant-specific FFE source code that does not contain any code related to other variants and only gets used in the UT variant (also see FIRE/VUT)",
+    "UT variant-specific FFE source code that does not contain any code related to other variants; its files are in the source lists of CR, TT and UT (also see FIRE/VUT)",
     "FFE source code contains variant-specific code and gets used in all variants that include FFE (also see FIRE/BASE)",
     "OP variant FFE source code that contains code related to other variants (also see FIRE/OP)",
     "PN variant FFE source code that contains code related to other variants (also see FIRE/PN)",
@@ -23243,19 +23243,19 @@ df <- data.frame(
     "Climate extension source code used in all variants that include the climate extension",
     "Variant-specific climate extension code for the British Columbia, Canada, variant",
     "Source code for the Dwarf Mistletoe Impact Extension",
-    "Source code for the Douglas-fir Beetle Impact Extension",
+    "Source code for the Douglas-fir Beetle Impact Extension; not included in any current source list",
     "Labeled COMMON blocks specific to the Douglas-fir beetle impact extension",
-    "Source code for the Douglas-fir Tussock Moth Outbreak Extension",
-    "Source code for the Lodgepole Pine Mountain Pine Beetle Impact Extension",
+    "Source code for the Douglas-fir Tussock Moth Outbreak Extension; not included in any current source list",
+    "Source code for the Lodgepole Pine Mountain Pine Beetle Impact Extension; not included in any current source list",
     "Source code for the Western Root Disease Extension",
-    "Source code for the Cover (Canopy and Shrubs) Extension that contains variant-specific coding and gets used in all variants (also see COVR)",
+    "Source code for the Cover (Canopy and Shrubs) Extension that contains variant-specific coding; used in the variants that include the extension: AK, BM, CA, CI, CR, EC, EM, IE, KT, NC, OC, OP, PN, SO, TT, UT, WC and WS (also see COVR)",
     "Source code based on SQL, containing variant-specific code, for the SQL Database Extension; not included in any current source list (also see DBS)",
-    "Source code based on SQLite, containing variant-specific code, for the SQLite Database Extension; used in all variants (also see DBSQLITE)",
+    "Source code based on SQLite, containing variant-specific code, for the SQLite Database Extension; used in all variants except BC and ON, which use a metric copy (also see DBSQLITE)",
     "Source code that contains variant-specific code, for the full Regeneration Establishment Model Extension (also see ESTB)",
     "Source code that contains variant-specific code, for the partial Regeneration Establishment Model Extension (also see STRP)",
-    "Source code for the White Pine Blister Rust Extension",
-    "Source code for the Western Spruce Budworm Extension",
-    "Source code for the West-wide Pine Beetle Extension"
+    "Source code for the White Pine Blister Rust Extension; not included in any current source list",
+    "Source code for the Western Spruce Budworm Extension; not included in any current source list",
+    "Source code for the West-wide Pine Beetle Extension; not included in any current source list"
   ),
   stringsAsFactors = FALSE
 )

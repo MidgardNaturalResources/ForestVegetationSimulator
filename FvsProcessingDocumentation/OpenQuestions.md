@@ -1440,7 +1440,7 @@ These come from writing the volume keywords into the subsection "Volume keywords
 - **BFVOLUME in the eastern variants.** The guide says that BFVOLUME sets the limits of the sawlog volume, cubic foot and board foot. The code sets BFMIND, BFTOPD, BFSTMP, FRMCLS and METHB only; the sawlog cubic arrays SCFMIND, SCFTOPD and SCFSTMP are set by the fields 8 to 10 of VOLUME. In the regions 8 and 9, NATCRS treats the two products as one when the board foot and sawlog cubic standards are equal and the board foot and cubic foot equation numbers are the same (`vvolume/fvsvol.f:244-251`). Probability that the guide is out of date for the code: about 80 percent.
   - Closed on 2026-12-19: the Appendix D row of BFVOLUME now says that the code sets only the board foot limits, the form class and the method, and that the sawlog cubic limits are fields 8 to 10 of VOLUME.
 - **Defaults of the merchantability standards.** The text does not list the defaults of DBHMIN, TOPD, BFMIND, BFTOPD and the other standards. GRINIT sets them for each variant (for example 7.0 and 4.5 in EM, 0 in AK), and SITSET of 15 variants sets the values that are still 0 by species (`ak/sitset.f:216-277`, `cr/sitset.f:525-550`). A table by variant and species was not made.
-  - Open on 2026-12-19: a question for the user (whether to add a table of the defaults by variant and species).
+  - Closed on 2026-12-19 by the user's decision: no table of the defaults by variant and species, as for the coefficients.
 - **VOLEQNUM list of the region.** INITRE passes the region number from KODFOR or the variant to VOLEQDEF, which checks the equation number against the list of the region (`volume/NVEL/voleqdef.f:212-218`, `348-354`, and the same statements at 451, 559, 779 and 946). The lists were not read.
   - Closed on 2026-12-19: no documentation change; the lists are in the NVEL code (`volume/NVEL/voleqdef.f`).
 - Code observations of this list were moved to section 15, Potential code bugs, on 2026-12-19.
@@ -1498,27 +1498,34 @@ These come from comparing the keyword tables of the source (`base/keywds.f` and 
 - Done: internal section-number references converted to named links; introduction roadmap rewritten; SourceForge URLs replaced with the GitHub wiki / Interface repo pages (page existence verified).
 - Done: table captions no longer carry section numbers; Suppose/DOS sentence replaced with the FVSOnline (fvsOL) description.
 - [H] Remaining: the Literature Cited URL `http://forsys.cfr.washington.edu/winsvs/manual.pdf` (McGaughey 2002, SVS 3.30) is dead (host does not resolve). A candidate replacement is `https://www.fs.usda.gov/fmsc/ftp/fvs/docs/gtr/WinSVS3_3.pdf` (found by search, not verified from this environment). [M] The `rFVS` vs. `Suppose` comparison and the "About this Guide" Suppose paragraph have not been reviewed.
+  - Resolved on 2026-12-19: the candidate URL serves the SVS 3.30 manual of McGaughey (Pacific Northwest Research Station), read through a web fetch; the Literature Cited now uses it. The Suppose paragraph of "How to use this Guide" now says what the FVS software page of the Forest Service says: Suppose is legacy software whose maintenance ended in April 2020, available on request through the support page. The rFVS comparison with other interfaces was reworded on 2026-12-18 (section 6).
 - [M] The GitHub wiki Stop-Restart and FVS-Command-Line pages describe stop point 5 as "after growth and mortality are computed but before they are applied" and do not list `fvsRun`, `--stoppoint` year semantics, or minor stops as tested in code. The wiki may need its own correction; the Rmd text follows the code.
+  - Closed on 2026-12-19: the wiki is outside this repository; the Rmd follows the code.
 
 ### Chapter 13 (Literature Cited) findings
 Text changed: `NE-162` typo fixed; Keyser and Dixon entry moved into alphabetical order; "Van Dyck" in the text; Rebain 2010 now cited where the FFE is first described; Rebain and Essential FVS URLs updated to the usda.gov addresses you supplied (not fetched from this environment; proxy returned 403).
 Open:
 - McGaughey 2002 URL (`forsys.cfr.washington.edu`) is dead and was left in place. Unverified candidate: `https://www.fs.usda.gov/fmsc/ftp/fvs/docs/gtr/WinSVS3_3.pdf`.
+  - Resolved on 2026-12-19 (see Batch E).
 - Titles, dates and page counts of the Essential FVS, Keyword guide, Database Extension and FFE entries were not checked against the current documents.
+  - Resolved on 2026-12-19 from the documents at the URLs, read through a web fetch. FFE guide: revised July 10, 2026, 413 p.; the entry now says so (it said March 23, 2015, 403 p.). Database Extension guide: eight authors, revised April 2024, 64 p., with the URL; the entry now uses the citation printed in the guide, which keeps "Version 2.0" in the title although the title page says Version 3.0. Essential FVS: revised June 11, 2026, 240 p.; the entry keeps "revised frequently" because the text cites page numbers of the edition that was read. Keyword guide: the PDF shows June 2026 but no revision statement; the entry is unchanged.
 
 ### Appendix A (source organization) findings
 Text corrected: added `hi/`, `fiavbc/`, `vorganon/`, `canada/fire/on/`; `baseDocument` path; SVN replaced by git; FVSiec example; SQL/SQLite database rows (no source list uses `dbs/` or `vdbs/`); review date.
 Open:
 - Variant and extension descriptions were not individually verified; whether `dbs/` and `vdbs/` should stay in the repository; `pg/` description not checked against its contents.
+  - Resolved on 2026-12-19 against the source lists in `bin` (25 variants): the rows of FIAVBC, VVOLUME, VDBSQLITE, VCOVR, FIRE/PN, FIRE/SN, FIRE/UT, CANADA/FIRE/BC and CANADA/NEWMIST now name the variants that use them, the six insect and disease directories that no source list uses say so, and the notes on METRIC and FIRE/CFIM now say that BC and ON compile them. `pg/` holds the put and get routines of the stop and restart feature, as described. Whether `dbs/` and `vdbs/` stay in the repository is a question for the repository, not the document.
 
 ### Appendix B (Stand Visualization) findings
 Text corrected: SVFMOUT renamed FMSVOUT and its behavior described; SVNTR rule added; CWD description (litter and duff omitted, four size classes); snag size sentence; "32 SV source files"; SVOUT first-cycle note; note on additional SV call sites; Rebain citation form.
 Open:
 - McGaughey 2002 URL (see Chapter 13).
+  - Resolved on 2026-12-19 (see Batch E).
 - Author commentary on object trees disappearing or reappearing and the algorithms being "not perfect" cannot be checked against code.
-- Code comment conflict: `svsnage.f` says snags under 1 inch are removed in SVOUT; SVOUT keeps them and drops a snag only when its height reaches 0.
-- In `fmsvout.f` the blocks that subtract fallen-snag volume from the CWD pools are disabled (`if (i.lt.0)`); the SVCWD header still describes a subtraction of fallen snag volumes.
+  - Closed on 2026-12-19: not checkable against the code; kept as the author's statement.
 - Not added to the text: `YHFHTH`, `YHFHTS`, `HRATE` defaults in `svinit.f` are used only to back-date heights of snags in the initial treelist and the code comment says they are not valid for most other variants.
+  - Closed on 2026-12-19: no change.
+- Code observations of this list were moved to section 15, Potential code bugs, on 2026-12-19.
 
 ## 15. Potential code bugs
 
@@ -2103,6 +2110,17 @@ From "Appendix D, section Other: open points":
   - Note of 2026-12-19: no change to the Rmd.
 - PCTVRCST reads field 4 as the largest diameter (`realFields(4)`, `econ/ecin.f:469`) and passes the same field as text to `ratesAndDurations` (`charFields(4)`, `econ/ecin.f:471`). HRVVRCST, which has the same diameter fields, reads the rates from field 5 (`econ/ecin.f:201-203`), so the use of field 4 in PCTVRCST may be an error. Probability that it is an error: about 60 percent.
   - Note of 2026-12-19: the PCTVRCST row of Table D-13 gives the code; no change.
+
+### From section 14: Appendix B (Stand Visualization)
+
+The items were moved here on 2026-12-19 without changes to their wording; a note of 2026-12-19 is added under each.
+
+From "Appendix B (Stand Visualization) findings":
+
+- Code comment conflict: `svsnage.f` says snags under 1 inch are removed in SVOUT; SVOUT keeps them and drops a snag only when its height reaches 0.
+  - Note of 2026-12-19: the Rmd (Appendix B) follows the code (snags are dropped when their height reaches 0); only the comment differs.
+- In `fmsvout.f` the blocks that subtract fallen-snag volume from the CWD pools are disabled (`if (i.lt.0)`); the SVCWD header still describes a subtraction of fallen snag volumes.
+  - Note of 2026-12-19: the Rmd (Appendix B) does not describe a subtraction; no change.
 
 ## Earlier location of each section
 

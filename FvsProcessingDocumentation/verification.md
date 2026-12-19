@@ -97,6 +97,7 @@ Rmd lines 58–65. Status: *done*.
 | 1 | 60 | The EFVS Guide and the Keyword Guide can be downloaded from the FMSC web site | N | External documents. |
 | 2 | 62 | Variant overview documents are on the same web site | N | External documents. |
 | 3 | 64 | Suppose, the exercise guides and FVSOnline; FVSOnline replaces Suppose and can run on a local machine | N | External software; not in this repository. |
+| 4 | 64 | Suppose is legacy software (maintenance ended April 2020, on request); FVSOnline replaces it; the Complete Package includes the FVS graphical user interface | V | Corrected on 2026-12-19 (the text said that Suppose is available from the FMSC web site). FVS software page of the Forest Service (https://www.fs.usda.gov/fvs/software), read through a web fetch. |
 
 ## 1 Introduction
 
@@ -5053,6 +5054,9 @@ Rmd lines 22908–22947. Status: *done*. Cross-check of author names cited in th
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
 | 1 | 22910–22947 | Literature Cited covers the works cited in the text | P | Present: Crookston (1990), Crookston and Stage (1991), Crookston and others (2003), Curtis (1982), Dixon (2002), Ferguson and Crookston (1984, 1991), Marquis and Ernst (1992), Moeur (1981, 1985), Reineke (1933), Wykoff and others (1982), Zeide (1983). Cited in the text but not in the list: Westfall and others (2023) (NSVB, 4.7; added to the list as 2024 on 2026-12-17), Lu et al. (2017) and Shaw (2000) and Stage (1968) and Krajicek et al. (1961) (4.10), Schreuder and Hafley (4.2.1.1.2.7, no year), Hann and Scrivani (1987) and Hann and Hanus (2002) (chapter 9, cited from source comments), Monserud (1981, given inline in 4.5.1). |
+| 2 | 22914 | Database Extension guide entry: the citation printed in the guide (eight authors, revised April 2024, 64 p.) | V | Corrected on 2026-12-19. https://fs.usda.gov/fmsc/ftp/fvs/docs/gtr/DBSUserGuide.pdf, read through a web fetch. |
+| 3 | 22930 | McGaughey 2002 URL | V | Corrected on 2026-12-19. The URL serves the SVS 3.30 manual of McGaughey (Pacific Northwest Research Station), read through a web fetch. |
+| 4 | 22936 | Rebain 2010 entry: revised July 10, 2026, 413 p. | V | Corrected on 2026-12-19 from the citation block of the document at the URL, read through a web fetch. |
 
 ## Appendix A: Organization of the FVS Source Code
 
@@ -5062,6 +5066,7 @@ Rmd lines 22948–22965. Status: *done*.
 |---|---|---|---|---|
 | 1 | 22950–22957 | METRIC and FIRE/CFIM omitted because they "are not used in any production variants" | P | BC and ON, built by `make Canada` (`bin/makefile` CANprgs), compile 59 files of `metric/` (BC) and link the 12 files of `fire/cfim/` (`bin/FVSbc_sourceList.txt`, `bin/FVSon_sourceList.txt`); the statement holds only if BC and ON are not counted as production variants. |
 | 2 | 22960–22964 | COMMON at two levels; BIN contents; the makefile passes git version, organization, branch, hash and date (-DFVS_GIT_VERSION …); FVSvar_buildDir | V | `bin/makefile:69-105`. |
+| 3 | 22952–22954 | METRIC and FIRE/CFIM are compiled in BC and ON | V | Corrected on 2026-12-19 (the text said that no production variant uses them). `bin/FVSbc_sourceList.txt`, `bin/FVSon_sourceList.txt` (59 and 53 metric files; 12 cfim files each). |
 
 ### Directories containing files that are used in all executables
 
@@ -5070,6 +5075,7 @@ Rmd lines 22966–23004. Status: *done*.
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
 | 1 | 22966–23004 | Directories used in all executables | V | All listed directories exist (case-insensitive match). |
+| 2 | 22992 | FIAVBC used in all variants except BC and ON | V | Corrected on 2026-12-19. Source lists of `bin`. |
 
 ### Directories containing variant-specific files
 
@@ -5078,6 +5084,7 @@ Rmd lines 23005–23143. Status: *done*.
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
 | 1 | 23005–23143 | Variant directories | V | All listed directories exist. `hi/` is not listed (removed by decision) and `githooks/`, `working/` and `FvsProcessingDocumentation/` are top-level directories that the appendix does not list. |
+| 2 | 23081–23125 | VVOLUME all except BC; CANADA/FIRE/BC in BC and ON; NEWMIST BC only | V | Corrected on 2026-12-19. Source lists of `bin`. |
 
 ### Directories for extensions
 
@@ -5086,6 +5093,7 @@ Rmd lines 23144–23270. Status: *done*.
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
 | 1 | 23144–23270 | Extension directories | V | All listed directories exist (124 `FVS/…` entries in the three tables, none missing). |
+| 2 | 23231–23258 | FIRE/PN, FIRE/SN, FIRE/UT variants; VCOVR 18 variants; VDBSQLITE all except BC and ON; DFB, DFTM, LPMPB, WPBR, WSBWE, WWPB in no source list | V | Corrected on 2026-12-19. Source lists of `bin`. |
 
 ## Appendix B: Stand Visualization (SV)
 
