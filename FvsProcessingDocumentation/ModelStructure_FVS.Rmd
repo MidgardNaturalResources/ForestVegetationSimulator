@@ -18009,7 +18009,7 @@ Where:
 
 - $HHT$: Height of the trees of the request when TREEHT is below 0.1, in feet
 - $HHT_{ESSUBH}$: Height from ESSUBH of the variant (the next table), with TIME equal to FINT
-- $RAN$: Random increment from BACHLO, drawn again until it is between 0 and 1.5 (`strp/estab.f:485-487`); in LS, CS and NE, which use `ls/estab.f`, the limits are -2.5 and 2.5 (`ls/estab.f:345`)
+- $RAN$: Random increment from BACHLO, drawn again until it is between 0 and 1.5 (`strp/estab.f:485-487`); in LS, CS and NE, which use `ls/estab.f`, the limits are -2.5 and 2.5 (`ls/estab.f:490`)
 - $HTADJ_j$, $XMIN_j$, $HHTMAX_j$: As in equation {10.9.3.4}
 
 ### Heights of ESSUBH of the variants {#sec-regen-partial-essubh}
@@ -18030,7 +18030,7 @@ regen_partial_essubh <- tibble::tribble(
   "TT", "`tt/essubh.f`", "A constant height of the species, 0.5 to 10 feet; the species 10 has the equation exp(PN + c EMSQR x DILATE x BNORM), with a constant c (`tt/essubh.f:126`), where PN depends on the natural logarithm of the age, BAA, the elevation and the site-preparation effect (`tt/essubh.f:77-166`, `122-126`)",
   "UT", "`ut/essubh.f`", "A constant height of the species, 0.5 to 10 feet (`ut/essubh.f:73-160`)",
   "WS", "`ws/essubh.f`", "A constant height of the species, 0.5 to 7.0 feet; the species 41 has a function of the site index SI and the age, (a~1~ + a~2~ SI) / (a~3~ - a~4~ SI) x AGE, with coefficients a~1~ to a~4~ (`ws/essubh.f:131-212`, `212`)",
-  "BC, ON", "`strp/essubh.f`", "1.0 foot for every species (`strp/essubh.f:45-120`)"
+  "BC, ON", "`strp/essubh.f`", "1.0 foot for every species (`strp/essubh.f:45-111`)"
 )
 
 kable(regen_partial_essubh,

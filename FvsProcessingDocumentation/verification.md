@@ -3804,6 +3804,7 @@ Rmd lines 17991–18014. Status: *done*.
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
 | 1 | 17991–18014 | Statements of the subsection (written from the code in regeneration batch R9) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1134-1151` (AK ESTOCK, ESTPP, ESNSPE 4,000 cases, 0 mismatches above 2e-4; forest type slice 600 cases). Not reread in this pass. |
+| 2 | 18012 | Bounds of RAN in LS, CS and NE: -2.5 and 2.5 | V | Corrected on 2026-12-19: the citation was `ls/estab.f:345`; the statement is at `ls/estab.f:490`. |
 
 #### 10.14.2 Heights of ESSUBH of the variants
 
@@ -3812,7 +3813,7 @@ Rmd lines 18015–18046. Status: *done*.
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
 | 1 | 18015–18046 | Statements of the subsection (written from the code in regeneration batch R9) | V | Facts `reg-r*` (1,306, all hold); `OpenQuestions.md:1134-1151` (AK ESTOCK, ESTPP, ESNSPE 4,000 cases, 0 mismatches above 2e-4; forest type slice 600 cases). Not reread in this pass. |
-| 2 | 18033 | BC and ON: 1.0 foot for every species (`strp/essubh.f:45-120`) | P | The value is right (`HHT = 1.0` near the end of `strp/essubh.f`), but the citation range runs past the end of the file (113 lines); 120 is the statement label of the last CONTINUE, not a line number. |
+| 2 | 18033 | BC and ON: 1.0 foot for every species (`strp/essubh.f:45-120`) | P | The value is right (`HHT = 1.0` near the end of `strp/essubh.f`), but the citation range runs past the end of the file (113 lines); 120 is the statement label of the last CONTINUE, not a line number. Corrected on 2026-12-19: the citation is `strp/essubh.f:45-111`. |
 
 #### 10.14.3 Report and metric versions
 
