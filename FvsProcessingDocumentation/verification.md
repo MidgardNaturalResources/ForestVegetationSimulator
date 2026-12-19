@@ -4498,7 +4498,8 @@ Rmd lines 21009–21019. Status: *done*.
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
 | 1 | 21009–21019 | Statements of the subsection (written from the code in FFE batch F8) | V | Facts `ffe-*` (all hold); `OpenQuestions.md:1332-1341` (FMEFF with FMBRKT for several variants and FMCONS run against ports). Not reread in this pass. |
-| 2 | 21011 | FMKILL called twice by GRADD (`fire/base/gradd.f:122`, `135`); ICALL 1: FIRKIL ≤ PROB, ESTUMP, WK2 ≥ FIRKIL, ICR = −FMICR when FMICR < abs(ICR) | P | Checked in this pass: `fire/base/fmkill.f:75`, `79-80`, `86`, `92-94` match, and the calls are at lines 122 and 135, but of `base/gradd.f`; there is no `fire/base/gradd.f` (citation path error). |
+| 2 | 21011 | FMKILL called twice by GRADD (`fire/base/gradd.f:122`, `135`); ICALL 1: FIRKIL ≤ PROB, ESTUMP, WK2 ≥ FIRKIL, ICR = −FMICR when FMICR < abs(ICR) | P | Checked in this pass: `fire/base/fmkill.f:75`, `79-80`, `86`, `92-94` match, and the calls are at lines 122 and 135, but of `base/gradd.f`; there is no `fire/base/gradd.f` (citation path error). Corrected on 2026-12-19: the citation is `base/gradd.f`. |
+| 3 | 21016 | A negative ICR present at FMMAIN (API `cratio` written at stop points 1 to 4, or another extension) becomes FMICR 1 and ICR -1, a crown ratio of 1 percent; stop points 5 and 6 come after FMKILL and give the same result with FFE on and off; `cratio` at 5 and 6 returns the live flags, and writing back absolute values removes them | V | Added on 2026-12-19. `fire/base/fmmain.f:111`, `fire/base/fmkill.f:92-95`, `ne/crown.f:171-172`; order `base/grincr.f:227`, `252`, `264`, `349`, `361`, `base/gradd.f:118`, `122`, `170`, `210`, `250`. Tested 2026-12-18 in a scratch build of FVSne through the API (27 trees: -30 at stop point 1 gave 1 percent with FFE on and 30 with FFE off; at stop points 5 and 6 the same with FFE on and off; 110 records after a simulated fire: absolute values written at stop point 5 changed 26 records). Stop points 2 to 4 and the extension route were not tested. |
 
 #### 12.10.4 Fuel consumption, smoke and mineral soil, FMCONS
 
@@ -4649,6 +4650,7 @@ Rmd lines 21522–21541. Status: *done*.
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
 | 1 | 21522–21541 | Statements of the subsection | V | Economics chapter review (`OpenQuestions.md:1445-1456`): statements read from `econ/`; computePV, computePNV, calcAppreAmt, calcAppreSev and computeIRR compiled and compared with the chapter's equations on 400 random inputs each (within 0.05 percent); the extension was not run. Not reread in this pass. |
+| 2 | 21540 | Time of an annual cost or revenue: j runs from beginTime to endTime, counted from the start of the analysis, so the years before the cycle are counted twice after the first cycle; test 334 against 205 dollars | V | Added on 2026-12-19. `econ/eccalc.f:88`, `101-102`, `382`, `392`. Tested in a scratch build of FVSie (IE, 6 cycles of 10 years, ANNUCST 10 dollars, 5 percent for 100 years): cumulative undiscounted cost 126, 460, 1345, so 334 and 885 in cycles 2 and 3, the sums for the times 20 to 29 and 40 to 49. |
 
 #### 13.6.2 Thinning costs and harvest revenue
 
@@ -4657,6 +4659,7 @@ Rmd lines 21542–21590. Status: *done*.
 | # | Rmd line | Statement | Result | Evidence / note |
 |---|---|---|---|---|
 | 1 | 21542–21590 | Statements of the subsection | V | Economics chapter review (`OpenQuestions.md:1445-1456`): statements read from `econ/`; computePV, computePNV, calcAppreAmt, calcAppreSev and computeIRR compiled and compared with the chapter's equations on 400 random inputs each (within 0.05 percent); the extension was not run. Not reread in this pass. |
+| 2 | 21589 | HRVVRCST durations go to fixHrvDur(fixHrvCnt); PCTVRCST alone has no effect and with HRVVRCST of the same index uses its amount; the variable cost is not appreciated and replaces the durations of the last HRVFXCST (0 without rate changes); index 0 without HRVFXCST | V | Added on 2026-12-19. `econ/ecin.f:156-221`, `452-473`, `econ/eccalc.f:227-247`, `1037-1039`. Tested in a scratch build of FVSie (IE, thinning in 2000 removing 386 trees per acre): PCTFXCST 100 alone and with PCTVRCST 50 per tree gave 100; with HRVVRCST 2 per tree added, 872; HRVFXCST 100 with 10 percent for 20 years and HRVVRCST 2 per tree without rate changes gave 872 (fixed cost not appreciated), with the same rate change on HRVVRCST 1057 (fixed cost 285, variable cost 772 not appreciated); the echo of HRVVRCST shows the durations as 0. The index-0 case ran without an error. |
 
 #### 13.6.3 Annual, special and establishment items
 
